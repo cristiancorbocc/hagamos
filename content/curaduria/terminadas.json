@@ -68,30 +68,6 @@
     "fetchedAt": "2026-12-12"
   },
   {
-    "id": "cur-el-campo-en-mi-extraordinaria-ccr",
-    "title": "El campo en mí + Extraordinaria",
-    "description": "Doble proyección de la directora Tamara Mesri: el cortometraje Extraordinaria, sobre una superheroína retirada de 75 años, y el documental El campo en mí, sobre la vida de su abuela.",
-    "category": "Cine",
-    "venue": "Cine del Centro Cultural Recoleta",
-    "address": "Junín 1930",
-    "barrio": "Recoleta",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-03",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-03",
-      "2026-12-10",
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 3, 10 y 17 de diciembre a las 18. Entrada libre y gratuita, sujeta a la capacidad de la sala; las reservas se hacen en Entradas BA.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/el-campo-en-mi-proyeccion-del-cortometraje-extraordinaria",
-    "sourceName": "Centro Cultural Recoleta (Gobierno de la Ciudad)",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-feria-kawaii-navidena-colegio-san-jose-2026",
     "title": "Feria Kawaii: edición navideña",
     "description": "Edición navideña de la Feria Kawaii, con puestos de emprendedores para ir armando los regalos. Dos días en Balvanera; también se entra por Bartolomé Mitre 2455.",
@@ -528,6 +504,25 @@
     "fetchedAt": "2026-12-04"
   },
   {
+    "id": "teatrina-1gm810x",
+    "title": "Fiesta Obligado Navidad",
+    "description": "",
+    "category": "Música",
+    "venue": "Club Social 911",
+    "address": "Julián Álvarez 1272",
+    "barrio": "Palermo",
+    "lat": -34.5945,
+    "lng": -58.426725,
+    "free": null,
+    "start": "2026-12-24",
+    "end": "2026-12-24",
+    "schedule": "Próxima función: jue 24/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/fiesta-obligado-navidad",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-24"
+  },
+  {
     "lat": -34.59295,
     "lng": -58.50816,
     "free": null,
@@ -568,6 +563,25 @@
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
     "fetchedAt": "2026-12-13"
+  },
+  {
+    "id": "teatrina-s4cvjy",
+    "title": "La Bumm",
+    "description": "",
+    "category": "Música",
+    "venue": "Gorriti Art Center",
+    "address": "Av. Juan Bautista Justo 1617",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "schedule": "Próxima función: vie 25/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/la-bumm",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "cur-candlelight-clasicos-rock-aca",
@@ -631,25 +645,6 @@
     "fetchedAt": "2026-12-13"
   },
   {
-    "id": "teatrina-s4cvjy",
-    "title": "La Bumm",
-    "description": "",
-    "category": "Música",
-    "venue": "Gorriti Art Center",
-    "address": "Av. Juan Bautista Justo 1617",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "Próxima función: vie 25/12. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/la-bumm",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
-  },
-  {
     "id": "cur-escuela-oficios-teatrales-muestra-ribera",
     "title": "Muestra de la Escuela de Oficios Teatrales",
     "description": "Exposición de trabajos de escenografía, vestuario, caracterización y multimedia escénica de la cohorte 2025/26, en el hall del Teatro de la Ribera.",
@@ -675,25 +670,6 @@
     "fetchedAt": "2026-12-08"
   },
   {
-    "id": "teatrina-1gm810x",
-    "title": "Fiesta Obligado Navidad",
-    "description": "",
-    "category": "Música",
-    "venue": "Club Social 911",
-    "address": "Julián Álvarez 1272",
-    "barrio": "Palermo",
-    "lat": -34.5945,
-    "lng": -58.426725,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Próxima función: jue 24/12. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/fiesta-obligado-navidad",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
     "id": "cur-nadia-larcher-santiago-arias-vinilo",
     "title": "Nadia Larcher y Santiago Arias",
     "description": "Folklore del noroeste a dúo: huaynos, zambas, bagualas y coplas con caja, voz, guitarra y bandoneón, con invitados.",
@@ -711,6 +687,30 @@
     "sourceName": "Café Vinilo",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-14"
+  },
+  {
+    "id": "cur-el-campo-en-mi-extraordinaria-ccr",
+    "title": "El campo en mí + Extraordinaria",
+    "description": "Doble proyección de la directora Tamara Mesri: el cortometraje Extraordinaria, sobre una superheroína retirada de 75 años, y el documental El campo en mí, sobre la vida de su abuela.",
+    "category": "Cine",
+    "venue": "Cine del Centro Cultural Recoleta",
+    "address": "Junín 1930",
+    "barrio": "Recoleta",
+    "lat": null,
+    "lng": null,
+    "free": true,
+    "start": "2026-12-03",
+    "end": "2026-12-17",
+    "days": [
+      "2026-12-03",
+      "2026-12-10",
+      "2026-12-17"
+    ],
+    "schedule": "Jueves 3, 10 y 17 de diciembre a las 18. Entrada libre y gratuita, sujeta a la capacidad de la sala; las reservas se hacen en Entradas BA.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/el-campo-en-mi-proyeccion-del-cortometraje-extraordinaria",
+    "sourceName": "Centro Cultural Recoleta (Gobierno de la Ciudad)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
   },
   {
     "lat": null,

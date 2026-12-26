@@ -19,6 +19,9 @@ Desde el 26/12/2026:
 - Candlelight: El Señor de los Anillos: se ve `cur-candlelight-senor-anillos-xirgu` (hasta el 08/01/2027); queda oculta `teatrina-wic2if` (hasta el 02/01/2027).
 - Ballet of Lights: La Bella Durmiente: se ve `konex-1onobtz` (hasta el 31/01/2027); queda oculta `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027).
 - The Jazz Room: un viaje al corazón de Nueva Orleans: se ve `cur-the-jazz-room-nueva-orleans` (hasta el 14/02/2027); queda oculta `teatrina-1im2qba` (hasta el 14/02/2027).
+- Espectáculo de tango en Café de los Angelitos: se ve `cur-tango-cafe-de-los-angelitos` (hasta el 02/02/2027); queda oculta `teatrina-espectaculo-de-tango-en-cafe-de-los-angelitos-l7x41s` (hasta el 26/12/2026).
+- Espectáculo de tango en El Viejo Almacén: se ve `cur-tango-el-viejo-almacen` (hasta el 05/02/2027); queda oculta `teatrina-espectaculo-de-tango-en-el-viejo-almacen-16stqee` (hasta el 27/12/2026).
+- Espectáculo de tango en El Querandí: se ve `cur-tango-el-querandi` (hasta el 31/01/2027); queda oculta `teatrina-espectaculo-de-tango-en-el-querandi-p2t3ck` (hasta el 26/12/2026).
 - Especial Año Nuevo en La Ventana: cena y show de tango y folklore: se ve `cur-ano-nuevo-la-ventana-2026` (hasta el 31/12/2026); queda oculta `teatrina-13zpqcl` (hasta el 31/12/2026).
 - The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
 - Estelares: se ve `tba-z5ornc` (hasta el 27/12/2026); queda oculta `cur-estelares-constelacion-de-canciones-trastienda` (hasta el 27/12/2026).

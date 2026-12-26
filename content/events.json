@@ -1049,16 +1049,12 @@
     "lng": -58.402695,
     "free": null,
     "start": "2026-12-26",
-    "end": "2027-01-02",
-    "schedule": "sáb 26/12 y sáb 02/01, 16:00 h. Confirmá en Hoy Milonga.",
+    "end": "2026-12-26",
+    "schedule": "sáb 26/12, 16:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502481/A-Media-Luz",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-26",
-    "days": [
-      "2026-12-26",
-      "2027-01-02"
-    ]
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-731z4c",
@@ -1077,7 +1073,7 @@
     "sourceUrl": "https://teatrina.com/obras/abrochadora-despide-el-ano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-19k02qh",
@@ -1096,7 +1092,7 @@
     "sourceUrl": "https://teatrina.com/obras/asspera-hermandades-festival",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-atr-sabado-26-de-diciembre-158vu82",
@@ -1115,7 +1111,26 @@
     "sourceUrl": "https://teatrina.com/obras/atr-sabado-26-de-diciembre",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-avengers-doomsday-1goscga",
+    "title": "Avengers: Doomsday",
+    "description": "",
+    "category": "Cine",
+    "venue": "Atlas Caballito",
+    "address": "Av. Rivadavia 5071, piso 2",
+    "barrio": "Caballito",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/avengers-doomsday",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1ai8tap",
@@ -1134,7 +1149,7 @@
     "sourceUrl": "https://teatrina.com/obras/baglietto-vitale-279b14",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-1vpzs9e",
@@ -1191,7 +1206,7 @@
     "sourceUrl": "https://teatrina.com/obras/bop-quartet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-myvt3s",
@@ -1210,7 +1225,7 @@
     "sourceUrl": "https://teatrina.com/obras/breakbeat-buenos-aires-segunda-edicion",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-bye-bye-2026-sab-26-12-1er3bld",
@@ -1272,7 +1287,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-coldplay-y-ed-sheeran",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1g6r4yg",
@@ -1291,7 +1306,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-los-beatles",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1p5cz9f",
@@ -1310,7 +1325,7 @@
     "sourceUrl": "https://teatrina.com/obras/caras-extranas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1yzmgd5",
@@ -1329,7 +1344,7 @@
     "sourceUrl": "https://teatrina.com/obras/caso-diamante",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-chana-sabado-26-de-diciembre-finde-navideno-ifh3y9",
@@ -1449,7 +1464,7 @@
     "sourceUrl": "https://teatrina.com/obras/cosmic-funk-tributo-a-jamiroquai-0a2c9e",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-13xzkde",
@@ -1526,7 +1541,7 @@
     "sourceUrl": "https://teatrina.com/obras/desencantos-presenta-todo-este-verano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-35zams",
@@ -1544,6 +1559,25 @@
     "schedule": "sáb 26/12, 21:15 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/509650/Devoto-Tango-Club",
     "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-duna-parte-tres-11dp5dk",
+    "title": "Duna: parte tres",
+    "description": "",
+    "category": "Cine",
+    "venue": "Atlas Caballito",
+    "address": "Av. Rivadavia 5071, piso 2",
+    "barrio": "Caballito",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/duna-parte-tres",
+    "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
     "fetchedAt": "2026-12-26"
   },
@@ -1588,7 +1622,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-fantasma",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-j9v4yk",
@@ -1607,7 +1641,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-tren-fluvial-58c635",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1hbnt7y",
@@ -1626,7 +1660,64 @@
     "sourceUrl": "https://teatrina.com/obras/escalandrum-piazzolla-74",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-espectaculo-de-tango-el-aljibe-1coqgtc",
+    "title": "Espectáculo de tango El Aljibe",
+    "description": "",
+    "category": "Música",
+    "venue": "Aljibe Tango",
+    "address": "Balcarce 431",
+    "barrio": "Monserrat",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/espectaculo-de-tango-el-aljibe",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-espectaculo-de-tango-en-cafe-de-los-angelitos-l7x41s",
+    "title": "Espectáculo de tango en Café de los Angelitos",
+    "description": "",
+    "category": "Música",
+    "venue": "Café de los Angelitos",
+    "address": "Av. Rivadavia 2100",
+    "barrio": "Balvanera",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/espectaculo-de-tango-en-cafe-de-los-angelitos",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-espectaculo-de-tango-en-el-querandi-p2t3ck",
+    "title": "Espectáculo de tango en El Querandí",
+    "description": "",
+    "category": "Música",
+    "venue": "El Querandí",
+    "address": "Perú 322",
+    "barrio": "Monserrat",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/espectaculo-de-tango-en-el-querandi",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-fashion-show-i8013o",
@@ -1664,7 +1755,7 @@
     "sourceUrl": "https://teatrina.com/obras/festival-lo-quiero-mucho-a-ese-muchacho",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-q4y9tj",
@@ -1740,7 +1831,7 @@
     "sourceUrl": "https://teatrina.com/obras/frama",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1kiyi1s",
@@ -1759,7 +1850,45 @@
     "sourceUrl": "https://teatrina.com/obras/fuerza-stereo-vantage",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-gala-tango-show-los-mejores-tangos-de-buenos-aires-1rcmjjj",
+    "title": "Gala Tango Show: los mejores tangos de Buenos Aires",
+    "description": "",
+    "category": "Música",
+    "venue": "Aljibe Tango",
+    "address": "Balcarce 431",
+    "barrio": "Monserrat",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/gala-tango-show-los-mejores-tangos-de-buenos-aires",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-gala-tango-show-de-tango-y-folclore-15ktg5e",
+    "title": "Gala Tango: show de tango y folclore",
+    "description": "",
+    "category": "Teatro",
+    "venue": "Gala Tango",
+    "address": "Balcarce 431",
+    "barrio": "Monserrat",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/gala-tango-show-de-tango-y-folclore",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-n2qlvc",
@@ -1778,7 +1907,26 @@
     "sourceUrl": "https://teatrina.com/obras/grum-fin-de-ano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-hechizo-bienvenidos-a-hexe-fphu28",
+    "title": "Hechizo: bienvenidos a Hexe",
+    "description": "",
+    "category": "Cine",
+    "venue": "Atlas Caballito",
+    "address": "Av. Rivadavia 5071, piso 2",
+    "barrio": "Caballito",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/hechizo-bienvenidos-a-hexe",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-15h5y0i",
@@ -1797,7 +1945,26 @@
     "sourceUrl": "https://teatrina.com/obras/izabella",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-juegos-del-hambre-amanecer-en-la-cosecha-qca9qo",
+    "title": "Juegos del hambre: Amanecer en la cosecha",
+    "description": "",
+    "category": "Cine",
+    "venue": "Atlas Caballito",
+    "address": "Av. Rivadavia 5071, piso 2",
+    "barrio": "Caballito",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/juegos-del-hambre-amanecer-en",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1xveewj",
@@ -1816,7 +1983,7 @@
     "sourceUrl": "https://teatrina.com/obras/kauce-debuta-en-feliza",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-gtzqdl",
@@ -1835,7 +2002,7 @@
     "sourceUrl": "https://teatrina.com/obras/kench-navidad",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-om4lwr",
@@ -1854,7 +2021,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-902010-capitulo-1",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-2zdj6u",
@@ -1896,7 +2063,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-cumbia-que-te-pario-fin-de-ano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-pbj0uu",
@@ -1976,7 +2143,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-jaula-abierta",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-pmmo54",
@@ -2041,7 +2208,26 @@
     "sourceUrl": "https://teatrina.com/obras/la-navidad-de-la-familia-garcia",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-la-nueva-focker-1uuha1o",
+    "title": "La nueva Focker",
+    "description": "",
+    "category": "Cine",
+    "venue": "Atlas Caballito",
+    "address": "Av. Rivadavia 5071, piso 2",
+    "barrio": "Caballito",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/la-nueva-focker",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1b01xml",
@@ -2060,7 +2246,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-trapisonda-rock",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-whwj1i",
@@ -2079,7 +2265,26 @@
     "sourceUrl": "https://teatrina.com/obras/la-ultima-rockeada-del-ano-2612-lagarto-negro-los-caidos-sumo-los-silbados-bersuit",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-la-ventana-show-de-tango-y-folclore-1e3zopi",
+    "title": "La Ventana: show de tango y folclore",
+    "description": "",
+    "category": "Teatro",
+    "venue": "La Ventana",
+    "address": "Balcarce 431",
+    "barrio": "Monserrat",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/la-ventana-show-de-tango-y-folclore",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-14bjm3n",
@@ -2140,7 +2345,7 @@
     "sourceUrl": "https://teatrina.com/obras/laugh-for-me-stand-up-en-palermo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-legendaria-abasto-especial-de-navidad-7o3bz4",
@@ -2159,7 +2364,7 @@
     "sourceUrl": "https://teatrina.com/obras/legendaria-abasto-especial-de-navidad",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1tjanej",
@@ -2178,7 +2383,7 @@
     "sourceUrl": "https://teatrina.com/obras/ligia-piro-en-el-tasso",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-6scn84",
@@ -2216,7 +2421,7 @@
     "sourceUrl": "https://teatrina.com/obras/los-vencedores",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "allaccess-wkyf7f",
@@ -2255,7 +2460,7 @@
     "sourceUrl": "https://teatrina.com/obras/ludmila-fernandez-jazz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-1nqmdpq",
@@ -2334,7 +2539,26 @@
     "sourceUrl": "https://teatrina.com/obras/matias-castiglioni",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-michelangelo-legend-show-de-tango-y-folclore-nyya28",
+    "title": "Michelangelo Legend: show de tango y folclore",
+    "description": "",
+    "category": "Música",
+    "venue": "Michelangelo Legend",
+    "address": "Balcarce 433",
+    "barrio": "Monserrat",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/michelangelo-legend-show-de-tango-y-folclore",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-milonga-abierta-la-glorieta-19flixt",
@@ -2400,7 +2624,7 @@
     "sourceUrl": "https://teatrina.com/obras/milonga-la-furiosa",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-1qzx8mo",
@@ -2522,7 +2746,7 @@
     "sourceUrl": "https://teatrina.com/obras/nirvaspirit",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-bvd8sq",
@@ -2541,7 +2765,26 @@
     "sourceUrl": "https://teatrina.com/obras/oscar-feldman-cuarteto",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-palacio-tango-show-de-tango-22ubxy",
+    "title": "Palacio Tango: show de tango",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Astor Piazzolla",
+    "address": "Florida 165, subsuelo de Galería Güemes",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/palacio-tango-show-de-tango",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-piazzolla-tango-show-buenos-aires-hxit49",
@@ -2560,7 +2803,7 @@
     "sourceUrl": "https://teatrina.com/obras/piazzolla-tango-show-buenos-aires",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-tlo9xf",
@@ -2577,29 +2820,6 @@
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 17:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501723/Practica-Patricios",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-26",
-    "days": [
-      "2026-12-26",
-      "2027-01-02"
-    ]
-  },
-  {
-    "id": "hoymilonga-ovwvgy",
-    "title": "PractiCuir",
-    "description": "Práctica de tango en Estudio Tango Cuir.",
-    "category": "Música",
-    "venue": "Estudio Tango Cuir",
-    "address": "Humahuaca 4267",
-    "barrio": "Almagro",
-    "lat": -34.601466,
-    "lng": -58.424889,
-    "free": null,
-    "start": "2026-12-26",
-    "end": "2027-01-02",
-    "schedule": "sáb 26/12 y sáb 02/01, 20:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502319/PractiCuir",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
     "fetchedAt": "2026-12-26",
@@ -2631,6 +2851,25 @@
       "2026-12-27"
     ],
     "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/2a6fba7a-179d-4da1-84d2-65e6fcceeba9"
+  },
+  {
+    "id": "teatrina-rojo-tango-1why67z",
+    "title": "Rojo Tango",
+    "description": "",
+    "category": "Música",
+    "venue": "El Cabaret - Faena",
+    "address": "Martha Salotti 445",
+    "barrio": "Puerto Madero",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/rojo-tango",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "entradasba-7ju4ty",
@@ -2673,7 +2912,7 @@
     "sourceUrl": "https://teatrina.com/obras/s3nyorit4-monserrat-y-sai-baba-y-los-7-corazones-del-amor",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1xdw07u",
@@ -2692,7 +2931,7 @@
     "sourceUrl": "https://teatrina.com/obras/sabores-y-sonidos-del-mundo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-s25bcp",
@@ -2750,7 +2989,7 @@
     "sourceUrl": "https://teatrina.com/obras/semillero-emergente-eclipse-artificial-y-el-gol-del-pibe",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-sensaciones-de-tango-en-cafe-tortoni-70n2dz",
@@ -2769,7 +3008,7 @@
     "sourceUrl": "https://teatrina.com/obras/sensaciones-de-tango-en-cafe-tortoni",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-senor-tango-show-1h82r8t",
@@ -2788,7 +3027,7 @@
     "sourceUrl": "https://teatrina.com/obras/senor-tango-show",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-pnhmbc",
@@ -2873,7 +3112,7 @@
     "sourceUrl": "https://teatrina.com/obras/tamburo-perez-spina-bayon-y-ferraro",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-wkoxlc",
@@ -2917,7 +3156,7 @@
     "sourceUrl": "https://teatrina.com/obras/tango-porteno-tango-show",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-1cg5x1",
@@ -2982,7 +3221,7 @@
     "sourceUrl": "https://teatrina.com/obras/trio-sin-tiempo-new-york-sessions-vol-2",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-14gzjop",
@@ -3001,33 +3240,7 @@
     "sourceUrl": "https://teatrina.com/obras/tungsteno-20-anos-de-thrash-2026",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
-  },
-  {
-    "id": "entradasba-1a68gjk",
-    "title": "Visita Cementerio de la Recoleta",
-    "description": "",
-    "category": "Paseo",
-    "venue": "Cementerio de la Recoleta",
-    "address": "Junín 1760",
-    "barrio": "Recoleta",
-    "lat": -34.588138,
-    "lng": -58.392385,
-    "free": null,
-    "start": "2026-12-26",
-    "end": "2026-12-29",
-    "schedule": "sáb 26/12, dom 27/12, lun 28/12 y mar 29/12, 09:00 h. Confirmá en Entradas BA.",
-    "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9",
-    "sourceName": "Entradas BA",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-26",
-    "days": [
-      "2026-12-26",
-      "2026-12-27",
-      "2026-12-28",
-      "2026-12-29"
-    ],
-    "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "entradasba-13b43bj",
@@ -3218,7 +3431,7 @@
     "sourceUrl": "https://teatrina.com/obras/biografia-de-jorge-luis-borges",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-ab9lxa",
@@ -3256,7 +3469,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-las-cuatro-estaciones-de-vivaldi-749748",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-w3o5w6",
@@ -3275,7 +3488,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-queen-vs-the-beatles",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-ewqptw",
@@ -3332,7 +3545,26 @@
     "sourceUrl": "https://teatrina.com/obras/emilio-del-guercio-despide-el-ano-en-trio-acustico",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-espectaculo-de-tango-en-el-viejo-almacen-16stqee",
+    "title": "Espectáculo de tango en El Viejo Almacén",
+    "description": "",
+    "category": "Música",
+    "venue": "El Viejo Almacén",
+    "address": "Balcarce 799",
+    "barrio": "San Telmo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "schedule": "Próxima función: dom 27/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/espectaculo-de-tango-en-el-viejo-almacen",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "tba-z5ornc",
@@ -3370,7 +3602,7 @@
     "sourceUrl": "https://teatrina.com/obras/fuera-de-servicio",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-1cboa84",
@@ -3408,7 +3640,7 @@
     "sourceUrl": "https://teatrina.com/obras/heavy-noise-festival-2026-solidario",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-13xoqu8",
@@ -3427,7 +3659,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-casa-de-al-lado",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-1g5el61",
@@ -3503,7 +3735,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-kermesse",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-lx7oij",
@@ -3622,7 +3854,7 @@
     "sourceUrl": "https://teatrina.com/obras/ladies-night-noche-de-musica-retro",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-bdsf3p",
@@ -3720,7 +3952,7 @@
     "sourceUrl": "https://teatrina.com/obras/ls83",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-14ss1tu",
@@ -3949,7 +4181,7 @@
     "sourceUrl": "https://teatrina.com/obras/power-up-orchestra-anime-y-videojuegos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-1n44d5l",
@@ -3987,7 +4219,7 @@
     "sourceUrl": "https://teatrina.com/obras/print-en-vivo-invitados-especiales-mj-y-gonzalove",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-dp6tgq",
@@ -4006,7 +4238,7 @@
     "sourceUrl": "https://teatrina.com/obras/serrat-a-la-carta",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-pfmqhz",
@@ -4025,7 +4257,7 @@
     "sourceUrl": "https://teatrina.com/obras/sexualizarte",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-16pmk9b",
@@ -4063,7 +4295,7 @@
     "sourceUrl": "https://teatrina.com/obras/stevie-wonders-songs-in-the-key-of-life-50-anos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-8ysxsw",
@@ -4101,7 +4333,7 @@
     "sourceUrl": "https://teatrina.com/obras/sundays-by-groove",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-gvimzm",
@@ -4139,7 +4371,7 @@
     "sourceUrl": "https://teatrina.com/obras/tributo-a-luis-miguel-funk-soul-y-boleros",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-rq3x2l",
@@ -4177,7 +4409,33 @@
     "sourceUrl": "https://teatrina.com/obras/valentina-brishantina-pablo-y-las-letras",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "entradasba-1a68gjk",
+    "title": "Visita Cementerio de la Recoleta",
+    "description": "",
+    "category": "Paseo",
+    "venue": "Cementerio de la Recoleta",
+    "address": "Junín 1760",
+    "barrio": "Recoleta",
+    "lat": -34.588138,
+    "lng": -58.392385,
+    "free": null,
+    "start": "2026-12-27",
+    "end": "2026-12-30",
+    "schedule": "dom 27/12, lun 28/12, mar 29/12 y mié 30/12, 09:00 h. Confirmá en Entradas BA.",
+    "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9",
+    "sourceName": "Entradas BA",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26",
+    "days": [
+      "2026-12-27",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9"
   },
   {
     "id": "bebop-club-x3nx8z",
@@ -4215,7 +4473,7 @@
     "sourceUrl": "https://teatrina.com/obras/black-monday-stand-up",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-19goqns",
@@ -4234,7 +4492,7 @@
     "sourceUrl": "https://teatrina.com/obras/chaplin-by-nevani-cine-mudo-con-musica-en-vivo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-cierre-de-ano-de-la-filtrada-gpcolj",
@@ -4253,7 +4511,7 @@
     "sourceUrl": "https://teatrina.com/obras/cierre-de-ano-de-la-filtrada",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-1ukx03",
@@ -4291,7 +4549,7 @@
     "sourceUrl": "https://teatrina.com/obras/happy-hour-jazz-en-vivo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "konex-1n2me1z",
@@ -4416,7 +4674,7 @@
     "sourceUrl": "https://teatrina.com/obras/lunes-de-jazz-angel-sucheras-trio",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-h2heqz",
@@ -4686,7 +4944,7 @@
     "sourceUrl": "https://teatrina.com/obras/ellas-por-ellas-ayelen-secches-y-lucy-patane",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-kbth0c",
@@ -4819,7 +5077,7 @@
     "sourceUrl": "https://teatrina.com/obras/musica-popular-de-brasil",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-4wnhzz",
@@ -4934,7 +5192,7 @@
     "sourceUrl": "https://teatrina.com/obras/say-no-more-30-aniversario",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-1fgycrs",
@@ -5010,7 +5268,7 @@
     "sourceUrl": "https://teatrina.com/obras/a-ciegas-gourmet-el-bar-de-don-martinez",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-1r7wvqx",
@@ -5143,7 +5401,7 @@
     "sourceUrl": "https://teatrina.com/obras/fiesta-back-to-the-80s-vs-90s",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-1wt2yyl",
@@ -5181,7 +5439,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-blues-label-en-biribiri",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-ckah6t",
@@ -5238,7 +5496,7 @@
     "sourceUrl": "https://teatrina.com/obras/los-charros",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1cbaxoh",
@@ -5257,7 +5515,7 @@
     "sourceUrl": "https://teatrina.com/obras/los-mostri",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-pioxi5",
@@ -5276,7 +5534,7 @@
     "sourceUrl": "https://teatrina.com/obras/mala-praxis-o-show-de-stand-up",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-1f63kfc",
@@ -5315,7 +5573,7 @@
     "sourceUrl": "https://teatrina.com/obras/mario-parmisano-astor-piazzolla",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-ptay77",
@@ -5410,7 +5668,7 @@
     "sourceUrl": "https://teatrina.com/obras/tobogan-andaluz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-40i7vn",
@@ -5448,7 +5706,7 @@
     "sourceUrl": "https://teatrina.com/obras/ano-nuevo-en-aljibe-tango",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-17foky6",
@@ -5467,7 +5725,7 @@
     "sourceUrl": "https://teatrina.com/obras/ano-nuevo-en-la-biblioteca-cafe",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-6qtbvf",
@@ -5543,7 +5801,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-circuito-espacio-escenico-abierto",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-1hn9aoy",
@@ -5581,7 +5839,7 @@
     "sourceUrl": "https://teatrina.com/obras/especial-ano-nuevo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-m3el7l",
@@ -5600,7 +5858,7 @@
     "sourceUrl": "https://teatrina.com/obras/especial-ano-nuevo-en-michelangelo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-milonga-de-la-ribera-1p4z9qc",
@@ -5676,7 +5934,7 @@
     "sourceUrl": "https://teatrina.com/obras/polenta",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-63ny23",
@@ -5944,7 +6202,7 @@
     "sourceUrl": "https://teatrina.com/obras/happy-new-year-2027-javier-bussola-open-to-close",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-bnah5",
@@ -5963,7 +6221,7 @@
     "sourceUrl": "https://teatrina.com/obras/jumanji-en-el-mundo-real",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-gpp0z1",
@@ -6134,7 +6392,7 @@
     "sourceUrl": "https://teatrina.com/obras/musica-de-charly-parker-o-con-miguel-marengo-jeronimo-carmona-y-jeronimo-quaglia",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "flashpass-musicplace-pres-the-first-dance-nye-post-brindis-olympo-sky-kntsuc",
@@ -6271,25 +6529,6 @@
     "fetchedAt": "2026-12-26"
   },
   {
-    "id": "hoymilonga-al-compas-del-corazon-o8osha",
-    "title": "Al Compás del Corazón",
-    "description": "Milonga para bailar tango en Sunderland Club.",
-    "category": "Música",
-    "venue": "Sunderland Club",
-    "address": "Lugones 3161",
-    "barrio": "Villa Urquiza",
-    "lat": -34.564929,
-    "lng": -58.484998,
-    "free": null,
-    "start": "2027-01-02",
-    "end": "2027-01-02",
-    "schedule": "sáb 02/01, 21:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/505967/Al-Compas-del-Corazon",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-26"
-  },
-  {
     "id": "teatrina-1vd2wwc",
     "title": "Américo Bellotto y su cuarteto",
     "description": "",
@@ -6306,7 +6545,7 @@
     "sourceUrl": "https://teatrina.com/obras/americo-bellotto-y-amigos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-atr-sabado-2-de-enero-1gcnafv",
@@ -6325,7 +6564,7 @@
     "sourceUrl": "https://teatrina.com/obras/atr-sabado-2-de-enero",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-wic2if",
@@ -6344,7 +6583,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-el-senor-de-los-anillos-teatro-margarita-xirgu",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "hoymilonga-el-abrazo-verdadero-vfdxef",
@@ -6401,7 +6640,7 @@
     "sourceUrl": "https://teatrina.com/obras/groove-metal-fest-con-horcas-against-y-mas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-18a1d74",
@@ -6420,7 +6659,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-902010-capitulo-2",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-185o87b",
@@ -6439,7 +6678,7 @@
     "sourceUrl": "https://teatrina.com/obras/leon-moliner-crown-prince-of-the-blues",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-53pkft",
@@ -6458,7 +6697,7 @@
     "sourceUrl": "https://teatrina.com/obras/mestiza-portena",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1hiux76",
@@ -6477,7 +6716,7 @@
     "sourceUrl": "https://teatrina.com/obras/miles-classics",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "flashpass-moscu-garden-open-air-1xa8d6n",
@@ -6516,7 +6755,7 @@
     "sourceUrl": "https://teatrina.com/obras/tributo-a-viejas-locas-e-intoxicados-bd79ac",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-under-club-igneum-18o2p8e",
@@ -6554,7 +6793,7 @@
     "sourceUrl": "https://teatrina.com/obras/encuentro-metalero-solidario-2027",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1t0jixc",
@@ -6573,7 +6812,7 @@
     "sourceUrl": "https://teatrina.com/obras/lucho-pellegrini-new-orleans-party-trasnoche",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-7y6y9g",
@@ -6592,7 +6831,7 @@
     "sourceUrl": "https://teatrina.com/obras/samurai-o-la-musica-de-djavan-o-mastrostefano-rodriguez-ciminelli-fares-rotunno",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-gy2a6h",
@@ -6611,7 +6850,7 @@
     "sourceUrl": "https://teatrina.com/obras/tabufest-puro-stand-up-sin-pausa",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1267thp",
@@ -6630,7 +6869,7 @@
     "sourceUrl": "https://teatrina.com/obras/the-music-of-thelonious-monk-sebastian-loiacono-y-sebastian-chames",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-chf2ve",
@@ -6649,7 +6888,7 @@
     "sourceUrl": "https://teatrina.com/obras/vertigo-stand-up",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-uc18rx",
@@ -6687,7 +6926,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-revuelo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-menos-lunes-stand-up-10g5hlz",
@@ -6706,7 +6945,7 @@
     "sourceUrl": "https://teatrina.com/obras/menos-lunes-stand-up",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-1950-chicago-blues-bebop-summer-blues-sessions-vol-hosted-by-6vhkc0",
@@ -6744,7 +6983,7 @@
     "sourceUrl": "https://teatrina.com/obras/lo-quiero-ya",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-tsbzek",
@@ -6763,7 +7002,7 @@
     "sourceUrl": "https://teatrina.com/obras/suavecita",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-y4rrqo",
@@ -6782,7 +7021,7 @@
     "sourceUrl": "https://teatrina.com/obras/wayne-krantz-o-con-martin-varela-y-tomy-sainz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1xm16vi",
@@ -6801,7 +7040,7 @@
     "sourceUrl": "https://teatrina.com/obras/duelo-criollo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1v6bzxp",
@@ -6820,7 +7059,7 @@
     "sourceUrl": "https://teatrina.com/obras/extremos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-sloo8b",
@@ -6839,7 +7078,7 @@
     "sourceUrl": "https://teatrina.com/obras/martin-nevin-trio",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-bhqm2c",
@@ -6858,7 +7097,7 @@
     "sourceUrl": "https://teatrina.com/obras/modelo-vivo-muerto-6282f0",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-3g4cxj",
@@ -6877,7 +7116,26 @@
     "sourceUrl": "https://teatrina.com/obras/rea-milonga",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-sonido-360-1fmnqk1",
+    "title": "Sonido 360",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Ciego - Palermo",
+    "address": "Jorge Luis Borges 1974",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-06",
+    "end": "2027-01-06",
+    "schedule": "Próxima función: mié 06/01. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/sonido-360",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-f4dzgi",
@@ -6915,7 +7173,7 @@
     "sourceUrl": "https://teatrina.com/obras/trastorno",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-zq974f",
@@ -6934,7 +7192,7 @@
     "sourceUrl": "https://teatrina.com/obras/carlos-michelini-quartet-plays-michael-brecker",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-2goto4",
@@ -6953,7 +7211,7 @@
     "sourceUrl": "https://teatrina.com/obras/cuestion-de-genero",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1mbg972",
@@ -6972,7 +7230,7 @@
     "sourceUrl": "https://teatrina.com/obras/dominic-miller-presenta-diana",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-150vbeh",
@@ -6991,7 +7249,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-funeral-de-los-objetos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-q5ej87",
@@ -7010,7 +7268,7 @@
     "sourceUrl": "https://teatrina.com/obras/for-all-we-know-the-music-of-donny-hathaway",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1sdki8l",
@@ -7029,7 +7287,7 @@
     "sourceUrl": "https://teatrina.com/obras/humano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-dju4w1",
@@ -7048,7 +7306,7 @@
     "sourceUrl": "https://teatrina.com/obras/las-gratitudes",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-c7owiu",
@@ -7067,7 +7325,7 @@
     "sourceUrl": "https://teatrina.com/obras/margarita-xirgu-una-actriz-entre-dos-continentes",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-16gozh8",
@@ -7086,7 +7344,7 @@
     "sourceUrl": "https://teatrina.com/obras/mingus-reversionado",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1b1h5bk",
@@ -7105,7 +7363,7 @@
     "sourceUrl": "https://teatrina.com/obras/miramar",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-18g24ee",
@@ -7124,7 +7382,7 @@
     "sourceUrl": "https://teatrina.com/obras/queen-del-chaco",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-ewngx2",
@@ -7143,7 +7401,7 @@
     "sourceUrl": "https://teatrina.com/obras/semillero-de-stand-up",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1kzmaqt",
@@ -7162,7 +7420,7 @@
     "sourceUrl": "https://teatrina.com/obras/un-poyo-rojo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-km8h1w",
@@ -7181,7 +7439,7 @@
     "sourceUrl": "https://teatrina.com/obras/after-apps",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1jm79m3",
@@ -7200,7 +7458,7 @@
     "sourceUrl": "https://teatrina.com/obras/alan-zimmerman-trio-musica-de-mccoy-tyner",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-5gjrlr",
@@ -7219,7 +7477,7 @@
     "sourceUrl": "https://teatrina.com/obras/apocalipsync",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-qgmpsl",
@@ -7238,7 +7496,7 @@
     "sourceUrl": "https://teatrina.com/obras/baraka",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-rvr61o",
@@ -7257,7 +7515,7 @@
     "sourceUrl": "https://teatrina.com/obras/bardo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-8ulu3o",
@@ -7276,7 +7534,7 @@
     "sourceUrl": "https://teatrina.com/obras/bloody-tango",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1xst4tt",
@@ -7295,7 +7553,7 @@
     "sourceUrl": "https://teatrina.com/obras/boca-de-lobo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-boccanera-de-elia-tango-1m9qy71",
@@ -7314,7 +7572,7 @@
     "sourceUrl": "https://teatrina.com/obras/boccanera-de-elia-tango",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1bh7oxy",
@@ -7333,7 +7591,7 @@
     "sourceUrl": "https://teatrina.com/obras/chet-baker-sings-ba-jazz-experience",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-8qx5r3",
@@ -7352,7 +7610,7 @@
     "sourceUrl": "https://teatrina.com/obras/coltrane-50s",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "konex-e7cr1y",
@@ -7409,7 +7667,7 @@
     "sourceUrl": "https://teatrina.com/obras/deborah-dixon-y-luciana-palacios-juntas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-1l1s011",
@@ -7447,7 +7705,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-loco-y-la-camisa",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-eh65qf",
@@ -7466,7 +7724,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-pulpo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-e3n3ok",
@@ -7485,7 +7743,26 @@
     "sourceUrl": "https://teatrina.com/obras/grupo-leo-cejas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-la-bumm-s4cvjy",
+    "title": "La Bumm",
+    "description": "",
+    "category": "Música",
+    "venue": "Gorriti Art Center",
+    "address": "Av. Juan Bautista Justo 1617",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-08",
+    "end": "2027-01-08",
+    "schedule": "Próxima función: vie 08/01. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/la-bumm",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-nrtsyf",
@@ -7504,7 +7781,7 @@
     "sourceUrl": "https://teatrina.com/obras/luis-salinas-be8cb4",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1t4iukw",
@@ -7523,7 +7800,7 @@
     "sourceUrl": "https://teatrina.com/obras/maliclub",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-u298qk",
@@ -7561,7 +7838,7 @@
     "sourceUrl": "https://teatrina.com/obras/manu-horazzi-papelera-de-reciclaje-851168",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-piano-bar-pedro-aguilar-en-niceto-bar-1qc5tfb",
@@ -7599,7 +7876,7 @@
     "sourceUrl": "https://teatrina.com/obras/querido-evan",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-1cm6f3t",
@@ -7637,7 +7914,7 @@
     "sourceUrl": "https://teatrina.com/obras/taburete-presenta-stand-up-night",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1uz9gp",
@@ -7656,7 +7933,7 @@
     "sourceUrl": "https://teatrina.com/obras/zambayonny-salvando-las-distancias",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-q87l9f",
@@ -7713,7 +7990,7 @@
     "sourceUrl": "https://teatrina.com/obras/atr-sabado-9-de-enero",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-i6aptr",
@@ -7732,7 +8009,26 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-de-musica-ligera",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-wnimg2",
+    "title": "Candlelight: Disney Canciones de Amor",
+    "description": "",
+    "category": "Teatro",
+    "venue": "Sala Alejandro Casona - Centro Asturiano de Buenos Aires",
+    "address": "Solís 485",
+    "barrio": "Monserrat",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "schedule": "Próxima función: sáb 09/01. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/candlelight-disney-canciones-de-amor",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-bvfmg7",
@@ -7751,7 +8047,7 @@
     "sourceUrl": "https://teatrina.com/obras/casi-presente-agustina-aguilar",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-club-69-9-ene-en-niceto-club-18-anos-t3ht5q",
@@ -7809,7 +8105,7 @@
     "sourceUrl": "https://teatrina.com/obras/dante-picca-sextet-new-album-release-jazz-series",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-dos-patronas-1lqtus2",
@@ -7828,7 +8124,7 @@
     "sourceUrl": "https://teatrina.com/obras/dos-patronas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-ever-green-canciones-para-siempre-1ot0th4",
@@ -7847,7 +8143,7 @@
     "sourceUrl": "https://teatrina.com/obras/ever-green-canciones-para-siempre",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1oqr8ui",
@@ -7866,7 +8162,7 @@
     "sourceUrl": "https://teatrina.com/obras/fenix-jazz-band-classics",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-h6ddbg",
@@ -7885,7 +8181,7 @@
     "sourceUrl": "https://teatrina.com/obras/habitacion-macbeth",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1ay5alz",
@@ -7904,7 +8200,7 @@
     "sourceUrl": "https://teatrina.com/obras/jose-maria-saluzzi-4teto",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-3i0xir",
@@ -7923,7 +8219,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-hereje",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-14m6wvm",
@@ -7942,7 +8238,7 @@
     "sourceUrl": "https://teatrina.com/obras/lago-porteno",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-yv1p4c",
@@ -7961,7 +8257,7 @@
     "sourceUrl": "https://teatrina.com/obras/lucas-lauriente",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-u12zza",
@@ -7980,7 +8276,26 @@
     "sourceUrl": "https://teatrina.com/obras/marisco-sabev-vazquez-von-schultz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-mi-amiga-la-oscuridad-6jmnly",
+    "title": "Mi amiga la oscuridad",
+    "description": "",
+    "category": "Teatro",
+    "venue": "Teatro Ciego - Palermo",
+    "address": "Jorge Luis Borges 1974",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "schedule": "Próxima función: sáb 09/01. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/mi-amiga-la-oscuridad",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-py9yrt",
@@ -7999,7 +8314,7 @@
     "sourceUrl": "https://teatrina.com/obras/rita-cortese-2f0d16",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "allaccess-192ulnb",
@@ -8038,7 +8353,7 @@
     "sourceUrl": "https://teatrina.com/obras/tardes-de-opera",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-versus-los-redondos-y-la-renga-1vxefn7",
@@ -8057,7 +8372,7 @@
     "sourceUrl": "https://teatrina.com/obras/versus-los-redondos-y-la-renga",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-y2k-indie-rock-alternativo-en-niceto-bar-9d5nxq",
@@ -8095,7 +8410,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-show-de-cachito-y-el-toto",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-6k3lir",
@@ -8114,7 +8429,7 @@
     "sourceUrl": "https://teatrina.com/obras/juan-salinas-sunday-funday",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-pnn32j",
@@ -8133,7 +8448,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-rosada-verano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1t31es2",
@@ -8152,7 +8467,7 @@
     "sourceUrl": "https://teatrina.com/obras/swingin-sessions-nyc-ft-jacob-artved",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1ebm9af",
@@ -8171,7 +8486,7 @@
     "sourceUrl": "https://teatrina.com/obras/the-jazz-room-tributo-a-frank-sinatra-y-louis-armstrong",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1sy2ip",
@@ -8190,7 +8505,7 @@
     "sourceUrl": "https://teatrina.com/obras/instrucciones-para-ensenarle-a-volar-a-mi-elefante-rosa",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1ezid4z",
@@ -8209,7 +8524,7 @@
     "sourceUrl": "https://teatrina.com/obras/jansenson-en-recovecos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1t007pl",
@@ -8228,7 +8543,7 @@
     "sourceUrl": "https://teatrina.com/obras/ambiente",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1k2mmed",
@@ -8247,7 +8562,7 @@
     "sourceUrl": "https://teatrina.com/obras/incidente-en-vichy",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-1yqcjf7",
@@ -8304,7 +8619,7 @@
     "sourceUrl": "https://teatrina.com/obras/avatar",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-boom-boom-kid-13-ene-en-niceto-club-89pygi",
@@ -8342,7 +8657,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-mercado-de-todo-amor-julieta-diaz-y-gloria-carra",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-federico-mizrahi-quinteto-1ullny7",
@@ -8361,7 +8676,7 @@
     "sourceUrl": "https://teatrina.com/obras/federico-mizrahi-quinteto",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-10d8y1t",
@@ -8380,7 +8695,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-marshall-milonga-queer-edicion-especial",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-fvvyoc",
@@ -8399,7 +8714,7 @@
     "sourceUrl": "https://teatrina.com/obras/mercedes-morano-a-chance-on-love-new-album-release-jazz-series",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-8zimct",
@@ -8418,7 +8733,7 @@
     "sourceUrl": "https://teatrina.com/obras/nicolas-agullo-quintet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-j19i83",
@@ -8456,7 +8771,7 @@
     "sourceUrl": "https://teatrina.com/obras/dame-tu-mano-2027-shaila-da-skate-asphix",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-1pieohg",
@@ -8514,7 +8829,7 @@
     "sourceUrl": "https://teatrina.com/obras/impro-al-2020",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "konex-karaoke-ricotero-zm7jgn",
@@ -8552,7 +8867,7 @@
     "sourceUrl": "https://teatrina.com/obras/lula-bertoldi-presenta-cancionero",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-5sqvtd",
@@ -8591,7 +8906,7 @@
     "sourceUrl": "https://teatrina.com/obras/nico-de-tracy-probando-material-con-amigos-en-taburete-comedia",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-xja7oz",
@@ -8610,7 +8925,7 @@
     "sourceUrl": "https://teatrina.com/obras/picca-carmona-quaglia",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1fvxc9e",
@@ -8629,7 +8944,7 @@
     "sourceUrl": "https://teatrina.com/obras/sol-liebeskind-y-federico-diaz-boleros-filin",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-w06zyq",
@@ -8648,7 +8963,7 @@
     "sourceUrl": "https://teatrina.com/obras/alan-madanes",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "linda-astor-piazzolla-eterno-tkbyev",
@@ -8682,25 +8997,6 @@
     "fetchedAt": "2026-12-26"
   },
   {
-    "id": "teatrina-wnimg2",
-    "title": "Candlelight: Disney Canciones de Amor",
-    "description": "",
-    "category": "Teatro",
-    "venue": "Sala Alejandro Casona - Centro Asturiano de Buenos Aires",
-    "address": "Solís 485",
-    "barrio": "Monserrat",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2027-01-15",
-    "end": "2027-01-15",
-    "schedule": "Próxima función: vie 15/01. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/candlelight-disney-canciones-de-amor",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
-  },
-  {
     "id": "teatrina-51c9t4",
     "title": "El estado de la unión",
     "description": "",
@@ -8717,7 +9013,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-estado-de-la-union",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-uz1f9j",
@@ -8736,7 +9032,7 @@
     "sourceUrl": "https://teatrina.com/obras/espejitos-de-colores",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-1eastse",
@@ -8775,7 +9071,7 @@
     "sourceUrl": "https://teatrina.com/obras/fernando-y-uma-kabusacki",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-timba4",
@@ -8814,7 +9110,7 @@
     "sourceUrl": "https://teatrina.com/obras/john-hebert-quartet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-14mjuoc",
@@ -8833,7 +9129,7 @@
     "sourceUrl": "https://teatrina.com/obras/jorge-fandermole-presenta-tiempo-y-lugar",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-11w5y00",
@@ -8871,7 +9167,7 @@
     "sourceUrl": "https://teatrina.com/obras/pablo-malaurie-el-hipnotizador-romantico-katya-ninja",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1rau94h",
@@ -8890,7 +9186,7 @@
     "sourceUrl": "https://teatrina.com/obras/pavlovsky-x-pavlovsky",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-por-el-placer-de-volver-a-verla-rv4834",
@@ -8909,7 +9205,7 @@
     "sourceUrl": "https://teatrina.com/obras/por-el-placer-de-volver-a-verla",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-18xs3ac",
@@ -8928,7 +9224,7 @@
     "sourceUrl": "https://teatrina.com/obras/rush-fifty-something",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-55vu23",
@@ -8947,7 +9243,7 @@
     "sourceUrl": "https://teatrina.com/obras/sinatra-y-jobim",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-1hjhk0j",
@@ -9024,7 +9320,7 @@
     "sourceUrl": "https://teatrina.com/obras/anita-donndorff-quartet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-atr-sabado-16-de-enero-4n4etm",
@@ -9043,7 +9339,7 @@
     "sourceUrl": "https://teatrina.com/obras/atr-sabado-16-de-enero",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1yzh8ow",
@@ -9062,7 +9358,7 @@
     "sourceUrl": "https://teatrina.com/obras/cabezones-en-uniclub",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-club-69-16-ene-en-niceto-club-18-anos-z3m5ja",
@@ -9100,7 +9396,7 @@
     "sourceUrl": "https://teatrina.com/obras/corey-harris-un-viaje-a-las-raices-del-blues",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "allaccess-kstrdq",
@@ -9139,7 +9435,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-natty-combo-instrumental",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-fiesta-clandestina-con-eterna-inocencia-loquero-massacre-gdyobu",
@@ -9158,7 +9454,7 @@
     "sourceUrl": "https://teatrina.com/obras/fiesta-clandestina-con-eterna-inocencia-loquero-massacre",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "allaccess-1bogvzs",
@@ -9197,7 +9493,7 @@
     "sourceUrl": "https://teatrina.com/obras/fiesta-reset",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-gi5pdn",
@@ -9216,7 +9512,7 @@
     "sourceUrl": "https://teatrina.com/obras/fiesta-ricotera-xxl-100por-ciento-redondo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1ly2hoi",
@@ -9235,7 +9531,7 @@
     "sourceUrl": "https://teatrina.com/obras/flotante",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1yc847s",
@@ -9254,7 +9550,7 @@
     "sourceUrl": "https://teatrina.com/obras/hard-bop-6tet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1ui7cle",
@@ -9273,7 +9569,7 @@
     "sourceUrl": "https://teatrina.com/obras/inflechable",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-16dhfpc",
@@ -9292,7 +9588,7 @@
     "sourceUrl": "https://teatrina.com/obras/jugando-a-los-discos-presenta-coolkid-b2b-lukas-y-all-night-long",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-junta-gratis-4k4fe4",
@@ -9311,7 +9607,7 @@
     "sourceUrl": "https://teatrina.com/obras/junta-gratis",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1ctxzus",
@@ -9330,7 +9626,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-10-de-c4-todos-por-venezuela",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-7elvjo",
@@ -9349,7 +9645,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-verdad-de-los-mentirosos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-1kpltf4",
@@ -9407,7 +9703,7 @@
     "sourceUrl": "https://teatrina.com/obras/ruben-goldin-y-adrian-abonizio",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-1lq6kec",
@@ -9445,7 +9741,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-homenaje-a-charly-60ba29",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-p7aan0",
@@ -9464,7 +9760,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-coldplay-cb16d3",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-hyxh8",
@@ -9503,7 +9799,7 @@
     "sourceUrl": "https://teatrina.com/obras/edgar-allan-poe-speakeasy-buenos-aires",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "konex-f3gqn4",
@@ -9579,7 +9875,7 @@
     "sourceUrl": "https://teatrina.com/obras/pundonor",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-yxpu61",
@@ -9618,7 +9914,7 @@
     "sourceUrl": "https://teatrina.com/obras/the-jazz-room-un-viaje-al-corazon-de-cuba",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-5m7dst",
@@ -9637,7 +9933,7 @@
     "sourceUrl": "https://teatrina.com/obras/canning-y-corrientes",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-xk4032",
@@ -9656,7 +9952,7 @@
     "sourceUrl": "https://teatrina.com/obras/manu-sija-trio-o-con-guido-martinez-y-jeronimo-quaglia",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-qjmm1b",
@@ -9694,7 +9990,7 @@
     "sourceUrl": "https://teatrina.com/obras/santiago-garcia-presenta-psicosis",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-the-blues-story-from-40-s-to-80-s-bebop-summer-blues-rx8d90",
@@ -9732,7 +10028,7 @@
     "sourceUrl": "https://teatrina.com/obras/amaru",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-rl9g7g",
@@ -9751,7 +10047,7 @@
     "sourceUrl": "https://teatrina.com/obras/jazz-meets-soul",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-eh968j",
@@ -9789,7 +10085,7 @@
     "sourceUrl": "https://teatrina.com/obras/new-orleans-jazz-party",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-vta2yn",
@@ -9847,7 +10143,7 @@
     "sourceUrl": "https://teatrina.com/obras/walter-colonna-vuelve-el-rock",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-f80am2",
@@ -9866,7 +10162,7 @@
     "sourceUrl": "https://teatrina.com/obras/an-espil-y-secches-presentan-vida-y-confesiones-de-invierno",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-tq0xth",
@@ -9885,7 +10181,7 @@
     "sourceUrl": "https://teatrina.com/obras/blaze-bayley-iron-maiden-anniversary",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-k9ow7o",
@@ -9904,7 +10200,7 @@
     "sourceUrl": "https://teatrina.com/obras/chapeaux-en-vivo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-dk210y",
@@ -9923,7 +10219,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-hombre-inesperado-21ddf0",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "ct-12y1eqm",
@@ -9983,7 +10279,7 @@
     "sourceUrl": "https://teatrina.com/obras/simona-la-musica-de-simon-diaz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1abhl17",
@@ -10002,7 +10298,7 @@
     "sourceUrl": "https://teatrina.com/obras/the-kind-of-blue-project",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-huv1aa",
@@ -10021,7 +10317,7 @@
     "sourceUrl": "https://teatrina.com/obras/cabaret-porteno",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1ssnw6w",
@@ -10040,7 +10336,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-las-cuatro-estaciones-de-vivaldi",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-p0c7g2",
@@ -10059,7 +10355,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-queen-vs-abba",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-f121fo",
@@ -10078,7 +10374,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-metallica",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-zed006",
@@ -10156,7 +10452,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-jefe-del-jefe-44b911",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-16c406",
@@ -10175,7 +10471,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-peso-de-mi-apellido",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "linda-esperando-a-godot-1tp24zv",
@@ -10220,7 +10516,7 @@
     "sourceUrl": "https://teatrina.com/obras/ezequiel-valdez-cuarteto-y-hugo-fattoruso",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-1ewihp8",
@@ -10259,7 +10555,7 @@
     "sourceUrl": "https://teatrina.com/obras/funky-torinos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-gonzalo-rodolico-improvisa-con-ytsdn",
@@ -10278,7 +10574,7 @@
     "sourceUrl": "https://teatrina.com/obras/gonzalo-rodolico-improvisa-con",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-ri13xh",
@@ -10297,7 +10593,26 @@
     "sourceUrl": "https://teatrina.com/obras/jairo-en-la-trastienda",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-la-marshall-milonga-queer-1r7udrc",
+    "title": "La Marshall: Milonga Queer",
+    "description": "",
+    "category": "Teatro",
+    "venue": "Centro Cultural Macedonia",
+    "address": "Sarmiento 3632",
+    "barrio": "Almagro",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-22",
+    "end": "2027-01-22",
+    "schedule": "Próxima función: vie 22/01. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/la-marshall-milonga-queer",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "allaccess-pyidgb",
@@ -10336,7 +10651,7 @@
     "sourceUrl": "https://teatrina.com/obras/portena-jazz-band-60-anos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-sei9nr",
@@ -10355,7 +10670,7 @@
     "sourceUrl": "https://teatrina.com/obras/sinatra-swings",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-149fed4",
@@ -10374,7 +10689,7 @@
     "sourceUrl": "https://teatrina.com/obras/teresa-parodi-hasta-que-amanezca",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-188j7ho",
@@ -10393,7 +10708,7 @@
     "sourceUrl": "https://teatrina.com/obras/the-bird-the-music-of-charlie-parker",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-waterloo-una-gran-fiesta-sobre-la-estupidez-de-enamorarse-11zlwtn",
@@ -10412,7 +10727,7 @@
     "sourceUrl": "https://teatrina.com/obras/waterloo-una-gran-fiesta-sobre-la-estupidez-de-enamorarse",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-ql03bq",
@@ -10469,7 +10784,7 @@
     "sourceUrl": "https://teatrina.com/obras/ardit-borda",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "pl-4mrbpo",
@@ -10511,7 +10826,7 @@
     "sourceUrl": "https://teatrina.com/obras/atr-sabado-23-de-enero",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1c3y7cc",
@@ -10530,7 +10845,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-phil-collins",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-e36bod",
@@ -10549,7 +10864,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-taylor-swift",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1no3uhj",
@@ -10568,7 +10883,7 @@
     "sourceUrl": "https://teatrina.com/obras/cielo-razzo-de-verano-en-la-trastienda",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-club-69-23-ene-en-niceto-club-18-anos-1gen4z2",
@@ -10648,7 +10963,7 @@
     "sourceUrl": "https://teatrina.com/obras/guido-baucia-quartet-jazz-on-tenor",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "pl-16fa8oj",
@@ -10690,7 +11005,7 @@
     "sourceUrl": "https://teatrina.com/obras/homenaje-al-buena-vista-social-club-y-la-musica-cubana-o-habana-tropic-all-star",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-houston-y-los-problemas-en-biri-biri-qr8pji",
@@ -10709,7 +11024,7 @@
     "sourceUrl": "https://teatrina.com/obras/houston-y-los-problemas-en-biri-biri",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-jg9mxx",
@@ -10728,7 +11043,7 @@
     "sourceUrl": "https://teatrina.com/obras/juli-giuliani-en-argentina",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "pl-1q6kxph",
@@ -10925,7 +11240,7 @@
     "sourceUrl": "https://teatrina.com/obras/richard-coleman",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-na00jg",
@@ -11052,7 +11367,7 @@
     "sourceUrl": "https://teatrina.com/obras/zimmerman-montauti-brandan-el-arte-del-trio-en-el-jazz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1fkx50k",
@@ -11071,7 +11386,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-abba",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1ia4u4x",
@@ -11090,7 +11405,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-joan-manuel-serrat",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-1j8fgth",
@@ -11128,7 +11443,7 @@
     "sourceUrl": "https://teatrina.com/obras/crooners-sinatra-nat-king-cole-dean-martin-y-tony-bennett",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-1dmpn6b",
@@ -11167,7 +11482,7 @@
     "sourceUrl": "https://teatrina.com/obras/maza-jacinto-piazzolla-nuevas-musicas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-450wus",
@@ -11186,7 +11501,7 @@
     "sourceUrl": "https://teatrina.com/obras/freya-skye-stars-aligne-tour",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-blues-trip-texas-memphis-chicago-la-bebop-summer-blues-v49xz7",
@@ -11224,7 +11539,7 @@
     "sourceUrl": "https://teatrina.com/obras/tom-jobim-100-anos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-17awmhz",
@@ -11243,7 +11558,7 @@
     "sourceUrl": "https://teatrina.com/obras/amy-y-elvis-night-by-marilia-camposs",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-1fwomsl",
@@ -11340,7 +11655,7 @@
     "sourceUrl": "https://teatrina.com/obras/maria-daniela-y-su-sonido-lasser",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-g47cj",
@@ -11359,7 +11674,7 @@
     "sourceUrl": "https://teatrina.com/obras/nina-burt-y-george-los-clasicos-de-burt-bacharach-y-george-gershwin",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-7wmg2l",
@@ -11378,7 +11693,7 @@
     "sourceUrl": "https://teatrina.com/obras/somos-gomias",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-tl8u15",
@@ -11397,7 +11712,7 @@
     "sourceUrl": "https://teatrina.com/obras/soy-isha-una-historia-muchas-voces",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-fwplpv",
@@ -11436,7 +11751,7 @@
     "sourceUrl": "https://teatrina.com/obras/the-music-of-joni-mitchell-by-mumi-pearson-quintet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "konex-a2346y",
@@ -11493,7 +11808,7 @@
     "sourceUrl": "https://teatrina.com/obras/birmajer-se-hace-cuento",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-crln5r",
@@ -11512,7 +11827,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-juan-luis-guerra-teatro-margarita-xirgu",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1cnd7v8",
@@ -11531,7 +11846,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-linkin-park-teatro-margarita-xirgu",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-1p79epx",
@@ -11589,7 +11904,7 @@
     "sourceUrl": "https://teatrina.com/obras/improvisaciones-minimas-buenos-aires",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-julian-hernandez-tu-cuerpo-no-miente-escuchalo-18db36n",
@@ -11608,7 +11923,7 @@
     "sourceUrl": "https://teatrina.com/obras/julian-hernandez-tu-cuerpo-no-miente-escuchalo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-1929gsd",
@@ -11646,7 +11961,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-fundacion-de-funk-golden-grooves",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "linda-noche-de-cupulas-presenta-get-back-elpwmy",
@@ -11689,7 +12004,7 @@
     "sourceUrl": "https://teatrina.com/obras/pepi-taveira-swingante",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-169ayiq",
@@ -11708,7 +12023,7 @@
     "sourceUrl": "https://teatrina.com/obras/pipa-en-palermo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-4qxdml",
@@ -11727,7 +12042,7 @@
     "sourceUrl": "https://teatrina.com/obras/tatiana-caraccia-trio",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1lfvtjz",
@@ -11746,7 +12061,7 @@
     "sourceUrl": "https://teatrina.com/obras/the-sound-of-sarah-vaughan-o-dalila-galeano-jazz-quintet-o-martinez-carpena-avaca-perez",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-zr99y7",
@@ -11765,7 +12080,7 @@
     "sourceUrl": "https://teatrina.com/obras/adrian-lacroix-nomad",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "konex-16owydp",
@@ -11803,7 +12118,7 @@
     "sourceUrl": "https://teatrina.com/obras/atr-sabado-30-de-enero",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-2ku9ti",
@@ -11822,7 +12137,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-pink-floyd",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-club-69-30-ene-en-niceto-club-18-anos-1yr0txm",
@@ -11860,7 +12175,7 @@
     "sourceUrl": "https://teatrina.com/obras/estacion-sur-set-extendido",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-90yupz",
@@ -11898,7 +12213,7 @@
     "sourceUrl": "https://teatrina.com/obras/hambre",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-12tpbt2",
@@ -11937,7 +12252,7 @@
     "sourceUrl": "https://teatrina.com/obras/joe-fernandez-stand-up-astrologico",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1ifj5gk",
@@ -11956,7 +12271,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-venganza-sera-terrible",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-194kmn4",
@@ -11975,7 +12290,7 @@
     "sourceUrl": "https://teatrina.com/obras/nat-king-cole-greatest-hits",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-sur-polara-en-biri-biri-isktbd",
@@ -11994,7 +12309,7 @@
     "sourceUrl": "https://teatrina.com/obras/sur-polara-en-biri-biri",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-hp59fg",
@@ -12013,7 +12328,7 @@
     "sourceUrl": "https://teatrina.com/obras/thelonious-club-quintet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-lkd61f",
@@ -12032,7 +12347,7 @@
     "sourceUrl": "https://teatrina.com/obras/tropical",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-s5qpso",
@@ -12070,7 +12385,7 @@
     "sourceUrl": "https://teatrina.com/obras/bonilla-dice-cosas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-6x3uho",
@@ -12089,7 +12404,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-clasicos-del-rock-centro-asturiano-de-buenos-aires-sede-social",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-18a3896",
@@ -12108,7 +12423,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-coldplay-y-imagine-dragons",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-7p92v0",
@@ -12146,7 +12461,7 @@
     "sourceUrl": "https://teatrina.com/obras/oscar-peterson-tribute",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-gkzdth",
@@ -12165,7 +12480,7 @@
     "sourceUrl": "https://teatrina.com/obras/the-jury-experience-el-asesinato-del-millon-de-dolares",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-bebop-big-band-lunes-de-febrero-6q8gr7",
@@ -12184,7 +12499,7 @@
     "sourceUrl": "https://teatrina.com/obras/bebop-big-band-o-lunes-de-febrero",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-7gyale",
@@ -12203,7 +12518,7 @@
     "sourceUrl": "https://teatrina.com/obras/dario-jalfin-el-dr-musica-canciones-por-dentro-o-cada-martes-un-show-distinto-o-veni-a-elegir-tus-favoritas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "ct-i9pjv9",
@@ -12242,7 +12557,7 @@
     "sourceUrl": "https://teatrina.com/obras/bernard-sellam-o-el-mas-grande-referente-del-blues-frances-o-junto-a-federico-verteramo-y-blues-crew",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "konex-1k5aexx",
@@ -12300,7 +12615,26 @@
     "sourceUrl": "https://teatrina.com/obras/kat-riggins-o-women-in-blues",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
+  },
+  {
+    "id": "teatrina-alambre-pellican-amigos-unico-show-u6alph",
+    "title": "Alambre / Pellican & Amigos: único show",
+    "description": "",
+    "category": "Música",
+    "venue": "La Fábrica en Vivo",
+    "address": "Fitz Roy 1245",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-02-05",
+    "end": "2027-02-05",
+    "schedule": "Próxima función: vie 05/02. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/alambre-pellican-y-amigos-unico-show",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-rk0wcd",
@@ -12319,7 +12653,7 @@
     "sourceUrl": "https://teatrina.com/obras/jack-johnson-surfilmusic-tour",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-51bwx8",
@@ -12358,7 +12692,7 @@
     "sourceUrl": "https://teatrina.com/obras/sofia-viola-y-mel-muniz-en-el-tasso",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-r32aqd",
@@ -12377,7 +12711,7 @@
     "sourceUrl": "https://teatrina.com/obras/brotherhood",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1x63mdb",
@@ -12396,7 +12730,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-camilo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-12eaixf",
@@ -12415,7 +12749,7 @@
     "sourceUrl": "https://teatrina.com/obras/dmitry-spirin-tarakany-35-anos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-rita-cortese-en-cafe-berlin-1d22oog",
@@ -12512,7 +12846,7 @@
     "sourceUrl": "https://teatrina.com/obras/rave3000-pres-240kmh-en-buenos-aires",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-u95b6q",
@@ -12531,7 +12865,7 @@
     "sourceUrl": "https://teatrina.com/obras/galneryus-the-cry-echoes-through-the-sky",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-114rn0p",
@@ -12615,7 +12949,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tribute-to-andres-calamaro",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1iu67za",
@@ -12634,7 +12968,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-danny-ocean",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "konex-155iymi",
@@ -12710,7 +13044,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-especial-de-san-valentin-teatro-margarita-xirgu",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "konex-la-re-fiesta-1wuel01",
@@ -12748,7 +13082,7 @@
     "sourceUrl": "https://teatrina.com/obras/lo-mejor-de-la-mississippi",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1ynh66y",
@@ -12767,7 +13101,7 @@
     "sourceUrl": "https://teatrina.com/obras/lo-posible",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-rfgjzf",
@@ -12786,7 +13120,7 @@
     "sourceUrl": "https://teatrina.com/obras/pitbull-im-back",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "bebop-club-1id5tud",
@@ -12824,7 +13158,7 @@
     "sourceUrl": "https://teatrina.com/obras/biohazard",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-6nea59",
@@ -12843,7 +13177,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-romance-clasico",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-11tvnl2",
@@ -12881,7 +13215,7 @@
     "sourceUrl": "https://teatrina.com/obras/donavon-y-hendrix-frankenreiter",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-hwnx5o",
@@ -12900,7 +13234,7 @@
     "sourceUrl": "https://teatrina.com/obras/reik-tour-2027",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1im2qba",
@@ -12919,7 +13253,7 @@
     "sourceUrl": "https://teatrina.com/obras/the-jazz-room-un-viaje-al-corazon-de-nueva-orleans",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-nqr5vw",
@@ -12938,7 +13272,7 @@
     "sourceUrl": "https://teatrina.com/obras/the-jury-experience-muerte-por-ia",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-13w7tiy",
@@ -12957,7 +13291,7 @@
     "sourceUrl": "https://teatrina.com/obras/laura-pausini-yo-canto-world-tour-2027",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-50vtw5",
@@ -13059,7 +13393,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-lo-mejor-de-hans-zimmer",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "allaccess-fge7as",
@@ -13118,7 +13452,7 @@
     "sourceUrl": "https://teatrina.com/obras/maluma-loco-x-volver-world-tour-2027",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-1oli9d5",
@@ -13156,7 +13490,7 @@
     "sourceUrl": "https://teatrina.com/obras/violeta-hodar-lultima-scena",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-skz2ed",
@@ -13213,7 +13547,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-adele",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-1sqcf76",
@@ -13252,7 +13586,7 @@
     "sourceUrl": "https://teatrina.com/obras/deny",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "entradasba-6lkg0",
@@ -13350,7 +13684,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-himnos-del-rock-de-los-80",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "konex-los-perez-garcia-va2pp9",
@@ -13388,7 +13722,7 @@
     "sourceUrl": "https://teatrina.com/obras/brooklyn-gospel-experience-by-russell-kranes-o-desde-nyc",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "allaccess-gs4dny",
@@ -13427,7 +13761,7 @@
     "sourceUrl": "https://teatrina.com/obras/richard-coleman-o-con-bodie-o-el-clasico-de-febrero",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-1d9yxqj",
@@ -13485,7 +13819,7 @@
     "sourceUrl": "https://teatrina.com/obras/lp-all-is-not-lost-2027",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-lgwrst",
@@ -13523,7 +13857,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-mozart-vs-beethoven-teatro-margarita-xirgu",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-oslbx7",
@@ -13581,7 +13915,7 @@
     "sourceUrl": "https://teatrina.com/obras/noche-del-recuerdo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "allaccess-22h7r1",
@@ -13620,7 +13954,7 @@
     "sourceUrl": "https://teatrina.com/obras/an-idiots-guide-to-wine-comedia-entre-copas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1il3wsg",
@@ -13639,7 +13973,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-clasicos-de-tango",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-lz9nwr",
@@ -13658,7 +13992,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-las-mejores-obras-clasicas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "konex-17w79e2",
@@ -13696,7 +14030,7 @@
     "sourceUrl": "https://teatrina.com/obras/the-jury-experience-el-robo-de-los-20-millones-de-dolares",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-1j74zwa",
@@ -13754,7 +14088,7 @@
     "sourceUrl": "https://teatrina.com/obras/cannons-everything-glows",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-adbvqv",
@@ -13773,7 +14107,7 @@
     "sourceUrl": "https://teatrina.com/obras/ludovico-einaudi-solo-piano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "allaccess-u3232r",
@@ -13851,7 +14185,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-peaky-blinders",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "linda-frida-naturaleza-viva-15vd1pp",
@@ -13910,7 +14244,7 @@
     "sourceUrl": "https://teatrina.com/obras/david-cross-band-larks-tongues-plus",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-jfeonh",
@@ -13929,7 +14263,7 @@
     "sourceUrl": "https://teatrina.com/obras/fonseca-antes-que-el-tiempo-se-vaya-tour",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-bowafd",
@@ -13948,7 +14282,7 @@
     "sourceUrl": "https://teatrina.com/obras/palabras-encadenadas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-p768v7",
@@ -13987,7 +14321,7 @@
     "sourceUrl": "https://teatrina.com/obras/los-hijos-de-los-barrios",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "allaccess-pzg91m",
@@ -14105,7 +14439,7 @@
     "sourceUrl": "https://teatrina.com/obras/valeria-lynch-valeria-mundial",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-candlelight-tributo-a-joan-manuel-serrat-153epxx",
@@ -14124,7 +14458,7 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-joan-manuel-serrat-teatro-margarita-xirgu",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1txgcx6",
@@ -14143,7 +14477,7 @@
     "sourceUrl": "https://teatrina.com/obras/el-kanka-gira-la-calma",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "entradasba-19nf57i",
@@ -14186,7 +14520,7 @@
     "sourceUrl": "https://teatrina.com/obras/john-garcia-la-voz-de-kyuss",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-11p78nr",
@@ -14205,7 +14539,7 @@
     "sourceUrl": "https://teatrina.com/obras/love-the-90s",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-1xvjsof",
@@ -14263,7 +14597,7 @@
     "sourceUrl": "https://teatrina.com/obras/ian-lucas-mi-cumpleanos-nuestro-festejo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "livepass-mas-musica-en-cafe-berlin-o2cv98",
@@ -14342,7 +14676,7 @@
     "sourceUrl": "https://teatrina.com/obras/haash-no-hablen-de-amor",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-seu44f",
@@ -14361,7 +14695,7 @@
     "sourceUrl": "https://teatrina.com/obras/pedro-capo-fulanito-tour",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-egi95b",
@@ -14380,7 +14714,7 @@
     "sourceUrl": "https://teatrina.com/obras/jerry-rivera",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "teatrina-1ff837",
@@ -14399,7 +14733,7 @@
     "sourceUrl": "https://teatrina.com/obras/la-oreja-de-van-gogh-tantas-cosas-que-contar",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "allaccess-9p9yye",
@@ -14497,7 +14831,7 @@
     "sourceUrl": "https://teatrina.com/obras/alexis-y-fido",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "venti-dax-j-milena-adamis-shdw-1fthlwm",
@@ -14555,7 +14889,7 @@
     "sourceUrl": "https://teatrina.com/obras/os-paralamas-do-sucesso-y-nonpalidece",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "allaccess-u2-the-greatest-show-on-earth-world-tour-te3eo0",
@@ -14600,6 +14934,6 @@
     "sourceUrl": "https://teatrina.com/obras/ricardo-montaner-el-ultimo-regreso-una-vuelta-mas-para-que-seas-feliz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-26"
   }
 ]
