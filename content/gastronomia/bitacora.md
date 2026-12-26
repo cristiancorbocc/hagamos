@@ -3,6 +3,15 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-26 — curador gastronómico (corrida diaria)
+
+- **Sumados (0):** ninguno. Gardiner (Núñez, restaurante, Restaurante Icónico) quedó listo en fuentes pero sin coordenada: Nominatim y Overpass no ubican Av. Rafael Obligado 6311 (devuelve Villa Adelina) ni el local, y no se inventa. Kobito (Michelin 2026) sigue sin dirección ni segunda fuente (iProfesional del 28/07/2026 solo lo nombra).
+- **Fuentes abiertas hoy (Gardiner):** ficha de Turismo BA (Av. Rafael Obligado 6311), categoría Restaurantes Icónicos de Turismo BA (pág. 2) y gardiner.com.ar ("más de 30 años", abierto).
+- **Re-verificados (3):** La Cabrera (Palermo; Time Out 07/10/2026 y Vidriera 05/2026, Cabrera 5127/5099), El Obrero (La Boca; Canal26 12/10/2026 y Cronista 2023, Caffarena 64; se recuperó tras la pandemia) y El Imparcial (Monserrat; ficha de Turismo BA y Canal26 28/08/2026, Hipólito Yrigoyen 1201): `verified` 2026-12-26.
+- **Salió:** nadie.
+- **Fuentes que fallaron:** fichas de Turismo BA de La Cabrera y El Obrero dan 404 (no están en ese sitio); Nominatim sin resultado para Gardiner.
+- **Candidatos para mañana (20):** Gardiner (solo falta la coordenada), Kobito y los seis recomendados Michelin de Palermo (falta segunda fuente); para Sur y Oeste: Di Berni, La Miralla, El Parrillón de Versalles, Los Martínez.
+
 ## 2026-12-25 — curador gastronómico (corrida diaria)
 
 - **Sumados (4):** José El Carnicero (Palermo, parrilla, Recomendado Guía Michelin 2026; Thames 2316), Osaka (Colegiales, restaurante de cocina peruano-japonesa, Recomendado Guía Michelin 2026; Concepción Arenal 2913), El Gato Negro (San Nicolás, café, abierto desde 1927; Corrientes 1669) y Los Maestros (Recoleta, pizzería, desde 1941, emblemática 2026; Uriburu 1305). Quedó corta: ninguna zona Sur ni Oeste llegó a dos fuentes con antigüedad confirmada. Fotos de referencia (`photo: false`). Total: 854 lugares.

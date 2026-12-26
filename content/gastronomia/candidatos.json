@@ -135,7 +135,7 @@
         "https://turismo.buenosaires.gob.ar/es/gastronomico/gardiner",
         "https://www.gardiner.com.ar"
       ],
-      "falta": "14/12: Turismo BA lo lista como Icónico (categoría, pág. 2) y restaurantesdebuenosaires.ar coincide en Av. Costanera Rafael Obligado 6311; gardiner.com.ar pide verificación anti-robot. Falta: el barrio por OSM (Nominatim no ubica el número ni 'Gardiner'; Tripadvisor dice Palermo, otras fuentes Núñez) y foto de referencia."
+      "falta": "14/12: Turismo BA lo lista como Icónico (categoría, pág. 2) y restaurantesdebuenosaires.ar coincide en Av. Costanera Rafael Obligado 6311; gardiner.com.ar pide verificación anti-robot. Falta: el barrio por OSM (Nominatim no ubica el número ni 'Gardiner'; Tripadvisor dice Palermo, otras fuentes Núñez) y foto de referencia. 26/12: confirmado hoy como Restaurante Icónico (Turismo BA, categoría pág. 2) y sitio oficial gardiner.com.ar (Av. Rafael Obligado 6311, 'más de 30 años', abierto). Falta solo la coordenada: Nominatim/Overpass no ubican la altura 6311 (devuelve Villa Adelina) ni el local; buscar el nodo en OSM o ubicarlo por la calle."
     },
     {
       "id": "kobito",
