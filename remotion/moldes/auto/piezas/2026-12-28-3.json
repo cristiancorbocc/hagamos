@@ -1,0 +1,429 @@
+{
+ "stem": "2026-12-28-3",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Chase Pulse",
+  "credito": "Música: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/atractivo/parque-de-los-ni%C3%B1os (oficial, ficha del repo verificada por la curaduría el 03/12/2026 y releída en `src/places/details.ts` el 26/12/2026: el Parque de los Niños, en Núñez, es un espacio verde público sobre el Río de la Plata, con sectores de juegos, bicisendas, mesas para picnic y un paseo junto al agua; una pasarela lo conecta con la costa de Vicente López. El sitio no abrió desde el entorno de armado el 26/12: dato tomado del repo, punto 4b)"
+ ],
+ "fotos": {
+  "pla": {
+   "file": "10-01-21 BuenosAiresPlaya - Los porteños difrutaron del sol y la arena (4306809908).jpg"
+  },
+  "rio": {
+   "file": "Parque de los Niños.JPG"
+  },
+  "bic": {
+   "pexels": 6630622
+  },
+  "mat": {
+   "pexels": 9588988
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Lunes y ya necesitás aire? Tres planes en el Parque de los Niños, en Núñez, sobre el Río de la Plata."
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Uno: caminá el paseo junto al agua, con el Río de la Plata al lado."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Dos: según la Ciudad, tiene bicisendas, así que llevá la bici o los rollers."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Tres: armá un picnic, porque hay mesas para eso."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Y de yapa, una pasarela lo conecta con la costa de Vicente López."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Confirmá el horario antes de ir. Guardalo y mandáselo a quien siempre dice que en la ciudad no hay verde."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "senala",
+  "gancho": {
+   "tema": "PARQUE DE LOS NIÑOS",
+   "lineas": [
+    {
+     "t": "LUNES",
+     "en": 0
+    },
+    {
+     "t": "NECESITÁS AIRE",
+     "en": "@intro:aire"
+    }
+   ],
+   "tError": "@intro:Niños",
+   "sello": [
+    "FRENTE AL",
+    "RÍO"
+   ],
+   "planos": [
+    {
+     "src": "@foto:pla",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.66
+     },
+     "credito": "@credito:pla"
+    },
+    {
+     "src": "@foto:rio",
+     "a": {
+      "x": 0.55,
+      "y": 0.5,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "credito": "@credito:rio"
+    },
+    {
+     "src": "@foto:pla",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "credito": "@credito:pla"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "PASEO JUNTO",
+     "AL AGUA"
+    ],
+    "tTitulo": "@uno:agua",
+    "chips": [
+     {
+      "t": "PASEO",
+      "en": "@uno:paseo"
+     },
+     {
+      "t": "RÍO DE LA PLATA",
+      "en": "@uno:Río"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:rio",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.66
+      },
+      "credito": "@credito:rio"
+     },
+     {
+      "src": "@foto:pla",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "credito": "@credito:pla"
+     }
+    ],
+    "resumen": "PASEO JUNTO AL AGUA"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "BICISENDAS"
+    ],
+    "tTitulo": "@dos:bicisendas",
+    "chips": [
+     {
+      "t": "BICISENDAS",
+      "en": "@dos:bicisendas"
+     },
+     {
+      "t": "BICI O ROLLERS",
+      "en": "@dos:rollers"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:bic",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "credito": "@credito:bic"
+     },
+     {
+      "src": "@foto:rio",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "credito": "@credito:rio"
+     }
+    ],
+    "resumen": "BICISENDAS"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "MESAS PARA",
+     "PICNIC"
+    ],
+    "tTitulo": "@tres:picnic",
+    "chips": [
+     {
+      "t": "PICNIC",
+      "en": "@tres:picnic"
+     },
+     {
+      "t": "MESAS",
+      "en": "@tres:mesas"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:mat",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "credito": "@credito:mat"
+     },
+     {
+      "src": "@foto:pla",
+      "a": {
+       "x": 0.7,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.7,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:pla"
+     }
+    ],
+    "resumen": "MESAS PARA PICNIC"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "PASARELA A",
+    "VICENTE LÓPEZ"
+   ],
+   "tTitulo": "@yapa:pasarela",
+   "chips": [
+    {
+     "t": "PASARELA",
+     "en": "@yapa:pasarela"
+    },
+    {
+     "t": "VICENTE LÓPEZ",
+     "en": "@yapa:Vicente"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:rio",
+     "a": {
+      "x": 0.78,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.72,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:rio"
+    },
+    {
+     "src": "@foto:pla",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:pla"
+    }
+   ],
+   "resumen": "PASARELA A VICENTE LÓPEZ"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "CONFIRMÁ EL HORARIO",
+    "MANDÁSELO A QUIEN",
+    "NO CREE EN EL VERDE"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Lunes y ya necesitás aire? En el Parque de los Niños, en Núñez, sobre el Río de la Plata, tenés tres planes para después del laburo."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: caminá el paseo junto al agua, con el Río de la Plata al lado."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: según la Ciudad, tiene bicisendas, así que llevá la bici o los rollers."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: armá un picnic, porque hay mesas para eso."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, una pasarela lo conecta con la costa de Vicente López."
+    },
+    {
+     "k": "fin",
+     "texto": "Confirmá el horario antes de ir. ¿Con quién te armás el picnic?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Y así se corta el lunes en el Parque de los Niños. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Qué hacer un lunes en Buenos Aires si necesitás aire? En el Parque de los Niños, en Núñez, sobre el Río de la Plata, hay un espacio verde público con juegos, bicisendas y paseo costero."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: caminá el paseo junto al agua, con el Río de la Plata al lado."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: según la Ciudad, tiene bicisendas, así que llevá la bici o los rollers."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: armá un picnic, porque hay mesas para eso."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, una pasarela conecta el Parque de los Niños con la costa de Vicente López."
+    },
+    {
+     "k": "fin",
+     "texto": "Confirmá el horario antes de ir. Guardalo para después del laburo y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más planes así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}
