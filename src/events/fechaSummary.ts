@@ -137,7 +137,9 @@ export function fechaSummary(landing: Landing, events: readonly AgendaEvent[], t
     if (f.slug === 'fin-de-ano') {
       const nuevo = Number(year) + 1;
       text = `${cuando} ${what}. Para recibir el Año Nuevo ${nuevo} en Buenos Aires hay ${plural(list.length, 'plan confirmado', 'planes confirmados')} por su fuente${cats ? `, entre ellos ${cats}` : ''}.${freeText} Acá van por hora; más abajo, con filtros por barrio.`;
-      description = `Año Nuevo ${nuevo} en Buenos Aires: ${plural(list.length, 'plan', 'planes')} para el ${formatLongDay(day)}, por hora y con fuente oficial${cats2 ? `: ${cats2}` : ''}.`;
+      const conGratis = free.length > 0 ? `, ${plural(free.length, 'gratis', 'gratis')}` : '';
+      const larga = `Planes para el 31 de diciembre (Año Nuevo ${nuevo}) en Buenos Aires: ${plural(list.length, 'plan', 'planes')} por hora${conGratis}, con fuente oficial${cats2 ? `: ${cats2}` : ''}.`;
+      description = larga.length <= 160 ? larga : `Planes para el 31 de diciembre (Año Nuevo ${nuevo}) en Buenos Aires: ${plural(list.length, 'plan', 'planes')} por hora${conGratis}, con fuente oficial.`;
     }
     // De ejemplo, primero lo que es solo de esa fecha (una muestra en cartelera no es "el plan" del 31).
     const ejemplos = [...list.filter((e) => e.start === e.end), ...list.filter((e) => e.start !== e.end)];

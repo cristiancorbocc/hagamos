@@ -22,6 +22,18 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
 6. **GEO:** respuesta corta citable al principio de cada guía, con fuente y fecha; revisar una vez por mes qué
    citan las IAs (`content/seo/citas-ias.md`).
 
+## 2026-12-26 (sábado): ronda diaria
+
+**Meta:** 934 sesiones en diciembre al 25/12 (470 orgánicas de Google/Bing, 241 directas, 127 de asistentes de IA, 52 de redes, 44 sin asignar). Ritmo de 7 días: 68 por día (sube desde 44); proyección 1.342 contra la meta de 2.000; faltan unas 178 por día. No está en camino, pero el ritmo mejora. Las IAs ya traen 127 sesiones (13,6 %). Search Console (26/11 a 24/12): `/agenda/feriado-8-de-diciembre` 70 clics; piletas 23 clics (818 impr., 2,8 %, pos. 8,6); `/agenda/este-finde` 16 clics (403 impr., pos. 8,6; se mide el 10/01); `/agenda/fin-de-ano` 16 clics (189 impr., 8,5 %, pos. 5,6); `/agenda/enero-2027` 11 clics (pos. 5,7); `/agenda/navidad` 11 clics (261 impr., pos. 8,4); `/agenda/nochebuena` 8 clics (pos. 5,8). Búsquedas con clic: "que hacer el 31 de diciembre en buenos aires" (21 impr., 4 clics, pos. 5,3) y "planes para el 31 de diciembre" (7 impr., 2 clics, pos. 7). Bing: `bing.json` generado hoy (26/12), al día. Búsquedas internas: muestra 5 de 400 personas, no se usa.
+
+**GEO:** no corrí WebSearch nuevo hoy: las citas de las IAs para el 24/12 y el finde 26-27 ya están anotadas el 21, 22 y 25/12 (chehagamos.com no aparece en guías de otros; la ventaja es la fecha 2026 con fuente). Se mide `/agenda/navidad` y `/agenda/nochebuena` el 27/12.
+
+**Cerré hoy:** técnica: auditoría con 0 errores y 0 avisos (2.400 indexables, 0 huérfanas, 0 cortas, 0 repetidas, 0 cortadas); nada que cerrar. Datos (SA-13): la descripción de `/agenda/fin-de-ano` (189 impr., pos. 5,6) ahora abre con la búsqueda exacta "Planes para el 31 de diciembre (Año Nuevo 2027) en Buenos Aires", suma cuántos son gratis cuando hay (hoy ninguno) y baja a una versión corta si pasa de 160 (`fechaSummary.ts`, test de `finDeAno` en verde). Se mide desde el 09/01 contra 189 impr., 16 clics (8,5 %), pos. 5,6.
+
+**Próximas 3:** (1) medir `/agenda/navidad` y `/agenda/nochebuena` el 27/12 y `/agenda/gratis` el 08/01; (2) calendario de fechas: Reyes Magos (5/01), Carnaval 8 y 9/02/2027 y San Valentín con planes reales y fuente; (3) podio: piletas (818 impr., 2,8 %) cuando la Ciudad anuncie la temporada y `/agenda/diciembre-2026` (396 impr., 1,8 %) el 07/01 con la versión de enero.
+
+**Bitácora:** el ritmo de 7 días pasó de 44 a 68 sesiones por día entre el 25 y el 26/12; las IAs subieron de 46 a 127 sesiones en el mes (13,6 %) y ya son el tercer canal. Con 6 días por delante, 1.342 proyectadas: la meta de 2.000 no se alcanza; el piso de enero sale de la cifra real de diciembre.
+
 ## 2026-12-25 (viernes): ronda diaria
 
 **Meta:** 735 sesiones en diciembre al 24/12 (420 orgánicas de Google/Bing, 199 directas, 49 de redes, 46 de asistentes de IA, 21 sin asignar). Ritmo de 7 días: 44 por día (sube desde 38); proyección 1.043 contra la meta de 2.000; faltan unas 181 por día. No está en camino. Las IAs ya mandan 46 sesiones (6 %). Search Console (25/11 a 23/12): `/agenda/feriado-8-de-diciembre` 70 clics, piletas 20 clics (780 impr., pos. 8,7), `/agenda/este-finde` 10 clics (337 impr., pos. 9,1; se mide el 10/01), `/agenda/gratis` 10 clics (287 impr., pos. 9,7), `/agenda/navidad` 9 clics (212 impr., pos. 9,1; se mide el 27/12), `/agenda/enero-2027` 10 clics (pos. 5,8). Bing (`bing.json`, generado hoy): al día.
