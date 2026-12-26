@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-25T14:59:30.526Z",
- "desde": "2026-11-27",
- "hasta": "2026-12-23",
- "impresiones": 299,
+ "generado": "2026-12-26T07:46:53.957Z",
+ "desde": "2026-11-28",
+ "hasta": "2026-12-24",
+ "impresiones": 313,
  "clics": 10,
  "dias": [
   {
@@ -74,9 +74,44 @@
    "dia": "2026-12-23",
    "impresiones": 30,
    "clics": 0
+  },
+  {
+   "dia": "2026-12-24",
+   "impresiones": 14,
+   "clics": 0
   }
  ],
  "busquedas": [
+  {
+   "clave": "mercado navideño del cgba en parque patricios",
+   "impresiones": 2,
+   "clics": 2,
+   "posicion": 2
+  },
+  {
+   "clave": "hormiga negra almagro",
+   "impresiones": 2,
+   "clics": 1,
+   "posicion": 7
+  },
+  {
+   "clave": "club kimberley de devoto",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 6
+  },
+  {
+   "clave": "eventos y ferias en enero 2027 caba y buenos aires gratuitos",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 4
+  },
+  {
+   "clave": "feria plaza echeverria horarios",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 1
+  },
   {
    "clave": "margarita la gran fiesta real campo argentino de polo 18/12 a que hora se ingresa",
    "impresiones": 1,
@@ -84,10 +119,40 @@
    "posicion": 3
   },
   {
+   "clave": "mercado navideño parque patricios",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 1
+  },
+  {
+   "clave": "o que hay cerca de fundacion bethoven",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 1
+  },
+  {
+   "clave": "restaurante il ombú, de parque patricios como llegar",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 1
+  },
+  {
+   "clave": "centro culural rojas",
+   "impresiones": 8,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
    "clave": "allaccess margarita",
-   "impresiones": 4,
+   "impresiones": 6,
    "clics": 0,
    "posicion": 4
+  },
+  {
+   "clave": "lucille palermo",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 9
   },
   {
    "clave": "parque naciones unidas las flores",
@@ -108,16 +173,70 @@
    "posicion": 6
   },
   {
+   "clave": "campo argentino de polo margarita ubicaciones",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 6
+  },
+  {
+   "clave": "floralis genérica",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 6
+  },
+  {
+   "clave": "il ombu",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 10
+  },
+  {
    "clave": "imperial beer house",
    "impresiones": 2,
    "clics": 0,
    "posicion": 8
   },
   {
+   "clave": "margarita campo de polo horario",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 3.5
+  },
+  {
    "clave": "margarita horario campod e polo horario",
    "impresiones": 2,
    "clics": 0,
    "posicion": 4
+  },
+  {
+   "clave": "narda comedor",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
+   "clave": "navidad en parque de los patricios",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 3
+  },
+  {
+   "clave": "palacio de la reconquista tickets fin de ano '",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 5
+  },
+  {
+   "clave": "parque rivadavia",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 9
+  },
+  {
+   "clave": "polideportivo martín fierro oruro 1300. san cristobal tel: 4941-2054",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 2
   },
   {
    "clave": "polideportivo pomar",
@@ -138,10 +257,52 @@
    "posicion": 3
   },
   {
+   "clave": "torino norte",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 10
+  },
+  {
+   "clave": "acá en caballito la plaza cuando siera",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 10
+  },
+  {
+   "clave": "bodegón caballito, en el club caballito juniors, nicasio oroño 566.",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "bodegon racing villa del parque",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 9
+  },
+  {
+   "clave": "c.c. julio cortazar como llegar",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 6
+  },
+  {
+   "clave": "cantina pierono b",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
    "clave": "casa de hornero gigante",
    "impresiones": 1,
    "clics": 0,
    "posicion": 7
+  },
+  {
+   "clave": "casa palanti",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 10
   },
   {
    "clave": "centro cultural julio cortazar",
@@ -150,10 +311,64 @@
    "posicion": 10
   },
   {
-   "clave": "margarita campo de polo horario",
+   "clave": "concierto de navidad en la floralis genérica",
    "impresiones": 1,
    "clics": 0,
-   "posicion": 4
+   "posicion": 5
+  },
+  {
+   "clave": "el boliche de nico fotos",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 5
+  },
+  {
+   "clave": "el principito lugares",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "estilo campo puerto madero vista al agua",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "fundacion beethoven buenos aires",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
+   "clave": "la catedral del pisco",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
+   "clave": "mercado navideño villa urquiza",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 1
+  },
+  {
+   "clave": "mercados navideños parque centenario parque patricios plaza echeverría hasta 30 de diciembre horarios",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 6
+  },
+  {
+   "clave": "misa de navidad en la catedral metropolitana",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 9
+  },
+  {
+   "clave": "misa en catedral horario navidad",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 5
   },
   {
    "clave": "navidad en floralis",
@@ -168,10 +383,40 @@
    "posicion": 5
   },
   {
+   "clave": "palacio de la reconquista tickets fin de ano ' buenos aires",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "palacio de la reconquista tickets fin de ano biuemos aires",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 6
+  },
+  {
+   "clave": "parque centenario christmas market",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 5
+  },
+  {
    "clave": "piegari carne",
    "impresiones": 1,
    "clics": 0,
    "posicion": 9
+  },
+  {
+   "clave": "plazacanada",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "teatro border",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 8
   },
   {
    "clave": "telefono karting lanus",

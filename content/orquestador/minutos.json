@@ -1,30 +1,30 @@
 {
-  "generadoEn": "2026-12-25T14:59:30.570Z",
+  "generadoEn": "2026-12-26T07:46:54.002Z",
   "mes": "2026-12",
-  "total": 25250,
-  "corridas": 3555,
-  "proyeccionMes": 31310,
+  "total": 26493,
+  "corridas": 3660,
+  "proyeccionMes": 31588,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 9085,
-      "corridas": 1048
+      "minutos": 9470,
+      "corridas": 1068
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 5667,
-      "corridas": 985
+      "minutos": 6064,
+      "corridas": 1017
     },
     {
       "nombre": "Redes",
-      "minutos": 3325,
-      "corridas": 575
+      "minutos": 3530,
+      "corridas": 593
     },
     {
       "nombre": "Moldes automáticos",
-      "minutos": 2896,
-      "corridas": 153
+      "minutos": 3023,
+      "corridas": 161
     },
     {
       "nombre": "Avisar a buscadores",
@@ -38,33 +38,33 @@
     },
     {
       "nombre": "Voces",
-      "minutos": 807,
-      "corridas": 159
+      "minutos": 855,
+      "corridas": 164
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 511,
-      "corridas": 37
+      "minutos": 535,
+      "corridas": 38
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 389,
-      "corridas": 36
+      "minutos": 404,
+      "corridas": 37
     },
     {
       "nombre": "Alarma de robots",
-      "minutos": 198,
-      "corridas": 158
-    },
-    {
-      "nombre": "Analytics diario",
-      "minutos": 95,
-      "corridas": 42
+      "minutos": 213,
+      "corridas": 173
     },
     {
       "nombre": "Pistas de redes",
-      "minutos": 91,
-      "corridas": 26
+      "minutos": 102,
+      "corridas": 27
+    },
+    {
+      "nombre": "Analytics diario",
+      "minutos": 98,
+      "corridas": 43
     },
     {
       "nombre": "Prueba de video",
@@ -73,13 +73,13 @@
     },
     {
       "nombre": "Fotos de lugares",
-      "minutos": 41,
-      "corridas": 5
+      "minutos": 49,
+      "corridas": 6
     },
     {
       "nombre": "Reporte diario",
-      "minutos": 31,
-      "corridas": 20
+      "minutos": 34,
+      "corridas": 21
     },
     {
       "nombre": "Resumen semanal",
@@ -102,6 +102,11 @@
       "corridas": 3
     },
     {
+      "nombre": "Retención de YouTube",
+      "minutos": 8,
+      "corridas": 3
+    },
+    {
       "nombre": "Worker de fichas",
       "minutos": 8,
       "corridas": 8
@@ -115,11 +120,6 @@
       "nombre": "Graph Update: pip in /scripts/social #1777334327",
       "minutos": 6,
       "corridas": 1
-    },
-    {
-      "nombre": "Retención de YouTube",
-      "minutos": 6,
-      "corridas": 2
     },
     {
       "nombre": "Agenda (lun, mié, vie)",
