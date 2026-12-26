@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2026-12-26T11:14:39.309Z",
+  "fetchedAt": "2026-12-26T13:30:30.394Z",
   "account": {
     "viewCount": "16346",
     "subscriberCount": "26",
     "hiddenSubscriberCount": false,
-    "videoCount": "146"
+    "videoCount": "147"
   },
   "videos": [
     {
-      "id": "NqAXVXEua1Q",
-      "title": "3 planes gratis que se terminan en diciembre en Buenos Aires #Shorts",
-      "publishedAt": "2026-12-26T11:00:48Z",
+      "id": "fHBSKZayeBM",
+      "title": "5 planes gratis en Buenos Aires: Botánico, Floralis, San Telmo, Caminito y Reserva",
+      "publishedAt": "2026-12-26T12:00:03Z",
       "privacy": "public",
       "viewCount": "0",
       "likeCount": "0",
@@ -19,10 +19,10 @@
       "commentCount": "0"
     },
     {
-      "id": "fHBSKZayeBM",
-      "title": "5 planes gratis en Buenos Aires: Botánico, Floralis, San Telmo, Caminito y Reserva",
-      "publishedAt": "2026-12-26T11:00:26Z",
-      "privacy": "private",
+      "id": "NqAXVXEua1Q",
+      "title": "3 planes gratis que se terminan en diciembre en Buenos Aires #Shorts",
+      "publishedAt": "2026-12-26T11:00:48Z",
+      "privacy": "public",
       "viewCount": "0",
       "likeCount": "0",
       "dislikeCount": "0",
@@ -56,7 +56,7 @@
       "title": "¿De qué barrio es el Luna Park? 3 lugares que casi todos erran #Shorts",
       "publishedAt": "2026-12-25T21:30:34Z",
       "privacy": "public",
-      "viewCount": "46",
+      "viewCount": "45",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -100,7 +100,7 @@
       "title": "¿London City o Café Roma? Dos bares notables de Buenos Aires #Shorts",
       "publishedAt": "2026-12-25T11:00:40Z",
       "privacy": "public",
-      "viewCount": "25",
+      "viewCount": "28",
       "likeCount": "3",
       "dislikeCount": "0",
       "favoriteCount": "0",

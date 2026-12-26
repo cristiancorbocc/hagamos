@@ -658,5 +658,17 @@
     "url": "https://www.pinterest.com/pin/222787512813984519/",
     "sandbox": true,
     "at": "2026-12-25T23:17:16.762Z"
+  },
+  {
+    "clave": "/lugares/guerrin#b",
+    "path": "/lugares/guerrin",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "comer",
+    "id": "222787512813992662",
+    "url": "https://www.pinterest.com/pin/222787512813992662/",
+    "sandbox": true,
+    "at": "2026-12-26T13:31:11.977Z"
   }
 ]

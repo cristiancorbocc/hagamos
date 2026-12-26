@@ -91,7 +91,7 @@
   - Cambiar: moldes marca (0.59, n=5) · se-termina (0.73, n=4) · gratis-y-bueno (0.81, n=7); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=137
   - Rinde: moldes barrio-que-no (2.01, n=4) · ciudad-numeros (1.42, n=13) · sin-sufrir (1.41, n=11); temas Comer (1.91, n=2) · Barrios (1.81, n=2) · Salir (1.56, n=2); turnos tarde (1.07, n=44) · mañana (1.01, n=30); gancho brecha de curiosidad (~187).
-  - Cambiar: moldes marca (0.41, n=8) · gratis-y-bueno (0.56, n=7) · se-termina (0.56, n=4); temas Marca (0.41, n=7) · Agenda (0.53, n=4) · Palermo (0.62, n=6); molde × tema a evitar marca × Marca (0.41, n=7).
+  - Cambiar: moldes marca (0.41, n=8) · gratis-y-bueno (0.56, n=7) · se-termina (0.56, n=4); temas Marca (0.41, n=7) · Agenda (0.53, n=4) · Palermo (0.61, n=6); molde × tema a evitar marca × Marca (0.41, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
 ## Ajustes de la semana por red (los lunes la rutina los aplica al guion de cada corte; máx. 1 por red)
