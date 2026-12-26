@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-26T11:00:02.973Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2133950223919378",
@@ -29,6 +29,12 @@
     "huella": "chehagamos-2026-12-26-3",
     "texto_final": "Sábado 26: el Mago Ursini, magia y humor en la Chacra de los Remedios (Parque Avellaneda). Domingo 27: mercado de productores Sabe la Tierra en el Parque Saavedra. Martes 29: Tertulias Líricas en la Casa de la Cultura. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Dangerous», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes",
     "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-25-4 (2026-12-26)",
+    "at": "2026-12-26T11:00:26.188Z"
   }
 }
