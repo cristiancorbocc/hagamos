@@ -40,8 +40,8 @@
       "fecha": "2026-12-26",
       "que": "Google por fecha (páginas de fechas especiales), primera lectura",
       "como": "Search Console (páginas de fechas especiales)",
-      "hecha": false,
-      "resultado": null
+      "hecha": true,
+      "resultado": "26/12: no llega (umbral 74 sesiones de Google por página, S-0912). GA4 hasta el 25/12, todos los canales: navidad 62 de entrada, nochebuena 22. Search Console hasta el 24/12: navidad 11 clics/261 impr./pos. 8,4, nochebuena 8/169/5,8, fin-de-ano 16/189/5,6, ano-nuevo 4/68/12,3 (39 clics las 4, contra 15 el 19/12). Sin retoque de títulos: cambiaron el 21/12."
     },
     {
       "id": "google-fechas-2",

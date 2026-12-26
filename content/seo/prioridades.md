@@ -22,6 +22,12 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
 6. **GEO:** respuesta corta citable al principio de cada guía, con fuente y fecha; revisar una vez por mes qué
    citan las IAs (`content/seo/citas-ias.md`).
 
+## 2026-12-26 (sábado): medición `google-fechas-1`
+
+**Lectura:** no llega al umbral de `S-0912-paginas-fechas` (74 sesiones de Google por página), pero las páginas de fechas crecen. GA4 hasta el 25/12, todos los canales: `/agenda/navidad` 62 sesiones de entrada (47 el 25/12), `/agenda/fin-de-ano` 27, `/agenda/nochebuena` 22, `/agenda/ano-nuevo` 6, Reyes 0. Search Console hasta el 24/12 (clics / impr. / pos.): navidad 11 / 261 / 8,4; fin-de-ano 16 / 189 / 5,6; nochebuena 8 / 169 / 5,8; ano-nuevo 4 / 68 / 12,3. Las cuatro suman 39 clics contra 15 del 19/12 (`M-2112` pide 40 al 04/01).
+
+**Decisión:** no se tocan títulos ni descripciones. `/agenda/ano-nuevo` es la única en posición 8 a 15 con poca tracción, pero su CTR (5,9 %) no es bajo y título y descripción cambiaron el 21/12 (menos de 14 días; se mide el 03/01 y 04/01). Reyes (`/agenda/dia-de-reyes`) no tiene impresiones para decidir: se mira en la lectura del 02/01.
+
 ## 2026-12-26 (sábado): ronda diaria
 
 **Meta:** 934 sesiones en diciembre al 25/12 (470 orgánicas de Google/Bing, 241 directas, 127 de asistentes de IA, 52 de redes, 44 sin asignar). Ritmo de 7 días: 68 por día (sube desde 44); proyección 1.342 contra la meta de 2.000; faltan unas 178 por día. No está en camino, pero el ritmo mejora. Las IAs ya traen 127 sesiones (13,6 %). Search Console (26/11 a 24/12): `/agenda/feriado-8-de-diciembre` 70 clics; piletas 23 clics (818 impr., 2,8 %, pos. 8,6); `/agenda/este-finde` 16 clics (403 impr., pos. 8,6; se mide el 10/01); `/agenda/fin-de-ano` 16 clics (189 impr., 8,5 %, pos. 5,6); `/agenda/enero-2027` 11 clics (pos. 5,7); `/agenda/navidad` 11 clics (261 impr., pos. 8,4); `/agenda/nochebuena` 8 clics (pos. 5,8). Búsquedas con clic: "que hacer el 31 de diciembre en buenos aires" (21 impr., 4 clics, pos. 5,3) y "planes para el 31 de diciembre" (7 impr., 2 clics, pos. 7). Bing: `bing.json` generado hoy (26/12), al día. Búsquedas internas: muestra 5 de 400 personas, no se usa.

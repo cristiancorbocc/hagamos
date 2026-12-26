@@ -447,6 +447,7 @@
       },
       "inicio": "2026-12-09",
       "lectura": "2026-12-26",
+      "nota_lectura": "Primera lectura (26/12, medición google-fechas-1): las páginas del 24 y 25/12 NO llegan a 74. GA4 28 días hasta el 25/12, todos los canales (techo de lo que trajo Google): /agenda/navidad 62 sesiones de entrada (47 el 25/12) y /agenda/nochebuena 22 (13 el 24/12). Search Console hasta el 24/12, sin el 25: navidad 11 clics / 261 impr. / pos. 8,4; nochebuena 8 / 169 / 5,8 (19/12: 1 / 102 / 8,8 y 1 / 28 / 7,6). Sigue abierto por el 31/12 y 1/1 (lectura 02/01) y Reyes (07/01); las páginas de fechas se mantienen como están.",
       "estado": "abierto",
       "decision": null,
       "origen": "content/seo/prioridades.md (\"Métrica de las páginas de fechas\", SEO-01)"
