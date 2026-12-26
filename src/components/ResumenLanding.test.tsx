@@ -58,3 +58,26 @@ describe('Mandar al grupo en las fechas especiales', () => {
     expect(texto).toContain('utm_campaign=finde-2-y-3-de-enero');
   });
 });
+
+describe('Accesos a las respuestas del 31 (M-2612)', () => {
+  const evs = [plan('a', 'Plan A', 'teatro')];
+
+  it('cada acceso apunta a una respuesta que existe en la misma página', () => {
+    const landing = landingFromPath('/agenda/fin-de-ano', '2026-12-26')!;
+    const { container } = render(
+      <RouterProvider initialPath="/agenda/fin-de-ano">
+        <Resumen landing={landing} events={evs} today="2026-12-26" parte="accesos" />
+        <Resumen landing={landing} events={evs} today="2026-12-26" parte="preguntas" />
+      </RouterProvider>,
+    );
+    const links = [...container.querySelectorAll('.fecha-accesos a')];
+    expect(links.map((a) => a.textContent)).toEqual(['Qué abre y qué cierra', 'Fuegos artificiales', 'Cómo volver']);
+    for (const a of links) expect(container.querySelector(a.getAttribute('href')!)).toBeTruthy();
+  });
+
+  it('una fecha sin respuestas verificadas no muestra accesos', () => {
+    const landing = landingFromPath('/agenda/ano-nuevo', '2026-12-26')!;
+    const { container } = render(<ResumenLanding landing={landing} events={evs} today="2026-12-26" parte="accesos" />);
+    expect(container.querySelector('.fecha-accesos')).toBeNull();
+  });
+});

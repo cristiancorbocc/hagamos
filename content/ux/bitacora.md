@@ -3,6 +3,13 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (26/12/2026, mediodía) · mejora M-2612: /agenda/fin-de-ano
+
+- Qué pasaba: qué abre y qué cierra, cómo volver y fuegos artificiales estaban solo al final (unas 8.000 px abajo en 375).
+- Arreglo: tres accesos (chips) bajo el título, a la vista en la primera pantalla a 375×667 en claro y oscuro; un toque baja a la respuesta. Salen de los datos con fuente de `queAbre31.ts`: una fecha sin datos no muestra nada. Sin texto nuevo de contenido.
+- Controles: `ResumenLanding.test.tsx` (cada acceso apunta a una respuesta existente), `check` y `qa:flujos` 21 de 21 en verde sobre `origin/main` + este cambio (en copia aparte: el árbol compartido tenía `escapadas.ts` a medio editar por otra sesión).
+- Meta: rebote ≤ 15 % del 27/12 al 01/01 con 60 sesiones o más (antes 26 % en 27).
+
 ## Guardián UX (26/12/2026) · las dos tareas de una persona real
 
 - Producción (6:00): `visual.json` y `flujos.json` sin fallas. Local: `build` y `qa:flujos` 21 de 21 en verde. `qa:visual` repite el 429 de un recurso externo (/, /lugares, /lugares?tipo=comer; límite de la nube, no del sitio). Sin cambios de código hoy: no se corrió `check`.

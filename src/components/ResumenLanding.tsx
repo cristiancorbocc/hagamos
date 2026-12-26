@@ -10,8 +10,49 @@ import type { FechaEspecial } from '../events/fechas';
 import { ElegidosFinde } from './ElegidosFinde';
 import { HoyPorHora } from './HoyPorHora';
 import { PlanesPorHora } from './PlanesPorHora';
-import { queAbre } from '../events/queAbre31';
+import { preguntasDelDia, queAbre } from '../events/queAbre31';
 import { mensajeFecha, mensajeFinde } from '../events/mensajeFinde';
+
+/** Las preguntas de esa noche llevan ancla: ahí caen los accesos de arriba. */
+const ancla = (landing: Landing | undefined, q: string) => {
+  const p = landing && preguntasDelDia(landing.when).find((x) => x.q === q);
+  return p ? { id: p.id, tabIndex: -1 } : {};
+};
+
+/**
+ * Accesos arriba de una fecha especial a las respuestas del final (M-2612, 26/12/2026: el 31 estaban solo abajo de la
+ * agenda). Salen de los mismos datos con fuente; sin datos para ese día, nada. No tocan la dirección ni el historial.
+ */
+function Accesos({ day }: { day: string }) {
+  const accesos = [
+    ...(queAbre(day).length > 0 ? [{ id: 'que-abre-title', acceso: 'Qué abre y qué cierra' }] : []),
+    ...preguntasDelDia(day),
+  ];
+  if (accesos.length === 0) return null;
+  return (
+    <nav className="fecha-accesos" aria-label="Respuestas rápidas de esa noche">
+      {accesos.map(({ id, acceso }) => (
+        <a
+          key={id}
+          className="btn btn--chip"
+          href={`#${id}`}
+          data-ev="explore"
+          data-ev-id={id}
+          data-ev-label="fecha-acceso"
+          onClick={(ev) => {
+            const destino = document.getElementById(id);
+            if (!destino) return;
+            ev.preventDefault();
+            destino.focus({ preventScroll: true });
+            destino.scrollIntoView();
+          }}
+        >
+          {acceso}
+        </a>
+      ))}
+    </nav>
+  );
+}
 
 /**
  * Respuesta directa (arriba) y preguntas frecuentes (abajo) de las páginas de hoy, el finde y las fechas especiales:
@@ -19,7 +60,7 @@ import { mensajeFecha, mensajeFinde } from '../events/mensajeFinde';
  * 150 kB de la primera visita); el pre-render la registra en `ssrComponents` y `preloadRoute` la trae antes de montar,
  * así el primer render ya la tiene.
  */
-export function ResumenLanding({ landing, events, today, parte, hoy }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'resumen' | 'preguntas' | 'compartir' | 'por-hora' | 'hoy' | 'elegidos'; /** Con `parte="hoy"`: lo de hoy, ya filtrado. */ hoy?: readonly AgendaEvent[] }) {
+export function ResumenLanding({ landing, events, today, parte, hoy }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'accesos' | 'resumen' | 'preguntas' | 'compartir' | 'por-hora' | 'hoy' | 'elegidos'; /** Con `parte="hoy"`: lo de hoy, ya filtrado. */ hoy?: readonly AgendaEvent[] }) {
   // /agenda/categoria/<slug>: la categoría sale de la dirección (así AgendaPage, que va en el JS de entrada, no la pasa).
   const slug = /^\/agenda\/categoria\/([a-z-]+)$/.exec(useRouter().path)?.[1];
   const categoria = slug ? categoryFromSlug(slug) : null;
@@ -54,13 +95,14 @@ export function ResumenLanding({ landing, events, today, parte, hoy }: { landing
   // Sin landing: /agenda (o una categoría): agendaSummary.ts (GEO, 11/12/2026).
   const s = !landing ? (categoria ? categoriaSummary(categoria, events, today) : agendaSummary(events, today)) : landing.fecha ? fechaSummary(landing, events, today) : landingSummary(landing, events, today);
   if (!s) return null;
+  if (parte === 'accesos') return landing && !landing.pasada ? <Accesos day={landing.when} /> : null;
   if (parte === 'resumen') return <p className="lead agenda-summary">{s.text}</p>;
   const abre = landing ? queAbre(landing.when) : [];
   return (
     <>
     {abre.length > 0 && (
       <section className="agenda-faq" aria-labelledby="que-abre-title">
-        <h2 id="que-abre-title">Qué abre y qué cierra ese día</h2>
+        <h2 id="que-abre-title" tabIndex={-1}>Qué abre y qué cierra ese día</h2>
         <dl>
           {abre.map((d) => (
             <Fragment key={d.que}>
@@ -82,7 +124,7 @@ export function ResumenLanding({ landing, events, today, parte, hoy }: { landing
       <dl>
         {s.faq.map((f) => (
           <Fragment key={f.q}>
-            <dt>{f.q}</dt>
+            <dt {...ancla(landing, f.q)}>{f.q}</dt>
             <dd>{f.a}</dd>
           </Fragment>
         ))}

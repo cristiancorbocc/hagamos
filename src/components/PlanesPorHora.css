@@ -39,3 +39,13 @@
   font-weight: 600;
   cursor: pointer;
 }
+/* Accesos a las respuestas de la noche (M-2612): envuelven, sin correr de costado. */
+.fecha-accesos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-block: var(--s3);
+}
+.agenda-faq :is(h2, dt)[tabindex] {
+  scroll-margin-top: 11rem; /* debajo de la tira de días fija */
+}

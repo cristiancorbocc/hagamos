@@ -526,6 +526,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           primera pantalla y no se veía ningún plan. En las páginas de una fecha o de "hoy" sigue arriba: es la respuesta. */}
       {landing && conResumen && (
         <Suspense fallback={null}>
+          <Resumen landing={landing} events={events} today={today} parte="accesos" />
           <Resumen landing={landing} events={events} today={today} parte="resumen" />
           {landing.path === '/agenda/fin-de-ano' && !landing.pasada && <Resumen landing={landing} events={events} today={today} parte="por-hora" />}
           {landing.when === 'weekend' && <Resumen landing={landing} events={events} today={today} parte="elegidos" />}

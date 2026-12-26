@@ -28,13 +28,25 @@ export const queAbreTexto = (day: string): string => queAbre(day).map((d) => `${
  * Lo que más se pregunta de esa noche (24/12/2026, dueño: «Hacer y publicar»). Igual que la lista de arriba: solo lo que
  * publica una fuente, con lo que no está confirmado dicho así, y vale para una fecha puntual.
  */
-const PREGUNTAS: Record<string, ReadonlyArray<{ q: string; a: string }>> = {
+export interface PreguntaDelDia {
+  q: string;
+  a: string;
+  /** Ancla de la respuesta en la página y texto del acceso de arriba (M-2612, 26/12/2026). */
+  id: string;
+  acceso: string;
+}
+
+const PREGUNTAS: Record<string, readonly PreguntaDelDia[]> = {
   '2026-12-31': [
     {
+      id: 'fuegos-artificiales',
+      acceso: 'Fuegos artificiales',
       q: '¿Dónde ver fuegos artificiales el 31 de diciembre en Buenos Aires?',
       a: 'Al 24 de diciembre de 2026 no encontramos un show público anunciado por la Ciudad. Madero Tango, en Puerto Madero, publica fuegos artificiales como parte de su cena show de fin de año, con reserva.',
     },
     {
+      id: 'como-volver',
+      acceso: 'Cómo volver',
       q: '¿Cómo volver después del brindis del 31 de diciembre?',
       a: 'El Subte cierra a las 21:30 h y vuelve el 1 de enero a las 8 h, según el Gobierno de la Ciudad: después de medianoche no hay. Dejá resuelta la vuelta antes de salir. Todavía no confirmamos el cronograma de trenes y colectivos para esa noche.',
     },
@@ -42,4 +54,4 @@ const PREGUNTAS: Record<string, ReadonlyArray<{ q: string; a: string }>> = {
 };
 
 /** Las preguntas de esa noche o una lista vacía. */
-export const preguntasDelDia = (day: string): ReadonlyArray<{ q: string; a: string }> => PREGUNTAS[day] ?? [];
+export const preguntasDelDia = (day: string): readonly PreguntaDelDia[] => PREGUNTAS[day] ?? [];
