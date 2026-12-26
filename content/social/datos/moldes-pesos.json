@@ -31,7 +31,7 @@
   "de-que-barrio": {
    "peso": 0.023,
    "n": 2,
-   "indice": 0.83,
+   "indice": 0.84,
    "estado": "explorar (pocos datos)"
   },
   "plan-segun-el-cielo": {
@@ -127,7 +127,7 @@
   "Paseos": {
    "n": 15,
    "seguidores": 17.4,
-   "indice": 1.2
+   "indice": 1.19
   },
   "Barrios": {
    "n": 2,

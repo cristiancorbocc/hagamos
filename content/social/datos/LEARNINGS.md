@@ -90,7 +90,7 @@
   - Rinde: moldes ciudad-numeros (1.24, n=14) · barrio-que-no (1.23, n=4) · a-o-b (1.11, n=11); temas Experiencia distinta (1.73, n=2) · Historia y datos (1.27, n=20) · Paseos (1.23, n=15); turnos tarde (1.11, n=51); gancho brecha de curiosidad (~233).
   - Cambiar: moldes marca (0.6, n=5) · se-termina (0.73, n=4) · gratis-y-bueno (0.8, n=8); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=142
-  - Rinde: moldes barrio-que-no (2.05, n=4) · ciudad-numeros (1.39, n=14) · sin-sufrir (1.38, n=12); temas Comer (1.94, n=2) · Salir (1.58, n=2) · Barrios (1.58, n=3); turnos tarde (1.05, n=47) · mañana (1.03, n=30); gancho brecha de curiosidad (~174).
+  - Rinde: moldes barrio-que-no (2.05, n=4) · ciudad-numeros (1.39, n=14) · sin-sufrir (1.38, n=12); temas Comer (1.93, n=2) · Salir (1.58, n=2) · Barrios (1.58, n=3); turnos tarde (1.05, n=47) · mañana (1.03, n=30); gancho brecha de curiosidad (~174).
   - Cambiar: moldes marca (0.41, n=8) · gratis-y-bueno (0.56, n=8) · se-termina (0.56, n=4); temas Marca (0.41, n=7) · Agenda (0.53, n=4) · Palermo (0.62, n=6); molde × tema a evitar marca × Marca (0.41, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
