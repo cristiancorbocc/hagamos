@@ -257,6 +257,13 @@ jobs:
             if node scripts/lib/git-token.mjs pull --rebase -X theirs origin main && node scripts/lib/git-token.mjs push origin HEAD:main; then exit 0; fi
             git rebase --abort 2>/dev/null || true; sleep $((i*5))
           done; exit 1
+      # El push con el token de Actions no dispara la subida: se pide acá para que el video ya esté en el sitio, que es de
+      # donde lo leen Instagram y Facebook, y no espere la revisión de cada 30 minutos (26/12/2026).
+      - name: Pedir la subida del sitio
+        continue-on-error: true
+        env:
+          SUBIDA_TOKEN: ${{ github.token }}
+        run: node scripts/subida/cloudflare.mjs avisar moldes
       - name: Avisar al robot de redes
         # Una pieza atrasada (su turno ya pasó, dentro de las 6 h) sale en la corrida que se larga ahora.
         env:
