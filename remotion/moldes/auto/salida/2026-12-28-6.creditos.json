@@ -1,0 +1,36 @@
+{
+ "fotos": {
+  "i1": {
+   "medida": [
+    2400,
+    1691
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Casa Viacava, Virginio Colombo 03.jpg"
+  },
+  "i2": {
+   "medida": [
+    1389,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Casa Viacava, Virginio Colombo 01.jpg"
+  },
+  "i3": {
+   "medida": [
+    2365,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Casa Viacava, Virginio Colombo 02.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Industrial Revolution",
+  "credito": "Música: «Industrial Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
