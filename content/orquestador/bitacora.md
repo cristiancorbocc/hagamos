@@ -495,3 +495,8 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - Redes 🟡: los 6 turnos de hoy salieron (08:00 y 12:30 con 13 a 15 min de atraso). Pinterest 5/5, TikTok sin perdidos, sin fallos sin recuperar. Puntualidad semanal 89 % (Threads 72 %, a vigilar).
 - Cola: `cobertura.mjs --horas 24` completa y valida (2026-12-25 turnos 1 a 8 ✓). Agenda de mañana: nada vencido. Sin despachos.
 - Abierto 🔴: Agenda + Quality Gate de las 03:30 guardó con 471 min de atraso (GitHub atrasa crons); 2 páginas no indexadas (blog fin de semana largo de diciembre con redirección; `/agenda/cur-corporum-solidorum-cierre-nora-fisch` 404), tema del analista SEO/GEO. Nada para el dueño.
+
+## Orquestador (25/12/2026 23:30)
+- Parte 🟡 (0 en rojo). Redes: 6 turnos vencidos salieron en las 5 redes (TikTok a bandeja), sin fallos sin recuperar, Pinterest 5/5.
+- Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Sin despachos.
+- Amarillos: puntualidad semanal 83 % (Threads 70 %); medición de "Agenda desde la PC" no posible por copia corta del repo. Sin pendientes nuevos para el dueño.

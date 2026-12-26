@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-25T14:45:02.067Z",
+  "generadoEn": "2026-12-26T02:38:02.492Z",
   "fecha": "2026-12-25",
-  "hora": "11:45",
+  "hora": "23:38",
   "general": "🟡",
   "senales": [
     {
@@ -119,7 +119,7 @@
   ],
   "turnos": {
     "estado": "🟢",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": []
   },
   "puntualidad": {
@@ -137,34 +137,34 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 350 ms) · 1825 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 633 ms) · 1891 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "293 (▲ 85 %)"
+        "292 (▲ 85 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "215 (▲ 97 %)"
+        "218 (▲ 100 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "73 %"
+        "75 %"
       ],
       [
         "Permanencia promedio",
-        "131 s (▼ 57 %)"
+        "130 s (▼ 57 %)"
       ],
       [
         "Meta del mes",
-        "735 de 2000 (36.8 %) · ritmo 7 d 44/día · hace falta 181/día"
+        "721 de 2000 (36.1 %) · ritmo 7 d 42/día · hace falta 183/día"
       ],
       [
         "↳ Google",
-        "169 sesiones (▲ 76 %) · 49 s · rebote 21 %"
+        "168 sesiones (▲ 75 %) · 51 s · rebote 18 %"
       ],
       [
         "↳ Bing",
@@ -176,7 +176,7 @@
       ],
       [
         "↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude)",
-        "47 sesiones · 41 s · rebote 32 %"
+        "47 sesiones · 43 s · rebote 32 %"
       ],
       [
         "↳ Redes sociales",
@@ -184,30 +184,30 @@
       ],
       [
         "↳ Directo",
-        "69 sesiones (▲ 109 %) · 42 s · rebote 52 %"
+        "55 sesiones (▲ 67 %) · 46 s · rebote 40 %"
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 1043 contra 2000.",
+      "Meta del mes fuera de ritmo: proyección 1015 contra 2000.",
       "Redes sociales cayó 56 % contra la semana anterior.",
       "Posible robot en Analytics: pantalla 432x984, Spanish, Argentina (San Nicolas de los Arroyos, Buenos Aires): 4 sesiones, 0 % con interacción, 2 s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md)."
     ]
   },
   "agenda": {
-    "estado": "🟢",
-    "nota": "979 planes vigentes · Firecrawl: quedan 999 de 1000 hasta el 06/01 (81 por día) · gasto del período por quién: import-events 1, navegador 0 · lecturas gratis por el navegador propio: 42",
+    "estado": "🟡",
+    "nota": "1042 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · Firecrawl: quedan 999 de 1000 hasta el 06/01 (84 por día) · gasto del período por quién: import-events 1, navegador 0 · lecturas gratis por el navegador propio: 42",
     "cuenta": {
-      "total": 979,
-      "stand-up": 17,
-      "Exposición": 61,
-      "Otros": 19,
-      "Paseo": 30,
-      "Música": 583,
+      "total": 1042,
+      "stand-up": 35,
+      "Exposición": 81,
+      "Otros": 18,
+      "Paseo": 34,
+      "Música": 597,
       "Deporte": 3,
-      "Teatro": 123,
-      "Infantil": 17,
-      "Danza": 9,
-      "Cine": 19,
+      "Teatro": 143,
+      "Infantil": 18,
+      "Danza": 12,
+      "Cine": 21,
       "Fiesta": 86,
       "Gastronomía": 15,
       "Feria": 14
@@ -239,8 +239,8 @@
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟢",
-      "atrasoMin": 57,
-      "nota": "tocaba 12-25 06:00 ART; guardó 12-25 07:09, atraso 57 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "pistas-redes",
@@ -259,9 +259,9 @@
     {
       "id": "agenda-pc",
       "nombre": "Agenda desde la PC (Teatrina)",
-      "estado": "🟢",
+      "estado": "🟡",
       "atrasoMin": null,
-      "nota": "subió hace 2 h"
+      "nota": "no se pudo medir: la copia del repo es corta (git fetch --unshallow y repetí)"
     }
   ],
   "fallosRedes": {
@@ -270,19 +270,16 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 1/5 (tocaban 1 a las 11:45), último pin 2026-12-25 10:30.",
-    "hoy": 1,
-    "esperados": 1,
-    "ultimo": "2026-12-25 10:30",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:38), último pin 2026-12-25 20:17.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-25 20:17",
     "errorsSeguidos": 0
   },
   "mediciones": {
-    "estado": "🟡",
-    "nota": "2 para mirar hoy o vencidas.",
-    "filas": [
-      "🟡 `fichas-vencidas-colon-bib` (25/12, es hoy): Fichas vencidas (#14), Teatro Colón EN (#11), Bib Gourmand EN (#20) → Search Console / Analytics",
-      "🟡 `pruebas-p2-p4` (25/12, es hoy): Pruebas P2 y P4 del ciclo semanal → content/experimentos.json y Search Console / Analytics"
-    ]
+    "estado": "🟢",
+    "nota": "ninguna para hoy ni vencida.",
+    "filas": []
   },
   "vencimientos": {
     "estado": "🟢",
@@ -291,11 +288,11 @@
   },
   "estadoMd": {
     "estado": "🟢",
-    "lineas": 125,
-    "nota": "125 líneas, dentro de la regla."
+    "lineas": 129,
+    "nota": "129 líneas, dentro de la regla."
   },
   "indexacion": {
-    "estado": "🟡",
-    "nota": "1 de 30 páginas clave para mirar: 🟡 `/agenda/carnaval`: Google no la tiene indexada (Excluida por una etiqueta \"noindex\"). Qué hacer: docs/SEO_GEO.md § Alarma de indexación"
+    "estado": "🟢",
+    "nota": "30 páginas clave aparecen bien"
   }
 }
