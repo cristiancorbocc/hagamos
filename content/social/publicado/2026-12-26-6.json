@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-26T18:30:03.286Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1723153696032409",
@@ -29,6 +29,12 @@
     "huella": "chehagamos-2026-12-26-6",
     "texto_final": "Tres íconos porteños que casi todos ubican mal: la Casa Rosada (Monserrat), el Palacio de Justicia o los Tribunales (San Nicolás) y el Congreso (Balvanera). Mandáselo a quien va a errar en todas. https://www.chehagamos.com/juegos\n\nMúsica: «Sneaky Adventure», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #barriosporteños #porteños",
     "link_final": "https://www.chehagamos.com/juegos",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-25-7 (2026-12-25)",
+    "at": "2026-12-26T18:30:26.194Z"
   }
 }
