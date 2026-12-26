@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-25",
-  "actualizado": "20:56",
+  "actualizado": "21:44",
   "piezas": {
     "2026-12-25": {
       "instagram": {
@@ -148,11 +148,6 @@
       "youtube": {
         "estado": "publicado",
         "hora": "15:30"
-      },
-      "general": {
-        "estado": "fallo",
-        "motivo": "falta el video content/youtube/san-telmo-historia-y-5-planes.mp4",
-        "hora": "20:56"
       }
     }
   }

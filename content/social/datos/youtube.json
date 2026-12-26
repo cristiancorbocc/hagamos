@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-25T23:56:11.465Z",
+  "fetchedAt": "2026-12-26T00:44:42.226Z",
   "account": {
     "viewCount": "16222",
-    "subscriberCount": "21",
+    "subscriberCount": "22",
     "hiddenSubscriberCount": false,
     "videoCount": "144"
   },
@@ -67,19 +67,27 @@
       "title": "¿London City o Café Roma? Dos bares notables de Buenos Aires #Shorts",
       "publishedAt": "2026-12-25T11:00:40Z",
       "privacy": "public",
-      "viewCount": "11",
-      "likeCount": "1",
+      "viewCount": "13",
+      "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
-      "commentCount": "0"
+      "commentCount": "1",
+      "commentList": [
+        {
+          "id": "UgzTV1LLR4WYFLwJIop4AaABAg",
+          "text": "B",
+          "at": "2026-12-26T00:16:32Z",
+          "answered": false
+        }
+      ]
     },
     {
       "id": "lKxWMnbCXkw",
       "title": "Torre Monumental, Retiro: el mirador que suena como el Big Ben #Shorts",
       "publishedAt": "2026-12-25T01:00:42Z",
       "privacy": "public",
-      "viewCount": "25",
-      "likeCount": "0",
+      "viewCount": "33",
+      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

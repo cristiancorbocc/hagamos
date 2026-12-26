@@ -1,4 +1,4 @@
-# LEARNINGS — redes de Che, hagamos (2026-12-25)
+# LEARNINGS — redes de Che, hagamos (2026-12-26)
 
 > Lo genera `node scripts/social/analyze-learnings.mjs` (no editar a mano). Leelo ANTES de escribir cada pieza.
 > Índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención ×10. Publicaciones con 48 h o más.
@@ -12,12 +12,12 @@
 - Sin pieza: 37 personas (bio o perfil de Instagram 31, WhatsApp 5, sin pieza que coincida 1). Total desde redes: 38 personas.
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
-- Piezas: 45 (antes 48).
-- Vistas por pieza: **580** (antes 344) ↑
-- Alcance por pieza (cuentas únicas, Instagram): **205** (antes 137) ↑
-- Retención media: **16 %** (antes 24 %) ↓
-- Guardados + compartidos + comentarios cada 1.000 vistas: **5.4** (antes 8.1) ↓
-- Índice medio: **11.38** (antes 10.01) ↑
+- Piezas: 38 (antes 49).
+- Vistas por pieza: **587** (antes 382) ↑
+- Alcance por pieza (cuentas únicas, Instagram): **225** (antes 142) ↑
+- Retención media: **16 %** (antes 20 %) ↓
+- Guardados + compartidos + comentarios cada 1.000 vistas: **6.2** (antes 7.3) ↓
+- Índice medio: **12.87** (antes 10.15) ↑
 - La rutina de los lunes (06:00) convierte esto en hasta 3 «Ajustes de la semana» en `remotion/moldes/auto/BRIEF_AGENTE.md`.
 
 ## Reglas para el próximo guion
@@ -101,7 +101,7 @@
 - YouTube: repetir barrio-que-no; cambiar marca; gancho brecha de curiosidad; el corte propio rinde menos que el principal: revisar gancho, largo y cierre.
 - Threads: explorar (sin datos); seguir con el corte de su ficha.
 
-## Qué moldes rinden más (2026-12-25)
+## Qué moldes rinden más (2026-12-26)
 
 - 71 piezas con 24 h o más, por alcance, envíos, guardados y vistas. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
 - Moldes (peso para elegir el próximo): gratis-y-bueno 21 % ↑ · barrio-que-no 17 % ↑ · sin-sufrir 15 % ↑ · ciudad-numeros 15 % ↑ · a-o-b 14 % ↑ · se-termina 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · escapada-sin-auto 2 % · marca 2 %.
