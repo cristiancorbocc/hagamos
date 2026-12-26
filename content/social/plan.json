@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-26T11:00:47.217Z",
+ "fetchedAt": "2026-12-26T15:44:58.952Z",
  "dias": {
   "2026-12-24": {
    "generado": "2026-12-22",
@@ -242,16 +242,16 @@
     {
      "hora": "08:00",
      "stem": "2026-12-29-3",
-     "molde": "de-que-barrio",
-     "rol": "probar",
-     "motivo": "falta conocerlo (1 piezas medidas)"
+     "molde": "a-o-b",
+     "rol": "rinde",
+     "motivo": "rinde 1 (1 = promedio; 11 piezas)"
     },
     {
      "hora": "12:30",
      "stem": "2026-12-29",
-     "molde": "ciudad-numeros",
+     "molde": "sin-sufrir",
      "rol": "rinde",
-     "motivo": "rinde 1.09 (1 = promedio; 13 piezas)"
+     "motivo": "rinde 1.1 (1 = promedio; 11 piezas)"
     },
     {
      "hora": "15:30",
@@ -264,23 +264,23 @@
     {
      "hora": "18:30",
      "stem": "2026-12-29-7",
-     "molde": "sin-sufrir",
-     "rol": "rinde",
-     "motivo": "rinde 1.09 (1 = promedio; 11 piezas)"
+     "molde": "de-que-barrio",
+     "rol": "probar",
+     "motivo": "falta conocerlo (1 piezas medidas)"
     },
     {
      "hora": "20:30",
      "stem": "2026-12-29-8",
      "molde": "barrio-que-no",
      "rol": "rinde",
-     "motivo": "rinde 1.32 (1 = promedio; 4 piezas)"
+     "motivo": "rinde 1.33 (1 = promedio; 4 piezas)"
     },
     {
      "hora": "22:00",
      "stem": "2026-12-29-4",
-     "molde": "a-o-b",
+     "molde": "ciudad-numeros",
      "rol": "rinde",
-     "motivo": "rinde 0.99 (1 = promedio; 11 piezas)"
+     "motivo": "rinde 1.06 (1 = promedio; 14 piezas)"
     }
    ]
   }

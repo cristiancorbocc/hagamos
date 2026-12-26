@@ -30,12 +30,12 @@ Turnos escritos que siguieron el plan: **30 de 30**.
 
 | Turno | Archivo | Molde | Para qué | Por qué |
 |---|---|---|---|---|
-| 08:00 | 2026-12-29-3 | de-que-barrio | probar | falta conocerlo (1 piezas medidas) |
-| 12:30 | 2026-12-29 | ciudad-numeros | rinde | rinde 1.09 (1 = promedio; 13 piezas) |
+| 08:00 | 2026-12-29-3 | a-o-b | rinde | rinde 1 (1 = promedio; 11 piezas) |
+| 12:30 | 2026-12-29 | sin-sufrir | rinde | rinde 1.1 (1 = promedio; 11 piezas) |
 | 15:30 | 2026-12-29-6 | gratis-y-bueno | prueba `"prueba": "gratis-finde-con-eventos"` | «Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día ("evento": "<id>"). |
-| 18:30 | 2026-12-29-7 | sin-sufrir | rinde | rinde 1.09 (1 = promedio; 11 piezas) |
-| 20:30 | 2026-12-29-8 | barrio-que-no | rinde | rinde 1.32 (1 = promedio; 4 piezas) |
-| 22:00 | 2026-12-29-4 | a-o-b | rinde | rinde 0.99 (1 = promedio; 11 piezas) |
+| 18:30 | 2026-12-29-7 | de-que-barrio | probar | falta conocerlo (1 piezas medidas) |
+| 20:30 | 2026-12-29-8 | barrio-que-no | rinde | rinde 1.33 (1 = promedio; 4 piezas) |
+| 22:00 | 2026-12-29-4 | ciudad-numeros | rinde | rinde 1.06 (1 = promedio; 14 piezas) |
 
 ## Pruebas
 

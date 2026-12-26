@@ -769,7 +769,7 @@
   },
   "tiktok": {
    "metrica": "vistas",
-   "observaciones": 147,
+   "observaciones": 148,
    "moldes": {
     "se-termina": {
      "peso": 0.023,
@@ -814,15 +814,15 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.189,
+     "peso": 0.19,
      "n": 11,
-     "indice": 1.09,
+     "indice": 1.1,
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.207,
+     "peso": 0.209,
      "n": 4,
-     "indice": 1.21,
+     "indice": 1.22,
      "estado": "explotar"
     },
     "sin-sufrir": {
@@ -832,9 +832,9 @@
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.214,
-     "n": 13,
-     "indice": 1.26,
+     "peso": 0.21,
+     "n": 14,
+     "indice": 1.23,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
@@ -854,7 +854,7 @@
     "Calor en la ciudad": {
      "n": 1,
      "seguidores": 591,
-     "indice": 1.51
+     "indice": 1.52
     },
     "La noche porteña": {
      "n": 1,
@@ -879,7 +879,7 @@
     "Plan para hoy": {
      "n": 12,
      "seguidores": 2506,
-     "indice": 1.06
+     "indice": 1.07
     },
     "El finde": {
      "n": 1,
@@ -979,7 +979,7 @@
     "Belgrano": {
      "n": 2,
      "seguidores": 198,
-     "indice": 0.8
+     "indice": 0.81
     },
     "Recoleta": {
      "n": 2,
@@ -1059,12 +1059,12 @@
     "Comer y beber": {
      "n": 4,
      "seguidores": 1036,
-     "indice": 1.19
+     "indice": 1.2
     },
     "Historia y datos": {
-     "n": 18,
-     "seguidores": 4755,
-     "indice": 1.31
+     "n": 19,
+     "seguidores": 4900,
+     "indice": 1.29
     },
     "Paseos": {
      "n": 14,
@@ -1089,9 +1089,9 @@
      "indice": 0.94
     },
     "tarde": {
-     "n": 49,
-     "seguidores": 10667,
-     "indice": 1.12
+     "n": 50,
+     "seguidores": 10812,
+     "indice": 1.11
     },
     "mañana": {
      "n": 26,
@@ -1103,7 +1103,7 @@
     "sin-molde × Calor en la ciudad": {
      "n": 1,
      "seguidores": 591,
-     "indice": 1.51
+     "indice": 1.52
     },
     "sin-molde × La noche porteña": {
      "n": 1,
@@ -1228,7 +1228,7 @@
     "sin-molde × Belgrano": {
      "n": 2,
      "seguidores": 198,
-     "indice": 0.8
+     "indice": 0.81
     },
     "sin-molde × Recoleta": {
      "n": 2,
@@ -1343,7 +1343,7 @@
     "a-o-b × Comer y beber": {
      "n": 4,
      "seguidores": 1036,
-     "indice": 1.19
+     "indice": 1.2
     },
     "gratis-y-bueno × Gratis": {
      "n": 7,
@@ -1366,9 +1366,9 @@
      "indice": 0.92
     },
     "ciudad-numeros × Historia y datos": {
-     "n": 12,
-     "seguidores": 3377,
-     "indice": 1.36
+     "n": 13,
+     "seguidores": 3522,
+     "indice": 1.33
     },
     "sin-sufrir × Paseos": {
      "n": 9,
@@ -1409,7 +1409,7 @@
   },
   "youtube": {
    "metrica": "vistas",
-   "observaciones": 137,
+   "observaciones": 138,
    "moldes": {
     "se-termina": {
      "peso": 0.023,
@@ -1432,7 +1432,7 @@
     "mito-o-verdad": {
      "peso": 0.023,
      "n": 5,
-     "indice": 0.62,
+     "indice": 0.63,
      "estado": "explorar (rinde menos)"
     },
     "de-que-barrio": {
@@ -1454,33 +1454,33 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.165,
+     "peso": 0.167,
      "n": 11,
-     "indice": 1.23,
+     "indice": 1.24,
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.255,
+     "peso": 0.257,
      "n": 4,
-     "indice": 2.01,
+     "indice": 2.02,
      "estado": "explotar"
     },
     "sin-sufrir": {
-     "peso": 0.186,
+     "peso": 0.188,
      "n": 11,
-     "indice": 1.41,
+     "indice": 1.42,
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.187,
-     "n": 13,
-     "indice": 1.42,
+     "peso": 0.181,
+     "n": 14,
+     "indice": 1.36,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
      "peso": 0.023,
      "n": 5,
-     "indice": 0.62,
+     "indice": 0.63,
      "estado": "explorar (rinde menos)"
     },
     "marca": {
@@ -1529,7 +1529,7 @@
     "¿Adiviná dónde es?": {
      "n": 2,
      "seguidores": 385,
-     "indice": 1.28
+     "indice": 1.29
     },
     "Comer": {
      "n": 2,
@@ -1539,12 +1539,12 @@
     "Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 2.99
+     "indice": 3
     },
     "Hoy": {
      "n": 1,
      "seguidores": 110,
-     "indice": 0.99
+     "indice": 1
     },
     "Salir": {
      "n": 2,
@@ -1553,13 +1553,13 @@
     },
     "Cultura": {
      "n": 3,
-     "seguidores": 277,
+     "seguidores": 276,
      "indice": 0.91
     },
     "Escapadas": {
      "n": 7,
      "seguidores": 453,
-     "indice": 0.7
+     "indice": 0.71
     },
     "Plan para hoy": {
      "n": 8,
@@ -1604,7 +1604,7 @@
     "Palermo": {
      "n": 6,
      "seguidores": 285,
-     "indice": 0.61
+     "indice": 0.62
     },
     "San Nicolás": {
      "n": 3,
@@ -1702,9 +1702,9 @@
      "indice": 0.76
     },
     "Historia y datos": {
-     "n": 18,
-     "seguidores": 2112,
-     "indice": 1.04
+     "n": 19,
+     "seguidores": 2137,
+     "indice": 1.01
     },
     "Paseos": {
      "n": 14,
@@ -1713,7 +1713,7 @@
     },
     "Barrios": {
      "n": 2,
-     "seguidores": 680,
+     "seguidores": 679,
      "indice": 1.81
     },
     "Agenda": {
@@ -1725,17 +1725,17 @@
    "turnos": {
     "noche": {
      "n": 63,
-     "seguidores": 6680,
+     "seguidores": 6681,
      "indice": 0.95
     },
     "tarde": {
-     "n": 44,
-     "seguidores": 5322,
-     "indice": 1.07
+     "n": 45,
+     "seguidores": 5346,
+     "indice": 1.06
     },
     "mañana": {
      "n": 30,
-     "seguidores": 3404,
+     "seguidores": 3402,
      "indice": 1.01
     }
    },
@@ -1773,12 +1773,12 @@
     "sin-molde × Gratis": {
      "n": 3,
      "seguidores": 1300,
-     "indice": 2.43
+     "indice": 2.44
     },
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
      "seguidores": 385,
-     "indice": 1.28
+     "indice": 1.29
     },
     "sin-molde × Comer": {
      "n": 2,
@@ -1788,12 +1788,12 @@
     "sin-molde × Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 2.99
+     "indice": 3
     },
     "sin-molde × Hoy": {
      "n": 1,
      "seguidores": 110,
-     "indice": 0.99
+     "indice": 1
     },
     "sin-molde × Salir": {
      "n": 2,
@@ -1808,7 +1808,7 @@
     "sin-molde × Escapadas": {
      "n": 2,
      "seguidores": 255,
-     "indice": 1.05
+     "indice": 1.06
     },
     "sin-molde × Plan para hoy": {
      "n": 3,
@@ -1853,7 +1853,7 @@
     "sin-molde × Palermo": {
      "n": 6,
      "seguidores": 285,
-     "indice": 0.61
+     "indice": 0.62
     },
     "sin-molde × San Nicolás": {
      "n": 3,
@@ -1992,8 +1992,8 @@
     },
     "mito-o-verdad × Historia y datos": {
      "n": 5,
-     "seguidores": 197,
-     "indice": 0.59
+     "seguidores": 198,
+     "indice": 0.6
     },
     "de-que-barrio × Historia y datos": {
      "n": 1,
@@ -2006,9 +2006,9 @@
      "indice": 0.8
     },
     "ciudad-numeros × Historia y datos": {
-     "n": 12,
-     "seguidores": 1911,
-     "indice": 1.33
+     "n": 13,
+     "seguidores": 1935,
+     "indice": 1.27
     },
     "sin-sufrir × Paseos": {
      "n": 9,
@@ -2017,23 +2017,23 @@
     },
     "barrio-que-no × Barrios": {
      "n": 2,
-     "seguidores": 680,
+     "seguidores": 679,
      "indice": 1.81
     },
     "a-o-b × Paseos": {
      "n": 5,
      "seguidores": 1102,
-     "indice": 1.6
+     "indice": 1.61
     },
     "se-termina × Agenda": {
      "n": 3,
      "seguidores": 64,
-     "indice": 0.59
+     "indice": 0.6
     },
     "a-o-b × Cultura": {
      "n": 2,
-     "seguidores": 48,
-     "indice": 0.69
+     "seguidores": 47,
+     "indice": 0.68
     },
     "arma-tu-salida × Agenda": {
      "n": 1,
@@ -2043,7 +2043,7 @@
     "barrio-que-no × San Telmo": {
      "n": 1,
      "seguidores": 375,
-     "indice": 1.58
+     "indice": 1.59
     }
    }
   },
