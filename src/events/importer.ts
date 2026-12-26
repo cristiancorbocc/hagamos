@@ -479,8 +479,13 @@ const clave = (texto: string): Clave => {
 };
 
 /** Título y lugar de una actividad, listos para comparar: se calculan una vez por actividad, no una vez por par. */
-type Claves = { titulo: Clave; lugar: Clave };
-const clavesDe = (e: AgendaEvent): Claves => ({ titulo: clave(titleKey(e.title)), lugar: clave(lugarBase(e.venue)) });
+type Claves = { titulo: Clave; lugar: Clave; calle: string };
+const clavesDe = (e: AgendaEvent): Claves => ({
+  titulo: clave(titleKey(e.title)),
+  lugar: clave(lugarBase(e.venue)),
+  // Calle y altura, sin piso ni sala ("Florida 165, subsuelo" → "florida 165"); '' si no tiene altura.
+  calle: /^.*?[a-z] \d{2,5}(?= |$)/.exec(titleKey(e.address ?? ''))?.[0] ?? '',
+});
 
 /** Palabras que no distinguen un plan de otro: "Visita guiada a la AMIA" y "Visita guiada al edificio de AMIA". */
 const VACIAS = new Set(['a', 'al', 'de', 'del', 'el', 'en', 'la', 'las', 'los', 'y', 'un', 'una']);
@@ -502,18 +507,44 @@ function unicoDia(e: AgendaEvent): string | null {
 /** Las horas de inicio del horario, juntas ("18:00", "20:30|22:00"); '' si no hay. */
 const horasDe = (e: AgendaEvent) => scheduleSegments(e.schedule).map((s) => (s.info.kind === 'times' ? s.info.times.join('|') : s.info.from)).join('|');
 
+/** Dos fichas de la misma lectura. La curada y la que trae el robot del mismo sitio son dos lecturas distintas. */
+const mismaFuente = (a: AgendaEvent, b: AgendaEvent) => a.sourceName === b.sourceName && a.id.startsWith('cur-') === b.id.startsWith('cur-');
+
+/** Lo que va entre paréntesis suele ser el ciclo, y un ciclo tiene muchos títulos. */
+const cicloDe = (e: AgendaEvent) => titleKey(/\(.*\)/.exec(e.title)?.[0] ?? '');
+
 /**
  * Dos fuentes con otro título para lo mismo (26/12/2026): la misma sala, el mismo único día, la misma hora y una palabra
  * propia en común ("Cosmic Funk en Café Berlín" y "Cosmic Funk: tributo a Jamiroquai"). Dentro de una misma fuente no:
  * una sala puede dar dos obras a la vez.
  */
 function mismaFuncion(a: AgendaEvent, ca: Claves, b: AgendaEvent, cb: Claves): boolean {
-  if (a.sourceName === b.sourceName) return false;
+  if (mismaFuente(a, b)) return false;
   const dia = unicoDia(a);
   if (!dia || dia !== unicoDia(b)) return false;
-  if (!ca.titulo.lista.some((p) => p.length >= 5 && cb.titulo.palabras.has(p) && !GENERICAS.test(p) && !ca.lugar.palabras.has(p) && !cb.lugar.palabras.has(p))) return false;
-  const horas = horasDe(a);
-  return horas !== '' && horas === horasDe(b);
+  const ciclo = cicloDe(a);
+  const propias = ca.titulo.lista.filter((p) => p.length >= 5 && cb.titulo.palabras.has(p) && !GENERICAS.test(p) && !ciclo.includes(p) && !ca.lugar.palabras.has(p) && !cb.lugar.palabras.has(p)).length;
+  const [ha, hb] = [horasDe(a), horasDe(b)];
+  // Si una de las dos no trae la hora, hacen falta dos palabras propias.
+  return ha && hb ? propias > 0 && ha === hb : propias > 1;
+}
+
+/** ¿Las funciones de `a` son parte de las de `b`, que dice qué días tiene? ("mié 30/12" y "los miércoles"). */
+const funcionDe = (a: AgendaEvent, b: AgendaEvent) =>
+  !!(b.days ?? b.weekdays) && (a.days ?? (a.start === a.end ? [a.start] : [])).some((d) => ocurreEnRango(b, d, d));
+
+/**
+ * Lo que va antes de los dos puntos, la barra o un paréntesis es igual (26/12/2026): "BEBOP R&B COLLECTIVE | TODOS LOS
+ * MIÉRCOLES" y "Bebop R&B Collective: miércoles de diciembre". Entre fuentes distintas, el mismo día y sin horas que se
+ * contradigan; en una misma fuente, solo si cambia el paréntesis (las tandas de entradas de una fiesta).
+ */
+function mismaCabeza(a: AgendaEvent, b: AgendaEvent): boolean {
+  const misma = mismaFuente(a, b);
+  const cabeza = (e: AgendaEvent) => titleKey(e.title.split(misma ? '(' : /[:|(]/)[0]!);
+  const c = cabeza(a);
+  if (c.split(' ').length < 3 || c !== cabeza(b) || !(a.start === b.start || funcionDe(a, b) || funcionDe(b, a))) return false;
+  const [ha, hb] = [horasDe(a), horasDe(b)];
+  return ha === hb || (!misma && (!ha || !hb));
 }
 
 /** Mismo lugar aunque una fuente sume la sala o el nombre completo ("Palacio Libertad" y "Palacio Libertad Domingo F. Sarmiento"). */
@@ -536,16 +567,18 @@ function mismoPlanConClaves(a: AgendaEvent, ca: Claves, b: AgendaEvent, cb: Clav
   if (a.id === b.id) return true;
   if (!overlaps(a, b)) return false;
   if (ca.titulo.texto === cb.titulo.texto) return true;
-  if (!mismoLugar(ca.lugar, cb.lugar)) return false;
+  const lugar = mismoLugar(ca.lugar, cb.lugar);
+  if (!lugar && !(ca.calle && ca.calle === cb.calle)) return false;
   const [corto, largo] = ca.titulo.texto.length <= cb.titulo.texto.length ? [ca.titulo, cb.titulo] : [cb.titulo, ca.titulo];
   // La curada suma "en <sala>" al título: el mismo plan (regla del 09/12, sin límite de fechas).
   if (corto.lista.length >= 3 && largo.texto.startsWith(`${corto.texto} en `)) return true;
   // Lo mismo si una suma un detalle atrás de un título de tres palabras o más ("La Bomba de Tiempo: los lunes en el Konex").
   if (corto.lista.length >= 3 && largo.texto.startsWith(`${corto.texto} `)) return true;
-  if (mismaFuncion(a, ca, b, cb)) return true;
+  if (mismaCabeza(a, b)) return true;
+  if (lugar && mismaFuncion(a, ca, b, cb)) return true;
   // Un título muy corto suelto ("Jazz") no alcanza para decir que es el mismo plan.
   if (corto.texto.replace(/ /g, '').length < 5) return false;
-  return palabrasDentro(corto, largo) && Math.abs(daysBetween(a.start, b.start)) <= 7;
+  return palabrasDentro(corto, largo) && (Math.abs(daysBetween(a.start, b.start)) <= 7 || (largo.texto.includes(corto.texto) && !`${cicloDe(a)} ${cicloDe(b)}`.includes(corto.texto) && (funcionDe(a, b) || funcionDe(b, a))));
 }
 
 /** Cuánto aporta una ficha: entradas, descripción, dirección y la lectura más reciente. */

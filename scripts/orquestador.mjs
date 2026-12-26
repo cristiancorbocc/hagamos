@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import {
-  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarEstadoMd, evaluarMediciones, evaluarVencimientos, cerrarMedicion, evaluarFuentesAgenda, evaluarPisoPlanes, estadoSaldoFirecrawl, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
+  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarDatosAgenda, evaluarColaManana, evaluarEstadoMd, evaluarMediciones, evaluarVencimientos, cerrarMedicion, evaluarFuentesAgenda, evaluarPisoPlanes, estadoSaldoFirecrawl, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
 import { ERRORES, evaluarPinterest } from './lib/pinterest-semaforo.mjs';
 import { lineaIndexacion } from './lib/indexacion.mjs';
@@ -16,6 +16,8 @@ import { lineaSeguidores } from './lib/seguidores.mjs';
 import { archivosEnv, loadKey } from './firecrawl-scrape.mjs';
 import { gastoPorQuien, lecturasDe, leerLibro } from './lib/firecrawl-gasto.mjs';
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
+import { costoDe } from '../src/events/costo.ts';
+import { sinHora } from '../src/events/horario.ts';
 import { ROBOTS_RELOJ, corridaAMedir, crones, evaluarAgendaPc, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
@@ -239,6 +241,20 @@ const agenda = evaluarAgenda(
   hoy,
   existsSync('content/agenda/bitacora.md') ? leerTexto('content/agenda/bitacora.md') : '',
 );
+{
+  const datos = evaluarDatosAgenda(
+    ['content/events.json', 'content/curated-events.json'].flatMap((f) => {
+      const j = leerJson(f);
+      return Array.isArray(j) ? j : [];
+    }),
+    hoy,
+    { sinHora, costoDe },
+  );
+  if (datos.nota) {
+    agenda.estado = peor(agenda.estado, datos.estado);
+    agenda.nota += ` · ${datos.nota}`;
+  }
+}
 {
   const ev = leerJson('content/events.json');
   const fuentes = evaluarFuentesAgenda(Array.isArray(ev) ? ev : [], hoy, leerJson('content/curaduria/lectura-fuentes.json') ?? {}, (leerJson('content/fuentes-curaduria.json')?.fuentes ?? []).filter((f) => f.estado === 'bloquea').map((f) => f.nombre));

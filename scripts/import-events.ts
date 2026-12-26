@@ -62,6 +62,7 @@ import {
 import { averiguarBarrios, completarBarrios, type Direcciones } from '../src/events/barrioPorDireccion.ts';
 import { importLinda, LINDA_API, soloLoQueFalta } from '../src/events/linda.ts';
 import { conIdsLegibles } from '../src/events/idsLegibles.ts';
+import { conCostos, costosAPedir, leerCosto, podarCostos, type Costos } from '../src/events/costoFuente.ts';
 import { sinHora } from '../src/events/horario.ts';
 import { conFunciones, funcionesDeObra, importTeatrina, obrasAPedir, reusarFunciones, SIN_HORA_PUBLICADA, TEATRINA_INDICES, TEATRINA_SALAS, TOPE_OBRAS } from '../src/events/teatrina.ts';
 import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
@@ -116,6 +117,8 @@ const terminadasFile = join(root, 'content', 'curaduria', 'terminadas.json');
 const retiradasFile = join(root, 'content', 'curaduria', 'retiradas.json');
 // Fichas de boleterías ya leídas (12/12/2026): cuándo y qué dio cada una, para leer primero lo nuevo (src/events/boleterias.ts).
 const leidasFile = join(root, 'content', 'curaduria', 'boleterias-leidas.json');
+// Qué dice la página de cada plan sobre el costo y cuándo se leyó (26/12/2026, src/events/costoFuente.ts).
+const costosFile = join(root, 'content', 'curaduria', 'costos.json');
 // Último día en que cada fuente abierta se leyó bien (17/12/2026): lo usa el parte del orquestador (evaluarFuentesAgenda).
 const lecturaFuentesFile = join(root, 'content', 'curaduria', 'lectura-fuentes.json');
 
@@ -336,9 +339,10 @@ async function readTeatrina(source: SourceEntry, now: Date, leidas: FichasLeidas
     await sleep(2000);
     try {
       const salaDeLaObra = report.salaDe.get(e.id)!;
-      const con = conFunciones(e, funcionesDeObra(await fetchPermitido(e.sourceUrl), salaDeLaObra, today));
+      const html = await fetchPermitido(e.sourceUrl);
+      const con = conCostos([conFunciones(e, funcionesDeObra(html, salaDeLaObra, today))], { [e.sourceUrl]: { costo: leerCosto(html, e.sourceUrl), leida: today } })[0]!;
       listos.set(e.id, con);
-      leidas[e.sourceUrl] = { leida: today, resultado: con === e ? SIN_HORA_PUBLICADA : 'ok' };
+      leidas[e.sourceUrl] = { leida: today, resultado: sinHora(con) ? SIN_HORA_PUBLICADA : 'ok' };
       seguidas = 0;
     } catch (error) {
       console.log(`::warning::Teatrina: ${e.sourceUrl}: ${error instanceof Error ? error.message : String(error)}`);
@@ -672,6 +676,36 @@ function bitacoraDescartes(today: string, cur: ResultadoGate, esc: GateEscapadas
 
 // ---------- Corrida ----------
 
+/**
+ * Lee el costo de los planes que no lo tienen (26/12/2026). Cada sitio a su ritmo (1,5 s entre páginas) y varios sitios a la
+ * vez; uno que falla 5 veces seguidas se deja para mañana. `--costos=N` cambia el tope de páginas.
+ */
+async function leerCostos(events: readonly AgendaEvent[], costos: Costos, today: string): Promise<void> {
+  const tope = Number([...args].find((a) => a.startsWith('--costos='))?.slice(9)) || 120;
+  const porSitio = new Map<string, string[]>();
+  for (const u of costosAPedir(events, costos, today, tope)) porSitio.set(new URL(u).hostname, [...(porSitio.get(new URL(u).hostname) ?? []), u]);
+  let leidas = 0;
+  let conDato = 0;
+  const fallas: string[] = [];
+  await Promise.all([...porSitio.values()].map(async (urls) => {
+    let seguidas = 0;
+    for (const url of urls) {
+      try {
+        const costo = leerCosto(await fetchPermitido(url), url);
+        costos[url] = { costo, leida: today };
+        leidas += 1;
+        if (costo) conDato += 1;
+        seguidas = 0;
+      } catch (error) {
+        fallas.push(`${new URL(url).hostname} (${error instanceof Error ? error.message : String(error)})`);
+        if (++seguidas >= 5) return;
+      }
+      await sleep(1500);
+    }
+  }));
+  console.log(`Costos: ${leidas} páginas leídas en ${porSitio.size} sitios, ${conDato} lo dicen${fallas.length ? `; no se pudo: ${[...new Set(fallas)].slice(0, 12).join(', ')}` : ''}`);
+}
+
 async function main(): Promise<void> {
   const now = new Date();
   const today = todayInBuenosAires(now);
@@ -728,11 +762,21 @@ async function main(): Promise<void> {
     }
     events = completarBarrios(events, direcciones);
   }
+  // Costo (26/12/2026): se lee en la página de cada plan que no lo trae y se completa en la agenda y en la curaduría.
+  const costosLeidos = leerJson(costosFile);
+  const costos: Costos = costosLeidos && typeof costosLeidos === 'object' ? { ...(costosLeidos as Costos) } : {};
+  const curadosHoy = leerJson(curatedFile);
+  const paraCosto = [...events, ...(Array.isArray(curadosHoy) ? (curadosHoy as AgendaEvent[]) : [])];
+  if (!SOLO_CURADURIA && !SIN_RED) await leerCostos(paraCosto, costos, today);
+  events = conCostos(events, costos);
   const invalid = events.flatMap((e) => validateEvent(e).map((err) => `${e.id}: ${err}`));
   if (invalid.length > 0) throw new Error(`Eventos inválidos, no se publica nada:\n${invalid.join('\n')}`);
 
   // Quality Gate de la curaduría (validaciones 1 a 6).
   const cur = await gateCuraduria(today, events, revisarTodo);
+  const sinCosto = cur.aprobados;
+  cur.aprobados = conCostos(sinCosto, costos);
+  const costoNuevo = cur.aprobados.some((e, i) => e !== sinCosto[i]);
   const esc = await gateEscapadas(today, revisarTodo);
   const invalidCur = cur.aprobados.flatMap((e) => validateEvent(e).map((err) => `${e.id}: ${err}`));
   if (invalidCur.length > 0) throw new Error(`Agenda curada con fichas mal formadas:\n${invalidCur.join('\n')}`);
@@ -802,7 +846,8 @@ async function main(): Promise<void> {
       }
       writeFileSync(reportFile, `${JSON.stringify({ fetchedAt: today, total: events.length, sources: reports }, null, 2)}\n`);
     }
-    if (cur.descartados.length > 0 || cur.volvieron.length > 0) writeFileSync(curatedFile, `${JSON.stringify(cur.aprobados, null, 2)}\n`);
+    if (costosLeidos !== null && !SOLO_CURADURIA) writeFileSync(costosFile, `${JSON.stringify(podarCostos(costos, [...events, ...cur.aprobados]), null, 1)}\n`);
+    if (cur.descartados.length > 0 || cur.volvieron.length > 0 || costoNuevo) writeFileSync(curatedFile, `${JSON.stringify(cur.aprobados, null, 2)}\n`);
     // Lo sacado por fuente caída no se borra: queda entero acá y vuelve solo si la fuente revive (CUR-09). Con el
     // archivo roto no se pisa (leerJson ya avisó): así no se pierde ningún plan.
     if (!SIN_RED && leerJson(fueraDeLineaFile) !== null && JSON.stringify(cur.fueraDeLinea) !== JSON.stringify(fueraDeLineaDeArchivo(leerJson(fueraDeLineaFile)))) {

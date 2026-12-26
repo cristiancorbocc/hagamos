@@ -1,6 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
 
+## Auditoría de producto, tercera tanda (26/12/2026; dueño: «Dale, arrancá con la tercera tanda»)
+
+El informe tenía dos tandas; la tercera es lo que quedaba abierto de su etapa «la fuente confiable».
+
+- **Costo:** el robot diario lee la página de cada plan sin costo confirmado (`src/events/costoFuente.ts`) y guarda solo si es gratis, a la gorra o con entrada, nunca el monto. Anotador: `content/curaduria/costos.json`. Una página que no lo dice se vuelve a mirar a los 14 días. Un precio 0 no se toma como gratis (Venti lo pone en fiestas pagas), ni un «gratis hasta la 1» (queda sin confirmar).
+- **Repetidos:** cuentan como el mismo lugar dos salas con la misma calle y altura; una función suelta se junta con su ciclo semanal; las tandas de entradas de una fiesta son un solo plan. El nombre del ciclo entre paréntesis no cuenta. No se borra nada: sale la mejor copia.
+- **Hoy Milonga:** el link va a la cartelera, que es pública; la ficha de cada milonga pide iniciar sesión.
+- **Medición:** el parte diario dice qué parte de los planes de los próximos 14 días tiene hora (meta 90 %) y costo (meta 80 %; avisa si baja de 50 %). Primera lectura: sin confirmar pasó de 71 % a 33 % de la agenda. Lo que falta son sobre todo milongas (117 de 306), que no lo publican.
+
 ## Auditoría de producto, segunda tanda (26/12/2026; dueño: «Dale, arrancá con la segunda tanda»)
 
 - **IAs como canal propio (7):** `ga-report.mjs` guarda en `traffic.ias` a qué páginas mandan ChatGPT y las otras y qué hace esa gente; sale en el parte del orquestador. Meta de enero: 50 visitas por semana (`M-2612-ias-canal`).

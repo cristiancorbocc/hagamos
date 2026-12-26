@@ -641,7 +641,7 @@
   },
   {
     "id": "cur-tango-tango-porteno",
-    "title": "Tango Porteño: show de tango",
+    "title": "Tango Porteño: Tango Show",
     "description": "Show de tango con cena en Tango Porteño, sobre la calle Cerrito, cerca del Obelisco.",
     "category": "Música",
     "venue": "Tango Porteño",
@@ -709,7 +709,7 @@
   },
   {
     "id": "cur-tango-gala-tango",
-    "title": "Gala Tango: show de tango",
+    "title": "Gala Tango Show",
     "description": "Show de tango con cena en Gala Tango, sobre la calle Balcarce, en Monserrat.",
     "category": "Música",
     "venue": "Gala Tango",
@@ -734,7 +734,7 @@
   },
   {
     "id": "cur-tango-piazzolla",
-    "title": "Piazzolla Tango Show en la Galería Güemes",
+    "title": "Piazzolla Tango Show",
     "description": "Show de tango en el teatro Piazzolla Tango, dentro de la Galería Güemes, sobre la peatonal Florida.",
     "category": "Música",
     "venue": "Piazzolla Tango (Galería Güemes)",
@@ -1276,7 +1276,8 @@
     "sourceUrl": "https://www.eventbrite.com.ar/e/stand-up-humor-negro-paseo-la-plaza-tickets-789532933257",
     "sourceName": "Eventbrite · Paseo La Plaza",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-25",
+    "pago": true
   },
   {
     "id": "cur-ataque-de-risa-stand-up-paseo-la-plaza",
@@ -1337,7 +1338,8 @@
     "sourceUrl": "https://www.eventbrite.com.ar/e/i-love-stand-up-tickets-1743392547039",
     "sourceName": "Eventbrite · Paseo La Plaza",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-25",
+    "pago": true
   },
   {
     "id": "cur-senales-de-humor-stand-up-paseo-la-plaza",
@@ -3145,7 +3147,8 @@
     "sourceUrl": "https://teatroelextranjero.com/elextranjero/insoluble/",
     "weekdays": [
       0
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "cur-luna-halcon-el-extranjero",
@@ -3168,7 +3171,8 @@
     "sourceUrl": "https://teatroelextranjero.com/elextranjero/luna-halcon/",
     "weekdays": [
       6
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "cur-visperas-el-extranjero",
@@ -3191,7 +3195,8 @@
     "sourceUrl": "https://teatroelextranjero.com/elextranjero/visperas/",
     "weekdays": [
       6
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "cur-nido-de-lagarto-el-extranjero",
@@ -3214,7 +3219,8 @@
     "sourceUrl": "https://teatroelextranjero.com/elextranjero/nido-de-lagarto/",
     "weekdays": [
       1
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "cur-el-reverso-de-la-memoria-el-extranjero",
@@ -3237,7 +3243,8 @@
     "sourceUrl": "https://teatroelextranjero.com/elextranjero/el-reverso-de-la-memoria/",
     "weekdays": [
       5
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "cur-pivote-el-extranjero",
@@ -3260,7 +3267,8 @@
     "sourceUrl": "https://teatroelextranjero.com/elextranjero/pivote/",
     "weekdays": [
       6
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "cur-amanece-de-noche-el-extranjero",
@@ -3283,7 +3291,8 @@
     "sourceUrl": "https://teatroelextranjero.com/elextranjero/amanece-de-noche/",
     "weekdays": [
       0
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "cur-gustavo-cortajerena-jazz-el-extranjero",
@@ -3774,7 +3783,7 @@
     "title": "La Glorieta de Versailles",
     "description": "Milonga de los domingos a la tarde en la glorieta de la Plaza Versailles, Almagro.",
     "category": "Música",
-    "venue": "La Glorieta de Versailles",
+    "venue": "La Glorieta de Versalles",
     "address": "Paseo de la Plaza Versailles s/n",
     "barrio": "Almagro",
     "lat": null,
@@ -5111,7 +5120,8 @@
     "end": "2026-12-31",
     "schedule": "Jueves 31 de diciembre, 21:30 h.",
     "sourceUrl": "https://teatrina.com/obras/ano-nuevo-en-la-biblioteca-cafe",
-    "sourceName": "Teatrina"
+    "sourceName": "Teatrina",
+    "pago": true
   },
   {
     "free": null,

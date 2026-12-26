@@ -139,7 +139,8 @@ export function importHoyMilonga(html: string, hoy: string): LecturaAgenda {
         barrio: enCaba.barrio,
         categoria: 'Música',
         descripcion: `${practica ? 'Práctica de tango' : 'Milonga para bailar tango'} en ${venue}.`,
-        url: new URL(String(n.url ?? ''), HOY_MILONGA_URL).href,
+        // La ficha de cada milonga pide iniciar sesión (26/12/2026): se enlaza la cartelera, que es pública.
+        url: HOY_MILONGA_URL,
       });
     }
   }

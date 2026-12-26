@@ -16,7 +16,7 @@ describe('Hoy Milonga', () => {
   it('junta las fechas de la misma milonga en una ficha, sin precios ni textos de la fuente', () => {
     const { events } = importHoyMilonga(milonga({}) + milonga({ startDate: '2026-12-28T20:30:00' }) + milonga({ startDate: '2026-12-20T20:30:00' }), HOY);
     expect(events).toHaveLength(1);
-    expect(events[0]).toMatchObject({ start: '2026-12-21', end: '2026-12-28', days: ['2026-12-21', '2026-12-28'], schedule: 'lun 21/12 y lun 28/12, 20:30 h. Confirmá en Hoy Milonga.', sourceUrl: 'https://www.hoy-milonga.com/buenos-aires/es/milonga/1/X' });
+    expect(events[0]).toMatchObject({ start: '2026-12-21', end: '2026-12-28', days: ['2026-12-21', '2026-12-28'], schedule: 'lun 21/12 y lun 28/12, 20:30 h. Confirmá en Hoy Milonga.', sourceUrl: 'https://www.hoy-milonga.com/buenos-aires/es/milongas' });
     expect(JSON.stringify(events)).not.toContain('5000');
     expect(validateEvent(events[0])).toEqual([]);
   });

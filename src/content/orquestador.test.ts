@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { IA_SOURCES, agruparFuentes, fuenteDe, resumirIas } from '../../scripts/lib/fuentes-trafico.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarEstadoMd, evaluarFuentesAgenda, evaluarGuardian, evaluarMediciones, evaluarVencimientos, cerrarMedicion, evaluarPisoPlanes, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, estadoSaldoFirecrawl, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
+import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarDatosAgenda, evaluarColaManana, evaluarEstadoMd, evaluarFuentesAgenda, evaluarGuardian, evaluarMediciones, evaluarVencimientos, cerrarMedicion, evaluarPisoPlanes, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, estadoSaldoFirecrawl, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
 
 describe('fuentes de tráfico', () => {
   it('separa Google, Bing, IAs, redes y directo', () => {
@@ -241,6 +241,19 @@ describe('cobertura de la agenda', () => {
     const sinBarrido = evaluarAgenda(llena, hoy, '## 2026-12-08 — nube\n- Sumadas: 7\n');
     expect(sinBarrido.estado).toBe(AMARILLO);
     expect(sinBarrido.nota).toContain('boleterías');
+  });
+});
+
+describe('hora y costo de los próximos 14 días (auditoría de producto, 26/12/2026)', () => {
+  const lee = { sinHora: (e: { h?: boolean }) => !e.h, costoDe: (e: { c?: string }) => e.c ?? 'sin-confirmar' };
+  const plan = (o: object) => ({ start: '2026-12-28', end: '2026-12-28', h: true, c: 'entrada', ...o });
+  it('cuenta solo lo próximo y avisa si no llega a la meta', () => {
+    const buenos = Array.from({ length: 9 }, () => plan({}));
+    const lejano = plan({ start: '2027-02-01', end: '2027-02-01', h: false, c: undefined });
+    expect(evaluarDatosAgenda([...buenos, plan({ c: undefined }), lejano], '2026-12-26', lee)).toMatchObject({ estado: VERDE });
+    const flojo = evaluarDatosAgenda([plan({}), plan({ c: undefined }), plan({ c: undefined }), plan({ c: undefined })], '2026-12-26', lee);
+    expect(flojo.estado).toBe(AMARILLO);
+    expect(flojo.nota).toContain('25 % con costo');
   });
 });
 

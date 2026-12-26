@@ -9,7 +9,7 @@
     "barrio": "Recoleta",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2024-12-07",
     "end": "2027-03-31",
     "schedule": "Hasta el 31/03/2027, de 14:00 a 19:00 h. Días de apertura en Biblioteca Nacional.",
@@ -28,7 +28,7 @@
     "barrio": "Recoleta",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2025-05-23",
     "end": "2027-05-30",
     "schedule": "Hasta el 30/05/2027, de 14:00 a 19:00 h. Días de apertura en Biblioteca Nacional.",
@@ -47,7 +47,7 @@
     "barrio": "Recoleta",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2025-08-23",
     "end": "2027-03-31",
     "schedule": "Hasta el 31/03/2027, de 09:00 a 21:00 h. Días de apertura en Biblioteca Nacional.",
@@ -66,7 +66,7 @@
     "barrio": "Recoleta",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2025-11-03",
     "end": "2027-03-31",
     "schedule": "Hasta el 31/03/2027, de 10:00 a 18:00 h. Días de apertura en Biblioteca Nacional.",
@@ -85,7 +85,7 @@
     "barrio": "Recoleta",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2026-05-16",
     "end": "2027-03-31",
     "schedule": "Hasta el 31/03/2027, de 09:00 a 21:00 h. Días de apertura en Biblioteca Nacional.",
@@ -104,7 +104,7 @@
     "barrio": "Recoleta",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2026-06-26",
     "end": "2027-03-31",
     "schedule": "Hasta el 31/03/2027, de 09:00 a 21:00 h. Días de apertura en Biblioteca Nacional.",
@@ -123,7 +123,7 @@
     "barrio": "Recoleta",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2026-07-18",
     "end": "2027-03-31",
     "schedule": "Hasta el 31/03/2027, de 09:00 a 21:00 h. Días de apertura en Biblioteca Nacional.",
@@ -142,7 +142,7 @@
     "barrio": "Recoleta",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2026-08-21",
     "end": "2027-03-31",
     "schedule": "Hasta el 31/03/2027, de 09:00 a 21:00 h. Días de apertura en Biblioteca Nacional.",
@@ -161,7 +161,7 @@
     "barrio": "Recoleta",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2026-09-25",
     "end": "2027-03-31",
     "schedule": "Hasta el 31/03/2027, de 09:00 a 21:00 h. Días de apertura en Biblioteca Nacional.",
@@ -180,7 +180,7 @@
     "barrio": "Recoleta",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2026-10-09",
     "end": "2027-05-30",
     "schedule": "Hasta el 30/05/2027, de 14:00 a 19:00 h. Días de apertura en Biblioteca Nacional.",
@@ -199,7 +199,7 @@
     "barrio": "Recoleta",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2026-11-13",
     "end": "2027-08-31",
     "schedule": "Hasta el 31/08/2027, de 14:00 a 19:00 h. Días de apertura en Biblioteca Nacional.",
@@ -1051,7 +1051,7 @@
     "start": "2026-12-26",
     "end": "2026-12-26",
     "schedule": "sáb 26/12, 16:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502481/A-Media-Luz",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -1073,7 +1073,8 @@
     "sourceUrl": "https://teatrina.com/obras/abrochadora-despide-el-ano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-19k02qh",
@@ -1111,7 +1112,8 @@
     "sourceUrl": "https://teatrina.com/obras/atr-sabado-26-de-diciembre",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-avengers-doomsday-1goscga",
@@ -1130,7 +1132,8 @@
     "sourceUrl": "https://teatrina.com/obras/avengers-doomsday",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1ai8tap",
@@ -1168,7 +1171,8 @@
     "sourceUrl": "https://venti.live/evento/barbi-recanati-26-dic-en-niceto-club",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-bondaruk-smt-jxxxo-hers-o4qbfg",
@@ -1206,7 +1210,8 @@
     "sourceUrl": "https://teatrina.com/obras/bop-quartet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-myvt3s",
@@ -1225,7 +1230,8 @@
     "sourceUrl": "https://teatrina.com/obras/breakbeat-buenos-aires-segunda-edicion",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-bye-bye-2026-sab-26-12-1er3bld",
@@ -1260,7 +1266,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12, mar 29/12 y sáb 02/01, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502091/Cachirulo",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -1292,7 +1298,8 @@
       "2026-12-26",
       "2027-01-22",
       "2027-02-27"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-1g6r4yg",
@@ -1315,7 +1322,8 @@
     "days": [
       "2026-12-26",
       "2027-02-19"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-1p5cz9f",
@@ -1334,7 +1342,8 @@
     "sourceUrl": "https://teatrina.com/obras/caras-extranas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1yzmgd5",
@@ -1364,7 +1373,8 @@
       "2027-01-22",
       "2027-01-28",
       "2027-01-29"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "venti-chana-sabado-26-de-diciembre-finde-navideno-ifh3y9",
@@ -1422,7 +1432,8 @@
     "sourceUrl": "https://venti.live/evento/club-69-27-dic-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "tba-tv5nsn",
@@ -1501,7 +1512,7 @@
     "start": "2026-12-26",
     "end": "2026-12-26",
     "schedule": "sáb 26/12, 21:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502088/Cuatro-Compases",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -1542,7 +1553,8 @@
     "sourceUrl": "https://teatrina.com/obras/desencantos-presenta-todo-este-verano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-35zams",
@@ -1558,7 +1570,7 @@
     "start": "2026-12-26",
     "end": "2026-12-26",
     "schedule": "sáb 26/12, 21:15 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/509650/Devoto-Tango-Club",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -1584,7 +1596,8 @@
     "days": [
       "2026-12-26",
       "2026-12-27"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "entradasba-el-cascanueces-4gysyu",
@@ -1627,7 +1640,8 @@
     "sourceUrl": "https://teatrina.com/obras/el-fantasma",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-j9v4yk",
@@ -1646,7 +1660,8 @@
     "sourceUrl": "https://teatrina.com/obras/el-tren-fluvial-58c635",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1hbnt7y",
@@ -1665,7 +1680,8 @@
     "sourceUrl": "https://teatrina.com/obras/escalandrum-piazzolla-74",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-espectaculo-de-tango-el-aljibe-1coqgtc",
@@ -1696,7 +1712,8 @@
       "2027-01-03",
       "2027-01-04",
       "2027-01-05"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-espectaculo-de-tango-en-cafe-de-los-angelitos-l7x41s",
@@ -1722,7 +1739,8 @@
       "2026-12-28",
       "2026-12-29",
       "2026-12-30"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-espectaculo-de-tango-en-el-querandi-p2t3ck",
@@ -1753,7 +1771,8 @@
       "2027-01-04",
       "2027-01-05",
       "2027-01-06"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "venti-fashion-show-i8013o",
@@ -1772,7 +1791,8 @@
     "sourceUrl": "https://venti.live/evento/fashion-show",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-festival-lo-quiero-mucho-a-ese-muchacho-180ac1s",
@@ -1791,7 +1811,8 @@
     "sourceUrl": "https://teatrina.com/obras/festival-lo-quiero-mucho-a-ese-muchacho",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-q4y9tj",
@@ -1810,7 +1831,8 @@
     "sourceUrl": "https://venti.live/evento/festival-pardo-las-ligas-menores-en-humboldt-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-19lgo58",
@@ -1829,7 +1851,8 @@
     "sourceUrl": "https://venti.live/evento/fiesta-pixie-fin-de-a-o-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-scpgjf",
@@ -1848,7 +1871,8 @@
     "sourceUrl": "https://venti.live/evento/fiesta-rose-humboldt-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-jzn33c",
@@ -1867,7 +1891,8 @@
     "sourceUrl": "https://teatrina.com/obras/frama",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1kiyi1s",
@@ -1886,7 +1911,8 @@
     "sourceUrl": "https://teatrina.com/obras/fuerza-stereo-vantage",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-gala-tango-show-los-mejores-tangos-de-buenos-aires-1rcmjjj",
@@ -1911,7 +1937,8 @@
       "2026-12-27",
       "2026-12-29",
       "2026-12-30"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-gala-tango-show-de-tango-y-folclore-15ktg5e",
@@ -1942,7 +1969,8 @@
       "2027-01-03",
       "2027-01-04",
       "2027-01-05"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-n2qlvc",
@@ -1961,7 +1989,8 @@
     "sourceUrl": "https://teatrina.com/obras/grum-fin-de-ano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-hechizo-bienvenidos-a-hexe-fphu28",
@@ -2022,7 +2051,8 @@
     "sourceUrl": "https://teatrina.com/obras/juegos-del-hambre-amanecer-en",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1xveewj",
@@ -2079,7 +2109,8 @@
     "sourceUrl": "https://teatrina.com/obras/la-902010-capitulo-1",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-2zdj6u",
@@ -2095,7 +2126,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 23:59 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502778/La-Comedia-Tango",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -2121,7 +2152,8 @@
     "sourceUrl": "https://teatrina.com/obras/la-cumbia-que-te-pario-fin-de-ano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-pbj0uu",
@@ -2137,7 +2169,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 16:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503311/La-Di-Sarlita",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -2160,7 +2192,7 @@
     "start": "2026-12-26",
     "end": "2026-12-26",
     "schedule": "sáb 26/12, 21:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511181/La-Furiosa-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -2217,7 +2249,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 16:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501277/La-Maria-Rolera",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -2240,7 +2272,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 15:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503100/La-Matineta",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -2299,7 +2331,8 @@
       "2026-12-28",
       "2026-12-29",
       "2026-12-30"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-1b01xml",
@@ -2318,7 +2351,8 @@
     "sourceUrl": "https://teatrina.com/obras/la-trapisonda-rock",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-whwj1i",
@@ -2337,7 +2371,8 @@
     "sourceUrl": "https://teatrina.com/obras/la-ultima-rockeada-del-ano-2612-lagarto-negro-los-caidos-sumo-los-silbados-bersuit",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-la-ventana-show-de-tango-y-folclore-1e3zopi",
@@ -2368,7 +2403,8 @@
       "2027-01-03",
       "2027-01-04",
       "2027-01-05"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "hoymilonga-14bjm3n",
@@ -2384,7 +2420,7 @@
     "start": "2026-12-26",
     "end": "2026-12-26",
     "schedule": "sáb 26/12, 23:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/509968/La-Viruta-Tango-AR---Luis-Solanas-Solanas",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -2403,7 +2439,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 15:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501054/Las-Brujas",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -2435,7 +2471,8 @@
       "2027-01-02",
       "2027-01-09",
       "2027-01-16"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-legendaria-abasto-especial-de-navidad-7o3bz4",
@@ -2489,7 +2526,7 @@
     "start": "2026-12-26",
     "end": "2026-12-26",
     "schedule": "sáb 26/12, 21:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/509604/Lo-de-Naty---Tango-Club",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -2511,7 +2548,8 @@
     "sourceUrl": "https://teatrina.com/obras/los-vencedores",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "allaccess-wkyf7f",
@@ -2550,7 +2588,8 @@
     "sourceUrl": "https://teatrina.com/obras/ludmila-fernandez-jazz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-1nqmdpq",
@@ -2629,7 +2668,8 @@
     "sourceUrl": "https://teatrina.com/obras/matias-castiglioni",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-michelangelo-legend-show-de-tango-y-folclore-nyya28",
@@ -2676,7 +2716,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12, vie 01/01 y sáb 02/01, 19:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503782/Milonga-Abierta--La-Glorieta-",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -2700,7 +2740,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 18:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502947/Milonga-de-Buenos-Aires",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -2746,7 +2786,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 22:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501501/Milonga-Malena",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -2852,7 +2892,8 @@
     "sourceUrl": "https://teatrina.com/obras/nirvaspirit",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-bvd8sq",
@@ -2871,7 +2912,8 @@
     "sourceUrl": "https://teatrina.com/obras/oscar-feldman-cuarteto",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-palacio-tango-show-de-tango-22ubxy",
@@ -2902,7 +2944,8 @@
       "2027-01-03",
       "2027-01-04",
       "2027-01-05"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-piazzolla-tango-show-buenos-aires-hxit49",
@@ -2927,7 +2970,8 @@
       "2026-12-27",
       "2026-12-29",
       "2026-12-30"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "hoymilonga-tlo9xf",
@@ -2943,7 +2987,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 17:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501723/Practica-Patricios",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -3048,7 +3092,8 @@
     "sourceUrl": "https://teatrina.com/obras/s3nyorit4-monserrat-y-sai-baba-y-los-7-corazones-del-amor",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1xdw07u",
@@ -3111,7 +3156,8 @@
     "sourceUrl": "https://venti.live/evento/self-titled-sunset-festival-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-semillero-emergente-eclipse-artificial-y-el-gol-del-pibe-k0n28c",
@@ -3123,7 +3169,7 @@
     "barrio": "Balvanera",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2026-12-26",
     "end": "2026-12-26",
     "schedule": "sáb 26/12, 20:00 h. Confirmá en Teatrina.",
@@ -3156,7 +3202,8 @@
       "2026-12-30",
       "2027-01-02",
       "2027-01-04"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-senor-tango-show-1h82r8t",
@@ -3182,7 +3229,8 @@
       "2026-12-29",
       "2026-12-30",
       "2027-01-03"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "hoymilonga-pnhmbc",
@@ -3198,7 +3246,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 22:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501365/Si-Sos-Brujo-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -3221,7 +3269,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 16:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503749/SUPER-VERMU",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -3264,7 +3312,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12, lun 28/12, jue 31/12 y sáb 02/01, 15:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503576/Tango-Camargo",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -3299,7 +3347,8 @@
       "2026-12-29",
       "2026-12-30",
       "2027-01-03"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "hoymilonga-1cg5x1",
@@ -3315,7 +3364,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 19:15 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502552/Tango-y-Amigos",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -3338,7 +3387,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 16:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/510455/TanTan-Practica",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -3368,7 +3417,8 @@
     "days": [
       "2026-12-26",
       "2026-12-27"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-14gzjop",
@@ -3387,7 +3437,8 @@
     "sourceUrl": "https://teatrina.com/obras/tungsteno-20-anos-de-thrash-2026",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "entradasba-13b43bj",
@@ -3472,7 +3523,7 @@
     "start": "2026-12-26",
     "end": "2027-01-02",
     "schedule": "sáb 26/12 y sáb 02/01, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502105/Zonatango",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -3498,7 +3549,8 @@
     "sourceUrl": "https://teatrina.com/obras/brazil-o-un-viaje-musical-por-brasil-o-ba-jazz-experience-presenta-a-ivan-buraschi-4tet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-17"
+    "fetchedAt": "2026-12-17",
+    "pago": true
   },
   {
     "id": "hoymilonga-kuxwic",
@@ -3514,7 +3566,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 20:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502561/Alsina-Tango-Club",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -3543,7 +3595,8 @@
       "2027-01-31",
       "2027-02-07",
       "2027-03-14"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "hoymilonga-barajando-vzspro",
@@ -3559,7 +3612,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 18:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501174/Barajando",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -3581,7 +3634,8 @@
     "sourceUrl": "https://teatrina.com/obras/biografia-de-jorge-luis-borges",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-ab9lxa",
@@ -3619,7 +3673,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-las-cuatro-estaciones-de-vivaldi-749748",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-w3o5w6",
@@ -3642,7 +3697,8 @@
     "days": [
       "2026-12-27",
       "2027-02-20"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "hoymilonga-ewqptw",
@@ -3658,7 +3714,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503512/De-Caravana-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -3677,7 +3733,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 16:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503115/El-Chamuyo-del-Domingo",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -3699,7 +3755,8 @@
     "sourceUrl": "https://teatrina.com/obras/emilio-del-guercio-despide-el-ano-en-trio-acustico",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-espectaculo-de-tango-en-el-viejo-almacen-16stqee",
@@ -3718,7 +3775,8 @@
     "sourceUrl": "https://teatrina.com/obras/espectaculo-de-tango-en-el-viejo-almacen",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "tba-z5ornc",
@@ -3756,7 +3814,8 @@
     "sourceUrl": "https://teatrina.com/obras/fuera-de-servicio",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-1cboa84",
@@ -3772,7 +3831,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 21:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511035/Gente-Amiga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -3822,7 +3881,8 @@
       "2027-01-10",
       "2027-01-16",
       "2027-01-17"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "hoymilonga-1g5el61",
@@ -3838,7 +3898,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 20:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501903/La-Chiflada",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -3857,7 +3917,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 17:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/505598/La-Flor-de-Monserrat",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -3876,7 +3936,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 19:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502987/La-Glorieta-de-los-Domingos",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -3902,7 +3962,8 @@
     "days": [
       "2026-12-27",
       "2026-12-28"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "hoymilonga-lx7oij",
@@ -3918,7 +3979,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 20:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/505919/La-Maleva-Verano",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -3937,7 +3998,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 20:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502042/La-Portena-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -3956,7 +4017,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 15:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501845/La-Rosa-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -3975,7 +4036,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 19:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501811/La-sacada-milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -3994,7 +4055,7 @@
     "start": "2026-12-27",
     "end": "2027-01-01",
     "schedule": "dom 27/12, mié 30/12 y vie 01/01, 23:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502573/La-Viruta-Tango-Club",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -4097,7 +4158,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 20:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511129/Lola-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4135,7 +4196,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 15:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501435/Mafalda-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4154,7 +4215,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 20:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503471/MARIANITO-MILONGA",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4173,7 +4234,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 18:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502262/Milonga-de-Flores-del-Pial",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4192,7 +4253,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502713/Milonga-de-Los-Domingos",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4211,7 +4272,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 20:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511075/Milonga-del-Perro",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4230,7 +4291,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 18:15 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501642/Milonga-En-La-Glorieta-De-Versailles",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4249,7 +4310,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 20:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501607/Milonga-Placita-del-panuelo-Blanco",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4268,7 +4329,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 18:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502992/Milonga-Publica-de-Fierro",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4287,7 +4348,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 17:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501943/Milonguita-del-Parque-Rivadavia",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4326,7 +4387,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502266/Porteno-y-Bailarin",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4364,7 +4425,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 19:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502569/Practica-Dominguera-La-Viruta",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4386,7 +4447,8 @@
     "sourceUrl": "https://teatrina.com/obras/print-en-vivo-invitados-especiales-mj-y-gonzalove",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-dp6tgq",
@@ -4405,7 +4467,8 @@
     "sourceUrl": "https://teatrina.com/obras/serrat-a-la-carta",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-pfmqhz",
@@ -4424,7 +4487,8 @@
     "sourceUrl": "https://teatrina.com/obras/sexualizarte",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-16pmk9b",
@@ -4440,7 +4504,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 20:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502878/Siga-el-Baile",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4462,7 +4526,8 @@
     "sourceUrl": "https://teatrina.com/obras/stevie-wonders-songs-in-the-key-of-life-50-anos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-8ysxsw",
@@ -4478,7 +4543,7 @@
     "start": "2026-12-27",
     "end": "2026-12-27",
     "schedule": "dom 27/12, 19:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501952/Sueno-Porteno",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4607,7 +4672,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/e13a831d-67fa-4b0a-b870-b444d9dd785f",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-black-monday-stand-up-9f93rz",
@@ -4630,7 +4696,8 @@
     "days": [
       "2026-12-28",
       "2027-01-25"
-    ]
+    ],
+    "gorra": true
   },
   {
     "id": "teatrina-19goqns",
@@ -4649,7 +4716,8 @@
     "sourceUrl": "https://teatrina.com/obras/chaplin-by-nevani-cine-mudo-con-musica-en-vivo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-cierre-de-ano-de-la-filtrada-gpcolj",
@@ -4672,7 +4740,8 @@
     "days": [
       "2026-12-28",
       "2026-12-29"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "hoymilonga-1ukx03",
@@ -4688,7 +4757,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "schedule": "lun 28/12, 20:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501667/El-Motivo-Tango",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4715,7 +4784,8 @@
       "2026-12-28",
       "2026-12-29",
       "2026-12-30"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "konex-1n2me1z",
@@ -4761,7 +4831,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "schedule": "lun 28/12, 19:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502585/-La-Milonga-de-Campeones",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4780,7 +4850,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "schedule": "lun 28/12, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503413/La-Milonga-de-las-Orquestas",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4799,7 +4869,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "schedule": "lun 28/12, 18:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501635/La-Milonga-de-Lucy",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4818,7 +4888,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "schedule": "lun 28/12, 20:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/509905/La-Pulpera",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4840,7 +4910,8 @@
     "sourceUrl": "https://teatrina.com/obras/lunes-de-jazz-angel-sucheras-trio",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-h2heqz",
@@ -4856,7 +4927,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "schedule": "lun 28/12, 20:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502983/Lunes-Milongueros",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4875,7 +4946,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "schedule": "lun 28/12, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502218/Milonga-Congreso",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4894,7 +4965,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "schedule": "lun 28/12, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501244/Muy-Lunes-Tango",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4913,7 +4984,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "schedule": "lun 28/12, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501639/PIPi-CUCu-Dance-Club",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4932,7 +5003,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "schedule": "lun 28/12, 22:15 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501706/Practica-de-los-Lunes",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4951,7 +5022,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "schedule": "lun 28/12, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/510269/Tangueras-La-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4970,7 +5041,7 @@
     "start": "2026-12-28",
     "end": "2026-12-28",
     "schedule": "lun 28/12, 15:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501663/Tres-Minutos",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -4989,7 +5060,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 23:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502517/A-las-Brasas",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5011,7 +5082,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/d30b6ee5-a835-4073-bb15-cafba87f7c67",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-4bqki8",
@@ -5027,7 +5099,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501651/De-mis-amores-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5046,7 +5118,7 @@
     "start": "2026-12-29",
     "end": "2027-01-01",
     "schedule": "mar 29/12 y vie 01/01, 20:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/510384/El-Berretin",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26",
@@ -5069,7 +5141,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 19:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501970/El-Entrerriano",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5088,7 +5160,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 18:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/505953/EL-Huracan",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5110,7 +5182,8 @@
     "sourceUrl": "https://teatrina.com/obras/ellas-por-ellas-ayelen-secches-y-lucy-patane",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-la-gatera-1j6gjwq",
@@ -5153,7 +5226,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 20:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501870/La-Glorieta-de-los-Martes",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5172,7 +5245,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/510947/La-Milonga-de-Laura",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5191,7 +5264,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 14:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503032/La-Tanderia",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5210,7 +5283,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 21:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502884/La-Yuyu-Milonga-Informal",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5229,7 +5302,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501292/Malcolm-Tango-Club",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5251,7 +5324,8 @@
     "sourceUrl": "https://teatrina.com/obras/musica-popular-de-brasil",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-4wnhzz",
@@ -5267,7 +5341,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501565/Muy-Martes",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5286,7 +5360,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 16:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502098/Nuevo-Chique",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5325,7 +5399,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 22:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502102/Parakultural",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5344,7 +5418,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501716/Rio-de-Tango",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5366,7 +5440,8 @@
     "sourceUrl": "https://teatrina.com/obras/say-no-more-30-aniversario",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-1fgycrs",
@@ -5385,7 +5460,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/5b204eba-c1df-445e-a383-c41a7364a4b4",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-bxchop",
@@ -5401,7 +5477,7 @@
     "start": "2026-12-29",
     "end": "2026-12-29",
     "schedule": "mar 29/12, 20:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502601/Tan-Tan-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5465,7 +5541,7 @@
     "start": "2026-12-30",
     "end": "2026-12-30",
     "schedule": "mié 30/12, 20:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502052/A-Los-Amigos",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5484,7 +5560,7 @@
     "start": "2026-12-30",
     "end": "2026-12-30",
     "schedule": "mié 30/12, 18:15 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502748/Barajando",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5506,7 +5582,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/a182f0c2-2b07-4ba8-89a1-eb9ea325b6a4",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-50iqio",
@@ -5525,7 +5602,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/13c9a4a1-067c-470e-a03c-96ad564d3f24",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-1ijk8lm",
@@ -5541,7 +5619,7 @@
     "start": "2026-12-30",
     "end": "2026-12-30",
     "schedule": "mié 30/12, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502398/El-Estano",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5560,7 +5638,7 @@
     "start": "2026-12-30",
     "end": "2026-12-30",
     "schedule": "mié 30/12, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503351/El-Rodriguez",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5582,7 +5660,8 @@
     "sourceUrl": "https://teatrina.com/obras/fiesta-back-to-the-80s-vs-90s",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-1wt2yyl",
@@ -5598,7 +5677,7 @@
     "start": "2026-12-30",
     "end": "2026-12-30",
     "schedule": "mié 30/12, 22:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/506113/Indomitos",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5620,7 +5699,8 @@
     "sourceUrl": "https://teatrina.com/obras/la-blues-label-en-biribiri",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-ckah6t",
@@ -5636,7 +5716,7 @@
     "start": "2026-12-30",
     "end": "2026-12-30",
     "schedule": "mié 30/12, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/504522/La-Cachivacheria",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5655,7 +5735,7 @@
     "start": "2026-12-30",
     "end": "2026-12-30",
     "schedule": "mié 30/12, 20:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503777/La-Maria-Nieves",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5708,7 +5788,7 @@
     "barrio": "Villa Urquiza",
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "start": "2026-12-30",
     "end": "2026-12-30",
     "schedule": "mié 30/12, 21:30 h. Confirmá en Teatrina.",
@@ -5751,7 +5831,7 @@
     "start": "2026-12-30",
     "end": "2026-12-30",
     "schedule": "mié 30/12, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/510316/Milonga-en-lo-de-Balmaceda",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5770,7 +5850,7 @@
     "start": "2026-12-30",
     "end": "2026-12-30",
     "schedule": "mié 30/12, 14:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501252/Perfume-de-Mujer",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5789,7 +5869,7 @@
     "start": "2026-12-30",
     "end": "2026-12-30",
     "schedule": "mié 30/12, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503052/Sensaciones-de-Tango",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5808,7 +5888,7 @@
     "start": "2026-12-30",
     "end": "2026-12-30",
     "schedule": "mié 30/12, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/508013/Tango-Bar",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -5830,7 +5910,8 @@
     "sourceUrl": "https://teatrina.com/obras/tobogan-andaluz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-40i7vn",
@@ -5887,7 +5968,8 @@
     "sourceUrl": "https://teatrina.com/obras/ano-nuevo-en-la-biblioteca-cafe",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-6qtbvf",
@@ -5906,7 +5988,8 @@
     "sourceUrl": "https://venti.live/evento/archi-nye-2027",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-1d9vchv",
@@ -5925,7 +6008,8 @@
     "sourceUrl": "https://venti.live/evento/black-cream-original-jueves-31-12",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-1yi83yp",
@@ -5944,7 +6028,8 @@
     "sourceUrl": "https://venti.live/evento/club-69-a-o-nuevo-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-el-circuito-espacio-escenico-abierto-rmonos",
@@ -5984,7 +6069,7 @@
     "start": "2026-12-31",
     "end": "2026-12-31",
     "schedule": "jue 31/12, 21:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503066/El-Garage",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6041,7 +6126,7 @@
     "start": "2026-12-31",
     "end": "2026-12-31",
     "schedule": "jue 31/12, 23:59 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511162/Milonga-de-la-Ribera",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6060,7 +6145,7 @@
     "start": "2026-12-31",
     "end": "2026-12-31",
     "schedule": "jue 31/12, 23:59 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511110/Milonga-Navidena-en-El-Zorzal-Cultural-",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6082,7 +6167,8 @@
     "sourceUrl": "https://venti.live/evento/nye-techno-edition-matador-live-bali-2gthr-31-12",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-fhpzlf",
@@ -6117,7 +6203,7 @@
     "start": "2026-12-31",
     "end": "2026-12-31",
     "schedule": "jue 31/12, 19:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501283/TanGlorieta-Versailles",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6176,7 +6262,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 16:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501691/45-y-15",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6195,7 +6281,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 23:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502172/A-las-Brasas",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6214,7 +6300,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 22:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502941/Bilongon",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6233,7 +6319,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502168/Bravita-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6255,7 +6341,8 @@
     "sourceUrl": "https://venti.live/evento/chana-club-a-o-nuevo-jueves-31-de-diciembre-despu-s-de-las-2am",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-chana-club-ano-nuevo-jueves-31-de-diciembre-despues-de-las-qaroq0",
@@ -6274,7 +6361,8 @@
     "sourceUrl": "https://venti.live/evento/chana-club-a-o-nuevo-jueves-31-de-diciembre-despu-s-de-las-2am",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-24",
+    "pago": true
   },
   {
     "id": "hoymilonga-cbit6m",
@@ -6290,7 +6378,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 14:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501506/El-Abrazo-Tango-Club",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6309,7 +6397,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 16:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502578/El-Chamuyo-Buenos-Aires-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6328,7 +6416,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 21:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501408/Fervor-Tango",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6347,7 +6435,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 21:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501197/Floreal-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6408,7 +6496,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 22:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501535/La-Baldosa",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6427,7 +6515,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502807/La-Boutique-del-Tango",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6446,7 +6534,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501111/La-Milonga-de-Norma",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6465,7 +6553,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501323/La-Mordidita",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6484,7 +6572,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501899/La-Yumba",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6503,7 +6591,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 19:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502633/Milonga-&amp;-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6522,7 +6610,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 18:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501763/Milonga-de-Chacarita",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6572,7 +6660,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502937/Muchaches-Noches-de-Tango-Queer",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6594,7 +6682,8 @@
     "sourceUrl": "https://teatrina.com/obras/musica-de-charly-parker-o-con-miguel-marengo-jeronimo-carmona-y-jeronimo-quaglia",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "flashpass-musicplace-pres-the-first-dance-nye-post-brindis-olympo-sky-kntsuc",
@@ -6630,7 +6719,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 21:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503014/Pocas-Palabras-Parque-de-la-estacion",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6649,7 +6738,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 19:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501143/Remembranzas",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6671,7 +6760,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c11ed231-5750-4643-a115-9120b625a466",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "hoymilonga-1eb18c9",
@@ -6687,7 +6777,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503371/Veni-Raquel-Milonga",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6706,7 +6796,7 @@
     "start": "2027-01-01",
     "end": "2027-01-01",
     "schedule": "vie 01/01, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501215/Yira-Yira",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6728,7 +6818,8 @@
     "sourceUrl": "https://teatrina.com/obras/americo-bellotto-y-amigos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-atr-sabado-2-de-enero-1gcnafv",
@@ -6771,7 +6862,8 @@
       "2027-01-02",
       "2027-01-08",
       "2027-02-05"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "hoymilonga-el-abrazo-verdadero-vfdxef",
@@ -6787,7 +6879,7 @@
     "start": "2027-01-02",
     "end": "2027-01-02",
     "schedule": "sáb 02/01, 18:15 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501759/El-Abrazo-Verdadero",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-26"
@@ -6809,7 +6901,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/061a08b8-0018-44ad-aab9-68ab3cb873b3",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-14elzwh",
@@ -6828,7 +6921,8 @@
     "sourceUrl": "https://teatrina.com/obras/groove-metal-fest-con-horcas-against-y-mas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-18a1d74",
@@ -6847,7 +6941,8 @@
     "sourceUrl": "https://teatrina.com/obras/la-902010-capitulo-2",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-185o87b",
@@ -6866,7 +6961,8 @@
     "sourceUrl": "https://teatrina.com/obras/leon-moliner-crown-prince-of-the-blues",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-53pkft",
@@ -6904,7 +7000,8 @@
     "sourceUrl": "https://teatrina.com/obras/miles-classics",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "flashpass-moscu-garden-open-air-1xa8d6n",
@@ -6943,7 +7040,8 @@
     "sourceUrl": "https://teatrina.com/obras/tributo-a-viejas-locas-e-intoxicados-bd79ac",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-under-club-igneum-18o2p8e",
@@ -6981,7 +7079,8 @@
     "sourceUrl": "https://teatrina.com/obras/encuentro-metalero-solidario-2027",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1t0jixc",
@@ -7019,7 +7118,8 @@
     "sourceUrl": "https://teatrina.com/obras/samurai-o-la-musica-de-djavan-o-mastrostefano-rodriguez-ciminelli-fares-rotunno",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-gy2a6h",
@@ -7038,7 +7138,8 @@
     "sourceUrl": "https://teatrina.com/obras/tabufest-puro-stand-up-sin-pausa",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1267thp",
@@ -7057,7 +7158,8 @@
     "sourceUrl": "https://teatrina.com/obras/the-music-of-thelonious-monk-sebastian-loiacono-y-sebastian-chames",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-chf2ve",
@@ -7086,7 +7188,8 @@
       "2027-01-22",
       "2027-01-29",
       "2027-01-31"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-bebop-big-band-lunes-de-enero-m9j5h1",
@@ -7110,7 +7213,8 @@
       "2027-01-04",
       "2027-01-11",
       "2027-01-18"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-fcpvqi",
@@ -7165,7 +7269,8 @@
       "2027-01-04",
       "2027-01-11",
       "2027-01-18"
-    ]
+    ],
+    "gorra": true
   },
   {
     "id": "bebop-club-1950-chicago-blues-bebop-summer-blues-sessions-vol-hosted-by-6vhkc0",
@@ -7184,7 +7289,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/a1326c38-0b37-43ec-aca6-7bf903cf20db",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-wxxja8",
@@ -7207,7 +7313,8 @@
     "days": [
       "2027-01-05",
       "2027-01-12"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-tsbzek",
@@ -7226,7 +7333,8 @@
     "sourceUrl": "https://teatrina.com/obras/suavecita",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-y4rrqo",
@@ -7245,7 +7353,8 @@
     "sourceUrl": "https://teatrina.com/obras/wayne-krantz-o-con-martin-varela-y-tomy-sainz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1xm16vi",
@@ -7299,7 +7408,8 @@
     "days": [
       "2027-01-06",
       "2027-01-13"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-sloo8b",
@@ -7342,7 +7452,8 @@
       "2027-01-06",
       "2027-01-13",
       "2027-01-20"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-3g4cxj",
@@ -7361,7 +7472,8 @@
     "sourceUrl": "https://teatrina.com/obras/rea-milonga",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-sonido-360-1fmnqk1",
@@ -7399,7 +7511,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/87c6bc30-7731-4ebf-a1d6-4110d3cf09c2",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1jim2a5",
@@ -7422,7 +7535,8 @@
     "days": [
       "2027-01-06",
       "2027-01-10"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-zq974f",
@@ -7441,7 +7555,8 @@
     "sourceUrl": "https://teatrina.com/obras/carlos-michelini-quartet-plays-michael-brecker",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-2goto4",
@@ -7470,7 +7585,8 @@
       "2027-01-15",
       "2027-01-16",
       "2027-01-17"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-1mbg972",
@@ -7494,7 +7610,8 @@
       "2027-01-07",
       "2027-01-14",
       "2027-01-25"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-150vbeh",
@@ -7519,7 +7636,8 @@
       "2027-01-21",
       "2027-02-04",
       "2027-02-18"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-q5ej87",
@@ -7538,7 +7656,8 @@
     "sourceUrl": "https://teatrina.com/obras/for-all-we-know-the-music-of-donny-hathaway",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1sdki8l",
@@ -7640,7 +7759,8 @@
     "sourceUrl": "https://teatrina.com/obras/mingus-reversionado",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1b1h5bk",
@@ -7665,7 +7785,8 @@
       "2027-01-14",
       "2027-01-21",
       "2027-01-28"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-18g24ee",
@@ -7684,7 +7805,8 @@
     "sourceUrl": "https://teatrina.com/obras/queen-del-chaco",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-ewngx2",
@@ -7707,7 +7829,8 @@
     "days": [
       "2027-01-07",
       "2027-01-14"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-1kzmaqt",
@@ -7731,7 +7854,8 @@
       "2027-01-07",
       "2027-01-12",
       "2027-01-14"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-km8h1w",
@@ -7750,7 +7874,8 @@
     "sourceUrl": "https://teatrina.com/obras/after-apps",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1jm79m3",
@@ -7769,7 +7894,8 @@
     "sourceUrl": "https://teatrina.com/obras/alan-zimmerman-trio-musica-de-mccoy-tyner",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-5gjrlr",
@@ -7792,7 +7918,8 @@
     "days": [
       "2027-01-08",
       "2027-01-15"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-qgmpsl",
@@ -7817,7 +7944,8 @@
       "2027-01-09",
       "2027-01-10",
       "2027-01-13"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-rvr61o",
@@ -7866,7 +7994,8 @@
     "sourceUrl": "https://teatrina.com/obras/bloody-tango",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1xst4tt",
@@ -7895,7 +8024,8 @@
       "2027-01-23",
       "2027-01-29",
       "2027-01-30"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-boccanera-de-elia-tango-1m9qy71",
@@ -7914,7 +8044,8 @@
     "sourceUrl": "https://teatrina.com/obras/boccanera-de-elia-tango",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1bh7oxy",
@@ -7933,7 +8064,8 @@
     "sourceUrl": "https://teatrina.com/obras/chet-baker-sings-ba-jazz-experience",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-8qx5r3",
@@ -7956,7 +8088,8 @@
     "days": [
       "2027-01-08",
       "2027-01-24"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "konex-e7cr1y",
@@ -7975,7 +8108,8 @@
     "sourceUrl": "https://entradas.cckonex.org/event/dario-soledad-los-dioses-del-amor",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-1tkml9p",
@@ -7994,7 +8128,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/348a49a7-a036-4972-a2a5-485c5a9eb7be",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-1l1s011",
@@ -8013,7 +8148,8 @@
     "sourceUrl": "https://venti.live/evento/ekathe-palta-the-mood-giuli-giuliani-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-eh65qf",
@@ -8038,7 +8174,8 @@
       "2027-01-15",
       "2027-01-22",
       "2027-01-29"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-e3n3ok",
@@ -8057,7 +8194,8 @@
     "sourceUrl": "https://teatrina.com/obras/grupo-leo-cejas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-la-bumm-s4cvjy",
@@ -8076,7 +8214,8 @@
     "sourceUrl": "https://teatrina.com/obras/la-bumm",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-nrtsyf",
@@ -8095,7 +8234,8 @@
     "sourceUrl": "https://teatrina.com/obras/luis-salinas-be8cb4",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1t4iukw",
@@ -8114,7 +8254,8 @@
     "sourceUrl": "https://teatrina.com/obras/maliclub",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-u298qk",
@@ -8133,7 +8274,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/67660117-202c-434d-9952-62a77848cdce",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-12nh39s",
@@ -8152,7 +8294,8 @@
     "sourceUrl": "https://teatrina.com/obras/manu-horazzi-papelera-de-reciclaje-851168",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-piano-bar-pedro-aguilar-en-niceto-bar-1qc5tfb",
@@ -8199,7 +8342,8 @@
       "2027-01-15",
       "2027-01-16",
       "2027-01-17"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "venti-1cm6f3t",
@@ -8218,7 +8362,8 @@
     "sourceUrl": "https://venti.live/evento/reggaeton-night-vol-lll-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-tifslq",
@@ -8243,7 +8388,8 @@
       "2027-01-15",
       "2027-01-22",
       "2027-01-29"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-1uz9gp",
@@ -8281,7 +8427,8 @@
     "sourceUrl": "https://venti.live/evento/s2gthr-pres-eli-nissan-kevin-di-serna-archi-open-air-s-bado-09-01-27",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-1rgpat",
@@ -8300,7 +8447,8 @@
     "sourceUrl": "https://venti.live/evento/alarico-7-horas",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-atr-sabado-9-de-enero-54sy86",
@@ -8342,7 +8490,8 @@
     "days": [
       "2027-01-09",
       "2027-02-05"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-wnimg2",
@@ -8370,7 +8519,8 @@
       "2027-02-20",
       "2027-02-26",
       "2027-03-06"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-bvfmg7",
@@ -8393,7 +8543,8 @@
     "days": [
       "2027-01-09",
       "2027-01-29"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "venti-club-69-9-ene-en-niceto-club-18-anos-t3ht5q",
@@ -8412,7 +8563,8 @@
     "sourceUrl": "https://venti.live/evento/club-69-9-ene-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "flashpass-coral-studio-09-01-z8xg56",
@@ -8451,7 +8603,8 @@
     "sourceUrl": "https://teatrina.com/obras/dante-picca-sextet-new-album-release-jazz-series",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-dos-patronas-1lqtus2",
@@ -8476,7 +8629,8 @@
       "2027-01-16",
       "2027-01-23",
       "2027-01-30"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-ever-green-canciones-para-siempre-1ot0th4",
@@ -8495,7 +8649,8 @@
     "sourceUrl": "https://teatrina.com/obras/ever-green-canciones-para-siempre",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1oqr8ui",
@@ -8514,7 +8669,8 @@
     "sourceUrl": "https://teatrina.com/obras/fenix-jazz-band-classics",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-h6ddbg",
@@ -8537,7 +8693,8 @@
     "days": [
       "2027-01-09",
       "2027-01-16"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-1ay5alz",
@@ -8556,7 +8713,8 @@
     "sourceUrl": "https://teatrina.com/obras/jose-maria-saluzzi-4teto",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-3i0xir",
@@ -8617,7 +8775,8 @@
     "sourceUrl": "https://teatrina.com/obras/lucas-lauriente",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-u12zza",
@@ -8636,7 +8795,8 @@
     "sourceUrl": "https://teatrina.com/obras/marisco-sabev-vazquez-von-schultz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-mi-amiga-la-oscuridad-6jmnly",
@@ -8674,7 +8834,8 @@
     "sourceUrl": "https://teatrina.com/obras/rita-cortese-2f0d16",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "allaccess-192ulnb",
@@ -8713,7 +8874,8 @@
     "sourceUrl": "https://teatrina.com/obras/tardes-de-opera",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-versus-los-redondos-y-la-renga-1vxefn7",
@@ -8732,7 +8894,8 @@
     "sourceUrl": "https://teatrina.com/obras/versus-los-redondos-y-la-renga",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-y2k-indie-rock-alternativo-en-niceto-bar-9d5nxq",
@@ -8751,7 +8914,8 @@
     "sourceUrl": "https://venti.live/evento/y2k-indie-rock-alternativo-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-85u923",
@@ -8770,7 +8934,8 @@
     "sourceUrl": "https://teatrina.com/obras/el-show-de-cachito-y-el-toto",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-6k3lir",
@@ -8789,7 +8954,8 @@
     "sourceUrl": "https://teatrina.com/obras/juan-salinas-sunday-funday",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-pnn32j",
@@ -8808,7 +8974,8 @@
     "sourceUrl": "https://teatrina.com/obras/la-rosada-verano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1t31es2",
@@ -8827,7 +8994,8 @@
     "sourceUrl": "https://teatrina.com/obras/swingin-sessions-nyc-ft-jacob-artved",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1ebm9af",
@@ -8850,7 +9018,8 @@
     "days": [
       "2027-01-10",
       "2027-02-07"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-1sy2ip",
@@ -8894,7 +9063,8 @@
     "sourceUrl": "https://teatrina.com/obras/jansenson-en-recovecos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1t007pl",
@@ -8913,7 +9083,8 @@
     "sourceUrl": "https://teatrina.com/obras/ambiente",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1k2mmed",
@@ -8932,7 +9103,8 @@
     "sourceUrl": "https://teatrina.com/obras/incidente-en-vichy",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-1yqcjf7",
@@ -8951,7 +9123,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c9eb211c-7aa0-461c-bbc8-e4628db84350",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-real-deal-chicago-blues-bebop-summer-blues-sessions-vol-2-1o0d62b",
@@ -8970,7 +9143,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/5a8712c0-d9da-458a-8331-68d65764bc87",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-b7e557",
@@ -8989,7 +9163,8 @@
     "sourceUrl": "https://teatrina.com/obras/avatar",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-boom-boom-kid-13-ene-en-niceto-club-89pygi",
@@ -9008,7 +9183,8 @@
     "sourceUrl": "https://venti.live/evento/boom-boom-kid-13-ene-en-niceto-club",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1ctqdyk",
@@ -9046,7 +9222,8 @@
     "sourceUrl": "https://teatrina.com/obras/federico-mizrahi-quinteto",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-10d8y1t",
@@ -9084,7 +9261,8 @@
     "sourceUrl": "https://teatrina.com/obras/mercedes-morano-a-chance-on-love-new-album-release-jazz-series",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-8zimct",
@@ -9103,7 +9281,8 @@
     "sourceUrl": "https://teatrina.com/obras/nicolas-agullo-quintet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-j19i83",
@@ -9122,7 +9301,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/63caed83-1017-4859-a246-778d836ca635",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-dame-tu-mano-2027-shaila-da-skate-asphix-1htyrs9",
@@ -9141,7 +9321,8 @@
     "sourceUrl": "https://teatrina.com/obras/dame-tu-mano-2027-shaila-da-skate-asphix",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-1pieohg",
@@ -9160,7 +9341,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/b34a656c-4045-489a-9263-c58213742951",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "allaccess-130ihz8",
@@ -9222,7 +9404,8 @@
     "sourceUrl": "https://entradas.cckonex.org/event/karaoke-ricotero",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-13yh33q",
@@ -9280,7 +9463,8 @@
     "sourceUrl": "https://teatrina.com/obras/nico-de-tracy-probando-material-con-amigos-en-taburete-comedia",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-xja7oz",
@@ -9299,7 +9483,8 @@
     "sourceUrl": "https://teatrina.com/obras/picca-carmona-quaglia",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1fvxc9e",
@@ -9318,7 +9503,8 @@
     "sourceUrl": "https://teatrina.com/obras/sol-liebeskind-y-federico-diaz-boleros-filin",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-w06zyq",
@@ -9337,7 +9523,8 @@
     "sourceUrl": "https://teatrina.com/obras/alan-madanes",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "linda-astor-piazzolla-eterno-tkbyev",
@@ -9414,7 +9601,8 @@
     "sourceUrl": "https://teatrina.com/obras/espejitos-de-colores",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1abe816",
@@ -9433,7 +9621,8 @@
     "sourceUrl": "https://teatrina.com/obras/fernando-y-uma-kabusacki",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-timba4",
@@ -9472,7 +9661,8 @@
     "sourceUrl": "https://teatrina.com/obras/john-hebert-quartet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-14mjuoc",
@@ -9491,7 +9681,8 @@
     "sourceUrl": "https://teatrina.com/obras/jorge-fandermole-presenta-tiempo-y-lugar",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-11w5y00",
@@ -9510,7 +9701,8 @@
     "sourceUrl": "https://venti.live/evento/missa-fa-got-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-6ajj2d",
@@ -9554,7 +9746,8 @@
       "2027-01-22",
       "2027-01-29",
       "2027-02-05"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-por-el-placer-de-volver-a-verla-rv4834",
@@ -9583,7 +9776,8 @@
       "2027-01-24",
       "2027-01-29",
       "2027-01-31"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-18xs3ac",
@@ -9602,7 +9796,8 @@
     "sourceUrl": "https://teatrina.com/obras/rush-fifty-something",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-55vu23",
@@ -9625,7 +9820,8 @@
     "days": [
       "2027-01-15",
       "2027-02-05"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "venti-1hjhk0j",
@@ -9644,7 +9840,8 @@
     "sourceUrl": "https://venti.live/evento/sixx-f2f",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-stanley-jordan-1lo8rf3",
@@ -9667,7 +9864,8 @@
     "days": [
       "2027-01-15",
       "2027-01-16"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "livepass-18ns7xu",
@@ -9706,7 +9904,8 @@
     "sourceUrl": "https://teatrina.com/obras/anita-donndorff-quartet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-atr-sabado-16-de-enero-4n4etm",
@@ -9744,7 +9943,8 @@
     "sourceUrl": "https://teatrina.com/obras/cabezones-en-uniclub",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-club-69-16-ene-en-niceto-club-18-anos-z3m5ja",
@@ -9763,7 +9963,8 @@
     "sourceUrl": "https://venti.live/evento/club-69-16-ene-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-zo0hqn",
@@ -9821,7 +10022,8 @@
     "sourceUrl": "https://teatrina.com/obras/el-natty-combo-instrumental",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-fiesta-clandestina-con-eterna-inocencia-loquero-massacre-gdyobu",
@@ -9879,7 +10081,8 @@
     "sourceUrl": "https://teatrina.com/obras/fiesta-reset",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-gi5pdn",
@@ -9898,7 +10101,8 @@
     "sourceUrl": "https://teatrina.com/obras/fiesta-ricotera-xxl-100por-ciento-redondo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1ly2hoi",
@@ -9917,7 +10121,8 @@
     "sourceUrl": "https://teatrina.com/obras/flotante",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1yc847s",
@@ -9936,7 +10141,8 @@
     "sourceUrl": "https://teatrina.com/obras/hard-bop-6tet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1ui7cle",
@@ -9959,7 +10165,8 @@
     "days": [
       "2027-01-16",
       "2027-01-23"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-16dhfpc",
@@ -9978,7 +10185,8 @@
     "sourceUrl": "https://teatrina.com/obras/jugando-a-los-discos-presenta-coolkid-b2b-lukas-y-all-night-long",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-junta-gratis-4k4fe4",
@@ -9990,7 +10198,7 @@
     "barrio": "Palermo",
     "lat": -34.5945,
     "lng": -58.426725,
-    "free": null,
+    "free": true,
     "start": "2027-01-16",
     "end": "2027-01-16",
     "schedule": "sáb 16/01, 23:45 h. Confirmá en Teatrina.",
@@ -10016,7 +10224,8 @@
     "sourceUrl": "https://teatrina.com/obras/la-10-de-c4-todos-por-venezuela",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-7elvjo",
@@ -10040,7 +10249,8 @@
       "2027-01-16",
       "2027-01-23",
       "2027-01-30"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "livepass-1kpltf4",
@@ -10079,7 +10289,8 @@
     "sourceUrl": "https://venti.live/evento/midnight-rap-por-ciclo-acapulco-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-d79bfb",
@@ -10098,7 +10309,8 @@
     "sourceUrl": "https://teatrina.com/obras/ruben-goldin-y-adrian-abonizio",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-1lq6kec",
@@ -10117,7 +10329,8 @@
     "sourceUrl": "https://venti.live/evento/speed-sachsentrance-berlin-en-humboldt-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1tgd27o",
@@ -10140,7 +10353,8 @@
     "days": [
       "2027-01-17",
       "2027-02-19"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-p7aan0",
@@ -10159,7 +10373,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-coldplay-cb16d3",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-hyxh8",
@@ -10205,7 +10420,8 @@
       "2027-02-21",
       "2027-02-28",
       "2027-03-21"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "konex-f3gqn4",
@@ -10224,7 +10440,8 @@
     "sourceUrl": "https://entradas.cckonex.org/event/patricio-rey-y-sus-redonditos-de-ricota",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-1q3cg5z",
@@ -10243,7 +10460,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/fba9900e-d8d7-4b10-adb6-bbc49c0521ba",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-1o4lxim",
@@ -10262,7 +10480,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/3d236340-7c2a-4954-a1ea-3389146746cb",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-54p1xz",
@@ -10324,7 +10543,8 @@
     "days": [
       "2027-01-17",
       "2027-03-14"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-5m7dst",
@@ -10343,7 +10563,8 @@
     "sourceUrl": "https://teatrina.com/obras/canning-y-corrientes",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-xk4032",
@@ -10362,7 +10583,8 @@
     "sourceUrl": "https://teatrina.com/obras/manu-sija-trio-o-con-guido-martinez-y-jeronimo-quaglia",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-qjmm1b",
@@ -10381,7 +10603,8 @@
     "sourceUrl": "https://venti.live/evento/poseid-tica-en-niceto-club-junto-a-miedo-puro-y-los-altares-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-9t1iae",
@@ -10419,7 +10642,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c25b3a26-3546-4cbc-b5f8-28ca20b03f83",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1nemork",
@@ -10461,7 +10685,8 @@
     "sourceUrl": "https://teatrina.com/obras/jazz-meets-soul",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-eh968j",
@@ -10480,7 +10705,8 @@
     "sourceUrl": "https://venti.live/evento/levitation-festarg-2027",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-xxyzqy",
@@ -10499,7 +10725,8 @@
     "sourceUrl": "https://teatrina.com/obras/new-orleans-jazz-party",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-vta2yn",
@@ -10518,7 +10745,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/feba042f-cd94-403f-9675-825b9248038b",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-ug9iib",
@@ -10557,7 +10785,8 @@
     "sourceUrl": "https://teatrina.com/obras/an-espil-y-secches-presentan-vida-y-confesiones-de-invierno",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-tq0xth",
@@ -10576,7 +10805,8 @@
     "sourceUrl": "https://teatrina.com/obras/blaze-bayley-iron-maiden-anniversary",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-k9ow7o",
@@ -10595,7 +10825,8 @@
     "sourceUrl": "https://teatrina.com/obras/chapeaux-en-vivo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-dk210y",
@@ -10657,7 +10888,8 @@
     "sourceUrl": "https://teatrina.com/obras/simona-la-musica-de-simon-diaz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1abhl17",
@@ -10676,7 +10908,8 @@
     "sourceUrl": "https://teatrina.com/obras/the-kind-of-blue-project",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-huv1aa",
@@ -10700,7 +10933,8 @@
       "2027-01-22",
       "2027-01-29",
       "2027-02-05"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-1ssnw6w",
@@ -10724,7 +10958,8 @@
       "2027-01-22",
       "2027-02-06",
       "2027-02-26"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-p0c7g2",
@@ -10747,7 +10982,8 @@
     "days": [
       "2027-01-22",
       "2027-01-30"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-f121fo",
@@ -10766,7 +11002,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-metallica",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-zed006",
@@ -10825,7 +11062,8 @@
     "sourceUrl": "https://venti.live/evento/el-club-de-la-serpiente-22-de-enero-oasis-caba",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-brexul",
@@ -10844,7 +11082,8 @@
     "sourceUrl": "https://teatrina.com/obras/el-jefe-del-jefe-44b911",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-16c406",
@@ -10863,7 +11102,8 @@
     "sourceUrl": "https://teatrina.com/obras/el-peso-de-mi-apellido",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "linda-esperando-a-godot-1tp24zv",
@@ -10908,7 +11148,8 @@
     "sourceUrl": "https://teatrina.com/obras/ezequiel-valdez-cuarteto-y-hugo-fattoruso",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1a69iak",
@@ -10927,7 +11168,8 @@
     "sourceUrl": "https://teatrina.com/obras/funky-torinos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-gonzalo-rodolico-improvisa-con-ytsdn",
@@ -10965,7 +11207,8 @@
     "sourceUrl": "https://teatrina.com/obras/jairo-en-la-trastienda",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-la-marshall-milonga-queer-1r7udrc",
@@ -11023,7 +11266,8 @@
     "sourceUrl": "https://teatrina.com/obras/portena-jazz-band-60-anos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-sei9nr",
@@ -11046,7 +11290,8 @@
     "days": [
       "2027-01-22",
       "2027-02-13"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-149fed4",
@@ -11065,7 +11310,8 @@
     "sourceUrl": "https://teatrina.com/obras/teresa-parodi-hasta-que-amanezca",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-188j7ho",
@@ -11084,7 +11330,8 @@
     "sourceUrl": "https://teatrina.com/obras/the-bird-the-music-of-charlie-parker",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-waterloo-una-gran-fiesta-sobre-la-estupidez-de-enamorarse-11zlwtn",
@@ -11107,7 +11354,8 @@
     "days": [
       "2027-01-22",
       "2027-01-29"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "venti-ql03bq",
@@ -11126,7 +11374,8 @@
     "sourceUrl": "https://venti.live/evento/s0800-la-nota",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "pl-fok2p9",
@@ -11169,7 +11418,8 @@
       "2027-01-23",
       "2027-01-29",
       "2027-01-30"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "pl-4mrbpo",
@@ -11230,7 +11480,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-phil-collins",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-e36bod",
@@ -11249,7 +11500,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-taylor-swift",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1no3uhj",
@@ -11268,7 +11520,8 @@
     "sourceUrl": "https://teatrina.com/obras/cielo-razzo-de-verano-en-la-trastienda",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-club-69-23-ene-en-niceto-club-18-anos-1gen4z2",
@@ -11287,7 +11540,8 @@
     "sourceUrl": "https://venti.live/evento/club-69-23-ene-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-1yert1x",
@@ -11306,7 +11560,8 @@
     "sourceUrl": "https://venti.live/evento/desorden-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "pl-1vi6hg2",
@@ -11348,7 +11603,8 @@
     "sourceUrl": "https://teatrina.com/obras/guido-baucia-quartet-jazz-on-tenor",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "pl-16fa8oj",
@@ -11390,7 +11646,8 @@
     "sourceUrl": "https://teatrina.com/obras/homenaje-al-buena-vista-social-club-y-la-musica-cubana-o-habana-tropic-all-star",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-houston-y-los-problemas-en-biri-biri-qr8pji",
@@ -11409,7 +11666,8 @@
     "sourceUrl": "https://teatrina.com/obras/houston-y-los-problemas-en-biri-biri",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-jg9mxx",
@@ -11428,7 +11686,8 @@
     "sourceUrl": "https://teatrina.com/obras/juli-giuliani-en-argentina",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "pl-1q6kxph",
@@ -11625,7 +11884,8 @@
     "sourceUrl": "https://teatrina.com/obras/richard-coleman",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-na00jg",
@@ -11644,7 +11904,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/5403c985-3a40-4cdf-b26f-e6ceba828898",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "flashpass-solace-m7fiqw",
@@ -11752,7 +12013,8 @@
     "sourceUrl": "https://teatrina.com/obras/zimmerman-montauti-brandan-el-arte-del-trio-en-el-jazz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1fkx50k",
@@ -11771,7 +12033,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-abba",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1ia4u4x",
@@ -11790,7 +12053,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-joan-manuel-serrat",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-1j8fgth",
@@ -11809,7 +12073,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/685f815d-dc91-4188-b178-64d22b12a5c8",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-1dmpn6b",
@@ -11848,7 +12113,8 @@
     "sourceUrl": "https://teatrina.com/obras/maza-jacinto-piazzolla-nuevas-musicas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-450wus",
@@ -11886,7 +12152,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/23d09f2c-f254-4c4e-b12a-6e3588807aac",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-3cu7rm",
@@ -11905,7 +12172,8 @@
     "sourceUrl": "https://teatrina.com/obras/tom-jobim-100-anos",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-17awmhz",
@@ -11924,7 +12192,8 @@
     "sourceUrl": "https://teatrina.com/obras/amy-y-elvis-night-by-marilia-camposs",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-1fwomsl",
@@ -11963,7 +12232,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c6c8c1ea-6148-4539-aa2a-1d9e6ed3f86e",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-fn63i",
@@ -11982,7 +12252,8 @@
     "sourceUrl": "https://venti.live/evento/festival-crudo-verano-2027-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-1xgv1nq",
@@ -12040,7 +12311,8 @@
     "sourceUrl": "https://teatrina.com/obras/nina-burt-y-george-los-clasicos-de-burt-bacharach-y-george-gershwin",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-7wmg2l",
@@ -12117,7 +12389,8 @@
     "sourceUrl": "https://teatrina.com/obras/the-music-of-joni-mitchell-by-mumi-pearson-quintet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "konex-a2346y",
@@ -12136,7 +12409,8 @@
     "sourceUrl": "https://entradas.cckonex.org/event/alan-sutton-y-las-criaturitas-de-la-ansiedad",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-1nwqjv2",
@@ -12155,7 +12429,8 @@
     "sourceUrl": "https://venti.live/evento/bahiano-tour-2027-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1s284nn",
@@ -12193,7 +12468,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-juan-luis-guerra-teatro-margarita-xirgu",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1cnd7v8",
@@ -12212,7 +12488,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-linkin-park-teatro-margarita-xirgu",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-y8l55x",
@@ -12231,7 +12508,8 @@
     "sourceUrl": "https://teatrina.com/obras/el-loco-y-la-camisa",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-1p79epx",
@@ -12270,7 +12548,8 @@
     "sourceUrl": "https://venti.live/evento/glitch-pop-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-improvisaciones-minimas-buenos-aires-1pa3vyb",
@@ -12308,7 +12587,8 @@
     "sourceUrl": "https://teatrina.com/obras/julian-hernandez-tu-cuerpo-no-miente-escuchalo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-1929gsd",
@@ -12327,7 +12607,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/4abe74ac-6128-4626-bc93-7575033db8dc",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-oyqqgo",
@@ -12346,7 +12627,8 @@
     "sourceUrl": "https://teatrina.com/obras/la-fundacion-de-funk-golden-grooves",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "linda-noche-de-cupulas-presenta-get-back-elpwmy",
@@ -12389,7 +12671,8 @@
     "sourceUrl": "https://teatrina.com/obras/pepi-taveira-swingante",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-169ayiq",
@@ -12408,7 +12691,8 @@
     "sourceUrl": "https://teatrina.com/obras/pipa-en-palermo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-4qxdml",
@@ -12427,7 +12711,8 @@
     "sourceUrl": "https://teatrina.com/obras/tatiana-caraccia-trio",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1lfvtjz",
@@ -12446,7 +12731,8 @@
     "sourceUrl": "https://teatrina.com/obras/the-sound-of-sarah-vaughan-o-dalila-galeano-jazz-quintet-o-martinez-carpena-avaca-perez",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-zr99y7",
@@ -12484,7 +12770,8 @@
     "sourceUrl": "https://entradas.cckonex.org/event/ale-sergi-100-vinilos",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-atr-sabado-30-de-enero-1g3olc6",
@@ -12522,7 +12809,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-pink-floyd",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-club-69-30-ene-en-niceto-club-18-anos-1yr0txm",
@@ -12541,7 +12829,8 @@
     "sourceUrl": "https://venti.live/evento/club-69-30-ene-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-estacion-sur-set-extendido-9wvp6y",
@@ -12560,7 +12849,8 @@
     "sourceUrl": "https://teatrina.com/obras/estacion-sur-set-extendido",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-90yupz",
@@ -12579,7 +12869,8 @@
     "sourceUrl": "https://venti.live/evento/festival-crudo-d-a-2-sab-30-de-ene-en-humboldt-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-hambre-54hyjc",
@@ -12637,7 +12928,8 @@
     "sourceUrl": "https://teatrina.com/obras/la-venganza-sera-terrible",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-194kmn4",
@@ -12656,7 +12948,8 @@
     "sourceUrl": "https://teatrina.com/obras/nat-king-cole-greatest-hits",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-sur-polara-en-biri-biri-isktbd",
@@ -12675,7 +12968,8 @@
     "sourceUrl": "https://teatrina.com/obras/sur-polara-en-biri-biri",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-hp59fg",
@@ -12694,7 +12988,8 @@
     "sourceUrl": "https://teatrina.com/obras/thelonious-club-quintet",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-lkd61f",
@@ -12713,7 +13008,8 @@
     "sourceUrl": "https://teatrina.com/obras/tropical",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-s5qpso",
@@ -12732,7 +13028,8 @@
     "sourceUrl": "https://venti.live/evento/vritni-x-harsh-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-o1q39q",
@@ -12751,7 +13048,8 @@
     "sourceUrl": "https://teatrina.com/obras/bonilla-dice-cosas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-6x3uho",
@@ -12774,7 +13072,8 @@
     "days": [
       "2027-01-31",
       "2027-02-05"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-18a3896",
@@ -12797,7 +13096,8 @@
     "days": [
       "2027-01-31",
       "2027-02-21"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "bebop-club-7p92v0",
@@ -12816,7 +13116,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/090ede67-e8c6-4062-a532-4a0367efad4e",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-b8b63h",
@@ -12835,7 +13136,8 @@
     "sourceUrl": "https://teatrina.com/obras/oscar-peterson-tribute",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-gkzdth",
@@ -12858,7 +13160,8 @@
     "days": [
       "2027-01-31",
       "2027-03-07"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-bebop-big-band-lunes-de-febrero-6q8gr7",
@@ -12883,7 +13186,8 @@
       "2027-02-08",
       "2027-02-15",
       "2027-02-22"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-7gyale",
@@ -12912,7 +13216,8 @@
       "2027-03-10",
       "2027-03-17",
       "2027-03-24"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "ct-i9pjv9",
@@ -12951,7 +13256,8 @@
     "sourceUrl": "https://teatrina.com/obras/bernard-sellam-o-el-mas-grande-referente-del-blues-frances-o-junto-a-federico-verteramo-y-blues-crew",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "konex-1k5aexx",
@@ -12970,7 +13276,8 @@
     "sourceUrl": "https://entradas.cckonex.org/event/dancing-mood",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-11e3d57",
@@ -13013,7 +13320,8 @@
     "days": [
       "2027-02-04",
       "2027-02-05"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-alambre-pellican-amigos-unico-show-u6alph",
@@ -13032,7 +13340,8 @@
     "sourceUrl": "https://teatrina.com/obras/alambre-pellican-y-amigos-unico-show",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-rk0wcd",
@@ -13051,7 +13360,8 @@
     "sourceUrl": "https://teatrina.com/obras/jack-johnson-surfilmusic-tour",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-51bwx8",
@@ -13090,7 +13400,8 @@
     "sourceUrl": "https://teatrina.com/obras/sofia-viola-y-mel-muniz-en-el-tasso",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-r32aqd",
@@ -13137,7 +13448,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-camilo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-12eaixf",
@@ -13195,7 +13507,8 @@
     "sourceUrl": "https://venti.live/evento/sudbeat-showcase-en-archi",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-bsozpt",
@@ -13234,7 +13547,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/505afab5-038d-4480-a772-820204de937d",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-rave3000-pres-240km-h-en-buenos-aires-91ur93",
@@ -13253,7 +13567,8 @@
     "sourceUrl": "https://teatrina.com/obras/rave3000-pres-240kmh-en-buenos-aires",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-u95b6q",
@@ -13272,7 +13587,8 @@
     "sourceUrl": "https://teatrina.com/obras/galneryus-the-cry-echoes-through-the-sky",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-114rn0p",
@@ -13337,7 +13653,8 @@
     "sourceUrl": "https://venti.live/evento/wild-nothing-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1u364cd",
@@ -13356,7 +13673,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tribute-to-andres-calamaro",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1iu67za",
@@ -13375,7 +13693,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-danny-ocean",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "konex-155iymi",
@@ -13394,7 +13713,8 @@
     "sourceUrl": "https://entradas.cckonex.org/event/estelares",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-bb-asul-dum-chica-en-niceto-club-18-anos-1wdmvou",
@@ -13413,7 +13733,8 @@
     "sourceUrl": "https://venti.live/evento/bbasul-dum-chica-con-hana-de-artista-invitada-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "konex-1o9v1mf",
@@ -13432,7 +13753,8 @@
     "sourceUrl": "https://entradas.cckonex.org/event/benjamin-amadeo",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-ity25d",
@@ -13451,7 +13773,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-especial-de-san-valentin-teatro-margarita-xirgu",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "konex-la-re-fiesta-1wuel01",
@@ -13470,7 +13793,8 @@
     "sourceUrl": "https://entradas.cckonex.org/event/la-re-fiesta",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-b70x99",
@@ -13513,7 +13837,8 @@
       "2027-02-13",
       "2027-02-20",
       "2027-02-27"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "teatrina-rfgjzf",
@@ -13532,7 +13857,8 @@
     "sourceUrl": "https://teatrina.com/obras/pitbull-im-back",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "bebop-club-1id5tud",
@@ -13551,7 +13877,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c5cbb0a6-2e7f-4edf-b6fa-e1bdaf02a36a",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-msjk1i",
@@ -13570,7 +13897,8 @@
     "sourceUrl": "https://teatrina.com/obras/biohazard",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-6nea59",
@@ -13589,7 +13917,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-romance-clasico",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-11tvnl2",
@@ -13608,7 +13937,8 @@
     "sourceUrl": "https://venti.live/evento/donavon-en-niceto-club",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1t3ku1x",
@@ -13646,7 +13976,8 @@
     "sourceUrl": "https://teatrina.com/obras/reik-tour-2027",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1im2qba",
@@ -13665,7 +13996,8 @@
     "sourceUrl": "https://teatrina.com/obras/the-jazz-room-un-viaje-al-corazon-de-nueva-orleans",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-nqr5vw",
@@ -13684,7 +14016,8 @@
     "sourceUrl": "https://teatrina.com/obras/the-jury-experience-muerte-por-ia",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-13w7tiy",
@@ -13703,7 +14036,8 @@
     "sourceUrl": "https://teatrina.com/obras/laura-pausini-yo-canto-world-tour-2027",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-50vtw5",
@@ -13722,7 +14056,8 @@
     "sourceUrl": "https://venti.live/evento/feli-colina-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "linda-oxitocina-rr73zh",
@@ -13786,7 +14121,8 @@
     "sourceUrl": "https://venti.live/evento/big-youth-jm-25-aniversario-de-afro-studios-en-humboldt-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-muw0as",
@@ -13805,7 +14141,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-lo-mejor-de-hans-zimmer",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "allaccess-fge7as",
@@ -13864,7 +14201,8 @@
     "sourceUrl": "https://teatrina.com/obras/maluma-loco-x-volver-world-tour-2027",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-1oli9d5",
@@ -13883,7 +14221,8 @@
     "sourceUrl": "https://venti.live/evento/perras-on-the-beach-en-niceto-club",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-6mkr5v",
@@ -13902,7 +14241,8 @@
     "sourceUrl": "https://teatrina.com/obras/violeta-hodar-lultima-scena",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-skz2ed",
@@ -13921,7 +14261,8 @@
     "sourceUrl": "https://venti.live/evento/yanamaste-7-horas",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-zzoy57",
@@ -13940,7 +14281,8 @@
     "sourceUrl": "https://venti.live/evento/anjunadeep-buenos-aires-archi-open-air-by-2gthr-20-02",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1e1ffq8",
@@ -13959,7 +14301,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-adele",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-1sqcf76",
@@ -13998,7 +14341,8 @@
     "sourceUrl": "https://teatrina.com/obras/deny",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "entradasba-6lkg0",
@@ -14077,7 +14421,8 @@
     "sourceUrl": "https://venti.live/evento/technosis-renacer",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-mp8wd0",
@@ -14096,7 +14441,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-himnos-del-rock-de-los-80",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "konex-los-perez-garcia-va2pp9",
@@ -14115,7 +14461,8 @@
     "sourceUrl": "https://entradas.cckonex.org/event/los-perez-garcia",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-k6xuob",
@@ -14134,7 +14481,8 @@
     "sourceUrl": "https://teatrina.com/obras/brooklyn-gospel-experience-by-russell-kranes-o-desde-nyc",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "allaccess-gs4dny",
@@ -14173,7 +14521,8 @@
     "sourceUrl": "https://teatrina.com/obras/richard-coleman-o-con-bodie-o-el-clasico-de-febrero",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-1d9yxqj",
@@ -14212,7 +14561,8 @@
     "sourceUrl": "https://venti.live/evento/la-mono-y-baltasar-comotto-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-3jffee",
@@ -14231,7 +14581,8 @@
     "sourceUrl": "https://teatrina.com/obras/lp-all-is-not-lost-2027",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "venti-lgwrst",
@@ -14250,7 +14601,8 @@
     "sourceUrl": "https://venti.live/evento/bejo-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-189n53a",
@@ -14269,7 +14621,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-mozart-vs-beethoven-teatro-margarita-xirgu",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-oslbx7",
@@ -14308,7 +14661,8 @@
     "sourceUrl": "https://entradas.cckonex.org/event/los-tabaleros",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1uvacww",
@@ -14327,7 +14681,8 @@
     "sourceUrl": "https://teatrina.com/obras/noche-del-recuerdo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "allaccess-22h7r1",
@@ -14366,7 +14721,8 @@
     "sourceUrl": "https://teatrina.com/obras/an-idiots-guide-to-wine-comedia-entre-copas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1il3wsg",
@@ -14385,7 +14741,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-clasicos-de-tango",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-lz9nwr",
@@ -14404,7 +14761,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-las-mejores-obras-clasicas",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "konex-17w79e2",
@@ -14423,7 +14781,8 @@
     "sourceUrl": "https://entradas.cckonex.org/event/canticuenticos",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-12s1csm",
@@ -14442,7 +14801,8 @@
     "sourceUrl": "https://teatrina.com/obras/the-jury-experience-el-robo-de-los-20-millones-de-dolares",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-1j74zwa",
@@ -14481,7 +14841,8 @@
     "sourceUrl": "https://venti.live/evento/no-me-toques-presenta-intocable-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-nyk68z",
@@ -14519,7 +14880,8 @@
     "sourceUrl": "https://teatrina.com/obras/ludovico-einaudi-solo-piano",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "allaccess-u3232r",
@@ -14558,7 +14920,8 @@
     "sourceUrl": "https://venti.live/evento/cabaret-voltaire-en-niceto-club",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-1t119bg",
@@ -14597,7 +14960,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-peaky-blinders",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "linda-frida-naturaleza-viva-15vd1pp",
@@ -14675,7 +15039,8 @@
     "sourceUrl": "https://teatrina.com/obras/fonseca-antes-que-el-tiempo-se-vaya-tour",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-bowafd",
@@ -14812,7 +15177,8 @@
     "sourceUrl": "https://venti.live/evento/nick-oliveri-lujuria-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "allaccess-b2hgfc",
@@ -14851,7 +15217,8 @@
     "sourceUrl": "https://teatrina.com/obras/valeria-lynch-valeria-mundial",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-candlelight-tributo-a-joan-manuel-serrat-153epxx",
@@ -14870,7 +15237,8 @@
     "sourceUrl": "https://teatrina.com/obras/candlelight-tributo-a-joan-manuel-serrat-teatro-margarita-xirgu",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1txgcx6",
@@ -14932,7 +15300,8 @@
     "sourceUrl": "https://teatrina.com/obras/john-garcia-la-voz-de-kyuss",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-11p78nr",
@@ -14951,7 +15320,8 @@
     "sourceUrl": "https://teatrina.com/obras/love-the-90s",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-1xvjsof",
@@ -14990,7 +15360,8 @@
     "sourceUrl": "https://venti.live/evento/vinmusic-buenos-aires",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-w9uco2",
@@ -15009,7 +15380,8 @@
     "sourceUrl": "https://teatrina.com/obras/ian-lucas-mi-cumpleanos-nuestro-festejo",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "livepass-mas-musica-en-cafe-berlin-o2cv98",
@@ -15088,7 +15460,8 @@
     "sourceUrl": "https://teatrina.com/obras/haash-no-hablen-de-amor",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-seu44f",
@@ -15107,7 +15480,8 @@
     "sourceUrl": "https://teatrina.com/obras/pedro-capo-fulanito-tour",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-egi95b",
@@ -15145,7 +15519,8 @@
     "sourceUrl": "https://teatrina.com/obras/la-oreja-de-van-gogh-tantas-cosas-que-contar",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "allaccess-9p9yye",
@@ -15224,7 +15599,8 @@
     "sourceUrl": "https://venti.live/evento/sasha-and-john-digweed-2gthr-open-air-s-bado-20-03-2027-20hs-a-06hs",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "teatrina-1xa1d7a",
@@ -15262,7 +15638,8 @@
     "sourceUrl": "https://venti.live/evento/dax-j-milena-adamis-shdw",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "allaccess-kasabian-1fqt8v6",
@@ -15301,7 +15678,8 @@
     "sourceUrl": "https://teatrina.com/obras/os-paralamas-do-sucesso-y-nonpalidece",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   },
   {
     "id": "allaccess-u2-the-greatest-show-on-earth-world-tour-te3eo0",
@@ -15346,6 +15724,7 @@
     "sourceUrl": "https://teatrina.com/obras/ricardo-montaner-el-ultimo-regreso-una-vuelta-mas-para-que-seas-feliz",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2026-12-26",
+    "pago": true
   }
 ]

@@ -303,6 +303,26 @@ export function evaluarAgenda(eventos, hoy, bitacora = '') {
 }
 
 /**
+ * Lo que una persona necesita para decidir (auditoría de producto, 26/12/2026): de los planes con función en los próximos
+ * 14 días, cuántos dicen la hora y cuántos si se paga. Las metas son de la auditoría; amarillo si la hora no llega o el costo cae de su piso.
+ */
+export const METAS_DATOS = { hora: 90, costo: 80 };
+/** El costo tiene techo: las milongas y muchos museos no lo publican. Amarillo solo si cae de este piso (56 % el 26/12/2026). */
+export const PISO_COSTO = 50;
+export function evaluarDatosAgenda(eventos, hoy, { sinHora, costoDe }) {
+  const hasta = new Date(Date.parse(`${hoy}T12:00:00Z`) + 14 * 864e5).toISOString().slice(0, 10);
+  const prox = eventos.filter((e) => e.end >= hoy && e.start <= hasta);
+  if (prox.length === 0) return { estado: VERDE, nota: '' };
+  const pct = (ok) => Math.round((prox.filter(ok).length / prox.length) * 100);
+  const hora = pct((e) => !sinHora(e));
+  const costo = pct((e) => costoDe(e) !== 'sin-confirmar');
+  return {
+    estado: hora < METAS_DATOS.hora || costo < PISO_COSTO ? AMARILLO : VERDE,
+    nota: `próximos 14 días: ${hora} % con hora (meta ${METAS_DATOS.hora}) y ${costo} % con costo confirmado (meta ${METAS_DATOS.costo})`,
+  };
+}
+
+/**
  * Saldo de Firecrawl contra la cobertura (orquestador, 20/12/2026). Desde el 19/12 el lector propio (navegador sin
  * cabeza, gratis) va primero y Firecrawl es el respaldo: sin créditos, si el navegador sí leyó en el período la agenda
  * sigue entrando y es amarillo (quedan afuera solo las boleterías que el navegador no abre); rojo si tampoco lee.
