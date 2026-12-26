@@ -1,0 +1,65 @@
+{
+ "fotos": {
+  "col1": {
+   "medida": [
+    2400,
+    1615
+   ],
+   "autor": "Bernard Gagnon",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Teatro Colón, Buenos Aires 01.jpg"
+  },
+  "col2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Mauricio V. Genta",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "(Teatro Colón) Sala Principal (1).JPG"
+  },
+  "be1": {
+   "medida": [
+    2400,
+    1596
+   ],
+   "autor": "Brian Barbutti",
+   "lic": "CC BY 2.0",
+   "archivo": "A cobblestoned street in Palermo Soho.jpg"
+  },
+  "be2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-9002789",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "ru1": {
+   "medida": [
+    2400,
+    1589
+   ],
+   "autor": "Kaled Naya",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Entrada trasera a la Rural.jpg"
+  },
+  "ru2": {
+   "medida": [
+    1599,
+    1199
+   ],
+   "autor": "Mushii",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Rural Society Argentina.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Who Likes to Party",
+  "credito": "Música: «Who Likes to Party», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
