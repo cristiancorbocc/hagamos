@@ -1062,5 +1062,109 @@
         "alto": 3072
       }
     ]
+  },
+  {
+    "id": "restaurant-armenia",
+    "nombre": "Restaurant Armenia",
+    "candidatas": [
+      {
+        "archivo": "Maleza rebuscada.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Maleza_rebuscada.jpg",
+        "autor": "Maraggi",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4160,
+        "alto": 3120
+      },
+      {
+        "archivo": "El refugio colorido.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:El_refugio_colorido.jpg",
+        "autor": "Maraggi",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4160,
+        "alto": 3120
+      },
+      {
+        "archivo": "El secreto de los boy scout armenios.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:El_secreto_de_los_boy_scout_armenios.jpg",
+        "autor": "Maraggi",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3951,
+        "alto": 2974
+      }
+    ]
+  },
+  {
+    "id": "orei-ramen-bar",
+    "nombre": "Orei Ramen Bar",
+    "candidatas": [
+      {
+        "archivo": "FCCA - Metropolitan Vickers-BTH.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:FCCA_-_Metropolitan_Vickers-BTH.jpg",
+        "autor": "Autor desconocido",
+        "licencia": "Public domain",
+        "ancho": 4032,
+        "alto": 2268
+      },
+      {
+        "archivo": "Belgrano C nueva.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Belgrano_C_nueva.jpg",
+        "autor": "Ojota",
+        "licencia": "CC0",
+        "ancho": 3968,
+        "alto": 2976
+      },
+      {
+        "archivo": "Belgrano C nueva-001.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Belgrano_C_nueva-001.jpg",
+        "autor": "Ojota",
+        "licencia": "CC0",
+        "ancho": 3968,
+        "alto": 2976
+      }
+    ]
+  },
+  {
+    "id": "el-molino-dorado",
+    "nombre": "El Molino Dorado",
+    "candidatas": [
+      {
+        "archivo": "Russian restaurant in Buenos Aires 02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Russian_restaurant_in_Buenos_Aires_02.jpg",
+        "autor": "Gastón Cuello",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4128,
+        "alto": 2322
+      },
+      {
+        "archivo": "Russian restaurant in Buenos Aires 01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Russian_restaurant_in_Buenos_Aires_01.jpg",
+        "autor": "Gastón Cuello",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4128,
+        "alto": 2322
+      },
+      {
+        "archivo": "Gastronomía rusa en Buenos Aires - Pelmeni.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Gastronom%C3%ADa_rusa_en_Buenos_Aires_-_Pelmeni.jpg",
+        "autor": "Gastón Cuello",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4128,
+        "alto": 2322
+      }
+    ]
+  },
+  {
+    "id": "la-calle-bar",
+    "nombre": "La Calle",
+    "candidatas": [
+      {
+        "archivo": "Maleza rebuscada.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Maleza_rebuscada.jpg",
+        "autor": "Maraggi",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4160,
+        "alto": 3120
+      }
+    ]
   }
 ]
