@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-25T18:31:02.919Z",
+ "fetchedAt": "2026-12-26T07:29:15.917Z",
  "dias": {
   "2026-12-24": {
    "generado": "2026-12-22",
@@ -233,6 +233,54 @@
      "molde": "se-termina",
      "rol": "probar",
      "motivo": "falta conocerlo (4 piezas medidas)"
+    }
+   ]
+  },
+  "2026-12-29": {
+   "generado": "2026-12-26",
+   "turnos": [
+    {
+     "hora": "08:00",
+     "stem": "2026-12-29-3",
+     "molde": "de-que-barrio",
+     "rol": "probar",
+     "motivo": "falta conocerlo (1 piezas medidas)"
+    },
+    {
+     "hora": "12:30",
+     "stem": "2026-12-29",
+     "molde": "ciudad-numeros",
+     "rol": "rinde",
+     "motivo": "rinde 1.08 (1 = promedio; 13 piezas)"
+    },
+    {
+     "hora": "15:30",
+     "stem": "2026-12-29-6",
+     "molde": "gratis-y-bueno",
+     "rol": "prueba",
+     "prueba": "gratis-finde-con-eventos",
+     "motivo": "«Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día (\"evento\": \"<id>\")."
+    },
+    {
+     "hora": "18:30",
+     "stem": "2026-12-29-7",
+     "molde": "sin-sufrir",
+     "rol": "rinde",
+     "motivo": "rinde 1.07 (1 = promedio; 11 piezas)"
+    },
+    {
+     "hora": "20:30",
+     "stem": "2026-12-29-8",
+     "molde": "barrio-que-no",
+     "rol": "rinde",
+     "motivo": "rinde 1.32 (1 = promedio; 4 piezas)"
+    },
+    {
+     "hora": "22:00",
+     "stem": "2026-12-29-4",
+     "molde": "a-o-b",
+     "rol": "rinde",
+     "motivo": "rinde 1.03 (1 = promedio; 10 piezas)"
     }
    ]
   }
