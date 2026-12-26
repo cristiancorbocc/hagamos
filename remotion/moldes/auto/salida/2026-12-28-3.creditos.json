@@ -1,0 +1,49 @@
+{
+ "fotos": {
+  "pla": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Gobierno de la Ciudad de Buenos Aires from Ciudad Autónoma de Buenos Aires, Argentina",
+   "lic": "CC BY 2.0",
+   "archivo": "10-01-21 BuenosAiresPlaya - Los porteños difrutaron del sol y la arena (4306809908).jpg"
+  },
+  "rio": {
+   "medida": [
+    3840,
+    2020
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Parque de los Niños.JPG"
+  },
+  "bic": {
+   "medida": [
+    2400,
+    1803
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-6630622",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "mat": {
+   "medida": [
+    2400,
+    1634
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-9588988",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Chase Pulse",
+  "credito": "Música: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
