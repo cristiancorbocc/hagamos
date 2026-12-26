@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "col1": {
+   "medida": [
+    2400,
+    1615
+   ],
+   "autor": "Bernard Gagnon",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Teatro Colón, Buenos Aires 01.jpg"
+  },
+  "col2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Mauricio V. Genta",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "(Teatro Colón) Sala Principal (1).JPG"
+  },
+  "se1": {
+   "medida": [
+    1388,
+    2400
+   ],
+   "autor": "Florencia M. Medina",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Bailarines de tango1234.jpg"
+  },
+  "se2": {
+   "medida": [
+    3840,
+    2018
+   ],
+   "autor": "EdButta",
+   "lic": "CC BY 2.0",
+   "archivo": "Palermo Hollywood, Buenos Aires.jpg"
+  },
+  "bl1": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Gelpgim22 (Sergio Moises Panei Pitrau)",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Árbol inflable en Retiro.JPG"
+  },
+  "bl2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Pedu0303",
+   "lic": "CC0",
+   "archivo": "Palermo Argentina 1.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Who Likes to Party",
+  "credito": "Música: «Who Likes to Party», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
