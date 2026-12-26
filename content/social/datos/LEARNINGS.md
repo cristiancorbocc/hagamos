@@ -87,7 +87,7 @@
   - Rinde: moldes nada claro todavía; temas nada claro todavía; turnos nada claro todavía; gancho sin comparar.
   - Cambiar: moldes nada claro todavía; temas nada claro todavía; molde × tema a evitar nada claro todavía.
 - **TikTok** · métrica vistas · n=147
-  - Rinde: moldes ciudad-numeros (1.26, n=13) · barrio-que-no (1.21, n=4) · a-o-b (1.1, n=11); temas Experiencia distinta (1.72, n=2) · Historia y datos (1.31, n=18) · Paseos (1.24, n=14); turnos tarde (1.12, n=49); gancho brecha de curiosidad (~239).
+  - Rinde: moldes ciudad-numeros (1.26, n=13) · barrio-que-no (1.21, n=4) · a-o-b (1.09, n=11); temas Experiencia distinta (1.72, n=2) · Historia y datos (1.31, n=18) · Paseos (1.24, n=14); turnos tarde (1.12, n=49); gancho brecha de curiosidad (~239).
   - Cambiar: moldes marca (0.59, n=5) · se-termina (0.73, n=4) · gratis-y-bueno (0.81, n=7); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=137
   - Rinde: moldes barrio-que-no (2.01, n=4) · ciudad-numeros (1.42, n=13) · sin-sufrir (1.41, n=11); temas Comer (1.91, n=2) · Barrios (1.81, n=2) · Salir (1.56, n=2); turnos tarde (1.07, n=44) · mañana (1.01, n=30); gancho brecha de curiosidad (~187).

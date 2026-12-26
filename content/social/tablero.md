@@ -7,13 +7,14 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | en pausa | 2026-12-24 12:19 | cuenta nueva @chehagamos.ba a mano (0 piezas medidas); la anterior quedó fija |
-| TikTok | al día | 2026-12-26 11:00 | hace 4 h |
-| YouTube | al día | 2026-12-26 13:44 | hace 1 h |
-| Facebook | al día | 2026-12-26 13:44 | hace 1 h |
-| Threads | al día | 2026-12-26 13:44 | hace 1 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2026-12-26 15:20 | hace 0 h |
+| YouTube | al día | 2026-12-26 15:21 | hace 0 h |
+| Facebook | al día | 2026-12-26 15:20 | hace 0 h |
+| Threads | al día | 2026-12-26 15:21 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-26 12:30 | Parque Rivadavia sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-26 08:00 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
 | 2026-12-26 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-25 22:00 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
