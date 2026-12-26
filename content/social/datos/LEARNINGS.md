@@ -90,7 +90,7 @@
   - Rinde: moldes ciudad-numeros (1.23, n=14) · barrio-que-no (1.22, n=4) · a-o-b (1.1, n=11); temas Experiencia distinta (1.72, n=2) · Historia y datos (1.29, n=19) · Paseos (1.24, n=14); turnos tarde (1.11, n=50); gancho brecha de curiosidad (~239).
   - Cambiar: moldes marca (0.59, n=5) · se-termina (0.73, n=4) · gratis-y-bueno (0.81, n=7); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=138
-  - Rinde: moldes barrio-que-no (2.02, n=4) · sin-sufrir (1.42, n=11) · ciudad-numeros (1.36, n=14); temas Comer (1.91, n=2) · Barrios (1.81, n=2) · Salir (1.56, n=2); turnos tarde (1.06, n=45) · mañana (1.01, n=30); gancho brecha de curiosidad (~187).
+  - Rinde: moldes barrio-que-no (2.02, n=4) · sin-sufrir (1.42, n=11) · ciudad-numeros (1.36, n=14); temas Comer (1.91, n=2) · Barrios (1.82, n=2) · Salir (1.56, n=2); turnos tarde (1.06, n=45) · mañana (1.01, n=30); gancho brecha de curiosidad (~187).
   - Cambiar: moldes marca (0.41, n=8) · gratis-y-bueno (0.56, n=7) · se-termina (0.56, n=4); temas Marca (0.41, n=7) · Agenda (0.53, n=4) · Palermo (0.62, n=6); molde × tema a evitar marca × Marca (0.41, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
@@ -106,5 +106,5 @@
 - 74 piezas con 24 h o más, por alcance, envíos, guardados y vistas. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
 - Moldes (peso para elegir el próximo): gratis-y-bueno 24 % ↑ · barrio-que-no 21 % ↑ · sin-sufrir 18 % ↑ · ciudad-numeros 17 % ↑ · se-termina 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · a-o-b 2 % · escapada-sin-auto 2 % · marca 2 %.
 - Temas que más rinden: Gratis (índice 1.49, n=8) · Agenda (índice 1.32, n=4) · Barrios (índice 1.3, n=2).
-- Turnos que más rinden: noche (índice 1.12, n=35) · mañana (índice 0.91, n=16) · tarde (índice 0.9, n=23).
+- Turnos que más rinden: noche (índice 1.12, n=35) · mañana (índice 0.91, n=16) · tarde (índice 0.89, n=23).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).
