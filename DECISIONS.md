@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+
+## Mejora diaria (26/12/2026)
+
+- `npm run check` en verde al arrancar. Sin propuestas aprobadas pendientes.
+- **Revisión rotativa:** el lote de hoy (10 guías: chicos, lluvia, verano, gratis, amigos, Navidad, 3 days, barrios, nightlife, free things) NO se marcó como revisado: solo se leyeron por arriba y sellar la fecha sería afirmar una revisión que no se hizo. Queda para mañana, con verificación en fuente.
+- **Lugares, experiencias y fotos:** 0 sumados hoy (meta 10x sin avance en esta corrida; el curador gastronómico de las 15:00 sigue sumando).
+- **Propuestas nuevas:** #50 «Hoy bajo techo, mañana afuera» en este finde, #51 título de la ficha `tba-qw6co2` (1.573 impresiones), #52 botón «Mandar el finde al grupo».
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
 ## La promesa en la portada y los 5 elegidos del finde (26/12/2026)
 
 - Dueño: «Hacé las dos / Frase en la portada con botón a Armá tu salida, más los 5 elegidos».

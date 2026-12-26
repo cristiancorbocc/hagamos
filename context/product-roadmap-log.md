@@ -6,6 +6,41 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-26 (sábado, 28 °C, lluvia 86 %; el domingo 0 %)
+
+### #50 · Lluvia hoy, sol mañana: "Hoy bajo techo, mañana afuera" en `/agenda/este-finde`
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** en `/agenda/este-finde`, si un día del finde tiene lluvia de 60 % o más y el otro menos de 20 %, un bloque corto propone planes bajo techo para el día de lluvia y de aire libre para el otro.
+- **Por qué mueve la aguja:** foto del día: 86 % de lluvia hoy y 0 % mañana; `/agenda/este-finde` ya tiene 43 entradas.
+- **Qué archivos toca:** `src/pages/` (este finde), `src/domain/` (regla de clima), `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** más clics a fichas desde esa página (GA4), a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial al límite: se carga aparte.
+- **Plan técnico:** 1. Reusar el clima ya cargado. 2. Regla con test. 3. QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #51 · SEO/GEO: ficha de la agenda de `tba-qw6co2` con título claro
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A2 Visibilidad en buscadores
+- **Qué es:** la ficha `/agenda/tba-qw6co2` tiene 1.573 impresiones en pos. 9,2; mejorar título, descripción y respuesta directa con el dato de la fuente.
+- **Por qué mueve la aguja:** foto del día: 1.573 impresiones, posición 9,2 (la más alta de Search Console).
+- **Qué archivos toca:** `src/seo/` (`EVENT_SEO_TITLE_OVERRIDES`), test.
+- **Impacto esperado:** más clics en Search Console, a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo.
+- **Plan técnico:** 1. Leer la ficha. 2. Título con artista, lugar y día. 3. Medir.
+- **Estado:** Propuesta
+
+### #52 · Marketing: botón "Mandar el finde al grupo" en `/agenda/este-finde`
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A6 Difusión
+- **Qué es:** un botón que arma un mensaje de WhatsApp con "Nuestros 5 elegidos" del finde y el link.
+- **Por qué mueve la aguja:** foto del día: Organic Social 52 sesiones y 127 de asistentes de IA; hoy no hay forma de compartir el finde entero.
+- **Qué archivos toca:** `src/pages/`, `src/analytics/`, test.
+- **Impacto esperado:** toques del botón y entradas directas, a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo.
+- **Plan técnico:** 1. Reusar el compartir de las fichas. 2. Evento sin datos personales. 3. QA en celular.
+- **Estado:** Propuesta
+
 ## 2026-12-22 (martes, 28 °C, lluvia 75 %; el 24 41 % y el 25 69 %)
 
 ### #47 · Navidad con lluvia: "El 25 hay 69 % de lluvia: estos planes siguen" arriba de `/agenda/navidad`
