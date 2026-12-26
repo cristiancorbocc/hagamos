@@ -7,15 +7,6 @@ algo tiene que venir con el paso a paso detallado»): dónde entrar, qué tocar 
 copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la ruta completa de Node
 (`& "C:\Users\ACER\.local\node\node.exe" …`), porque en la PowerShell del dueño `node` solo no anda.
 
-- 👤 **Che, falta pegar un paso en la rutina de redes de la nube** (sigue pendiente desde el 20/12/2026; actualizado 24/12 11:30: el informe del 23 y del 24/12 salió solo; si sigue así hasta el 26/12, este punto sale). Del 19 al 22/12
-  la rutina de las 06:00 y 14:00 no escribió el informe de datos, así que las piezas se eligieron sin mirar qué
-  funcionó. La causa: el prompt de la rutina no trae el PASO 0 (solo lo tiene `social-8x4.md`) y solo vos lo podés
-  editar. Desde el 22/12 `cobertura.mjs` lo avisa arriba de `cobertura.md`, que la rutina lee siempre; pegarlo en la
-  rutina queda como refuerzo. Paso a paso: 1) entrá a claude.ai/code y abrí **Rutinas** (Routines); 2) abrí la rutina
-  **«Che, hagamos: Social Media Manager + equipo»** y tocá **Editar**; 3) buscá la línea que empieza con
-  `2. \`node scripts/social/cobertura.mjs` y, justo arriba, pegá la línea «1 bis. PASO 0 …» de la sección de redes de
-  `docs/RUTINAS_NUBE.md`; 4) tocá **Guardar**. Salió bien si después de la corrida siguiente la primera línea de
-  `content/social/datos/informe.md` dice la fecha de ese día.
 - 👤 **Che, faltan las destacadas de Instagram en @chehagamos.ba** (tapas nuevas del 25/12/2026, con la palabra adentro). Son la vidriera del perfil para quien llega
   por un reel. Instagram no deja crearlas por la API y vos elegiste armarlas desde la app (DECISIONS 11/12). Tapas:
   `content/social/presentacion/albus/destacadas/` (Qué es, Hoy, Gratis, Barrios, Historias, Escapadas). Paso a paso:

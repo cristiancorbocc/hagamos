@@ -3,6 +3,26 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (26/12/2026 11:30) · corrida completa (sábado: el finde)
+
+**Estado: 🔴 → 🟡** (2 rojos reales de robots, arreglados con test; el rojo del resumen semanal se cierra solo el lunes 28/12).
+
+- **Verificado de ayer:** Threads salió hoy sin «⊘ repetido» en listas; el «repetido» del 25/12 12:30 fue `/lugares/plaza-de-mayo`, que también había salido el 22/12, así que la regla estuvo bien. La foto propia de Gouin **sigue pendiente**: Commons da 429 y Flickr 403 desde la nube. Casa de la Cultura y Colón Fábrica del 26-27/12 ya estaban cargados. El cronograma de Año Nuevo se relee el 29-30/12.
+- **🔴 Pistas de redes cortada** (dos corridas canceladas a los 10 min, en el checkout de ~5,9 GB) → arreglo propio: `pistas-redes.yml` hace checkout sin los videos, como la agenda y GA4. La disparé a mano a las 12:21: **verificado, terminó en verde**.
+- **🔴 Alarma #86, agenda de las 03:30** → arreglo propio. GitHub largó el cron 10 h tarde (13:36 UTC) y chocó en `content/events.json` con la agenda desde la PC, que había subido 2 min antes una importación completa. No publicó. La agenda del día igual estaba al día por la corrida de las 06:45 UTC. Ahora `git-token.mjs empujar` acepta `EMPUJAR_PREFERIR_MAIN`: en un choque de esos archivos generados gana main, que es la versión más nueva, y si choca otro archivo aborta como antes. Tiene 2 tests en `horarios.test.ts` y lo probé con un choque real en un repo de prueba. La alarma se cierra con la próxima corrida verde.
+- **🟡 falso que iba a pasar a rojo: Instagram 70 % en hora** → arreglo propio: `puntualidad.mjs` contaba como esperadas las 11 piezas frenadas por la pausa del dueño (24/12). Ahora una red «en pausa» no cuenta, con test. Instagram da 94 % y el total, 86 %.
+- **🟡 Informe de datos de redes ciego** (decía «sin datos nuevos desde el 24/12», pero eso era solo Instagram) → `social-media-manager` (8fc8f79e). Ahora la frescura se mide por red (`scripts/social/frescura.mjs` con test, más la regla en `redes-datos.md`). Rehízo el informe con TikTok, YouTube, Facebook y Threads: escala ciudad-números, barrio-que-no y a-o-b; «Gratis» rinde poco en TikTok y YouTube. Cola del 27/12: `validate` 6/6, con un título de YouTube repetido corregido.
+- **🟡 Cobertura de la agenda (no barrió boleterías)** → `curador-agenda` (cc070c90, b971b34b): sumó **14** (9 de Plateanet y 5 de Ticketek). Fever y Livepass ya estaban. AllAccess no abre. **Verificado:** la cobertura da 🟢 con 1069 vigentes. Las 4 palabras nuevas que frenaban la ortografía (country, financista, surf, uranistas) se sumaron al diccionario, igual que «necesitás», de una pieza de redes. `npm run check` dio verde al tercer intento: el primero frenó por el área de mi experimento («ux» no existe, va como «producto») y el segundo por esa palabra.
+- **Escapadas** → `curador-escapadas`: Suipacha y Salto verificadas, pero **sin publicar** porque no tienen foto (Commons 429; la prueba pide 80 % con foto propia). Quedan en su bitácora para la próxima corrida.
+- **Medición `google-fechas-1`** → `analista-seo-geo` (11732f90): ❌, no llega a 74 sesiones de Google por página. Search Console al 24/12: navidad 11 clics, fin-de-ano 16, nochebuena 8, ano-nuevo 4; en total 39, y `M-2112` pide 40 al 04/01. No tocó títulos: ano-nuevo se cambió hace menos de 14 días.
+- **Control del sábado (el finde):** `/agenda/este-finde` tiene 57 planes en 20 barrios y `/hoy` 269, sin after office y sin «app». Las piezas del 26 y 27/12 validan. El «¿Domingo a la noche y mañana se labura?» del 27-8 está bien: el lunes 28 se trabaja.
+
+**Mejora del día (M-2612):** `/agenda/fin-de-ano` es la landing con más rebote entre las grandes (26 %, 27 sesiones; navidad 16 %, feriado 8/12 8 %) y el pico es el 31/12. `guardian-ux` (ff7bf276) puso tres accesos bajo el título (Qué abre y qué cierra, Fuegos artificiales, Cómo volver) que bajan a las respuestas. Están a la vista a 375×667, en claro y oscuro. **Verificado en el build:** los 3 accesos y sus anclas. Meta: rebote ≤ 15 % con ≥ 60 sesiones del 27/12 al 01/01 (`experimentos.json`, lectura 02/01).
+
+**A verificar (23:30 y mañana):** la próxima agenda de las 03:30 sin choque (alarma #86 cerrada); la foto de Gouin y la de Suipacha y Salto; retro del domingo: redes → web ▼ 56 %.
+
+Nada nuevo para el dueño. Saqué el pedido del PASO 0 de la rutina de redes: el informe salió solo del 23 al 26/12, que era la condición.
+
 ## Orquestador (25/12/2026 11:30) · corrida completa (viernes: contenido)
 
 **Estado: 🟡** (0 rojos en el parte; encontré 1 falla real en Threads que el parte daba como amarillo y la arreglé con test).

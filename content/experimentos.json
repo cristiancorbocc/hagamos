@@ -1006,6 +1006,29 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (25/12/2026)"
+    },
+    {
+      "id": "M-2612-fin-de-ano-rebote",
+      "area": "producto",
+      "titulo": "Accesos rápidos en la primera pantalla de /agenda/fin-de-ano",
+      "hipotesis": "Si la primera pantalla en el celular lleva con un toque a qué abre y qué cierra, a los fuegos artificiales y a cómo volver, menos gente se va sin interactuar en la semana del 31/12.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "content/analytics/latest.json → landings /agenda/fin-de-ano (bounceRate, sessions)"
+      },
+      "fuente": "GA4",
+      "linea_base": {
+        "valor": 26,
+        "nota": "al 26/12: 27 sesiones, rebote 26 % (navidad 16 %, feriado 8/12 8 %)"
+      },
+      "umbral": {
+        "texto": "rebote ≤ 15 % con ≥ 60 sesiones del 27/12 al 01/01"
+      },
+      "inicio": "2026-12-26",
+      "lectura": "2027-01-02",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (26/12/2026)"
     }
   ]
 }
