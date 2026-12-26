@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-26",
  "metrica": "rendimiento por pieza",
- "observaciones": 72,
+ "observaciones": 73,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -11,7 +11,7 @@
    "estado": "explorar (rinde menos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.206,
+   "peso": 0.242,
    "n": 7,
    "indice": 1.59,
    "estado": "explotar"
@@ -19,13 +19,13 @@
   "historia-detras": {
    "peso": 0.023,
    "n": 1,
-   "indice": 0.85,
+   "indice": 0.86,
    "estado": "explorar (pocos datos)"
   },
   "mito-o-verdad": {
    "peso": 0.023,
    "n": 5,
-   "indice": 0.72,
+   "indice": 0.73,
    "estado": "explorar (rinde menos)"
   },
   "de-que-barrio": {
@@ -47,27 +47,27 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.141,
-   "n": 10,
-   "indice": 1.03,
-   "estado": "explotar"
+   "peso": 0.023,
+   "n": 11,
+   "indice": 0.99,
+   "estado": "explorar (rinde menos)"
   },
   "barrio-que-no": {
-   "peso": 0.175,
+   "peso": 0.205,
    "n": 4,
    "indice": 1.32,
    "estado": "explotar"
   },
   "sin-sufrir": {
-   "peso": 0.146,
+   "peso": 0.173,
    "n": 11,
-   "indice": 1.07,
+   "indice": 1.09,
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.147,
+   "peso": 0.173,
    "n": 13,
-   "indice": 1.08,
+   "indice": 1.09,
    "estado": "explotar"
   },
   "escapada-sin-auto": {
@@ -87,7 +87,7 @@
   "Plan para hoy": {
    "n": 6,
    "seguidores": 3.8,
-   "indice": 0.78
+   "indice": 0.79
   },
   "Escapadas": {
    "n": 5,
@@ -97,7 +97,7 @@
   "Historia": {
    "n": 1,
    "seguidores": 0.4,
-   "indice": 0.85
+   "indice": 0.86
   },
   "Marca": {
    "n": 7,
@@ -117,22 +117,22 @@
   "Gratis": {
    "n": 8,
    "seguidores": 12.6,
-   "indice": 1.48
+   "indice": 1.49
   },
   "Historia y datos": {
    "n": 18,
-   "seguidores": 15.7,
+   "seguidores": 15.8,
    "indice": 0.94
   },
   "Paseos": {
    "n": 14,
-   "seguidores": 16.1,
-   "indice": 1.18
+   "seguidores": 16.3,
+   "indice": 1.19
   },
   "Barrios": {
    "n": 2,
    "seguidores": 3.3,
-   "indice": 1.29
+   "indice": 1.3
   },
   "Agenda": {
    "n": 4,
@@ -140,9 +140,9 @@
    "indice": 1.32
   },
   "Cultura": {
-   "n": 1,
-   "seguidores": 0.6,
-   "indice": 0.9
+   "n": 2,
+   "seguidores": 1,
+   "indice": 0.82
   },
   "San Telmo": {
    "n": 1,
@@ -152,19 +152,19 @@
  },
  "turnos": {
   "mañana": {
-   "n": 15,
-   "seguidores": 12.8,
-   "indice": 0.92
+   "n": 16,
+   "seguidores": 13.3,
+   "indice": 0.9
   },
   "tarde": {
    "n": 22,
-   "seguidores": 18.4,
-   "indice": 0.9
+   "seguidores": 18.5,
+   "indice": 0.91
   },
   "noche": {
    "n": 35,
-   "seguidores": 36.7,
-   "indice": 1.1
+   "seguidores": 37,
+   "indice": 1.11
   }
  }
 }

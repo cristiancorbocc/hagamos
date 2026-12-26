@@ -3,20 +3,6 @@
  "actualizado": "2026-12-26",
  "entradas": [
   {
-   "stem": "2026-12-15-6",
-   "date": "2026-12-15",
-   "publishAt": "15:30",
-   "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": "Caballito",
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-16T01:14:00.643Z"
-  },
-  {
    "stem": "2026-12-15-7",
    "date": "2026-12-15",
    "publishAt": "18:30",
@@ -981,6 +967,20 @@
    "serie": "finde-en-caba",
    "estado": "publicada",
    "at": "2026-12-26T01:14:29.520Z"
+  },
+  {
+   "stem": "2026-12-26-3",
+   "date": "2026-12-26",
+   "publishAt": "08:00",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "publicada",
+   "at": "2026-12-26T11:00:26.188Z"
   },
   {
    "stem": "2026-12-26-9",
