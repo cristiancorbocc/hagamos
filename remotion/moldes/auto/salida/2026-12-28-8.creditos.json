@@ -1,0 +1,81 @@
+{
+ "fotos": {
+  "r1": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Frodar",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Basílica de Flores.jpg"
+  },
+  "r2": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Vi238",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Basílica de San José de Flores vista desde la plaza.JPG"
+  },
+  "r3": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Hernán Piñera from Marbella",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "San José de Flores (39690414084).jpg"
+  },
+  "t1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Sombra Inquieta",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Estación Retiro, Buenos Aires.jpg"
+  },
+  "t2": {
+   "medida": [
+    2400,
+    1804
+   ],
+   "autor": "Carlos Ravazzani",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "ESTACION RETIRO.JPG"
+  },
+  "t3": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Defensoría del Pueblo de la Ciudad de Buenos Aires",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "DefPuebloCABA - Estación Retiro Mitre (5).jpg"
+  },
+  "c1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Andrew Milligan sumo",
+   "lic": "CC BY 2.0",
+   "archivo": "Bosques de Palermo, Buenos Aires (26920710171).jpg"
+  },
+  "c2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Gustav´s from Caracas, Venezuela",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Bosques de Palermo (5298452559).jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Rynos Theme",
+  "credito": "Música: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
