@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-26T11:00:36.162Z",
+  "fetchedAt": "2026-12-26T11:14:38.372Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114063883566504",
+      "createdAt": "2026-12-26T11:00:37+0000",
+      "url": "https://www.facebook.com/reel/2133950223919378/",
+      "text": "Tres planes gratis que se terminan en diciembre:\nel Mago Ursini en la Chacra de los Remedios (sábado 26, 17 h), el mercado Sabe la Tierra en el Parque Saavedra ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122113917123566504",
       "createdAt": "2026-12-26T01:00:36+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-23T11:03:39+0000",
       "url": "https://www.facebook.com/reel/2528219441317576/",
       "text": "Tres paseos gratis en Buenos Aires, uno por día:\nla Feria Plaza Houssay en Recoleta (miércoles 23), los pasajes de arte urbano de Palermo Soho (sábado 26) y la ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122112971307566504",
-      "createdAt": "2026-12-23T01:00:39+0000",
-      "url": "https://www.facebook.com/reel/4406765446281663/",
-      "text": "¿Centro Cultural Borges o Rojas? Uno dentro de Galerías Pacífico (1995), el otro de la UBA, sobre Corrientes (1984).\nContanos: ¿A o B? Más planes así: https://w",
       "reactions": 0,
       "comments": 0,
       "shares": 0

@@ -1,17 +1,28 @@
 {
-  "fetchedAt": "2026-12-26T11:00:36.584Z",
+  "fetchedAt": "2026-12-26T11:14:39.309Z",
   "account": {
     "viewCount": "16346",
     "subscriberCount": "26",
     "hiddenSubscriberCount": false,
-    "videoCount": "145"
+    "videoCount": "146"
   },
   "videos": [
     {
       "id": "NqAXVXEua1Q",
       "title": "3 planes gratis que se terminan en diciembre en Buenos Aires #Shorts",
-      "publishedAt": "2026-12-26T11:00:19Z",
+      "publishedAt": "2026-12-26T11:00:48Z",
       "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
+    {
+      "id": "fHBSKZayeBM",
+      "title": "5 planes gratis en Buenos Aires: Botánico, Floralis, San Telmo, Caminito y Reserva",
+      "publishedAt": "2026-12-26T11:00:26Z",
+      "privacy": "private",
       "viewCount": "0",
       "likeCount": "0",
       "dislikeCount": "0",
@@ -208,7 +219,7 @@
       "publishedAt": "2026-12-23T21:39:41Z",
       "privacy": "public",
       "viewCount": "110",
-      "likeCount": "1",
+      "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -220,17 +231,6 @@
       "privacy": "public",
       "viewCount": "22",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "xynDvyHzrbU",
-      "title": "¿Esto es Moscú? No, es San Telmo: la iglesia rusa de Buenos Aires #Shorts",
-      "publishedAt": "2026-12-23T15:40:10Z",
-      "privacy": "public",
-      "viewCount": "375",
-      "likeCount": "6",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
