@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-26T20:44:37.859Z",
+  "fetchedAt": "2026-12-26T21:31:13.999Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114207889566504",
+      "createdAt": "2026-12-26T21:30:32+0000",
+      "url": "https://www.facebook.com/reel/2077186332996402/",
+      "text": "Tres muestras gratis para cerrar el año:\nel homenaje a Renata Schussheim en el Centro Cultural Recoleta (domingo 27), Vivir la muerte en el Centro Cultural de l",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114172417566504",
       "createdAt": "2026-12-26T18:30:36+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-23T21:39:50+0000",
       "url": "https://www.facebook.com/reel/4726916777588737/",
       "text": "¿Mito o verdad? El Autódromo de Buenos Aires siempre se llamó Gálvez (mito:\nen 1952 era «17 de octubre»), se construyó sobre un bañado (verdad) y Reutemann ganó",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113216245566504",
-      "createdAt": "2026-12-23T18:34:40+0000",
-      "url": "https://www.facebook.com/reel/2235707147018360/",
-      "text": "¿Miércoles pesado? El Parque Micaela Bastidas, en Puerto Madero, tiene tres plazas unidas por escaleras y caminos:\nla del Huerto, la de los Niños y la del Sol. ",
       "reactions": 0,
       "comments": 0,
       "shares": 0

@@ -769,7 +769,7 @@
   },
   "tiktok": {
    "metrica": "vistas",
-   "observaciones": 149,
+   "observaciones": 150,
    "moldes": {
     "se-termina": {
      "peso": 0.023,
@@ -792,13 +792,13 @@
     "mito-o-verdad": {
      "peso": 0.023,
      "n": 5,
-     "indice": 0.99,
+     "indice": 1,
      "estado": "explorar (rinde menos)"
     },
     "de-que-barrio": {
      "peso": 0.023,
-     "n": 1,
-     "indice": 1.08,
+     "n": 2,
+     "indice": 1,
      "estado": "explorar (pocos datos)"
     },
     "plan-segun-el-cielo": {
@@ -814,9 +814,9 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.19,
+     "peso": 0.191,
      "n": 11,
-     "indice": 1.1,
+     "indice": 1.11,
      "estado": "explotar"
     },
     "barrio-que-no": {
@@ -826,15 +826,15 @@
      "estado": "explotar"
     },
     "sin-sufrir": {
-     "peso": 0.184,
+     "peso": 0.183,
      "n": 11,
      "indice": 1.06,
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.21,
+     "peso": 0.211,
      "n": 14,
-     "indice": 1.23,
+     "indice": 1.24,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
@@ -864,7 +864,7 @@
     "Experiencia distinta": {
      "n": 2,
      "seguidores": 1084,
-     "indice": 1.72
+     "indice": 1.73
     },
     "Barrio en 1 minuto": {
      "n": 2,
@@ -1062,14 +1062,14 @@
      "indice": 1.2
     },
     "Historia y datos": {
-     "n": 19,
-     "seguidores": 4900,
-     "indice": 1.29
+     "n": 20,
+     "seguidores": 5049,
+     "indice": 1.27
     },
     "Paseos": {
      "n": 14,
-     "seguidores": 3496,
-     "indice": 1.24
+     "seguidores": 3500,
+     "indice": 1.25
     },
     "Barrios": {
      "n": 2,
@@ -1084,8 +1084,8 @@
    },
    "turnos": {
     "noche": {
-     "n": 72,
-     "seguidores": 13016,
+     "n": 73,
+     "seguidores": 13169,
      "indice": 0.94
     },
     "tarde": {
@@ -1096,7 +1096,7 @@
     "mañana": {
      "n": 26,
      "seguidores": 4755,
-     "indice": 0.95
+     "indice": 0.96
     }
    },
    "moldeTema": {
@@ -1113,7 +1113,7 @@
     "sin-molde × Experiencia distinta": {
      "n": 2,
      "seguidores": 1084,
-     "indice": 1.72
+     "indice": 1.73
     },
     "sin-molde × Barrio en 1 minuto": {
      "n": 2,
@@ -1153,7 +1153,7 @@
     "sin-molde × Gratis": {
      "n": 3,
      "seguidores": 711,
-     "indice": 1.11
+     "indice": 1.12
     },
     "sin-molde × Comer": {
      "n": 3,
@@ -1356,9 +1356,9 @@
      "indice": 1.08
     },
     "de-que-barrio × Historia y datos": {
-     "n": 1,
-     "seguidores": 287,
-     "indice": 1.12
+     "n": 2,
+     "seguidores": 436,
+     "indice": 1.05
     },
     "sin-sufrir × Gratis": {
      "n": 1,
@@ -1372,7 +1372,7 @@
     },
     "sin-sufrir × Paseos": {
      "n": 9,
-     "seguidores": 2168,
+     "seguidores": 2172,
      "indice": 1.19
     },
     "barrio-que-no × Barrios": {
@@ -1409,7 +1409,7 @@
   },
   "youtube": {
    "metrica": "vistas",
-   "observaciones": 140,
+   "observaciones": 141,
    "moldes": {
     "se-termina": {
      "peso": 0.023,
@@ -1432,13 +1432,13 @@
     "mito-o-verdad": {
      "peso": 0.023,
      "n": 5,
-     "indice": 0.63,
+     "indice": 0.64,
      "estado": "explorar (rinde menos)"
     },
     "de-que-barrio": {
      "peso": 0.023,
-     "n": 1,
-     "indice": 0.76,
+     "n": 2,
+     "indice": 0.72,
      "estado": "explorar (pocos datos)"
     },
     "plan-segun-el-cielo": {
@@ -1454,7 +1454,7 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.167,
+     "peso": 0.166,
      "n": 11,
      "indice": 1.25,
      "estado": "explotar"
@@ -1462,25 +1462,25 @@
     "barrio-que-no": {
      "peso": 0.257,
      "n": 4,
-     "indice": 2.03,
+     "indice": 2.04,
      "estado": "explotar"
     },
     "sin-sufrir": {
      "peso": 0.188,
      "n": 11,
-     "indice": 1.43,
+     "indice": 1.44,
      "estado": "explotar"
     },
     "ciudad-numeros": {
      "peso": 0.181,
      "n": 14,
-     "indice": 1.37,
+     "indice": 1.38,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
      "peso": 0.023,
      "n": 5,
-     "indice": 0.63,
+     "indice": 0.64,
      "estado": "explorar (rinde menos)"
     },
     "marca": {
@@ -1499,7 +1499,7 @@
     "Barrio en 1 minuto": {
      "n": 1,
      "seguidores": 126,
-     "indice": 1.03
+     "indice": 1.04
     },
     "El finde": {
      "n": 1,
@@ -1539,7 +1539,7 @@
     "Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.02
+     "indice": 3.03
     },
     "Hoy": {
      "n": 1,
@@ -1699,12 +1699,12 @@
     "Comer y beber": {
      "n": 4,
      "seguidores": 260,
-     "indice": 0.76
+     "indice": 0.77
     },
     "Historia y datos": {
-     "n": 19,
-     "seguidores": 2146,
-     "indice": 1.02
+     "n": 20,
+     "seguidores": 2198,
+     "indice": 1
     },
     "Paseos": {
      "n": 14,
@@ -1724,8 +1724,8 @@
    },
    "turnos": {
     "noche": {
-     "n": 63,
-     "seguidores": 6690,
+     "n": 64,
+     "seguidores": 6742,
      "indice": 0.96
     },
     "tarde": {
@@ -1736,7 +1736,7 @@
     "mañana": {
      "n": 30,
      "seguidores": 3403,
-     "indice": 1.02
+     "indice": 1.03
     }
    },
    "moldeTema": {
@@ -1748,7 +1748,7 @@
     "sin-molde × Barrio en 1 minuto": {
      "n": 1,
      "seguidores": 126,
-     "indice": 1.03
+     "indice": 1.04
     },
     "sin-molde × El finde": {
      "n": 1,
@@ -1788,7 +1788,7 @@
     "sin-molde × Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.02
+     "indice": 3.03
     },
     "sin-molde × Hoy": {
      "n": 1,
@@ -1983,7 +1983,7 @@
     "a-o-b × Comer y beber": {
      "n": 4,
      "seguidores": 260,
-     "indice": 0.76
+     "indice": 0.77
     },
     "gratis-y-bueno × Gratis": {
      "n": 8,
@@ -1996,9 +1996,9 @@
      "indice": 0.6
     },
     "de-que-barrio × Historia y datos": {
-     "n": 1,
-     "seguidores": 4,
-     "indice": 0.76
+     "n": 2,
+     "seguidores": 56,
+     "indice": 0.7
     },
     "sin-sufrir × Gratis": {
      "n": 1,
@@ -2008,12 +2008,12 @@
     "ciudad-numeros × Historia y datos": {
      "n": 13,
      "seguidores": 1940,
-     "indice": 1.28
+     "indice": 1.29
     },
     "sin-sufrir × Paseos": {
      "n": 9,
      "seguidores": 1480,
-     "indice": 1.36
+     "indice": 1.37
     },
     "barrio-que-no × Barrios": {
      "n": 2,

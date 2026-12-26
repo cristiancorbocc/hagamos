@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-26T20:44:38.629Z",
+  "fetchedAt": "2026-12-26T21:31:14.792Z",
   "account": {
     "viewCount": "16554",
     "subscriberCount": "27",
     "hiddenSubscriberCount": false,
-    "videoCount": "149"
+    "videoCount": "150"
   },
   "videos": [
+    {
+      "id": "vEpgAC8fbeU",
+      "title": "3 muestras gratis en Buenos Aires para cerrar el año #Shorts",
+      "publishedAt": "2026-12-26T21:30:41Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "w4dawD7ngDk",
       "title": "¿De qué barrio es la Casa Rosada? 3 lugares que casi todos erran #Shorts",
       "publishedAt": "2026-12-26T18:30:56Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "1",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -220,17 +231,6 @@
       "privacy": "public",
       "viewCount": "24",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "jW5oiG7lpoY",
-      "title": "Brandsen sin auto: 3 planes en tren desde Constitución #Shorts",
-      "publishedAt": "2026-12-23T23:42:17Z",
-      "privacy": "public",
-      "viewCount": "57",
-      "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
