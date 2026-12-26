@@ -2,6 +2,7 @@
 // Lo corre el robot en cada turno (después de bajar las métricas) y escribe content/social/tablero.md.
 // Uso: node scripts/social/tablero.mjs
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { frescuraMarkdown, leerFrescura } from './frescura.mjs';
 import { QUEUE_FILE } from './validate.mjs';
 
 const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : fallback);
@@ -37,13 +38,14 @@ export function boardRows(entries, igMedia, ttVideos) {
     .sort((a, b) => b.when.localeCompare(a.when));
 }
 
-export function boardMarkdown(rows, fetchedAt = '') {
+export function boardMarkdown(rows, frescuraPorRed = '') {
   const cell = (s) => String(s).replace(/\|/g, '/').replace(/\n/g, ' ');
   const lines = [
     '# Tablero de redes',
     '',
-    `Lo arma el robot en cada turno (scripts/social/tablero.mjs)${fetchedAt ? `; datos del ${fetchedAt.slice(0, 16).replace('T', ' ')} UTC` : ''}. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.`,
+    `Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los datos va por red, abajo (UTC). Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.`,
     '',
+    ...(frescuraPorRed ? [frescuraPorRed, ''] : []),
     '| Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |',
     '|---|---|---|---|---|---|---|---|---|',
     ...rows.map((r) =>
@@ -75,6 +77,6 @@ if (process.argv[1]?.endsWith('tablero.mjs')) {
     .filter((e) => e.published);
   const ig = readJson('content/social/datos/instagram.json', {});
   const tt = readJson('content/social/datos/tiktok.json', {});
-  writeFileSync('content/social/tablero.md', boardMarkdown(boardRows(entries, ig.media ?? [], tt.videos ?? []), ig.fetchedAt ?? ''));
+  writeFileSync('content/social/tablero.md', boardMarkdown(boardRows(entries, ig.media ?? [], tt.videos ?? []), frescuraMarkdown(leerFrescura())));
   console.log(`tablero: ${entries.length} publicaciones`);
 }

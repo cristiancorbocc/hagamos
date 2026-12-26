@@ -1,6 +1,16 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-24 12:19 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los datos va por red, abajo (UTC). Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+
+## Frescura por red
+
+| Red | Estado | Último corte | Nota |
+|---|---|---|---|
+| Instagram | en pausa | 2026-12-24 12:19 | cuenta nueva @chehagamos.ba a mano (0 piezas medidas); la anterior quedó fija |
+| TikTok | al día | 2026-12-26 11:00 | hace 4 h |
+| YouTube | al día | 2026-12-26 13:44 | hace 1 h |
+| Facebook | al día | 2026-12-26 13:44 | hace 1 h |
+| Threads | al día | 2026-12-26 13:44 | hace 1 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|

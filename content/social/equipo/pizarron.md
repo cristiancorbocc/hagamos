@@ -242,3 +242,5 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 1. Seguidores IG: +23 el 24/12 (94 a 117) contra +3 a +6 de base; coincide con "4 fiestas después del brindis" (2.445 de alcance, 35 guardados, 36 compartidos). n=1, empuje externo sin confirmar.
 2. Moldes: gratis-y-bueno 1,70 (n=6) y tema Gratis 12,2 seguidores (índice 1,57) arriba; marca 0,43 (n=9) abajo.
 3. Sitio: 735 sesiones en 24 días (36,8 % de 2.000; proyección 1.043; necesita 181/día, ritmo 44). Sin atribución por pieza; TikTok y YouTube sin datos desde el 21/12.
+
+**redes-datos:** (26/12 mediodía, informe rehecho) 1) El corte se mide por red: TikTok, YouTube, Facebook y Threads al día, Instagram en pausa. 2) TikTok y YouTube coinciden: ciudad-numeros 1,12 / 1,36 (n=12), sin-sufrir 1,10 / 1,28; "gratis" 0,75 / 0,22 (n=3 y 5). 3) Facebook y Threads sin señal (0 interacciones).
