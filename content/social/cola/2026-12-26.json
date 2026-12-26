@@ -3,7 +3,7 @@
   "publishAt": "12:30",
   "pillar": "Paseos",
   "molde": "sin-sufrir",
-  "estilo": "naranja",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "Parque Rivadavia, Caballito: feria de libros y paseo gratis #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "link": "https://www.chehagamos.com/lugares/parque-rivadavia",
   "piezaDelDueno": {
@@ -56,8 +56,8 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 2,
-    "total": 6,
+    "posicion": 3,
+    "total": 7,
     "rol": "sigue"
   },
   "contexto": {

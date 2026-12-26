@@ -2,7 +2,7 @@
   "date": "2026-12-26",
   "publishAt": "08:00",
   "pillar": "Gratis",
-  "estilo": "papel",
+  "estilo": "naranja",
   "link": "https://www.chehagamos.com/blog/que-hacer-gratis-en-buenos-aires",
   "music": "ninguna",
   "piezaDelDueno": {
@@ -41,13 +41,13 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-papel"
+    "variante": "tipo-naranja"
   },
   "hilo": {
-    "serie": "radar-de-barrio",
-    "nombre": "Radar de Barrio",
-    "posicion": 1,
-    "total": 1,
-    "rol": "abre"
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 2,
+    "total": 7,
+    "rol": "sigue"
   }
 }
