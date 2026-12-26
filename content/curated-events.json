@@ -552,13 +552,9 @@
     "lat": -34.6264,
     "lng": -58.37109,
     "free": null,
-    "start": "2026-12-13",
+    "start": "2027-02-14",
     "end": "2027-02-14",
-    "days": [
-      "2026-12-13",
-      "2027-02-14"
-    ],
-    "schedule": "Domingo 13 de diciembre a las 18 y a las 21 h (confirmá cuál va cada día en la ficha). Dura una hora.",
+    "schedule": "Domingo 14 de febrero. Dura una hora; la hora de cada función está en la ficha oficial.",
     "sourceUrl": "https://feverup.com/m/566325",
     "sourceName": "Fever",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -6267,7 +6263,8 @@
     "sourceName": "La Silla Comedy Club · Eventbrite",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-25",
-    "ticketUrl": "https://www.eventbrite.com.ar/e/gabba-gabba-hey-stand-up-comedy-tickets-814578966617"
+    "ticketUrl": "https://www.eventbrite.com.ar/e/gabba-gabba-hey-stand-up-comedy-tickets-814578966617",
+    "gorra": true
   },
   {
     "id": "cur-putiximo-stand-up-la-silla",
@@ -6359,7 +6356,8 @@
     "sourceName": "Eventbrite · Jorge Luis Borges 1610",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-25",
-    "ticketUrl": "https://www.eventbrite.com.ar/e/munecos-stand-up-tickets-1980419851086"
+    "ticketUrl": "https://www.eventbrite.com.ar/e/munecos-stand-up-tickets-1980419851086",
+    "gorra": true
   },
   {
     "id": "cur-sin-penas-ni-glorias-stand-up-borges-1610",
@@ -6383,7 +6381,8 @@
     "sourceName": "Eventbrite · Jorge Luis Borges 1610",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-25",
-    "ticketUrl": "https://www.eventbrite.com.ar/e/sin-penas-ni-glorias-seba-ruiz-tickets-2005170065644"
+    "ticketUrl": "https://www.eventbrite.com.ar/e/sin-penas-ni-glorias-seba-ruiz-tickets-2005170065644",
+    "gorra": true
   },
   {
     "id": "cur-no-estamos-bien-stand-up-gluck",
@@ -6427,7 +6426,8 @@
     "sourceName": "Medio Crudo · Eventbrite",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-25",
-    "ticketUrl": "https://www.eventbrite.com.ar/e/fin-del-mundo-stand-up-comedia-picante-tickets-1002608146957"
+    "ticketUrl": "https://www.eventbrite.com.ar/e/fin-del-mundo-stand-up-comedia-picante-tickets-1002608146957",
+    "gorra": true
   },
   {
     "id": "cur-malas-lenguas-stand-up-medio-crudo",
@@ -6451,7 +6451,8 @@
     "sourceName": "Medio Crudo · Eventbrite",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-25",
-    "ticketUrl": "https://www.eventbrite.com.ar/e/malas-lenguas-stand-up-humor-negro-tickets-525255492317"
+    "ticketUrl": "https://www.eventbrite.com.ar/e/malas-lenguas-stand-up-humor-negro-tickets-525255492317",
+    "gorra": true
   },
   {
     "id": "cur-sin-garantia-stand-up-medio-crudo",
@@ -6475,7 +6476,8 @@
     "sourceName": "Medio Crudo · Eventbrite",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-25",
-    "ticketUrl": "https://www.eventbrite.com.ar/e/sin-garantia-stand-up-publico-salvaje-tickets-525257468227"
+    "ticketUrl": "https://www.eventbrite.com.ar/e/sin-garantia-stand-up-publico-salvaje-tickets-525257468227",
+    "gorra": true
   },
   {
     "id": "cur-microfono-maldito-20-stand-up-medio-crudo",

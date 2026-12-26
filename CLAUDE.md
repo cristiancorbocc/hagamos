@@ -72,6 +72,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/photo-pool.mjs` | Bancos de fotos por actividad/categoría (`photo-pool.json`) |
 | `scripts/fotos-cobertura.mjs` | Cuántas fichas no tienen foto |
 | `scripts/revision-rotativa.mjs` | Lote diario de 10 ítems a re-verificar (`content/producto/revision.md`) |
+| `scripts/examen-fichas.mjs` | Lunes: 30 fichas al azar contra su fuente, % bien (`content/producto/examen.md`; `--dry-run`, `--fecha=`, `--sin-red`) |
 | `scripts/growth-snapshot.mjs` | Foto del día para el motor de crecimiento |
 | `scripts/orquestador.mjs` | Parte del orquestador: semáforo de robots, agentes, redes, producción y números → `content/orquestador/parte.md` |
 | `scripts/guardian.mjs` | Recorre producción: links, imágenes, SEO, "app" |
@@ -94,6 +95,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/social/validate.mjs`, `variedad.mjs`, `calidad.mjs` | Controles de cada publicación |
 | `scripts/social/seleccionar.mjs`, `contexto-temporal.mjs` | Contexto calendario de cada turno (feriados de `content/feriados-ar.json`, finde XL, after office, clima) y candidatos; `--simular <pieza>` |
 | `scripts/social/plan-dia.mjs` | Molde de cada turno según lo que rinde y pruebas que se cierran solas (`content/social/plan.md`, `pruebas.json`); `--control <fecha>` |
+| `scripts/social/almacen-videos.mjs` | Videos fuera de git (26/12/2026): `guardar` sube el `.mp4` al Release `videos-redes` y deja su vale `.mp4.nube.json`; `traer` lo baja (`docs/MEDIOS_FUERA_DE_GIT.md`) |
 | `scripts/social/mapa-real.mjs` | Mini-mapa real de OpenStreetMap para placas y videos (`--cola` baja lo que falta a `content/social/mapas/`) |
 | `scripts/social/zonas-seguras.json`, `buenas-practicas.mjs` | Zona segura única (placas, formatos, video y Remotion) y buenas prácticas de texto por red (`docs/REDES_BUENAS_PRACTICAS.md`) |
 | `scripts/social/feed-armonia.mjs`, `portada.mjs` | Armonía de feed: familias de portada A/B/C, guardia, hilo del día y portada oficial; `seleccionar.mjs --simular <fecha>` simula 8 turnos |

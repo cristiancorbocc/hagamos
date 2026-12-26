@@ -1,4 +1,6 @@
 import { Fragment, Suspense, lazy, useRef } from 'react';
+import { COSTO_LABEL, costoDe } from '../events/costo';
+import { costoFrase } from '../events/costoFrase';
 import { ssrComponents } from '../ssrComponents';
 import { EventActions } from '../components/EventActions';
 import { QuickActions } from '../components/QuickActions';
@@ -58,9 +60,10 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
   const summary = eventSummary(e, today);
   const funciones = proximasFunciones(e, today);
   const coords = e.lat !== null && e.lng !== null ? ([e.lat, e.lng] as const) : e.venue ? (VENUE_COORDS[venueKey(e.venue)] ?? null) : null;
+  const costo = costoDe(e);
   const datos: Dato[] = [
     { icono: 'tipo', texto: e.category },
-    ...(e.free === true ? [{ icono: 'gratis' as const, texto: 'Gratis' }] : e.ticketUrl ? [{ icono: 'entrada' as const, texto: 'Con entrada' }] : []),
+    ...(e.free === true ? [{ icono: 'gratis' as const, texto: 'Gratis' }] : costo === 'gorra' || costo === 'entrada' ? [{ icono: 'entrada' as const, texto: COSTO_LABEL[costo] }] : []),
     ...(e.barrio || zone ? [{ icono: 'lugar' as const, texto: (e.barrio ?? zone)! }] : []),
     ...(e.category === 'Infantil' ? [{ icono: 'chicos' as const, texto: 'Para chicos' }] : []),
   ];
@@ -131,13 +134,9 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
           </div>
         )}
         <div>
-          <dt>Precio</dt>
+          <dt>Costo</dt>
           <dd>
-            {e.free === true
-              ? 'Gratis según la fuente'
-              : e.ticketUrl
-                ? 'Con entrada: el precio está en la página de entradas'
-                : 'La fuente no informa el precio: consultalo antes de ir'}
+            {costoFrase(e)}
           </dd>
         </div>
       </dl>

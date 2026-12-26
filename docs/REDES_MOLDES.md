@@ -359,7 +359,7 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
 **Salida**
 13. Peso del video menor a 25 MiB (el robot recomprime solo).
 14. El archivo de la cola y el video entran juntos (hasta el 20/12, con el ok del dueño); si se rearma un video ya aprobado, se borra
-   también `public/redes/v/<stem>.mp4` para que entre la versión nueva.
+   también `public/redes/v/<stem>.mp4*` para que entre la versión nueva (desde el 26/12/2026 en git queda el vale `.mp4.nube.json`; el video está en el Release `videos-redes`).
 
 ## Cómo sale un molde hoy (hasta que el robot lo arme solo)
 
@@ -390,8 +390,8 @@ Sirve dentro de las 6 h del turno. Solo toca TikTok: las otras redes conservan s
 
 1. Corregir `cortes.tiktok` en `remotion/moldes/auto/piezas/<stem>.json` y medirlo con `auto-pieza.mjs <pieza> tiktok`:
    frena si pasa de 45 s (dejar un segundo de margen).
-2. Borrar `remotion/moldes/auto/salida/<stem>.tiktok.mp4` y subir: `moldes-auto.yml` lo arma de nuevo (10 a 15 min).
-3. Mirar el video nuevo y pasarlo a `public/redes/v/<stem>.tiktok.mp4` a -14 LUFS (`copiarConVolumen`, `pieza-molde.mjs`).
+2. Borrar `remotion/moldes/auto/salida/<stem>.tiktok.mp4*` y subir: `moldes-auto.yml` lo arma de nuevo (10 a 15 min).
+3. Mirar el video nuevo (`git pull` y `node scripts/social/almacen-videos.mjs traer remotion/moldes/auto/salida/<stem>.tiktok.mp4`) y pasarlo a `public/redes/v/<stem>.tiktok.mp4` a -14 LUFS (`copiarConVolumen`, `pieza-molde.mjs`).
 4. En el mismo commit, sacar la clave `tiktok` de `content/social/publicado/<stem>.json`. Nunca antes de tener el video
    nuevo: saldría otra vez el viejo o el principal.
 5. La próxima corrida de `redes.yml` espera a que el sitio sirva el video nuevo y lo manda. Salió bien cuando el registro

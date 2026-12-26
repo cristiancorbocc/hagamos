@@ -62,7 +62,8 @@ import {
 import { averiguarBarrios, completarBarrios, type Direcciones } from '../src/events/barrioPorDireccion.ts';
 import { importLinda, LINDA_API, soloLoQueFalta } from '../src/events/linda.ts';
 import { conIdsLegibles } from '../src/events/idsLegibles.ts';
-import { importTeatrina, TEATRINA_INDICES, TEATRINA_SALAS } from '../src/events/teatrina.ts';
+import { sinHora } from '../src/events/horario.ts';
+import { conFunciones, funcionesDeObra, importTeatrina, obrasAPedir, reusarFunciones, SIN_HORA_PUBLICADA, TEATRINA_INDICES, TEATRINA_SALAS, TOPE_OBRAS } from '../src/events/teatrina.ts';
 import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
 import { importCartelera, importIcs, importTribe, importVenti, SALAS_ABIERTAS, urlTribe, VENTI_API, type InformeSala } from '../src/events/salas.ts';
 import { ENABLED_SOURCES, type SourceEntry } from '../src/events/sources.ts';
@@ -301,8 +302,11 @@ async function readVenti(source: SourceEntry, now: Date): Promise<{ events: Agen
   return { events: vigentes, report: { id: source.id, name: source.name, ok: true, stale: false, total, accepted: events.length, inWindow: vigentes.length, rejected } };
 }
 
-/** Teatrina: salas (barrio y dirección) y los cuatro índices de obras, con 3 s entre pedidos. */
-async function readTeatrina(source: SourceEntry, now: Date): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
+/**
+ * Teatrina: salas (barrio y dirección), los cuatro índices de obras y la ficha de cada obra que hace falta (la hora de
+ * cada función solo está ahí). 3 s entre índices y 2 s entre fichas; `--obras=N` cambia el tope de fichas.
+ */
+async function readTeatrina(source: SourceEntry, now: Date, leidas: FichasLeidas, existing: readonly AgendaEvent[]): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
   const today = todayInBuenosAires(now);
   const salas = await fetchPermitido(TEATRINA_SALAS);
   const indices: Array<{ categoria: string; html: string }> = [];
@@ -319,7 +323,33 @@ async function readTeatrina(source: SourceEntry, now: Date): Promise<{ events: A
   const { events, report } = importTeatrina(indices, salas, now);
   if (report.totalInSource === 0) throw new Error('cambió el formato de la página: no se encontró ninguna obra');
   for (const f of fallas) console.log(`::warning::Teatrina: ${f}`);
-  const current = events.filter((e) => inWindow(e, today));
+  const guardados = new Map(existing.map((e) => [e.id, e]));
+  const listos = new Map<string, AgendaEvent>();
+  for (const e of events) {
+    const r = reusarFunciones(e, guardados.get(e.id), leidas, today);
+    if (r) listos.set(e.id, r);
+  }
+  const tope = Number([...args].find((a) => a.startsWith('--obras='))?.slice(8)) || TOPE_OBRAS;
+  const pedir = obrasAPedir(events.filter((e) => !listos.has(e.id) && inWindow(e, today)), leidas, today, tope);
+  let seguidas = 0;
+  for (const e of pedir) {
+    await sleep(2000);
+    try {
+      const salaDeLaObra = report.salaDe.get(e.id)!;
+      const con = conFunciones(e, funcionesDeObra(await fetchPermitido(e.sourceUrl), salaDeLaObra, today));
+      listos.set(e.id, con);
+      leidas[e.sourceUrl] = { leida: today, resultado: con === e ? SIN_HORA_PUBLICADA : 'ok' };
+      seguidas = 0;
+    } catch (error) {
+      console.log(`::warning::Teatrina: ${e.sourceUrl}: ${error instanceof Error ? error.message : String(error)}`);
+      // Si el sitio deja de contestar no se insiste: lo que falta se lee mañana.
+      if (++seguidas >= 5) break;
+    }
+  }
+  // Una ficha que hoy no se pudo leer conserva la hora que ya tenía si sigue siendo la misma función.
+  const todos = events.map((e) => listos.get(e.id) ?? (guardados.get(e.id)?.start === e.start ? guardados.get(e.id)! : e));
+  console.log(`Teatrina: ${pedir.length} fichas pedidas, ${todos.filter((e) => !sinHora(e)).length} de ${todos.length} con hora`);
+  const current = todos.filter((e) => inWindow(e, today));
   return {
     events: current,
     report: { id: source.id, name: source.name, ok: true, stale: false, total: report.totalInSource, accepted: report.accepted, inWindow: current.length, rejected: report.rejected.length },
@@ -416,8 +446,8 @@ async function readBoleteria(source: SourceEntry, now: Date, leidas: FichasLeida
   };
 }
 
-async function readSource(source: SourceEntry, now: Date, leidas: FichasLeidas): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
-  if (source.reader === 'teatrina') return readTeatrina(source, now);
+async function readSource(source: SourceEntry, now: Date, leidas: FichasLeidas, existing: readonly AgendaEvent[]): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
+  if (source.reader === 'teatrina') return readTeatrina(source, now, leidas, existing);
   if (source.reader === 'boleteria') return readBoleteria(source, now, leidas);
   if (source.reader === 'salas') return readSalas(source, now);
   if (source.reader === 'venti') return readVenti(source, now);
@@ -657,7 +687,7 @@ async function main(): Promise<void> {
     for (const [i, source] of ENABLED_SOURCES.filter((s) => !SOLO_FUENTES || SOLO_FUENTES.includes(s.id)).entries()) {
       if (i > 0) await sleep(10_000);
       try {
-        const { events: enteros, report } = await readSource(source, now, leidas);
+        const { events: enteros, report } = await readSource(source, now, leidas, existing);
         // LINDA repite mucho de lo que ya traen las otras fuentes y la curaduría: entra solo lo que falta.
         const curados = leerJson(curatedFile);
         const leidos = source.id === 'linda' ? soloLoQueFalta(enteros, existing, [...existing, ...incoming, ...(Array.isArray(curados) ? curados : [])]) : enteros;

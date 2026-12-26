@@ -8,6 +8,8 @@ import { categoryFromSlug } from '../events/categories';
 import { useRouter } from '../router';
 import type { FechaEspecial } from '../events/fechas';
 import { ElegidosFinde } from './ElegidosFinde';
+import { ListaCompleta } from './ListaCompleta';
+import { whenRange } from '../events/agenda';
 import { HoyPorHora } from './HoyPorHora';
 import { PlanesPorHora } from './PlanesPorHora';
 import { preguntasDelDia, queAbre } from '../events/queAbre31';
@@ -60,11 +62,16 @@ function Accesos({ day }: { day: string }) {
  * 150 kB de la primera visita); el pre-render la registra en `ssrComponents` y `preloadRoute` la trae antes de montar,
  * así el primer render ya la tiene.
  */
-export function ResumenLanding({ landing, events, today, parte, hoy }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'accesos' | 'resumen' | 'preguntas' | 'compartir' | 'por-hora' | 'hoy' | 'elegidos'; /** Con `parte="hoy"`: lo de hoy, ya filtrado. */ hoy?: readonly AgendaEvent[] }) {
+export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'accesos' | 'resumen' | 'preguntas' | 'compartir' | 'por-hora' | 'hoy' | 'elegidos' | 'lista'; /** Con `parte="hoy"` y `parte="lista"`: lo que se muestra, ya filtrado. */ hoy?: readonly AgendaEvent[]; /** Con `parte="lista"`: primer día que se mira. */ desde?: string }) {
   // /agenda/categoria/<slug>: la categoría sale de la dirección (así AgendaPage, que va en el JS de entrada, no la pasa).
   const slug = /^\/agenda\/categoria\/([a-z-]+)$/.exec(useRouter().path)?.[1];
   const categoria = slug ? categoryFromSlug(slug) : null;
   if (parte === 'hoy') return <HoyPorHora hoy={hoy ?? []} todos={events} today={today} />;
+  if (parte === 'lista') {
+    // El finde se mira desde el sábado (o desde hoy, si ya empezó), no desde el jueves en que se abre la página.
+    const primero = landing?.when === 'weekend' ? [today, whenRange('weekend', today)[0]].sort()[1]! : landing ? (desde ?? today) : today;
+    return <ListaCompleta events={hoy ?? []} today={today} desde={primero} por={landing ? 'categoria' : 'mes'} titulo={landing ? 'La lista completa' : 'Todo lo que viene'} />;
+  }
   if (parte === 'elegidos') return <ElegidosFinde events={events} today={today} />;
   if (parte === 'por-hora') return landing ? <PlanesPorHora events={events} day={landing.when} today={today} /> : null;
   if (parte === 'compartir') {

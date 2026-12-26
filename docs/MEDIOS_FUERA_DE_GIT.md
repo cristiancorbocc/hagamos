@@ -64,3 +64,16 @@ turnos vigentes (hoy, mañana y reservas). Por eso se necesita un "estado" de me
 - Fase B (NO prendida): `MEDIOS_SOLO_RELEASE = true` en `medios-vivos.mjs` hace que `guardar.mjs` deje de commitear los binarios de
   piezas; hay que sumar `public/redes/p/**` y `public/redes/v/*.mp4` a `.gitignore` en el mismo cambio. La decide quien verifica un turno real.
 - Medir: `node scripts/social/medios-vivos.mjs listar` (con `GH_TOKEN`), y `subir --dry-run` / `bajar --dry-run`.
+
+## Videos fuera de git (26/12/2026, dueño: «freno videos nuevos en el repo»)
+- Los `.mp4` nuevos de los moldes (`remotion/moldes/auto/salida` y `public/redes/v`) van al Release `videos-redes` y en git queda su
+  vale `<video>.mp4.nube.json` { asset, sha256, bytes }. Todo pasa por `scripts/social/almacen-videos.mjs` (`guardar`, `traer`).
+- El nombre del asset lleva la huella: una versión nueva no pisa a la anterior. Lo que se baja se compara con el vale antes de usarlo.
+- Las redes no cambian: leen `https://www.chehagamos.com/redes/v/…`. La subida del sitio trae los videos antes de armarlo; si el
+  Release no contesta los toma del sitio, y si tampoco, no sube y queda la versión anterior.
+- Si el Release falla al guardar, el video va a git como antes: ningún turno se queda sin video.
+- **Rehacer un video:** borrar `<stem>.mp4*` (con asterisco: el vale también). Si se commitea un `.mp4` a mano, ese manda sobre el vale.
+- **Verlo en una compu:** `node scripts/social/almacen-videos.mjs traer <ruta del .mp4>` (no pide clave).
+- Lo que se sube a mano desde una sesión sin `gh` (video hecho afuera) y las placas `.jpg` siguen en git. La historia vieja no se tocó:
+  achicarla obliga a volver a clonar y necesita el sí del dueño.
+- Probado el 26/12 en Actions con 3 videos reales: guardar, borrar, traer del Release y del sitio, misma huella.

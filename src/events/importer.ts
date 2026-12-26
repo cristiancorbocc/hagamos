@@ -5,6 +5,7 @@
 // Única dependencia: la tabla de fechas especiales (datos puros), para no adivinar Nochebuena, Navidad, el 31 y el 1/1.
 import { DIAS_ESTRICTOS } from './fechas.ts';
 import { hoyBA } from '../lib/fechaBA.ts';
+import { scheduleSegments } from './horario.ts';
 
 export const SOURCE_URL = 'https://turismo.buenosaires.gob.ar/es/article/que-hacer-esta-semana';
 export const SOURCE_NAME = 'Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)';
@@ -25,6 +26,8 @@ export interface AgendaEvent {
   free: boolean | null;
   /** Optativo: true si la fuente dice que se paga entrada (el monto nunca se guarda ni se muestra). No es requisito. */
   pago?: true;
+  /** Optativo: true si la fuente dice que es a la gorra (dueño, 26/12/2026). Los carteles salen de costo.ts. */
+  gorra?: true;
   /** Primer y último día (YYYY-MM-DD, hora de Buenos Aires). */
   start: string;
   end: string;
@@ -479,8 +482,39 @@ const clave = (texto: string): Clave => {
 type Claves = { titulo: Clave; lugar: Clave };
 const clavesDe = (e: AgendaEvent): Claves => ({ titulo: clave(titleKey(e.title)), lugar: clave(lugarBase(e.venue)) });
 
+/** Palabras que no distinguen un plan de otro: "Visita guiada a la AMIA" y "Visita guiada al edificio de AMIA". */
+const VACIAS = new Set(['a', 'al', 'de', 'del', 'el', 'en', 'la', 'las', 'los', 'y', 'un', 'una']);
+
 /** ¿Todas las palabras de `corta` están en `larga`? */
-const palabrasDentro = (corta: Clave, larga: Clave) => corta.lista.every((p) => larga.palabras.has(p));
+const palabrasDentro = (corta: Clave, larga: Clave) => corta.lista.every((p) => larga.palabras.has(p) || VACIAS.has(p));
+
+/** Palabras que comparten muchos planes distintos de una misma sala: solas no alcanzan para decir que es el mismo. */
+const GENERICAS = /^(stand|teatro|musica|concierto|recital|fiesta|noche|taller|visita|guiada|feria|muestra|tributo|homenaje|sabado|domingo)$/;
+
+/** Si el plan tiene una sola función en sus fechas, qué día es; null si tiene varias o no se sabe. */
+function unicoDia(e: AgendaEvent): string | null {
+  if (e.days) return e.days.length === 1 ? e.days[0]! : null;
+  if (e.start === e.end) return e.start;
+  if (e.weekdays?.length !== 1 || daysBetween(e.start, e.end) > 6) return null;
+  for (let d = e.start; d <= e.end; d = addDays(d, 1)) if (fromIso(d).getUTCDay() === e.weekdays[0]) return d;
+  return null;
+}
+/** Las horas de inicio del horario, juntas ("18:00", "20:30|22:00"); '' si no hay. */
+const horasDe = (e: AgendaEvent) => scheduleSegments(e.schedule).map((s) => (s.info.kind === 'times' ? s.info.times.join('|') : s.info.from)).join('|');
+
+/**
+ * Dos fuentes con otro título para lo mismo (26/12/2026): la misma sala, el mismo único día, la misma hora y una palabra
+ * propia en común ("Cosmic Funk en Café Berlín" y "Cosmic Funk: tributo a Jamiroquai"). Dentro de una misma fuente no:
+ * una sala puede dar dos obras a la vez.
+ */
+function mismaFuncion(a: AgendaEvent, ca: Claves, b: AgendaEvent, cb: Claves): boolean {
+  if (a.sourceName === b.sourceName) return false;
+  const dia = unicoDia(a);
+  if (!dia || dia !== unicoDia(b)) return false;
+  if (!ca.titulo.lista.some((p) => p.length >= 5 && cb.titulo.palabras.has(p) && !GENERICAS.test(p) && !ca.lugar.palabras.has(p) && !cb.lugar.palabras.has(p))) return false;
+  const horas = horasDe(a);
+  return horas !== '' && horas === horasDe(b);
+}
 
 /** Mismo lugar aunque una fuente sume la sala o el nombre completo ("Palacio Libertad" y "Palacio Libertad Domingo F. Sarmiento"). */
 const mismoLugar = (a: Clave, b: Clave) => {
@@ -506,6 +540,9 @@ function mismoPlanConClaves(a: AgendaEvent, ca: Claves, b: AgendaEvent, cb: Clav
   const [corto, largo] = ca.titulo.texto.length <= cb.titulo.texto.length ? [ca.titulo, cb.titulo] : [cb.titulo, ca.titulo];
   // La curada suma "en <sala>" al título: el mismo plan (regla del 09/12, sin límite de fechas).
   if (corto.lista.length >= 3 && largo.texto.startsWith(`${corto.texto} en `)) return true;
+  // Lo mismo si una suma un detalle atrás de un título de tres palabras o más ("La Bomba de Tiempo: los lunes en el Konex").
+  if (corto.lista.length >= 3 && largo.texto.startsWith(`${corto.texto} `)) return true;
+  if (mismaFuncion(a, ca, b, cb)) return true;
   // Un título muy corto suelto ("Jazz") no alcanza para decir que es el mismo plan.
   if (corto.texto.replace(/ /g, '').length < 5) return false;
   return palabrasDentro(corto, largo) && Math.abs(daysBetween(a.start, b.start)) <= 7;
@@ -522,8 +559,12 @@ const richness = (e: AgendaEvent) =>
  */
 function mejorCopia(e: AgendaEvent, k: AgendaEvent): boolean {
   const relectura = e.sourceName === k.sourceName && !e.id.startsWith('cur-') && !k.id.startsWith('cur-');
-  if (!relectura && e.end !== k.end) return e.end > k.end;
+  // Una sola función: cuenta ese día, no el rango de la semana en que la fuente la publica.
+  const fin = (x: AgendaEvent) => unicoDia(x) ?? x.end;
+  if (!relectura && fin(e) !== fin(k)) return fin(e) > fin(k);
   if (relectura && e.fetchedAt !== k.fetchedAt) return e.fetchedAt > k.fetchedAt;
+  // Terminan el mismo día y una es curada: gana la curada, que alguien revisó contra la fuente (dueño, 26/12/2026).
+  if (e.id.startsWith('cur-') !== k.id.startsWith('cur-')) return e.id.startsWith('cur-');
   return richness(e) > richness(k) || (richness(e) === richness(k) && e.fetchedAt > k.fetchedAt);
 }
 
@@ -776,14 +817,14 @@ export function validateEvent(e: unknown): string[] {
   if (typeof r.category === 'string' && !(CATEGORIES as readonly string[]).includes(r.category)) errors.push('category fuera del conjunto fijo');
   if (!(r.free === true || r.free === null)) errors.push('free debe ser true o null');
   for (const k of ['lat', 'lng'] as const) if (!(r[k] === null || typeof r[k] === 'number')) errors.push(`${k} inválido`);
-  if (typeof r.sourceUrl === 'string' && !/^https?:\/\//.test(r.sourceUrl)) errors.push('sourceUrl debe ser http(s)');
-  if (r.recurring !== undefined && r.recurring !== true) errors.push('recurring debe ser true');
-  if (r.pago !== undefined && r.pago !== true) errors.push('pago debe ser true');
-  if (r.pago === true && r.free === true) errors.push('no puede ser gratis y pago a la vez');
+  for (const k of ['sourceUrl', 'ticketUrl', 'fuenteFechas'] as const)
+    if (r[k] !== undefined && !(typeof r[k] === 'string' && /^https?:\/\//.test(r[k] as string))) errors.push(`${k} debe ser http(s)`);
+  for (const k of ['recurring', 'pago', 'gorra'] as const) {
+    if (r[k] !== undefined && r[k] !== true) errors.push(`${k} debe ser true`);
+    if (k !== 'recurring' && r[k] && r.free) errors.push(`no puede ser gratis y ${k} a la vez`);
+  }
   if (r.weekdays !== undefined && !(Array.isArray(r.weekdays) && r.weekdays.length > 0 && r.weekdays.every((d) => Number.isInteger(d) && d >= 0 && d <= 6)))
     errors.push('weekdays inválido');
-  if (r.ticketUrl !== undefined && !(typeof r.ticketUrl === 'string' && /^https?:\/\//.test(r.ticketUrl)))
-    errors.push('ticketUrl debe ser http(s)');
   if (r.days !== undefined && !(Array.isArray(r.days) && r.days.every((d) => typeof d === 'string' && ISO_DATE.test(d))))
     errors.push('days inválido');
   // Fechas especiales confirmadas o cerradas (09/12/2026): días AAAA-MM-DD dentro de la temporada del plan.
@@ -802,6 +843,5 @@ export function validateEvent(e: unknown): string[] {
     if (!(typeof d === 'object' && d !== null && typeof d.hasta === 'string' && ISO_DATE.test(d.hasta))) errors.push('destacado inválido (hasta AAAA-MM-DD)');
   }
   if (r.cierre !== undefined && r.cierre !== r.end) errors.push('cierre debe ser igual a end');
-  if (r.fuenteFechas !== undefined && !(typeof r.fuenteFechas === 'string' && /^https?:\/\//.test(r.fuenteFechas))) errors.push('fuenteFechas debe ser http(s)');
   return errors;
 }

@@ -4,7 +4,6 @@
 // Solución: antes de montar, se baja el trozo de la ruta actual (en paralelo con la agenda) y se registra en
 // `ssrComponents`, que App ya usa antes que el lazy. Así el primer render es la página completa.
 
-import { landingFromPath, tieneResumen } from './events/landings';
 import { matchRoute } from './router';
 import { ssrComponents } from './ssrComponents';
 
@@ -34,7 +33,7 @@ export async function preloadRoute(path: string): Promise<void> {
       return;
     case 'coleccion': {
       const c = await import('./pages/ColeccionesPage');
-      ssrComponents.EnCasa = c.EnCasaPage;
+      ssrComponents.EnCasa = c.EnCasaRuta;
       ssrComponents.Equipos = c.EquiposPage;
       return;
     }
@@ -81,17 +80,17 @@ export async function preloadRoute(path: string): Promise<void> {
     case 'landing': {
       // La agenda de hoy lleva además los links a "Qué hacer hoy" por barrio. Fechas que vienen (SEO-01, 09/12/2026): en
       // las páginas de fecha, hoy y finde; hoy, el finde y las fechas, además su respuesta directa y sus preguntas.
-      const l = landingFromPath(route.path);
+      // Todas llevan la respuesta directa o la lista completa en texto (26/12/2026).
       const [hoyLinks, nearby, fechas, resumen] = await Promise.all([
         route.path === '/agenda/hoy' || route.path === '/hoy' ? import('./components/HoyBarriosLinks') : null,
         import('./pages/AgendaNearby'),
         import('./components/FechasQueVienen'),
-        l && tieneResumen(l) ? import('./components/ResumenLanding') : null,
+        import('./components/ResumenLanding'),
       ]);
       if (hoyLinks) ssrComponents.HoyLinks = hoyLinks.HoyBarriosLinks;
       ssrComponents.Nearby = nearby.AgendaNearby;
       ssrComponents.Fechas = fechas.FechasQueVienen;
-      if (resumen) ssrComponents.Resumen = resumen.ResumenLanding;
+      ssrComponents.Resumen = resumen.ResumenLanding;
       return;
     }
     case 'agenda':

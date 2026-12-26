@@ -103,6 +103,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/social/medios-vivos.mjs bajar
+      # Los videos que viven en el Release videos-redes (26/12/2026, almacen-videos.mjs). Sin continue-on-error a propósito:
+      # cada subida reemplaza el sitio entero y sin un video Instagram y Facebook no podrían leerlo. Si el Release no
+      # contesta, se toma del sitio; si tampoco, queda en el aire la versión anterior y la revisión de cada 30 minutos reintenta.
+      - name: Traer los videos de redes del Release
+        run: node scripts/social/almacen-videos.mjs traer --subida public/redes/v
       # El mismo build que corría Cloudflare (tsc + vite + SSR + prerender). Si falla, no se sube nada y queda en el aire
       # la versión anterior, igual que antes.
       - run: npm run build

@@ -259,7 +259,7 @@ viendo con "Confirmá fecha y horario en la fuente" hasta que termine.
 Costo: **no es requisito** (dueño, 06/12/2026: "no me interesan los costos"). Si la fuente dice gratis o entrada
 libre, se marca `free: true` / GRATIS; si no, no se busca ni se anota el precio. El Quality Gate tampoco lo pide (dueño,
 06/12: "si no sabemos si el plan es gratis o pago, no importa"); lo que siempre controla es que esté abierto y no vencido.
-Si la fuente trae el costo, mejor: `free: true` si es gratis y `pago: true` si cobra entrada (sin monto).
+Si la fuente trae el costo, mejor: `free: true` si es gratis y `pago: true` si cobra entrada (sin monto); a la gorra, `gorra: true` (26/12/2026).
 
 ## Qué descarta el Quality Gate y qué no (dueño, 06/12/2026)
 - **Descarta:** lo que ya terminó, la fuente que ya no existe (404/410 o dominio caído), datos rotos (fechas

@@ -3,9 +3,10 @@
 import { displayTitle, formatLongDay } from './agenda';
 import { CATEGORY_INFO } from './categories';
 import type { AgendaEvent, Category } from './importer';
+import { costoDe } from './costo';
 import { timeLabel, timeOn } from './times';
 
-type Ev = Pick<AgendaEvent, 'title' | 'category' | 'venue' | 'address' | 'barrio' | 'start' | 'end' | 'schedule' | 'free' | 'ticketUrl' | 'sourceName' | 'recurring'>;
+type Ev = Pick<AgendaEvent, 'title' | 'category' | 'venue' | 'address' | 'barrio' | 'start' | 'end' | 'schedule' | 'free' | 'ticketUrl' | 'sourceName' | 'recurring'> & Partial<Pick<AgendaEvent, 'pago' | 'gorra' | 'description'>>;
 
 const year = (iso: string) => iso.slice(0, 4);
 const longDate = (iso: string) => `${formatLongDay(iso)} de ${year(iso)}`;
@@ -21,9 +22,16 @@ export function eventWhen(e: Ev, today: string): string {
 }
 
 export function eventPrice(e: Ev): string {
-  if (e.free === true) return 'La entrada es gratis según la fuente.';
-  if (e.ticketUrl) return 'Es con entrada: el precio está en la página de entradas.';
-  return 'La fuente no informa el precio: conviene consultarlo antes de ir.';
+  switch (costoDe(e)) {
+    case 'gratis':
+      return 'La entrada es gratis según la fuente.';
+    case 'gorra':
+      return 'Es a la gorra: entrás y al final ponés lo que quieras.';
+    case 'entrada':
+      return e.ticketUrl ? 'Es con entrada: el precio está en la página de entradas.' : 'Es con entrada: consultá el precio en la fuente.';
+    default:
+      return 'La fuente no informa el precio: conviene consultarlo antes de ir.';
+  }
 }
 
 const where = (e: Ev) => [e.venue || e.address, e.barrio].filter(Boolean).join(', ');

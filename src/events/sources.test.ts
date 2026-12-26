@@ -146,7 +146,7 @@ describe('lector genérico schema.org (para socios con permiso)', () => {
     expect('event' in r && r.event).toMatchObject({
       title: 'Fiesta de prueba',
       start: '2026-11-14',
-      end: '2026-11-15',
+      end: '2026-11-14', // termina a las 5 de la mañana: sigue siendo la noche del 14 (26/12/2026)
       venue: 'Club',
       free: null,
       ticketUrl: 'https://socio.test/entradas',

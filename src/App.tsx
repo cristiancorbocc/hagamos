@@ -4,7 +4,6 @@ import { Layout } from './components/Layout';
 import { AgendaPage } from './pages/AgendaPage';
 import { categoryFromSlug } from './events/categories';
 import { landingFromPath } from './events/landings';
-import { publicoCasaFromSlug } from './ideas/enCasa';
 import { ageFromSlug } from './family/family';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -36,7 +35,7 @@ const LazyEnDayTrips = lazy(() => import('./pages/EnDayTripsPage').then((m) => (
 const LazyMap = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })));
 const LazyRecorridos = lazy(() => import('./pages/RecorridosPage').then((m) => ({ default: m.RecorridosPage })));
 const LazyEscapadas = lazy(() => import('./pages/EscapadasPage').then((m) => ({ default: m.EscapadasPage })));
-const LazyEnCasa = lazy(() => import('./pages/ColeccionesPage').then((m) => ({ default: m.EnCasaPage })));
+const LazyEnCasa = lazy(() => import('./pages/ColeccionesPage').then((m) => ({ default: m.EnCasaRuta })));
 const LazyEquipos = lazy(() => import('./pages/ColeccionesPage').then((m) => ({ default: m.EquiposPage })));
 const LazyPlanes = lazy(() => import('./pages/PlanesPage').then((m) => ({ default: m.PlanesPage })));
 const LazyQuiz = lazy(() => import('./pages/QuizPage').then((m) => ({ default: m.QuizPage })));
@@ -184,12 +183,10 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
           </Suspense>
         );
       }
-      const publico = route.slug ? publicoCasaFromSlug(route.slug) : undefined;
-      if (publico === null) return <NotFoundPage />;
       const C = ssrComponents.EnCasa ?? LazyEnCasa;
       return (
         <Suspense fallback={null}>
-          <C key={route.slug ?? 'todos'} publico={publico} />
+          <C key={route.slug ?? 'todos'} slug={route.slug} />
         </Suspense>
       );
     }

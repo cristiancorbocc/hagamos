@@ -109,7 +109,7 @@ export const BOLETERIAS: Record<Boleteria['id'], Boleteria> = {
   },
 };
 
-export const BOLETERIA_LICENSE = 'Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite';
+export const BOLETERIA_LICENSE = 'Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta';
 /** Fichas por boletería y por día (con 2 s entre pedidos, ~1,5 min cada una). */
 export const TOPE_FICHAS = 40;
 export const PAUSA_FICHAS_MS = 2000;

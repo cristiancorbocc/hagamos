@@ -2492,7 +2492,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://www.lanacion.com.ar/que-sale/el-folklore-inunda-el-after-porteno-con-penas-empanadas-y-cachengue-nid28072025/',
   },
   'la-poesia': {
-    about: 'La Poesía está en Chile 502, en la esquina con Bolívar, en San Telmo. El sitio de turismo de la Ciudad cuenta que su historia empieza en 1982, cuando el poeta Rubén Derlis abrió el café. Es un bar notable de ambiente literario, de ambiente literario.',
+    about: 'La Poesía está en Chile 502, en la esquina con Bolívar, en San Telmo. El sitio de turismo de la Ciudad cuenta que su historia empieza en 1982, cuando el poeta Rubén Derlis abrió el café. Fue punto de encuentro de poetas de la Generación del 60 y sigue siendo un bar notable de ambiente literario.',
     tip: 'Queda a pocas cuadras de Plaza Dorrego y de la Feria de San Telmo, ya en la guía. Confirmá días y horarios en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-poes%C3%ADa',
   },
@@ -3392,7 +3392,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://buenosaires.gob.ar/noticias/crece-la-oferta-deportiva-en-los-espacios-publicos-portenos',
   },
   'skatepark-villa-devoto': {
-    about: 'Aparece en la lista oficial de espacios deportivos de la Ciudad: un skatepark en la avenida Francisco Beiró y San Nicolás, en Villa del Parque. Es parte de la red de skateparks públicos distribuidos por los barrios, en este caso en el oeste porteño. Figura en la lista oficial de espacios deportivos al aire libre de la Ciudad.',
+    about: 'Aparece en la lista oficial de espacios deportivos de la Ciudad: un skatepark en la avenida Francisco Beiró y San Nicolás, en Villa Devoto. Es parte de la red de skateparks públicos distribuidos por los barrios, en este caso en el oeste porteño. Figura en la lista oficial de espacios deportivos al aire libre de la Ciudad.',
     tip: 'Podés sumar un café en Devoto después de patinar. Confirmá días y horarios en la fuente.',
     source: 'https://buenosaires.gob.ar/noticias/crece-la-oferta-deportiva-en-los-espacios-publicos-portenos',
   },

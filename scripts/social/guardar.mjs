@@ -27,6 +27,8 @@ import { fileURLToPath } from 'node:url';
 import { unirRegistro } from './registro.mjs';
 import { avisarSubida, pideDeploy } from '../subida/cloudflare.mjs';
 import { entornoGit } from '../lib/git-token.mjs';
+import { leerVale } from './almacen-videos.mjs';
+import { sha256 } from './huella-video.mjs';
 import { MEDIOS_SOLO_RELEASE, esBinarioDeMedios, hayAccesoAlRelease, subirMedios } from './medios-vivos.mjs';
 
 const ESTE = fileURLToPath(import.meta.url);
@@ -305,6 +307,10 @@ export function guardar({ cwd = '.', mensaje = 'Redes: guardado [skip ci]', ruta
     const binarios = staged.ok ? staged.out.split('\u0000').filter((r) => r && esBinarioDeMedios(r)) : [];
     if (binarios.length) git(cwd, ['reset', '--quiet', '--', ...binarios]);
   }
+  // Un video que se bajó del Release para este turno (almacen-videos.mjs) no vuelve a git: ya está su vale.
+  const nuevos = git(cwd, ['diff', '--cached', '--name-only', '--diff-filter=A', '-z']);
+  const conVale = nuevos.ok ? nuevos.out.split('\u0000').filter((r) => r.endsWith('.mp4') && leerVale(join(cwd, r))?.sha256 === sha256(join(cwd, r))) : [];
+  if (conVale.length) git(cwd, ['rm', '--cached', '--quiet', '--sparse', '--', ...conVale]);
   let commit = false;
   if (!git(cwd, ['diff', '--cached', '--quiet']).ok) {
     const c = git(cwd, ['commit', '--quiet', '-m', mensaje]);

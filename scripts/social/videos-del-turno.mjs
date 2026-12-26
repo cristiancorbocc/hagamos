@@ -8,6 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { traerVideo, videosDe } from './almacen-videos.mjs';
 import { fechaBA, salioEnTodas, stemsPodables } from './podar-medios.mjs';
 
 const COLA = 'content/social/cola';
@@ -64,6 +65,9 @@ export function patronesDelTurno({ nowMs = Date.now(), root = '.' } = {}) {
   return [...patronesDe(piezas), '/public/redes/v/reserva-*.mp4'];
 }
 
+/** ¿Ese video es de una pieza del turno? Las reservas no cuentan. @param {string[]} patrones @param {string} video */
+export const delTurno = (patrones, video) => patrones.some((p) => !p.includes('reserva-') && (p === `/${video}` || (p.endsWith('.*.mp4') && `/${video}`.startsWith(p.slice(0, -'*.mp4'.length)))));
+
 /** @param {{ nowMs?: number, root?: string }} [o] */
 export const patronesPodables = ({ nowMs = Date.now(), root = '.' } = {}) =>
   patronesDe(stemsPodables({ nowMs, root }).map((stem) => ({ stem, post: leer(`${root}/${COLA}/${stem}.json`, null) })));
@@ -96,6 +100,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (cmd === 'traer' || cmd === 'podables') {
     const patrones = cmd === 'traer' ? patronesDelTurno() : patronesPodables();
     console.log(`${traer(patrones) ? 'Traje' : 'Nada para traer'}: ${patrones.join(' ')}`);
+    // Los que viven en el Release (almacen-videos.mjs). Las reservas no: se bajan si se usan (reemplazo.mjs).
+    if (cmd === 'traer') {
+      let fallas = 0;
+      for (const v of videosDe('public/redes/v').filter((x) => delTurno(patrones, x))) {
+        try {
+          if (traerVideo(v)) console.log(`Bajé ${v} del Release.`);
+        } catch (e) {
+          fallas++;
+          console.log(`::error::${v}: no se pudo bajar del Release (${String(e instanceof Error ? e.message : e).slice(0, 200)})`);
+        }
+      }
+      if (fallas) process.exitCode = 1;
+    }
   } else if (cmd === 'esperar') {
     const ms = esperaHastaLaHora();
     console.log(ms ? `Faltan ${Math.round(ms / 1000)} s para la hora exacta: espero.` : 'Nada que esperar.');

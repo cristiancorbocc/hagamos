@@ -12,6 +12,7 @@
 // Desde el 09/12/2026 (auditoría, CUR-01/ING-01/AUT-07/RED-17) el evento que desaparece de la agenda lo resuelve este
 // paso y no src/social/cola.test.ts, que rompía el check de todo el repo.
 //   node scripts/social/reemplazo.mjs hoy|AAAA-MM-DD [--prueba]   → imprime los stems reemplazados (uno por línea)
+import { hayVideo, traerVideo } from './almacen-videos.mjs';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { contextoTemporal } from './contexto-temporal.mjs';
 import { baEpoch, copiaQueSeVe, leerAgenda, vigencia } from './threads.mjs';
@@ -79,7 +80,7 @@ export const stemDeReserva = (id) => `reserva-${id}`;
 export const esReservaMolde = (r) => typeof r?.molde === 'string' && r.molde !== '' && esPiezaDelDueno(r);
 
 /** ¿Tiene su video armado en public/redes/v/reserva-<slug>.mp4? Una reserva sin video no sirve. */
-export const reservaTieneVideo = (r, { videos = VIDEOS, existe = existsSync } = {}) => existe(`${videos}/${stemDeReserva(r.id)}.mp4`);
+export const reservaTieneVideo = (r, { videos = VIDEOS, existe = hayVideo } = {}) => existe(`${videos}/${stemDeReserva(r.id)}.mp4`);
 
 /** Reserva que sirve: molde (no formato viejo) + con video. Lo demás (validatePost del turno, 45 días) lo ve elegirReserva. */
 export const reservaSirve = (r, o = {}) => esReservaMolde(r) && reservaTieneVideo(r, o);
@@ -125,6 +126,8 @@ export function copiarVideoDeReserva(id, stem, { videos = VIDEOS } = {}) {
   const copiados = [];
   for (const ext of ['mp4', 'calidad.json', ...CORTES.map((c) => `${c}.mp4`)]) {
     const de = `${videos}/${origen}.${ext}`;
+    // Una reserva guardada en el Release se baja recién cuando se usa (almacen-videos.mjs).
+    if (ext.endsWith('mp4')) traerVideo(de);
     if (!existsSync(de)) continue;
     mkdirSync(videos, { recursive: true });
     copyFileSync(de, `${videos}/${stem}.${ext}`);

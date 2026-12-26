@@ -38,6 +38,7 @@ import {
   whenQuery,
   type When,
 } from '../events/agenda';
+import { COSTO_LABEL, costoDe } from '../events/costo';
 import { CATEGORY_INFO, categoryPath, groupByCategory, presentCategories } from '../events/categories';
 import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
 import { ZONE_SLUG, matchesSearch, tieneResumen, zoneFromSlug, type Landing } from '../events/landings';
@@ -136,6 +137,7 @@ function EventCard({
   const time = eventTimeLine(e, day, today);
   const photo = useCardImage(e.id, e.category, eventPhoto(e, AGENDA_EVENTS));
   const pago = estaDestacado(e, today);
+  const costo = e.free ? '' : COSTO_LABEL[costoDe(e)];
   return (
     <article className={`card event-card${pago ? ' event-card--destacado' : ''}`} data-cat={e.category} aria-labelledby={`ev-${e.id}`}>
       {/* Fecha tipo calendario (dueño, 07/12/2026): se escanea de un vistazo; el texto completo sigue abajo. */}
@@ -146,7 +148,7 @@ function EventCard({
         {/* Con foto arriba, el ícono de categoría sobraba: alcanza la etiqueta (tarjeta más baja, 07/12/2026). */}
         <span className="badge badge--category">{e.category}</span>
         {e.free === true && <span className="badge badge--free">Gratis</span>}
-        {e.free !== true && e.ticketUrl && <span className="badge badge--ticket">Con entrada</span>}
+        {costo && <span className="badge badge--ticket">{costo}</span>}
         {pago && (
           <span className="badge badge--destacado" aria-label={ARIA_DESTACADO}>
             {ETIQUETA_DESTACADO}
@@ -416,6 +418,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   // Con "De noche" o "Gratis" puestos, el mapa abre igual (07/12/2026: "Hoy a la noche" → mapa de esta noche).
   const mapaHref = `/mapa?capa=agenda${selectedDay ? `&fecha=${selectedDay}` : ''}${momento !== 'all' ? `&momento=${momento}` : ''}${onlyFree ? '&gratis=1' : ''}`;
   const inStrip = selectedDay !== null && days.some((d) => d.iso === selectedDay);
+  // La lista entera, en texto (dueño, 26/12/2026): en las páginas por secciones, lo que no entra en las 4 tarjetas de cada
+  // categoría; en una categoría, lo que viene después del día elegido. "Hoy" ya tiene la suya, por hora.
+  const paraLista = searching || landing?.path === '/agenda/hoy' ? [] : fixedCategory
+    ? filterEvents(scoped, 'all', today).filter((e) => (!onlyFree || e.free) && inWhere(e) && inMomento(e))
+    : landing && !tema ? visible : [];
   const cardDay = (e: AgendaEvent) => selectedDay ?? nextDate(e, desde);
 
   // Medición (solo con permiso): qué filtros se usan y cuándo una búsqueda queda vacía. Nunca el texto buscado.
@@ -976,6 +983,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
               );
               });
             })()
+          )}
+          {paraLista.length > (fixedCategory ? visible.length : SECTION_PREVIEW) && (
+            <Suspense fallback={null}>
+              <Resumen landing={landing} hoy={paraLista} events={events} today={today} desde={desde} parte="lista" />
+            </Suspense>
           )}
           </div>
           </PhotoScope>

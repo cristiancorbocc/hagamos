@@ -1,6 +1,7 @@
 // Lógica de la página Agenda: carga validada de content/events.json (fuentes abiertas) y
 // content/curated-events.json (agenda investigada y verificada), y filtros por momento.
 
+import { costoDe } from './costo';
 import { completarTitulo, sinGritos } from './titulos';
 import { SITE_URL } from '../config/site';
 import { addDays, armarAgenda, decodeEntities, diaPermitido, fromIso, inWindow, occursBetween, todayInBuenosAires, type AgendaEvent } from './importer';
@@ -299,7 +300,7 @@ export const agendaPath = (id: string) => `/agenda/${encodeURIComponent(id)}`;
  */
 export function eventWhatsappText(e: AgendaEvent, today?: string): string {
   const where = [e.venue ? e.venue.split(' · ')[0] : '', e.barrio].filter(Boolean).join(', ');
-  const price = e.free === true ? 'GRATIS' : e.ticketUrl ? 'Con entrada (el precio está en la página de entradas)' : 'Confirmalo en la fuente';
+  const price = e.free === true ? 'GRATIS' : costoDe(e) === 'gorra' ? 'A la gorra' : e.ticketUrl ? 'Con entrada (el precio está en la página de entradas)' : e.pago ? 'Con entrada' : 'Confirmalo en la fuente';
   return [
     `Che, ¿hagamos esto? ${displayTitle(e.title)} · ${formatDates(e, today)}${e.venue ? ` · ${e.venue}` : ''}`,
     ...(where ? [`📍 ${where}`] : []),

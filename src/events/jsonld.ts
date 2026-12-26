@@ -58,6 +58,20 @@ export interface JsonLdSource {
 }
 
 /** Normaliza un nodo Event. Requiere nombre, fecha de inicio válida y lugar en CABA o sin localidad. */
+/**
+ * Último día del plan. Una función que empieza a la noche y termina a la madrugada siguiente (23:00 a 2:00) es de un solo
+ * día: con el fin tal cual, la ficha decía "del 26 al 27" y perdía la hora (dueño, 26/12/2026).
+ */
+export function finDeFuncion(startDate: unknown, endDate: unknown): string | null {
+  const start = localDate(startDate);
+  const end = localDate(endDate) ?? start;
+  if (!start || !end || end <= start) return end;
+  const horas = (new Date(str(endDate)).getTime() - new Date(str(startDate)).getTime()) / 3_600_000;
+  const conHora = /T\d{2}:\d{2}/.test(str(startDate)) && /T\d{2}:\d{2}/.test(str(endDate));
+  const desde = Number(/T(\d{2})/.exec(str(startDate))?.[1]);
+  return conHora && horas > 0 && horas <= 14 && (desde >= 15 || /[zZ]$/.test(str(startDate))) ? start : end;
+}
+
 export function normalizeJsonLdEvent(
   node: Json,
   source: JsonLdSource,
@@ -67,7 +81,7 @@ export function normalizeJsonLdEvent(
   const start = localDate(node.startDate);
   if (!title) return { rejected: 'sin nombre' };
   if (!start) return { rejected: 'sin fecha de inicio' };
-  const end = localDate(node.endDate) ?? start;
+  const end = finDeFuncion(node.startDate, node.endDate) ?? start;
   if (end < start) return { rejected: 'fin anterior al inicio' };
 
   const location = (asArray(node.location)[0] ?? {}) as Json;

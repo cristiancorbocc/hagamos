@@ -18,7 +18,7 @@ import { findJsonLdEvents, hashId, localDate } from './jsonld.ts';
 
 type Json = Record<string, unknown>;
 
-export const SALAS_LICENSE = 'Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite';
+export const SALAS_LICENSE = 'Datos de hecho (qué, cuándo, dónde) que la sala publica';
 /** Tope de eventos por sala y por corrida: nunca una lluvia de fichas de una sola fuente. */
 export const TOPE_POR_SALA = 80;
 

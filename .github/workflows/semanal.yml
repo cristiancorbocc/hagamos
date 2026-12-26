@@ -20,7 +20,7 @@ concurrency:
 jobs:
   resumen:
     runs-on: ubuntu-latest
-    timeout-minutes: 12 # armar el resumen ya tarda ~5 min: con 5 se cortaba justo después del push (orquestador, 21/12/2026)
+    timeout-minutes: 15 # armar el resumen ya tarda ~5 min: con 5 se cortaba justo después del push (orquestador, 21/12/2026)
     steps:
       # Sin el token en .git/config (auditoría SEG-02): lo recibe solo el paso que guarda.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -73,6 +73,11 @@ jobs:
             --mail-from 'chehagamos@gmail.com' --mail-rcpt 'chehagamos@gmail.com' \
             --upload-file tmp-semanal.eml
           echo "Resumen mandado a chehagamos@gmail.com."
+      - name: Examen de exactitud de 30 fichas (si falla, el resto sigue)
+        if: steps.ya.outputs.salio != 'true'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: node scripts/examen-fichas.mjs
       - name: Guardar el resumen
         if: steps.ya.outputs.salio != 'true'
         env:
@@ -84,6 +89,7 @@ jobs:
           # Lo demás que reescribe semanal.mjs (ciclo semanal, learnings-log y la regla que se queda): sin esto el pull --rebase
           # de git-token.mjs frenaba con "unstaged changes" y el resumen no se guardaba (orquestador, 14/12/2026).
           git add -u
+          [ -f content/producto/examen.md ] && git add content/producto/examen.md content/producto/examen.json
           [ -f content/social/formatos-pedido-id.md ] && git add content/social/formatos-pedido-id.md
           git diff --cached --quiet && exit 0
           git commit -m "Resumen semanal $(date -u +%F) [skip ci]"

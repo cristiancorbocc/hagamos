@@ -22,6 +22,14 @@ export function medirDuracion(file) {
   }
 }
 
+/** @param {string} ruta @returns {{ sha256: string } | null} */
+const valeLeido = (ruta) => {
+  try {
+    return JSON.parse(readFileSync(ruta, 'utf8'));
+  } catch {
+    return null;
+  }
+};
 const esDelDueno = (/** @type {any} */ post) => Boolean(post?.piezaDelDueno?.aprobada);
 
 /**
@@ -47,7 +55,9 @@ export function problemasDeVideo(stem, post, { root = 'public', medir = medirDur
   }
   const video = `${root}/redes/v/${stem}.mp4`;
   const selloRuta = `${root}/redes/v/${stem}.calidad.json`;
-  if (!existsSync(video)) return [`falta el video ${video}`];
+  // Guardado en el Release (almacen-videos.mjs): alcanza con su vale; la huella se compara igual.
+  const vale = existsSync(video) ? null : valeLeido(`${video}.nube.json`);
+  if (!existsSync(video) && !vale) return [`falta el video ${video}`];
   if (!existsSync(selloRuta)) return [`falta el sello ${selloRuta}`];
   /** @type {any} */
   let sello;
@@ -58,9 +68,9 @@ export function problemasDeVideo(stem, post, { root = 'public', medir = medirDur
   }
   if (!sello.hechoAfuera) return ['el sello no es del video aprobado por el dueño (lo armó el robot)'];
   if (sello.sha256) {
-    return sha256(video) === sello.sha256 ? [] : ['el video no es el aprobado (cambió el archivo después de aprobarlo)'];
+    return (vale ? vale.sha256 : sha256(video)) === sello.sha256 ? [] : ['el video no es el aprobado (cambió el archivo después de aprobarlo)'];
   }
-  if (medir) {
+  if (medir && !vale) {
     const real = medir(video)?.seconds;
     if (typeof real === 'number' && Math.abs(real - sello.seconds) > 0.3) {
       return [`el video dura ${real} s y el aprobado ${sello.seconds} s: no es el mismo`];

@@ -118,7 +118,7 @@ export function planDePoda({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRAC
     const vDir = `${root}/public/redes/v`;
     if (existsSync(vDir)) {
       for (const g of readdirSync(vDir)) {
-        if (g.startsWith(`${stem}.`) && BINARIOS.has(extname(g).toLowerCase())) propios.push(`${vDir}/${g}`);
+        if (g.startsWith(`${stem}.`) && (BINARIOS.has(extname(g).toLowerCase()) || g.endsWith('.mp4.nube.json'))) propios.push(`${vDir}/${g}`);
       }
     }
     // El largo horizontal (formato 15, 14/12/2026) vive en content/youtube/ porque pesa más que el tope de Cloudflare:

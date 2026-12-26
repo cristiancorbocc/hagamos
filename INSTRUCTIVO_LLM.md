@@ -68,6 +68,10 @@ medición: GA4 + píxel de Meta (sin datos personales) → reportes diarios/sema
 | Tareas de Windows (solo esta compu) | `scripts/respaldo/respaldo-drive.ps1` | Respaldo diario al Google Drive del proyecto (23:00), sin `.git`; `sin-github.mjs` guarda lo que falta subir y `paquete-provincias.mjs` rehace el ZIP para replicar |
 | Tareas de Windows (solo esta compu) | `scripts/agenda-pc/importar-agenda-pc.ps1` | Importación diaria de la agenda desde una conexión argentina (10:00): Teatrina bloquea los servidores de GitHub. En otra provincia, hace falta si alguna fuente clave bloquea a GitHub; se instala con `scripts/agenda-pc/instalar.ps1` |
 
+**Videos y exactitud (26/12/2026):** los videos de redes no se guardan en git: van a un Release y queda un vale con su huella
+(`scripts/social/almacen-videos.mjs`, `docs/MEDIOS_FUERA_DE_GIT.md`). Los lunes, `scripts/examen-fichas.mjs` compara 30 fichas al
+azar con su fuente: es la medida de si la agenda dice la verdad.
+
 **Lectura de páginas y métricas (19/12/2026):** los curadores leen las páginas con JavaScript con un navegador propio
 sin cabeza (Playwright, gratis) y Firecrawl queda solo para muros anti-robot. Instagram se lee únicamente por la API
 oficial de Meta, nunca con la sesión de la cuenta que publica. Meta no da seguidores ni impresiones por reel: el

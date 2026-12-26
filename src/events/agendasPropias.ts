@@ -12,7 +12,7 @@ import { findJsonLdEvents, hashId } from './jsonld.ts';
 
 type Json = Record<string, unknown>;
 
-export const AGENDAS_LICENSE = 'Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite';
+export const AGENDAS_LICENSE = 'Datos de hecho (qué, cuándo, dónde) con link a la fuente';
 export const HOY_MILONGA_URL = 'https://www.hoy-milonga.com/buenos-aires/es/milongas';
 export const ENTRADAS_BA_SITEMAP = 'https://entradasba.buenosaires.gob.ar/sitemap.xml';
 export const KONEX_URL = 'https://www.cckonex.org/agenda/';

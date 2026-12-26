@@ -3,21 +3,25 @@
 // Nunca textos, fotos ni precios. Su robots.txt deja leer /obras/ y /salas/ a robots que no son de entrenamiento
 // de IA (relevado el 12/12/2026); el importador igual lo vuelve a mirar antes de cada pedido (src/events/robots.ts).
 //
-// Qué lee, cinco pedidos por día:
+// Qué lee:
 // - /salas/todas: cada sala con su dirección, agrupada por barrio o localidad. Solo quedan las salas de un barrio
 //   de la Ciudad (src/events/zones.ts); el resto del país y el conurbano se descartan.
 // - /obras/todas (teatro), /obras/todas/musica, /obras/todas/cine y /obras/todas/otros: cada obra con su sala y su
 //   próxima función ("sáb, 19 dic"), sin año ni hora. El año se deduce (la próxima fecha que cae ese día de la semana).
+// - La ficha de cada obra (26/12/2026): trae en schema.org todas las funciones con su hora. Se leen hasta TOPE_OBRAS por
+//   día, primero las que tienen función antes, y se vuelven a leer cada RELECTURA_DIAS días.
 // El sitio está hecho con Next.js: la lista llega dentro de los datos de la página (self.__next_f.push), no como
 // HTML. El lector entiende los dos formatos.
 
 import { normalizeCategory, todayInBuenosAires, validateEvent, type AgendaEvent } from './importer.ts';
-import { hashId } from './jsonld.ts';
+import { findJsonLdEvents, hashId } from './jsonld.ts';
+import { horaLocal, type FichasLeidas } from './boleterias.ts';
+import { sinHora } from './horario.ts';
 import { zoneOfBarrio } from './zones.ts';
 
 export const TEATRINA_BASE = 'https://teatrina.com';
 export const TEATRINA_NAME = 'Teatrina';
-export const TEATRINA_LICENSE = 'Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite';
+export const TEATRINA_LICENSE = 'Datos de hecho (qué, cuándo, dónde) con link a la fuente';
 export const TEATRINA_SALAS = `${TEATRINA_BASE}/salas/todas`;
 /** Índices de obras por rubro. Fever (/obras/todas/fever) no: son experiencias de otra boletería. */
 export const TEATRINA_INDICES = [
@@ -210,8 +214,10 @@ export function importTeatrina(
   indices: Array<{ categoria: string; html: string }>,
   salasHtml: string,
   now: Date = new Date(),
-): { events: AgendaEvent[]; report: InformeLectura } {
+): { events: AgendaEvent[]; report: InformeLectura & { salaDe: Map<string, string> } } {
   const today = todayInBuenosAires(now);
+  /** Id del plan → sala en Teatrina: una obra puede estar en varias. */
+  const salaDe = new Map<string, string>();
   const salas = extraerSalas(salasHtml);
   const events = new Map<string, AgendaEvent>();
   const rejected: InformeLectura['rejected'] = [];
@@ -257,12 +263,121 @@ export function importTeatrina(
       };
       const errors = validateEvent(event);
       if (errors.length) rejected.push({ title: f.titulo, reason: errors.join(', ') });
-      else events.set(id, event);
+      else {
+        events.set(id, event);
+        salaDe.set(id, f.sala);
+      }
     }
   }
   if (total === 0) rejected.push({ title: '(índices de obras)', reason: 'cambió el formato de la página: no se encontró ninguna obra' });
   return {
     events: [...events.values()],
-    report: { totalInSource: total, accepted: events.size, rejected },
+    report: { totalInSource: total, accepted: events.size, rejected, salaDe },
   };
 }
+
+/** Fichas de obras por corrida y cada cuántos días se vuelve a leer una (dueño, 26/12/2026: faltaba la hora de todas). */
+export const TOPE_OBRAS = 150;
+export const RELECTURA_DIAS = 7;
+/** Más fechas que estas no entran en el texto de horarios cuando cada día tiene su hora. */
+const TOPE_FECHAS_SUELTAS = 8;
+
+const sumarDias = (iso: string, n: number) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+const DIAS_LARGOS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const DIAS_PLURAL = ['Domingos', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábados'];
+const MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const diaSemana = (iso: string) => new Date(`${iso}T12:00:00Z`).getUTCDay();
+const mayus = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const horas = (hs: readonly string[]) => `${hs.length === 1 ? hs[0] : `${hs.slice(0, -1).join(', ')} y ${hs[hs.length - 1]}`} h`;
+
+export interface FuncionesDeObra {
+  /** Día (AAAA-MM-DD) → horas de inicio, de la primera a la última. */
+  porDia: Map<string, string[]>;
+  /** La ficha dice que es gratis o a la gorra; si no lo dice, no se asume nada. */
+  gratis: boolean;
+  gorra: boolean;
+  /** Teatrina la carga como obra, pero es una milonga para ir a bailar (La Hereje, 26/12/2026). */
+  milonga: boolean;
+}
+
+/** Las funciones con hora de la ficha de una obra, solo las de esa sala y de hoy a 90 días. */
+export function funcionesDeObra(html: string, salaSlug: string, hoy: string): FuncionesDeObra {
+  const porDia = new Map<string, string[]>();
+  let gratis = false;
+  let gorra = false;
+  let milonga = false;
+  for (const nodo of findJsonLdEvents(html)) {
+    const lugar = nodo.location as { url?: unknown } | undefined;
+    if (typeof lugar?.url !== 'string' || !lugar.url.endsWith(`/salas/${salaSlug}`)) continue;
+    if (/Cancelled|Postponed/.test(String(nodo.eventStatus ?? ''))) continue;
+    const hora = horaLocal(nodo.startDate);
+    const dia = String(nodo.startDate ?? '').slice(0, 10);
+    if (!hora || !/^\d{4}-\d{2}-\d{2}$/.test(dia) || dia < hoy || dia > sumarDias(hoy, 90)) continue;
+    porDia.set(dia, [...new Set([...(porDia.get(dia) ?? []), hora])].sort());
+    if (nodo.isAccessibleForFree === true) gratis = true;
+    if (/\ba la gorra\b/i.test(String(nodo.description ?? ''))) gorra = true;
+    if (String(nodo['@type']) === 'DanceEvent' && /\bes una milonga\b/i.test(String(nodo.description ?? ''))) milonga = true;
+  }
+  return { porDia, gratis, gorra, milonga };
+}
+
+/**
+ * El horario en palabras, para que se lea y para que timeOn encuentre la hora de cada día: una sola función
+ * ("sáb 26/12, 21:00 h"), la misma hora todas las semanas ("Viernes, 21:00 h. Sábados, 20:00 y 22:00 h") o, si cambia,
+ * fecha por fecha. Devuelve también los días que quedan dichos: nunca se muestra uno sin su hora.
+ */
+export function horarioDeFunciones(porDia: ReadonlyMap<string, string[]>): { dias: string[]; schedule: string } | null {
+  let dias = [...porDia.keys()].sort();
+  if (dias.length === 0) return null;
+  // La trasnoche (00:30) lleva la fecha exacta: con el día de la semana se leería como la noche siguiente.
+  if (dias.length > 1 && dias.some((d) => porDia.get(d)!.some((h) => h < '05:00'))) dias = dias.slice(0, 1);
+  if (dias.length === 1) return { dias, schedule: `${DIA_CORTO[diaSemana(dias[0]!)]} ${ddmm(dias[0]!)}, ${horas(porDia.get(dias[0]!)!)}.` };
+  const porSemana = new Map<number, Set<string>>();
+  for (const d of dias) porSemana.set(diaSemana(d), (porSemana.get(diaSemana(d)) ?? new Set()).add(horas(porDia.get(d)!)));
+  if ([...porSemana.values()].every((v) => v.size === 1)) {
+    const orden = [...porSemana.keys()].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
+    return { dias, schedule: `${orden.map((n) => `${DIAS_PLURAL[n]}, ${[...porSemana.get(n)!][0]}`).join('. ')}.` };
+  }
+  dias = dias.slice(0, TOPE_FECHAS_SUELTAS);
+  return { dias, schedule: `${dias.map((d) => mayus(`${DIAS_LARGOS[diaSemana(d)]} ${Number(d.slice(8))} de ${MESES_LARGOS[Number(d.slice(5, 7)) - 1]}, ${horas(porDia.get(d)!)}`)).join('. ')}.` };
+}
+
+/** El plan con sus funciones y su hora; el mismo si la ficha no las trae. */
+export function conFunciones(e: AgendaEvent, f: FuncionesDeObra): AgendaEvent {
+  const h = horarioDeFunciones(f.porDia);
+  if (!h) return e;
+  const event: AgendaEvent = {
+    ...e,
+    start: h.dias[0]!,
+    end: h.dias[h.dias.length - 1]!,
+    schedule: `${h.schedule} Confirmá en Teatrina.`,
+    ...(h.dias.length > 1 ? { days: h.dias } : {}),
+    ...(f.milonga ? { category: 'Música' } : {}),
+    ...(f.gratis ? { free: true } : {}),
+    ...(f.gorra && !f.gratis ? { gorra: true } : {}),
+  };
+  return validateEvent(event).length === 0 ? event : e;
+}
+
+/**
+ * Lo que ya se sabía de una obra sirve hoy si tiene hora, se leyó hace poco y su próxima función es la que dice el índice.
+ * Así no se vuelve a pedir la ficha todos los días.
+ */
+export function reusarFunciones(e: AgendaEvent, guardado: AgendaEvent | undefined, leidas: FichasLeidas, hoy: string): AgendaEvent | null {
+  if (!guardado || sinHora(guardado)) return null;
+  if ((leidas[e.sourceUrl]?.leida ?? '') <= sumarDias(hoy, -RELECTURA_DIAS)) return null;
+  const dias = (guardado.days ?? [guardado.start]).filter((d) => d >= hoy);
+  if (dias[0] !== e.start) return null;
+  const resto = { ...guardado };
+  delete resto.days;
+  return { ...resto, title: e.title, venue: e.venue, address: e.address, start: dias[0], end: dias[dias.length - 1]!, ...(dias.length > 1 ? { days: dias } : {}), fetchedAt: hoy };
+}
+
+/** Qué fichas pedir hoy: lo que no se pudo reusar, primero lo que tiene función antes. Una sin hora publicada espera 3 días. */
+export function obrasAPedir(events: readonly AgendaEvent[], leidas: FichasLeidas, hoy: string, tope = TOPE_OBRAS): AgendaEvent[] {
+  return events
+    .filter((e) => leidas[e.sourceUrl]?.resultado !== SIN_HORA_PUBLICADA || leidas[e.sourceUrl]!.leida <= sumarDias(hoy, -3))
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .slice(0, tope);
+}
+export const SIN_HORA_PUBLICADA = 'sin hora publicada';

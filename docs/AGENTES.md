@@ -28,6 +28,7 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 | Día 5 de cada mes, 17:00 | **Auditoría de UX/UI** (dueño, 23/12/2026) | Nube (Opus) | Recorrido a fondo del sitio publicado con `docs/AUDITORIA_UX_MENSUAL.md`; no toca código: reparte los hallazgos entre el guardián de UX y el dueño | `docs/AUDITORIA_UX_<fecha>.md` |
 | Día 1 de cada mes | Auditoría de coherencia | Orquestador (corrida de las 11:30) | Compara agentes, skills y comandos contra `docs/PRINCIPIOS.md` (sección Derogado), `DECISIONS.md` y `ESTADO.md`; corrige reglas viejas | Parte del orquestador |
 | Lunes | Resumen semanal | GitHub Actions (`semanal.yml`) | Junta visitas, redes, comer y beber (desde el 09/12) y lo de cada agente | `content/semanal/` + email; lee `context/ciclo-semanal.md` (2 pruebas por semana con hipótesis, métrica y cierre) y marca las vencidas sin resultado; arriba de todo, el tablero de 5 números (`context/tablero.md`, `scripts/lib/tablero.mjs`) al que se ata cada prueba |
+| Lunes | Examen de exactitud (26/12/2026) | GitHub Actions (`semanal.yml`) y orquestador (11:30) | 30 fichas al azar contra su fuente; el orquestador completa las «a mano», corrige y, si una fuente repite un error, arregla el lector. Meta: 90 % bien | `content/producto/examen.md` y `examen.json` |
 
 Cada agente publica solo si `npm run check` da verde. Si no, descarta sus cambios y lo anota.
 

@@ -1,6 +1,16 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
 
+## Auditoría de producto, primera tanda (26/12/2026; dueño: «Dale, arrancá / Corrijo datos, completo listas, sumo el examen semanal y freno videos nuevos en el repo»)
+
+- **Teatrina:** la hora de cada función se lee de la ficha de cada obra (JSON-LD de su sala); se relee a los 7 días o si cambia la próxima función, tope 150 por corrida.
+- **Madrugada:** una función que empieza desde las 15 y termina al otro día (hasta 14 h después) es de un solo día.
+- **Repetidos:** dos fuentes distintas con la misma sala, el mismo día y hora y una palabra propia en común son el mismo plan; a igual cierre gana la curada.
+- **Costo:** cuatro carteles sin montos: Gratis, A la gorra, Con entrada, Sin confirmar (`src/events/costo.ts`).
+- **Listas:** las páginas de fechas, zonas, gratis y categorías traen todos sus planes en texto plegado (`ListaCompleta`), no solo 4 por categoría.
+- **Examen de exactitud:** los lunes, 30 fichas al azar contra su fuente (`scripts/examen-fichas.mjs`). Meta: 90 % bien.
+- **Videos:** los nuevos van al Release `videos-redes`; detalle en `docs/MEDIOS_FUERA_DE_GIT.md`. La historia vieja de git no se tocó.
+
 ## Mejora diaria (26/12/2026)
 
 - `npm run check` en verde al arrancar. Sin propuestas aprobadas pendientes.

@@ -4,7 +4,8 @@ import { PageHeading } from '../components/PageHeading';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { DataTable } from '../components/DataTable';
 import { IdeasTabs } from '../components/IdeasTabs';
-import { EN_CASA_FAQ, EN_CASA_PATH, PUBLICOS_CASA, enCasaPath, gruposEnCasa, ideasEnCasa, type PublicoCasa } from '../ideas/enCasa';
+import { NotFoundPage } from './NotFoundPage';
+import { EN_CASA_FAQ, EN_CASA_PATH, PUBLICOS_CASA, enCasaPath, gruposEnCasa, ideasEnCasa, publicoCasaFromSlug, type PublicoCasa } from '../ideas/enCasa';
 import { EQUIPOS_FAQ, EQUIPOS_PATH, FORMATOS, IDEAS_EQUIPOS, OBJETIVOS, OBJETIVOS_ORDEN, TAMANIOS, type IdeaEquipo, type Tamanio } from '../ideas/equipos';
 import { PLACES, placePath, type Place } from '../places/places';
 import { placeImage } from '../places/paths';
@@ -35,6 +36,12 @@ function Faq({ items, id }: { items: ReadonlyArray<{ question: string; answer: s
 }
 
 /** /ideas/en-casa y /ideas/en-casa/<público> (dueño, 07/12/2026). */
+/** /ideas/en-casa y /ideas/en-casa/<público>. Los textos de cada público se bajan recién acá, no en la portada (26/12/2026). */
+export function EnCasaRuta({ slug }: { slug?: string }) {
+  const publico = slug ? publicoCasaFromSlug(slug) : undefined;
+  return publico === null ? <NotFoundPage /> : <EnCasaPage publico={publico} />;
+}
+
 export function EnCasaPage({ publico }: { publico?: PublicoCasa }) {
   const { catalog } = useAppState();
   const ideas = ideasEnCasa(catalog, publico?.audience);

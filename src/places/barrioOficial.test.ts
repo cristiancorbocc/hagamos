@@ -11,6 +11,7 @@ const REVISADOS = new Set([
   'josephinas-cafe', 'presidente-bar', 'a-racing-palermo', 'paseo-de-la-historieta', 'teatro-nacional-cervantes',
   'la-ventana', 'la-casa-de-d10s', 'barrio-coreano',
   're-saltar', // Av. Independencia 4141 (USIG, 24/12/2026): cae en la avenida límite; la ficha y los medios dicen Boedo
+  'skatepark-villa-devoto', // Beiró y San Nicolás (26/12/2026): esquina límite; la Ciudad la da en Villa Devoto
   'angelin', 'uga-coffee-house', 'museo-jacobo-urso-san-lorenzo', // la dirección es del barrio de la ficha; el punto cae en la calle límite
 ]);
 const corto = (s: string) => normal(s).replace('villageneralmitre', 'villagralmitre').replace(/^lapaternal$/, 'paternal');
