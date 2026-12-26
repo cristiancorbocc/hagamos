@@ -315,6 +315,370 @@
    "host": "palaciolibertad.gob.ar",
    "ruta": "/agenda/",
    "c": 1
+  },
+  {
+   "at": "2026-12-26T14:49:27.601Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/musica",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:49:34.117Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/teatro",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:49:40.893Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/familia",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:49:47.671Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/especiales",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:49:51.618Z",
+   "quien": "curador",
+   "host": "allaccess.com.ar",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:50:01.498Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:50:27.769Z",
+   "quien": "curador",
+   "host": "passline.com",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:50:34.007Z",
+   "quien": "curador",
+   "host": "entradauno.com",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:50:58.610Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/virus",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:51:04.588Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/zoe-gotusso",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:51:10.577Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/cesar-banana-pueyrredon/teatro-opera",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:51:16.415Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/agus-bernasconi/teatro-opera",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:51:21.894Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/abel-pintos",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:51:28.604Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/dalia-gutmann",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:51:34.610Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/west-side-story/sala-recoleta",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:51:40.919Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/ezequiel-campa",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:51:46.486Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/gauchos-del-mar",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:51:53.190Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/festival-isoca/club-s-d-villa-del-parque",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:52:09.064Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/gauchos-del-mar/teatro-coliseo",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:52:15.581Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/dalia-gutmann/auditorio-de-belgrano",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:52:21.954Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/ezequiel-campa/teatro-opera",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:52:27.969Z",
+   "quien": "curador",
+   "host": "ticketek.com.ar",
+   "ruta": "/dracula-ii-resurreccion/teatro-opera",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:53:14.520Z",
+   "quien": "curador",
+   "host": "metropolitansura.com.ar",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:53:22.111Z",
+   "quien": "curador",
+   "host": "paseolaplaza.com.ar",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:53:37.762Z",
+   "quien": "curador",
+   "host": "paseolaplaza.com.ar",
+   "ruta": "/agenda",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:53:49.834Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/search/26-12-2026/26-12-2026/-/-/29/-/-",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:54:00.673Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/search/29-12-2026/29-12-2026/-/-/-/-/-",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:54:17.756Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/33573",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:55:25.612Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/35302",
+   "c": 0
+  },
+  {
+   "at": "2026-12-26T14:55:39.386Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/36050",
+   "c": 0
+  },
+  {
+   "at": "2026-12-26T14:55:53.953Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/3370",
+   "c": 0
+  },
+  {
+   "at": "2026-12-26T14:56:07.237Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/35122",
+   "c": 0
+  },
+  {
+   "at": "2026-12-26T14:56:24.669Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/32282",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:56:38.540Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/36126",
+   "c": 0
+  },
+  {
+   "at": "2026-12-26T14:57:30.472Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/32282",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:57:51.172Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/34433",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:58:14.923Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/30902",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:58:36.411Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/35870",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T14:58:52.755Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/35043",
+   "c": 0
+  },
+  {
+   "at": "2026-12-26T14:59:07.841Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/31547",
+   "c": 0
+  },
+  {
+   "at": "2026-12-26T14:59:23.751Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/34303",
+   "c": 0
+  },
+  {
+   "at": "2026-12-26T14:59:41.559Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/35416",
+   "c": 0
+  },
+  {
+   "at": "2026-12-26T15:00:03.235Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/35240",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T15:00:21.212Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/20672",
+   "c": 0
+  },
+  {
+   "at": "2026-12-26T15:00:31.114Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/33573",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T15:00:47.019Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/33573",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T15:01:05.899Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/32282",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T15:01:18.316Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/34433",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T15:01:31.019Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/30902",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T15:01:42.195Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/35870",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T15:01:53.535Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/35240",
+   "c": 1
+  },
+  {
+   "at": "2026-12-26T15:02:05.125Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/33573",
+   "c": 1
   }
  ]
 }
