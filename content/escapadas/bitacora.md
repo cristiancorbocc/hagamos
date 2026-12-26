@@ -300,3 +300,59 @@ Re-verificadas (en auto): San Antonio de Areco (Canal 26, 18/06/2026: Puente Vie
 
 ### En avión
 Posadas (la más vieja): no pude confirmar el vuelo directo (la página de Aerolíneas dio 404) y Wikipedia no menciona el espectáculo de luz y sonido; sin cambios, verified sigue 11/12. Hay que reponer una fuente oficial (turismo de Misiones o Parque Provincial) y de vuelos. Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino, Del Carril (Saladillo), Vagues.
+
+## 2026-12-26 (segunda corrida, despacho del orquestador)
+
+Foto de Gouin: NO, queda la ilustrativa. La foto existe (`Estación de Gouin, convertida en restaurante.jpg`, Mauricio Genta, CC BY-SA 2.0), pero upload.wikimedia.org y la API dieron 429 desde la nube (con `retry-after: 600` respetado, siguió igual) y Flickr da 403. Bajarla desde otra red o más adelante, con `node scripts/place-photos.mjs scripts/escapadas-photos.json public/escapadas src/escapadas/photos.ts ESCAPADA_PHOTOS --solo=gouin` (antes sumar `{"id":"gouin","file":"..."}` al JSON).
+
+No se publicó ninguna nueva: quedan DOS verificadas y redactadas, frenadas solo por la foto. La prueba exige 80 % de escapadas con foto propia y hoy estamos en 40 de 50, justo en el límite: cada escapada nueva necesita su foto. Para publicarlas: pegar el bloque de abajo al final de `ESCAPADAS`, sumar las dos fotos y subir `ESCAPADAS_COUNT` (src/places/count.ts) de 72 a 74.
+Fotos candidatas en Commons (mirarlas antes): `Salto(BA) Balneario 001.jpg` o `002.jpg`; `Estación Suipacha.jpg` o `242 Iglesia de Suipacha.jpg`.
+OSRM: Suipacha 136 km, 109 min (`dia`); Salto 214 km, 150 min (`finde`).
+
+```ts
+  {
+    slug: 'suipacha',
+    nombre: 'Suipacha y la Ruta del Queso',
+    partido: 'Suipacha',
+    lead: 'Suipacha, a 136 km y menos de dos horas en auto, es el plan de día para quienes van por los quesos: la Ruta del Queso, sobre la ruta nacional 5, suma queserías con degustación, quesos de vaca y de cabra y una finca de frutos rojos.',
+    km: 136,
+    minutos: 109,
+    duracion: ['dia'],
+    chicos: true,
+    actividades: [
+      { titulo: 'Quesos de cabra', texto: 'Cabaña Piedras Blancas trabaja quesos finos de cabra, con degustación y la posibilidad de ver cómo se hacen.' },
+      { titulo: 'Del tambo a la mesa', texto: 'Fermier elabora quesos de leche de vaca de tradición francesa, con visita y degustación sobre la ruta 5.' },
+      { titulo: 'Frutos rojos', texto: 'Il Mirtilo es una finca de arándanos, frambuesas y zarzamoras, con dulces y maridajes con quesos de la zona.' },
+    ],
+    comer: 'Picada de quesos de la zona y, en la finca, mermeladas y chutneys de frutos rojos.',
+    llegar: 'En auto por el Acceso Oeste y la ruta nacional 5: el circuito se reparte entre los kilómetros 114 y 131 aproximadamente. Está pensado para recorrer en auto.',
+    tips: ['Reservá cada visita antes de salir: las fuentes no publican días ni horarios.', 'Elegí a una persona que maneje, porque las paradas están separadas entre sí.'],
+    coords: [-34.77333, -59.69038],
+    fuentes: ['https://www.canal26.com/turismo/2026/05/15/a-126-km-de-caba-la-ruta-del-queso-en-suipacha-con-3-paradas-para-un-domingo-gourmet/', 'https://www.iprofesional.com/turismo/450757-pocos-lo-saben-este-pueblo-bonaerense-es-la-capital-del-queso-artesanal-y-es-ideal-para-turismo'],
+    verified: '2026-12-26',
+  },
+  {
+    slug: 'salto',
+    nombre: 'Salto',
+    partido: 'Salto',
+    lead: 'Salto, a 214 km y unas dos horas y media en auto, es una ciudad del norte bonaerense con río, la cascada que le da nombre y un complejo municipal en la orilla con piletas y parrillas. Para un finde de agua, sombra y picnic.',
+    km: 214,
+    minutos: 150,
+    duracion: ['finde'],
+    chicos: true,
+    actividades: [
+      { titulo: 'El balneario del río', texto: 'El Complejo Turístico Municipal, a orillas del río Salto, tiene piletas naturales, parrillas, sombrillas y sanitarios.' },
+      { titulo: 'La cascada', texto: 'El salto de agua que dio nombre a la ciudad, entre rocas y vegetación, es la foto obligada.' },
+      { titulo: 'En el agua', texto: 'El río se presta para kayak, remo y pesca.' },
+      { titulo: 'El Molino Quemado', texto: 'Las ruinas de un molino construido en 1856, a pocos kilómetros del centro.' },
+    ],
+    comer: 'Llevá comida para la parrilla del complejo o para un picnic bajo los árboles.',
+    llegar: 'En auto por el Acceso Oeste y la ruta nacional 7 hasta el kilómetro 94, y después la ruta provincial 31. En micro desde Retiro se calculan entre tres y tres horas y media; no hay tren directo.',
+    tips: ['Antes de ir, confirmá con el municipio que el complejo y el baño estén habilitados.', 'Llevá repelente y protector solar.'],
+    coords: [-34.29178, -60.25449],
+    fuentes: ['https://www.canal26.com/turismo/2025/12/23/vacaciones-2026-una-joya-turistica-accesible-y-con-un-paisaje-unico-para-disfrutar-del-verano-cerca-de-casa/', 'https://www.canal26.com/turismo/2026/02/26/el-pueblito-a-2-horas-de-caba-que-le-debe-su-nombre-a-una-cascada-ideal-para-disfrutar-la-jubilacion-y-conectar-con-la-naturaleza/'],
+    verified: '2026-12-26',
+  },
+```
+
+Check del 26/12: en rojo solo por ortografía de la agenda (country, financista, surf, uranistas en /agenda/cur-con-la-nuestra..., cur-gauchos-del-mar..., cur-saraos-uranistas...); 2824 tests verdes. Se arregla sumando esas palabras a .cspell (no es de Escapadas, no lo toqué).
