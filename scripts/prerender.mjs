@@ -145,9 +145,8 @@ writeFileSync(join(dist, '.well-known', 'security.txt'), server.securityTxt());
 const markdown = server.markdownFiles(server.AVAILABLE_MISSIONS);
 for (const [path, text] of Object.entries(markdown)) writeFileSync(join(dist, path), text);
 
-// Calendario para suscribirse: planes gratis del próximo finde (.ics).
-const [feedPath, feed] = server.weekendFeedFile();
-writeFileSync(join(dist, feedPath.slice(1)), feed);
+// Calendarios para suscribirse del próximo finde: gratis, elegidos, chicos y música (.ics).
+for (const [path, feed] of Object.entries(server.weekendFeedFiles())) writeFileSync(join(dist, path.slice(1)), feed);
 
 // Datos abiertos para agentes e IA (/api/*.json).
 const openData = server.openDataFiles(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS, today);

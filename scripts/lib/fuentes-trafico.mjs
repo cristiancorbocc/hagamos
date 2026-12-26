@@ -44,6 +44,37 @@ export function fuenteDe(source = '') {
   return 'otros';
 }
 
+/** Filtro de GA4 (`sessionSource`) para quedarse con las visitas que llegan desde una IA: la misma lista que `fuenteDe`. */
+export const IA_SOURCES = `(?i).*${IAS.source}.*`;
+/** Las páginas que responden "qué hacer" por fecha: la hipótesis de la auditoría del 26/12/2026 es que las IAs las prefieren. */
+const DE_FECHA = /^\/agenda\/(hoy|este-finde|navidad|nochebuena|fin-de-ano|ano-nuevo|[a-z]+-\d{4}|[a-z0-9-]*(finde|feriado|reyes|carnaval|san-valentin)[a-z0-9-]*)$/;
+
+/**
+ * ChatGPT y las otras IAs como canal propio (auditoría 26/12/2026, propuesta 7): a qué página mandan y qué hace esa gente.
+ * `paginas`: filas `landingPage`, `sessions`, `engagedSessions`; `acciones`: filas `eventName`, `totalUsers`.
+ */
+export function resumirIas(paginas = [], acciones = [], top = 10) {
+  const porPagina = new Map();
+  for (const r of paginas) {
+    const p = String(r.landingPage || '').split('?')[0].replace(/(.)\/$/, '$1');
+    if (!p.startsWith('/')) continue; // "(not set)": GA4 no supo la página de entrada
+    const a = porPagina.get(p) ?? { pagina: p, sesiones: 0, conInteraccion: 0 };
+    a.sesiones += Number(r.sessions) || 0;
+    a.conInteraccion += Number(r.engagedSessions) || 0;
+    porPagina.set(p, a);
+  }
+  const todas = [...porPagina.values()].sort((a, b) => b.sesiones - a.sesiones || a.pagina.localeCompare(b.pagina));
+  const sesiones = todas.reduce((s, x) => s + x.sesiones, 0);
+  const deFecha = todas.filter((x) => DE_FECHA.test(x.pagina)).reduce((s, x) => s + x.sesiones, 0);
+  const quien = (ev) => Number(acciones.find((r) => r.eventName === ev)?.totalUsers) || 0;
+  return {
+    sesiones,
+    deFechaPct: sesiones ? Math.round((deFecha / sesiones) * 100) : null,
+    paginas: todas.slice(0, top),
+    personas: { entradas: quien('ticket_click'), compartieron: quien('share'), guardaron: quien('save_plan'), calendario: quien('calendar_subscribe') },
+  };
+}
+
 /**
  * Suma filas de GA4 (`sessionSource`, `sessions`, `engagedSessions`, `userEngagementDuration`, `bounceRate`) por fuente.
  * Devuelve sesiones, sesiones con interacción, segundos promedio de interacción por sesión y % de rebote.

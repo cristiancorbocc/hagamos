@@ -1029,6 +1029,98 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (26/12/2026)"
+    },
+    {
+      "id": "M-2612-ias-canal",
+      "area": "seo",
+      "titulo": "ChatGPT y las IAs como canal propio",
+      "hipotesis": "Las IAs mandan gente sobre todo a páginas de fecha: si están completas y hay más meses, el canal sigue vivo cuando pasan las fiestas.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "content/analytics/latest.json → traffic.ias.last7 (sesiones, deFechaPct, paginas)"
+      },
+      "fuente": "GA4",
+      "linea_base": {
+        "valor": 128,
+        "nota": "19 al 25/12: 128 sesiones, con Navidad en el medio; entraron por navidad 25, hoy 22, nochebuena 11, diciembre 9, este finde 9"
+      },
+      "umbral": {
+        "texto": "50 sesiones o más por semana en las cuatro semanas del 04/01 al 31/01"
+      },
+      "inicio": "2026-12-26",
+      "lectura": "2027-02-01",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "Auditoría de producto 26/12/2026, segunda tanda"
+    },
+    {
+      "id": "M-2612-calendarios",
+      "area": "producto",
+      "titulo": "Calendarios de los 5 elegidos, chicos y música",
+      "hipotesis": "Un calendario que se actualiza solo hace volver a la gente sin cuentas ni mails.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "GA4: calendar_subscribe por item_id (gratis, finde, chicos, musica)"
+      },
+      "fuente": "GA4",
+      "linea_base": {
+        "valor": 0,
+        "nota": "Hasta el 26/12 solo existía el de planes gratis"
+      },
+      "umbral": {
+        "texto": "10 personas o más se suscriben en 30 días; si no, quedan solo los dos más usados"
+      },
+      "inicio": "2026-12-26",
+      "lectura": "2027-01-26",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "Auditoría de producto 26/12/2026, segunda tanda"
+    },
+    {
+      "id": "M-2612-meses-lejanos",
+      "area": "seo",
+      "titulo": "Páginas de febrero y marzo de 2027",
+      "hipotesis": "Con página propia desde ahora, Google y las IAs las conocen antes de que la gente busque.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "Search Console: /agenda/febrero-2027 y /agenda/marzo-2027 (impresiones y clics)"
+      },
+      "fuente": "GA4",
+      "linea_base": {
+        "valor": 0,
+        "nota": "No existían; al 26/12 la agenda tenía 91 planes que empiezan en febrero y 57 en marzo"
+      },
+      "umbral": {
+        "texto": "Las dos indexadas y con impresiones al 26/01"
+      },
+      "inicio": "2026-12-26",
+      "lectura": "2027-01-26",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "Auditoría de producto 26/12/2026, segunda tanda"
+    },
+    {
+      "id": "M-2612-salida-grupo",
+      "area": "producto",
+      "titulo": "¿La portada nueva hace que se arme más la salida?",
+      "hipotesis": "La promesa y el botón de arriba alcanzan para que más gente arme una salida; de eso depende hacer el link para que el grupo responda.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "GA4: generate_plans y explore con item_id=salida, label portada_promesa, 27/12 al 09/01"
+      },
+      "fuente": "GA4",
+      "linea_base": {
+        "valor": 1,
+        "nota": "Diciembre: 10 de 1.210 personas armaron un plan (1 %)"
+      },
+      "umbral": {
+        "texto": "2 % o más de las personas arma una salida: se construye el link del grupo; si no, primero se arregla la entrada"
+      },
+      "inicio": "2026-12-26",
+      "lectura": "2027-01-10",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "Auditoría de producto 26/12/2026, segunda tanda"
     }
   ]
 }

@@ -1,6 +1,6 @@
 // Una página por mes: “Qué hacer en diciembre 2026 en Buenos Aires” (lo que más muestran Google y las IA de la
 // competencia; prioridades SEO del 03/12/2026). Todo sale de la agenda verificada del día del build: nada inventado.
-import { displayTitle, occursBetween, sortByNext } from './agenda';
+import { displayTitle, occursBetween, sortByNext, vigente } from './agenda';
 import { CATEGORY_INFO } from './categories';
 import { addDays, type AgendaEvent, type Category } from './importer';
 
@@ -34,18 +34,26 @@ export function monthRange(ym: string, today: string): [string, string] {
 /** Meses con "Los elegidos" escritos (`meses` de content/agenda/elegidos.json): la portada los anuncia sin bajar el archivo. */
 export const MESES_CON_ELEGIDOS = ['2027-01'];
 
-/** Los meses con página: el actual y el siguiente. */
-export function monthsFor(today: string): string[] {
+/** Con menos planes que estos, un mes lejano todavía no tiene página: sería una lista flaca. */
+export const MINIMO_DEL_MES = 20;
+
+/**
+ * Los meses con página: el actual, el siguiente y los que ya tienen planes de sobra (26/12/2026: febrero tenía 91 y marzo
+ * 57 sin página propia, justo cuando la gente saca entradas). Van seguidos: el primero flaco corta la lista.
+ */
+export function monthsFor(today: string, events: readonly AgendaEvent[] = []): string[] {
+  const despues = (ym: string) => addDays(lastDay(ym), 1).slice(0, 7);
   const ym = today.slice(0, 7);
-  const next = addDays(lastDay(ym), 1).slice(0, 7);
-  return [ym, next];
+  const out = [ym, despues(ym)];
+  for (let m = despues(out[1]!); out.length < 4 && monthEvents(events, m, today).length >= MINIMO_DEL_MES; m = despues(m)) out.push(m);
+  return out;
 }
 
 /** Lo que pasa en el mes (desde hoy), más próximo primero. */
 export function monthEvents(events: readonly AgendaEvent[], ym: string, today: string): AgendaEvent[] {
   const [from, to] = monthRange(ym, today);
   return sortByNext(
-    events.filter((e) => occursBetween(e, from, to)),
+    events.filter((e) => vigente(e, today) && occursBetween(e, from, to)), // lo que todavía no tiene ficha no se enlaza
     from,
   );
 }

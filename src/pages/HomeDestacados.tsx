@@ -47,12 +47,12 @@ export function HomeDestacados({ today, lista }: { today: string; lista: readonl
       </div>
       <p className="destacados-sub">El más esperado, uno gratis y algo distinto.</p>
       <ol className="destacados-lista">
-        {lista.map((d) => {
+        {lista.map((d, i) => {
           const info = timeOn(d.event, today);
           const donde = [d.event.venue, d.event.barrio].filter(Boolean).join(', ');
           return (
             <li key={d.event.id} className={`destacado destacado--${d.tipo}`}>
-              <PlanThumb id={d.event.id} clave={d.event.category} own={eventPhoto(d.event, AGENDA_EVENTS)} />
+              <PlanThumb id={d.event.id} clave={d.event.category} own={eventPhoto(d.event, AGENDA_EVENTS)} primera={i === 0} />
               <span className="destacado-etiqueta">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                   <path d={ICONO[d.tipo]} />

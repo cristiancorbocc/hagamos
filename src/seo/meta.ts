@@ -910,7 +910,7 @@ function hoyPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
 
 /** Qué hacer en el mes actual y en el siguiente (/agenda/diciembre-2026), si hay actividades. */
 function monthPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
-  return monthsFor(today).flatMap<PageMeta>((ym) => {
+  return monthsFor(today, events).flatMap<PageMeta>((ym) => {
     const summary = monthSummary(events, ym, today);
     if (!summary) return [];
     const name = monthName(ym);

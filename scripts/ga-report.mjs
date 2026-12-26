@@ -9,7 +9,7 @@
 // Sin dependencias: firma el token con node:crypto.
 import { createSign } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { SOCIAL_SOURCES, agruparFuentes, redDeFuente } from './lib/fuentes-trafico.mjs';
+import { IA_SOURCES, SOCIAL_SOURCES, agruparFuentes, redDeFuente, resumirIas } from './lib/fuentes-trafico.mjs';
 import { LIMPIO, firmasSospechosas } from './lib/ga-limpio.mjs';
 import { metaConGa, metaDelMes, pacing } from './lib/goal.mjs';
 import { seguimientoGsc } from './lib/experimentos.mjs';
@@ -210,6 +210,19 @@ const fuentes = (startDate, endDate) =>
     .then(agruparFuentes)
     .catch((e) => (console.log(`::warning::Fuentes de tráfico no disponibles: ${e.message}`), null));
 const traffic = { last7: await fuentes('7daysAgo', 'yesterday'), prev7: await fuentes('14daysAgo', '8daysAgo') };
+
+// Las IAs como canal propio (26/12/2026): qué páginas eligen y qué hace esa gente, últimos 7 días contra los 7 previos.
+const soloIas = { filter: { fieldName: 'sessionSource', stringFilter: { matchType: 'FULL_REGEXP', value: IA_SOURCES } } };
+const ias = async (startDate, endDate) => {
+  const base = { dateRanges: [{ startDate, endDate }], dimensionFilter: soloIas, limit: 200 };
+  const [paginas, acciones] = await Promise.all([
+    report(token, { ...base, dimensions: [{ name: 'landingPage' }], metrics: [{ name: 'sessions' }, { name: 'engagedSessions' }] }),
+    report(token, { ...base, dimensions: [{ name: 'eventName' }], metrics: [{ name: 'totalUsers' }] }),
+  ]);
+  return resumirIas(paginas, acciones);
+};
+const sinIas = (e) => (console.log(`::warning::Detalle de las IAs no disponible: ${e.message}`), null);
+traffic.ias = { last7: await ias('7daysAgo', 'yesterday').catch(sinIas), prev7: await ias('14daysAgo', '8daysAgo').catch(sinIas) };
 
 // Search Console: con qué búsquedas aparecemos en Google, en qué posición y cuántos clics. Si la cuenta de servicio
 // todavía no tiene permiso en Search Console, se avisa y el resto del reporte sigue igual.

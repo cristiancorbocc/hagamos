@@ -100,7 +100,7 @@ lunes la rutina de redes escribe los «Ajustes de la semana» del brief de molde
 | Pipeline de redes (cola, validación, video, voz, música, publicación) | Barrios y textos: `BARRIO_INTROS` en `src/places/details.ts`, landings `/planes/<barrio>-…`, páginas EN, llms.txt |
 | Pipeline de fotos (`scripts/lib/media-safety.mjs`, Commons) | Centro del mapa, radio de Escapadas (≤4 h en auto desde la Ciudad), escapadas en avión |
 | Agentes, skills, orquestador, reportes, alarma | Feriados: `content/feriados-ar.json` es nacional; sumar los provinciales y municipales |
-| Analytics sin datos personales, auditoría de seguridad | Marca: nombre, dominio, mascota Albus, voz rioplatense, clima, contexto calendario (after office, finde XL) |
+| Analytics sin datos personales, auditoría de seguridad; calendarios del finde y páginas de mes que se crean solas | Marca: nombre, dominio, mascota Albus, voz rioplatense, clima, contexto calendario (after office, finde XL) |
 | | Constantes en `src/config/site.ts` (nombre, dominio, GA, píxel, mail, redes) y el dominio repetido en ~130 archivos (`grep -rl chehagamos.com`) |
 | | Juegos (`/juegos`): preguntas y personajes porteños |
 

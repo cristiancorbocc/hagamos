@@ -246,6 +246,11 @@ export function kpis(latest, antes = null) {
       filas.push([`↳ ${NOMBRE_FUENTE[f]}`, `${x.sessions} sesiones${flecha(d)} · ${x.secondsPerSession} s · rebote ${x.bouncePct ?? '—'} %`]);
       if (d != null && d <= -25 && (t.prev7[f].sessions ?? 0) >= 20) alertas.push(`${NOMBRE_FUENTE[f]} cayó ${Math.abs(d)} % contra la semana anterior.`);
     }
+    const ia = t.ias?.last7;
+    if (ia?.sesiones) {
+      filas.push(['↳ Las IAs mandan a', `${ia.paginas.slice(0, 5).map((p) => `${p.pagina} (${p.sesiones})`).join(' · ')} · ${ia.deFechaPct} % a páginas de fecha`]);
+      filas.push(['↳ Qué hace esa gente', `${ia.personas.entradas} fueron a entradas o a la fuente · ${ia.personas.compartieron} compartieron · ${ia.personas.guardaron} guardaron`]);
+    }
   } else alertas.push('Falta el tráfico por fuente (Google, Bing, IAs, redes): llega con el próximo reporte de GA4.');
   const horas = latest.generatedAt ? (Date.now() - Date.parse(latest.generatedAt)) / 3600e3 : null;
   if (horas != null && horas > 30) {

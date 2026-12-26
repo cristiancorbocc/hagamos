@@ -5956,7 +5956,7 @@
     "free": null,
     "pago": true,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-25",
+    "fetchedAt": "2026-12-26",
     "id": "cur-alejandro-sanz-movistar-arena-2027",
     "title": "Alejandro Sanz: ¿Y ahora qué+?",
     "description": "Sus grandes éxitos y las canciones del último disco, en la vuelta del español a Buenos Aires.",
@@ -5967,13 +5967,15 @@
     "lng": null,
     "category": "Música",
     "sourceName": "Movistar Arena",
-    "start": "2027-03-15",
+    "start": "2027-03-09",
     "end": "2027-03-16",
     "days": [
+      "2027-03-09",
+      "2027-03-10",
       "2027-03-15",
       "2027-03-16"
     ],
-    "schedule": "Lunes 15 y martes 16 de marzo de 2027, 21 h. Puertas a las 19 h.",
+    "schedule": "9, 10, 15 y 16 de marzo de 2027, 21 h. Puertas a las 19 h.",
     "sourceUrl": "https://www.movistararena.com.ar/show/309bfdd1-dd7d-4654-bbd0-5f7e6f509cd9"
   },
   {

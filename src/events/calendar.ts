@@ -130,30 +130,25 @@ export function icsFileName(e: AgendaEvent): string {
   return `${slug || 'plan'}.ics`;
 }
 
-/** Ruta pública del calendario para suscribirse (Google Calendar, iPhone, Outlook): planes gratis del finde. */
-export const WEEKEND_FEED_PATH = '/agenda/gratis-este-finde.ics';
-
 /**
- * Calendario de suscripción: las actividades gratis del próximo fin de semana, un evento de día completo por día en que
- * hay función. Cada uno lleva a su página en el sitio (y la fuente en la descripción). Se regenera con cada publicación
- * (la agenda se actualiza todos los días), así que quien se suscribe ve el finde nuevo sin hacer nada.
+ * Calendario de suscripción del próximo fin de semana (rutas y nombres en calendarios.ts): qué va cada día, a su hora si
+ * la fuente da una sola función y si no de día completo. Cada uno lleva a su página en el sitio (y la fuente en la
+ * descripción). Se regenera con cada publicación, así que quien se suscribe ve el finde nuevo sin hacer nada.
  */
-export function weekendFeed(events: readonly AgendaEvent[], days: readonly string[], siteUrl: string, now: Date = new Date()): string {
+export function weekendFeed(nombre: string, porDia: ReadonlyArray<readonly [string, readonly AgendaEvent[]]>, siteUrl: string, now: Date = new Date()): string {
   const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const lines = events
-    .filter((e) => e.free === true)
-    .flatMap((e) =>
-      days.flatMap((d) => {
+  const lines = porDia.flatMap(([d, events]) =>
+      events.flatMap((e) => {
         if (!occursBetween(e, d, d)) return [];
+        const timed = timeOn(e, d)?.kind === 'times' ? timedOn(e, d) : null;
         const location = [e.venue, e.address, 'Ciudad de Buenos Aires'].filter(Boolean).join(', ');
         const page = `${siteUrl}/agenda/${e.id}`;
         return [
           'BEGIN:VEVENT',
           `UID:${e.id}-${d}@chehagamos.com`,
           `DTSTAMP:${stamp}`,
-          `DTSTART;VALUE=DATE:${compact(d)}`,
-          `DTEND;VALUE=DATE:${compact(addDays(d, 1))}`,
-          fold(`SUMMARY:${icsEscape(`${displayTitle(e.title)} (gratis)`)}`),
+          ...(timed ? [`DTSTART:${timed[0]}`, `DTEND:${timed[1]}`] : [`DTSTART;VALUE=DATE:${compact(d)}`, `DTEND;VALUE=DATE:${compact(addDays(d, 1))}`]),
+          fold(`SUMMARY:${icsEscape(`${displayTitle(e.title)}${e.free === true ? ' (gratis)' : ''}`)}`),
           fold(`LOCATION:${icsEscape(location)}`),
           fold(`DESCRIPTION:${icsEscape(`${e.schedule}\nMás info: ${page}\nFuente: ${e.sourceUrl}`)}`),
           fold(`URL:${page}`),
@@ -164,10 +159,10 @@ export function weekendFeed(events: readonly AgendaEvent[], days: readonly strin
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    `PRODID:-//${SITE_NAME}//Gratis este finde//ES`,
+    `PRODID:-//${SITE_NAME}//Agenda del finde//ES`,
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    fold(`X-WR-CALNAME:${icsEscape(`Gratis este finde en Buenos Aires · ${SITE_NAME}`)}`),
+    fold(`X-WR-CALNAME:${icsEscape(`${nombre} · ${SITE_NAME}`)}`),
     'X-WR-TIMEZONE:America/Argentina/Buenos_Aires',
     'REFRESH-INTERVAL;VALUE=DURATION:PT12H',
     'X-PUBLISHED-TTL:PT12H',

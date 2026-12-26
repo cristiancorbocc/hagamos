@@ -53,7 +53,7 @@ dirección: siempre con `escribirDireccion`, nunca `history.replaceState` direct
 | `anuncio_visible` | El anuncio estuvo ≥ 50 % en pantalla 1 s seguido (video 2 s; grandes 30 %), estándar IAB/MRC | ídem | |
 | `anuncio_clic` | Tocó el anuncio | ídem | |
 | `anuncio_video` | Video del anuncio: tipo = inicio, 25, 50, 75 o 100 | ídem + tipo | |
-| `calendar_subscribe` | Se suscribió al calendario de la agenda | label (google o webcal) | |
+| `calendar_subscribe` | Se suscribió a un calendario del finde | item_id (gratis, finde, chicos o musica), label (google o webcal) | |
 | `sello_copiado` | Copió el código del sello "Recomendado en Che, hagamos" en /para-lugares | item_id (lugar), label (claro u oscuro) | |
 | `gallery_open` | Abrió una foto de la galería de un lugar | item_id (lugar) | |
 

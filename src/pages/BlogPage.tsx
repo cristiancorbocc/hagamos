@@ -29,6 +29,9 @@ import {
   type BlogTag,
   type Post,
 } from '../blog/posts';
+import { AGENDA_EVENTS } from '../events/agenda';
+import { enSala } from '../events/enSala';
+import { todayInBuenosAires } from '../events/importer';
 import { budgetAllowed, audiencesOf } from '../domain/recommender';
 import { enLink } from '../i18n/enLinks';
 import { EN_KIND } from '../places/en';
@@ -142,6 +145,22 @@ function BlockView({ block: b, index, en = false }: { block: Block; index: numbe
           {list.map((m) => (
             <li key={m.id}>
               <MissionCard mission={m} headingLevel={3} idPrefix={`b${index}-`} />
+            </li>
+          ))}
+        </ul>
+      );
+    }
+    case 'enSala': {
+      const shows = enSala(AGENDA_EVENTS, b.sala, todayInBuenosAires());
+      if (shows.length === 0) return <p>Ahora no hay shows de esta sala en la agenda. Se actualiza todos los días.</p>;
+      return (
+        <ul className="link-list">
+          {shows.map((s) => (
+            <li key={s.to}>
+              <Link to={s.to} data-ev="blog_cta">
+                {s.titulo}
+              </Link>
+              <span className="link-list-meta"> · {s.cuando}</span>
             </li>
           ))}
         </ul>

@@ -1,6 +1,16 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
 
+## Auditoría de producto, segunda tanda (26/12/2026; dueño: «Dale, arrancá con la segunda tanda»)
+
+- **IAs como canal propio (7):** `ga-report.mjs` guarda en `traffic.ias` a qué páginas mandan ChatGPT y las otras y qué hace esa gente; sale en el parte del orquestador. Meta de enero: 50 visitas por semana (`M-2612-ias-canal`).
+- **Meses (8):** además del actual y el siguiente, tiene página todo mes seguido con 20 planes o más (`MINIMO_DEL_MES`), hasta 4. Arrancan febrero y marzo de 2027.
+- **Recitales (8):** dos guías por estadio (River y Movistar Arena), no una por artista: sirven para todos los shows y la lista sale sola de la agenda (bloque `enSala`). Las fichas de esos recitales llevan a su guía.
+- **Calendarios (10):** los 5 elegidos, chicos y música, además de gratis (`src/events/calendarios.ts`). El finde entero no: son cientos de planes y taparía el calendario de cualquiera.
+- **Portada (11):** la primera foto de «Los 3 de hoy» se baja de entrada (`primera` en `PlanThumb`); esperaba a todo el código y era la que demoraba.
+- **Link del grupo (9), en espera:** primero se mide la portada nueva hasta el 09/01 (`M-2612-salida-grupo`).
+- **Redes (12), sin cambios de código:** el plan ya da más lugar a «gratis» por lo que rinde y pasa a 4 por día el 01/01; la cadencia se revisa con datos el 01/02.
+
 ## Auditoría de producto, primera tanda (26/12/2026; dueño: «Dale, arrancá / Corrijo datos, completo listas, sumo el examen semanal y freno videos nuevos en el repo»)
 
 - **Teatrina:** la hora de cada función se lee de la ficha de cada obra (JSON-LD de su sala); se relee a los 7 días o si cambia la próxima función, tope 150 por corrida.

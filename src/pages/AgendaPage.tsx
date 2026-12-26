@@ -2,7 +2,6 @@ import { Fragment, Suspense, lazy, useEffect, useRef, useState, useSyncExternalS
 import { PUBLICA_EVENTO_PATH } from '../events/publicaEventoRuta';
 import { Albus, Huellitas } from '../components/Albus';
 import { ShareGuide } from '../components/ShareGuide';
-import { CalendarSubscribe } from '../components/CalendarSubscribe';
 import { trackEvent } from '../analytics/analytics';
 import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
@@ -555,7 +554,12 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         {conResumen && <ShareGuide path={landing.path} title={landing.seoTitle} />}
       </div>
       )}
-      {conResumen && landing?.when === 'weekend' && <CalendarSubscribe />}
+      {/* Solo el finde y Música llevan calendario: lo decide ResumenLanding, que se baja aparte. */}
+      {(landing?.when === 'weekend' ? conResumen : fixedCategory) && (
+        <Suspense fallback={null}>
+          <Resumen landing={landing} events={events} today={today} parte="calendario" />
+        </Suspense>
+      )}
 
       {scoped.length === 0 ? (
         <div className="empty-state">

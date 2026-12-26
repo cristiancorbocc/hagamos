@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { agruparFuentes, fuenteDe } from '../../scripts/lib/fuentes-trafico.mjs';
+import { IA_SOURCES, agruparFuentes, fuenteDe, resumirIas } from '../../scripts/lib/fuentes-trafico.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarEstadoMd, evaluarFuentesAgenda, evaluarGuardian, evaluarMediciones, evaluarVencimientos, cerrarMedicion, evaluarPisoPlanes, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, estadoSaldoFirecrawl, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
 
@@ -28,6 +28,30 @@ describe('fuentes de tráfico', () => {
     expect(g.google).toEqual({ sessions: 20, engagedSessions: 14, secondsPerSession: 50, bouncePct: 30 });
     expect(g.bing.sessions).toBe(0);
     expect(g.bing.bouncePct).toBeNull();
+  });
+});
+
+describe('las IAs como canal propio (auditoría 26/12/2026)', () => {
+  it('el filtro de GA4 deja pasar lo mismo que fuenteDe cuenta como IA', () => {
+    const re = new RegExp(IA_SOURCES.replace('(?i)', ''), 'i');
+    for (const s of ['chatgpt.com', 'perplexity.ai', 'copilot.microsoft.com', 'gemini.google.com', 'google', 'bing', 'l.instagram.com']) expect(re.test(s), s).toBe(fuenteDe(s) === 'ias');
+  });
+  it('junta la misma página con y sin barra, y dice cuánto va a páginas de fecha y qué hace la gente', () => {
+    const r = resumirIas(
+      [
+        { landingPage: '/agenda/este-finde', sessions: 5, engagedSessions: 4 },
+        { landingPage: '/agenda/este-finde/', sessions: 1, engagedSessions: 1 },
+        { landingPage: '/agenda/febrero-2027', sessions: 2, engagedSessions: 1 },
+        { landingPage: '/agenda/cur-u2-river-2027', sessions: 4, engagedSessions: 2 },
+        { landingPage: '(not set)', sessions: 3, engagedSessions: 0 },
+      ],
+      [{ eventName: 'ticket_click', totalUsers: 3 }],
+    );
+    expect(r.sesiones).toBe(12);
+    expect(r.paginas[0]).toEqual({ pagina: '/agenda/este-finde', sesiones: 6, conInteraccion: 5 });
+    expect(r.deFechaPct).toBe(67);
+    expect(r.personas).toEqual({ entradas: 3, compartieron: 0, guardaron: 0, calendario: 0 });
+    expect(resumirIas([], []).deFechaPct).toBeNull();
   });
 });
 

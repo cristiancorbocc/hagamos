@@ -3,6 +3,9 @@
 // Se publican como /blog/<slug>.md (una por guía) y /llms-full.txt (todas juntas). Las genera scripts/prerender.mjs.
 import { SITE_NAME } from "../config/site";
 import { audiencesOf, budgetAllowed } from "../domain/recommender";
+import { AGENDA_EVENTS } from "../events/agenda";
+import { enSala } from "../events/enSala";
+import { todayInBuenosAires } from "../events/importer";
 import { ideaPath } from "../domain/share";
 import type { Mission } from "../domain/types";
 import { POSTS, postPath, type Block, type Post } from "../blog/posts";
@@ -67,6 +70,10 @@ function blockMd(b: Block, missions: readonly Mission[], en = false): string {
         )
         .join("\n");
     }
+    case "enSala":
+      return enSala(AGENDA_EVENTS, b.sala, todayInBuenosAires())
+        .map((x) => `- [${x.titulo}](${absoluteUrl(x.to)}): ${x.cuando}`)
+        .join("\n");
     case "plans": {
       const list = missions
         .filter(

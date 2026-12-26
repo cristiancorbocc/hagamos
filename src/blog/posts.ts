@@ -16,6 +16,8 @@ export type Block =
   | { type: 'plans'; audience?: 'couple' | 'friends' | 'group' | 'family'; ages?: AgeBand; freeOnly?: boolean; setting?: 'home' | 'out'; limit?: number }
   /** Botón a otra parte del sitio. */
   | { type: 'cta'; to: string; label: string }
+  /** Lo que viene en una sala, de la agenda del día (26/12/2026): los shows pasan y la lista se renueva sola. */
+  | { type: 'enSala'; sala: string }
   /** Bloque de patrocinio (tarjeta "Patrocinado" de Boardbuster), aparte del texto editorial. Sin patrocinio activo no dibuja nada. */
   | { type: 'patrocinio' }
   | { type: 'faq'; items: Array<{ q: string; a: string }> }

@@ -28,11 +28,11 @@ function EventLink({ e, today }: { e: AgendaEvent; today: string }) {
   );
 }
 
-/** /agenda/diciembre-2026: qué hacer en el mes, con la agenda verificada (el mes actual y el siguiente). */
+/** /agenda/diciembre-2026: qué hacer en el mes, con la agenda verificada (el actual, el siguiente y los que ya tienen planes de sobra). */
 export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; events?: readonly AgendaEvent[]; now?: Date }) {
   const today = todayInBuenosAires(now ?? new Date());
-  const [current, next] = monthsFor(today) as [string, string];
-  if (ym !== current && ym !== next) return <NotFoundPage />;
+  const meses = monthsFor(today, events);
+  if (!meses.includes(ym)) return <NotFoundPage />;
   const name = monthName(ym);
   const list = monthEvents(events, ym, today);
   const summary = monthSummary(events, ym, today);
@@ -48,9 +48,8 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
     ...findesListados(today, (cuando) => filterEvents(events, cuando, today).length).filter((x) => x.date.slice(0, 7) === ym),
     ...FECHAS.filter((f) => !f.finde && f.dates.some((d) => d.slice(0, 7) === ym && d < today) && !fechasCercanas(today).some((x) => x.fecha.slug === f.slug)).map((fecha) => ({ fecha })),
   ];
-  const other = ym === current ? next : current;
   // Solo lo que tiene ficha (dentro de la ventana de la agenda): un show de mayo anunciado en diciembre no se linkea todavía.
-  const adelante = ym === next ? masAdelante(events, ym).filter((e) => vigente(e, today)) : [];
+  const adelante = ym === meses.at(-1) ? masAdelante(events, ym).filter((e) => vigente(e, today)) : [];
 
   return (
     <div className="agenda">
@@ -68,9 +67,13 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
         <Link to="/agenda/gratis" className="btn btn--chip">
           Gratis
         </Link>
-        <Link to={monthPath(other)} className="btn btn--chip">
-          {monthName(other).replace(/^./, (c) => c.toUpperCase())}
-        </Link>
+        {meses
+          .filter((m) => m !== ym)
+          .map((m) => (
+            <Link key={m} to={monthPath(m)} className="btn btn--chip">
+              {monthName(m).replace(/^./, (c) => c.toUpperCase())}
+            </Link>
+          ))}
       </nav>
 
       {/* Los elegidos del mes (dueño y UX, 26/12/2026): antes de la lista por fecha, que no ayuda a decidir. */}
@@ -188,6 +191,12 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
           {ym.endsWith('-12') && (
             <li>
               <Link to="/blog/que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires">Qué hacer en Navidad y Año Nuevo</Link>
+            </li>
+          )}
+          {/^2027-0[123]$/.test(ym) && (
+            <li>
+              Recitales grandes, antes y después del show: <Link to="/blog/como-ir-a-un-recital-en-river">River</Link> y{' '}
+              <Link to="/blog/como-ir-a-un-recital-en-el-movistar-arena">Movistar Arena</Link>
             </li>
           )}
           {/-(12|01|02)$/.test(ym) && (

@@ -98,7 +98,9 @@ import { ENDED_EVENTS } from './events/terminadas';
 import { addDays, agendaConPagina, todayInBuenosAires } from './events/importer';
 import { AGENDA_REDIRECCIONES_PATH } from '../functions/_middleware';
 import aliasAgenda from '../content/curaduria/alias-agenda.json';
-import { WEEKEND_FEED_PATH, weekendFeed } from './events/calendar';
+import { weekendFeed } from './events/calendar';
+import { CALENDARIOS, planesDelDia } from './events/calendarios';
+import { elegidosDelFinde } from './events/elegidos';
 import { SITE_URL } from './config/site';
 import { PLACES } from './places/places';
 import { headersFile, llmsTxt, renderDocument, robotsTxt, securityTxt, seoPages, sitemapArchivos, sitemapXml } from './seo/meta';
@@ -128,12 +130,23 @@ export const AGENDA_REDIRECCIONES = agendaConPagina(AGENDA_CRUDA.raw, AGENDA_CRU
 export { AGENDA_REDIRECCIONES_PATH };
 export { findesPasados } from './events/fechas';
 
-/** Calendario para suscribirse: planes gratis del próximo finde (ruta → contenido .ics). */
-export function weekendFeedFile(): [string, string] {
-  const [from, to] = whenRange('weekend', todayInBuenosAires());
+/** Calendarios para suscribirse del próximo finde: gratis, elegidos, chicos y música (ruta → contenido .ics). */
+export function weekendFeedFiles(): Record<string, string> {
+  const today = todayInBuenosAires();
+  const [from, to] = whenRange('weekend', today);
   const days: string[] = [];
   for (let d = from; d <= to; d = addDays(d, 1)) days.push(d);
-  return [WEEKEND_FEED_PATH, weekendFeed(CURRENT_EVENTS, days, SITE_URL)];
+  const gratis = CURRENT_EVENTS.filter((e) => e.free === true);
+  const elegidos = elegidosDelFinde(CURRENT_EVENTS, today).map((x) => x.event);
+  const temas = {
+    gratis: () => gratis,
+    finde: () => elegidos,
+    chicos: (d: string) => planesDelDia(CURRENT_EVENTS, 'Infantil', d, today),
+    musica: (d: string) => planesDelDia(CURRENT_EVENTS, 'Música', d, today),
+  };
+  return Object.fromEntries(
+    (Object.keys(temas) as Array<keyof typeof temas>).map((t) => [CALENDARIOS[t].path, weekendFeed(CALENDARIOS[t].nombre, days.map((d) => [d, temas[t](d)] as const), SITE_URL)]),
+  );
 }
 
 // Las ideas de casa viajan aparte en el navegador; acá se suman antes de renderizar (mismo catálogo que el cliente).

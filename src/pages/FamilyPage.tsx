@@ -8,6 +8,7 @@ import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, filterRange, for
 import { categoryPath } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
+import { CalendarSubscribe } from '../components/CalendarSubscribe';
 import { PlanThumb } from '../components/PlanThumb';
 import { eventPhoto } from '../photos/eventPhoto';
 import { Link, useRouter } from '../router';
@@ -120,6 +121,7 @@ export function FamilyPage({ age, events = AGENDA_EVENTS, now }: FamilyPageProps
           </div>
           {lista(finde)}
           {avisoEdades}
+          <CalendarSubscribe temas={['chicos']} />
         </section>
       )}
 

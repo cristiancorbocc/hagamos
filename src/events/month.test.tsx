@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { matchRoute, RouterProvider } from '../router';
 import { MonthPage } from '../pages/MonthPage';
 import { AGENDA_EVENTS } from './agenda';
-import { monthFromSlug, monthPath, monthRange, monthSlug, monthSummary, monthsFor } from './month';
+import { MINIMO_DEL_MES, monthFromSlug, monthPath, monthRange, monthSlug, monthSummary, monthsFor } from './month';
 
 describe('página del mes', () => {
   it('arma y lee la dirección en español', () => {
@@ -22,6 +22,12 @@ describe('página del mes', () => {
     expect(monthRange('2027-01', '2026-12-03')).toEqual(['2027-01-01', '2027-01-31']);
     expect(monthRange('2027-02', '2027-01-10')[1]).toBe('2027-02-28');
     expect(monthsFor('2026-12-03')).toEqual(['2026-12', '2027-01']);
+    // Los que siguen, solo con planes de sobra y sin saltear meses flacos.
+    const ev = (i: number, start: string) => ({ id: `${start}-${i}`, title: `${i}`, start, end: start }) as never;
+    const lleno = (dia: string, n = MINIMO_DEL_MES) => Array.from({ length: n }, (_, i) => ev(i, dia));
+    expect(monthsFor('2026-12-26', lleno('2027-02-05'))).toEqual(['2026-12', '2027-01', '2027-02']);
+    expect(monthsFor('2026-12-26', [...lleno('2027-02-05'), ...lleno('2027-03-05')])).toHaveLength(4);
+    expect(monthsFor('2026-12-26', [...lleno('2027-02-05', 3), ...lleno('2027-03-05')])).toHaveLength(2);
   });
 
   it('el resumen sale de la agenda real, con números', () => {

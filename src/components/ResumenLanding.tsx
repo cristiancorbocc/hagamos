@@ -7,6 +7,7 @@ import { agendaSummary, categoriaSummary } from '../events/agendaSummary';
 import { categoryFromSlug } from '../events/categories';
 import { useRouter } from '../router';
 import type { FechaEspecial } from '../events/fechas';
+import { CalendarSubscribe } from './CalendarSubscribe';
 import { ElegidosFinde } from './ElegidosFinde';
 import { ListaCompleta } from './ListaCompleta';
 import { whenRange } from '../events/agenda';
@@ -62,7 +63,7 @@ function Accesos({ day }: { day: string }) {
  * 150 kB de la primera visita); el pre-render la registra en `ssrComponents` y `preloadRoute` la trae antes de montar,
  * así el primer render ya la tiene.
  */
-export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'accesos' | 'resumen' | 'preguntas' | 'compartir' | 'por-hora' | 'hoy' | 'elegidos' | 'lista'; /** Con `parte="hoy"` y `parte="lista"`: lo que se muestra, ya filtrado. */ hoy?: readonly AgendaEvent[]; /** Con `parte="lista"`: primer día que se mira. */ desde?: string }) {
+export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'accesos' | 'resumen' | 'preguntas' | 'compartir' | 'por-hora' | 'hoy' | 'elegidos' | 'lista' | 'calendario'; /** Con `parte="hoy"` y `parte="lista"`: lo que se muestra, ya filtrado. */ hoy?: readonly AgendaEvent[]; /** Con `parte="lista"`: primer día que se mira. */ desde?: string }) {
   // /agenda/categoria/<slug>: la categoría sale de la dirección (así AgendaPage, que va en el JS de entrada, no la pasa).
   const slug = /^\/agenda\/categoria\/([a-z-]+)$/.exec(useRouter().path)?.[1];
   const categoria = slug ? categoryFromSlug(slug) : null;
@@ -72,6 +73,7 @@ export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { 
     const primero = landing?.when === 'weekend' ? [today, whenRange('weekend', today)[0]].sort()[1]! : landing ? (desde ?? today) : today;
     return <ListaCompleta events={hoy ?? []} today={today} desde={primero} por={landing ? 'categoria' : 'mes'} titulo={landing ? 'La lista completa' : 'Todo lo que viene'} />;
   }
+  if (parte === 'calendario') return landing ? <CalendarSubscribe temas={['finde', 'gratis']} /> : categoria === 'Música' ? <CalendarSubscribe temas={['musica']} /> : categoria === 'Infantil' ? <CalendarSubscribe temas={['chicos']} /> : null;
   if (parte === 'elegidos') return <ElegidosFinde events={events} today={today} />;
   if (parte === 'por-hora') return landing ? <PlanesPorHora events={events} day={landing.when} today={today} /> : null;
   if (parte === 'compartir') {
