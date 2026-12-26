@@ -244,14 +244,20 @@ describe('proximasFunciones', () => {
 });
 
 describe('ultimosDias', () => {
-  it('lo que ya está en cartel y termina en 7 días, lo que se va antes primero', async () => {
-    const { ultimosDias } = await import('./agenda');
+  it('solo cierres confirmados por la fuente, de hoy a 14 días, lo que se va antes primero', async () => {
+    const { ultimosDias, porCerrar, textoCierre } = await import('./agenda');
     const base = EVENTS[0]!;
-    const ev = (id: string, start: string, end: string, recurring = false) => ({ ...base, id, start, end, days: undefined, recurring });
+    const ev = (id: string, start: string, end: string, mas: object = {}) => ({ ...base, id, start, end, cierre: end, days: undefined, recurring: undefined, ...mas });
     const hoy = '2026-11-10';
-    const lista = [ev('a', '2026-11-01', '2026-11-15'), ev('b', '2026-11-01', '2026-11-11'), ev('c', '2026-11-10', '2026-11-12'), ev('d', '2026-11-01', '2026-11-30'), ev('e', '2026-11-01', '2026-11-12', true)];
-    expect(ultimosDias(lista, hoy).map((e) => e.id)).toEqual(['b', 'a']);
-    expect(ultimosDias(lista, hoy, 4, new Set(['b'])).map((e) => e.id)).toEqual(['a']);
+    const lista = [ev('a', '2026-11-01', '2026-11-15'), ev('b', '2026-11-01', '2026-11-11'), ev('c', '2026-11-10', '2026-11-12'), ev('d', '2026-11-01', '2026-11-25'), ev('e', '2026-11-01', '2026-11-12', { recurring: true }), ev('f', '2026-11-01', '2026-11-24'), ev('g', '2026-11-01', '2026-11-12', { cierre: undefined }), ev('h', '2026-11-01', '2026-11-09')];
+    // d: a 15 días. g: sin cierre confirmado. h: cerró ayer.
+    expect(ultimosDias(lista, hoy, 9).map((e) => e.id)).toEqual(['b', 'c', 'e', 'a', 'f']);
+    expect(ultimosDias(lista, hoy, 4, new Set(['b'])).map((e) => e.id)).toEqual(['c', 'e', 'a', 'f']);
+    expect(porCerrar(lista[5]!, hoy)).toBe(true);
+    expect(porCerrar(lista[6]!, hoy)).toBe(false);
+    expect(textoCierre(lista[1]!, '2026-11-11')).toBe('Cierra hoy');
+    // Tres mercados iguales que cierran el mismo día no tapan el resto.
+    expect(ultimosDias([...['x', 'y', 'z'].map((id) => ev(id, '2026-11-01', '2026-11-20')), ev('w', '2026-11-01', '2026-11-22')], hoy, 3).map((e) => e.id)).toEqual(['x', 'y', 'w']);
   });
 });
 

@@ -51,6 +51,11 @@ const PAGE_CSS = [
   ['/agenda/hoy', bySelector('.por-hora')],
   // Los 5 elegidos del finde (26/12/2026).
   ['/agenda/este-finde', bySelector('.elegidos')],
+  // Y los del mes, en las páginas de mes que los tienen (26/12/2026).
+  ...JSON.parse(readFileSync('content/agenda/elegidos.json', 'utf8')).meses.map(({ mes }) => [
+    `/agenda/${new Date(`${mes}-15T12:00:00Z`).toLocaleDateString('es-AR', { month: 'long', timeZone: 'UTC' })}-${mes.slice(0, 4)}`,
+    bySelector('.elegidos'),
+  ]),
   // /lugares también (08/12/2026): sus tarjetas y la regla de "sin tarjetas sueltas" por zona viven ahí.
   ['/lugares', FICHAS_CSS],
   // Pestañas Lista y Mapa (UX-13, 23/12/2026).

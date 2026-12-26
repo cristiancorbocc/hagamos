@@ -31,6 +31,9 @@ export function monthRange(ym: string, today: string): [string, string] {
   return [first > today ? first : today, lastDay(ym)];
 }
 
+/** Meses con "Los elegidos" escritos (`meses` de content/agenda/elegidos.json): la portada los anuncia sin bajar el archivo. */
+export const MESES_CON_ELEGIDOS = ['2027-01'];
+
 /** Los meses con página: el actual y el siguiente. */
 export function monthsFor(today: string): string[] {
   const ym = today.slice(0, 7);

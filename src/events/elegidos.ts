@@ -62,7 +62,7 @@ const REGLAS: ReadonlyArray<{ tipo: TipoElegido; para: string; va: (e: AgendaEve
   {
     tipo: 'ultima',
     para: 'Si no querés que se te pase',
-    va: (e, hasta) => !e.recurring && e.end <= hasta && e.start <= addDays(e.end, -7),
+    va: (e, hasta) => !!e.cierre && e.cierre <= hasta,
     motivo: (e) => `Termina este finde: el último día es el ${formatDay(e.end)}.`,
   },
   { tipo: 'paseo', para: 'Si preferís pasear sin apuro', va: (e) => e.category === 'Feria' || e.category === 'Paseo', motivo: () => 'Vas, das una vuelta y te quedás lo que quieras.' },

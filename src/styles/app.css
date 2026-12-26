@@ -1568,21 +1568,6 @@ dd .event-reconfirm {
   margin-top: 0;
 }
 
-/* Hasta la tablet son una sola lista, con tres de los que terminan (UX-16). */
-@media (max-width: 1099px) {
-  .home-ultimos.home-city.home-city {
-    margin-top: calc(var(--s3) - var(--s5));
-    padding-top: 0;
-  }
-  .home-ultimos .section-title {
-    position: absolute;
-    clip-path: inset(50%);
-  }
-  .home-ultimos li:nth-child(4) {
-    display: none;
-  }
-}
-
 /* Tablet y compu chica: las listas de tres de la portada van de a tres (en dos columnas la tercera quedaba sola). */
 @media (min-width: 768px) and (max-width: 1099px) {
   .home .card-list:has(> :nth-child(3):last-child) {

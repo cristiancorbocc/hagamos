@@ -350,14 +350,19 @@ export function proximasFunciones(e: AgendaEvent, today: string, max = 6): strin
   return out;
 }
 
+/** ¿Cierra de verdad (`cierre`, confirmado por la fuente) entre hoy y dentro de 14 días? */
+export const porCerrar = (e: AgendaEvent, today: string) => !!e.cierre && e.start <= today && e.cierre >= today && e.cierre <= addDays(today, 14);
+
+/** "Cierra hoy" o "Hasta el dom, 17 ene". */
+export const textoCierre = (e: AgendaEvent, today: string) => (e.end === today ? 'Cierra hoy' : `Hasta el ${formatDayFrom(e.end, today)}`);
+
 /**
- * Últimos días (07/12/2026): lo que ya está en cartel y termina en los próximos 7 días, lo que se va antes primero.
- * Sin las recurrentes (no tienen fin real) ni las de un solo día (no "terminan": son ese día).
+ * Últimos días (07/12/2026; desde el 26/12/2026, solo cierres confirmados por la fuente): por fecha de cierre.
+ * Si no entran todos, primero uno por tipo y día: tres mercados iguales no tapan el resto.
  */
 export function ultimosDias(events: readonly AgendaEvent[], today: string, max = 4, excluir: ReadonlySet<string> = new Set()): AgendaEvent[] {
-  const hasta = addDays(today, 6);
-  return events
-    .filter((e) => !e.recurring && !excluir.has(e.id) && e.start < today && e.end >= today && e.end <= hasta)
-    .sort((a, b) => a.end.localeCompare(b.end) || a.title.localeCompare(b.title))
-    .slice(0, max);
+  const l = events.filter((e) => porCerrar(e, today) && !excluir.has(e.id)).sort((a, b) => a.end.localeCompare(b.end) || a.title.localeCompare(b.title));
+  const primero = (e: AgendaEvent) => l.find((x) => x.end === e.end && x.category === e.category) === e;
+  const van = new Set([...l.filter(primero), ...l.filter((e) => !primero(e))].slice(0, max));
+  return l.filter((e) => van.has(e));
 }

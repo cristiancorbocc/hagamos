@@ -8,6 +8,15 @@
 - **Lugares, experiencias y fotos:** 0 sumados hoy (meta 10x sin avance en esta corrida; el curador gastronómico de las 15:00 sigue sumando).
 - **Propuestas nuevas:** #50 «Hoy bajo techo, mañana afuera» en este finde, #51 título de la ficha `tba-qw6co2` (1.573 impresiones), #52 botón «Mandar el finde al grupo».
 - 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+## Últimos días con cierre confirmado y los elegidos de enero (26/12/2026)
+
+- Dueño: «Hacé Últimos días y los elegidos de enero, y publicalos pero habla con UX para entender de qué manera podemos sumarloa y sean útiles para el usuario».
+- **UX decidió no abrir una página de Últimos días:** ya existía el bloque en la portada, pero salía de `end`, que muchas veces es solo hasta dónde hay funciones cargadas, y mostraba shows sueltos. Se arregla lo que hay: campo nuevo `cierre`, solo si la fuente dice que termina, con 14 días de anticipación.
+- **Dónde sale:** portada (ahora con su título también en el celular), agenda con "Todo", cada categoría que tenga cierres y la línea de fecha de la ficha. No sale en la agenda de hoy ni en la del finde. Los 3 de hoy, los 5 del finde y el resumen para redes usan el mismo dato.
+- **Los elegidos de enero:** seis en tres grupos (antes de que cierren, con chicos, de noche), arriba de `/agenda/enero-2027`. Los escribe el curador, sin relleno automático; con menos de cuatro vigentes no aparecen.
+- **Datos corregidos en su fuente:** Manifiesto Hamlet salió (última función, 13/12); Leandro Katz va hasta el 17/01 y Susana Rodríguez hasta el 24/01; Bellas Artes no abre los lunes.
+- Se mide el 09/01 con GA4: `ultimos_dias` y `elegido_mes`. Si casi nadie toca, se cambia la selección antes de sumar más entradas.
+
 ## La promesa en la portada y los 5 elegidos del finde (26/12/2026)
 
 - Dueño: «Hacé las dos / Frase en la portada con botón a Armá tu salida, más los 5 elegidos».

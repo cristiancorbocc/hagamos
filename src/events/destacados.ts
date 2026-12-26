@@ -85,7 +85,7 @@ function razonDemanda(e: AgendaEvent, s: Senales, today: string, gratis: boolean
   const dias = Math.round((Date.parse(`${e.end}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`)) / 86_400_000);
   if (gratis) return { etiqueta: 'Gratis', razon: 'Gratis según la fuente. Confirmalo antes de ir.' };
   if (e.start === today && e.end === today) return { etiqueta: 'Solo hoy', razon: 'Es una sola fecha: hoy.' };
-  if (!e.recurring && dias >= 0 && dias <= 7) return { etiqueta: 'Últimos días', razon: dias === 0 ? 'Hoy es el último día.' : `Termina en ${dias === 1 ? '1 día' : `${dias} días`}.` };
+  if (e.cierre && dias >= 0 && dias <= 7) return { etiqueta: 'Últimos días', razon: dias === 0 ? 'Hoy es el último día.' : `Termina en ${dias === 1 ? '1 día' : `${dias} días`}.` };
   return { etiqueta: 'Destacado de hoy', razon: 'Elegido de la agenda de hoy, con fuente oficial.' };
 }
 

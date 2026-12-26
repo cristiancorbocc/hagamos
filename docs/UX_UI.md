@@ -107,6 +107,9 @@ mismo cambio.
 - 22/12/2026 (UX-12; dueño: «Dale, arrancá»): **una sola puerta para que te armemos el plan: Armá tu salida.** "Elegí por
   mí" salió de la portada y vive ahí adentro (sigue en /planes y /hoy/<barrio>), con dos atajos: "¿Qué plan va con vos?" y
   "Todas las ideas" (antes "A tu medida", título "Contanos cómo salen"). El test ya no es pestaña de Ideas.
+- 26/12/2026 (guardián de UX, a pedido del dueño): **Últimos días** solo con `cierre` confirmado por la fuente y hasta 14 días antes
+  ("Cierra hoy", "Hasta el dom, 17 ene"), con título también en el celular; sin contador, rojo ni página propia. **Los elegidos
+  del mes** (`ElegidosMes.tsx`): seis en tres grupos, antes de "Lo próximo", sin fotos ni relleno automático.
 - 22/12/2026 (UX-16; dueño: «Si»): **páginas más cortas.** Escapadas muestra 12 y "Mostrar más escapadas" suma de a 12 (al
   volver de una ficha siguen abiertas; todas quedan con su link en "Todas las escapadas"). En la portada, hasta 1099 px
   "Esta semana" y "Últimos días" son una sola lista (en la compu siguen como los pidió el dueño el 07 y 08/12) y los

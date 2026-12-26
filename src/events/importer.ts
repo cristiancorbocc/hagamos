@@ -53,6 +53,11 @@ export interface AgendaEvent {
   cierra?: string[];
   /** Página donde la fuente dice lo de `abre` o `cierra`, si no es `sourceUrl` (p. ej. la de horarios del museo). */
   fuenteFechas?: string;
+  /**
+   * Último día CONFIRMADO: solo si la fuente dice que cierra («hasta el 17 de enero»). `end` no alcanza: muchas veces es
+   * hasta dónde hay funciones a la venta. Sin esto nada dice "Últimos días" (dueño y UX, 26/12/2026). Igual a `end`.
+   */
+  cierre?: string;
   /** false = solo web: no se publica en redes (dueño, 08/12/2026; p. ej. propuestas que llegan por mail). */
   redes?: false;
   /**
@@ -796,6 +801,7 @@ export function validateEvent(e: unknown): string[] {
     const d = r.destacado as { hasta?: unknown } | null;
     if (!(typeof d === 'object' && d !== null && typeof d.hasta === 'string' && ISO_DATE.test(d.hasta))) errors.push('destacado inválido (hasta AAAA-MM-DD)');
   }
+  if (r.cierre !== undefined && r.cierre !== r.end) errors.push('cierre debe ser igual a end');
   if (r.fuenteFechas !== undefined && !(typeof r.fuenteFechas === 'string' && /^https?:\/\//.test(r.fuenteFechas))) errors.push('fuenteFechas debe ser http(s)');
   return errors;
 }

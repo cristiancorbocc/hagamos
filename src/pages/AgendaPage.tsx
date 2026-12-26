@@ -22,6 +22,7 @@ import {
   formatDates,
   formatDay,
   formatDayFrom,
+  textoCierre,
   ultimosDias,
   formatLongDay,
   isPreset,
@@ -406,8 +407,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const aplicados = [zone === 'all' ? null : (pickedBarrio ?? zone), onlyFree ? 'Gratis' : null, momento === 'all' ? null : `De ${momento}`].filter(
     (x): x is string => Boolean(x),
   );
-  // "Últimos días" arriba de la agenda con "Todo" (07/12/2026); no se repiten abajo.
-  const terminan = !fixedCategory && !landing && !narrowed && when === 'all' ? ultimosDias(scoped, today, 4) : [];
+  // "Últimos días" arriba de "Todo" y de cada categoría (07/12/2026; cierres confirmados, 26/12/2026); no se repiten abajo.
+  const terminan = !landing && !narrowed && (when === 'all' || (fixedCategory && when === 'today')) ? ultimosDias(scoped, today, 4) : [];
   const destacado = !fixedCategory && !landing && !narrowed && visible.length > 3 ? pickDestacado(scoped, today) : null;
   // En la agenda por secciones los pagos van en su propio bloque arriba; en la lista plana ya son los primeros.
   const pagosArriba = !fixedCategory && !searching ? visible.filter((e) => estaDestacado(e, today)).slice(0, 3) : [];
@@ -852,12 +853,13 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
               <h2 id="agenda-ultimos" className="section-title">
                 Últimos días
               </h2>
+              <p className="destacados-sub">Cierran en las próximas dos semanas, según la fuente.</p>
               <ul className="city-list">
                 {terminan.map((e) => (
                   <li key={e.id}>
                     <Link to={agendaPath(e.id)} className="city-item" data-ev="select_content" data-ev-type="event" data-ev-id={e.id} data-ev-label="ultimos_dias">
                       <PlanThumb id={e.id} clave={e.category} own={eventPhoto(e, AGENDA_EVENTS)} />
-                      <span className="city-when">{e.end === today ? 'Termina hoy' : `Hasta el ${formatDayFrom(e.end, today)}`}</span>
+                      <span className="city-when">{textoCierre(e, today)}</span>
                       <span className="city-title">{displayTitle(e.title)}</span>
                       <span className="city-where">
                         {e.category}
@@ -907,7 +909,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           ) : fixedCategory || searching || tema ? (
             <>
               <ul className="card-list">
-                {visible.map((e, i) => (
+                {visible.filter((e) => !terminan.includes(e)).map((e, i) => (
                   <Fragment key={e.id}>
                     <li>
                       <EventCard event={e} today={today} day={cardDay(e)} headingLevel={2} />

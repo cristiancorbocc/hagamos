@@ -1,5 +1,9 @@
-/* Los 5 elegidos del finde (26/12/2026). */
-.elegidos ol {
+/* Los 5 elegidos del finde y los del mes (26/12/2026). */
+.elegidos h3 {
+  margin: var(--s4) 0 0;
+  font-size: 1.0625rem;
+}
+.elegidos :is(ol, ul) {
   margin: var(--s3) 0 0;
   padding: 0;
   list-style: none;
@@ -46,7 +50,7 @@
   font-weight: 700;
 }
 @media (min-width: 768px) {
-  .elegidos ol {
+  .elegidos :is(ol, ul) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--s5);

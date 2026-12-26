@@ -1,3 +1,4 @@
+import { ElegidosMes } from '../components/ElegidosMes';
 import { PageHeading } from '../components/PageHeading';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, vigente } from '../events/agenda';
 import { CATEGORY_INFO, categoryPath, groupByCategory } from '../events/categories';
@@ -71,6 +72,9 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
           {monthName(other).replace(/^./, (c) => c.toUpperCase())}
         </Link>
       </nav>
+
+      {/* Los elegidos del mes (dueño y UX, 26/12/2026): antes de la lista por fecha, que no ayuda a decidir. */}
+      <ElegidosMes ym={ym} events={events} today={today} />
 
       {soon.length > 0 && (
         <section className="home-city" aria-labelledby="mes-pronto">

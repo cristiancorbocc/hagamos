@@ -24,7 +24,7 @@ export const newestPost = (posts) =>
 
 export function briefMarkdown({ today, events, post, finde }) {
   const free = events.filter((e) => e.free === true).slice(0, 6);
-  const closing = events.filter((e) => e.end <= addDays(today, 3)).slice(0, 4);
+  const closing = events.filter((e) => e.cierre && e.cierre <= addDays(today, 3)).slice(0, 4);
   const line = (e) => `- **${e.title}** · ${e.venue}${e.barrio ? ` (${e.barrio})` : ''} · hasta el ${e.end}${e.free === true ? ' · gratis' : ''} → ${SITE}/agenda/${e.id} · fuente: ${e.sourceName}`;
   return `# Brief del sitio para redes (${today})
 

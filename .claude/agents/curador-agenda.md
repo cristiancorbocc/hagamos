@@ -123,6 +123,19 @@ borrá los que ya pasaron. Son los que se ven arriba de todo en `/agenda/este-fi
 - Nunca un plan con `destacado` (pago): la página dice que nadie paga por estar ahí.
 - Control: `npx vitest run src/events/elegidos.test.tsx`. Bitácora: "elegidos: 5 para el finde AAAA-MM-DD".
 
+## Últimos días: `cierre` (dueño y UX, 26/12/2026)
+La portada, la agenda y la ficha avisan "Últimos días" solo si el plan tiene `cierre`. Cargalo (igual a `end`) cuando la
+fuente **dice** que termina: "hasta el 17 de enero", "últimas funciones", "del 17 al 30". Si la fecha final es solo hasta
+dónde hay entradas o días cargados, no va: La Bomba de Tiempo figuraba hasta el 28/12 y seguía en enero. Si la fuente lo
+extiende, corregí `end` y `cierre` juntos. Cada corrida, revisá las muestras y obras que terminan en los próximos 21 días.
+
+## Los elegidos del mes (dueño y UX, 26/12/2026)
+Entre el 20 y el 28, escribí los del mes que viene en `meses` de `content/agenda/elegidos.json`, sumá el mes a
+`MESES_CON_ELEGIDOS` (`src/events/month.ts`) y borrá de los dos lados el mes que ya pasó. Se ven arriba de `/agenda/<mes>`.
+- Seis, dos por `grupo`: `cierran` (con `cierre` cargado), `chicos` y `noche`. Abiertos en su fuente ese día. Al menos uno gratis.
+- `motivo`: las mismas reglas que los del finde. Acá nada se completa solo: con menos de cuatro vigentes, el bloque no sale.
+- Control: `npx vitest run src/events/elegidosMes.test.tsx`.
+
 ## Quality Gate: publicás solo, sin borrador (dueño, 06/12/2026)
 No hay aprobación humana y nada queda en borrador. Solo se descarta lo que ya no está disponible: terminado
 o con fuente caída. Lo repetido no se borra: el sitio muestra la copia que dura más (dueño, 09/12/2026). Si falta la hora de inicio (dueño, 09/12/2026), la altura o el barrio exacto, se publica igual y el robot lo lista como aviso:

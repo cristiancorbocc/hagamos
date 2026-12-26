@@ -1,5 +1,5 @@
 {
-  "nota": "Los 5 elegidos del finde (dueño, 26/12/2026). Los escribe el curador de la agenda cada jueves para el finde que viene; `finde` es el sábado. Reglas en .claude/agents/curador-agenda.md, sección \"Los 5 elegidos del finde\". Lo que falte o ya no esté en la agenda lo completa solo src/events/elegidos.ts.",
+  "nota": "Los 5 elegidos del finde (dueño, 26/12/2026). Los escribe el curador de la agenda cada jueves para el finde que viene; `finde` es el sábado. Reglas en .claude/agents/curador-agenda.md, sección \"Los 5 elegidos del finde\". Lo que falte o ya no esté en la agenda lo completa solo src/events/elegidos.ts. `meses`: los elegidos del mes (/agenda/enero-2027), seis en tres grupos; no se completan solos.",
   "findes": [
     {
       "finde": "2026-12-26",
@@ -33,6 +33,43 @@
           "tipo": "chicos",
           "para": "Si salís con chicos",
           "motivo": "Inventan animales con collage y los grandes también juegan. Es gratis, sin inscripción y dentro de un museo: sirve aunque llueva."
+        }
+      ]
+    }
+  ],
+  "meses": [
+    {
+      "mes": "2027-01",
+      "elegidos": [
+        {
+          "id": "cur-goya-tapices-mnba-2026",
+          "grupo": "cierran",
+          "motivo": "Dos tapices enormes diseñados por Goya, de las Colecciones Reales de España, frente a la colección del museo."
+        },
+        {
+          "id": "cur-estado-de-asamblea-arthaus-2026",
+          "grupo": "cierran",
+          "motivo": "Videos, archivos y testimonios sobre juntarse a decidir en grupo. Está en pleno microcentro, para sumar a una tarde por el Centro."
+        },
+        {
+          "id": "cur-hot-wheels-city-experience",
+          "grupo": "chicos",
+          "motivo": "Una ciudad de Hot Wheels con circuito de karts, museo y zona de juegos. La visita dura cerca de una hora y media y es bajo techo."
+        },
+        {
+          "id": "cur-mundo-gea-ecoparque",
+          "grupo": "chicos",
+          "motivo": "Vuelan en simulador sobre las Cataratas y la Quebrada de Humahuaca, y bajan en submarino al Mar Argentino. Es adentro del Ecoparque."
+        },
+        {
+          "id": "linda-astor-piazzolla-eterno-tkbyev",
+          "grupo": "noche",
+          "motivo": "Vuelve por pocos días al Teatro Colón el espectáculo sobre Piazzolla que ya se vio en 2026. Tango en la sala más famosa de la ciudad."
+        },
+        {
+          "id": "cur-dominic-miller-bebop-2027-01",
+          "grupo": "noche",
+          "motivo": "El guitarrista que tocó años con Sting presenta disco nuevo con bandoneón, bajo y batería, en un club chico de Palermo."
         }
       ]
     }

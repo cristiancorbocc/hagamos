@@ -18,7 +18,7 @@ const EVENTOS = [
   ev('titeres', 'Infantil', { end: '2026-12-05' }),
   ev('risas', 'Teatro', { title: 'Noche de stand up', end: '2026-12-05' }),
   ev('jazz', 'Música', { schedule: 'Sábado a las 20 h; domingo a las 19 h.' }),
-  ev('muestra', 'Exposición', { start: '2026-10-01' }),
+  ev('muestra', 'Exposición', { start: '2026-10-01', cierre: '2026-12-06' }),
   ev('obra', 'Teatro'),
 ];
 const FINDES: FindeEscrito[] = [{ finde: '2026-12-05', elegidos: [{ id: 'titeres', tipo: 'chicos', para: 'Si van con los más chicos', motivo: 'Dura poco.' }, { id: 'ya-no-esta', tipo: 'musica', para: 'x', motivo: 'x' }, { id: 'jazz', tipo: 'musica', para: 'Si te gusta el jazz', motivo: 'Club chico.' }] }];

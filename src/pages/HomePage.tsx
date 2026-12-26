@@ -14,7 +14,7 @@ import { placeImage } from '../places/paths';
 import { CLIMA_PICKS } from '../weather/clima';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
-import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, formatDayFrom, highlights, ultimosDias } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, highlights, textoCierre, ultimosDias } from '../events/agenda';
 import { ESCAPADAS_COUNT, PLACES_COUNT } from '../places/count';
 import { addDays, todayInBuenosAires } from '../events/importer';
 import { MONTHS, monthPath } from '../events/month';
@@ -63,7 +63,7 @@ export function HomePage() {
   const destacados = destacadosDeHoy(today);
   const yaEstan = new Set(destacados.map((d) => d.event.id));
   const cityPicks = highlights(AGENDA_EVENTS.filter((e) => !yaEstan.has(e.id)), today);
-  const ultimos = ultimosDias(AGENDA_EVENTS, today, 4, new Set(cityPicks.map((e) => e.id)));
+  const ultimos = ultimosDias(AGENDA_EVENTS, today, 3, new Set(cityPicks.map((e) => e.id)));
   // Contador (dueño, 03/12/2026: "mostrar números siempre es indicio de confianza"): todo real, contado de lo publicado.
   // La próxima fecha especial (feriado, Navidad…) si toca en las próximas dos semanas.
   const fecha = fechasCercanas(today, 14)[0];
@@ -244,19 +244,20 @@ export function HomePage() {
         </section>
       )}
 
-      {/* Últimos días (07/12/2026): lo que termina esta semana, lo que más apura. En el celular sigue la lista de "Esta
-          semana" sin título aparte (UX-16): la fecha de cada uno ya dice hasta cuándo. */}
+      {/* Últimos días (07/12/2026): desde el 26/12/2026, solo cierres que la fuente confirma, y con su título también en
+          el celular (antes seguía a "Esta semana" sin decir qué era). */}
       {ultimos.length > 0 && (
         <section className="home-city home-ultimos" aria-labelledby="ultimos-title">
           <h2 id="ultimos-title" className="section-title">
             Últimos días
           </h2>
+          <p className="destacados-sub">Cierran en las próximas dos semanas, según la fuente.</p>
           <ul className="city-list">
             {ultimos.map((e) => (
               <li key={e.id}>
-                <Link to={agendaPath(e.id)} className="city-item">
+                <Link to={agendaPath(e.id)} className="city-item" data-ev="select_content" data-ev-type="event" data-ev-id={e.id} data-ev-label="ultimos_dias">
                   <PlanThumb id={e.id} clave={e.category} own={eventPhoto(e, AGENDA_EVENTS)} />
-                  <span className="city-when">{e.end === today ? 'Termina hoy' : `Hasta el ${formatDayFrom(e.end, today)}`}</span>
+                  <span className="city-when">{textoCierre(e, today)}</span>
                   <span className="city-title">{displayTitle(e.title)}</span>
                   <span className="city-where">
                     {e.category}

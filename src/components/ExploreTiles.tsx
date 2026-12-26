@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { addDays } from '../events/importer';
-import { monthName, monthPath } from '../events/month';
+import { MESES_CON_ELEGIDOS, monthName, monthPath } from '../events/month';
 import { placePhotoSrc } from '../places/paths';
 import { Link } from '../router';
 
@@ -17,7 +17,7 @@ export function ExploreTiles({ today, where, title = 'Explorá Buenos Aires', ch
     { id: 'mapa', to: '/mapa', img: '/mapa/tarjeta.webp', title: 'Todo en el mapa', text: 'Lugares y lo que pasa esta semana, por zona. Tocá un punto y listo.' },
     { id: 'recorridos', to: '/recorridos', img: placePhotoSrc('caminito'), title: 'Recorridos a pie', text: 'Días armados por barrio, parada por parada, para mandar al grupo.' },
     { id: 'escapadas', to: '/escapadas', img: placePhotoSrc('tigre'), title: 'Escapadas', text: 'Pueblos, lagunas y el Delta a menos de 4 horas en auto, y destinos en avión para 2 a 4 días.' },
-    { id: 'mes', to: monthPath(ym), img: placePhotoSrc('puerto-madero'), title: `Qué hacer en ${month}`, text: `Lo más destacado de ${month} en Buenos Aires, en una página.` },
+    { id: 'mes', to: monthPath(ym), img: placePhotoSrc('puerto-madero'), title: `Qué hacer en ${month}`, text: MESES_CON_ELEGIDOS.includes(ym) ? `Los elegidos de ${month}, con el porqué, y toda la agenda.` : `Lo más destacado de ${month} en Buenos Aires, en una página.` },
   ];
   return (
     <section className="explore" aria-labelledby={`explore-${where}`}>

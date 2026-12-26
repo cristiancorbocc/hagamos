@@ -8,7 +8,7 @@ import { eventPhoto } from '../photos/eventPhoto';
 import { useCardImage } from '../components/PhotoScope';
 import { PageHeading } from '../components/PageHeading';
 import { eventSummary } from '../events/eventSummary';
-import { AGENDA_EVENTS, displayTitle, eventWhatsappText, formatDates, formatDay, mapsUrl, needsReconfirm, nextDate, proximasFunciones } from '../events/agenda';
+import { AGENDA_EVENTS, displayTitle, eventWhatsappText, formatDates, formatDay, mapsUrl, needsReconfirm, nextDate, porCerrar, proximasFunciones, textoCierre } from '../events/agenda';
 import { eventTimeLine, sinHora, timeLabel, timeOn } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
@@ -85,7 +85,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
       <DatosRapidos datos={datos} />
       {/* data-vivo: cambia sola con el día ("Hoy: 21 h"); el sitemap no lo cuenta como cambio de la ficha (lastmod.ts). */}
       <p className="lead event-when-lead" data-vivo="">
-        {formatDates(e, today)}
+        {porCerrar(e, today) ? (e.end === today ? 'Último día: cierra hoy' : `Últimos días: ${textoCierre(e, today).replace('H', 'h')}`) : formatDates(e, today)}
         {nextTime && ` · ${nextTime}`}
       </p>
       </div>
