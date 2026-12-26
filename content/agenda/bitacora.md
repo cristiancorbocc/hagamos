@@ -41,11 +41,10 @@ Desde el 26/12/2026:
 - Muy Lunes Tango: se ve `cur-milonga-muy-lunes-tango` (hasta el 20/01/2027); queda oculta `hoymilonga-1f4bx2y` (hasta el 28/12/2026).
 - Milonga de Lucy: se ve `cur-milonga-milonga-de-lucy` (hasta el 20/01/2027); queda oculta `hoymilonga-1c5oieq` (hasta el 28/12/2026).
 - El Motivo Tango: se ve `cur-milonga-el-motivo-tango` (hasta el 20/01/2027); queda oculta `hoymilonga-1ukx03` (hasta el 28/12/2026).
-- Champagne Tango Club: se ve `cur-milonga-champagne-tango-club` (hasta el 20/01/2027); queda oculta `hoymilonga-rp0vxy` (hasta el 28/12/2026).
 - Milonga Práctica de los Lunes: se ve `cur-milonga-practica-de-los-lunes` (hasta el 20/01/2027); queda oculta `hoymilonga-1tukiae` (hasta el 28/12/2026).
 - La Yuyú Milonga Informal: se ve `cur-milonga-la-yuyu-milonga-informal` (hasta el 20/01/2027); queda oculta `hoymilonga-sh8vq3` (hasta el 29/12/2026).
 - Tangotica: se ve `cur-milonga-tangotica-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-1w40edv` (hasta el 29/12/2026).
-- Milonga Cachirulo: se ve `cur-milonga-milonga-cachirulo` (hasta el 20/01/2027); queda oculta `hoymilonga-j3ty4s` (hasta el 29/12/2026).
+- Milonga Cachirulo: se ve `cur-milonga-milonga-cachirulo` (hasta el 20/01/2027); queda oculta `hoymilonga-j3ty4s` (hasta el 02/01/2027).
 - Río de Tango: se ve `cur-milonga-rio-de-tango` (hasta el 20/01/2027); queda oculta `hoymilonga-12myk03` (hasta el 29/12/2026).
 - Tango Bar: se ve `cur-milonga-tango-bar-zorzal` (hasta el 20/01/2027); queda oculta `hoymilonga-1sndl91` (hasta el 30/12/2026).
 - Barajando: se ve `cur-milonga-barajando-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-barajando-vzspro` (hasta el 27/12/2026).
