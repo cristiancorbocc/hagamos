@@ -8,15 +8,15 @@ const post: Post = {
   title: 'Qué hacer en Semana Santa 2027 en Buenos Aires: finde largo',
   description:
     'Qué hacer en Semana Santa 2027 en Buenos Aires (24 al 28 de marzo): cómo se arma el fin de semana largo, planes en la ciudad, lugares reales y escapadas.',
-  published: '2026-12-25',
-  verified: '2026-12-25',
+  published: '2026-12-26',
+  verified: '2026-12-26',
   sources: [
     { name: 'Argentina.gob.ar: feriados nacionales', url: 'https://www.argentina.gob.ar/feriados' },
     { name: 'Rankia Argentina: calendario de feriados 2027 y fines de semana largos', url: 'https://www.rankia.com.ar/blog/mejores-opiniones-argentina/7549122-calendario-feriados-2027-argentina-fines-semana-largos-dias-no-laborables' },
     { name: 'El Economista: feriados 2027 y mejores fechas para viajar', url: 'https://eleconomista.com.ar/actualidad/feriados-2027-cuantos-fines-semana-largos-habra-cuales-seran-mejores-fechas-para-viajar-n100341' },
     { name: 'Turismo Buenos Aires: qué hacer en la Ciudad', url: 'https://turismo.buenosaires.gob.ar/es' },
   ],
-  status: 'draft',
+  status: 'published',
   query: 'qué hacer en semana santa en buenos aires',
   cover: 'cementerio-recoleta',
   tags: ['temporada'],
@@ -48,7 +48,7 @@ const post: Post = {
     { type: 'h2', text: '¿Qué hacer en Buenos Aires si te quedás en el feriado?' },
     {
       type: 'p',
-      text: 'Con menos tránsito y más calma, la ciudad se disfruta a pie: elegí un barrio por día y alterná aire libre con un plan bajo techo. En marzo todavía hace calor, así que los parques y las ferias andan bien. Estos lugares sirven para armar el recorrido, pero confirmá días y horarios en cada sitio oficial.',
+      text: 'Con menos tránsito y más calma, la ciudad se disfruta a pie: elegí un barrio por día y combiná aire libre con un plan bajo techo. En marzo todavía hace calor, así que los parques y las ferias andan bien. Estos lugares sirven para armar el recorrido, pero confirmá días y horarios en cada sitio oficial.',
     },
     {
       type: 'places',

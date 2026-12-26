@@ -96,6 +96,7 @@ const post: Post = {
     },
     { type: 'cta', to: '/blog/que-hacer-en-buenos-aires-en-enero', label: 'Más planes de verano: enero' },
     { type: 'cta', to: '/blog/que-hacer-en-buenos-aires-con-lluvia', label: 'Ver qué hacer si llueve' },
+    { type: 'cta', to: '/blog/que-hacer-en-semana-santa-en-buenos-aires', label: 'Lo que sigue: Semana Santa 2027' },
     {
       type: 'faq',
       items: [

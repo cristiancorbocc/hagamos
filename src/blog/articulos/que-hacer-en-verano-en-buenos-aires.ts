@@ -43,6 +43,7 @@ const post: Post = {
     { type: 'p', text: 'Enero tiene su propia guía, con el 1/1 y los planes para el calor. Y el finde largo de Carnaval 2027 (feriados lunes 8 y martes 9 de febrero, según Argentina.gob.ar) tiene la suya, con los corsos de barrio y planes para esos cuatro días.' },
     { type: 'cta', to: '/blog/que-hacer-en-buenos-aires-en-enero', label: 'Qué hacer en enero' },
     { type: 'cta', to: '/blog/que-hacer-en-carnaval-en-buenos-aires', label: 'Qué hacer en Carnaval 2027' },
+    { type: 'cta', to: '/blog/que-hacer-en-semana-santa-en-buenos-aires', label: 'Semana Santa 2027: el finde largo de marzo' },
     { type: 'h2', text: 'Planes para hacer al aire libre' },
     { type: 'p', text: 'Si preferís armar algo propio, estos planes se hacen afuera y no obligan a gastar. Cada uno dice cuánto dura y qué hace falta.' },
     { type: 'plans', setting: 'out', freeOnly: true, limit: 6 },

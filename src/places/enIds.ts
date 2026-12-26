@@ -18,4 +18,5 @@ export const EN_PLACE_SLUGS: readonly string[] = [
   'cementerio-chacarita', 'museo-fernandez-blanco', 'museo-de-la-casa-rosada', 'museo-ciencias-naturales', 'museo-del-mate',
   'san-antonio-de-areco', 'la-plata', 'parque-memoria', 'feria-plaza-francia', 'barrio-chino',
   'museo-mundial-del-tango', 'museo-nacional-del-cabildo', 'madero-tango', 'rojo-tango', 'gala-tango',
+  'plaza-san-martin', 'torre-monumental', 'biblioteca-nacional', 'parque-centenario', 'la-catedral-club',
 ];

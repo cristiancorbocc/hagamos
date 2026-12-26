@@ -652,6 +652,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'It occupies the building of the former Bazar Inglés on Avenida de Mayo, next to Café Tortoni. It gathers more than 10,000 mates, from the 18th and 19th centuries to current designs, with yerba containers, kettles and the commercial and cultural history of yerba mate, from Indigenous peoples and the Jesuit-Guaraní missions to today.',
     tip: 'It is next to the Tortoni and a few blocks from Plaza de Mayo, so it makes an easy short outing along Avenida de Mayo. Confirm days and hours at the source.',
   },
+  'plaza-san-martin': {
+    section: 'Parks',
+    why: 'A hillside plaza in Retiro with huge trees and palaces around it: a green pause in the middle of downtown.',
+    about:
+      'A plaza on a slope in Retiro, with enormous trees and palaces around it, such as the Palacio San Martín. It is a green break in the center and a good starting point for exploring Retiro and Calle Florida.',
+    tip: 'From the top of the slope there is a nice view toward the Torre Monumental and the Retiro area.',
+  },
+  'torre-monumental': {
+    section: 'Sights and walks',
+    why: 'A 1916 tower in Retiro, a gift from the British community, with a lookout over the station and the port.',
+    about:
+      'It opened in 1916 on the site of the old Retiro gasworks and was known as the English Tower because it was a gift from the British community for the centenary of the first national government. It reopened in 2001. You can go up to a lookout over Retiro, the train station and the port, and on the 7th floor you can see a clock pendulum more than 4 meters long.',
+    tip: 'Some days have free entry, so check the source. Combine it with Plaza San Martín. Confirm days and hours at the source.',
+  },
+  'biblioteca-nacional': {
+    section: 'Sights and walks',
+    why: 'The country\'s main library: a brutalist icon by Clorindo Testa, with free guided tours.',
+    about:
+      'The most important library in the country, in a concrete building raised above a plaza, designed by Clorindo Testa, Francisco Bullrich and Alicia Cazzaniga. It offers free guided tours, exhibitions and cultural activities.',
+    tip: 'Take the guided tour, then walk around the plaza that surrounds the building: the view toward Recoleta and the river is one of the best in the area.',
+  },
+  'parque-centenario': {
+    section: 'Parks',
+    why: 'A circular park in Caballito with a lake, an amphitheater and weekend book and craft fairs.',
+    about:
+      'A circular park at the geographic center of the city, in Caballito, with a lake with ducks and a lookout pier, the Eva Perón amphitheater with free shows, weekend fairs and the Natural Science Museum across the street. It is a classic for local families.',
+    tip: 'On weekends there is a fair of used books and crafts around the park.',
+  },
+  'la-catedral-club': {
+    section: 'Bars, jazz and tango',
+    why: 'A bohemian milonga in an Almagro warehouse, with classes for beginners.',
+    about:
+      'A milonga (tango dance night) in a warehouse in Almagro, with bohemian decor, artworks on the walls and a relaxed atmosphere. Besides the dancing nights, it offers tango classes for people who are just starting.',
+    tip: 'If you have never danced, arrive for the class before the milonga, and confirm the weekly schedule before going.',
+  },
   'museo-mundial-del-tango': {
     section: 'Museums',
     why: 'The tango museum of the Academia Nacional del Tango, inside the Carlos Gardel Palace: tango history from around 1850.',

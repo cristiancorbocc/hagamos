@@ -5277,5 +5277,12 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Atardecer_en_Puerto_Madero.jpg"
+ },
+ "blog-que-hacer-en-semana-santa-en-buenos-aires-01": {
+  "file": "Basílica del Santísimo Sacramento, Buenos Aires.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_del_Sant%C3%ADsimo_Sacramento,_Buenos_Aires.jpg"
  }
 };
