@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-27T22:58:05.078Z",
+  "fetchedAt": "2026-12-27T23:04:45.523Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114515449566504",
+      "createdAt": "2026-12-27T22:58:14+0000",
+      "url": "https://www.facebook.com/reel/1750372426684374/",
+      "text": "¿Borges laburó en la Biblioteca Miguel Cané? Sí.\nQueda en Boedo (Carlos Calvo 4319) y es la primera biblioteca municipal de la Ciudad. Entre 1937 y 1946 trabajó",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114465481566504",
       "createdAt": "2026-12-27T18:31:00+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-24T18:30:40+0000",
       "url": "https://www.facebook.com/reel/1063368033449168/",
       "text": "Tres planes gratis que se terminan:\nSabe la Tierra en Plaza Irlanda (domingo 27), el taller de collage del Museo Moderno (domingo 27) y el último día del mercad",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113508757566504",
-      "createdAt": "2026-12-24T15:44:55+0000",
-      "url": "https://www.facebook.com/reel/1727055878811644/",
-      "text": "Tres paseos gratis en Buenos Aires para los días libres:\nel Parque Los Andes en Chacarita (viernes 25), la Plaza Armenia en Palermo (sábado 26) y la Feria de Sa",
       "reactions": 0,
       "comments": 0,
       "shares": 0

@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-27T22:58:05.604Z",
+  "fetchedAt": "2026-12-27T23:04:46.319Z",
   "account": {
     "viewCount": "16879",
     "subscriberCount": "27",
     "hiddenSubscriberCount": false,
-    "videoCount": "155"
+    "videoCount": "156"
   },
   "videos": [
+    {
+      "id": "cSvjCZ7TmEQ",
+      "title": "¿Borges laburó en la Biblioteca Miguel Cané? Sí, en Boedo #Shorts",
+      "publishedAt": "2026-12-27T22:58:19Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "6byGoRJRZxU",
       "title": "¿Borges laburó acá? Sí: la Biblioteca Miguel Cané, en Boedo #Shorts",
@@ -34,7 +45,7 @@
       "title": "¿De qué barrio es el Gran Rex? 3 lugares que casi todos erran #Shorts",
       "publishedAt": "2026-12-27T15:30:37Z",
       "privacy": "public",
-      "viewCount": "4",
+      "viewCount": "5",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -45,7 +56,7 @@
       "title": "Puente Transbordador de La Boca en números: 112 años #Shorts",
       "publishedAt": "2026-12-27T11:00:38Z",
       "privacy": "public",
-      "viewCount": "10",
+      "viewCount": "12",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,8 +67,8 @@
       "title": "¿Esto es Europa? No, es Almagro: la Basílica de María Auxiliadora #Shorts",
       "publishedAt": "2026-12-27T01:00:39Z",
       "privacy": "public",
-      "viewCount": "99",
-      "likeCount": "4",
+      "viewCount": "102",
+      "likeCount": "5",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -67,7 +78,7 @@
       "title": "Monumento de los Españoles, en Palermo, en números: 24 metros #Shorts",
       "publishedAt": "2026-12-26T23:31:00Z",
       "privacy": "public",
-      "viewCount": "14",
+      "viewCount": "16",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -218,19 +229,8 @@
       "title": "Torre Monumental, Retiro: el mirador que suena como el Big Ben #Shorts",
       "publishedAt": "2026-12-25T01:00:42Z",
       "privacy": "public",
-      "viewCount": "43",
+      "viewCount": "46",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "lL1vCCyRhMI",
-      "title": "El Cabildo de Buenos Aires en números: 1580 #Shorts",
-      "publishedAt": "2026-12-24T23:31:14Z",
-      "privacy": "public",
-      "viewCount": "24",
-      "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
