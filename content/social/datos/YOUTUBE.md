@@ -12,7 +12,7 @@
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 56 | 1 | placas | más de 40 s | ¿De qué barrio es el Luna Park? 3 lugares que casi todos erran #Shorts |
-| 52 | 1 | placas | más de 40 s | Costanera Norte en Navidad: la única avenida que da al río #Shorts |
+| 53 | 1 | placas | más de 40 s | Costanera Norte en Navidad: la única avenida que da al río #Shorts |
 | 45 | 5 | placas | sin dato | San Telmo: la historia del barrio y 5 planes para hacer |
 | 43 | 2 | placas | 26 a 40 s | Puerto Madero, La Boca y Mataderos: 3 planes gratis #Shorts |
 | 43 | 1 | placas | 26 a 40 s | Torre Monumental, Retiro: el mirador que suena como el Big Ben #Shorts |
