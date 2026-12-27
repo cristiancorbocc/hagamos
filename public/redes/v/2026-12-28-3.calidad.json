@@ -1,11 +1,11 @@
 {
-  "guion": "3ad3fddf388077ea",
+  "guion": "1f53c3a8b8099a33",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2918405,
-  "seconds": 35,
+  "bitrate": 3051804,
+  "seconds": 44.3,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -14,12 +14,12 @@
   "portada": 0,
   "hechoAfuera": {
     "aprobadoPor": "robot (molde aprobado por el dueño)",
-    "fecha": "2026-12-26",
+    "fecha": "2026-12-20",
     "molde": "sin-sufrir",
-    "musica": "Música: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0"
+    "musica": "Música: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-26T15:16:42.167Z",
+  "at": "2026-12-23T05:47:25.258Z",
   "ok": true,
   "problems": [],
-  "sha256": "421cf4149a725ae91d45d5437f6e5ad50fb6f5a56bd8817381eb472013958537"
+  "sha256": "adec0c4701412219f714d31081b28101acaa77479b173552c8ca61edef14a41f"
 }
