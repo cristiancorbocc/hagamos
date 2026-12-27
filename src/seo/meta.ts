@@ -1290,6 +1290,17 @@ export function seoPages(
       ],
       listed: true,
     },
+    // Pasaporche (dueño, 27/12/2026): versión de prueba escondida; sin links, noindex y fuera del sitemap.
+    {
+      path: '/juegos/pasaporche',
+      file: 'juegos/pasaporche.html',
+      title: seoTitle('Pasaporche (prueba)', SITE_NAME),
+      description: 'Versión de prueba de un juego para juntar sellos en lugares de Buenos Aires.',
+      type: 'website',
+      jsonLd: [],
+      listed: false,
+      noindex: true,
+    },
     {
       path: '/creditos-fotos',
       file: 'creditos-fotos.html',

@@ -52,6 +52,7 @@ const LazyQuiz = lazy(() => import('./pages/QuizPage').then((m) => ({ default: m
 // Juegos (08/12/2026, escondidos hasta el lanzamiento): se bajan solo al abrirlos.
 const LazyJuegos = lazy(() => import('./pages/JuegosPage').then((m) => ({ default: m.JuegosPage })));
 const LazyFamoso = lazy(() => import('./pages/FamosoPorBarrioPage').then((m) => ({ default: m.FamosoPorBarrioPage })));
+const LazyPasaporche = lazy(() => import('./pages/PasaporchePage').then((m) => ({ default: m.PasaporchePage })));
 const LazyDesafio = lazy(() => import('./pages/DesafioPage').then((m) => ({ default: m.DesafioPage })));
 const LazyCredits = lazy(() => import('./pages/PlacesPage').then((m) => ({ default: m.PhotoCreditsPage })));
 const LazyVotar = lazy(() => import('./pages/VotarPage').then((m) => ({ default: m.VotarPage })));
@@ -228,6 +229,8 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
       const P =
         route.juego === 'desafio'
           ? (ssrComponents.Desafio ?? LazyDesafio)
+          : route.juego === 'pasaporche'
+            ? (ssrComponents.Pasaporche ?? LazyPasaporche)
           : route.juego
             ? (ssrComponents.FamosoPorBarrio ?? LazyFamoso)
             : (ssrComponents.Juegos ?? LazyJuegos);

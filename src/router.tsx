@@ -228,7 +228,7 @@ export type Route =
   | { name: 'month'; ym: string }
   | { name: 'map' }
   | { name: 'quiz' }
-  | { name: 'juegos'; juego?: 'famoso-por-barrio' | 'desafio' }
+  | { name: 'juegos'; juego?: 'famoso-por-barrio' | 'desafio' | 'pasaporche' }
   | { name: 'recorridos'; slug?: string }
   | { name: 'escapadas'; slug?: string; avion?: boolean }
   | { name: 'planes'; slug?: string }
@@ -281,6 +281,7 @@ export function matchRoute(path: string): Route {
   if (clean === '/juegos') return { name: 'juegos' };
   if (clean === '/juegos/famoso-por-barrio') return { name: 'juegos', juego: 'famoso-por-barrio' };
   if (clean === '/juegos/desafio') return { name: 'juegos', juego: 'desafio' };
+  if (clean === '/juegos/pasaporche') return { name: 'juegos', juego: 'pasaporche' };
   if (clean === '/recorridos') return { name: 'recorridos' };
   const recorrido = /^\/recorridos\/([a-z0-9-]+)$/.exec(clean);
   if (recorrido?.[1]) return { name: 'recorridos', slug: recorrido[1] };

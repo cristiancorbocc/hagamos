@@ -59,9 +59,28 @@ export function JuegosPage() {
               <span className="juegos-caja-cta">Jugar el de hoy →</span>
             </Link>
           </li>
+          <li>
+            {/* Anuncio sin link: el juego está en prueba, escondido (dueño, 27/12/2026). */}
+            <div className="juegos-caja juegos-caja--pasaporche">
+              <span className="juegos-caja-arriba">
+                <span className="juegos-caja-tipo">En la calle</span>
+                <span className="juegos-pronto">Próximamente</span>
+              </span>
+              <span className="juegos-caja-titulo">Pasaporche</span>
+              <span className="juegos-caja-texto">Andá a un lugar, hacé check-in y llevate el sello. Con 10 ganás la licencia del barrio.</span>
+              <span className="juegos-caja-datos">
+                <span>10 sellos</span>
+                <span>empieza por Palermo</span>
+              </span>
+            </div>
+          </li>
+          {/* Patrocinio (dueño, 15/12/2026); ocupa un casillero, igual que los juegos (dueño, 27/12/2026). */}
+          {PATROCINIO_JUEGOS ? (
+            <li>
+              <PatrocinioJuegosCard p={PATROCINIO_JUEGOS} />
+            </li>
+          ) : null}
         </ul>
-        {/* Patrocinio (dueño, 15/12/2026): tercera tarjeta, ancho de las dos de arriba. */}
-        <PatrocinioJuegosCard p={PATROCINIO_JUEGOS} />
         <p className="hero-more">
           ¿Querés jugar con juegos de mesa de verdad? <Link to="/blog/alquiler-de-juegos-de-mesa-en-buenos-aires">Guía para alquilar juegos de mesa en Buenos Aires</Link>.
         </p>

@@ -119,6 +119,7 @@ describe('páginas y metadatos', () => {
       ['/juegos', 'juegos.html'],
       ['/juegos/famoso-por-barrio', 'juegos/famoso-por-barrio.html'],
       ['/juegos/desafio', 'juegos/desafio.html'],
+      ['/juegos/pasaporche', 'juegos/pasaporche.html'],
       ['/creditos-fotos', 'creditos-fotos.html'],
       ['/votar', 'votar.html'],
       ['/salida-armada', 'salida-armada.html'],

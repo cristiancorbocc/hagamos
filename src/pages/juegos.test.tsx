@@ -61,7 +61,10 @@ describe('Juegos', () => {
     );
     const juegos = screen.getAllByRole('link').map((a) => a.getAttribute('href')).filter((h) => h?.startsWith('/juegos/'));
     expect(juegos).toEqual(['/juegos/famoso-por-barrio', '/juegos/desafio']);
-    expect(screen.queryByText('Próximamente')).toBeNull();
+    // Pasaporche se anuncia sin link: la versión de prueba está escondida (dueño, 27/12/2026).
+    expect(screen.getByText('Próximamente').closest('a')).toBeNull();
+    expect(screen.getByText('Pasaporche')).toBeTruthy();
+    expect(screen.getByText('Patrocinado').closest('.juegos-lista')).toBeTruthy();
     // La tarjeta del juego dice que está en Beta.
     expect(screen.getByText('Beta').closest('a')?.getAttribute('href')).toBe('/juegos/famoso-por-barrio');
     expect(screen.getByText('Preguntas frecuentes')).toBeTruthy();

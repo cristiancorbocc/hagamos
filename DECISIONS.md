@@ -17,6 +17,11 @@
 - **Estilo** (dueño): el logro, caricatura inspirada en la visa estadounidense; los sellos, en los de Airbnb; el pasaporte, en el argentino.
   Solo inspirados, nada igual: sin escudos ni símbolos oficiales.
 - **Sellos en vez de puntos** (dueño): check-in = sello plateado; con dos fotos o más, dorado. Todos dorados = logro dorado; si no, plateado.
+- **Prueba en la calle** (dueño, 27/12: «Las pantallas están ok», «mantenerlo todavía como página oculta»): `/juegos/pasaporche`, sin links, noindex y sin cuentas; la
+  usan el dueño y 2 o 3 amigos del 31/12 al 03/01. Todo queda en el celular. En /juegos se anuncia «Próximamente» y Boardbuster pasa a un casillero.
+  Los 50 metros se miden desde el borde del lugar (contorno de OpenStreetMap), no desde el centro. Con 10 sellos aparece la página 2 tapada con su
+  fecha; el día 91 se abren Museo Sívori, Hipódromo, Plaza Italia, Pasaje Santa Rosa y C3 (Centro Cultural de la Ciencia) (propuesta de Claude). Los 10 no se pierden.
+- **Pensado para crecer:** reglas (`motor.ts`), lugares y guardado separados de las pantallas (`src/juegos/pasaporche/`), para usarlas en el servidor o en otra versión.
 - **Dónde viven los datos: Cloudflare** (dueño, 27/12, con los costos a la vista: a gran escala sale menos que Hostinger). Programa y base propios,
   separados de la guía, en la Unión Europea y con una base por barrio desde el primer día. Hostinger queda solo para el dominio.
 - **Fotos:** sirven para viralizar (dueño). El uso en guías, redes y comercial va en los términos que se aceptan al entrar con Google, en el primer
