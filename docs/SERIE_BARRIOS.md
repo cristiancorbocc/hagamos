@@ -69,8 +69,11 @@ programados** (dueño, 25/12): nunca reemplaza un turno.
   es 90). Se alarga con historia, nunca con relleno. Voz de Elena a +4 %.
 - **Ilustrado, sin fotos,** con el mundo de la apertura: la cámara viaja de una época a otra. Arriba, la franja «BUENOS AIRES, BARRIO POR
   BARRIO»; cada momento lleva su dato en una placa chica (lugar o año, y una línea).
-- **Un guion por red.** Instagram abre como el documental («Hay un barrio de Buenos Aires que…») y pide mandárselo a alguien que ame la
-  Ciudad. TikTok abre con la pregunta («¿Por qué las familias más ricas de Buenos Aires abandonaron San Telmo?») y cierra con otra.
+- **Las dos redes abren con una pregunta que genera intriga** (dueño, 27/12/2026, desde Palermo: TikTok tuvo más repercusión que Instagram
+  con San Telmo y él lo atribuye al arranque; reemplaza el «Hay un barrio de Buenos Aires que…» en Instagram). La pregunta va en el segundo 0,
+  con el barrio nombrado y el hecho más fuerte a la vista, y se responde más adelante. Cada red lleva la suya: «¿Quién voló esta casa de
+  Palermo con dinamita, y con público mirando?» (Instagram), «¿Por qué volaron una casa con dinamita en pleno Palermo?» (TikTok).
+- **Un guion por red.** Instagram pide mandárselo a alguien que ame la Ciudad; TikTok cierra con otra pregunta.
 - **Cómo sale:** el dueño sube los dos archivos a mano. Instagram, porque la cuenta nueva no usa API; TikTok, porque su bandeja acepta
   hasta 5 envíos sin publicar en 24 h y ya la usan los 6 diarios.
 - **Fuentes:** `remotion/moldes/herramientas/barrios/vertical/` (`Barrio.tsx`; usa los dibujos de `AperturaBarrio.tsx`).
@@ -90,11 +93,24 @@ barrios»): **este formato es el molde vertical de todos los capítulos.**
 - **Aprendido:** la búsqueda de Commons se satura: bajar por categorías (`buscar2.mjs`), y pedir miniaturas de 960, 1280 o 1920 px, porque los
   originales chicos dan 429. Si una foto no baja, se dibuja la escena. Leyendas (colores de Boca) siempre dichas como leyenda.
 
+- **27/12:** Instagram se rehízo con pregunta («¿Qué tiene que ver medio pañuelo con los colores de La Boca?»), pedido del dueño al ver Palermo.
+
+## Bitácora de Palermo (capítulo 3, 31/12/2026)
+
+- **Idea:** ¿quién voló esta casa? El dormitorio de Rosas se planta en 1838 y vuelve en 1900, con el monumento a Sarmiento en ese lugar. Ficha:
+  `remotion/moldes/piezas/youtube-05-palermo.md`. Aprobado el 27/12 («Muy buen contenido de Palermo… El resto está ok»): cola `2026-12-31-9`.
+- **Pidió cambiar** solo el arranque de Instagram (ver «Las dos redes abren con una pregunta»).
+- **Nuevo:** los mismos dibujos sirven para la apertura, el documental y los verticales (`palermo/Palermo.tsx`); `palabras.py` avisa si una escena
+  se ata a una palabra que la voz no dice.
+- **Aprendido:** revisar que el año del rótulo de la esquina cambie con cada hecho. Un tramo corto se rehace solo (`frameRange`) y se inserta con
+  `trim` + `concat`: el ffmpeg de Remotion no trae `setpts` ni `overlay`.
+
 ### Molde vertical, escena por escena
 
 | Escena | Qué se ve | Qué dice la placa | Qué se cambia en cada barrio |
 |---|---|---|---|
-| Hoy (0–9 s) | La calle típica de noche; sube el nombre del barrio; una escena viva | Lugar · qué pasa ahí | Calle, escena (tango) y frase |
+| Gancho (0–4 s, desde Palermo) | El hecho más fuerte, ya en acción (la casa explota) | Barrio, año · la pregunta | Hecho y pregunta, una por red |
+| Hoy (~8 s) | La calle típica de noche; sube el nombre del barrio; una escena viva | Lugar · qué pasa ahí | Calle, escena (tango) y frase |
 | Dónde queda (~4 s) | Mapa de la Ciudad que se acerca, con dos barrios vecinos | «Al sur del centro» · un rasgo | Barrio, vecinos y punto del acercamiento |
 | El nombre (~10 s) | El origen, dibujado (el puerto) | Quién era · de qué | Todo |
 | Momentos (~33 s) | Tres o cuatro épocas; una misma casa cambia de dueños | Año o lugar · una línea | Todo, con fuente |
