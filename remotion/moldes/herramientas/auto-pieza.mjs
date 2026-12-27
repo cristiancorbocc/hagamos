@@ -411,5 +411,5 @@ async function main() {
 
 // Solo corre como comando: los tests importan fotoPrensa y dominioBase sin armar nada.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main().catch((e) => { console.error('auto-pieza:', e.message); process.exit(1); });
+  main().catch((e) => { console.error('auto-pieza:', e.message); if (process.env.GITHUB_ACTIONS) console.log(`::error::${String(e.message).replace(/\s+/g, ' ').slice(0, 600)}`); /* a la vista sin entrar al registro (27/12/2026) */ process.exit(1); });
 }
