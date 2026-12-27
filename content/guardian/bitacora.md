@@ -2,6 +2,13 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-27) — domingo (nube)
+- Reporte del robot (26/12): 2000 páginas, 0 problemas; 11 fuentes sin responder (timeouts, TypeError de movistararena repetido): red, no 404; no se saca nada.
+- Volátil re-verificado y puesto al 27/12: Campo de Golf de la Ciudad (página oficial buenosaires.gob.ar: martes a domingo 8 a 16, reserva previa, Av. Tornquist 6397).
+- No concluyentes (siguen al 03/12; tope 45 días = 16/01): Doda (Time Out sin fecha 2026), V_ONCE (WebSearch sin resultados), La Ópera, The Argentine Experience (dirección sin confirmar), Teatro Ciego, Museo Evita, Fortabat, Moderno (no probados hoy).
+- 👤 Para el dueño: si el 10/01 siguen sin fuente de 2026, conviene que una sesión con red mire a mano Doda, V_ONCE y La Ópera antes del tope del 16/01.
+- Domingo (fotos repetidas/sin crédito): cubierto por los tests de `npm run check`, en verde.
+
 ## Guardián (2026-12-26) — sábado (nube)
 - Reporte del robot (25/12): 2000 páginas, 0 problemas; 2 fuentes sin responder (movistararena TypeError, repetidas): red, no 404.
 - Volátiles re-verificados y puestos al 26/12: Game House y Lumiverse (La Nación 05/08/2026), VR Parque (culturageek, 4 sedes), Paracaidismo Lobos (iProfesional 20/07/2026).
