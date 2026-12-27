@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T20:45:08.873Z",
+  "fetchedAt": "2026-12-27T21:30:53.666Z",
   "account": {
     "viewCount": "16879",
     "subscriberCount": "27",
@@ -8,11 +8,22 @@
   },
   "videos": [
     {
+      "id": "6byGoRJRZxU",
+      "title": "¿Borges laburó acá? Sí: la Biblioteca Miguel Cané, en Boedo #Shorts",
+      "publishedAt": "2026-12-27T21:30:33Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
+    {
       "id": "SBc0Se9ZoUQ",
       "title": "Planes gratis del 27 al 29 de diciembre en Buenos Aires #Shorts",
       "publishedAt": "2026-12-27T18:30:44Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "2",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -220,17 +231,6 @@
       "privacy": "public",
       "viewCount": "24",
       "likeCount": "2",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "imrUZVhK2QM",
-      "title": "¿Mito o verdad? 3 datos del museo en un tanque de agua #Shorts",
-      "publishedAt": "2026-12-24T21:30:43Z",
-      "privacy": "public",
-      "viewCount": "16",
-      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
