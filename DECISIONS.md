@@ -1,6 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
 
+## Resumen de seis planes para las IAs: descartado (27/12/2026; dueño: «Entonces no»)
+
+- Se propuso poner arriba de `/agenda/hoy`, `/agenda/gratis` y `/agenda/fin-de-ano` un resumen de planes con lugar y hora, para que Gemini
+  nos cite. El dueño preguntó si perjudicaba la UX y, ante ese riesgo, dijo que no. No volver a proponerlo: esas páginas quedan como están.
+
 ## Videos: la semana de los originales y descargas livianas (26/12/2026; dueño: «Hacé las dos»)
 
 - **Originales de los moldes** (`remotion/moldes/auto/salida`): se borran solos a la semana de publicados en todas sus redes. No se
