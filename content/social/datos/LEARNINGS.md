@@ -13,7 +13,7 @@
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 44 (antes 47).
-- Vistas por pieza: **503** (antes 501) ↑
+- Vistas por pieza: **502** (antes 501) ↑
 - Alcance por pieza (cuentas únicas, Instagram): **197** (antes 196) ↑
 - Retención media: **16 %** (antes 19 %) ↓
 - Guardados + compartidos + comentarios cada 1.000 vistas: **7.1** (antes 7.9) ↓
@@ -90,7 +90,7 @@
   - Rinde: moldes ciudad-numeros (1.24, n=14) · barrio-que-no (1.23, n=4) · a-o-b (1.11, n=11); temas Experiencia distinta (1.72, n=2) · Historia y datos (1.27, n=20) · Paseos (1.24, n=16); turnos tarde (1.11, n=52); gancho brecha de curiosidad (~233).
   - Cambiar: moldes marca (0.6, n=5) · se-termina (0.75, n=6) · gratis-y-bueno (0.8, n=8); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=148
-  - Rinde: moldes barrio-que-no (2.14, n=4) · ciudad-numeros (1.46, n=14) · sin-sufrir (1.37, n=13); temas Comer (1.98, n=2) · Barrios (1.7, n=3) · Salir (1.61, n=2); turnos tarde (1.05, n=49); gancho brecha de curiosidad (~162).
+  - Rinde: moldes barrio-que-no (2.14, n=4) · ciudad-numeros (1.46, n=14) · sin-sufrir (1.37, n=13); temas Comer (1.98, n=2) · Barrios (1.68, n=3) · Salir (1.61, n=2); turnos tarde (1.05, n=49); gancho brecha de curiosidad (~162).
   - Cambiar: moldes marca (0.42, n=8) · se-termina (0.46, n=6) · gratis-y-bueno (0.53, n=9); temas Marca (0.42, n=7) · Agenda (0.43, n=6) · Palermo (0.63, n=6); molde × tema a evitar marca × Marca (0.42, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
