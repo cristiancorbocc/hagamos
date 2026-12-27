@@ -1,17 +1,17 @@
-# Parte del orquestador · 2026-12-26 12:38 (Buenos Aires)
+# Parte del orquestador · 2026-12-26 23:38 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
 
-**Estado general: 🔴**
+**Estado general: 🟡**
 
 ## Redes (relojito)
 
-- 🟢 Turnos de hoy ya vencidos: 1, todos salieron en las 5 redes del robot (TikTok, a la bandeja).
+- 🟢 Turnos de hoy ya vencidos: 6, todos salieron en las 5 redes del robot (TikTok, a la bandeja).
 - 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
 - 🟡 Puntualidad de la semana: 19/12 al 25/12: 86 % en hora (179 de 207; Instagram 94 %, Facebook 91 %, TikTok (bandeja) 88 %, YouTube 91 %, Threads 70 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟢 Pinterest (5 pines por día): hoy 1/5 (tocaban 1 a las 12:38), último pin 2026-12-26 10:31.
-- Seguidores (la meta de las redes): Instagram 11 (sin 7 días) · Facebook 2 (+1 en 7 días) · YouTube 26 (+12 en 7 días) · Threads 1 (0 en 7 días) · TikTok 36 (+12 en 7 días)
+- 🟢 Pinterest (5 pines por día): hoy 5/5 (tocaban 5 a las 23:38), último pin 2026-12-26 19:33.
+- Seguidores (la meta de las redes): Instagram 11 (sin 7 días) · Facebook 3 (+2 en 7 días) · YouTube 27 (+13 en 7 días) · Threads 1 (0 en 7 días) · TikTok 40 (+16 en 7 días)
 - 🟢 TikTok (lo publica el dueño desde la bandeja): 18 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 19 enviados. Se publican desde la notificación de TikTok.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
 
@@ -40,12 +40,12 @@
 
 | | Robot | Detalle |
 |---|---|---|
-| 🟢 | Agenda + Quality Gate | tocaba 12-26 03:30 ART; guardó 12-26 03:59, atraso 18 min |
-| 🟢 | Analytics diario | tocaba 12-26 04:30 ART; guardó 12-26 04:48, atraso 15 min |
-| 🟢 | Robot guardián | tocaba 12-26 06:00 ART; guardó 12-26 07:08, atraso 57 min |
-| 🔴 | Pistas de redes | tocaba 12-26 00:20 ART y no llegó (van 737 min); lo último fue 12-25 00:51 |
-| 🔴 | Resumen semanal (lunes) | tocaba 12-21 08:47 ART; guardó 12-21 11:54, atraso 184 min |
-| 🟢 | Agenda desde la PC (Teatrina) | subió hace 2 h |
+| 🟢 | Agenda + Quality Gate | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Analytics diario | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Robot guardián | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Pistas de redes | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Resumen semanal (lunes) | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟡 | Agenda desde la PC (Teatrina) | no se pudo medir: la copia del repo es corta (git fetch --unshallow y repetí) |
 
 - Actions: 27029 min en 2026-12 en 3706 corridas (top 3: CI 9602 min, Subida a Cloudflare 6212 min, Redes 3577 min)
 
@@ -59,9 +59,9 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 223 ms) · 1903 planes en la guía (piso 1000)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 317 ms) · 1862 planes en la guía (piso 1000)
 - 🟢 Recorrido del robot guardián: 2000 páginas sin problemas
-- 🟢 Cobertura de la agenda: 1069 planes vigentes · Firecrawl: quedan 957 de 1000 hasta el 06/01 (85 por día) · gasto del período por quién: curador 42, import-events 2, navegador 0 · lecturas gratis por el navegador propio: 53
+- 🟢 Cobertura de la agenda: 1058 planes vigentes · próximos 14 días: 92 % con hora (meta 90) y 57 % con costo confirmado (meta 80) · Firecrawl: quedan 957 de 1000 hasta el 06/01 (88 por día) · gasto del período por quién: curador 42, import-events 2, navegador 0 · lecturas gratis por el navegador propio: 53
 
 ## Números (medición)
 
@@ -97,3 +97,7 @@
 ## 👤 Para charlar con el dueño
 
 - Nada pendiente que dependa del dueño.
+
+## Avisos del parte
+
+- 🟡 El repo es una copia corta (shallow): las edades pueden salir falsas. Corré `git fetch --unshallow` y repetí.

@@ -520,3 +520,8 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - Parte 🟡 (0 en rojo). Redes: 6 turnos vencidos salieron en las 5 redes (TikTok a bandeja), sin fallos sin recuperar, Pinterest 5/5.
 - Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Sin despachos.
 - Amarillos: puntualidad semanal 83 % (Threads 70 %); medición de "Agenda desde la PC" no posible por copia corta del repo. Sin pendientes nuevos para el dueño.
+
+## Orquestador (26/12/2026 23:30)
+- Parte 🟡 (0 en rojo). Redes: 6 turnos vencidos salieron en las 5 redes (TikTok a bandeja), sin fallos sin recuperar, Pinterest 5/5.
+- Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Agenda: nada vencido. Sin despachos.
+- Amarillos: puntualidad semanal 86 % (Threads 70 %); meta del mes fuera de ritmo (proyección 1276 de 2000); redes sociales ▼56 %; posible robot en Analytics (3 sesiones San Nicolás). Sin pendientes nuevos para el dueño.

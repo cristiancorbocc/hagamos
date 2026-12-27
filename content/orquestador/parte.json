@@ -1,8 +1,8 @@
 {
-  "generadoEn": "2026-12-26T15:38:20.570Z",
+  "generadoEn": "2026-12-27T02:38:04.970Z",
   "fecha": "2026-12-26",
-  "hora": "12:38",
-  "general": "🔴",
+  "hora": "23:38",
+  "general": "🟡",
   "senales": [
     {
       "id": "agenda-robot",
@@ -119,7 +119,7 @@
   ],
   "turnos": {
     "estado": "🟢",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": []
   },
   "puntualidad": {
@@ -137,7 +137,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 223 ms) · 1903 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 317 ms) · 1862 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -195,18 +195,18 @@
   },
   "agenda": {
     "estado": "🟢",
-    "nota": "1069 planes vigentes · Firecrawl: quedan 957 de 1000 hasta el 06/01 (85 por día) · gasto del período por quién: curador 42, import-events 2, navegador 0 · lecturas gratis por el navegador propio: 53",
+    "nota": "1058 planes vigentes · próximos 14 días: 92 % con hora (meta 90) y 57 % con costo confirmado (meta 80) · Firecrawl: quedan 957 de 1000 hasta el 06/01 (88 por día) · gasto del período por quién: curador 42, import-events 2, navegador 0 · lecturas gratis por el navegador propio: 53",
     "cuenta": {
-      "total": 1069,
-      "stand-up": 35,
+      "total": 1058,
+      "stand-up": 34,
       "Exposición": 81,
       "Otros": 18,
       "Paseo": 34,
-      "Música": 616,
+      "Música": 604,
       "Deporte": 3,
-      "Teatro": 154,
+      "Teatro": 156,
       "Infantil": 18,
-      "Danza": 12,
+      "Danza": 11,
       "Fiesta": 84,
       "Cine": 21,
       "Gastronomía": 14,
@@ -214,49 +214,51 @@
     }
   },
   "pedidos": [],
-  "avisos": [],
+  "avisos": [
+    "🟡 El repo es una copia corta (shallow): las edades pueden salir falsas. Corré `git fetch --unshallow` y repetí."
+  ],
   "relojes": [
     {
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
       "estado": "🟢",
-      "atrasoMin": 18,
-      "nota": "tocaba 12-26 03:30 ART; guardó 12-26 03:59, atraso 18 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
       "estado": "🟢",
-      "atrasoMin": 15,
-      "nota": "tocaba 12-26 04:30 ART; guardó 12-26 04:48, atraso 15 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟢",
-      "atrasoMin": 57,
-      "nota": "tocaba 12-26 06:00 ART; guardó 12-26 07:08, atraso 57 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
-      "estado": "🔴",
-      "atrasoMin": 737,
-      "nota": "tocaba 12-26 00:20 ART y no llegó (van 737 min); lo último fue 12-25 00:51"
+      "estado": "🟢",
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "semanal",
       "nombre": "Resumen semanal (lunes)",
-      "estado": "🔴",
-      "atrasoMin": 184,
-      "nota": "tocaba 12-21 08:47 ART; guardó 12-21 11:54, atraso 184 min"
+      "estado": "🟢",
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "agenda-pc",
       "nombre": "Agenda desde la PC (Teatrina)",
-      "estado": "🟢",
+      "estado": "🟡",
       "atrasoMin": null,
-      "nota": "subió hace 2 h"
+      "nota": "no se pudo medir: la copia del repo es corta (git fetch --unshallow y repetí)"
     }
   ],
   "fallosRedes": {
@@ -265,10 +267,10 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 1/5 (tocaban 1 a las 12:38), último pin 2026-12-26 10:31.",
-    "hoy": 1,
-    "esperados": 1,
-    "ultimo": "2026-12-26 10:31",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:38), último pin 2026-12-26 19:33.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-26 19:33",
     "errorsSeguidos": 0
   },
   "mediciones": {
