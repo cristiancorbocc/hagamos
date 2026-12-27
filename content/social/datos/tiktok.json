@@ -1,171 +1,181 @@
 {
-  "fetchedAt": "2026-12-27T11:00:07.692Z",
+  "fetchedAt": "2026-12-27T15:30:05.532Z",
   "account": {
     "follower_count": 43,
     "following_count": 1,
-    "likes_count": 524,
-    "video_count": 151
+    "likes_count": 531,
+    "video_count": 152
   },
   "videos": [
+    {
+      "title": "¿Sabías que el Puente Transbordador Nicolás Avellaneda, en La Boca, tiene 112 años? Se inauguró en 1914, dejó de funcionar en 1960 y en 2023 volvió a abrir al público: ¿lo viste de cerca alguna vez? #buenosaires #laboca #datos #puentetransbordador",
+      "view_count": 54,
+      "comment_count": 0,
+      "create_time": 1798376627,
+      "id": "7723968734917823751",
+      "like_count": 0,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7723968734917823751?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+    },
     {
       "comment_count": 0,
       "create_time": 1798334192,
       "id": "7723786436259974406",
-      "like_count": 25,
-      "share_count": 2,
+      "like_count": 27,
+      "share_count": 3,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723786436259974406?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Esto es una catedral europea? No, es Almagro: la Basílica de San Carlos y María Auxiliadora, en Hipólito Yrigoyen 3999, terminada en 1910. Ahí bautizaron a Jorge Mario Bergoglio, el futuro papa Francisco, el 25 de diciembre de 1936. Fotos ilustrativas. #buenosaires #almagro #rincones #papafrancisco",
-      "view_count": 446
+      "view_count": 468
     },
     {
+      "title": "¿Sabías que el Monumento de los Españoles, en Palermo, mide más de veinticuatro metros? Fue un regalo de la colectividad española en 1910, y la figura de arriba es la República, de mármol: ¿la viste de cerca alguna vez? #buenosaires #palermo #datos #monumentodelosespañoles",
+      "view_count": 186,
+      "comment_count": 1,
       "create_time": 1798330766,
       "id": "7723771698260086034",
-      "like_count": 3,
+      "like_count": 4,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723771698260086034?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Sabías que el Monumento de los Españoles, en Palermo, mide más de veinticuatro metros? Fue un regalo de la colectividad española en 1910, y la figura de arriba es la República, de mármol: ¿la viste de cerca alguna vez? #buenosaires #palermo #datos #monumentodelosespañoles",
-      "view_count": 121,
-      "comment_count": 0
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7723771698260086034?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
+      "id": "7723733321800305928",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723733321800305928?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Querés cerrar el año con cultura y sin pagar entrada? Tres muestras gratis: Renata Schussheim en el Centro Cultural Recoleta (domingo 27), Juan Carlos Romero en el Centro Cultural de la Cooperación (lunes 28) y Alicia D'Amico en la FotoGalería Sara Facio del Teatro San Martín (martes 29). Confirmalo en la fuente antes de ir.",
-      "view_count": 116,
+      "view_count": 120,
       "comment_count": 0,
-      "create_time": 1798321825,
-      "id": "7723733321800305928"
+      "create_time": 1798321825
     },
     {
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723684524932025608?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿En qué barrio está la Casa Rosada? ¿Y los Tribunales? ¿Y el Congreso? Mandáselo a quien va a errar en todas. #buenosaires #barriosporteños #porteños #casarosada",
-      "view_count": 345,
-      "comment_count": 0,
       "create_time": 1798310464,
       "id": "7723684524932025608",
       "like_count": 5,
-      "share_count": 1
+      "share_count": 1,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7723684524932025608?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿En qué barrio está la Casa Rosada? ¿Y los Tribunales? ¿Y el Congreso? Mandáselo a quien va a errar en todas. #buenosaires #barriosporteños #porteños #casarosada",
+      "view_count": 410,
+      "comment_count": 0
     },
     {
-      "view_count": 341,
       "comment_count": 0,
       "create_time": 1798299403,
       "id": "7723637088322653448",
       "like_count": 3,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723637088322653448?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Sábado de finde largo y sin plan? Caminá el Parque Rivadavia, en Caballito: feria de libros y discos usados, una antigua noria hecha fuente y un lago artificial. Mirá el horario de la feria antes de ir. #buenosaires #caballito #paseos #parquerivadavia"
+      "title": "¿Sábado de finde largo y sin plan? Caminá el Parque Rivadavia, en Caballito: feria de libros y discos usados, una antigua noria hecha fuente y un lago artificial. Mirá el horario de la feria antes de ir. #buenosaires #caballito #paseos #parquerivadavia",
+      "view_count": 380
     },
     {
-      "like_count": 3,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723591127424601351?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 185,
+      "view_count": 198,
       "comment_count": 0,
       "create_time": 1798288708,
-      "id": "7723591127424601351"
+      "id": "7723591127424601351",
+      "like_count": 3
     },
     {
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723419816538787090?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
       "view_count": 125,
       "comment_count": 0,
       "create_time": 1798248826,
       "id": "7723419816538787090",
       "like_count": 0,
-      "share_count": 0
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7723419816538787090?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": ""
     },
     {
-      "comment_count": 0,
-      "create_time": 1798241525,
       "id": "7723388438744943880",
       "like_count": 7,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723388438744943880?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 213
+      "view_count": 216,
+      "comment_count": 0,
+      "create_time": 1798241525
     },
     {
+      "comment_count": 0,
       "create_time": 1798234389,
       "id": "7723357829754604808",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723357829754604808?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 150,
-      "comment_count": 0
+      "view_count": 150
     },
     {
-      "view_count": 1229,
-      "comment_count": 0,
-      "create_time": 1798233831,
-      "id": "7723355414058126610",
-      "like_count": 61,
+      "like_count": 65,
       "share_count": 1,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723355414058126610?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Por qué las familias más ricas de Buenos Aires abandonaron San Telmo? 🦟 La historia del barrio más chico de la Ciudad. ¿Y vos, qué conocés de San Telmo? #SanTelmo #BuenosAires #HistoriaArgentina #Argentina"
+      "title": "¿Por qué las familias más ricas de Buenos Aires abandonaron San Telmo? 🦟 La historia del barrio más chico de la Ciudad. ¿Y vos, qué conocés de San Telmo? #SanTelmo #BuenosAires #HistoriaArgentina #Argentina",
+      "view_count": 1320,
+      "comment_count": 0,
+      "create_time": 1798233831,
+      "id": "7723355414058126610"
     },
     {
+      "like_count": 2,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7723269481862040840?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 146,
       "comment_count": 0,
       "create_time": 1798213822,
-      "id": "7723269481862040840",
-      "like_count": 2,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723269481862040840?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "id": "7723269481862040840"
     },
     {
-      "view_count": 149,
-      "comment_count": 0,
-      "create_time": 1798197996,
       "id": "7723201528072375559",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723201528072375559?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": ""
+      "title": "",
+      "view_count": 149,
+      "comment_count": 0,
+      "create_time": 1798197996
     },
     {
+      "title": "",
       "view_count": 391,
       "comment_count": 0,
       "create_time": 1798160667,
       "id": "7723041170649107719",
       "like_count": 9,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723041170649107719?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": ""
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7723041170649107719?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723020150177385736?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 5,
       "comment_count": 0,
       "create_time": 1798155780,
       "id": "7723020150177385736",
       "like_count": 0,
-      "share_count": 0
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7723020150177385736?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
-      "comment_count": 0,
       "create_time": 1798152510,
       "id": "7723006142401563912",
       "like_count": 1,
       "share_count": 2,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723006142401563912?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 209
+      "view_count": 209,
+      "comment_count": 0
     },
     {
-      "id": "7722970166300232968",
-      "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7722970166300232968?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 79,
       "comment_count": 0,
-      "create_time": 1798144124
+      "create_time": 1798144124,
+      "id": "7722970166300232968",
+      "like_count": 0
     },
     {
       "title": "",
@@ -178,34 +188,24 @@
       "share_url": "https://www.tiktok.com/@chehagamos/video/7722897418882190600?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7722835662478593298?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
       "view_count": 443,
       "comment_count": 1,
       "create_time": 1798112805,
       "id": "7722835662478593298",
       "like_count": 11,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7722835662478593298?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": ""
+      "share_count": 0
     },
     {
-      "comment_count": 1,
       "create_time": 1798082602,
       "id": "7722705927966641415",
       "like_count": 7,
       "share_count": 1,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7722705927966641415?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 355
-    },
-    {
-      "comment_count": 0,
-      "create_time": 1798075867,
-      "id": "7722676971221568786",
-      "like_count": 1,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7722676971221568786?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 241
+      "view_count": 371,
+      "comment_count": 1
     }
   ]
 }

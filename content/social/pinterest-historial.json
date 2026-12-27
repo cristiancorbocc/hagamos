@@ -730,5 +730,17 @@
     "url": "https://www.pinterest.com/pin/222787512814008748/",
     "sandbox": true,
     "at": "2026-12-27T13:30:53.628Z"
+  },
+  {
+    "clave": "/barrios/colegiales#a",
+    "path": "/barrios/colegiales",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512814010010",
+    "url": "https://www.pinterest.com/pin/222787512814010010/",
+    "sandbox": true,
+    "at": "2026-12-27T15:31:04.620Z"
   }
 ]
