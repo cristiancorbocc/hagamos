@@ -8,7 +8,7 @@ export function ComoVerificamos() {
       <p className="lead">
         Cada plan y cada lugar de Che, hagamos sale de una fuente que podés abrir. La búsqueda y los controles los hace una
         inteligencia artificial, con una persona responsable detrás. También nos equivocamos: por eso revisamos todos los días y
-        en cada ficha podés avisarnos.
+        podés avisarnos desde la ficha de cada actividad y de cada lugar.
       </p>
       <h2>¿De dónde sale cada dato?</h2>
       <p>
