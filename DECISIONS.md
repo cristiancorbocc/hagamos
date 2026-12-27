@@ -9,11 +9,11 @@
 - **Un pasaporte por barrio, con letra y vencimiento** (dueño): los 10 lugares más emblemáticos dan el A, por 90 días. Desde el día 91 se
   suman 5 lugares y al completarlos se consigue el B (15 lugares), por 120 días. Después, una letra más y 30 días más cada vez. Es individual.
 - **Cuenta:** solo para jugar, con Google, desde los 18 años y declarándolo. La guía sigue abierta. Los demás ven solo el nombre de usuario.
-- **Fotos:** sirven para viralizar el pasaporte (dueño): van en la imagen para compartir, sin subirlas. Desde la primera versión también se
-  pueden usar en la guía si la persona acepta (dueño). El permiso se pregunta una sola vez (dueño),
-  sin rostros reconocibles, y cada foto se revisa antes de publicarse. La foto es opcional y puede sumar un punto más; el sello del lugar
-  (ej. «Rosedal» en el pasaporte Palermo) sale del check-in, con o sin foto.
-  Datos y fotos de jugadores, nunca en este repo.
+- **Un solo pasaporte por persona, con un logro por barrio** (dueño): el logro es el que lleva letra y vigencia. No se puede llamar «visa»: Visa
+  tiene la palabra registrada en juegos, web y publicidad (INPI, 27/12). Propuesta: «Residencia».
+- **Sellos en vez de puntos** (dueño): check-in = sello plateado; con dos fotos o más, dorado. Todos dorados = logro dorado; si no, plateado.
+- **Fotos:** sirven para viralizar (dueño). El uso en guías, redes y comercial va en los términos que se aceptan al entrar con Google, en el primer
+  check-in (dueño), a la vista en esa pantalla. Sin rostros reconocibles y revisadas antes de publicarse. Datos y fotos de jugadores, nunca en este repo.
 - **Antes de construir** (dueño: «no quiero romper con chehagamos»): pantallas, textos legales y prueba en la calle; después QA. Es un MVP de hasta 500 personas: marca, dominios y premios esperan.
 - **Compartir** puntos y lugares visitados en redes; tono de juego inspirado en Duolingo. Canje y versión para tiendas, más adelante.
 
