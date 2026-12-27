@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-27T18:30:51.322Z",
+  "fetchedAt": "2026-12-27T18:39:23.589Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114465481566504",
+      "createdAt": "2026-12-27T18:31:00+0000",
+      "url": "https://www.facebook.com/reel/2397059047714209/",
+      "text": "Tres planes gratis que se terminan en diciembre:\nLe Wazzou polygame en el Museo del Cine (domingo 27, 18 h), la Milonga de Campeones en la Casa de la Cultura (l",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114424753566504",
       "createdAt": "2026-12-27T15:30:41+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-24T15:44:55+0000",
       "url": "https://www.facebook.com/reel/1727055878811644/",
       "text": "Tres paseos gratis en Buenos Aires para los días libres:\nel Parque Los Andes en Chacarita (viernes 25), la Plaza Armenia en Palermo (sábado 26) y la Feria de Sa",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113434015566504",
-      "createdAt": "2026-12-24T11:12:43+0000",
-      "url": "https://www.facebook.com/reel/1493469862138982/",
-      "text": "¿Esto es un pasillo? No: es la Casa Mínima, la más angosta de la ciudad, en el Pasaje San Lorenzo 380 de San Telmo.\nPara recorrer en el finde largo, siguiendo p",
       "reactions": 0,
       "comments": 0,
       "shares": 0
