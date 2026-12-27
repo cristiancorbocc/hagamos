@@ -1,0 +1,362 @@
+{
+ "stem": "2026-12-29-4",
+ "molde": "ciudad-numeros",
+ "tipo": "segmentos",
+ "componente": "numeros",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Failing Defense",
+  "credito": "Música: «Failing Defense», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-de-la-casa-rosada (oficial, verificada por la curaduría el 14/12/2026, leída 27/12/2026 en el repo: ocupa el lugar del fuerte de Buenos Aires del siglo XVIII y de la Aduana Taylor; conserva muros de ladrillo de un edificio de 1855; sus salas repasan unos 200 años de historia argentina, de la Revolución de Mayo de 1810 a la actualidad; un sector de arte exhibe el mural «Ejercicio Plástico» de David Alfaro Siqueiros; queda pegado a Plaza de Mayo; barrio Monserrat según la ficha de la curaduría)"
+ ],
+ "fotos": {
+  "n1": {
+   "file": "Casa Rosada façade.jpg"
+  },
+  "n2": {
+   "file": "Plaza de Mayo from the Cabildo.jpg"
+  },
+  "n3": {
+   "file": "Casa Rosada, Buenos Aires, Argentina.jpg"
+  },
+  "n4": {
+   "file": "Ejercicio Plastico Siqueiros Museo del Bicentenario.JPG"
+  },
+  "n5": {
+   "file": "Argentine flag at the May Square.jpg"
+  },
+  "n6": {
+   "file": "Casa Rosada de noche - Perspectiva Noroeste.JPG"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.25,
+   "texto": "¿Cuántos años de historia argentina recorre el Museo de la Casa Rosada, en Monserrat? ¡Unos doscientos! Y arrancan en 1810."
+  },
+  {
+   "k": "desg",
+   "gap": 0.3,
+   "texto": "Tres datos lo cuentan: 1810, la Revolución de Mayo, donde arranca el recorrido; 1855, de cuando conserva muros de ladrillo; y el siglo dieciocho, cuando ahí estaba el fuerte de Buenos Aires."
+  },
+  {
+   "k": "dato",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Y el arte? Un sector exhibe el mural Ejercicio Plástico, de David Alfaro Siqueiros."
+  },
+  {
+   "k": "otras",
+   "gap": 0.3,
+   "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda en Monserrat, pegado a la Plaza de Mayo."
+  },
+  {
+   "k": "fin",
+   "pad": 0.1,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Ya fuiste al Museo de la Casa Rosada? Contanos."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dato",
+ "corte": {
+  "fuente": "Ciudad de Buenos Aires",
+  "pieFoto": "Fotos: ",
+  "gancho": {
+   "numero": 200,
+   "arriba": "MUSEO CASA ROSADA",
+   "tFin": "@intro:doscientos",
+   "abajo": {
+    "t": "AÑOS DE HISTORIA",
+    "en": "@intro:años"
+   },
+   "chip": {
+    "t": "¡DESDE 1810!",
+    "en": "@intro:1810"
+   },
+   "planos": [
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.74
+     },
+     "b": {
+      "x": 0.52,
+      "y": 0.5,
+      "w": 0.68
+     },
+     "credito": "@credito:n1"
+    },
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n3"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n2"
+    }
+   ],
+   "mas": true
+  },
+  "desg": {
+   "t": "@desg",
+   "total": 3,
+   "titulo": "CADA PUNTO: UN DATO",
+   "col": 4,
+   "p": 92,
+   "g": 18,
+   "partes": [
+    {
+     "n": 3,
+     "label": "TRES DATOS",
+     "en": "@desg:Tres",
+     "color": "#ffc21a",
+     "nombres": [
+      {
+       "t": "1810: REVOLUCIÓN DE MAYO",
+       "en": "@desg:1810"
+      },
+      {
+       "t": "1855: MUROS DE LADRILLO",
+       "en": "@desg:1855"
+      },
+      {
+       "t": "SIGLO XVIII: EL FUERTE",
+       "en": "@desg:dieciocho"
+      }
+     ]
+    }
+   ]
+  },
+  "dato": {
+   "t": "@dato",
+   "lineas": [
+    {
+     "t": "SECTOR DE ARTE",
+     "en": "@dato:sector"
+    },
+    {
+     "t": "MURAL EXHIBIDO",
+     "en": "@dato:mural"
+    }
+   ],
+   "sello": {
+    "t": "SIQUEIROS",
+    "en": "@dato:Siqueiros"
+   },
+   "nombre": {
+    "t": "EJERCICIO PLÁSTICO",
+    "en": "@dato:Plástico"
+   },
+   "planos": [
+    {
+     "src": "@foto:n4",
+     "a": {
+      "x": 0.42,
+      "y": 0.5,
+      "w": 0.37
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.33
+     },
+     "credito": "@credito:n4"
+    },
+    {
+     "src": "@foto:n6",
+     "a": {
+      "x": 0.66,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.63,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:n6"
+    }
+   ]
+  },
+  "lista": {
+   "t": "@otras",
+   "titulo": "TRES DETALLES",
+   "nombres": [
+    {
+     "t": "ADUANA TAYLOR",
+     "en": "@otras:Aduana"
+    },
+    {
+     "t": "SALAS HASTA HOY",
+     "en": "@otras:actualidad"
+    },
+    {
+     "t": "MONSERRAT, PLAZA DE MAYO",
+     "en": "@otras:Monserrat"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:n5",
+     "a": {
+      "x": 0.66,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.63,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:n5"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n2"
+    },
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.43,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n3"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "¿YA FUISTE",
+    "AL MUSEO DE LA",
+    "CASA ROSADA?"
+   ],
+   "chip": null
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  },
+  "icono": "estrella"
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuántos años de historia argentina recorre el Museo de la Casa Rosada, en Monserrat? ¡Unos doscientos! Y arrancan en 1810."
+    },
+    {
+     "k": "desg",
+     "texto": "Tres datos lo cuentan: 1810, la Revolución de Mayo, donde arranca el recorrido; 1855, de cuando conserva muros de ladrillo; y el siglo dieciocho, cuando ahí estaba el fuerte de Buenos Aires."
+    },
+    {
+     "k": "dato",
+     "texto": "¿Y el arte? Un sector exhibe el mural Ejercicio Plástico, de David Alfaro Siqueiros."
+    },
+    {
+     "k": "otras",
+     "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda en Monserrat, pegado a la Plaza de Mayo."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Ya fuiste al Museo de la Casa Rosada? Contame.",
+     "minBeats": 4
+    },
+    {
+     "k": "cierre",
+     "texto": "El Museo de la Casa Rosada, en Monserrat, cuenta doscientos años. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuántos años de historia argentina recorre el Museo de la Casa Rosada, en Monserrat? ¡Unos doscientos! Y arrancan en 1810."
+    },
+    {
+     "k": "desg",
+     "texto": "Tres datos lo cuentan: 1810, la Revolución de Mayo, donde arranca el recorrido; 1855, de cuando conserva muros de ladrillo; y el siglo dieciocho, cuando ahí estaba el fuerte de Buenos Aires."
+    },
+    {
+     "k": "dato",
+     "texto": "¿Y el arte? Un sector exhibe el mural Ejercicio Plástico, de David Alfaro Siqueiros."
+    },
+    {
+     "k": "otras",
+     "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda en Monserrat, pegado a la Plaza de Mayo."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Ya fuiste al Museo de la Casa Rosada? Contalo en los comentarios y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más lugares así en chehagamos punto com"
+    }
+   ]
+  }
+ },
+ "nombre": "Museo de la Casa Rosada"
+}

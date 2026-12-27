@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-29",
+  "publishAt": "22:00",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Museo de la Casa Rosada, en Monserrat, en números: 200 años #Shorts",
+    "description": "¿Cuántos años de historia argentina recorre el Museo de la Casa Rosada, en Monserrat? Unos 200, de la Revolución de Mayo de 1810 a la actualidad. Está en el sitio del fuerte del siglo XVIII y de la Aduana Taylor, conserva muros de 1855 y exhibe el mural Ejercicio Plástico de Siqueiros. https://www.chehagamos.com/barrios/monserrat\n\nMúsica: «Failing Defense», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #monserrat #datos"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/barrios/monserrat",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-26",
+    "que": "Molde «La ciudad en números»: el Museo de la Casa Rosada, en Monserrat, con sus unos 200 años de historia, tres datos clave y el mural de Siqueiros.",
+    "musica": "Música: «Failing Defense», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-de-la-casa-rosada"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Museo de la Casa Rosada en números",
+      "subtitle": "Monserrat"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuántos años de historia argentina recorre el Museo de la Casa Rosada, en Monserrat? ¡Unos doscientos!\n\nVa de la Revolución de Mayo de 1810 a la actualidad. Ocupa el sitio del fuerte de Buenos Aires del siglo XVIII y de la Aduana Taylor, conserva muros de ladrillo de 1855 y exhibe el mural Ejercicio Plástico de David Alfaro Siqueiros.\n\n¿Ya fuiste? Contanos en los comentarios. Más datos así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Failing Defense», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #monserrat #datos"
+  },
+  "facebook": {
+    "text": "¿Cuántos años de historia argentina recorre el Museo de la Casa Rosada, en Monserrat? ¡Unos doscientos, desde 1810! ¿Ya fuiste? Monserrat en el sitio: https://www.chehagamos.com/barrios/monserrat"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Museo de la Casa Rosada en números",
+    "caption": "Museo de la Casa Rosada, Monserrat: unos 200 años de historia y 3 datos clave. ¿Ya fuiste? Guardalo. Más datos: link en el perfil. #buenosaires #monserrat #datos\n\nMúsica: «Failing Defense», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 4,
+    "rol": "cierra"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-27"
+  }
+}
