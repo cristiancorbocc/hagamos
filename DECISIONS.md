@@ -7,7 +7,7 @@
   tocan los que fallaron en alguna red, las reservas, los datos (guion, créditos, hoja de cuadros) ni los largos de YouTube y
   comerciales (`content/youtube/`), que antes se borraban a los 3 días.
 - **Descargas:** la subida del sitio no baja esos videos (sí los de `public/redes/v`, que leen Instagram y Facebook) y el control de
-  GitHub no baja ninguno. Se descargaban 7,2 GB en cada corrida; bajarlos tardaba de 5 a 13 minutos.
+  GitHub no baja ninguno. El corte de YouTube tampoco va al sitio: el robot se lo sube como archivo. Se descargaban 7,2 GB en cada corrida; bajarlos tardaba de 5 a 13 minutos.
 
 ## Auditoría de producto, tercera tanda (26/12/2026; dueño: «Dale, arrancá con la tercera tanda»)
 

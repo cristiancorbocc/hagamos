@@ -156,7 +156,8 @@ describe('workflows', () => {
   it('la subida no baja los videos que el sitio no sirve y sí los de redes; el control, ninguno (dueño, 26/12/2026)', () => {
     const ci = leer('.github/workflows/ci.yml');
     for (const yml of [subida, ci]) for (const p of ['!/remotion/moldes/auto/salida/*.mp4', '!/content/youtube/*.mp4']) expect(yml).toContain(p);
-    expect(subida).not.toContain('!/public/redes');
+    // TikTok baja su corte del sitio (PULL_FROM_URL); YouTube recibe el archivo.
+    expect(subida.match(/!\/public\/redes\S*/g)).toEqual(['!/public/redes/v/*.youtube.mp4']);
     expect(ci).toContain('!/public/redes/v/*.mp4');
   });
 

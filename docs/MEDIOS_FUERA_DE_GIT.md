@@ -85,4 +85,6 @@ turnos vigentes (hoy, mañana y reservas). Por eso se necesita un "estado" de me
 - Los `.mp4` de `content/youtube/` no se podan.
 - `subida-cloudflare.yml` y `ci.yml` bajan sin esos videos (`sparse-checkout`); el control, tampoco los de `public/redes/v`. Si un test
   necesita un video real, no lo va a encontrar en el control: usar uno de prueba.
+- **Qué video tiene que estar en el sitio:** el principal (lo leen Instagram, Facebook y Threads) y `.tiktok.mp4` (TikTok lo baja con
+  `PULL_FROM_URL`). `.youtube.mp4` no: el robot sube el archivo a YouTube, así que la subida del sitio no lo baja ni lo publica.
 - Falta: el mismo recorte en los demás robots que bajan todo (`moldes-auto` y `redes` → producir, los más lentos).

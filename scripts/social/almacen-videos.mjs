@@ -71,10 +71,14 @@ const loTieneGit = (video) => {
   }
 };
 
+/** El corte de YouTube no va al sitio (26/12/2026): el robot se lo sube a YouTube como archivo. El principal lo leen Instagram,
+ * Facebook y Threads, y el corte de TikTok lo lee TikTok: esos sí tienen que estar en el aire. @param {string} ruta */
+export const soloParaYoutube = (ruta) => ruta.endsWith('.youtube.mp4');
+
 /** De dónde bajarlo: el Release y, si falla, el sitio (los de public/ que ya están en el aire). @param {string} video @param {string} asset */
 export const origenes = (video, asset) => [
   `https://github.com/${REPO}/releases/download/${TAG_VIDEOS}/${asset}`,
-  ...(/^public\/redes\/v\/[a-z0-9.-]+$/.test(video) ? [`https://www.chehagamos.com/${video.slice('public/'.length)}`] : []),
+  ...(/^public\/redes\/v\/[a-z0-9.-]+$/.test(video) && !soloParaYoutube(video) ? [`https://www.chehagamos.com/${video.slice('public/'.length)}`] : []),
 ];
 
 /** Deja en el disco el video de su vale, si falta o es otro. Tira si ningún origen da exactamente el guardado.
@@ -133,7 +137,7 @@ if (process.argv[1]?.endsWith('almacen-videos.mjs')) {
   if (cmd === 'guardar') guardarVideos(rutas.filter((r) => existsSync(r)));
   else if (cmd === 'traer') {
     const subida = rutas.includes('--subida');
-    const videos = rutas.filter((r) => r !== '--subida').flatMap(videosDe);
+    const videos = rutas.filter((r) => r !== '--subida').flatMap(videosDe).filter((v) => !subida || !soloParaYoutube(v));
     let n = 0;
     for (const v of videos) {
       try {

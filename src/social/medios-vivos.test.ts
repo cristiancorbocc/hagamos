@@ -184,6 +184,12 @@ describe('bajar: antes del build del sitio', () => {
     expect(readFileSync(join(root, 'public/redes/p/2026-12-12/01.jpg'), 'utf8')).toBe('placa');
     expect(readFileSync(join(root, 'public/redes/p/2026-12-12/historia/01.png'), 'utf8')).toBe('historia');
   });
+  it('no trae el corte de YouTube (no se sirve en el sitio) y sí el de TikTok', () => {
+    const root = tmp();
+    const f = ghFalso({ 'v__2026-12-12.youtube.mp4': 'yt', 'v__2026-12-12.tiktok.mp4': 'tt' });
+    expect(bajarMedios({ root, gh: f.gh, log: sinLog })).toMatchObject({ ok: true, bajados: 1 });
+    expect(existsSync(join(root, 'public/redes/v/2026-12-12.tiktok.mp4'))).toBe(true);
+  });
   it('sin Release o con el Release caído no tira y no baja nada', () => {
     const root = tmp();
     expect(bajarMedios({ root, gh: ghFalso(null).gh, log: sinLog })).toMatchObject({ ok: true, bajados: 0 });

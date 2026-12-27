@@ -183,7 +183,8 @@ export function bajarMedios({ root = '.', gh = ghReal, dryRun = false, log = con
     const faltan = [];
     for (const nombre of remotos.keys()) {
       const rel = rutaDeAsset(nombre);
-      if (rel && !existsSync(join(root, RAIZ_MEDIOS, rel))) faltan.push({ nombre, destino: join(root, RAIZ_MEDIOS, rel) });
+      // Lo que baja de acá va al sitio, y el corte de YouTube no se sirve ahí (almacen-videos.mjs, soloParaYoutube).
+      if (rel && !rel.endsWith('.youtube.mp4') && !existsSync(join(root, RAIZ_MEDIOS, rel))) faltan.push({ nombre, destino: join(root, RAIZ_MEDIOS, rel) });
     }
     if (dryRun) {
       log(`[prueba] bajaría ${faltan.length} de ${remotos.size} medios del Release ${TAG}`);

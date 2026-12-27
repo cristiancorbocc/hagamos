@@ -73,6 +73,11 @@ describe('almacén de videos', () => {
     expect(origenes('remotion/moldes/auto/salida/x.mp4', 'a.mp4')).toHaveLength(1);
   });
 
+  it('el corte de YouTube no está en el sitio: solo sale del Release', () => {
+    expect(origenes('public/redes/v/x.youtube.mp4', 'a.mp4')).toHaveLength(1);
+    expect(origenes('public/redes/v/x.tiktok.mp4', 'a.mp4')).toHaveLength(2);
+  });
+
   it('cada versión tiene su nombre: la nueva no pisa a la anterior', () => {
     guardarVideos([v()], opciones());
     copyFileSync(valeDe(v()), join(dir, 'viejo.mp4.nube.json'));
