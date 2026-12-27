@@ -278,4 +278,17 @@ describe('Empieza pronto y fecha tipo calendario (07/12/2026)', () => {
     expect(document.querySelectorAll('.event-card .cal-block').length).toBe(3);
     expect(document.querySelector('.event-card .cal-block')?.textContent).toBe('HOY10');
   });
+
+  it('sin nada en 3 horas ofrece lo próximo de hoy; sin nada más en el día, no ocupa lugar (27/12/2026)', () => {
+    const pagina = (now: string) => (
+      <RouterProvider initialPath="/agenda">
+        <AgendaPage events={[ev('a-la-noche', TODAY, TODAY, { schedule: 'Martes, 21 h.' })]} now={new Date(now)} />
+      </RouterProvider>
+    );
+    const { unmount } = render(pagina('2026-11-10T15:00:00Z'));
+    expect(within(screen.getByRole('region', { name: 'Lo próximo que arranca' })).getByRole('link')).toHaveTextContent('En 9 h');
+    unmount();
+    render(pagina('2026-11-11T01:00:00Z'));
+    expect(screen.queryByRole('region', { name: /Empieza pronto|Lo próximo/ })).toBeNull();
+  });
 });

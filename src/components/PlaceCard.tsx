@@ -91,11 +91,12 @@ export function PlaceCard({
       ) : (
         // Una sola fila, como la tarjeta de la agenda (07/12/2026): sumar a la salida y dos íconos (cómo llegar, guardar).
         <div className="card-actions card-actions--row">
-          <a className="icon-btn" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={p.id}>
+          <a className="icon-btn icon-btn--palabra" href={placeMapUrl(p)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="place" data-ev-id={p.id}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
               <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
               <circle cx="12" cy="9.5" r="2.5" />
             </svg>
+            <span aria-hidden="true">Cómo llegar</span>
             <span className="visually-hidden">Cómo llegar: {p.name} (se abre en otra pestaña)</span>
           </a>
           <BookmarkToggle kind="lugar" id={p.id} title={p.name} icon />

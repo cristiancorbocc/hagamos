@@ -1,13 +1,22 @@
 import './ElegidosFinde.css';
-import { agendaPath, displayTitle, filterEvents } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle } from '../events/agenda';
 import { elegidosDelFinde, type Elegido } from '../events/elegidos';
 import type { AgendaEvent } from '../events/importer';
 import { WHO_SLUG } from '../events/salidaUrl';
 import { esDeTarde } from '../events/times';
+import { eventPhoto } from '../photos/eventPhoto';
 import { Link } from '../router';
+import { CardPhoto } from './CardPhoto';
+import { PhotoScope, useCardImage } from './PhotoScope';
 
 /** Con menos que esto no es una selección. */
 const MINIMO = 3;
+
+/** Con el aviso de “Foto ilustrativa” si no es la del lugar. */
+function Foto({ event: e, primera }: { event: AgendaEvent; primera: boolean }) {
+  const f = useCardImage(e.id, e.category, eventPhoto(e, AGENDA_EVENTS));
+  return f && <CardPhoto src={f.src} illustrative={f.illustrative} alt={f.illustrative ? '' : (e.venue ?? '')} credito={f.credito} priority={primera} />;
+}
 
 function salidaHref(x: Elegido): string {
   const q = new URLSearchParams({ cuando: 'finde' });
@@ -18,29 +27,27 @@ function salidaHref(x: Elegido): string {
 }
 
 /**
- * Arriba de la lista completa de /agenda/este-finde. Sin fotos a propósito: los mismos planes están más abajo con la
- * suya, y una foto no se repite en la misma pantalla.
+ * Arriba de la lista completa de /agenda/este-finde. Con foto y en una fila que se desliza (dueño, 27/12/2026): es la
+ * mejor recomendación del sitio y se leía como una lista de texto.
  */
 export function ElegidosFinde({ events, today }: { events: readonly AgendaEvent[]; today: string }) {
   const lista = elegidosDelFinde(events, today);
   if (lista.length < MINIMO) return null;
-  const total = filterEvents(events, 'weekend', today).length;
   return (
-    <section className="agenda-section elegidos" aria-labelledby="elegidos-title">
+    <section className="agenda-section elegidos elegidos--finde" aria-labelledby="elegidos-title">
       <h2 id="elegidos-title" className="section-title">
         Nuestros {lista.length} elegidos
       </h2>
       <p className="elegidos__criterio">Los elige Che, hagamos: uno para cada forma de salir y con su fuente. Nadie paga por estar acá.</p>
-      {/* En el celular la lista completa queda varias pantallas abajo: quien ya sabe qué busca, salta. */}
-      <a href="#todo-el-finde" className="elegidos__salida">
-        Ir a los {total} planes del finde
-      </a>
+      {/* Reparto de fotos propio: este bloque y la lista se hidratan en otro orden que en el HTML. */}
+      <PhotoScope>
       <ol>
-        {lista.map((x) => {
+        {lista.map((x, i) => {
           const titulo = displayTitle(x.event.title);
           const donde = [x.event.venue && !titulo.toLowerCase().includes(x.event.venue.toLowerCase()) ? x.event.venue : '', x.event.barrio, x.event.free === true ? 'Gratis' : ''];
           return (
             <li key={x.id}>
+              <Foto event={x.event} primera={i === 0} />
               <p className="elegidos__para">{x.para}</p>
               <Link to={agendaPath(x.id)} className="elegidos__titulo" data-ev="select_content" data-ev-type="event" data-ev-id={x.id} data-ev-label="elegido_finde">
                 {titulo}
@@ -54,7 +61,7 @@ export function ElegidosFinde({ events, today }: { events: readonly AgendaEvent[
           );
         })}
       </ol>
-      <span id="todo-el-finde" />
+      </PhotoScope>
     </section>
   );
 }

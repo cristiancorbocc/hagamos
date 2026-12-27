@@ -7,7 +7,7 @@ export function guideShareUrl(path: string, source: 'whatsapp', campaign: ShareC
 }
 
 /** Mandar una guía por WhatsApp: la persona elige a quién (en Argentina, la forma en que más se comparte). */
-export function ShareGuide({ path, title, en = false }: { path: string; title: string; en?: boolean }) {
+export function ShareGuide({ path, title, en = false, corto = false }: { path: string; title: string; en?: boolean; /** Fila angosta: entra al lado de otros botones. */ corto?: boolean }) {
   const text = en ? `${title}\n${guideShareUrl(path, 'whatsapp')}` : `Che, mirá esto: ${title}\n${guideShareUrl(path, 'whatsapp')}`;
   return (
     <div className="share-guide card-actions">
@@ -21,7 +21,7 @@ export function ShareGuide({ path, title, en = false }: { path: string; title: s
         data-ev-id={path}
         data-ev-label="whatsapp"
       >
-        {en ? 'Share on WhatsApp' : 'Mandar por WhatsApp'}
+        {en ? 'Share on WhatsApp' : corto ? 'Mandar al grupo' : 'Mandar por WhatsApp'}
         <span className="visually-hidden">{en ? ' (opens in a new tab)' : ' (se abre en otra pestaña)'}</span>
       </a>{' '}
       <ShareMenu path={path} text={title} type="post" id={path} campaign="guia" en={en} className="btn btn--secondary btn--small" />

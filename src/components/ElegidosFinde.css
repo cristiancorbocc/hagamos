@@ -56,3 +56,43 @@
     column-gap: var(--s5);
   }
 }
+
+/* El finde: tarjetas con foto en una fila que se desliza; en la compu, las cinco a la vista (27/12/2026). */
+.elegidos--finde ol {
+  display: flex;
+  gap: var(--s3);
+  margin-inline: calc(-1 * var(--s4));
+  padding: 0 var(--s4) var(--s2);
+  border: 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--s4);
+  scrollbar-width: thin;
+}
+.elegidos--finde li {
+  position: relative;
+  flex: 0 0 min(76%, 17rem);
+  padding: 0 var(--s3) var(--s1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.elegidos--finde .card-photo {
+  margin: 0 calc(-1 * var(--s3)) var(--s2);
+  border-radius: 0;
+}
+.elegidos--finde .card-photo img {
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+@media (min-width: 1024px) {
+  .elegidos--finde ol {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}

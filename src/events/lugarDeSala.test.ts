@@ -17,6 +17,12 @@ describe('la ficha de la sala de una actividad', () => {
     expect(id('Tramway Histórico de Buenos Aires')).toBe('tranvia-historico-de-caballito');
   });
 
+  it('reconocer muchas salas no traba la página: abrir una ficha pregunta por cientos (27/12/2026)', () => {
+    const t = performance.now();
+    for (let i = 0; i < 2000; i++) lugarDeSala(`Sala Inventada Número ${i}`);
+    expect(performance.now() - t).toBeLessThan(1500);
+  });
+
   it('nunca por parecido', () => {
     for (const v of ['', 'Plaza Dorrego', 'Asociación Armenia', 'Bar al lado de Bebop Club', 'Una sala que no conocemos']) expect(id(v), v).toBeUndefined();
   });

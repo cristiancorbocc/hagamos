@@ -187,15 +187,15 @@ function EmpiezaPronto({ events, today, now: fixedNow }: { events: readonly Agen
   // En el HTML (y al hidratar) no hay hora: null. Después, el minuto actual, que se actualiza solo.
   const minuto = useSyncExternalStore(cadaMedioMinuto, minutoActual, sinHora);
   const now = minuto === null ? null : (fixedNow ?? new Date(minuto * 60_000));
-  const lista: Pronto[] = now ? empiezanPronto(events, today, now) : [];
+  const pronto = now ? empiezanPronto(events, today, now) : [];
+  // Sin nada en las próximas 3 horas (de madrugada, sobre todo), lo primero que arranca hoy; si ya no queda nada, no sale.
+  const lista: Pronto[] = now && pronto.length === 0 ? empiezanPronto(events, today, now, 1440, 4) : pronto;
+  if (now && lista.length === 0) return null;
   return (
     <section className="agenda-section pronto" aria-labelledby="agenda-pronto">
       <h2 id="agenda-pronto" className="section-title">
-        Empieza pronto
+        {now && pronto.length === 0 ? 'Lo próximo que arranca' : 'Empieza pronto'}
       </h2>
-      {now && lista.length === 0 ? (
-        <p className="pronto-vacio">Nada más arranca en las próximas 3 horas con hora publicada. Abajo, todo lo de hoy.</p>
-      ) : (
         <ol className="pronto-list" aria-busy={now ? undefined : true}>
           {lista.map(({ event: e, hora, faltan }) => (
             <li key={e.id} data-cat={e.category}>
@@ -209,7 +209,6 @@ function EmpiezaPronto({ events, today, now: fixedNow }: { events: readonly Agen
             </li>
           ))}
         </ol>
-      )}
     </section>
   );
 }
@@ -397,6 +396,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const zonaValida = (z: string) => z === 'all' || zones.includes(z as Zone) || (z.startsWith('b:') && zones.some((x) => barriosOf(x).includes(z.slice(2))));
   const ultimos = guardados && zonaValida(guardados.zone) ? guardados : null;
   // ¿Lleva respuesta directa y preguntas? Las mismas condiciones que landingSummary y fechaSummary (ResumenLanding).
+  // “Hoy” y “Este finde” (dueño, 27/12/2026: «Avanza con todo»): primero los planes. El párrafo entero va después de la lista.
+  const directa = landing?.path === '/agenda/hoy' || landing?.path === '/agenda/este-finde';
   const conResumen = !!landing && tieneResumen(landing) && (landing.pasada !== undefined || filterEvents(scoped, landing.when, today).length > 0);
   const title = landing?.title ??(fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires');
   // “Hoy” y el primer día de la tira son lo mismo: se marcan juntos.
@@ -481,6 +482,22 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
     setSearchOpen(false);
   };
 
+  const acciones = landing && (
+      <div className={directa ? 'acciones-fila acciones-fila--corrida' : 'acciones-fila'}>
+        {conResumen && (
+          <Suspense fallback={null}>
+            <Resumen landing={landing} events={events} today={today} parte="compartir" />
+          </Suspense>
+        )}
+        <p className="map-cta">
+          <Link to={mapaHref} className="btn btn--secondary btn--small" data-ev="explore" data-ev-id="mapa" data-ev-label={selectedDay ? 'agenda_dia' : 'agenda'}>
+            {directa ? <>Mapa<span className="visually-hidden">{landing.when === 'today' ? ' con lo de hoy' : ' de la agenda'}</span></> : selectedDay === today ? 'Ver lo de hoy en el mapa' : selectedDay ? 'Ver ese día en el mapa' : 'Ver la agenda en el mapa'}
+          </Link>
+        </p>
+        {conResumen && <ShareGuide path={landing.path} title={landing.seoTitle} corto={directa} />}
+      </div>
+  );
+
   return (
     <div className="agenda">
       {(fixedCategory || landing) && (
@@ -530,32 +547,22 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
       )}
       {/* En la agenda general el resumen va después de la lista (auditoría UX-04, 22/12/2026): en el celular ocupaba la
           primera pantalla y no se veía ningún plan. En las páginas de una fecha o de "hoy" sigue arriba: es la respuesta. */}
-      {landing && conResumen && (
+      {directa && conResumen && (
+        <Suspense fallback={null}>
+          <Resumen landing={landing} events={events} today={today} parte="corto" />
+        </Suspense>
+      )}
+      {landing && conResumen && !directa && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="accesos" />
           <Resumen landing={landing} events={events} today={today} parte="resumen" />
           {landing.path === '/agenda/fin-de-ano' && !landing.pasada && <Resumen landing={landing} events={events} today={today} parte="por-hora" />}
-          {landing.when === 'weekend' && <Resumen landing={landing} events={events} today={today} parte="elegidos" />}
         </Suspense>
       )}
       {/* Una sola fila: Mandar al grupo (si hay planes) + mapa + Compartir. Si hay "Mandar al grupo", sobra el otro WhatsApp. */}
-      {landing && (
-      <div className="acciones-fila">
-        {conResumen && (
-          <Suspense fallback={null}>
-            <Resumen landing={landing} events={events} today={today} parte="compartir" />
-          </Suspense>
-        )}
-        <p className="map-cta">
-          <Link to={mapaHref} className="btn btn--secondary btn--small" data-ev="explore" data-ev-id="mapa" data-ev-label={selectedDay ? 'agenda_dia' : 'agenda'}>
-            {selectedDay === today ? 'Ver lo de hoy en el mapa' : selectedDay ? 'Ver ese día en el mapa' : 'Ver la agenda en el mapa'}
-          </Link>
-        </p>
-        {conResumen && <ShareGuide path={landing.path} title={landing.seoTitle} />}
-      </div>
-      )}
+      {landing && !directa && acciones}
       {/* Solo el finde y Música llevan calendario: lo decide ResumenLanding, que se baja aparte. */}
-      {(landing?.when === 'weekend' ? conResumen : fixedCategory) && (
+      {fixedCategory && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="calendario" />
         </Suspense>
@@ -835,6 +842,12 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           </div>
 
           {/* Cada combinación de filtros es una pantalla nueva: sus fotos de referencia no se repiten entre sí. */}
+          {directa && conResumen && !narrowed && when === 'weekend' && (
+            <Suspense fallback={null}>
+              <Resumen landing={landing} events={events} today={today} parte="elegidos" />
+            </Suspense>
+          )}
+          {directa && acciones}
           <PhotoScope key={`${filterKey}|${query}`}>
           {/* Al cambiar de día o de filtro, la lista aparece con un fundido corto (sin movimiento si se pidió). */}
           <div className="agenda-results">
@@ -1022,6 +1035,12 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         </Suspense>
       )}
 
+      {directa && conResumen && (
+        <Suspense fallback={null}>
+          <Resumen landing={landing} events={events} today={today} parte="resumen" />
+          {landing?.when === 'weekend' && <Resumen landing={landing} events={events} today={today} parte="calendario" />}
+        </Suspense>
+      )}
       {!landing && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="resumen" />

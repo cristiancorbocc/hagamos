@@ -135,6 +135,17 @@ describe('gastronomía: filtros de /lugares', () => {
     expect(window.location.search).toBe('?tipo=comer&barrio=almagro&ocasion=clasicos');
   });
 
+  it('el barrio filtra cualquier tipo de lugar y no se pierde al cambiarlo (27/12/2026)', async () => {
+    const user = userEvent.setup();
+    abrir('/lugares?tipo=noche&barrio=san-telmo');
+    const enSanTelmo = PLACES.filter((p) => p.barrio === 'San Telmo');
+    expect(screen.getByRole('button', { name: 'Filtros · 1' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Todo sobre San Telmo' })).toHaveAttribute('href', '/barrios/san-telmo');
+    await user.click(within(screen.getByRole('group', { name: 'Qué buscás' })).getByRole('button', { name: 'Todo' }));
+    expect(window.location.search).toBe('?barrio=san-telmo');
+    expect(screen.getByRole('status')).toHaveTextContent(`${enSanTelmo.length} lugares`);
+  });
+
   it('barrio en el panel; cambiar a una zona de la que no es lo suelta', async () => {
     const user = userEvent.setup();
     abrir('/lugares?tipo=comer');

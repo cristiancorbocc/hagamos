@@ -96,6 +96,19 @@ const VENUE_POOLS: ReadonlyArray<readonly [RegExp, string]> = [
  * otra banda o a otro espectáculo (El Teatro Flores, San Martín, el interior del Vorterix).
  */
 export const VENUE_FICHAS: ReadonlyArray<readonly [patron: RegExp, ficha: string, galeria: readonly number[]]> = [
+  // 27/12/2026: su ficha tiene foto propia y el plan salía con una genérica (el Kiyome, con un edificio de Puerto Madero).
+  [/^jardin japones/, 'jardin-japones', [1, 2]],
+  [/^museo de arte popular/, 'museo-arte-popular', [1, 2]],
+  [/^teatro premier/, 'teatro-premier', []],
+  [/^teatro maipo/, 'teatro-maipo', [1]],
+  [/^teatro liceo/, 'teatro-liceo', []],
+  [/^pulperia argentina/, 'pulperia-argentina', []],
+  [/^plaza arenales/, 'plaza-arenales', [1, 2]],
+  [/^parque los andes/, 'parque-los-andes', []],
+  [/^parque chacabuco/, 'parque-chacabuco', [1, 2]],
+  [/^museo sivori/, 'museo-sivori', [1, 2]],
+  [/^museo casa carlos gardel/, 'museo-casa-gardel', [1, 2]],
+  [/^cafe tortoni/, 'cafe-tortoni', [1, 2]],
   [/^teatro vorterix/, 'teatro-vorterix', []],
   [/cultural konex/, 'konex', [1]],
   [/^la trastienda/, 'la-trastienda', [1]],
@@ -174,7 +187,19 @@ export const VENUE_FICHAS: ReadonlyArray<readonly [patron: RegExp, ficha: string
   [/^plaza julio cortazar/, 'feria-plaza-julio-cortazar', []],
 ];
 
-const fichaDe = (venue: string) => VENUE_FICHAS.find(([re]) => re.test(norm(venue)));
+/** El primer renglón de una lista que nombra a la sala. El nombre se limpia una vez, no una por renglón, y se recuerda:
+ * abrir una ficha de Lugares pregunta por cientos de salas y trababa la página 2 s (27/12/2026). */
+function porSala<T extends readonly [RegExp, ...unknown[]]>(lista: readonly T[]) {
+  const vistas = new Map<string, T | undefined>();
+  return (venue: string): T | undefined => {
+    if (!vistas.has(venue)) {
+      const limpio = norm(venue);
+      vistas.set(venue, lista.find(([re]) => re.test(limpio)));
+    }
+    return vistas.get(venue);
+  };
+}
+const fichaDe = porSala(VENUE_FICHAS);
 /** Id de la ficha de la sala de un plan: "Combinar con algo cerca" no ofrece el mismo lugar al que ya vas. */
 export const fichaDeSala = (venue: string | undefined): string | undefined => fichaDe(venue ?? '')?.[1];
 const fotosDeFicha = (venue: string): string[] => {
@@ -185,7 +210,8 @@ const fotosDeFicha = (venue: string): string[] => {
 /** Lo que el reparto de fotos necesita de cada actividad. */
 type FotoInput = Pick<AgendaEvent, 'id' | 'venue' | 'category' | 'start' | 'foto'> & { sourceName?: string };
 
-const venuePool = (venue: string) => VENUE_POOLS.find(([re]) => re.test(norm(venue)))?.[1];
+const poolDe = porSala(VENUE_POOLS);
+const venuePool = (venue: string) => poolDe(venue)?.[1];
 
 /**
  * Reparte las fotos de sala sin repetir: recorre las actividades en orden fijo (fecha y id) y a cada una le da la

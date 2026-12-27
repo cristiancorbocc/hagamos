@@ -62,8 +62,8 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
   const coords = e.lat !== null && e.lng !== null ? ([e.lat, e.lng] as const) : e.venue ? (VENUE_COORDS[venueKey(e.venue)] ?? null) : null;
   const costo = costoDe(e);
   const datos: Dato[] = [
-    { icono: 'tipo', texto: e.category },
-    ...(e.free === true ? [{ icono: 'gratis' as const, texto: 'Gratis' }] : costo === 'gorra' || costo === 'entrada' ? [{ icono: 'entrada' as const, texto: COSTO_LABEL[costo] }] : []),
+    // Tipo y “Gratis” ya están arriba del título: acá va lo que falta (27/12/2026).
+    ...(e.free !== true && (costo === 'gorra' || costo === 'entrada') ? [{ icono: 'entrada' as const, texto: COSTO_LABEL[costo] }] : []),
     ...(e.barrio || zone ? [{ icono: 'lugar' as const, texto: (e.barrio ?? zone)! }] : []),
     ...(e.category === 'Infantil' ? [{ icono: 'chicos' as const, texto: 'Para chicos' }] : []),
   ];
@@ -154,8 +154,9 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
       <QuickActions watch={actionsRef} whatsappHref={whatsappHref(eventWhatsappText(e), 'agenda')} mapsHref={mapsUrl(e)} title={displayTitle(e.title)} type="event" id={e.id} />
       <EspacioPublicitario espacio="ficha-banner" seccion="agenda" />
 
-      <p className="event-summary">{summary.text}</p>
+      {/* Primero de qué se trata; el resumen con fecha, lugar y costo (ya están en la caja) queda después. */}
       {e.description && <p>{e.description}</p>}
+      <p className="event-summary">{summary.text}</p>
 
       <Suspense fallback={null}>
         <Sala event={e} />

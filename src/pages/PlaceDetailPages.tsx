@@ -8,7 +8,8 @@ import { PageHeading } from '../components/PageHeading';
 import { PlaceCard, PlacePhoto } from '../components/PlaceCard';
 import { PlanThumb } from '../components/PlanThumb';
 import { QuickActions } from '../components/QuickActions';
-import { HorarioLugar } from '../components/HorarioLugar';
+import { AbiertoAhora } from '../components/AbiertoAhora';
+import { HorarioDeHoy, HorarioLugar } from '../components/HorarioLugar';
 import { horarioDe, horarioFilas } from '../places/horarios';
 import { guideShareUrl } from '../components/ShareGuide';
 import { ShareMenu } from '../components/ShareMenu';
@@ -43,12 +44,9 @@ const AIRE_LIBRE = new Set<Place['kind']>(['Parque', 'Paseo']);
 /** Datos de un vistazo de un lugar, con lo que ya está en la guía. */
 export function datosLugar(p: Place): Dato[] {
   return [
-    { icono: 'tipo', texto: p.kind },
-    ...(p.free ? [{ icono: 'gratis' as const, texto: 'Gratis' }] : []),
+    // Tipo, “Gratis”, “Con chicos” y el barrio ya están junto al título: acá va lo que falta (27/12/2026).
     ...(AIRE_LIBRE.has(p.kind) ? [{ icono: 'aire' as const, texto: 'Al aire libre' }] : []),
-    ...(p.kids ? [{ icono: 'chicos' as const, texto: 'Con chicos' }] : []),
     ...(horarioDe(p.id) ? [{ icono: 'hora' as const, texto: 'Horario verificado' }] : []),
-    { icono: 'lugar', texto: p.barrio },
   ];
 }
 
@@ -340,6 +338,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         {sello && <span className="badge badge--ticket">{sello}</span>}
         {p.free && <span className="badge badge--free">Gratis</span>}
         {p.kids && <span className="badge badge--ticket">Con chicos</span>}
+        <AbiertoAhora id={p.id} />
       </div>
       <PageHeading title={p.name} />
       <p className="event-where">
@@ -364,7 +363,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         </div>
         <div>
           <dt>Horario</dt>
-          <dd>{horarioDe(p.id) ? <a href="#horario-titulo">Confirmado en la fuente: ver abajo</a> : 'Confirmalo en el sitio oficial antes de ir'}</dd>
+          <dd>{horarioDe(p.id) ? <HorarioDeHoy id={p.id} /> : 'Confirmalo en el sitio oficial antes de ir'}</dd>
         </div>
         {p.kids && (
           <div>

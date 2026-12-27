@@ -63,7 +63,7 @@ function Accesos({ day }: { day: string }) {
  * 150 kB de la primera visita); el pre-render la registra en `ssrComponents` y `preloadRoute` la trae antes de montar,
  * así el primer render ya la tiene.
  */
-export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'accesos' | 'resumen' | 'preguntas' | 'compartir' | 'por-hora' | 'hoy' | 'elegidos' | 'lista' | 'calendario'; /** Con `parte="hoy"` y `parte="lista"`: lo que se muestra, ya filtrado. */ hoy?: readonly AgendaEvent[]; /** Con `parte="lista"`: primer día que se mira. */ desde?: string }) {
+export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'accesos' | 'corto' | 'resumen' | 'preguntas' | 'compartir' | 'por-hora' | 'hoy' | 'elegidos' | 'lista' | 'calendario'; /** Con `parte="hoy"` y `parte="lista"`: lo que se muestra, ya filtrado. */ hoy?: readonly AgendaEvent[]; /** Con `parte="lista"`: primer día que se mira. */ desde?: string }) {
   // /agenda/categoria/<slug>: la categoría sale de la dirección (así AgendaPage, que va en el JS de entrada, no la pasa).
   const slug = /^\/agenda\/categoria\/([a-z-]+)$/.exec(useRouter().path)?.[1];
   const categoria = slug ? categoryFromSlug(slug) : null;
@@ -105,6 +105,7 @@ export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { 
   const s = !landing ? (categoria ? categoriaSummary(categoria, events, today) : agendaSummary(events, today)) : landing.fecha ? fechaSummary(landing, events, today) : landingSummary(landing, events, today);
   if (!s) return null;
   if (parte === 'accesos') return landing && !landing.pasada ? <Accesos day={landing.when} /> : null;
+  if (parte === 'corto') return s.corto ? <p className="agenda-corto">{s.corto}</p> : null;
   if (parte === 'resumen') return <p className="lead agenda-summary">{s.text}</p>;
   const abre = landing ? queAbre(landing.when) : [];
   return (

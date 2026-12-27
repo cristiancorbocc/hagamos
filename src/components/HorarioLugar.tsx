@@ -6,6 +6,23 @@ const VERIFIED_FMT = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: '
 const noSubscribe = () => () => undefined;
 const minuto = () => Math.floor(Date.now() / 60000);
 
+/** En la caja de datos: el horario de hoy, sin bajar (dueño, 27/12/2026). En el HTML, sin día, solo el link a la tabla. */
+export function HorarioDeHoy({ id }: { id: string }) {
+  const min = useSyncExternalStore(noSubscribe, minuto, () => null);
+  const h = horarioDe(id);
+  if (!h) return null;
+  const hoy = min === null ? null : ahoraEnBA(new Date(min * 60000));
+  const franjas = hoy ? (h.dias[hoy.dia as 0] ?? []) : [];
+  // Un feriado puede cambiar todo: sin que la fuente lo diga, no se da un horario.
+  const texto = !hoy || esFeriado(hoy.fecha) ? null : franjas.length > 0 ? `Hoy de ${franjas.map((f) => `${f.desde} a ${f.hasta}`).join(' y de ')} h` : 'Hoy cierra';
+  return (
+    <>
+      {texto && <>{texto} · </>}
+      <a href="#horario-titulo">{texto ? 'Todos los días' : 'Confirmado en la fuente: ver abajo'}</a>
+    </>
+  );
+}
+
 /**
  * Horario de la ficha (dueño, 06/12/2026, recomendación 4): solo si está confirmado en la fuente oficial y vigente
  * (45 días). Se muestra tal cual lo dice la fuente, con link y fecha de lectura, y "Abierto ahora" / "Cerrado ahora"

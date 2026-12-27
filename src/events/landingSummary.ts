@@ -11,6 +11,8 @@ import type { Landing } from './landings';
 
 export interface LandingSummary {
   text: string;
+  /** Una línea para arriba de la lista (hoy y el finde); el texto entero va abajo. */
+  corto?: string;
   /** Descripción para buscadores cuando conviene otra que el texto (≤160, sin cortar): las páginas de fecha. */
   description?: string;
   faq: Array<{ q: string; a: string }>;
@@ -115,6 +117,8 @@ export function landingSummary(landing: Landing, events: readonly AgendaEvent[],
   const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}, por ejemplo ${join(free.slice(0, 2).map(label))}.` : '';
   const text = `${when} hay ${plural(list.length, 'actividad', 'actividades')} en ${plural(cuantosLugares(list), 'lugar', 'lugares')} de la Ciudad de Buenos Aires${cats ? `, entre ellas ${cats}` : ''}.${freeText} Todas, abajo, con su fuente oficial.`;
 
+  const corto = `${plural(list.length, 'plan', 'planes')} en ${plural(cuantosLugares(list), 'lugar', 'lugares')}${free.length > 0 ? `, ${free.length} gratis` : ''}. Cada uno, con su fuente.`;
+
   const span = landing.when === 'today' ? 'hoy' : 'este fin de semana';
   const faq: LandingSummary['faq'] = [];
   if (free.length > 0)
@@ -143,7 +147,7 @@ export function landingSummary(landing: Landing, events: readonly AgendaEvent[],
       a: `Sí: ${f.name} (${formatLongDay(feriado.date)}) es feriado nacional por ${f.motivo}, según el calendario oficial (${FERIADOS_FUENTE}). Lo que hay ese día está en /agenda/${f.slug}. Muchos museos y teatros abren igual; confirmá el horario en la fuente de cada actividad.`,
     });
   }
-  return { text, faq };
+  return { text, corto, faq };
 }
 
 const sumarDias = (iso: string, n: number) => {

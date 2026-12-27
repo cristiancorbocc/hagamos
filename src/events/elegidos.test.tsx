@@ -63,7 +63,9 @@ describe('los 5 elegidos del finde', () => {
     // De noche, sin momento (es lo de por defecto); de 11 a 18 h, a la tarde.
     expect(within(s).getByRole('link', { name: 'Armá la salida con esto: Plan jazz' })).toHaveAttribute('href', '/arma-tu-salida?cuando=finde&plan=e-jazz');
     expect(within(s).getByRole('link', { name: 'Armá la salida con esto: Plan feria' })).toHaveAttribute('href', '/arma-tu-salida?cuando=finde&momento=tarde&plan=e-feria');
-    expect(within(s).getByRole('link', { name: 'Ir a los 6 planes del finde' })).toHaveAttribute('href', '#todo-el-finde');
+    // Cada uno con su foto; si no es del lugar, lo dice (27/12/2026).
+    expect(s.querySelectorAll('.card-photo img')).toHaveLength(5);
+    expect(s.querySelectorAll('.ilustrativa')).toHaveLength(5);
     unmount();
     render(<RouterProvider><ElegidosFinde events={EVENTOS.slice(0, 2)} today={MIE} /></RouterProvider>);
     expect(screen.queryByRole('region')).toBeNull();

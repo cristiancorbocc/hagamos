@@ -43,10 +43,6 @@ const ZONE_HINT: Record<PlaceZone, string> = {
   Escapadas: 'Fuera de la ciudad, para ir y volver en el día.',
 };
 
-/** Barrios con página propia de una zona (o de todas), en el orden de la lista. */
-const barriosDe = (zone: PlaceZone | 'all') =>
-  BARRIOS_WITH_PAGE.filter((b) => PLACES.some((p) => p.barrio === b && p.zone !== 'Escapadas' && (zone === 'all' || p.zone === zone)));
-
 /** Chips de tipo: los grupos y dos atajos. */
 /** "Bajo techo" (propuesta #16, 10/12/2026) vive acá y no en places.ts: la portada no lo necesita y el JS inicial está al tope. */
 type Tipo = PlaceFilter | 'techo';
@@ -54,8 +50,8 @@ const esTecho = (p: Place) => !['aire-libre', 'actividades'].includes(groupOf(p.
 const pasaTipo = (p: Place, t: Tipo) => (t === 'techo' ? esTecho(p) : matchesFilter(p, t));
 export const FILTER_CHIPS: readonly { id: Tipo; label: string }[] = [...PLACE_GROUPS, { id: 'chicos', label: 'Con chicos' }, { id: 'gratis', label: 'Gratis' }, { id: 'techo', label: 'Bajo techo' }];
 
-/** Barrios (y su zona) con algo para comer y beber: el selector del panel y la lectura de ?barrio= salen de acá. */
-const GASTRO_BARRIOS: ReadonlyMap<string, PlaceZone> = new Map(PLACES.filter(esGastronomia).map((p) => [p.barrio, p.zone]));
+/** Barrios (y su zona): el selector del panel y la lectura de ?barrio= salen de acá. Vale con cualquier tipo de lugar (dueño, 27/12/2026). */
+const BARRIOS: ReadonlyMap<string, PlaceZone> = new Map(PLACES.filter((p) => p.zone !== 'Escapadas' || esGastronomia(p)).map((p) => [p.barrio, p.zone]));
 
 /** Lee rubro, barrio, sello y ocasión de la URL (solo valores conocidos: nada escrito a mano llega a la página). */
 export function gastroFromQuery(search: string): GastroFiltro {
@@ -63,12 +59,13 @@ export function gastroFromQuery(search: string): GastroFiltro {
   const b = q.get('barrio');
   return {
     rubro: RUBROS.find((r) => r.id === q.get('rubro'))?.id ?? 'all',
-    barrio: [...GASTRO_BARRIOS.keys()].find((x) => barrioSlug(x) === b) ?? 'all',
+    barrio: [...BARRIOS.keys()].find((x) => barrioSlug(x) === b) ?? 'all',
     sello: SELLOS.find((x) => x.id === q.get('sello'))?.id ?? 'all',
     ocasion: OCASIONES.find((o) => o.id === q.get('ocasion'))?.id ?? 'all',
   };
 }
 
+const enBarrio = (p: Place, g: GastroFiltro) => g.barrio === 'all' || p.barrio === g.barrio;
 const hayGastro = (g: GastroFiltro) => g.rubro !== 'all' || gastroActivos(g) > 0;
 
 const slug = (z: PlaceZone) => z.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-');
@@ -81,7 +78,8 @@ function tipoDe(search: string): Tipo {
   if (new URLSearchParams(search).get('tipo') === 'techo') return 'techo';
   const t = filterFromQuery(search);
   // Un link con ?rubro=pizzerias (u otro filtro de gastronomía) abre directo en "Comer y beber".
-  return t === 'all' && hayGastro(gastroFromQuery(search)) ? 'comer' : t;
+  // El barrio solo no alcanza: es un filtro de todos los lugares.
+  return t === 'all' && hayGastro({ ...gastroFromQuery(search), barrio: 'all' }) ? 'comer' : t;
 }
 
 /** Tarjetas en el HTML inicial y en cada "Mostrar más" (deuda §8: con las 260 de una, el celular tardaba 400–730 ms en responder). */
@@ -152,12 +150,13 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
   const setZone = (z: PlaceZone | 'all') =>
     change(() => {
       setZoneNow(z);
-      setGastroNow((g) => (g.barrio !== 'all' && z !== 'all' && GASTRO_BARRIOS.get(g.barrio) !== z ? { ...g, barrio: 'all' } : g));
+      setGastroNow((g) => (g.barrio !== 'all' && z !== 'all' && BARRIOS.get(g.barrio) !== z ? { ...g, barrio: 'all' } : g));
     });
   const setTipo = (t: Tipo) =>
     change(() => {
       setTipoNow(t);
-      if (t !== 'comer') setGastroNow(SIN_FILTRO_GASTRO);
+      // El barrio elegido se conserva al cambiar de tipo.
+      if (t !== 'comer') setGastroNow((g) => ({ ...SIN_FILTRO_GASTRO, barrio: g.barrio }));
     });
   // Gastronomía (dueño, 09/12/2026): con "Comer y beber" puesto aparecen el rubro a la vista y barrio, sello y ocasión en el panel.
   const comer = tipo === 'comer';
@@ -171,9 +170,9 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
     const q = new URLSearchParams();
     if (zone !== 'all') q.set('zona', slug(zone));
     if (tipo !== 'all') q.set('tipo', tipo);
+    if (tipo === 'comer' && gastro.rubro !== 'all') q.set('rubro', gastro.rubro);
+    if (gastro.barrio !== 'all') q.set('barrio', barrioSlug(gastro.barrio));
     if (tipo === 'comer') {
-      if (gastro.rubro !== 'all') q.set('rubro', gastro.rubro);
-      if (gastro.barrio !== 'all') q.set('barrio', barrioSlug(gastro.barrio));
       if (gastro.sello !== 'all') q.set('sello', gastro.sello);
       if (gastro.ocasion !== 'all') q.set('ocasion', gastro.ocasion);
     }
@@ -197,24 +196,23 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
   const lists = useMemo(
     () =>
       (zone === 'all' ? PLACE_ZONES : [zone]).map((z) =>
-        prioritized(placesIn({ zone: z }).filter((p) => pasaTipo(p, tipo) && (!comer || pasaGastro(p, gastro)) && (!abierto || abiertoAhora(p.id, at, feriado) === true))),
+        prioritized(placesIn({ zone: z }).filter((p) => pasaTipo(p, tipo) && (comer ? pasaGastro(p, gastro) : enBarrio(p, gastro)) && (!abierto || abiertoAhora(p.id, at, feriado) === true))),
       ),
     [zone, tipo, comer, gastro, abierto, at, feriado],
   );
   // Opciones del panel de gastronomía con cuántos lugares deja cada una (sin contar su propio filtro): las que dejan cero
   // no se muestran, así ningún toque lleva a una lista vacía.
   const facetas = useMemo(() => {
-    if (!comer) return null;
-    const pasa = (p: Place, g: GastroFiltro) => (zone === 'all' || p.zone === zone) && pasaGastro(p, g) && (!abierto || abiertoAhora(p.id, at, feriado) === true);
+    const pasa = (p: Place, g: GastroFiltro) => (zone === 'all' || p.zone === zone) && (comer ? pasaGastro(p, g) : pasaTipo(p, tipo) && enBarrio(p, g)) && (!abierto || abiertoAhora(p.id, at, feriado) === true);
     const contar = (g: GastroFiltro) => PLACES.filter((p) => pasa(p, g)).length;
     const barrios = new Map<string, number>();
     for (const p of PLACES) if (pasa(p, { ...gastro, barrio: 'all' })) barrios.set(p.barrio, (barrios.get(p.barrio) ?? 0) + 1);
     return {
       barrios,
-      sellos: new Map(SELLOS.map((x) => [x.id, contar({ ...gastro, sello: x.id })])),
-      ocasiones: new Map(OCASIONES.map((o) => [o.id, contar({ ...gastro, ocasion: o.id })])),
+      sellos: new Map((comer ? SELLOS : []).map((x) => [x.id, contar({ ...gastro, sello: x.id })])),
+      ocasiones: new Map((comer ? OCASIONES : []).map((o) => [o.id, contar({ ...gastro, ocasion: o.id })])),
     };
-  }, [comer, zone, gastro, abierto, at, feriado]);
+  }, [comer, tipo, zone, gastro, abierto, at, feriado]);
   const total = lists.reduce((n, l) => n + l.length, 0);
   const mapaHref = tipo === 'all' || tipo === 'techo' ? '/mapa' : `/mapa?tipo=${tipo}`;
   const shown = shareBudget(
@@ -222,7 +220,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
     visible,
   );
   const shownTotal = shown.reduce((a, b) => a + b, 0);
-  useMedirFiltros('lugares', { tipo, where: zone, abierto, ...(comer ? { rubro: gastro.rubro, barrio: gastro.barrio, sello: gastro.sello, ocasion: gastro.ocasion } : {}) }, total, leida);
+  useMedirFiltros('lugares', { tipo, where: zone, abierto, barrio: gastro.barrio, ...(comer ? { rubro: gastro.rubro, sello: gastro.sello, ocasion: gastro.ocasion } : {}) }, total, leida);
   const conocidos = conHorarioConocido(PLACES.map((p) => p.id).filter((id) => !PASEO_CALLEJERO.includes(id)), at);
   // La primera tarjeta visible carga su foto ya (no en diferido): es la que se ve al abrir.
   const firstZone = shown.findIndex((n) => n > 0);
@@ -268,7 +266,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
         {/* Patrón único (07/12/2026): el tipo a la vista; zona y barrio, en el panel de filtros. */}
         <div className="abierto-ahora">
           <FiltrosPanel
-            activos={(zone !== 'all' ? 1 : 0) + (comer ? gastroActivos(gastro) : 0)}
+            activos={(zone !== 'all' ? 1 : 0) + gastroActivos(gastro)}
             resultados={total}
             unidad={total === 1 ? 'lugar' : 'lugares'}
             onLimpiar={() =>
@@ -288,16 +286,15 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
                 </button>
               ))}
             </FiltroGrupo>
-            {comer && facetas ? (
-              <>
-                {/* Barrio, sello y ocasión filtran acá mismo; cada opción muestra cuántos lugares deja y las vacías no salen. */}
+            {/* Barrio (y sello y ocasión, para comer) filtran acá mismo; cada opción muestra cuántos lugares deja y las vacías
+                no salen. Las páginas de cada barrio están al pie, en “Barrio por barrio”. */}
                 <FiltroGrupo titulo="Barrio">
                   <label className={gastro.barrio === 'all' ? 'select-pill' : 'select-pill select-pill--on'}>
                     <span className="visually-hidden">Barrio</span>
-                    <select value={gastro.barrio} onChange={(e) => setGastro({ barrio: GASTRO_BARRIOS.has(e.target.value) ? e.target.value : 'all' })}>
+                    <select value={gastro.barrio} onChange={(e) => setGastro({ barrio: BARRIOS.has(e.target.value) ? e.target.value : 'all' })}>
                       <option value="all">Todos los barrios</option>
                       {zones.map((z) => {
-                        const bs = [...GASTRO_BARRIOS]
+                        const bs = [...BARRIOS]
                           .filter(([b, bz]) => bz === z && ((facetas.barrios.get(b) ?? 0) > 0 || b === gastro.barrio))
                           .map(([b]) => b)
                           .sort((a, b) => a.localeCompare(b, 'es'));
@@ -314,6 +311,8 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
                     </select>
                   </label>
                 </FiltroGrupo>
+            {comer && (
+              <>
                 <FiltroGrupo titulo="Sello">
                   <button type="button" className="btn btn--chip" aria-pressed={gastro.sello === 'all'} onClick={() => setGastro({ sello: 'all' })}>
                     Todos
@@ -336,15 +335,6 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
                   ))}
                 </FiltroGrupo>
               </>
-            ) : (
-              // Barrios con página propia: links (cada uno es una página que Google encuentra), de la zona elegida.
-              <FiltroGrupo titulo={zone === 'all' ? 'O un barrio' : `Barrios de ${ZONE_TITLE[zone]}`}>
-                {barriosDe(zone).map((b) => (
-                  <Link key={b} to={barrioPath(barrioSlug(b))} className="btn btn--chip" data-ev="filtro" data-ev-type="lugares" data-ev-id="barrio" data-ev-label={b}>
-                    {b}
-                  </Link>
-                ))}
-              </FiltroGrupo>
             )}
           </FiltrosPanel>
           <button type="button" role="switch" aria-checked={abierto} className="switch-pill" onClick={() => setAbierto(!abierto)} data-ev="filtro" data-ev-type="lugares" data-ev-id="abierto_ahora">
@@ -365,7 +355,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
         <Link to={mapaHref} className="results-mapa" data-ev="explore" data-ev-id="mapa" data-ev-label="lugares">
           Ver en el mapa
         </Link>
-        {(zone !== 'all' || tipo !== 'all' || abierto) && (
+        {(zone !== 'all' || tipo !== 'all' || gastro.barrio !== 'all' || abierto) && (
           <button
             type="button"
             className="link-button"
@@ -382,6 +372,13 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
           </button>
         )}
       </div>
+      {gastro.barrio !== 'all' && BARRIOS_WITH_PAGE.includes(gastro.barrio) && (
+        <p className="section-hint">
+          <Link to={barrioPath(barrioSlug(gastro.barrio))} data-ev="explore" data-ev-id="barrio" data-ev-label={gastro.barrio}>
+            Todo sobre {gastro.barrio}
+          </Link>
+        </p>
+      )}
       {abierto && (
         <p className="section-hint abierto-nota">
           Solo entran los lugares con horario confirmado en su fuente oficial ({conocidos === 0 ? 'los estamos cargando de a poco' : `${conocidos} por ahora`}) y las calles y
@@ -415,8 +412,17 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
             </>
           ) : (
             <>
-              <p>No hay lugares de ese tipo en {zone === 'all' ? 'la guía' : ZONE_TITLE[zone]}. Probá en toda la ciudad:</p>
-              <button type="button" className="btn btn--secondary btn--small" onClick={() => setZone('all')}>
+              <p>No hay lugares de ese tipo en {gastro.barrio !== 'all' ? gastro.barrio : zone === 'all' ? 'la guía' : ZONE_TITLE[zone]}. Probá en toda la ciudad:</p>
+              <button
+                type="button"
+                className="btn btn--secondary btn--small"
+                onClick={() =>
+                  change(() => {
+                    setZoneNow('all');
+                    setGastroNow((g) => ({ ...g, barrio: 'all' }));
+                  })
+                }
+              >
                 Ver en todas las zonas
               </button>
             </>

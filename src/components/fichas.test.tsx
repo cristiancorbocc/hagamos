@@ -43,13 +43,12 @@ describe('diseño de tarjetas y fichas (07/12/2026)', () => {
     expect(screen.getByText('© colaboradores de OpenStreetMap')).toBeInTheDocument();
   });
 
-  it('datos de un vistazo: solo lo que está en la guía (aire libre solo en parques y paseos)', () => {
+  it('datos de un vistazo: lo que no dicen ya las etiquetas del título (aire libre solo en parques y paseos)', () => {
     const caminito = PLACES.find((p) => p.id === 'caminito')!;
     const textos = datosLugar(caminito).map((d) => d.texto);
-    expect(textos).toContain('Gratis');
-    expect(textos).toContain('Al aire libre');
+    // El tipo, “Gratis” y el barrio están arriba, junto al título: no se repiten (27/12/2026).
+    expect(textos).toEqual(['Al aire libre']);
     const colon = PLACES.find((p) => p.id === 'teatro-colon')!;
     expect(datosLugar(colon).map((d) => d.texto)).not.toContain('Al aire libre');
-    expect(datosLugar(colon).map((d) => d.texto)).not.toContain('Gratis');
   });
 });
