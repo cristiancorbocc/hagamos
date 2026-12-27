@@ -3,48 +3,6 @@
  "actualizado": "2026-12-27",
  "entradas": [
   {
-   "stem": "2026-12-16",
-   "date": "2026-12-16",
-   "publishAt": "12:30",
-   "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": null,
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-17T01:14:00.692Z"
-  },
-  {
-   "stem": "2026-12-16-6",
-   "date": "2026-12-16",
-   "publishAt": "15:30",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": null,
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-17T01:14:00.759Z"
-  },
-  {
-   "stem": "2026-12-16-7",
-   "date": "2026-12-16",
-   "publishAt": "18:30",
-   "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": null,
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-17T01:14:00.784Z"
-  },
-  {
    "stem": "2026-12-16-8",
    "date": "2026-12-16",
    "publishAt": "20:30",
@@ -1009,6 +967,48 @@
    "serie": "finde-en-caba",
    "estado": "publicada",
    "at": "2026-12-27T01:14:43.035Z"
+  },
+  {
+   "stem": "2026-12-27",
+   "date": "2026-12-27",
+   "publishAt": "12:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-27T03:06:52.912Z"
+  },
+  {
+   "stem": "2026-12-27-7",
+   "date": "2026-12-27",
+   "publishAt": "18:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-27T03:06:53.967Z"
+  },
+  {
+   "stem": "2026-12-27-8",
+   "date": "2026-12-27",
+   "publishAt": "20:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-27T03:06:55.008Z"
   }
  ]
 }
