@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    3840,
+    2282
+   ],
+   "autor": "The Cosmonaut",
+   "lic": "CC BY-SA 2.5 ca",
+   "archivo": "Casa Rosada façade.jpg"
+  },
+  "n2": {
+   "medida": [
+    3840,
+    1805
+   ],
+   "autor": "The Cosmonaut",
+   "lic": "CC BY-SA 2.5 ca",
+   "archivo": "Plaza de Mayo from the Cabildo.jpg"
+  },
+  "n3": {
+   "medida": [
+    3693,
+    2143
+   ],
+   "autor": "Diego Delso",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Casa Rosada, Buenos Aires, Argentina.jpg"
+  },
+  "n4": {
+   "medida": [
+    2400,
+    1596
+   ],
+   "autor": "Juan Ignacio Iglesias",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Ejercicio Plastico Siqueiros Museo del Bicentenario.JPG"
+  },
+  "n5": {
+   "medida": [
+    2400,
+    1751
+   ],
+   "autor": "The Cosmonaut",
+   "lic": "CC BY-SA 2.5 ca",
+   "archivo": "Argentine flag at the May Square.jpg"
+  },
+  "n6": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Jorge A. Lffler",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Casa Rosada de noche - Perspectiva Noroeste.JPG"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Failing Defense",
+  "credito": "Música: «Failing Defense», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
