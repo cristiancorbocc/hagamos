@@ -3,6 +3,14 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (27/12/2026) · las dos tareas de una persona real
+
+- Producción (6:00): `visual.json` sin problemas y `flujos.json` sin fallas. Local: `build` y `qa:flujos` 21 de 21 en verde. Sin cambios de código hoy: no se corrió `check` ni `qa:visual`.
+- **Tarea 1 · buscar "qué hago el domingo si llueve" y abrir un plan bajo techo (meta 4): ok, 3 toques, 0 pantallas.** Pasos: tocar "Buscar en el sitio" → escribir "qué hago el domingo si llueve" (el sitio entiende "Domingo" y "Bajo techo" como filtros, 885 resultados) → tocar "#BRAZIL: un viaje musical por Brasil" (Bebop Club, dom 27 dic 13 h, con "Mandar al grupo" y "Cómo llegar" a la vista). Celular claro. Sin trabas.
+- **Tarea 2 · guardar dos planes y volver a encontrarlos en Mi lista (meta 6): con trabas, 6 toques, 2 pantallas bajadas.** Pasos: "Todo lo de hoy" → "Visita Cementerio de la Recoleta" → bajar una vez → "Agregar a mi lista" → volver → "Feria de libros del Parque Rivadavia" → bajar → "Agregar a mi lista" → "Mi lista" (panel con los dos planes). Traba: las tarjetas de /agenda/hoy no tienen botón de agregar; hay que abrir cada plan y bajar una pantalla para encontrarlo.
+- Sin arreglos hoy: lo de la tarea 2 cambia las tarjetas de la agenda (decisión de diseño). No se repitieron en oscuro/lento.
+- 👤 Para el dueño: proponemos sumar un botón "+" de Mi lista en cada tarjeta de la agenda (hoy hay que abrir el plan y bajar).
+
 ## Sesión con el dueño (27/12/2026) · hoy, este finde, fichas y lugares
 
 - Fichas de lugares: la página quedaba trabada 2,2 s al abrir (se limpiaba el nombre de la sala cientos de veces). Ahora la tarea más

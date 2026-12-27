@@ -87,7 +87,13 @@
     "tarea": "Buscar \"qué hago el domingo si llueve\" y terminar con un plan bajo techo",
     "desde": "/",
     "logro": "un plan bajo techo abierto",
-    "toques": 4
+    "toques": 4,
+    "ultima": {
+      "fecha": "2026-12-27",
+      "resultado": "ok",
+      "toques": 3,
+      "pantallas": 0
+    }
   },
   {
     "id": "guardar-y-volver",
