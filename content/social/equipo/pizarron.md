@@ -244,3 +244,10 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 3. Sitio: 735 sesiones en 24 días (36,8 % de 2.000; proyección 1.043; necesita 181/día, ritmo 44). Sin atribución por pieza; TikTok y YouTube sin datos desde el 21/12.
 
 **redes-datos:** (26/12 mediodía, informe rehecho) 1) El corte se mide por red: TikTok, YouTube, Facebook y Threads al día, Instagram en pausa. 2) TikTok y YouTube coinciden: ciudad-numeros 1,12 / 1,36 (n=12), sin-sufrir 1,10 / 1,28; "gratis" 0,75 / 0,22 (n=3 y 5). 3) Facebook y Threads sin señal (0 interacciones).
+
+## 2026-12-27 (redes-datos, domingo)
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico).
+1. TikTok: promedio 215 vistas (n=10); 08:00 con 443 vistas y 12 inter. (n=1), Historia y datos pierde con 162 (n=4, -24 %); estilo noche +35 % (n=3), naranja -45 %.
+2. Moldes TikTok y YouTube coinciden: ciudad-numeros 1,25 / 1,40 (n=14) y barrio-que-no 1,23 / 2,07 (n=4) arriba; marca 0,60 / 0,41 y se-termina 0,71 / 0,50 abajo. gratis-y-bueno rinde en Instagram (3,58, n=6) pero no acá (0,80 / 0,56).
+3. Sitio: 1.109 sesiones en 26 días (55,5 % de 2.000; proyección 1.549; necesita 179/día, ritmo 88); salto del 25 y 26/12 (177 y 211) sin red atribuible; Organic Social 57 en el mes.

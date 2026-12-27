@@ -1,56 +1,55 @@
 # Post-mortem de redes
 
-Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2026-12-26. 10 publicaciones con 48 h o más; promedio en TikTok: 238 vistas y 3.3 interacciones (likes + comentarios + compartidos).
+Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2026-12-27. 10 publicaciones con 48 h o más; promedio en TikTok: 215 vistas y 3.4 interacciones (likes + comentarios + compartidos).
 
 ## Formato creativo (F01–F20)
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| – | 10 | 238 | 3.3 | +0 % | empata |
+| – | 10 | 215 | 3.4 | +0 % | empata |
 
 ## Formato
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| placas | 10 | 238 | 3.3 | +0 % | empata |
+| placas | 10 | 215 | 3.4 | +0 % | empata |
 
 ## Horario
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| 15:30 | 1 | 283 | 0.0 | +19 % | pista (pocas publicaciones) |
-| 20:30 | 2 | 280 | 4.5 | +17 % | pista (pocas publicaciones) |
-| 08:00 | 2 | 262 | 6.0 | +10 % | pista (pocas publicaciones) |
-| 23:00 | 1 | 240 | 1.0 | +1 % | pista (pocas publicaciones) |
-| 22:00 | 2 | 236 | 2.5 | -1 % | pista (pocas publicaciones) |
-| 18:30 | 1 | 154 | 1.0 | -35 % | pista (pocas publicaciones) |
-| 12:30 | 1 | 152 | 5.0 | -36 % | pista (pocas publicaciones) |
+| 08:00 | 1 | 443 | 12.0 | +106 % | pista (pocas publicaciones) |
+| 22:00 | 2 | 314 | 5.0 | +46 % | pista (pocas publicaciones) |
+| 23:00 | 1 | 240 | 1.0 | +12 % | pista (pocas publicaciones) |
+| 18:30 | 2 | 203 | 2.5 | -5 % | pista (pocas publicaciones) |
+| 20:30 | 2 | 166 | 2.5 | -23 % | pista (pocas publicaciones) |
+| 15:30 | 1 | 78 | 0.0 | -64 % | pista (pocas publicaciones) |
+| 12:30 | 1 | 22 | 1.0 | -90 % | pista (pocas publicaciones) |
 
 ## Pilar
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| Barrios | 2 | 297 | 8.5 | +25 % | pista (pocas publicaciones) |
-| Paseos | 1 | 283 | 0.0 | +19 % | pista (pocas publicaciones) |
-| Escapadas | 2 | 280 | 4.5 | +17 % | pista (pocas publicaciones) |
-| Agenda | 1 | 240 | 1.0 | +1 % | pista (pocas publicaciones) |
-| Cultura | 1 | 232 | 4.0 | -3 % | pista (pocas publicaciones) |
-| Historia y datos | 2 | 197 | 1.0 | -17 % | pista (pocas publicaciones) |
-| Gratis | 1 | 81 | 0.0 | -66 % | pista (pocas publicaciones) |
+| Barrios | 1 | 443 | 12.0 | +106 % | pista (pocas publicaciones) |
+| Paseos | 1 | 387 | 9.0 | +80 % | pista (pocas publicaciones) |
+| Escapadas | 1 | 328 | 5.0 | +53 % | pista (pocas publicaciones) |
+| Historia y datos | 4 | 162 | 1.5 | -24 % | pierde: probar otra cosa |
+| Agenda | 2 | 159 | 0.5 | -26 % | pista (pocas publicaciones) |
+| Gratis | 1 | 22 | 1.0 | -90 % | pista (pocas publicaciones) |
 
 ## Estilo
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| noche | 4 | 249 | 1.5 | +4 % | empata |
-| naranja | 3 | 237 | 4.7 | 0 % | empata |
-| papel | 3 | 226 | 4.3 | -5 % | empata |
+| noche | 3 | 289 | 3.7 | +35 % | gana: repetir y escalar |
+| papel | 4 | 232 | 4.3 | +8 % | empata |
+| naranja | 3 | 118 | 2.0 | -45 % | pierde: probar otra cosa |
 
 ## Música
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| ninguna | 10 | 238 | 3.3 | +0 % | empata |
+| ninguna | 10 | 215 | 3.4 | +0 % | empata |
 
 ## Tablero diario por red
 
@@ -71,48 +70,48 @@ Cada publicación contra el promedio de su red (desde 24 h; "parcial" hasta las 
 
 Mejor: 2026-12-22-3 (+275 %). Peor: 2026-12-23-7 (-56 %).
 
-### TikTok · promedio 193 vistas (16 publicaciones)
+### TikTok · promedio 188 vistas (17 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-25-3 (parcial) · ¿London City o Café Roma? | placas | 148 | 1 | -23 % |
-| 2026-12-24-8 (parcial) · El Cabildo en números | placas | 3 | 0 | -98 % |
-| 2026-12-24-7 (parcial) · ¿Mito o verdad? | placas | 78 | 0 | -60 % |
-| 2026-12-24-6 (parcial) · 3 planes gratis que se terminan | placas | 78 | 0 | -60 % |
-| 2026-12-24-4 (parcial) · Torre Monumental sin sufrir | placas | 372 | 9 | +93 % |
-| 2026-12-24-3 · ¿Esto es un pasillo? | placas | 442 | 12 | +129 % |
-| 2026-12-24 (parcial) · 3 paseos gratis, uno por día | placas | 22 | 1 | -89 % |
-| 2026-12-23-9 · 4 fiestas después del brindis | placas | 240 | 1 | +24 % |
+| 2026-12-25-9 (parcial) · 2026-12-25-9 | placas | 145 | 2 | -23 % |
+| 2026-12-25-8 (parcial) · Costanera Norte sin sufrir | placas | 200 | 7 | +6 % |
+| 2026-12-25-7 (parcial) · ¿De qué barrio es? | placas | 149 | 0 | -21 % |
+| 2026-12-25-6 (parcial) · 3 planes gratis, uno por día | placas | 145 | 2 | -23 % |
+| 2026-12-25-4 (parcial) · 3 planes gratis que se terminan | placas | 120 | 0 | -36 % |
+| 2026-12-25-3 (parcial) · ¿London City o Café Roma? | placas | 148 | 1 | -21 % |
+| 2026-12-25 (parcial) · La Catedral en números | placas | 145 | 2 | -23 % |
+| 2026-12-24-8 · El Cabildo en números | placas | 3 | 0 | -98 % |
 
-Mejor: 2026-12-24-3 (+129 %). Peor: 2026-12-24-8 (-98 %).
+Mejor: 2026-12-24-3 (+135 %). Peor: 2026-12-24-8 (-98 %).
 
-### YouTube · promedio 64 vistas (12 publicaciones)
-
-| Publicación | Formato | Vistas | Interacciones | Contra el promedio |
-|---|---|---|---|---|
-| 2026-12-25-3 (parcial) · ¿London City o Café Roma? | placas | 28 | 4 | -56 % |
-| 2026-12-24-8 (parcial) · El Cabildo en números | placas | 20 | 2 | -69 % |
-| 2026-12-24-7 (parcial) · ¿Mito o verdad? | placas | 16 | 1 | -75 % |
-| 2026-12-24-6 (parcial) · 3 planes gratis que se terminan | placas | 13 | 1 | -80 % |
-| 2026-12-24-4 (parcial) · Torre Monumental sin sufrir | placas | 43 | 1 | -33 % |
-| 2026-12-24-3 · ¿Esto es un pasillo? | placas | 385 | 4 | +499 % |
-| 2026-12-24 (parcial) · 3 paseos gratis, uno por día | placas | 34 | 2 | -47 % |
-| 2026-12-23-9 · 4 fiestas después del brindis | placas | 23 | 1 | -64 % |
-
-Mejor: 2026-12-24-3 (+499 %). Peor: 2026-12-24-6 (-80 %).
-
-### Facebook · promedio 0 interacciones (14 publicaciones)
+### YouTube · promedio 60 vistas (13 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
+| 2026-12-25-9 (parcial) · 2026-12-25-9 | placas | 43 | 2 | -28 % |
+| 2026-12-25-8 (parcial) · Costanera Norte sin sufrir | placas | 52 | 1 | -13 % |
+| 2026-12-25-7 (parcial) · ¿De qué barrio es? | placas | 56 | 1 | -6 % |
+| 2026-12-25-6 (parcial) · 3 planes gratis, uno por día | placas | 43 | 2 | -28 % |
+| 2026-12-25-4 (parcial) · 3 planes gratis que se terminan | placas | 9 | 1 | -85 % |
+| 2026-12-25-3 (parcial) · ¿London City o Café Roma? | placas | 28 | 4 | -53 % |
+| 2026-12-25 (parcial) · La Catedral en números | placas | 29 | 1 | -51 % |
+| 2026-12-24-8 · El Cabildo en números | placas | 23 | 2 | -62 % |
+
+Mejor: 2026-12-24-3 (+544 %). Peor: 2026-12-25-4 (-85 %).
+
+### Facebook · promedio 0 interacciones (16 publicaciones)
+
+| Publicación | Formato | Vistas | Interacciones | Contra el promedio |
+|---|---|---|---|---|
+| 2026-12-25-9 (parcial) · 2026-12-25-9 | placas | — | 0 | +0 % |
+| 2026-12-25-8 (parcial) · Costanera Norte sin sufrir | placas | — | 0 | +0 % |
+| 2026-12-25-7 (parcial) · ¿De qué barrio es? | placas | — | 0 | +0 % |
+| 2026-12-25-6 (parcial) · 3 planes gratis, uno por día | placas | — | 0 | +0 % |
+| 2026-12-25-4 (parcial) · 3 planes gratis que se terminan | placas | — | 0 | +0 % |
 | 2026-12-25-3 (parcial) · ¿London City o Café Roma? | placas | — | 0 | +0 % |
-| 2026-12-24-8 (parcial) · El Cabildo en números | placas | — | 0 | +0 % |
-| 2026-12-24-7 (parcial) · ¿Mito o verdad? | placas | — | 0 | +0 % |
-| 2026-12-24-6 (parcial) · 3 planes gratis que se terminan | placas | — | 0 | +0 % |
-| 2026-12-24-4 (parcial) · Torre Monumental sin sufrir | placas | — | 0 | +0 % |
-| 2026-12-24-3 · ¿Esto es un pasillo? | placas | — | 0 | +0 % |
-| 2026-12-24 (parcial) · 3 paseos gratis, uno por día | placas | — | 0 | +0 % |
-| 2026-12-23-9 · 4 fiestas después del brindis | placas | — | 0 | +0 % |
+| 2026-12-25 (parcial) · La Catedral en números | placas | — | 0 | +0 % |
+| 2026-12-24-8 · El Cabildo en números | placas | — | 0 | +0 % |
 
-Mejor: 2026-12-25-3 (+0 %). Peor: 2026-12-25-3 (+0 %).
+Mejor: 2026-12-25-9 (+0 %). Peor: 2026-12-25-9 (+0 %).
 
