@@ -814,21 +814,21 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.191,
+     "peso": 0.19,
      "n": 11,
      "indice": 1.11,
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.209,
+     "peso": 0.208,
      "n": 4,
      "indice": 1.23,
      "estado": "explotar"
     },
     "sin-sufrir": {
-     "peso": 0.183,
+     "peso": 0.184,
      "n": 13,
-     "indice": 1.06,
+     "indice": 1.07,
      "estado": "explotar"
     },
     "ciudad-numeros": {
@@ -1068,7 +1068,7 @@
     },
     "Paseos": {
      "n": 16,
-     "seguidores": 3957,
+     "seguidores": 3960,
      "indice": 1.24
     },
     "Barrios": {
@@ -1078,7 +1078,7 @@
     },
     "Agenda": {
      "n": 6,
-     "seguidores": 941,
+     "seguidores": 944,
      "indice": 0.88
     }
    },
@@ -1090,12 +1090,12 @@
     },
     "tarde": {
      "n": 52,
-     "seguidores": 11192,
+     "seguidores": 11195,
      "indice": 1.11
     },
     "mañana": {
      "n": 27,
-     "seguidores": 4986,
+     "seguidores": 4989,
      "indice": 0.96
     }
    },
@@ -1372,7 +1372,7 @@
     },
     "sin-sufrir × Paseos": {
      "n": 11,
-     "seguidores": 2629,
+     "seguidores": 2632,
      "indice": 1.19
     },
     "barrio-que-no × Barrios": {
@@ -1387,13 +1387,13 @@
     },
     "se-termina × Agenda": {
      "n": 5,
-     "seguidores": 700,
+     "seguidores": 703,
      "indice": 0.83
     },
     "a-o-b × Cultura": {
      "n": 2,
      "seguidores": 381,
-     "indice": 1
+     "indice": 0.99
     },
     "arma-tu-salida × Agenda": {
      "n": 1,
@@ -1708,13 +1708,13 @@
     },
     "Paseos": {
      "n": 16,
-     "seguidores": 2660,
+     "seguidores": 2656,
      "indice": 1.47
     },
     "Barrios": {
      "n": 3,
-     "seguidores": 752,
-     "indice": 1.68
+     "seguidores": 766,
+     "indice": 1.7
     },
     "Agenda": {
      "n": 6,
@@ -1725,12 +1725,12 @@
    "turnos": {
     "noche": {
      "n": 67,
-     "seguidores": 6823,
+     "seguidores": 6819,
      "indice": 0.96
     },
     "tarde": {
      "n": 49,
-     "seguidores": 5508,
+     "seguidores": 5522,
      "indice": 1.05
     },
     "mañana": {
@@ -1773,7 +1773,7 @@
     "sin-molde × Gratis": {
      "n": 4,
      "seguidores": 1309,
-     "indice": 2.19
+     "indice": 2.18
     },
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
@@ -2012,7 +2012,7 @@
     },
     "sin-sufrir × Paseos": {
      "n": 11,
-     "seguidores": 1558,
+     "seguidores": 1554,
      "indice": 1.26
     },
     "barrio-que-no × Barrios": {
@@ -2047,8 +2047,8 @@
     },
     "sin-molde × Barrios": {
      "n": 1,
-     "seguidores": 72,
-     "indice": 0.92
+     "seguidores": 86,
+     "indice": 0.95
     }
    }
   },

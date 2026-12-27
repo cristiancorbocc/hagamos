@@ -7,10 +7,10 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | en pausa | 2026-12-24 12:19 | cuenta nueva @chehagamos.ba a mano (0 piezas medidas); la anterior quedó fija |
-| TikTok | al día | 2026-12-27 21:30 | hace 1 h |
-| YouTube | al día | 2026-12-27 22:43 | hace 0 h |
-| Facebook | al día | 2026-12-27 22:43 | hace 0 h |
-| Threads | al día | 2026-12-27 22:43 | hace 0 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2026-12-27 22:57 | hace 0 h |
+| YouTube | al día | 2026-12-27 22:58 | hace 0 h |
+| Facebook | al día | 2026-12-27 22:58 | hace 0 h |
+| Threads | al día | 2026-12-27 22:58 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
@@ -18,8 +18,8 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | 2026-12-27 15:30 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
 | 2026-12-27 12:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-27 08:00 | El Puente Transbordador en números | – | – | – | – | – | – | – |
-| 2026-12-26 22:00 | ¿Esto es una catedral europea? | – | – | – | – | 499 | 28 / 3 / 0 | 6.2 % |
-| 2026-12-26 20:30 | El Monumento de los Españoles en números | – | – | – | – | 248 | 6 / 0 / 1 | 2.8 % |
+| 2026-12-26 22:00 | ¿Esto es una catedral europea? | – | – | – | – | 503 | 29 / 3 / 0 | 6.4 % |
+| 2026-12-26 20:30 | El Monumento de los Españoles en números | – | – | – | – | 270 | 6 / 0 / 1 | 2.6 % |
 | 2026-12-26 18:30 | 3 muestras gratis para cerrar el año | – | – | – | – | – | – | – |
 | 2026-12-26 15:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-26 12:30 | Parque Rivadavia sin sufrir | – | – | – | – | – | – | – |
