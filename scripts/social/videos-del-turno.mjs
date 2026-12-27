@@ -70,7 +70,7 @@ export const delTurno = (patrones, video) => patrones.some((p) => !p.includes('r
 
 /** @param {{ nowMs?: number, root?: string }} [o] */
 export const patronesPodables = ({ nowMs = Date.now(), root = '.' } = {}) =>
-  patronesDe(stemsPodables({ nowMs, root }).map((stem) => ({ stem, post: leer(`${root}/${COLA}/${stem}.json`, null) })));
+  patronesDe(stemsPodables({ nowMs, root }).map((stem) => ({ stem })));
 
 /** Milisegundos hasta la hora exacta de la próxima pieza, si falta poco; 0 si no hay nada que esperar.
  * @param {{ nowMs?: number, root?: string }} [o] */

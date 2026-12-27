@@ -10,6 +10,7 @@
 //   node scripts/social/podar-medios.mjs [--dry-run] [--una-vez-por-dia]
 //     --dry-run         lista lo que borraría y cuántos MB, sin tocar nada
 //     --una-vez-por-dia  sale sin hacer nada si ya podó hoy (hora de Buenos Aires) o si todavía no son las 22:00
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { fechaBA as fechaBAFn, horaBA as horaBAFn } from '../../src/lib/fechaBA.ts';
@@ -17,6 +18,10 @@ import { hayAccesoAlRelease, podarRelease } from './medios-vivos.mjs';
 import { redesPendientes } from './reintento.mjs';
 
 export const DIAS_DE_GRACIA = 3;
+/** Los originales de los moldes se borran a la semana de publicados (dueño, 26/12/2026: «a la semana lo podríamos borrar»). */
+export const DIAS_ORIGINALES = 7;
+export const ORIGINALES = 'remotion/moldes/auto/salida';
+const PUBLICADO = 'content/social/publicado';
 export const PODADO = 'content/social/podado.json';
 const BINARIOS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.mp4', '.mov', '.webm', '.m4a', '.mp3', '.wav', '.ogg']);
 const STEM = /^\d{4}-\d{2}-\d{2}(-\d+)?$/;
@@ -121,12 +126,7 @@ export function planDePoda({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRAC
         if (g.startsWith(`${stem}.`) && (BINARIOS.has(extname(g).toLowerCase()) || g.endsWith('.mp4.nube.json'))) propios.push(`${vDir}/${g}`);
       }
     }
-    // El largo horizontal (formato 15, 14/12/2026) vive en content/youtube/ porque pesa más que el tope de Cloudflare:
-    // una vez publicado se poda igual que el resto (queda en el canal y en el respaldo local).
-    const largo = leer(`${root}/content/social/cola/${stem}.json`, null)?.youtube;
-    for (const r of [largo?.video, largo?.miniatura]) {
-      if (typeof r === 'string' && /^content\/youtube\/[a-z0-9-]+\.(mp4|jpg)$/.test(r) && existsSync(`${root}/${r}`)) propios.push(`${root}/${r}`);
-    }
+    // Los largos de YouTube y los comerciales (content/youtube/) no se podan: son material de marca (dueño, 26/12/2026).
     if (!propios.length) continue;
     stems.push(stem);
     for (const ruta of propios) archivos.push({ ruta, bytes: statSync(ruta).size, stem });
@@ -148,6 +148,33 @@ export function podar({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRACIA, d
     writeFileSync(`${root}/${PODADO}`, `${JSON.stringify(hecho, null, 2)}\n`);
   }
   return { ...plan, bytes };
+}
+
+/** Originales de moldes (el .mp4 o su vale) que ya se pueden borrar: la pieza salió de verdad en todas sus redes hace más de
+ * una semana. Más estricto que la poda de 3 días: si una red falló o falta la pieza en la cola, el original se queda. Las
+ * reservas y todo lo que no lleva fecha no se tocan. No mira el disco: el robot trabaja con un checkout sin videos.
+ * @param {string[]} enGit rutas que tiene git @param {Record<string, any>} [opts] */
+export function originalesPodables(enGit, { nowMs = Date.now(), root = '.', dias = DIAS_ORIGINALES } = {}) {
+  const stems = new Set(
+    stemsPodables({ nowMs, root, dias }).filter((stem) => {
+      const post = leer(`${root}/content/social/cola/${stem}.json`, null);
+      const pub = leer(`${root}/${PUBLICADO}/${stem}.json`, null);
+      return post && salioEnTodas(post, pub) && !REDES.some((red) => /FAIL|ERROR/i.test(pub?.[red]?.estado ?? ''));
+    }),
+  );
+  return enGit.filter((ruta) => {
+    const m = /^remotion\/moldes\/auto\/salida\/(\d{4}-\d{2}-\d{2}(?:-\d+)?)(?:\.(?:tiktok|youtube))?\.mp4(?:\.nube\.json)?$/.exec(ruta);
+    return m !== null && stems.has(/** @type {string} */ (m[1]));
+  });
+}
+
+/** Saca esos originales de git (y del disco si están). Quedan en el historial y los nuevos, en el Release videos-redes.
+ * @param {{ nowMs?: number, dryRun?: boolean, cwd?: string }} [o] */
+export function podarOriginales({ nowMs = Date.now(), dryRun = false, cwd = '.' } = {}) {
+  const git = (/** @type {string[]} */ a, input = '') => execFileSync('git', a, { cwd, input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'] });
+  const rutas = originalesPodables(git(['ls-files', '-z', '--', ORIGINALES]).split('\0').filter(Boolean), { nowMs, root: cwd });
+  if (rutas.length && !dryRun) git(['rm', '-q', '-f', '--sparse', '--pathspec-from-file=-', '--pathspec-file-nul'], rutas.join('\0'));
+  return rutas;
 }
 
 /** ¿La pieza ya se podó? Los lectores de medios viejos lo usan para no tomar la ausencia como un error.
@@ -177,6 +204,9 @@ if (process.argv[1]?.endsWith('podar-medios.mjs')) {
   const r = podar({ nowMs: ahora, dryRun });
   console.log(`${dryRun ? '[prueba] borraría' : 'Borré'} ${r.archivos.length} archivos (${(r.bytes / 1e6).toFixed(1)} MB) de ${r.stems.length} piezas.`);
   if (dryRun) for (const s of r.stems.slice(0, 200)) console.log(`  ${s}: ${r.archivos.filter((a) => a.stem === s).length} archivos`);
+  const originales = podarOriginales({ nowMs: ahora, dryRun });
+  console.log(`${dryRun ? '[prueba] borraría' : 'Borré'} ${originales.length} originales de moldes publicados hace más de ${DIAS_ORIGINALES} días.`);
+  if (dryRun) for (const o of originales) console.log(`  ${o}`);
   // Fase A de medios fuera de git: lo mismo en el Release (en el robot, con GH_TOKEN; en prueba, solo cuenta si hay acceso).
   if (hayAccesoAlRelease()) podarRelease({ stems: podables, dryRun });
 }

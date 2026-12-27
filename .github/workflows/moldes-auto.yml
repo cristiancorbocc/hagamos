@@ -54,10 +54,13 @@ jobs:
           lista() { case "$1" in reserva-*) echo "content/social/reserva/${1#reserva-}.json";; *) echo "content/social/cola/$1.json";; esac; }
           # Cortes por red de una pieza (campo "cortes": tiktok y youtube, dueño 19/12/2026).
           cortes() { node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(["tiktok","youtube"].filter((c)=>p.cortes&&p.cortes[c]).join(" "))' "$1"; }
+          # Lo de hace más de 2 días ya salió: a la semana la poda borra su original a propósito y no se rehace (26/12/2026).
+          limite=$(date -u -d "2 days ago" +%F)
           faltan=""
           for f in remotion/moldes/auto/piezas/*.json; do
             stem=$(basename "$f" .json)
             valido "$stem" || { echo "nombre inválido: $stem"; exit 1; }
+            case "$stem" in reserva-*) ;; *) [[ "${stem:0:10}" < "$limite" ]] && continue;; esac
             hay "remotion/moldes/auto/salida/$stem.mp4" || faltan="$faltan $stem"
             for c in $(cortes "$f"); do
               hay "remotion/moldes/auto/salida/$stem.$c.mp4" || faltan="$faltan $stem.$c"
@@ -66,7 +69,6 @@ jobs:
           # Aprobadas: el video ya está armado y su pieza ya está en la cola (o la reserva en su carpeta), pero todavía no se pasó
           # (o falta pasar un corte que se armó después).
           aprobadas=""
-          limite=$(date -u -d "2 days ago" +%F)
           for f in $(sed -n -E 's#^(remotion/moldes/auto/salida/[^/]+\.mp4)(\.nube\.json)?$#\1#p' "$RUNNER_TEMP/arbol.txt" | sort -u); do
             stem=$(basename "$f" .mp4)
             valido "$stem" || continue

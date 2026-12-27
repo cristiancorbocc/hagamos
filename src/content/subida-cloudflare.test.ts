@@ -153,6 +153,13 @@ describe('workflows', () => {
     for (const linea of subida.split('\n').filter((l) => l.includes('secrets.'))) expect(linea).toMatch(/^\s+[A-Z_]+: \$\{\{ secrets\.[A-Z_]+ \}\}$/);
   });
 
+  it('la subida no baja los videos que el sitio no sirve y sí los de redes; el control, ninguno (dueño, 26/12/2026)', () => {
+    const ci = leer('.github/workflows/ci.yml');
+    for (const yml of [subida, ci]) for (const p of ['!/remotion/moldes/auto/salida/*.mp4', '!/content/youtube/*.mp4']) expect(yml).toContain(p);
+    expect(subida).not.toContain('!/public/redes');
+    expect(ci).toContain('!/public/redes/v/*.mp4');
+  });
+
   it('los robots que suben algo que se ve en el sitio piden la subida (su push no dispara el flujo solo)', () => {
     expect(leer('.github/workflows/agenda-diaria.yml')).toContain('node scripts/subida/cloudflare.mjs avisar "agenda diaria"');
     expect(leer('.github/workflows/analytics-diario.yml')).toContain('node scripts/subida/cloudflare.mjs avisar "analytics diario"');

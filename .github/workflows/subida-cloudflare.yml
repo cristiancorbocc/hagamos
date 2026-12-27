@@ -75,6 +75,13 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+          # Sin los videos que el sitio no sirve (dueño, 26/12/2026): los originales de los moldes y los largos de YouTube eran
+          # más de la mitad de la descarga. Los de public/redes/v SÍ van: Instagram y Facebook los leen de chehagamos.com.
+          sparse-checkout: |
+            /*
+            !/remotion/moldes/auto/salida/*.mp4
+            !/content/youtube/*.mp4
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
