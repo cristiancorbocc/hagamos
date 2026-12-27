@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27T07:46:49.709Z",
+ "generado": "2026-12-27T14:44:30.532Z",
  "hasta": "2026-12-25",
  "paginas": [
   {
@@ -37,7 +37,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-26T04:37:42Z",
+    "ultimoRastreo": "2026-12-27T12:51:48Z",
     "canonica": "https://www.chehagamos.com/"
    }
   },
@@ -154,7 +154,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-27T03:14:22Z",
+    "ultimoRastreo": "2026-12-27T11:07:46Z",
     "canonica": "https://www.chehagamos.com/agenda/este-finde"
    }
   },
