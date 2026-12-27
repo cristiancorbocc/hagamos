@@ -11,7 +11,7 @@
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 63 | 5 | placas | sin dato | San Telmo: la historia del barrio y 5 planes para hacer |
+| 64 | 5 | placas | sin dato | San Telmo: la historia del barrio y 5 planes para hacer |
 | 56 | 1 | placas | más de 40 s | ¿De qué barrio es el Luna Park? 3 lugares que casi todos erran #Shorts |
 | 55 | 1 | placas | más de 40 s | Costanera Norte en Navidad: la única avenida que da al río #Shorts |
 | 43 | 2 | placas | 26 a 40 s | Puerto Madero, La Boca y Mataderos: 3 planes gratis #Shorts |
@@ -25,7 +25,7 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin dato | 2 (poco) | 36 | 3 |
+| sin dato | 2 (poco) | 37 | 3 |
 | más de 40 s | 5 | 35 | 1.2 |
 | 26 a 40 s | 7 | 25 | 1 |
 
