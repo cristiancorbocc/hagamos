@@ -1352,28 +1352,24 @@
     "pago": true
   },
   {
-    "id": "teatrina-el-cascanueces-10h1ob5",
-    "title": "El cascanueces",
+    "id": "entradasba-el-cascanueces-45wxu0",
+    "title": "El Cascanueces",
     "description": "",
-    "category": "Teatro",
+    "category": "Danza",
     "venue": "Teatro Colón",
-    "address": "Cerrito 628",
+    "address": "Tucumán 1171",
     "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
+    "lat": -34.601435,
+    "lng": -58.38344,
     "free": null,
     "start": "2026-12-27",
-    "end": "2026-12-29",
-    "schedule": "Martes, 20:00 h. Domingos, 17:00 h. Confirmá en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/el-cascanueces-6e7f6d",
-    "sourceName": "Teatrina",
+    "end": "2026-12-27",
+    "schedule": "dom 27/12, 17:00 h. Confirmá en Entradas BA.",
+    "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/335449d8-79db-4f40-8580-28e0aab4311d",
+    "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-27",
-    "days": [
-      "2026-12-27",
-      "2026-12-29"
-    ],
-    "pago": true
+    "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/335449d8-79db-4f40-8580-28e0aab4311d"
   },
   {
     "id": "hoymilonga-17d9jm",
@@ -9561,31 +9557,6 @@
     "pago": true
   },
   {
-    "id": "teatrina-fernando-sanjiao-en-cafe-berlin-15t01sd",
-    "title": "Fernando Sanjiao en Café Berlín",
-    "description": "",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2027-01-15",
-    "end": "2027-01-29",
-    "schedule": "Viernes, 20:45 h. Confirmá en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/fernando-sanjiao-en-cafe-berlin",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-27",
-    "days": [
-      "2027-01-15",
-      "2027-01-22",
-      "2027-01-29"
-    ],
-    "pago": true
-  },
-  {
     "id": "teatrina-1abe816",
     "title": "Fernando y Uma Kabusacki",
     "description": "",
@@ -11555,26 +11526,6 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-27",
     "pago": true
-  },
-  {
-    "id": "livepass-fernando-sanjiao-en-cafe-berlin-1ewihp8",
-    "title": "Fernando Sanjiao en Cafe Berlin",
-    "description": "",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Avenida San Martín",
-    "barrio": "Villa Devoto",
-    "lat": -34.5929407,
-    "lng": -58.5082133,
-    "free": null,
-    "start": "2027-01-22",
-    "end": "2027-01-22",
-    "schedule": "vie 22/01, 20:45 h. Entradas en Livepass.",
-    "sourceUrl": "https://livepass.com.ar/events/fernando-sanjiao-en-cafe-berlin-2027-01-22-20-45-00-0300",
-    "sourceName": "Livepass",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta",
-    "fetchedAt": "2026-12-27",
-    "ticketUrl": "https://livepass.com.ar/events/fernando-sanjiao-en-cafe-berlin-2027-01-22-20-45-00-0300"
   },
   {
     "id": "teatrina-1a69iak",

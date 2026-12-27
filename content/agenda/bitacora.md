@@ -7,10 +7,7 @@ Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. L
 
 Desde el 27/12/2026:
 
-- El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `teatrina-el-cascanueces-10h1ob5` (hasta el 29/12/2026).
-- Fernando Sanjiao en Cafe Berlin: se ve `livepass-1p79epx` (hasta el 29/01/2027); queda oculta `livepass-fernando-sanjiao-en-cafe-berlin-1ewihp8` (hasta el 22/01/2027).
-- Fernando Sanjiao en Cafe Berlin: se ve `livepass-1p79epx` (hasta el 29/01/2027); queda oculta `teatrina-fernando-sanjiao-en-cafe-berlin-15t01sd` (hasta el 29/01/2027).
-- El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `entradasba-el-cascanueces-4gysyu` (hasta el 29/12/2026).
+- El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `entradasba-el-cascanueces-45wxu0` (hasta el 27/12/2026).
 - Bebop Big Band: lunes de diciembre: se ve `cur-bebop-big-band-lunes-diciembre` (hasta el 28/12/2026); queda oculta `bebop-club-x3nx8z` (hasta el 28/12/2026).
 - Bebop R&B Collective: miércoles de diciembre: se ve `cur-bebop-rb-collective-miercoles-2026` (hasta el 30/12/2026); queda oculta `bebop-club-bebop-r-b-collective-todos-los-miercoles-de-diciembre-zgl3q6` (hasta el 30/12/2026).
 - Trío Sin Tiempo: New York Sessions, Vol. 2: se ve `cur-trio-sin-tiempo-new-york-sessions-bebop-2026` (hasta el 27/12/2026); queda oculta `teatrina-t1m4u2` (hasta el 27/12/2026).
