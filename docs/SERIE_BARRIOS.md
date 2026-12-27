@@ -34,6 +34,8 @@ de la PC `che-hagamos-barrios-48h` (estado de cada capítulo en `HAGAMOS_fuentes
     su barrio, y los regala: una escuela, un museo, un jardín de infantes». Bien: «Con la plata de sus cuadros, Quinquela compró terrenos en
     La Boca, y los donó para que el barrio tuviera una escuela, un museo y un jardín de infantes».
   - **Cada oración se engancha con la anterior** («con eso», «por eso», «y ahí») y vuelve a nombrar a la persona si cambió el tema.
+  - **Una historia no se interrumpe** (dueño, 27/12/2026, TikTok de La Boca: «la narrativa queda un poco rota»): si se empieza a contar quién es
+    alguien, se sigue hasta decir su nombre y qué hizo. Primero el barrio y después la persona, o al revés, pero nunca la persona en dos partes.
   - **La pregunta se siente pregunta:** `voz.py` sube el final y deja 0,95 s antes de la respuesta. En el guion, la pregunta va entera en su oración
     y la respuesta en otra («¿Esto es una catedral europea? No. Es Almagro.»); si la escena cambia, cambia con la respuesta, no antes.
   - **Los nombres, como los decimos acá:** «Boca Juniors» se dice «Boca Yúniors». Se escribe normal; la pronunciación va en `PORTENO`, en `voz.py`.
