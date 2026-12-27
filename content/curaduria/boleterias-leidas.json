@@ -387,6 +387,10 @@
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/ano-nuevo-en-uhmeda-4347": {
+    "leida": "2026-12-27",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/ano-nuevo-mata-3112-3121": {
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
@@ -771,6 +775,10 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/m-y-m-humor-5787": {
+    "leida": "2026-12-27",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/malibu-5880": {
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
@@ -990,6 +998,10 @@
   "https://events.flashpass.com.ar/eventos/picheo-808-ano-nuevo-295": {
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/pontal-boat-7779": {
+    "leida": "2026-12-27",
+    "resultado": "fuera de CABA (Río de Janeiro)"
   },
   "https://events.flashpass.com.ar/eventos/pontal-rio-afrik-27-dic-5511": {
     "leida": "2026-12-22",
@@ -1400,7 +1412,7 @@
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://livepass.com.ar/events/adriana-varela-en-cafe-berlin-2027-01-16-20-30-00-0300": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/agon-agustin-gonzalez-en-ccnu": {
@@ -1444,7 +1456,7 @@
     "resultado": "fuera de los próximos 90 días"
   },
   "https://livepass.com.ar/events/daniel-melero-en-cafe-berlin-2027-02-06-20-30-00-0300": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/de-caro-a-la-cacerola-en-cafe-berlin-2027-01-22-23-00-00-0300": {
@@ -1460,7 +1472,7 @@
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://livepass.com.ar/events/ella-es-tan-cargosa-en-cafe-berlin": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/ellas-para-siempre-en-cafe-berlin": {
@@ -1496,15 +1508,15 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/fernando-sanjiao-en-cafe-berlin-2027-01-15-20-45-00-0300": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/fernando-sanjiao-en-cafe-berlin-2027-01-22-20-45-00-0300": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/fernando-sanjiao-en-cafe-berlin-2027-01-29-20-45-00-0300": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/fiesta-leiparty-en-club-re-quilmes": {
@@ -1520,7 +1532,7 @@
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://livepass.com.ar/events/hilda-lizarazu-en-cafe-berlin-2027-01-21-20-45-00-0300": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/homenaje-the-blues-brothers-en-cafe-berlin": {
@@ -1544,11 +1556,11 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/julia-zenko-en-cafe-berlin-2027-01-28-20-45-00-0300": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/juliano-barreto-eduardo-farias-en-cafe-berlin": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/klan-en-cafe-berlin": {
@@ -1560,7 +1572,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/las-hermanas-vera-en-cafe-berlin-2026-12-27-20-30-00-0300": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/las-lobas-astroarmonia-en-cafe-berlin": {
@@ -1584,11 +1596,11 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/los-abuelos-en-cafe-berlin": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/ludovico-einaudi-solo-piano-en-el-teatro-colon": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/malena-levin-presenta-campanas-en-ccnu": {
@@ -1612,7 +1624,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/mario-parmisano-en-cafe-berlin": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/marky-ramone-en-el-teatro-opera-lp-2026-05-05": {
@@ -1652,7 +1664,7 @@
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://livepass.com.ar/events/momo-rey-en-cafe-berlin-2027-01-14-20-45-00-0300": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/muestra-de-canto-2026-profesora-sofia-ieno-en-ccnu": {
@@ -1660,7 +1672,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/nadia-larcher-marcelo-dellamea-en-cafe-berlin": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/nicolas-bonillo-en-cafe-berlin": {
@@ -1680,11 +1692,11 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/orozco-barrientos-en-cafe-berlin-2027-01-27-20-45-00-0300": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/oscar-kreimer-en-cafe-berlin": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/pablo-cordonet-en-cafe-berlin-2027-01-23-23-00-00-0300": {
@@ -1700,7 +1712,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/parker-mood-en-ccnu": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/pesto-en-ccnu": {
@@ -1724,11 +1736,11 @@
     "resultado": "fuera de los próximos 90 días"
   },
   "https://livepass.com.ar/events/roque-narvaja-en-cafe-berlin-2027-03-20-20-45-00-0300": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/sandro-bressi-noche-gitana-en-cafe-berlin": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/santiago-molina-en-cafe-berlin-2026-12-26-20-30-00-0300": {
@@ -1756,7 +1768,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/smor-en-cafe-berlin": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/sobredosis-de-soda-intimo-y-a-la-carta-vol-2-en-cafe-berlin": {
@@ -1764,7 +1776,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/soledad-presas-en-cafe-berlin": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/superlogico-en-san-miguel-2027-01-30-22-00-00-0300": {
@@ -1792,11 +1804,11 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/the-frank-sinatra-classics-en-cafe-berlin": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/the-harrisongs-en-cafe-berlin": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/the-mode-depeche-mode-experience-en-cafe-berlin": {
@@ -1816,7 +1828,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/walter-colonna-en-cafe-berlin": {
-    "leida": "2026-12-20",
+    "leida": "2026-12-27",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/1950-chicago-blues": {
