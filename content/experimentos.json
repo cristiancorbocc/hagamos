@@ -1121,6 +1121,52 @@
       "estado": "abierto",
       "decision": null,
       "origen": "Auditoría de producto 26/12/2026, segunda tanda"
+    },
+    {
+      "id": "M-2712-ano-nuevo-que-abre",
+      "area": "producto",
+      "titulo": "Qué abre el 1 de enero y accesos rápidos en /agenda/ano-nuevo",
+      "hipotesis": "Si /agenda/ano-nuevo responde arriba qué abre el 1/1 (con fuente oficial) y lleva con un toque a los planes del día, como fin de año, Google y las IAs la mandan más y la gente se queda.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "content/analytics/latest.json → pages /agenda/ano-nuevo (screenPageViews) y landings"
+      },
+      "fuente": "GA4",
+      "linea_base": {
+        "valor": 10,
+        "nota": "al 27/12: 10 vistas en 28 días (fin de año 66); Search Console 4 clics al 24/12"
+      },
+      "umbral": {
+        "texto": "≥ 40 vistas de /agenda/ano-nuevo del 28/12 al 02/01"
+      },
+      "inicio": "2026-12-27",
+      "lectura": "2027-01-03",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (27/12/2026)"
+    },
+    {
+      "id": "M-2712-threads-listas",
+      "area": "redes",
+      "titulo": "Threads: la clave de repetido de las listas incluye la página",
+      "hipotesis": "Si el mismo gancho a otra página de lista deja de contar como repetido, Threads no saltea fin de año ni Año Nuevo por un gancho de Navidad.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "node scripts/social/puntualidad.mjs (Threads en hora y ⊘ repetido)"
+      },
+      "fuente": "puntualidad.mjs",
+      "linea_base": {
+        "valor": 70,
+        "nota": "20 al 26/12: 70 % en hora; el 26/12, 2 turnos ⊘ repetido (26-3 fin de año frenado por 25-4 Navidad, mismo texto)"
+      },
+      "umbral": {
+        "texto": "0 ⊘ repetido en páginas de lista con texto igual a otra página, y Threads ≥ 85 % en hora del 28/12 al 03/01"
+      },
+      "inicio": "2026-12-27",
+      "lectura": "2027-01-04",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (27/12/2026)"
     }
   ]
 }
