@@ -1,19 +1,8 @@
-# Plan de redes (2026-12-26)
+# Plan de redes (2026-12-27)
 
 > Lo escribe `scripts/social/plan-dia.mjs`. La rutina escribe exactamente esto. Si un turno no se puede cumplir, va otro molde que no esté ese día, con el porqué en `"cambioDePlan"`: ningún turno queda vacío por el plan.
 
 Turnos escritos que siguieron el plan: **30 de 30**.
-
-## 2026-12-27
-
-| Turno | Archivo | Molde | Para qué | Por qué |
-|---|---|---|---|---|
-| 08:00 | 2026-12-27-3 | ciudad-numeros | rinde | rinde 1.11 (1 = promedio; 12 piezas) |
-| 12:30 | 2026-12-27 | de-que-barrio | probar | falta conocerlo (1 piezas medidas) |
-| 15:30 | 2026-12-27-6 | se-termina | probar | falta conocerlo (3 piezas medidas) |
-| 18:30 | 2026-12-27-7 | barrio-que-no | rinde | rinde 1.17 (1 = promedio; 3 piezas) |
-| 20:30 | 2026-12-27-8 | sin-sufrir | rinde | rinde 1.06 (1 = promedio; 10 piezas) |
-| 22:00 | 2026-12-27-4 | gratis-y-bueno | rinde | rinde 1.7 (1 = promedio; 6 piezas) |
 
 ## 2026-12-28
 
@@ -35,7 +24,7 @@ Turnos escritos que siguieron el plan: **30 de 30**.
 | 15:30 | 2026-12-29-6 | gratis-y-bueno | prueba `"prueba": "gratis-finde-con-eventos"` | «Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día ("evento": "<id>"). |
 | 18:30 | 2026-12-29-7 | de-que-barrio | probar | falta conocerlo (2 piezas medidas) |
 | 20:30 | 2026-12-29-8 | barrio-que-no | rinde | rinde 1.36 (1 = promedio; 4 piezas) |
-| 22:00 | 2026-12-29-4 | ciudad-numeros | rinde | rinde 1.09 (1 = promedio; 14 piezas) |
+| 22:00 | 2026-12-29-4 | ciudad-numeros | rinde | rinde 1.08 (1 = promedio; 14 piezas) |
 
 ## Pruebas
 
