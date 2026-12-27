@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-29",
+  "publishAt": "15:30",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 paseos gratis en Buenos Aires del 1 al 3 de enero #Shorts",
+    "description": "Viernes 1 (feriado): recorrida por Villa Devoto desde la esquina Diego Armando Maradona. Sábado 2: homenaje a Renata Schussheim en el Centro Cultural Recoleta. Domingo 3: arte urbano en Villa Urquiza y Coghlan. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/findes-largos\n\nMúsica: «Gonna Start», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/findes-largos",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-26",
+    "que": "Molde «Gratis y bueno»: 3 paseos gratis de siempre del 1 al 3 de enero (recorrida por Villa Devoto, homenaje a Renata Schussheim en el Centro Cultural Recoleta y arte urbano en Villa Urquiza).",
+    "musica": "Música: «Gonna Start», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/24-48-72/bienestar",
+    "https://linda.buenosaires.gob.ar/eventos/homenaje-renata-schussheim",
+    "https://turismo.buenosaires.gob.ar/es/24-48-72/sinpausa"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 paseos gratis",
+      "subtitle": "Viernes 1, sábado 2 y domingo 3 de enero"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Tenés libre el viernes feriado? Tres paseos gratis, uno por día, hasta el domingo.\n\nViernes 1 (feriado): recorrida por Villa Devoto, desde la esquina Diego Armando Maradona (Segurola y Habana).\nSábado 2: homenaje a Renata Schussheim en el Centro Cultural Recoleta.\nDomingo 3: arte urbano en Villa Urquiza y Coghlan, con fachadas pintadas por los vecinos.\n\nGuardalo y contanos con cuál arrancás. Confirmalo en la fuente antes de ir. Más planes gratis: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Gonna Start», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+  },
+  "facebook": {
+    "text": "Tres paseos gratis de viernes a domingo: recorrida por Villa Devoto (viernes 1), homenaje a Renata Schussheim en el Centro Cultural Recoleta (sábado 2) y arte urbano en Villa Urquiza (domingo 3). ¿Con cuál arrancás? https://www.chehagamos.com/agenda/findes-largos"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 paseos gratis del 1 al 3 de enero",
+    "caption": "3 paseos gratis, viernes, sábado y domingo. Guardalo. Más planes gratis: link en el perfil. #buenosaires #gratis #planes\n\nMúsica: «Gonna Start», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 4,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-27"
+  },
+  "cambioDePlan": "El plan pedía «gratis este finde» con un evento gratis por día, pero la agenda no tiene eventos gratis de corta duración (menos de 31 días) para el 1, 2 y 3 de enero: solo Estado de Asamblea (ya usado el 27/12) y El San Martín en los '80 (ya usado el 28/12). Salen tres paseos gratis de siempre, con gancho «3 paseos gratis» y sin «este finde», como pide el robot."
+}

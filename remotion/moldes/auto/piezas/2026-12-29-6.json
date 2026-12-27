@@ -1,0 +1,336 @@
+{
+ "stem": "2026-12-29-6",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Gonna Start",
+  "credito": "Música: «Gonna Start», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/24-48-72/bienestar (oficial, verificada por la curaduría el 21/12/2026 y leída en la agenda curada el 27/12/2026: Turismo Buenos Aires propone empezar la recorrida por Villa Devoto en la esquina Diego Armando Maradona, en Segurola y Habana, y la recomienda para la mañana; todos los días, gratuito)",
+  "https://linda.buenosaires.gob.ar/eventos/homenaje-renata-schussheim (oficial, verificada por la curaduría el 24/12/2026 y leída en la agenda curada el 27/12/2026: muestra en la Sala Histórica del Centro Cultural Recoleta, Junín 1930, con documentos, fotos y dos esculturas Anubis de Renata Schussheim, la artista que acompañó al centro por más de cuatro décadas; del 26/12/2026 al 28/02/2027, entrada libre y gratuita; sábados y domingos a las 11 h)",
+  "https://turismo.buenosaires.gob.ar/es/24-48-72/sinpausa (oficial, verificada por la curaduría el 21/12/2026 y leída en la agenda curada el 27/12/2026: recorrido a pie por Villa Urquiza y Coghlan, donde los vecinos pintaron las fachadas de sus casas; Turismo Buenos Aires sugiere salir de Crisólogo Larralde y Rómulo Naón y pasar por el Pasaje Valderrama y por Estomba; todos los días, gratuito)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PASEOS GRATIS",
+   "VIE · SÁB · DOM"
+  ],
+  "en": [
+   "tres",
+   "paseos"
+  ],
+  "sello": "SIN PAGAR ENTRADA",
+  "enSello": "entrada",
+  "fecha": "1 AL 3 DE ENERO"
+ },
+ "anclas": {
+  "dias": [
+   "viernes",
+   "sábado",
+   "domingo"
+  ],
+  "tres": "Las",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / con cuál arrancás."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "de1": {
+   "file": "Casa Tudor San Nicolás 4135, Villa Devoto.jpg"
+  },
+  "de2": {
+   "file": "Edificio Habana 4134, esquina Lincoln.jpg"
+  },
+  "re1": {
+   "file": "Centro Cultural Recoleta, Buenos Aires.jpg"
+  },
+  "re2": {
+   "file": "Vista aérea del Barrio Recoleta 01.jpg"
+  },
+  "vu1": {
+   "file": "Residencia en calle estomba vurquiza.jpg"
+  },
+  "vu2": {
+   "file": "Díaz Colodrero 2495 01.jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "VIERNES",
+   "corto": "VIE",
+   "num": "1",
+   "lugar": "Esquina / Maradona",
+   "barrio": "Villa Devoto",
+   "que": "Recorrida a pie",
+   "punto": [
+    -34.599,
+    -58.515
+   ],
+   "claves": [
+    "Maradona",
+    "Habana"
+   ],
+   "evento": "cur-recorrida-villa-devoto",
+   "planos": [
+    {
+     "foto": "de1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "de2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "de1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "2",
+   "lugar": "Centro Cultural / Recoleta",
+   "barrio": "Recoleta",
+   "que": "Renata Schussheim",
+   "punto": [
+    -34.5863,
+    -58.39251
+   ],
+   "claves": [
+    "Renata",
+    "Anubis"
+   ],
+   "evento": "cur-homenaje-renata-schussheim-recoleta-2026",
+   "planos": [
+    {
+     "foto": "re1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "re2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "re1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "3",
+   "lugar": "Arte urbano / Villa Urquiza",
+   "barrio": "Villa Urquiza",
+   "que": "Fachadas pintadas",
+   "punto": [
+    -34.5715,
+    -58.488
+   ],
+   "claves": [
+    "fachadas",
+    "Estomba"
+   ],
+   "evento": "cur-arte-urbano-villa-urquiza",
+   "planos": [
+    {
+     "foto": "vu1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "vu2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "vu1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Tenés libre el viernes feriado? Acá van tres paseos gratis, uno por día, hasta el domingo."
+  },
+  {
+   "k": "vie",
+   "texto": "El viernes uno, feriado, caminá por Villa Devoto: Turismo Buenos Aires propone arrancar en la esquina Diego Armando Maradona, en Segurola y Habana, y hacerlo de mañana."
+  },
+  {
+   "k": "sab",
+   "texto": "El sábado, en el Centro Cultural Recoleta, mirá el homenaje a Renata Schussheim, con documentos, fotos y dos esculturas Anubis."
+  },
+  {
+   "k": "dom",
+   "texto": "Y el domingo, en Villa Urquiza, recorré a pie calles con fachadas que pintaron los vecinos, con parada por el Pasaje Valderrama y por Estomba."
+  },
+  {
+   "k": "tres",
+   "texto": "Las tres son gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos con cuál arrancás."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Tenés libre el viernes feriado de Año Nuevo? Acá van tres paseos gratis, uno por día, hasta el domingo."
+    },
+    {
+     "k": "vie",
+     "texto": "El viernes uno, feriado, caminá por Villa Devoto, empezando en la esquina Diego Armando Maradona, en Segurola y Habana, y mejor de mañana."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado, en el Centro Cultural Recoleta, mirá el homenaje a Renata Schussheim, con documentos, fotos y dos esculturas Anubis."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo, en Villa Urquiza, recorré a pie calles con fachadas que pintaron los vecinos, y pasá por el Pasaje Valderrama y por Estomba."
+    },
+    {
+     "k": "tres",
+     "texto": "Las tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y decime con cuál arrancás."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires entre el viernes feriado y el domingo? Acá van tres paseos sin pagar entrada, uno por día."
+    },
+    {
+     "k": "vie",
+     "texto": "El viernes uno, feriado, Turismo Buenos Aires propone recorrer Villa Devoto desde la esquina Diego Armando Maradona, en Segurola y Habana, y hacerlo por la mañana."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado, el Centro Cultural Recoleta, en Junín 1930, tiene el homenaje a Renata Schussheim, la artista que lo acompañó por más de cuatro décadas, con documentos, fotos y dos esculturas Anubis."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo, en Villa Urquiza y Coghlan, recorré a pie calles con fachadas que pintaron los vecinos, con parada por el Pasaje Valderrama y por Estomba."
+    },
+    {
+     "k": "tres",
+     "texto": "Las tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo para el finde y suscribite."
+    }
+   ]
+  }
+ },
+ "remate": "LOS 3, GRATIS",
+ "cambioDePlan": "El plan pedía «gratis este finde» con un evento gratis por día, pero la agenda no tiene eventos gratis de corta duración (menos de 31 días) para el 1, 2 y 3 de enero: solo Estado de Asamblea (ya usado el 27/12) y El San Martín en los '80 (ya usado el 28/12). Salen tres paseos gratis de siempre, con gancho «3 paseos gratis» y sin «este finde», como pide el robot."
+}
