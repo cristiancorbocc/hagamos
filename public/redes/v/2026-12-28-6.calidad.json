@@ -1,11 +1,11 @@
 {
-  "guion": "e666afdb1841bb1c",
+  "guion": "23375ae4355f7b71",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3448264,
-  "seconds": 36,
+  "bitrate": 3482129,
+  "seconds": 35.6,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -14,12 +14,12 @@
   "portada": 0,
   "hechoAfuera": {
     "aprobadoPor": "robot (molde aprobado por el dueño)",
-    "fecha": "2026-12-26",
+    "fecha": "2026-12-27",
     "molde": "barrio-que-no",
     "musica": "Música: «Industrial Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-26T15:16:54.202Z",
+  "at": "2026-12-27T23:01:09.668Z",
   "ok": true,
   "problems": [],
-  "sha256": "8800343b7674ca391bc3e029dedc482a226bbead5cbbbcd452aeedcce8f3c6dc"
+  "sha256": "d333cf4d50ec2430fb8ed7c3d63ba7fea0459267ea1d7c9d5eff201c2549e56d"
 }
