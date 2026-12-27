@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-29",
+  "publishAt": "08:00",
+  "pillar": "Cultura",
+  "molde": "a-o-b",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Boliche de Roberto o Bar Imperio? Dos bares de Buenos Aires #Shorts",
+    "description": "Dos bares de Buenos Aires: el Boliche de Roberto, en Almagro (almacén desde fines del siglo XIX), contra el Bar Imperio del Hotel Savoy, cerca del Congreso (desde 1910). ¿A o B? https://www.chehagamos.com/lugares/el-boliche-de-roberto\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #baresnotables"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/lugares/el-boliche-de-roberto",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-23",
+    "que": "Molde «A o B» (duelo): Boliche de Roberto contra Bar Imperio del Hotel Savoy.",
+    "musica": "Música: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/el-boliche-de-roberto",
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/lobby-bar-imperio"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Boliche de Roberto o Bar Imperio?",
+      "subtitle": "Dos bares de Buenos Aires"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Boliche de Roberto o Bar Imperio? Dos bares de Buenos Aires, cero tibios.\n\nA: el Boliche de Roberto, en Almagro, almacén desde fines del siglo XIX, con barra de madera y un mural de Gardel.\nB: el Bar Imperio, en el Hotel Savoy, cerca del Congreso, punto de encuentro desde 1910.\n\nComentá A o B. Y bancate los comentarios.\n\nMás bares en la guía: link en el perfil. Guardalo o mandáselo a quien siempre dice «no sé dónde tomar algo».\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #baresnotables #quehacer"
+  },
+  "facebook": {
+    "text": "¿Boliche de Roberto o Bar Imperio? Uno en Almagro (almacén desde fines del siglo XIX), el otro en el Hotel Savoy (desde 1910). Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/el-boliche-de-roberto\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Boliche de Roberto o Bar Imperio?",
+    "caption": "Dos bares, un solo bando. ¿A o B? Comentá.\nMás bares en la guía: link en el perfil. #buenosaires #baresnotables #quehacer"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-27"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  }
+}

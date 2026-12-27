@@ -1,0 +1,342 @@
+{
+  "stem": "2026-12-29-3",
+  "molde": "a-o-b",
+  "tipo": "segmentos",
+  "componente": "duelo",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Cipher",
+    "credito": "Música: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/el-boliche-de-roberto (oficial, leída 27/12/2026: desde fines del siglo XIX funcionó en la esquina de Bulnes y Presidente Perón un almacén con despacho de bebidas, al estilo de las pulperías, que con el tiempo se convirtió en bar; Bulnes 331; interior chico con barra de madera y estantería con botellas de etiquetas amarronadas; en el frente, el pintor Crespi retrató a Carlos Gardel junto a una pareja de milongueros; barrio Almagro según nuestra ficha, verificada por la curaduría el 09/12/2026)",
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/lobby-bar-imperio (oficial, leída 27/12/2026: Lobby Bar Imperio del Hotel Savoy, Av. Callao 181, a pocas cuadras del Congreso de la Nación; punto de encuentro desde 1910, rodeado de esculturas de principios del siglo XX y molduras de estilo)"
+  ],
+  "fotos": {
+    "c1": {
+      "file": "El Boliche de Roberto.jpg"
+    },
+    "v1": {
+      "file": "Hotel Savoy, Buenos Aires, bar.jpg"
+    }
+  },
+  "segmentos": [
+    {
+      "k": "intro",
+      "at": 0,
+      "pad": 0.05,
+      "gap": 0.3,
+      "texto": "¿El Boliche de Roberto, en Almagro, o el Bar Imperio, en el Hotel Savoy? Sin tibios."
+    },
+    {
+      "k": "a",
+      "gap": 0.3,
+      "minBeats": 8,
+      "texto": "A: el Boliche de Roberto, en Almagro, fue almacén desde fines del siglo diecinueve, tiene barra de madera y un mural de Gardel."
+    },
+    {
+      "k": "b",
+      "gap": 0.3,
+      "minBeats": 8,
+      "texto": "B: el Bar Imperio, en el Hotel Savoy, funciona desde mil novecientos diez, cerca del Congreso, entre esculturas y molduras."
+    },
+    {
+      "k": "duelo",
+      "gap": 0.5,
+      "minBeats": 6,
+      "texto": "En edad gana el Boliche: su almacén es de fines del siglo diecinueve; el Imperio, de mil novecientos diez."
+    },
+    {
+      "k": "porteno",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "¿Qué porteño sos? Bar de barrio con Gardel, sos A. Salón de hotel, sos B."
+    },
+    {
+      "k": "fin",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 5,
+      "texto": "Comentá A o B."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Los dos, en un toque. chehagamos punto com"
+    }
+  ],
+  "drop": "@b",
+  "corte": {
+    "gancho": {
+      "a": [
+        "¿BOLICHE DE",
+        "ROBERTO"
+      ],
+      "b": [
+        "¿O",
+        "BAR IMPERIO?"
+      ],
+      "enB": "@intro:Imperio",
+      "tTibios": "@intro:Sin",
+      "sello": "SIN TIBIOS"
+    },
+    "lados": [
+      {
+        "letra": "A",
+        "nombre": [
+          "EL BOLICHE",
+          "DE ROBERTO"
+        ],
+        "tNombre": "@a:Boliche",
+        "ilustrativa": false,
+        "t": "@a",
+        "fin": "@b",
+        "chips": [
+          {
+            "t": "ALMACÉN SIGLO XIX",
+            "en": "@a:almacén"
+          },
+          {
+            "t": "BARRA DE MADERA",
+            "en": "@a:madera"
+          },
+          {
+            "t": "MURAL DE GARDEL",
+            "en": "@a:Gardel"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:c1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.8
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.62
+            },
+            "credito": "@credito:c1"
+          },
+          {
+            "src": "@foto:c1",
+            "a": {
+              "x": 0.45,
+              "y": 0.68,
+              "w": 0.4
+            },
+            "b": {
+              "x": 0.45,
+              "y": 0.7,
+              "w": 0.32
+            },
+            "credito": "@credito:c1"
+          },
+          {
+            "src": "@foto:c2",
+            "a": {
+              "x": 0.5,
+              "y": 0.45,
+              "w": 0.6
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.42,
+              "w": 0.5
+            },
+            "credito": "@credito:c2"
+          }
+        ]
+      },
+      {
+        "letra": "B",
+        "nombre": [
+          "EL",
+          "BAR IMPERIO"
+        ],
+        "tNombre": "@b:Imperio",
+        "ilustrativa": false,
+        "t": "@b",
+        "fin": "@duelo",
+        "chips": [
+          {
+            "t": "DESDE 1910",
+            "en": "@b:diez"
+          },
+          {
+            "t": "HOTEL SAVOY",
+            "en": "@b:Savoy"
+          },
+          {
+            "t": "ESCULTURAS",
+            "en": "@b:esculturas"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:v1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.75
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.6
+            },
+            "credito": "@credito:v1"
+          },
+          {
+            "src": "@foto:v1",
+            "a": {
+              "x": 0.65,
+              "y": 0.32,
+              "w": 0.35
+            },
+            "b": {
+              "x": 0.66,
+              "y": 0.34,
+              "w": 0.28
+            },
+            "credito": "@credito:v1"
+          },
+          {
+            "src": "@foto:v1",
+            "a": {
+              "x": 0.25,
+              "y": 0.55,
+              "w": 0.4
+            },
+            "b": {
+              "x": 0.25,
+              "y": 0.55,
+              "w": 0.32
+            },
+            "credito": "@credito:v1"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "t": "@duelo",
+      "filas": [
+        {
+          "a": "BOLICHE DE ROBERTO",
+          "b": "BAR IMPERIO",
+          "enA": "@duelo:Boliche",
+          "enB": "@duelo:Imperio"
+        },
+        {
+          "a": "ALMACÉN SIGLO XIX",
+          "b": "DESDE 1910",
+          "enA": "@duelo:diecinueve",
+          "enB": "@duelo:diez"
+        }
+      ]
+    },
+    "porteno": {
+      "t": "@porteno",
+      "a": [
+        "BAR DE BARRIO",
+        "CON GARDEL"
+      ],
+      "b": [
+        "SALÓN",
+        "DE HOTEL"
+      ],
+      "enA": "@porteno:A",
+      "enB": "@porteno:B"
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "COMENTÁ",
+        "A O B"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Los dos,",
+        "en un toque"
+      ],
+      "marca": "@marca"
+    }
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+20%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿El Boliche de Roberto, en Almagro, o el Bar Imperio, en el Hotel Savoy? Sin tibios, elegí uno."
+        },
+        {
+          "k": "a",
+          "texto": "Si vas por la A, el Boliche de Roberto fue almacén desde fines del siglo diecinueve, y hoy tiene barra de madera y un mural de Gardel."
+        },
+        {
+          "k": "b",
+          "texto": "Si vas por la B, el Bar Imperio, en el Hotel Savoy, es punto de encuentro desde mil novecientos diez, entre esculturas."
+        },
+        {
+          "k": "duelo",
+          "texto": "Ojo con la edad: el Imperio es de mil novecientos diez, pero el almacén del Boliche es del siglo diecinueve."
+        },
+        {
+          "k": "porteno",
+          "texto": "¿Qué porteño sos? Bar de barrio con Gardel, sos A. Salón de hotel, sos B."
+        },
+        {
+          "k": "fin",
+          "texto": "Comentá A o B y defendelo."
+        },
+        {
+          "k": "cierre",
+          "texto": "¿Boliche de Roberto o Bar Imperio? chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+8%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Qué bar elegís en Buenos Aires, el Boliche de Roberto, en Almagro, o el Bar Imperio, en el Hotel Savoy, cerca del Congreso? Sin tibios."
+        },
+        {
+          "k": "a",
+          "texto": "A: el Boliche de Roberto, en Bulnes y Presidente Perón, fue almacén con despacho de bebidas desde fines del siglo diecinueve, y hoy conserva la barra de madera y las botellas antiguas, con un mural de Gardel en el frente."
+        },
+        {
+          "k": "b",
+          "texto": "B: el Bar Imperio, en el Hotel Savoy, sobre la avenida Callao, es punto de encuentro desde mil novecientos diez, entre esculturas de principios del siglo veinte y molduras de estilo."
+        },
+        {
+          "k": "duelo",
+          "texto": "Los dos tienen historia, pero el almacén del Boliche de Roberto es de fines del siglo diecinueve, y el Imperio, de mil novecientos diez."
+        },
+        {
+          "k": "porteno",
+          "texto": "¿Qué porteño sos? Si te va el bar de barrio con Gardel, sos A. Si preferís el salón de hotel, sos B."
+        },
+        {
+          "k": "fin",
+          "texto": "Comentá A o B y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Más bares de Buenos Aires en chehagamos punto com"
+        }
+      ]
+    }
+  }
+}
