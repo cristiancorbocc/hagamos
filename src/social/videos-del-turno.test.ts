@@ -1,13 +1,13 @@
 // El turno de redes baja solo los videos que usa (dueño, 24/12/2026): con el repo entero salía de 5 a 14 minutos tarde.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { guardar } from '../../scripts/social/guardar.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { esperaHastaLaHora, patronesDelTurno, traer } from '../../scripts/social/videos-del-turno.mjs';
+import { esperaHastaLaHora, patronesDeMoldes, patronesDeProducir, patronesDelTurno, traer } from '../../scripts/social/videos-del-turno.mjs';
 
 const carpetas: string[] = [];
 const nueva = () => {
@@ -79,6 +79,38 @@ describe('videos del turno', () => {
     git(robot, 'sparse-checkout', 'disable'); // el respaldo de redes.yml: baja todo como antes
     expect(existsSync(join(robot, 'public/redes/v/viejo.mp4'))).toBe(true);
   }, 30_000);
+
+  it('producir mira todas las piezas de hoy y de mañana, también las que ya salieron', () => {
+    const root = nueva();
+    for (const s of ['2026-12-23', '2026-12-24', '2026-12-25-3', '2026-12-26']) cola(root, s, pieza(s.slice(0, 10), '08:00'));
+    escribir(root, 'content/social/publicado/2026-12-24.json', { instagram: { id: '1' }, tiktok: { publish_id: '2' } });
+    expect(patronesDeProducir({ nowMs, root })).toEqual(['2026-12-24', '2026-12-25-3'].flatMap((s) => [`/public/redes/v/${s}.mp4`, `/public/redes/v/${s}.*.mp4`]));
+  });
+
+  it('moldes: los originales aprobados y los videos de todo su día, con el largo de YouTube; un nombre raro corta', () => {
+    const root = nueva();
+    cola(root, '2026-12-28-8', pieza('2026-12-28', '20:00', { youtube: { formato: 'normal', video: 'content/youtube/la-boca.mp4' } }));
+    expect(patronesDeMoldes(['2026-12-28-9', '2026-12-28-4', 'reserva-cafes'], root)).toEqual([
+      ...['2026-12-28-9', '2026-12-28-4', 'reserva-cafes'].flatMap((s) => [`/remotion/moldes/auto/salida/${s}.mp4`, `/remotion/moldes/auto/salida/${s}.*.mp4`]),
+      '/public/redes/v/2026-12-28*.mp4', '/public/redes/v/reserva-cafes.mp4', '/public/redes/v/reserva-cafes.*.mp4', '/content/youtube/la-boca.mp4',
+    ]);
+    expect(() => patronesDeMoldes(['../x'])).toThrow('nombre inválido');
+  });
+
+  it('ningún robot baja los videos de más, y los que usan alguno lo traen antes, con respaldo (dueño, 26/12/2026)', () => {
+    for (const f of readdirSync('.github/workflows')) {
+      const yml = readFileSync(`.github/workflows/${f}`, 'utf8');
+      const bajadas = yml.split(/\n {6}- /).filter((p) => p.startsWith('uses: actions/checkout@'));
+      for (const b of bajadas) expect(b, f).toContain('sparse-checkout:');
+    }
+    const redes = readFileSync('.github/workflows/redes.yml', 'utf8');
+    const producir = redes.slice(redes.indexOf('\n  producir:'));
+    expect(producir).toMatch(/videos-del-turno\.mjs producir \|\| \{.*git sparse-checkout disable; \}/);
+    expect(producir.indexOf('videos-del-turno.mjs producir')).toBeLessThan(producir.indexOf('name: Adelantar videos'));
+    const moldes = readFileSync('.github/workflows/moldes-auto.yml', 'utf8');
+    expect(moldes).toMatch(/videos-del-turno\.mjs moldes \$APROBADAS \|\| \{.*git sparse-checkout disable; \}/);
+    expect(moldes.indexOf('videos-del-turno.mjs moldes')).toBeLessThan(moldes.indexOf('name: Pasar a la cola las aprobadas'));
+  });
 
   it('redes.yml trae los videos antes de todo y, si no puede, baja el repo entero', () => {
     const yml = readFileSync('.github/workflows/redes.yml', 'utf8');

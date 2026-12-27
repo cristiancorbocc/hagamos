@@ -20,6 +20,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          # Sin los videos: este robot no los usa (dueño, 26/12/2026; docs/MEDIOS_FUERA_DE_GIT.md).
+          sparse-checkout: |
+            /*
+            !/remotion/moldes/auto/salida/*.mp4
+            !/public/redes/v/*.mp4
+            !/content/youtube/*.mp4
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc

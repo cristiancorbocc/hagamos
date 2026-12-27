@@ -104,6 +104,13 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          # Sin los videos ya hechos (dueño, 26/12/2026): este paso arma uno nuevo y no mira los otros.
+          sparse-checkout: |
+            /*
+            !/remotion/moldes/auto/salida/*.mp4
+            !/public/redes/v/*.mp4
+            !/content/youtube/*.mp4
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
@@ -146,6 +153,8 @@ jobs:
           BASE="${STEM%%.*}"
           # Si mientras se armaba cambió la pieza o el molde en main, este video ya es viejo: no se sube
           # (la corrida que dispara ese cambio lo arma de nuevo; dueño 19/12, salían versiones viejas).
+          # Al rebasar, buscar archivos renombrados bajaría videos que nadie usa.
+          git config merge.renames false; git config diff.renames false
           node scripts/lib/git-token.mjs fetch -q origin main
           if ! git diff --quiet HEAD origin/main -- "remotion/moldes/auto/piezas/$BASE.json" remotion/moldes/src remotion/moldes/herramientas remotion/moldes/base; then
             echo "La pieza o el molde cambió mientras se armaba: este video no se sube."; exit 0
@@ -180,6 +189,13 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          # Sin los videos (dueño, 26/12/2026): los que usa los trae «Traer los videos de las aprobadas».
+          sparse-checkout: |
+            /*
+            !/remotion/moldes/auto/salida/*.mp4
+            !/public/redes/v/*.mp4
+            !/content/youtube/*.mp4
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
@@ -189,6 +205,11 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           npm ci --no-audit --no-fund
+      # Los originales que siguen en git y los videos del mismo día (validate.mjs mira el día entero). Si falla, baja todo como antes.
+      - name: Traer los videos de las aprobadas
+        env:
+          APROBADAS: ${{ needs.ver.outputs.aprobadas }}
+        run: node scripts/social/videos-del-turno.mjs moldes $APROBADAS || { echo "::warning::No se pudieron traer solo los videos de las aprobadas; bajo todo."; git sparse-checkout disable; }
       - name: Pasar a la cola las aprobadas
         env:
           GIT_PUSH_TOKEN: ${{ github.token }}
@@ -245,7 +266,7 @@ jobs:
           done
           videos=""
           for stem in $APROBADAS; do for c in '' .tiktok .youtube; do [ -f "public/redes/v/$stem$c.mp4" ] && videos="$videos public/redes/v/$stem$c.mp4"; done; done
-          git add -- content/social/cola public/redes
+          git add --sparse -- content/social/cola public/redes
           # Los videos, al Release: en git queda su vale. Si el Release falla, van a git como antes.
           node scripts/social/almacen-videos.mjs guardar $videos
           git config user.name "hagamos-redes-bot"

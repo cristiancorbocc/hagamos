@@ -3,6 +3,8 @@
 // public/redes/v y content/youtube y las salidas de los moldes; este script trae los que el turno puede necesitar.
 //   node scripts/social/videos-del-turno.mjs traer     las piezas de hoy, lo que quedó sin salir en 48 h y las reservas
 //   node scripts/social/videos-del-turno.mjs podables  los videos que va a borrar la poda de las 22:00
+//   node scripts/social/videos-del-turno.mjs producir  las piezas de hoy y de mañana (trabajo "producir" de redes.yml)
+//   node scripts/social/videos-del-turno.mjs moldes <stem>…  los originales aprobados y los videos de sus días (moldes-auto.yml)
 //   node scripts/social/videos-del-turno.mjs esperar   si el turno llegó antes de hora, espera a la hora exacta
 // Si "traer" falla, redes.yml baja todo como antes (git sparse-checkout disable): tarda más, pero el turno sale.
 import { execFileSync } from 'node:child_process';
@@ -72,6 +74,24 @@ export const delTurno = (patrones, video) => patrones.some((p) => !p.includes('r
 export const patronesPodables = ({ nowMs = Date.now(), root = '.' } = {}) =>
   patronesDe(stemsPodables({ nowMs, root }).map((stem) => ({ stem })));
 
+/** Lo que mira "Adelantar": todas las piezas de hoy y de mañana. Sin su video, video.mjs las armaría de nuevo.
+ * @param {{ nowMs?: number, root?: string }} [o] */
+export const patronesDeProducir = ({ nowMs = Date.now(), root = '.' } = {}) => {
+  const dias = [fechaBA(nowMs), fechaBA(nowMs + 864e5)];
+  return patronesDe(piezasDeCola(root).filter((p) => dias.includes(p.stem.slice(0, 10))).map(({ stem }) => ({ stem })));
+};
+
+/** Los originales de unas piezas aprobadas y, si llevan fecha, todos los videos de esos días, también el largo de YouTube:
+ * validate.mjs mira el día entero y sin uno frena la cola. @param {string[]} stems @param {string} [root] */
+export function patronesDeMoldes(stems, root = '.') {
+  for (const s of stems) if (!STEM.test(s) && !/^reserva-[a-z0-9-]+$/.test(s)) throw new Error(`nombre inválido: ${s}`);
+  const originales = stems.flatMap((s) => [`/remotion/moldes/auto/salida/${s}.mp4`, `/remotion/moldes/auto/salida/${s}.*.mp4`]);
+  const enElSitio = stems.flatMap((s) => (STEM.test(s) ? [`/public/redes/v/${s.slice(0, 10)}*.mp4`] : [`/public/redes/v/${s}.mp4`, `/public/redes/v/${s}.*.mp4`]));
+  const dias = new Set(stems.filter((s) => STEM.test(s)).map((s) => s.slice(0, 10)));
+  const largos = patronesDe(piezasDeCola(root).filter((p) => dias.has(p.stem.slice(0, 10)))).filter((p) => p.startsWith('/content/youtube/'));
+  return [...new Set([...originales, ...enElSitio, ...largos])];
+}
+
 /** Milisegundos hasta la hora exacta de la próxima pieza, si falta poco; 0 si no hay nada que esperar.
  * @param {{ nowMs?: number, root?: string }} [o] */
 export function esperaHastaLaHora({ nowMs = Date.now(), root = '.' } = {}) {
@@ -97,11 +117,14 @@ export function traer(patrones, cwd = '.') {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const cmd = process.argv[2];
-  if (cmd === 'traer' || cmd === 'podables') {
-    const patrones = cmd === 'traer' ? patronesDelTurno() : patronesPodables();
+  if (cmd === 'moldes') {
+    const patrones = patronesDeMoldes(process.argv.slice(3));
+    console.log(`${traer(patrones) ? 'Traje' : 'Nada para traer'}: ${patrones.join(' ')}`);
+  } else if (cmd === 'traer' || cmd === 'podables' || cmd === 'producir') {
+    const patrones = cmd === 'traer' ? patronesDelTurno() : cmd === 'producir' ? patronesDeProducir() : patronesPodables();
     console.log(`${traer(patrones) ? 'Traje' : 'Nada para traer'}: ${patrones.join(' ')}`);
     // Los que viven en el Release (almacen-videos.mjs). Las reservas no: se bajan si se usan (reemplazo.mjs).
-    if (cmd === 'traer') {
+    if (cmd !== 'podables') {
       let fallas = 0;
       for (const v of videosDe('public/redes/v').filter((x) => delTurno(patrones, x))) {
         try {
@@ -117,5 +140,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const ms = esperaHastaLaHora();
     console.log(ms ? `Faltan ${Math.round(ms / 1000)} s para la hora exacta: espero.` : 'Nada que esperar.');
     if (ms) await new Promise((r) => setTimeout(r, ms));
-  } else throw new Error('Uso: node scripts/social/videos-del-turno.mjs traer|podables|esperar');
+  } else throw new Error('Uso: node scripts/social/videos-del-turno.mjs traer|producir|podables|moldes <stem>…|esperar');
 }

@@ -26,6 +26,13 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          # Sin los videos: este robot no los usa (dueño, 26/12/2026; docs/MEDIOS_FUERA_DE_GIT.md).
+          sparse-checkout: |
+            /*
+            !/remotion/moldes/auto/salida/*.mp4
+            !/public/redes/v/*.mp4
+            !/content/youtube/*.mp4
+          sparse-checkout-cone-mode: false
       # Un resumen por semana (orquestador, 22/12/2026): el 21/12 GitHub disparó el cron de las 08:47 recién a las
       # 17:27, cuando el resumen ya se había mandado a mano; armó otro, mandó el mail dos veces y chocó al guardar
       # (alarma «Robot caído: Resumen semanal»). Si el del día ya está en main, el programado no hace nada; a mano

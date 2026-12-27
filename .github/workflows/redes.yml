@@ -398,10 +398,12 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-          # Las salidas de los moldes (3 GB) no se usan acá: los videos listos ya están en public/redes/v.
+          # Sin los videos (dueño, 26/12/2026): los de hoy y mañana, que son los que mira, los trae el paso de abajo.
           sparse-checkout: |
             /*
-            !/remotion/moldes/auto/salida/
+            !/remotion/moldes/auto/salida/*.mp4
+            !/public/redes/v/*.mp4
+            !/content/youtube/*.mp4
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
@@ -410,6 +412,9 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             remotion/package-lock.json
+      # Sin el video de una pieza, "Adelantar" creería que falta y lo armaría de nuevo: si no se pueden traer, baja todo como antes.
+      - name: Traer los videos de hoy y mañana
+        run: node scripts/social/videos-del-turno.mjs producir || { echo "::warning::No se pudieron traer solo los videos de hoy y mañana; bajo todo."; git sparse-checkout disable; }
       - name: Voces de Chatterbox (caché)
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
