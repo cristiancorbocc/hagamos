@@ -8,23 +8,13 @@
 name: Moldes automáticos
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'remotion/moldes/auto/piezas/*.json'
-      - 'remotion/moldes/auto/salida/**'
-      - 'content/social/cola/*.json'
-      - 'content/social/reserva/*.json'
-      - 'remotion/moldes/herramientas/auto-pieza.mjs'
-      - 'remotion/moldes/src/**'
-      - '.github/workflows/moldes-auto.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: moldes-auto
+  group: moldes-prueba
   cancel-in-progress: false
 
 jobs:
@@ -90,214 +80,61 @@ jobs:
     needs: ver
     if: needs.ver.outputs.faltan != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
     permissions:
       contents: write
     strategy:
       fail-fast: false
-      # Hasta 6 máquinas a la vez (20/12/2026): con 24 juntas Incompetech y Commons cortaban las bajadas («fetch failed»).
-      max-parallel: 6
+      max-parallel: 3
       matrix:
         stem: ${{ fromJSON(needs.ver.outputs.faltan) }}
     steps:
-      # Sin el token en .git/config: npm ci, pip y la bajada de fotos y música no lo ven.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-          # Sin los videos ya hechos (dueño, 26/12/2026): este paso arma uno nuevo y no mira los otros.
-          sparse-checkout: |
-            /*
-            !/remotion/moldes/auto/salida/*.mp4
-            !/public/redes/v/*.mp4
-            !/content/youtube/*.mp4
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            remotion/package-lock.json
-      - name: Instalar
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          npm ci --no-audit --no-fund
-          npm ci --prefix remotion --no-audit --no-fund
-          npm install --prefix remotion --no-save --no-audit --no-fund @remotion/motion-blur@4.0.549
-          pip install -q --require-hashes -r scripts/social/requirements-tts.txt
-      - name: Armar y renderizar
-        env:
-          STEM: ${{ matrix.stem }}
-        run: |
-          # STEM puede ser "<pieza>" o "<pieza>.tiktok" / "<pieza>.youtube" (un corte de video por red, dueño 19/12/2026):
-          # misma composición, otra voz (auto-pieza.mjs aplica "cortes.<red>" de la pieza).
-          BASE="${STEM%%.*}"; CORTE=""
-          [ "$BASE" != "$STEM" ] && CORTE="${STEM#*.}"
-          case "$CORTE" in ''|tiktok|youtube) ;; *) echo "corte inválido"; exit 1;; esac
-          case "$BASE" in reserva-*) case "${BASE#reserva-}" in ''|*[!a-z0-9-]*) echo "nombre inválido"; exit 1;; esac;; *[!0-9-]*|'') echo "nombre inválido"; exit 1;; esac
-          node remotion/moldes/herramientas/auto-pieza.mjs "remotion/moldes/auto/piezas/$BASE.json" $CORTE
-          (cd remotion && npx remotion render moldes/src/auto.ts auto "../remotion/moldes/auto/salida/$STEM.mp4" --public-dir moldes/public --concurrency 2 --log warn)
-          # Créditos y hoja de cuadros: solo del video principal (los cortes usan las mismas fotos y música).
-          if [ -z "$CORTE" ]; then
-            cp remotion/moldes/public/auto/creditos.json "remotion/moldes/auto/salida/$STEM.creditos.json"
-            # Hoja de cuadros: 12 cuadros a lo largo del video, para mirarlo antes de pasarlo a la cola.
-            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "remotion/moldes/auto/salida/$STEM.mp4")
-            ffmpeg -v error -y -i "remotion/moldes/auto/salida/$STEM.mp4" -vf "fps=12/$dur,scale=270:-1,tile=6x2" -frames:v 1 "remotion/moldes/auto/salida/$STEM.hoja.jpg"
-          fi
-      - name: Guardar el video para revisar
+          filter: blob:none
+          sparse-checkout: scripts
+      - name: Armado de mentira (vale vacío; solo dos salen bien)
         env:
           GIT_PUSH_TOKEN: ${{ github.token }}
-          GH_TOKEN: ${{ github.token }}
           STEM: ${{ matrix.stem }}
         run: |
-          BASE="${STEM%%.*}"
-          # Si mientras se armaba cambió la pieza o el molde en main, este video ya es viejo: no se sube
-          # (la corrida que dispara ese cambio lo arma de nuevo; dueño 19/12, salían versiones viejas).
-          # Al rebasar, buscar archivos renombrados bajaría videos que nadie usa.
-          git config merge.renames false; git config diff.renames false
-          node scripts/lib/git-token.mjs fetch -q origin main
-          if ! git diff --quiet HEAD origin/main -- "remotion/moldes/auto/piezas/$BASE.json" remotion/moldes/src remotion/moldes/herramientas remotion/moldes/base; then
-            echo "La pieza o el molde cambió mientras se armaba: este video no se sube."; exit 0
-          fi
-          if ! git cat-file -e "origin/main:remotion/moldes/auto/piezas/$BASE.json" 2>/dev/null; then echo "La pieza ya no está en main."; exit 0; fi
-          # El video va al Release y a git, su vale (almacen-videos.mjs); los créditos y la hoja de cuadros siguen en git.
-          node scripts/social/almacen-videos.mjs guardar "remotion/moldes/auto/salida/$STEM.mp4"
-          # Se rehizo: el vale de la versión anterior sale de la cola para que entre la nueva (un .mp4 puesto a mano no se toca).
-          git rm -q --ignore-unmatch -- "public/redes/v/$STEM.mp4.nube.json"
-          for f in "remotion/moldes/auto/salida/$STEM.creditos.json" "remotion/moldes/auto/salida/$STEM.hoja.jpg"; do [ -f "$f" ] && git add -- "$f"; done
-          git config user.name "hagamos-redes-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --cached --quiet && exit 0
-          git commit -m "Moldes automáticos: video para revisar ($STEM)"
-          # Lo demás que tocaron los controles (informes, cachés) no se sube: sin esto el pull del empuje se frena.
-          git checkout -- . && git clean -fdq
-          # Si otra corrida ya subió el mismo video, gana el más nuevo (este). Cuatro intentos.
-          for i in 1 2 3 4; do
-            if node scripts/lib/git-token.mjs pull --rebase -X theirs origin main && node scripts/lib/git-token.mjs push origin HEAD:main; then exit 0; fi
-            git rebase --abort 2>/dev/null || true; sleep $((i*5))
-          done; exit 1
+          case "$STEM" in 2026-12-29-3|2026-12-29-3.tiktok) ;; *) echo "falla a propósito"; exit 1;; esac
+          f="remotion/moldes/auto/salida/$STEM.mp4.nube.json"; mkdir -p "$(dirname "$f")"; echo '{"prueba":true}' > "$f"; git add --sparse -f "$f"
+          git config user.name "prueba"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Prueba: armado $STEM"
+          for i in 1 2 3 4; do node scripts/lib/git-token.mjs pull -q --rebase origin redes/prueba-moldes-seguir && node scripts/lib/git-token.mjs push -q origin HEAD:redes/prueba-moldes-seguir && exit 0; sleep $((i*3)); done; exit 1
 
   cola:
     needs: ver
     if: needs.ver.outputs.aprobadas != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     permissions:
       contents: write
-      actions: write
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-          # Sin los videos (dueño, 26/12/2026): los que usa los trae «Traer los videos de las aprobadas».
-          sparse-checkout: |
-            /*
-            !/remotion/moldes/auto/salida/*.mp4
-            !/public/redes/v/*.mp4
-            !/content/youtube/*.mp4
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: package-lock.json
-      - name: Instalar
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          npm ci --no-audit --no-fund
-      # Los originales que siguen en git y los videos del mismo día (validate.mjs mira el día entero). Si falla, baja todo como antes.
-      - name: Traer los videos de las aprobadas
-        env:
-          APROBADAS: ${{ needs.ver.outputs.aprobadas }}
-        run: node scripts/social/videos-del-turno.mjs moldes $APROBADAS || { echo "::warning::No se pudieron traer solo los videos de las aprobadas; bajo todo."; git sparse-checkout disable; }
-      - name: Pasar a la cola las aprobadas
+          filter: blob:none
+          sparse-checkout: scripts
+      - name: Pase a la cola de mentira (copia vales, no avisa a nadie)
         env:
           GIT_PUSH_TOKEN: ${{ github.token }}
-          GH_TOKEN: ${{ github.token }}
           APROBADAS: ${{ needs.ver.outputs.aprobadas }}
-          FALTAN: ${{ needs.ver.outputs.faltan }}
         run: |
-          set -e
-          dias=""
-          # Tope de Cloudflare: 25 MiB por archivo. Si pasa de 23 MiB se recomprime (misma imagen, menos bits).
-          # Vale para el video principal y para cada corte por red.
-          comprimir() {
-            src="$1"; nombre="$2"
-            if [ "$(stat -c %s "$src")" -gt 24117248 ]; then
-              dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$src")
-              kb=$(python3 -c "print(int(22*8*1024/$dur - 160))")
-              ffmpeg -v error -y -i "$src" -c:v libx264 -preset slow -b:v ${kb}k -maxrate $((kb*2))k -bufsize $((kb*2))k -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "/tmp/$nombre.mp4"
-              src="/tmp/$nombre.mp4"
-              echo "$nombre: recomprimido a $(($(stat -c %s "$src")/1048576)) MiB" >&2
-            fi
-            echo "$src"
-          }
-          for stem in $APROBADAS; do
-            # AAAA-MM-DD[-N] (pieza del día) o reserva-<slug> (reserva: su video queda en public/redes/v, la pieza no pasa a la cola).
-            case "$stem" in reserva-*) case "${stem#reserva-}" in ''|*[!a-z0-9-]*) echo "nombre inválido"; exit 1;; esac;; *[!0-9-]*|'') echo "nombre inválido"; exit 1;; esac
-            for c in '' .tiktok .youtube; do node scripts/social/almacen-videos.mjs traer "remotion/moldes/auto/salida/$stem$c.mp4"; done
-            src=$(comprimir "remotion/moldes/auto/salida/$stem.mp4" "$stem")
-            extra=""
-            for c in tiktok youtube; do
-              corte="remotion/moldes/auto/salida/$stem.$c.mp4"
-              [ -f "$corte" ] && extra="$extra --$c=$(comprimir "$corte" "$stem.$c")"
-            done
-            node scripts/social/pieza-molde.mjs "$stem" "$src" $extra
-            case "$stem" in reserva-*) ;; *) dias="$dias ${stem:0:10}";; esac
-          done
-          # Se valida al final: validar a mitad del lote frena por las piezas que todavía no se copiaron.
-          # Una pieza del mismo día que todavía se está armando (FALTAN) puede no tener video aún: eso solo no frena.
-          for d in $(echo $dias | tr ' ' '\n' | sort -u); do
-            if ! node scripts/social/validate.mjs "$d" > /tmp/val.txt 2>&1; then
-              cat /tmp/val.txt
-              python3 - "$FALTAN" /tmp/val.txt <<'PY'
-          import sys, re, json
-          # FALTAN llega como lista JSON (["2026-12-21-3", …]), no separada por espacios (19/12: frenaba la cola entera).
-          try: faltan = set(json.loads(sys.argv[1] or "[]"))
-          except ValueError: faltan = set(sys.argv[1].split())
-          malo = None; ok = True
-          for l in open(sys.argv[2]):
-              m = re.match(r"✗ (\S+)", l)
-              if m: malo = m.group(1); ok = ok and malo in faltan; continue
-              if l.strip().startswith("- ") and malo and "falta el video" not in l: ok = False
-          sys.exit(0 if ok else 1)
-          PY
-            fi
-          done
-          videos=""
-          for stem in $APROBADAS; do for c in '' .tiktok .youtube; do [ -f "public/redes/v/$stem$c.mp4" ] && videos="$videos public/redes/v/$stem$c.mp4"; done; done
-          git add --sparse -- content/social/cola public/redes
-          # Los videos, al Release: en git queda su vale. Si el Release falla, van a git como antes.
-          node scripts/social/almacen-videos.mjs guardar $videos
-          git config user.name "hagamos-redes-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p public/redes/v
+          for s in $APROBADAS; do for c in '' .tiktok .youtube; do
+            if git cat-file -e "HEAD:remotion/moldes/auto/salida/$s$c.mp4.nube.json" 2>/dev/null; then echo '{"prueba":true}' > "public/redes/v/$s$c.mp4.nube.json"; git add --sparse -f "public/redes/v/$s$c.mp4.nube.json"; fi
+          done; done
           git diff --cached --quiet && exit 0
-          git commit -m "Moldes automáticos: a la cola ($APROBADAS)"
-          git checkout -- . && git clean -fdq
-          # El robot de redes puede dibujar las placas del mismo día mientras tanto: en un choque gana lo de esta pieza
-          # (rebase -X theirs = se queda con lo nuestro). Cuatro intentos.
-          for i in 1 2 3 4; do
-            if node scripts/lib/git-token.mjs pull --rebase -X theirs origin main && node scripts/lib/git-token.mjs push origin HEAD:main; then exit 0; fi
-            git rebase --abort 2>/dev/null || true; sleep $((i*5))
-          done; exit 1
-      # El push con el token de Actions no dispara la subida: se pide acá para que el video ya esté en el sitio, que es de
-      # donde lo leen Instagram y Facebook, y no espere la revisión de cada 30 minutos (26/12/2026).
-      - name: Pedir la subida del sitio
-        continue-on-error: true
-        env:
-          SUBIDA_TOKEN: ${{ github.token }}
-        run: node scripts/subida/cloudflare.mjs avisar moldes
-      - name: Avisar al robot de redes
-        # Una pieza atrasada (su turno ya pasó, dentro de las 6 h) sale en la corrida que se larga ahora.
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run redes.yml --ref main
+          git config user.name "prueba"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Prueba: a la cola $APROBADAS"
+          for i in 1 2 3 4; do node scripts/lib/git-token.mjs pull -q --rebase origin redes/prueba-moldes-seguir && node scripts/lib/git-token.mjs push -q origin HEAD:redes/prueba-moldes-seguir && exit 0; sleep $((i*3)); done; exit 1
 
   # Lo que se armó recién pasa a la cola en una corrida nueva (27/12/2026): «ver» mira qué pasar antes de armar, y los
   # videos que sube este robot no disparan otra corrida. Una corrida pedida acá hace también lo de cualquier otra en espera.
   seguir:
     needs: [ver, armar]
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.armar.result != 'skipped' }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/redes/prueba-moldes-seguir' && needs.armar.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -308,7 +145,7 @@ jobs:
         with:
           persist-credentials: false
           # Main como quedó después de armar, no la versión con la que empezó la corrida.
-          ref: main
+          ref: redes/prueba-moldes-seguir
           filter: blob:none
           sparse-checkout: scripts/social
       - name: Ver si hay videos recién armados para pasar
@@ -321,4 +158,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh workflow run moldes-auto.yml --ref main
+        run: gh workflow run moldes-auto.yml --ref redes/prueba-moldes-seguir
