@@ -1,0 +1,47 @@
+{
+ "fotos": {
+  "pis": {
+   "medida": [
+    3840,
+    2287
+   ],
+   "autor": "Fernando Martello",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Parque sarmiento entrada con pista.jpg"
+  },
+  "ent": {
+   "medida": [
+    2400,
+    1538
+   ],
+   "autor": "Fernando Martello",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Parque sarmiento saavedra entrada.jpg"
+  },
+  "bic": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-16247803",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "arb": {
+   "medida": [
+    3840,
+    2160
+   ],
+   "autor": "Fernando Martello",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Parque sarmiento arboleda interior.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Heroic Age",
+  "credito": "Música: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
