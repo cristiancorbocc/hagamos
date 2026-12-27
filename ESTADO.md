@@ -105,7 +105,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Pendiente (responsable: Claude salvo 👤)
 
-- 👤 **Pasaporte BA** (juego, dueño 27/12; empieza por Palermo): reglas cerradas e investigación previa hecha (`DECISIONS.md`); faltan nombre, abogado y pantallas. Nada construido. Plaza Armenia y Rosedal mal ubicados en `coords.ts` (3,7 y 1,4 km).
+- 👤 **Pasaporte por barrios** (juego, dueño 27/12; empieza por Palermo): reglas cerradas e investigación previa hecha (`DECISIONS.md`); faltan pantallas, textos legales y consulta. Nada construido. Plaza Armenia y Rosedal mal ubicados en `coords.ts` (3,7 y 1,4 km).
 - **Instagram aprende con capturas** (dueño 25/12): cuenta nueva sin API; 👤 manda capturas los lunes (primera: 28/12) y se cargan con `scripts/social/instagram-manual.mjs`; con 12 reels medidos decide solo @chehagamos.ba. Pasos: `docs/INSTAGRAM_MANUAL.md`.
 - 👤 **Moldes de redes:** conectar al robot ¿De qué barrio es?, El barrio que no te contaron, La historia detrás, Plan según el cielo y Armá tu salida; un corte por red (TikTok corto, IG como hoy, YouTube más explicativo; IG ~80 seguidores, TikTok 23). Duelo de las 20:30 del lunes 21 («¿La locomotora Patria o el tanque de agua?», Museo Ferroviario contra MARQ): 👤 sí del dueño para sumarlo. Que el SMM escriba los archivos de contenido un día antes (`social-8x4.md`, `docs/RUTINAS_NUBE.md`). Reglas de video: `docs/REDES_MOLDES.md`.
 - **Reservas de redes:** las 8 de `content/social/reserva/` no pasan "nada repetido en el mes": escribir ≥4 nuevas y 2 para Navidad y Año Nuevo (2 reservas al aire libre con `abreFeriado` para el 25/12 y 1/1). Usuarios de la vara pasados por el dueño (buenosairesrandom, visitandopaisajes, amantesdelmorfi): ya son pistas de la agenda, falta sumarlos a la vara.
