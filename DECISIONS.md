@@ -17,6 +17,8 @@
 - **Estilo** (dueño): el logro, caricatura inspirada en la visa estadounidense; los sellos, en los de Airbnb; el pasaporte, en el argentino.
   Solo inspirados, nada igual: sin escudos ni símbolos oficiales.
 - **Sellos en vez de puntos** (dueño): check-in = sello plateado; con dos fotos o más, dorado. Todos dorados = logro dorado; si no, plateado.
+- **Dónde viven los datos: Cloudflare** (dueño, 27/12, con los costos a la vista: a gran escala sale menos que Hostinger). Programa y base propios,
+  separados de la guía, en la Unión Europea y con una base por barrio desde el primer día. Hostinger queda solo para el dominio.
 - **Fotos:** sirven para viralizar (dueño). El uso en guías, redes y comercial va en los términos que se aceptan al entrar con Google, en el primer
   check-in (dueño), a la vista en esa pantalla. Sin rostros reconocibles y revisadas antes de publicarse. Datos y fotos de jugadores, nunca en este repo.
 - **Antes de construir** (dueño: «no quiero romper con chehagamos»): pantallas, textos legales y prueba en la calle; después QA. Es un MVP de hasta 500 personas: marca, dominios y premios esperan.
