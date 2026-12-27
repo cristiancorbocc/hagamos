@@ -77,7 +77,7 @@ describe('guardado', () => {
   });
 });
 
-describe('página escondida', () => {
+describe('página en Beta, fuera de los buscadores', () => {
   it('tiene ruta, noindex y no está en el sitemap', () => {
     expect(matchRoute('/juegos/pasaporche')).toEqual({ name: 'juegos', juego: 'pasaporche' });
     const pages = seoPages([]);
@@ -114,6 +114,16 @@ describe('recorrido', () => {
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
     expect(await screen.findByRole('heading', { name: 'Te falta un poquito' })).toBeInTheDocument();
     expect(leer().sellos).toEqual({});
+  });
+  it('los atajos de prueba solo se ven con ?prueba', () => {
+    window.history.replaceState(null, '', '/juegos/pasaporche');
+    const { unmount } = abrir();
+    expect(screen.queryByText('Solo para la prueba')).toBeNull();
+    unmount();
+    window.history.replaceState(null, '', '/juegos/pasaporche?prueba=1');
+    abrir();
+    expect(screen.getByText('Solo para la prueba')).toBeInTheDocument();
+    window.history.replaceState(null, '', '/');
   });
   it('día 91: avisa los 5 nuevos y los muestra con nombre', () => {
     guardar({ ...completar(ESTADO_VACIO, 1, '2026-01-01', 2) });

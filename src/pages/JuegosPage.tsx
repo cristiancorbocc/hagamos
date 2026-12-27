@@ -7,6 +7,7 @@ import { Link } from "../router";
 import { DESAFIO_PATH, FAMOSO_PATH, PREGUNTAS_POR_DEFECTO, duracionEstimada } from "../juegos/famosoPorBarrio";
 import { FAMOSOS } from "../juegos/famosos";
 import { JUEGOS_FAQ } from "../juegos/faq";
+import { PASAPORCHE_PATH } from "../juegos/pasaporche/ruta";
 import { PatrocinioJuegosCard } from "../monetizacion/Afiliado";
 import { PATROCINIO_JUEGOS } from "../monetizacion/config";
 
@@ -60,11 +61,11 @@ export function JuegosPage() {
             </Link>
           </li>
           <li>
-            {/* Anuncio sin link: el juego está en prueba, escondido (dueño, 27/12/2026). */}
-            <div className="juegos-caja juegos-caja--pasaporche">
+            {/* En Beta y sin comunicación (dueño, 27/12/2026: "Lanzalo en Beta para que pueda probarlo"). */}
+            <Link to={PASAPORCHE_PATH} className="juegos-caja juegos-caja--pasaporche">
               <span className="juegos-caja-arriba">
                 <span className="juegos-caja-tipo">En la calle</span>
-                <span className="juegos-pronto">Próximamente</span>
+                <span className="juegos-pronto juegos-beta">Beta</span>
               </span>
               <span className="juegos-caja-titulo">Pasaporche</span>
               <span className="juegos-caja-texto">Andá a un lugar, hacé check-in y llevate el sello. Con 10 ganás la licencia del barrio.</span>
@@ -72,7 +73,8 @@ export function JuegosPage() {
                 <span>10 sellos</span>
                 <span>empieza por Palermo</span>
               </span>
-            </div>
+              <span className="juegos-caja-cta">Juntar sellos →</span>
+            </Link>
           </li>
           {/* Patrocinio (dueño, 15/12/2026); ocupa un casillero, igual que los juegos (dueño, 27/12/2026). */}
           {PATROCINIO_JUEGOS ? (

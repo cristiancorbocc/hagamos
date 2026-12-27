@@ -72,9 +72,14 @@ const ahora = () => new Date().toLocaleString('es-AR', { timeZone: 'America/Arge
 
 const comoLlegar = (l: Lugar) => `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${l.contorno[0]![0]},${l.contorno[0]![1]}`;
 
-/** /juegos/pasaporche: versión de prueba escondida (sin links, noindex). Todo queda en este celular. */
+const sinCambios = () => () => {};
+/** Los atajos de prueba (sellar sin ir, adelantar días) solo se ven con ?prueba en la dirección. */
+const conAtajos = () => new URLSearchParams(window.location.search).has('prueba');
+
+/** /juegos/pasaporche: Beta sin cuentas (noindex, se entra desde /juegos). Todo queda en este celular. */
 export function PasaporchePage() {
   const estado = useSyncExternalStore(suscribir, leer, () => ESTADO_VACIO);
+  const atajos = useSyncExternalStore(sinCambios, conAtajos, () => false);
   const [p, setP] = useState<Pantalla>({ tipo: 'pasaporte' });
   const [aviso, setAviso] = useState('');
   const titulo = useRef<HTMLHeadingElement>(null);
@@ -244,12 +249,12 @@ export function PasaporchePage() {
           </a>
           {volver}
         </div>
-        <details className="pas-prueba">
+        {atajos ? (<details className="pas-prueba">
           <summary>Solo para la prueba</summary>
           <button type="button" className="btn btn--secondary" onClick={() => poner(l)}>
             Sellar sin ir
           </button>
-        </details>
+        </details>) : null}
       </>
     );
   } else if (p.tipo === 'sello' && estado.sellos[p.id]) {
@@ -303,7 +308,7 @@ export function PasaporchePage() {
         <p role="status" className="pas-chico">
           {aviso}
         </p>
-        <p className="pas-chico">En esta prueba las fotos se cuentan, pero no se guardan ni se mandan. Sin caras reconocibles.</p>
+        <p className="pas-chico">En esta Beta las fotos se cuentan, pero no se guardan ni se mandan. Sin caras reconocibles.</p>
       </>
     );
   } else {
@@ -352,7 +357,7 @@ export function PasaporchePage() {
             );
           })}
         </ul>
-        <details className="pas-prueba">
+        {atajos ? (<details className="pas-prueba">
           <summary>Solo para la prueba</summary>
           <p>
             Fecha del juego: {fechaCorta(hoy)}. Check-ins medidos: {estado.intentos.length}.
@@ -376,7 +381,7 @@ export function PasaporchePage() {
             </button>
           </div>
           <p role="status">{aviso}</p>
-        </details>
+        </details>) : null}
       </>
     );
   }
@@ -387,7 +392,7 @@ export function PasaporchePage() {
       <div className="pas">
         <FiltroTinta />
         {cuerpo}
-        <p className="pas-chico">Versión de prueba. Tu ubicación se usa solo al hacer check-in y todo queda en este celular.</p>
+        <p className="pas-chico">Beta. Tu ubicación se usa solo al hacer check-in. Tu pasaporte queda en este navegador: si borrás sus datos, se pierde.</p>
       </div>
     </>
   );

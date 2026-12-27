@@ -11,7 +11,7 @@ import { SelloLugares } from './SelloLugares';
 
 // Páginas de confianza: quiénes somos, privacidad y términos. Texto claro y honesto, sin letra chica.
 // Redactadas por Claude el 02/12/2026; conviene revisión de un abogado antes de pedir AdSense (ver DECISIONS.md).
-export const LEGAL_UPDATED = '4 de diciembre de 2026';
+export const LEGAL_UPDATED = '27 de diciembre de 2026';
 
 export const LEGAL_PAGES = {
   'quienes-somos': {
@@ -224,6 +224,12 @@ function Privacy() {
           tu navegador nos da tu ubicación solo para ordenar la lista en tu teléfono o computadora: no la guardamos ni la
           mandamos a ningún lado. Lo único que queda guardado en tu navegador es cuántas veces entraste y si dijiste
           «Ahora no».
+        </li>
+        <li>
+          <strong>Pasaporche (Beta)</strong>: cuando tocás «Hacer check-in», tu navegador nos da tu ubicación solo para
+          medir la distancia al lugar, sin salir de tu celular. En tu navegador quedan tus sellos con su fecha y, de cada
+          check-in, el lugar más cercano, la distancia y la hora; nunca el punto exacto. Las fotos se cuentan, pero no se
+          guardan ni se mandan.
         </li>
         <li>
           <strong>Si nos mandás fotos</strong> (ver <Link to="/fotosbuenosaires">Mandanos tus fotos</Link>): guardamos tu

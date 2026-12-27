@@ -1326,10 +1326,6 @@ details.juego-anfitrion .juego-lista {
   background: #16336b;
   color: #fff;
 }
-.juegos-caja--pasaporche:active {
-  transform: none;
-  box-shadow: 4px 4px 0 var(--ink);
-}
 .juegos-caja--pasaporche .juegos-caja-titulo {
   color: #f2c65a;
 }

@@ -1290,12 +1290,12 @@ export function seoPages(
       ],
       listed: true,
     },
-    // Pasaporche (dueño, 27/12/2026): versión de prueba escondida; sin links, noindex y fuera del sitemap.
+    // Pasaporche (dueño, 27/12/2026): Beta sin comunicación: se entra desde /juegos, noindex y fuera del sitemap.
     {
       path: '/juegos/pasaporche',
       file: 'juegos/pasaporche.html',
-      title: seoTitle('Pasaporche (prueba)', SITE_NAME),
-      description: 'Versión de prueba de un juego para juntar sellos en lugares de Buenos Aires.',
+      title: seoTitle('Pasaporche (Beta)', SITE_NAME),
+      description: 'Juego en Beta para juntar sellos en lugares de Buenos Aires: andá, hacé check-in y ganá la licencia del barrio.',
       type: 'website',
       jsonLd: [],
       listed: false,

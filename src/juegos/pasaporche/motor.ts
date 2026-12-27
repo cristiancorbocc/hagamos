@@ -2,7 +2,6 @@
 // versión del juego. Definiciones del dueño (27/12/2026) en DECISIONS.md.
 import { LUGARES, type Lugar, type Punto } from './lugares';
 
-export const PASAPORCHE_PATH = '/juegos/pasaporche';
 export const RADIO_METROS = 50;
 /** Con peor precisión que esta, el celular no sabe bien dónde está: se pide probar de nuevo. */
 export const PRECISION_MAXIMA = 60;

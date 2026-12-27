@@ -21,6 +21,8 @@
   usan el dueño y 2 o 3 amigos del 31/12 al 03/01. Todo queda en el celular. En /juegos se anuncia «Próximamente» y Boardbuster pasa a un casillero.
   Los 50 metros se miden desde el borde del lugar (contorno de OpenStreetMap), no desde el centro. Con 10 sellos aparece la página 2 tapada con su
   fecha; el día 91 se abren Museo Sívori, Hipódromo, Plaza Italia, Pasaje Santa Rosa y C3 (Centro Cultural de la Ciencia) (propuesta de Claude). Los 10 no se pierden.
+- **Beta** (dueño, 27/12 a la noche: «Lanzalo en Beta para que pueda probarlo»): tarjeta con link en /juegos, sin comunicación y todavía noindex. Los atajos de
+  prueba solo se ven con `?prueba=1`.
 - **Pensado para crecer:** reglas (`motor.ts`), lugares y guardado separados de las pantallas (`src/juegos/pasaporche/`), para usarlas en el servidor o en otra versión.
 - **Dónde viven los datos: Cloudflare** (dueño, 27/12, con los costos a la vista: a gran escala sale menos que Hostinger). Programa y base propios,
   separados de la guía, en la Unión Europea y con una base por barrio desde el primer día. Hostinger queda solo para el dominio.
