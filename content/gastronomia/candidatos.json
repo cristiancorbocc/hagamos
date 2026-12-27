@@ -92,16 +92,6 @@
       "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
     },
     {
-      "id": "el-sanjuanino",
-      "nombre": "El Sanjuanino",
-      "rubro": "restaurantes",
-      "barrio": "Recoleta",
-      "fuentes": [
-        "https://www.infogastronomica.com.ar/un-clasico-de-recoleta-el-bodegon-famoso-por-sus-empanadas-ubicado-entre-restaurantes-de-lujo-con-precios-accesibles/"
-      ],
-      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-    },
-    {
       "id": "la-miralla",
       "nombre": "Parrilla La Miralla",
       "rubro": "parrillas",
@@ -157,7 +147,7 @@
       "fuentes": [
         "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
       ],
-      "falta": "Recomendado Michelin según argentina.travel (25/12). Falta una segunda fuente que confirme el sello y que sigue abierto. Palermo ya tiene tope diario."
+      "falta": "27/12: argentina.travel (15/05/2025) los cita por la Guía Michelin 2025, no 2026; Cronista (31/07/2026) no los nombra. Sin sello vigente hasta confirmar la edición 2026 en una segunda fuente."
     },
     {
       "id": "mercado-de-liniers",
@@ -169,7 +159,7 @@
       "fuentes": [
         "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
       ],
-      "falta": "Recomendado Michelin según argentina.travel (25/12). Falta una segunda fuente. Palermo ya tiene tope diario."
+      "falta": "27/12: argentina.travel (15/05/2025) los cita por la Guía Michelin 2025, no 2026; Cronista (31/07/2026) no los nombra. Sin sello vigente hasta confirmar la edición 2026 en una segunda fuente."
     },
     {
       "id": "sacro",
@@ -181,7 +171,7 @@
       "fuentes": [
         "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
       ],
-      "falta": "Recomendado Michelin según argentina.travel (25/12), cocina vegetariana. Falta una segunda fuente."
+      "falta": "27/12: argentina.travel (15/05/2025) los cita por la Guía Michelin 2025, no 2026; Cronista (31/07/2026) no los nombra. Sin sello vigente hasta confirmar la edición 2026 en una segunda fuente."
     },
     {
       "id": "fogon-asado",
@@ -193,7 +183,7 @@
       "fuentes": [
         "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
       ],
-      "falta": "Recomendado Michelin según argentina.travel (25/12). Falta una segunda fuente."
+      "falta": "27/12: argentina.travel (15/05/2025) los cita por la Guía Michelin 2025, no 2026; Cronista (31/07/2026) no los nombra. Sin sello vigente hasta confirmar la edición 2026 en una segunda fuente."
     },
     {
       "id": "raggio-osteria",
@@ -205,7 +195,7 @@
       "fuentes": [
         "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
       ],
-      "falta": "Recomendado Michelin según argentina.travel (25/12). Falta una segunda fuente."
+      "falta": "27/12: argentina.travel (15/05/2025) los cita por la Guía Michelin 2025, no 2026; Cronista (31/07/2026) no los nombra. Sin sello vigente hasta confirmar la edición 2026 en una segunda fuente."
     },
     {
       "id": "sal-palermo",
@@ -217,7 +207,7 @@
       "fuentes": [
         "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
       ],
-      "falta": "Recomendado Michelin según argentina.travel (25/12). Falta una segunda fuente."
+      "falta": "27/12: argentina.travel (15/05/2025) los cita por la Guía Michelin 2025, no 2026; Cronista (31/07/2026) no los nombra. Sin sello vigente hasta confirmar la edición 2026 en una segunda fuente."
     }
   ],
   "sellosPorConfirmar": [
