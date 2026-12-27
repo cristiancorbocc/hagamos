@@ -10,7 +10,9 @@
   suman 5 lugares y al completarlos se consigue el B (15 lugares), por 120 días. Después, una letra más y 30 días más cada vez. Es individual.
 - **Cuenta:** solo para jugar, con Google, desde los 18 años y declarándolo. La guía sigue abierta. Los demás ven solo el nombre de usuario.
 - **Fotos:** sirven para viralizar el pasaporte (dueño): van en la imagen para compartir, sin subirlas. Desde la primera versión también se
-  pueden usar en la guía si la persona acepta (dueño). Propuesta: permiso aparte y opcional en cada foto, revisada antes de publicarse.
+  pueden usar en la guía si la persona acepta (dueño). El permiso se pregunta una sola vez (dueño),
+  sin rostros reconocibles, y cada foto se revisa antes de publicarse. La foto es opcional y puede sumar un punto más; el sello del lugar
+  (ej. «Rosedal» en el pasaporte Palermo) sale del check-in, con o sin foto.
   Datos y fotos de jugadores, nunca en este repo.
 - **Antes de construir** (dueño: «no quiero romper con chehagamos»): pantallas, textos legales y prueba en la calle; después QA. Es un MVP de hasta 500 personas: marca, dominios y premios esperan.
 - **Compartir** puntos y lugares visitados en redes; tono de juego inspirado en Duolingo. Canje y versión para tiendas, más adelante.
