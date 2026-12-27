@@ -12,7 +12,8 @@
 - **Un solo pasaporte por persona, con un logro por barrio** (dueño): el logro es el que lleva letra y vigencia. No se puede llamar «visa»: Visa
   tiene la palabra registrada en juegos, web y publicidad (INPI, 27/12). «Residencia» descartado por el dueño
   (todos residimos acá). Elegido por el dueño: «Licencia [barrio]» (ej. «Licencia Palermo»),
-  con clase A, B, C. La foto es un animal porteño con accesorios, sin género; nunca la cara de la persona (propuesta, 27/12).
+  con clase A, B, C. La foto es un animal porteño con accesorios, sin género; nunca la cara de la persona. Se elige entre
+  carpincho, paloma, cotorra, perro, tortuga y Albus, y se cambia cuando se quiera (dueño). Los sellos parecen de tinta (dueño).
 - **Estilo** (dueño): el logro, caricatura inspirada en la visa estadounidense; los sellos, en los de Airbnb; el pasaporte, en el argentino.
   Solo inspirados, nada igual: sin escudos ni símbolos oficiales.
 - **Sellos en vez de puntos** (dueño): check-in = sello plateado; con dos fotos o más, dorado. Todos dorados = logro dorado; si no, plateado.

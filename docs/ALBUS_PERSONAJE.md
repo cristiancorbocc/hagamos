@@ -63,6 +63,7 @@ Este documento manda sobre cualquier otra mención de Albus. Las skills y los pl
   la web del cierre. Si no suma, no va.
 - **Actitud de marca:** canchero, seguro, para adelante, motivador. Nunca reta, nunca da culpa, nunca triste ni
   llorando. La sorpresa es una ceja levantada, no miedo.
+- **Excepción (dueño, 27/12/2026):** en el juego de check-ins se lo puede elegir como foto y sumarle los accesorios del juego.
 - **Sin ropa ni accesorios de «rock de los 90»** (campera de cuero, guitarra, cadenas). Accesorios permitidos: pañuelo
   (siempre), mochila (escapadas), celular (el plan) y los objetos del tema del video.
 
