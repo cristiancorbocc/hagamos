@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - 'remotion/moldes/auto/piezas/*.json'
+      - 'remotion/moldes/auto/musica/**'
       - 'remotion/moldes/auto/salida/**'
       - 'content/social/cola/*.json'
       - 'content/social/reserva/*.json'
