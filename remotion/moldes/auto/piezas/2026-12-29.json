@@ -1,0 +1,431 @@
+{
+ "stem": "2026-12-29",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Heroic Age",
+  "credito": "Música: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-sarmiento (oficial, leída 27/12/2026: Parque Sarmiento, en Saavedra, Av. Ricardo Balbín 4750, inaugurado en 1981, 70 hectáreas; pista de atletismo, pista de patín roller y pista de BMX freestyle, bicisenda, circuito aeróbico, 12 canchas de tenis y 2 piscinas olímpicas)",
+  "https://buenosaires.gob.ar/gcaba_historico/jefaturadegabinete/deportes/parque-sarmiento (oficial, leída 27/12/2026: ficha de Deportes de la Ciudad, Avenida Ricardo Balbín 4750; el uso de canchas es recreativo y hay clases dirigidas por profesores de la Secretaría de Deportes)"
+ ],
+ "fotos": {
+  "pis": {
+   "file": "Parque sarmiento entrada con pista.jpg"
+  },
+  "ent": {
+   "file": "Parque sarmiento saavedra entrada.jpg"
+  },
+  "bic": {
+   "pexels": 16247803
+  },
+  "arb": {
+   "file": "Parque sarmiento arboleda interior.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Martes al mediodía y ya querés moverte? Tres planes en el Parque Sarmiento, en Saavedra, con setenta hectáreas."
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Uno: corré en la pista de atletismo, según la Ciudad."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Dos: salí en bici por la bicisenda, o con patines a la pista de roller."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Tres: sumá el circuito aeróbico y armá tu rutina."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Y de yapa, el parque tiene doce canchas de tenis y dos piscinas olímpicas."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Confirmá horarios y entrada antes de ir. Guardalo y mandáselo a quien siempre dice que no tiene dónde entrenar."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "senala",
+  "gancho": {
+   "tema": "PARQUE SARMIENTO",
+   "lineas": [
+    {
+     "t": "MARTES",
+     "en": 0
+    },
+    {
+     "t": "QUERÉS MOVERTE",
+     "en": "@intro:moverte"
+    }
+   ],
+   "tError": "@intro:Sarmiento",
+   "sello": [
+    "70",
+    "HECTÁREAS"
+   ],
+   "planos": [
+    {
+     "src": "@foto:pis",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.66
+     },
+     "credito": "@credito:pis"
+    },
+    {
+     "src": "@foto:ent",
+     "a": {
+      "x": 0.55,
+      "y": 0.5,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "credito": "@credito:ent"
+    },
+    {
+     "src": "@foto:arb",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "credito": "@credito:arb"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "PISTA DE",
+     "ATLETISMO"
+    ],
+    "tTitulo": "@uno:atletismo",
+    "chips": [
+     {
+      "t": "PISTA",
+      "en": "@uno:pista"
+     },
+     {
+      "t": "ATLETISMO",
+      "en": "@uno:atletismo"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:pis",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.66
+      },
+      "credito": "@credito:pis"
+     },
+     {
+      "src": "@foto:ent",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "credito": "@credito:ent"
+     }
+    ],
+    "resumen": "PISTA DE ATLETISMO"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "BICISENDA",
+     "Y ROLLER"
+    ],
+    "tTitulo": "@dos:bicisenda",
+    "chips": [
+     {
+      "t": "BICISENDA",
+      "en": "@dos:bicisenda"
+     },
+     {
+      "t": "ROLLER",
+      "en": "@dos:roller"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:bic",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "credito": "@credito:bic"
+     },
+     {
+      "src": "@foto:pis",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "credito": "@credito:pis"
+     }
+    ],
+    "resumen": "BICISENDA Y ROLLER"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "CIRCUITO",
+     "AERÓBICO"
+    ],
+    "tTitulo": "@tres:aeróbico",
+    "chips": [
+     {
+      "t": "CIRCUITO",
+      "en": "@tres:circuito"
+     },
+     {
+      "t": "AERÓBICO",
+      "en": "@tres:aeróbico"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:arb",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "credito": "@credito:arb"
+     },
+     {
+      "src": "@foto:ent",
+      "a": {
+       "x": 0.7,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.7,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:ent"
+     }
+    ],
+    "resumen": "CIRCUITO AERÓBICO"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "12 CANCHAS",
+    "DE TENIS"
+   ],
+   "tTitulo": "@yapa:tenis",
+   "chips": [
+    {
+     "t": "TENIS",
+     "en": "@yapa:tenis"
+    },
+    {
+     "t": "PISCINAS",
+     "en": "@yapa:piscinas"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:ent",
+     "a": {
+      "x": 0.78,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.72,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:ent"
+    },
+    {
+     "src": "@foto:arb",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:arb"
+    }
+   ],
+   "resumen": "CANCHAS Y PISCINAS"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "CONFIRMÁ HORARIOS",
+    "MANDÁSELO A QUIEN",
+    "NO TIENE DÓNDE ENTRENAR"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Martes al mediodía y ya querés moverte? El Parque Sarmiento, en Saavedra, tiene setenta hectáreas y tres planes para entrenar sin gimnasio."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: corré en la pista de atletismo, según la Ciudad."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: salí en bici por la bicisenda, o con patines a la pista de roller."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: sumá el circuito aeróbico y armá tu rutina."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, el parque tiene doce canchas de tenis y dos piscinas olímpicas."
+    },
+    {
+     "k": "fin",
+     "texto": "Confirmá horarios y entrada antes de ir. ¿Con quién te armás la rutina?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Y así se corta el martes en el Parque Sarmiento. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Qué hacer un martes en Buenos Aires si querés moverte? El Parque Sarmiento, en Saavedra, es un polideportivo de setenta hectáreas inaugurado en 1981, según la Ciudad."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: corré en la pista de atletismo, según la Ciudad."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: salí en bici por la bicisenda, o con patines a la pista de roller."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: sumá el circuito aeróbico y armá tu rutina."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, el Parque Sarmiento tiene doce canchas de tenis y dos piscinas olímpicas."
+    },
+    {
+     "k": "fin",
+     "texto": "Confirmá horarios y entrada antes de ir. Guardalo para tu próxima rutina y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más planes así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

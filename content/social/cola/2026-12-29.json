@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-29",
+  "publishAt": "12:30",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Parque Sarmiento, Saavedra: pista, bicisenda y circuito #Shorts",
+    "description": "Qué hacer un martes en el Parque Sarmiento, en Saavedra: pista de atletismo, bicisenda y circuito aeróbico, según la Ciudad. De yapa, doce canchas de tenis y dos piscinas olímpicas. Confirmá horarios y entrada antes de ir. https://www.chehagamos.com/lugares/parque-sarmiento\n\nMúsica: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #saavedra #deporte"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares/parque-sarmiento",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-26",
+    "que": "Molde «Sin sufrir»: tres planes en el Parque Sarmiento, en Saavedra, para moverse un martes, y una yapa.",
+    "musica": "Música: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-sarmiento",
+    "https://buenosaires.gob.ar/gcaba_historico/jefaturadegabinete/deportes/parque-sarmiento"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Parque Sarmiento sin sufrir",
+      "subtitle": "Saavedra"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Martes al mediodía y ya querés moverte? Tres planes en el Parque Sarmiento, en Saavedra, con setenta hectáreas.\n\n1. Corré en la pista de atletismo, según la Ciudad.\n2. Salí en bici por la bicisenda o con patines a la pista de roller.\n3. Sumá el circuito aeróbico y armá tu rutina.\nDe yapa: doce canchas de tenis y dos piscinas olímpicas.\n\nConfirmá horarios y entrada antes de ir. Guardalo y mandáselo a quien siempre dice que no tiene dónde entrenar. Más planes: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #saavedra #deporte"
+  },
+  "facebook": {
+    "text": "¿Martes al mediodía y ya querés moverte? El Parque Sarmiento, en Saavedra, tiene pista de atletismo, bicisenda, circuito aeróbico, doce canchas de tenis y dos piscinas olímpicas, según la Ciudad. Confirmá horarios y entrada antes de ir. ¿Con quién te armás la rutina? https://www.chehagamos.com/lugares/parque-sarmiento\n\nMúsica: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Parque Sarmiento sin sufrir",
+    "caption": "¿Martes al mediodía y ya querés moverte? El Parque Sarmiento, en Saavedra, tiene pista de atletismo, bicisenda y circuito aeróbico. Confirmá horarios. ¿Con quién vas?\nMás planes: link en el perfil. #buenosaires #saavedra #deporte\n\nMúsica: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 4,
+    "rol": "abre"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-27"
+  }
+}
