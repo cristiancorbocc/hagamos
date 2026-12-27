@@ -1,0 +1,403 @@
+{
+ "stem": "2026-12-29-8",
+ "molde": "barrio-que-no",
+ "tipo": "segmentos",
+ "componente": "rincon",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Dance Monster",
+  "credito": "Música: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "rincon": {
+  "centro": [
+   -34.6089,
+   -58.3957
+  ]
+ },
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/en/atractivo/930am-little-details-big-buildings (oficial, leída 27/12/2026: Palacio de los Lirios, Av. Rivadavia 2031, edificio de tres pisos de oficinas y departamentos, con el nombre por los lirios de su fachada y una forma ondulada que recuerda a Gaudí en Barcelona; la ruta sigue por Rivadavia hasta frente al Congreso)",
+  "https://www.sintesiscomuna3.com.ar/amplia-nota.php?id_n=3549 (medio, leída 27/12/2026: Avenida Rivadavia 2031; proyectada por el ingeniero Eduardo S. Rodríguez Ortega, admirador de Gaudí; fachada con tallos y hojas de lirio; el Gobierno de la Ciudad la reconoce como representativa con nivel integral de protección)",
+  "https://www.arcondebuenosaires.com.ar/casa_de_los_lirios.htm (medio independiente, leída 27/12/2026: Av. Rivadavia 2031, Balvanera; fachada ondulada con decoración de lirios; la Ciudad la considera Representativa con nivel integral de protección; no se dice el año porque las fuentes dan 1903 o 1905)",
+  "https://www.openstreetmap.org/ (calles de la manzana, ODbL)"
+ ],
+ "fotos": {
+  "i1": {
+   "file": "Casa de los Lirios 2.jpg"
+  },
+  "i2": {
+   "file": "Casa de los Lirios.JPG"
+  },
+  "i3": {
+   "file": "Fachada casa de los lirios.jpg"
+  },
+  "i4": {
+   "file": "Puerta de la casa de los lirios.jpg"
+  },
+  "p1": {
+   "file": "J30 497 Plaza del Congreso.jpg"
+  },
+  "p2": {
+   "file": "J30 498 Congreso de la Nación.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "a",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.35,
+   "texto": "¿Esto es Barcelona? No. Es Balvanera."
+  },
+  {
+   "k": "b",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Es la Casa de los Lirios, y su fachada ondulada parece de Gaudí."
+  },
+  {
+   "k": "c",
+   "gap": 1.0,
+   "minBeats": 8,
+   "texto": "La vas a encontrar en la manzana que forman Mitre, Ayacucho, Rivadavia y Junín."
+  },
+  {
+   "k": "d",
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es la dos mil treinta y uno de Rivadavia, y la Ciudad la protege de forma integral."
+  },
+  {
+   "k": "e",
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Y si seguís por Rivadavia, llegás a la Plaza del Congreso."
+  },
+  {
+   "k": "f",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Guardalo y mandáselo a quien no te lo va a creer."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más rincones así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@c",
+ "corte": {
+  "albus": "lupa",
+  "gancho": {
+   "pregunta": [
+    "¿ESTO ES",
+    "BARCELONA?"
+   ],
+   "tNo": "@a:No",
+   "tLugar": "@a:Balvanera",
+   "lugar": "ES BALVANERA",
+   "planos": [
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.63
+     },
+     "credito": "@credito:i1"
+    },
+    {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.6,
+      "y": 0.45,
+      "w": 0.6
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.42,
+      "w": 0.504
+     },
+     "credito": "@credito:i2"
+    }
+   ]
+  },
+  "nombre": {
+   "t": "@b",
+   "tTitulo": "@b:Casa",
+   "titulo": [
+    "CASA DE",
+    "LOS LIRIOS"
+   ],
+   "tChip": "@b:ondulada",
+   "chip": [
+    "FACHADA",
+    "ONDULADA"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i3",
+     "a": {
+      "x": 0.6,
+      "y": 0.4,
+      "w": 0.7
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.37,
+      "w": 0.588
+     },
+     "credito": "@credito:i3"
+    },
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.38
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.42,
+      "w": 0.319
+     },
+     "credito": "@credito:i1"
+    },
+    {
+     "src": "@foto:i4",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.8
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.672
+     },
+     "credito": "@credito:i4"
+    }
+   ]
+  },
+  "mapa": {
+   "t": "@c",
+   "rotulo": "CASA DE LOS LIRIOS",
+   "tLleno": "@c:Junín+0.5",
+   "calles": [
+    {
+     "n": "Bartolomé Mitre",
+     "label": [
+      "MITRE"
+     ],
+     "en": "@c:Mitre",
+     "lado": "n"
+    },
+    {
+     "n": "Ayacucho",
+     "label": [
+      "AYACUCHO"
+     ],
+     "en": "@c:Ayacucho",
+     "lado": "e"
+    },
+    {
+     "n": "Avenida Rivadavia",
+     "label": [
+      "RIVADAVIA"
+     ],
+     "en": "@c:Rivadavia",
+     "lado": "s"
+    },
+    {
+     "n": "Junín",
+     "label": [
+      "JUNÍN"
+     ],
+     "en": "@c:Junín",
+     "lado": "o"
+    }
+   ]
+  },
+  "prot": {
+   "t": "@d",
+   "tAnio": "@d:dos",
+   "anio": "2031",
+   "tSello": "@d:protege",
+   "sello": [
+    "PROTECCIÓN",
+    "INTEGRAL"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.37
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.47,
+      "w": 0.311
+     },
+     "credito": "@credito:i2"
+    },
+    {
+     "src": "@foto:i4",
+     "a": {
+      "x": 0.6,
+      "y": 0.35,
+      "w": 0.6
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.32,
+      "w": 0.504
+     },
+     "credito": "@credito:i4"
+    }
+   ],
+   "etiqueta": "AV. RIVADAVIA"
+  },
+  "cerca": {
+   "t": "@e",
+   "tChip": "@e:Rivadavia",
+   "chip": "POR RIVADAVIA",
+   "tTitulo": "@e:Plaza",
+   "titulo": [
+    "PLAZA",
+    "CONGRESO"
+   ],
+   "planos": [
+    {
+     "src": "@foto:p1",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.56
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.47,
+      "w": 0.47
+     },
+     "credito": "@credito:p1"
+    },
+    {
+     "src": "@foto:p2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.336
+     },
+     "credito": "@credito:p2"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@f",
+   "lineas": [
+    "GUARDALO Y",
+    "MANDÁSELO A QUIEN",
+    "NO TE LO CREE"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más rincones así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿Esto es Barcelona? No. Es Balvanera."
+    },
+    {
+     "k": "b",
+     "minBeats": 5,
+     "texto": "Es la Casa de los Lirios, y su fachada ondulada parece de Gaudí."
+    },
+    {
+     "k": "c",
+     "minBeats": 6,
+     "gap": 0.7,
+     "texto": "La vas a encontrar en la manzana que forman Mitre, Ayacucho, Rivadavia y Junín."
+    },
+    {
+     "k": "d",
+     "minBeats": 4,
+     "texto": "Es la dos mil treinta y uno de Rivadavia, y la Ciudad la protege de forma integral."
+    },
+    {
+     "k": "e",
+     "minBeats": 4,
+     "texto": "Y si seguís por Rivadavia, llegás a la Plaza del Congreso."
+    },
+    {
+     "k": "f",
+     "minBeats": 3,
+     "texto": "Guardalo y mandáselo a quien no te lo va a creer."
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Viste que no era Barcelona? chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿Esto es Barcelona? No. Es Balvanera."
+    },
+    {
+     "k": "b",
+     "texto": "Es la Casa de los Lirios, y su fachada ondulada parece de Gaudí."
+    },
+    {
+     "k": "c",
+     "texto": "La vas a encontrar en la manzana que forman Mitre, Ayacucho, Rivadavia y Junín."
+    },
+    {
+     "k": "d",
+     "texto": "La proyectó el ingeniero Eduardo Rodríguez Ortega, admirador de Gaudí, y la Ciudad la protege de forma integral."
+    },
+    {
+     "k": "e",
+     "texto": "Y si seguís por Rivadavia, llegás a la Plaza del Congreso."
+    },
+    {
+     "k": "f",
+     "texto": "Guardalo y mandáselo a quien no te lo va a creer."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más rincones así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

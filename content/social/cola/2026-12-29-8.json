@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-29",
+  "publishAt": "20:30",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Esto es Barcelona? No: la Casa de los Lirios, en Balvanera #Shorts",
+    "description": "La Casa de los Lirios (avenida Rivadavia 2031, Balvanera) tiene la fachada ondulada y cubierta de flores de lirio, como en una obra de Gaudí. La proyectó el ingeniero Eduardo Rodríguez Ortega y la Ciudad la protege de forma integral. https://www.chehagamos.com/barrios/balvanera\n\nMúsica: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors.\n\n#buenosaires #balvanera #gaudi"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/barrios/balvanera",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-26",
+    "que": "Molde «El barrio que no te contaron»: la Casa de los Lirios, en Balvanera, con la fachada ondulada que parece de Gaudí y el mapa de su manzana.",
+    "musica": "Música: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/en/atractivo/930am-little-details-big-buildings",
+    "https://www.sintesiscomuna3.com.ar/amplia-nota.php?id_n=3549",
+    "https://www.arcondebuenosaires.com.ar/casa_de_los_lirios.htm"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Esto es Barcelona?",
+      "subtitle": "No. Es Balvanera"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Esto es Barcelona? No. Es la Casa de los Lirios, en Balvanera.\n\nQueda en la avenida Rivadavia 2031: una fachada ondulada, cubierta de flores de lirio, que recuerda a las obras de Gaudí. La proyectó el ingeniero Eduardo Rodríguez Ortega y la Ciudad la protege de forma integral.\n\nGuardalo y mandáselo a quien no te lo va a creer. Más rincones así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #balvanera #gaudi"
+  },
+  "facebook": {
+    "text": "¿Esto es Barcelona? No: es la Casa de los Lirios, en Balvanera (avenida Rivadavia 2031). Tiene una fachada ondulada cubierta de flores de lirio que recuerda a Gaudí; la proyectó el ingeniero Eduardo Rodríguez Ortega y la Ciudad la protege de forma integral. ¿La conocías? Balvanera en el sitio: https://www.chehagamos.com/barrios/balvanera"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Esto es Barcelona? No. Es Balvanera",
+    "caption": "¿Esto es Barcelona? No: es la Casa de los Lirios, en Balvanera. ¿La conocías? Link en el perfil: más rincones. #buenosaires #balvanera #gaudi\n\nMúsica: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 7,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-27"
+  }
+}
