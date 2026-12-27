@@ -139,18 +139,18 @@
             "credito": "@credito:c1"
           },
           {
-            "src": "@foto:c2",
+            "src": "@foto:c1",
             "a": {
-              "x": 0.5,
-              "y": 0.45,
-              "w": 0.6
+              "x": 0.14,
+              "y": 0.8,
+              "w": 0.36
             },
             "b": {
-              "x": 0.5,
-              "y": 0.42,
-              "w": 0.5
+              "x": 0.14,
+              "y": 0.82,
+              "w": 0.3
             },
-            "credito": "@credito:c2"
+            "credito": "@credito:c1"
           }
         ]
       },
@@ -314,19 +314,19 @@
         },
         {
           "k": "a",
-          "texto": "A: el Boliche de Roberto, en Bulnes y Presidente Perón, fue almacén con despacho de bebidas desde fines del siglo diecinueve, y hoy conserva la barra de madera y las botellas antiguas, con un mural de Gardel en el frente."
+          "texto": "A: el Boliche de Roberto, en Bulnes y Presidente Perón, fue almacén con despacho de bebidas desde fines del siglo diecinueve, y conserva la barra de madera, con un mural de Gardel en el frente."
         },
         {
           "k": "b",
-          "texto": "B: el Bar Imperio, en el Hotel Savoy, sobre la avenida Callao, es punto de encuentro desde mil novecientos diez, entre esculturas de principios del siglo veinte y molduras de estilo."
+          "texto": "B: el Bar Imperio, en el Hotel Savoy, sobre la avenida Callao, es punto de encuentro desde mil novecientos diez, entre esculturas y molduras de estilo."
         },
         {
           "k": "duelo",
-          "texto": "Los dos tienen historia, pero el almacén del Boliche de Roberto es de fines del siglo diecinueve, y el Imperio, de mil novecientos diez."
+          "texto": "En edad gana el Boliche: su almacén es de fines del siglo diecinueve, y el Imperio, de mil novecientos diez."
         },
         {
           "k": "porteno",
-          "texto": "¿Qué porteño sos? Si te va el bar de barrio con Gardel, sos A. Si preferís el salón de hotel, sos B."
+          "texto": "¿Qué porteño sos? Bar de barrio con Gardel, sos A. Salón de hotel, sos B."
         },
         {
           "k": "fin",
