@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-27T01:00:35.259Z",
+  "fetchedAt": "2026-12-27T01:14:44.610Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114239095566504",
+      "createdAt": "2026-12-27T01:00:47+0000",
+      "url": "https://www.facebook.com/reel/1187258393791139/",
+      "text": "¿Esto es una catedral europea? No: es la Basílica de San Carlos y María Auxiliadora, en Almagro (Hipólito Yrigoyen 3999).\nSe terminó en 1910 y ahí bautizaron, e",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114224593566504",
       "createdAt": "2026-12-26T23:30:45+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-24T01:08:43+0000",
       "url": "https://www.facebook.com/reel/1143560861819967/",
       "text": "¡250 obras donó Guillermo Jaim Etcheverry, exrector de la UBA!\nEl Museo de Arte Tigre, en el ex Tigre Club, abrió en 2006 y tiene siete salas y terrazas sobre e",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113276725566504",
-      "createdAt": "2026-12-23T23:42:14+0000",
-      "url": "https://www.facebook.com/reel/4802461413363702/",
-      "text": "Escapada sin auto: Brandsen, en tren.\nEl Roca te lleva a Alejandro Korn y de ahí sale el tren a Chascomús, que para en Brandsen y Jeppener. Día de campo (sábado",
       "reactions": 0,
       "comments": 0,
       "shares": 0

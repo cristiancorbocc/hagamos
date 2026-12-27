@@ -65,9 +65,9 @@
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.148,
+   "peso": 0.149,
    "n": 14,
-   "indice": 1.08,
+   "indice": 1.09,
    "estado": "explotar"
   },
   "escapada-sin-auto": {
@@ -126,7 +126,7 @@
   },
   "Paseos": {
    "n": 15,
-   "seguidores": 17.6,
+   "seguidores": 17.5,
    "indice": 1.21
   },
   "Barrios": {

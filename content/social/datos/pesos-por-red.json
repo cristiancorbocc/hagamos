@@ -1466,9 +1466,9 @@
      "estado": "explotar"
     },
     "sin-sufrir": {
-     "peso": 0.183,
+     "peso": 0.182,
      "n": 12,
-     "indice": 1.4,
+     "indice": 1.39,
      "estado": "explotar"
     },
     "ciudad-numeros": {
@@ -1599,7 +1599,7 @@
     "San Telmo": {
      "n": 6,
      "seguidores": 582,
-     "indice": 0.92
+     "indice": 0.93
     },
     "Palermo": {
      "n": 6,
@@ -1703,13 +1703,13 @@
     },
     "Historia y datos": {
      "n": 20,
-     "seguidores": 2203,
+     "seguidores": 2202,
      "indice": 1.01
     },
     "Paseos": {
      "n": 15,
-     "seguidores": 2634,
-     "indice": 1.51
+     "seguidores": 2630,
+     "indice": 1.5
     },
     "Barrios": {
      "n": 3,
@@ -1725,12 +1725,12 @@
    "turnos": {
     "noche": {
      "n": 66,
-     "seguidores": 6805,
+     "seguidores": 6801,
      "indice": 0.95
     },
     "tarde": {
      "n": 47,
-     "seguidores": 5424,
+     "seguidores": 5423,
      "indice": 1.05
     },
     "mañana": {
@@ -2007,12 +2007,12 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 13,
-     "seguidores": 1941,
+     "seguidores": 1940,
      "indice": 1.3
     },
     "sin-sufrir × Paseos": {
      "n": 10,
-     "seguidores": 1532,
+     "seguidores": 1528,
      "indice": 1.31
     },
     "barrio-que-no × Barrios": {
