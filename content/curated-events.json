@@ -31,25 +31,6 @@
     "cierre": "2026-12-29"
   },
   {
-    "id": "cur-cumbia-konex-damas-gratis",
-    "title": "Cumbia Konex a cielo abierto: Damas Gratis y Nico Mattioli",
-    "description": "Noche de cumbia en el patio del Konex con Damas Gratis y Nico Mattioli, para bailar después de Navidad. Solo mayores de 18.",
-    "category": "Música",
-    "venue": "Ciudad Cultural Konex",
-    "address": "Sarmiento 3131",
-    "barrio": "Balvanera",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "schedule": "Sábado 26 de diciembre: puertas a las 18, show a las 19. Patio.",
-    "sourceUrl": "https://entradas.cckonex.org/event/cumbia-konex-a-cielo-abierto",
-    "sourceName": "Ciudad Cultural Konex",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-26"
-  },
-  {
     "id": "cur-bebop-big-band-lunes-diciembre",
     "title": "Bebop Big Band: lunes de diciembre",
     "description": "La big band de la casa toca swing y jazz de orquesta todos los lunes del mes en el club de Palermo Soho. Buen plan para arrancar la semana.",
@@ -74,29 +55,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-26",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/e13a831d-67fa-4b0a-b870-b444d9dd785f"
-  },
-  {
-    "id": "cur-ccr-ano-2000-carrera-mortal",
-    "title": "Año 2000: carrera mortal (ciclo Rutas salvajes)",
-    "description": "Película de culto sobre una carrera donde atropellar suma puntos, en el ciclo Rutas salvajes. Dos funciones en diciembre.",
-    "category": "Cine",
-    "venue": "Cine del Centro Cultural Recoleta",
-    "address": "Junín 1930",
-    "barrio": "Recoleta",
-    "lat": -34.5863,
-    "lng": -58.39251,
-    "free": true,
-    "start": "2026-12-06",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-06",
-      "2026-12-26"
-    ],
-    "schedule": "Domingo 6 y sábado 26 de diciembre a las 18 h. Entrada sin cargo; sujeto a capacidad.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/ano-2000-carrera-mortal-rutas-salvajes",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
   },
   {
     "id": "cur-romulo-maccio-mnba-2026",
@@ -375,52 +333,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-20",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/58836775-a234-490a-922b-66896376fb71"
-  },
-  {
-    "id": "cur-candlelight-beatles-xirgu",
-    "title": "Candlelight: tributo a Los Beatles",
-    "description": "Concierto a la luz de las velas con canciones de Los Beatles, en el Teatro Margarita Xirgu. Hay otra función en febrero.",
-    "category": "Música",
-    "venue": "Teatro Margarita Xirgu",
-    "address": "Chacabuco 875",
-    "barrio": "San Telmo",
-    "lat": -34.61823,
-    "lng": -58.37593,
-    "free": null,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre a las 19 h en el Teatro Margarita Xirgu. Dura una hora.",
-    "sourceUrl": "https://feverup.com/m/695343",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-26",
-    "ticketUrl": "https://feverup.com/m/695343"
-  },
-  {
-    "id": "cur-candlelight-coldplay-sheeran-xirgu",
-    "title": "Candlelight: Coldplay & Ed Sheeran",
-    "description": "Concierto a la luz de las velas con temas de Coldplay y de Ed Sheeran, en el Teatro Margarita Xirgu. Hay más fechas en enero y febrero.",
-    "category": "Música",
-    "venue": "Teatro Margarita Xirgu",
-    "address": "Chacabuco 875",
-    "barrio": "San Telmo",
-    "lat": -34.61823,
-    "lng": -58.37593,
-    "free": null,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre a las 21:30 h en el Teatro Margarita Xirgu. Dura una hora.",
-    "sourceUrl": "https://feverup.com/m/364280",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20",
-    "ticketUrl": "https://feverup.com/m/364280"
   },
   {
     "id": "cur-candlelight-vivaldi-xirgu",
@@ -1342,82 +1254,6 @@
     "pago": true
   },
   {
-    "id": "cur-senales-de-humor-stand-up-paseo-la-plaza",
-    "title": "Señales de humor: comedy bar de stand up",
-    "description": "Stand up de madrugada en la Terraza Teatro Bar de Paseo La Plaza. Mayores de 16.",
-    "category": "Teatro",
-    "venue": "Terraza Teatro Bar (Paseo La Plaza)",
-    "address": "Av. Corrientes 1660",
-    "barrio": "San Nicolás",
-    "lat": -34.60441,
-    "lng": -58.39021,
-    "free": null,
-    "start": "2026-12-11",
-    "end": "2026-12-26",
-    "schedule": "Del 11 al 26 de diciembre; funciones a las 23.30 y 23.59 h según el día. Elegí fecha en la ficha. +16.",
-    "sourceUrl": "https://www.atrapalo.com.ar/entradas/senales-de-humor-comedy-bar_e4874112/",
-    "sourceName": "Atrápalo · Paseo La Plaza",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
-  },
-  {
-    "id": "cur-catarsis-en-pareja-stand-up-paseo-la-plaza",
-    "title": "Catarsis en pareja: stand up en Paseo La Plaza",
-    "description": "Stand up de una hora sobre la vida en pareja, en The Cavern Club de Paseo La Plaza.",
-    "category": "Teatro",
-    "venue": "The Cavern Club (Paseo La Plaza)",
-    "address": "Av. Corrientes 1660",
-    "barrio": "San Nicolás",
-    "lat": -34.60439,
-    "lng": -58.39017,
-    "free": null,
-    "start": "2026-12-11",
-    "end": "2026-12-26",
-    "schedule": "Del 11 al 26 de diciembre; funciones a las 22.30 y 22.45 h según el día. Elegí fecha en la ficha.",
-    "sourceUrl": "https://www.atrapalo.com.ar/entradas/catarsis-en-pareja-paseo-la-plaza_e4952555/",
-    "sourceName": "Atrápalo · Paseo La Plaza",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
-  },
-  {
-    "id": "cur-martin-pugliese-stand-up-paseo-la-plaza",
-    "title": "Martín Pugliese: verano y stand up",
-    "description": "Stand up de una hora de Martín Pugliese en la Terraza Teatro Bar de Paseo La Plaza, para todo público.",
-    "category": "Teatro",
-    "venue": "Terraza Teatro Bar (Paseo La Plaza)",
-    "address": "Av. Corrientes 1660",
-    "barrio": "San Nicolás",
-    "lat": -34.60441,
-    "lng": -58.39021,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-26",
-    "schedule": "Del 12 al 26 de diciembre, a las 22.30 h. Elegí fecha en la ficha.",
-    "sourceUrl": "https://www.atrapalo.com.ar/entradas/martin-pugliese-verano-y-stand-up_e4938892/",
-    "sourceName": "Atrápalo · Paseo La Plaza",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
-  },
-  {
-    "id": "cur-ale-sergi-crobar-2026-12-26",
-    "title": "Ale Sergi en Crobar",
-    "description": "Show y noche de club con Ale Sergi, cantante de Miranda!, en la sala principal de Crobar.",
-    "category": "Fiesta",
-    "venue": "Crobar",
-    "address": "Paseo de la Infanta, Bosques de Palermo",
-    "barrio": "Palermo",
-    "lat": -34.5692392,
-    "lng": -58.420215,
-    "free": null,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "schedule": "Sábado 26 de diciembre, desde las 23.59 h.",
-    "sourceUrl": "https://www.crobar.com.ar/club",
-    "sourceName": "Crobar",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-26"
-  },
-  {
     "id": "cur-san-silvestre-obelisco",
     "title": "San Silvestre Buenos Aires",
     "description": "Carrera de calle que despide el año en el centro porteño, con largada junto al Obelisco; es la 16.ª edición. Para quienes corren y quieren cerrar el 31 en movimiento.",
@@ -1500,7 +1336,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-plaza-francia",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11"
+    "fetchedAt": "2026-12-27"
   },
   {
     "id": "cur-feria-parque-centenario",
@@ -1524,7 +1360,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/ferias-en-el-parque-centenario",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11"
+    "fetchedAt": "2026-12-27"
   },
   {
     "id": "cur-feria-plaza-belgrano",
@@ -1574,7 +1410,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-plaza-houssay",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11"
+    "fetchedAt": "2026-12-27"
   },
   {
     "id": "cur-feria-libros-parque-rivadavia",
@@ -1603,7 +1439,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-libros-del-parque-rivadavia",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11"
+    "fetchedAt": "2026-12-27"
   },
   {
     "id": "cur-feria-parque-lezama",
@@ -1627,7 +1463,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-parque-lezama",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11"
+    "fetchedAt": "2026-12-27"
   },
   {
     "id": "cur-feria-plaza-cortazar",
@@ -1866,29 +1702,6 @@
     "ticketUrl": "https://feverup.com/m/570684"
   },
   {
-    "lat": -34.56705,
-    "lng": -58.44946,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
-    "id": "cur-baglietto-vitale-auditorio-belgrano",
-    "title": "Baglietto + Vitale en el Auditorio de Belgrano",
-    "description": "Los cantautores Juan Carlos Baglietto y Fabián Vitale comparten escenario en un show a dúo, con repertorio de ambos.",
-    "category": "Música",
-    "venue": "Auditorio de Belgrano",
-    "address": "Virrey Loreto 2348",
-    "barrio": "Belgrano",
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre, a las 21 h.",
-    "sourceUrl": "https://www.ticketek.com.ar/baglietto-vitale/auditorio-de-belgrano",
-    "sourceName": "Auditorio de Belgrano (entradas en Ticketek)",
-    "ticketUrl": "https://www.ticketek.com.ar/baglietto-vitale/auditorio-de-belgrano"
-  },
-  {
     "lat": null,
     "lng": null,
     "free": null,
@@ -1915,52 +1728,6 @@
     "sourceUrl": "https://www.tuentrada.com/visita-guiada-amia",
     "sourceName": "AMIA (entradas en Tuentrada)",
     "ticketUrl": "https://www.tuentrada.com/visita-guiada-amia"
-  },
-  {
-    "lat": -34.59295,
-    "lng": -58.50816,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-21",
-    "id": "cur-santiago-molina-cafe-berlin",
-    "title": "Santiago Molina en Café Berlín",
-    "description": "Show en vivo de Santiago Molina en Café Berlín, Villa Devoto.",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre, a las 20.30 h.",
-    "sourceUrl": "https://livepass.com.ar/events/santiago-molina-en-cafe-berlin-2026-12-26-20-30-00-0300",
-    "sourceName": "Café Berlín (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/santiago-molina-en-cafe-berlin-2026-12-26-20-30-00-0300"
-  },
-  {
-    "lat": -34.59295,
-    "lng": -58.50816,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-21",
-    "id": "cur-cosmic-funk-cafe-berlin",
-    "title": "Cosmic Funk en Café Berlín",
-    "description": "Funk en vivo con Cosmic Funk, en la función de medianoche del sábado.",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre, a las 23 h.",
-    "sourceUrl": "https://livepass.com.ar/events/cosmic-funk-en-cafe-berlin-2026-12-26-23-00-00-0300",
-    "sourceName": "Café Berlín (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/cosmic-funk-en-cafe-berlin-2026-12-26-23-00-00-0300"
   },
   {
     "lat": -34.59295,
@@ -2170,29 +1937,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-11",
     "ticketUrl": "https://www.movistararena.com.ar/show/0c6b0624-7278-425a-bc94-7eabb23a8f14"
-  },
-  {
-    "id": "cur-cabra-da-peste-cierre-anio-vorterix-2026",
-    "title": "Cabra da Peste: cierre de año en Teatro Vorterix",
-    "description": "Cabra da Peste despide el año en Teatro Vorterix y adelanta temas de su nuevo disco. Apto desde los 7 años.",
-    "category": "Música",
-    "venue": "Teatro Vorterix",
-    "address": "Av. Federico Lacroze 3455",
-    "barrio": "Colegiales",
-    "lat": -34.58006,
-    "lng": -58.45101,
-    "sourceName": "AllAccess · Teatro Vorterix",
-    "free": null,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre, a las 21 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/cierre-anio-cabra-da-peste-",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-26",
-    "ticketUrl": "https://www.allaccess.com.ar/event/cierre-anio-cabra-da-peste-"
   },
   {
     "id": "cur-geoff-tate-mindcrime-vorterix-2027",
@@ -2473,29 +2217,6 @@
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-26",
-    "id": "cur-cuarteto-vega-cimino-ponsard-ccnu",
-    "title": "Cuarteto Vega, Cimino y Lucero Ponsard en el Centro Cultural Nueva Uriarte",
-    "description": "Cuarteto de jazz en la sala de Uriarte, en Palermo.",
-    "category": "Música",
-    "venue": "Centro Cultural Nueva Uriarte",
-    "address": "Uriarte 1289",
-    "barrio": "Palermo",
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre, a las 20 h.",
-    "sourceUrl": "https://livepass.com.ar/events/cuarteto-vega-cimino-lucero-ponsard-en-ccnu",
-    "sourceName": "Centro Cultural Nueva Uriarte (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/cuarteto-vega-cimino-lucero-ponsard-en-ccnu"
-  },
-  {
-    "lat": -34.589729,
-    "lng": -58.435387,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-26",
     "id": "cur-parker-mood-ccnu",
     "title": "Parker Mood en el Centro Cultural Nueva Uriarte",
     "description": "Show de Parker Mood en la sala de Uriarte, Palermo, para cerrar el domingo.",
@@ -2578,50 +2299,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-26",
     "ticketUrl": "https://feverup.com/m/841431"
-  },
-  {
-    "id": "cur-fiesta-pixie-fin-de-ano-niceto-bar-2026",
-    "title": "Fiesta Pixie, fin de año en Niceto Bar",
-    "description": "Fiesta de cierre de año en el Niceto Bar, en Palermo.",
-    "category": "Fiesta",
-    "venue": "Niceto Bar",
-    "address": "Niceto Vega 5510",
-    "barrio": "Palermo",
-    "lat": -34.58741,
-    "lng": -58.43891,
-    "free": null,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre, a las 21 h.",
-    "sourceUrl": "https://nicetoclub.com/agenda/",
-    "sourceName": "Niceto Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-26"
-  },
-  {
-    "id": "cur-fiesta-rose-humboldt-2026",
-    "title": "Fiesta Rose en Humboldt",
-    "description": "Fiesta nocturna en la sala Humboldt de Niceto, para mayores de 18.",
-    "category": "Fiesta",
-    "venue": "Humboldt | Niceto Club",
-    "address": "Niceto Vega 5510",
-    "barrio": "Palermo",
-    "lat": -34.58741,
-    "lng": -58.43891,
-    "free": null,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre, desde las 23.59 h (+18).",
-    "sourceUrl": "https://nicetoclub.com/agenda/",
-    "sourceName": "Niceto Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
   },
   {
     "id": "cur-club-69-ano-nuevo-niceto-2026",
@@ -3923,94 +3600,6 @@
     ]
   },
   {
-    "id": "cur-cineclub-hombre-mosca-26-dic-2026",
-    "title": "El hombre mosca, en el cineclub infantil del Museo del Cine",
-    "description": "La comedia muda de 1923 con Harold Lloyd colgado de un reloj, para ver con chicos en el museo. Dura 73 minutos.",
-    "category": "Infantil",
-    "venue": "Museo del Cine Pablo Ducrós Hicken",
-    "address": "Agustín R. Caffarena 51",
-    "barrio": "La Boca",
-    "lat": -34.62918,
-    "lng": -58.35661,
-    "free": true,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre a las 16 h. Entrada libre y gratuita.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/cineclub-infantil-el-hombre-mosca-safety-last",
-    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-21"
-  },
-  {
-    "id": "cur-el-ultimo-cowboy-museo-del-cine-2026",
-    "title": "El último cowboy, en el Museo del Cine",
-    "description": "Película argentina de 1954 que toma el western en broma, con un hombre tímido al que confunden con un pistolero. Copia digital recuperada.",
-    "category": "Cine",
-    "venue": "Museo del Cine Pablo Ducrós Hicken",
-    "address": "Agustín R. Caffarena 51",
-    "barrio": "La Boca",
-    "lat": -34.62918,
-    "lng": -58.35661,
-    "free": true,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre a las 18 h. Entrada libre y gratuita.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/el-ultimo-cowboy",
-    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-21"
-  },
-  {
-    "id": "cur-folclore-raices-casa-de-la-cultura-26-dic-2026",
-    "title": "Raíces en Movimiento: fiesta de folklore de fin de año",
-    "description": "Cierre del ciclo con música en vivo y dos parejas de baile: chacareras, gatos, zambas y carnavalitos.",
-    "category": "Música",
-    "venue": "Casa de la Cultura",
-    "address": "Av. de Mayo 575",
-    "barrio": "Monserrat",
-    "lat": -34.60843,
-    "lng": -58.37442,
-    "free": true,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre a las 18 h. Entrada libre y gratuita.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/ciclo-de-folclore-raices-en-movimiento",
-    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-21"
-  },
-  {
-    "id": "cur-yoga-casa-de-la-cultura-26-dic-2026",
-    "title": "Taller de yoga, respiración y meditación en la Casa de la Cultura",
-    "description": "Práctica guiada de yoga y meditación en el salón Las Rotativas, para arrancar el sábado.",
-    "category": "Deporte",
-    "venue": "Casa de la Cultura",
-    "address": "Av. de Mayo 575",
-    "barrio": "Monserrat",
-    "lat": -34.60843,
-    "lng": -58.37442,
-    "free": true,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre a las 11 h. Entrada libre hasta agotar capacidad. Llevá colchoneta, agua y toalla.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/taller-de-bienestar-yoga-respiracion-y-meditacion",
-    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-21"
-  },
-  {
     "id": "cur-sabe-la-tierra-parque-saavedra-27-dic-2026",
     "title": "Sabe la Tierra en Parque Saavedra: domingo 27 de diciembre",
     "description": "Mercado de productores con alimentos, comida, plantas, cosmética natural y diseño.",
@@ -4713,72 +4302,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-26",
     "cierre": "2027-01-17"
-  },
-  {
-    "id": "cur-mago-ursini-chacra-remedios-2026",
-    "title": "Mago Ursini en la Chacra de los Remedios",
-    "description": "Show de magia y humor para ir en familia, con trucos, juegos y suspenso. Se suspende si llueve.",
-    "category": "Infantil",
-    "venue": "Espacio Cultural Chacra de los Remedios",
-    "address": "Av. Directorio 3980",
-    "barrio": "Parque Avellaneda",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre a las 17 h. Libre y gratuita; con lluvia se suspende.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/mago-ursini-en-la-chacra-de-los-remedios",
-    "sourceName": "Chacra de los Remedios",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "cur-final-de-fiesta-folklore-casa-cultura-2026",
-    "title": "Final de fiesta: folklore en la Casa de la Cultura",
-    "description": "Cierre de año con folklore en vivo y danza: chacareras, gatos, zambas y carnavalitos con Oscar Laiguera, Emiliano Ferrer y otros artistas.",
-    "category": "Música",
-    "venue": "Casa de la Cultura",
-    "address": "Av. de Mayo 575",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre a las 18 h. Libre y gratuita, hasta completar la capacidad.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/final-de-fiesta-casa-de-la-cultura",
-    "sourceName": "Casa de la Cultura",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "cur-libro-el-bueno-el-malo-y-el-feo-casa-cultura-2026",
-    "title": "Presentación del libro \"El bueno, el malo y el feo\"",
-    "description": "Presentación de un libro por los 60 años de la película: su producción, el elenco, la banda sonora y anécdotas. Para cinéfilos.",
-    "category": "Otros",
-    "venue": "Casa de la Cultura",
-    "address": "Av. de Mayo 575",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre a las 16 h. Libre y gratuita, hasta completar la capacidad.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/presentacion-del-libro-el-bueno-el-malo-y-el-feo",
-    "sourceName": "Casa de la Cultura",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-24"
   },
   {
     "id": "cur-arbol-navidad-la-boca-2026",
@@ -5717,25 +5240,6 @@
     "fetchedAt": "2026-12-25"
   },
   {
-    "id": "cur-super-sabado-clasicos-tambo-chacra-remedios",
-    "title": "Super Sábado de Clásicos en el Tambo",
-    "description": "Dos bandas de covers en Parque Avellaneda: Rock Lovers, con clásicos desde los 60, y Hard Sky, con glam de los 80 y 90.",
-    "category": "Música",
-    "venue": "Espacio Cultural Chacra de los Remedios",
-    "address": "Av. Directorio 3980",
-    "barrio": "Parque Avellaneda",
-    "lat": -34.6412,
-    "lng": -58.47952,
-    "free": true,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "schedule": "Sábado 26 de diciembre, 18:30 h. Entrada gratuita. Se suspende por lluvia.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/super-sabado-de-clasicos-en-el-tambo",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-25"
-  },
-  {
     "id": "cur-charlina-la-showsera-chacra-remedios",
     "title": "Charlina, la showsera",
     "description": "Un recorrido de circo y juego por un laberinto lunar en el parque, para participar en familia.",
@@ -5750,25 +5254,6 @@
     "end": "2026-12-27",
     "schedule": "Domingo 27 de diciembre, 17 h. Entrada gratuita. Se suspende por lluvia.",
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/charlina-la-showsera",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-25"
-  },
-  {
-    "id": "cur-rebeldia-portena-casa-de-la-cultura",
-    "title": "Rebeldía porteña: del tango al rock",
-    "description": "Tango y rock nacional en un mismo show, con dos cantantes, cuarteto en vivo y pareja de baile.",
-    "category": "Música",
-    "venue": "Casa de la Cultura",
-    "address": "Av. de Mayo 575",
-    "barrio": "Monserrat",
-    "lat": -34.60843,
-    "lng": -58.37442,
-    "free": true,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "schedule": "Sábado 26 de diciembre, 19 h. Entrada sin costo, hasta completar la sala.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/rebeldia-portena-del-tango-al-rock",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-25"
@@ -7092,28 +6577,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-26",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/3d236340-7c2a-4954-a1ea-3389146746cb"
-  },
-  {
-    "id": "cur-musica-popular-casa-de-la-cultura-2026-12-26",
-    "title": "Música popular argentina en la Casa de la Cultura",
-    "description": "Espectáculo de música y danza con chacareras, gatos, zambas y carnavalitos para cerrar el año.",
-    "category": "Música",
-    "venue": "Casa de la Cultura",
-    "address": "Av. de Mayo 575",
-    "barrio": "Monserrat",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-26",
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "days": [
-      "2026-12-26"
-    ],
-    "schedule": "Sábado 26 de diciembre a las 18 h.",
-    "sourceUrl": "https://www.buenosaires.gob.ar/noticias/los-imperdibles-para-celebrar-las-fiestas-en-la-ciudad-mas-linda-del-mundo",
-    "sourceName": "Gobierno de la Ciudad"
   },
   {
     "id": "cur-dolina-la-venganza-sera-terrible-trastienda-2027-01-30",

@@ -510,3 +510,12 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Sin fecha en la ficha (no entraron):** Rocky, Desde el jardín, El secreto, Madame Bovary soy yo, El curioso incidente del perro a medianoche, Las adoro. Sin abrir: Martin Bossi, Lo mucho que te amé, Sottovoce, Los ojos del perro siberiano, Laila Roth, El tiempo todo entero, Othelo termina mal.
 - **Casa de la Cultura y Colón Fábrica (26 y 27/12):** ya estaban las tres (música popular, Rebeldía porteña y Colón Fábrica para niños); nada que sumar.
 - **Coordenadas:** Teatro Ópera y Coliseo sin lat/lng en las fichas nuevas.
+
+## 2026-12-27 — corrida diaria de la nube
+- **Sumadas: 0. Re-verificadas: 5. Sacadas: 25** (terminaron el 26/12: cumbia Konex, stand up de Paseo La Plaza, Cafe Berlin, Vorterix, Niceto, Casa de la Cultura, Museo del Cine, Chacra de los Remedios, entre otras).
+- **Re-verificadas** con la ficha de turismo.buenosaires.gob.ar abierta hoy (ya abre desde la nube): ferias de Plaza Francia, Parque Centenario, Plaza Houssay, Parque Rivadavia (libros) y Parque Lezama; días y horarios iguales a los cargados. Barrios: Recoleta, Caballito, Barracas/San Telmo, Parque Chacabuco.
+- **Sumadas 0 porque ya estaba todo:** Bebop (barrido completo, 52 funciones ya en agenda), Sabe la Tierra (Plaza Irlanda y Saavedra), Una historia sencilla (Recoleta), Museo del Cine, Putiximo (La Paz Arriba) y mercados navideños ya estaban cargados.
+- **No abrieron:** sabelatierra.com.ar y ponchoteatro.com.ar (dominio sin resolver desde la nube: habría que permitirlos en la red del entorno), centroculturalrecoleta.org (503), movistararena.com.ar (error de servidor), palaciolibertad.gob.ar (403), agendacultural15 (anti-robot). Poncho Teatro (Villa Crespo, Vacaciones Soñadas) queda sin cargar por no poder abrir su web. Bellas Artes "¡Héroes y dioses!" (27/12 17 h) no se pudo verificar en la fuente oficial.
+- **No hecho hoy:** barrido de ticketeras y salas, 12 búsquedas de descubrimiento, pistas de redes y radar (corrida corta, cupo). 40/40/20 no medida. Quedan 16 fichas con `fetchedAt` de 10+ días (Four Seasons, Hyatt, Alvear, Movistar Arena, Palacio Libertad) por re-verificar.
+- **Pendiente:** el 29/12 releer el cronograma oficial de Año Nuevo; los elegidos del finde (jueves a sábado) y del mes (20 al 28): hoy dejé sin cambios `elegidos.json`.
+- **Idea:** darle prioridad de re-verificación a las fichas con "confirmá en la fuente" antes del 31/12.
