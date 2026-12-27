@@ -1,0 +1,27 @@
+# Baja o reposición ya (dueño, 27/12/2026: «No voy a esperar una hora con el contenido publicado. Bajalo ya»).
+# Cuando alguien sube un pedido de baja (content/social/borrar.json) o reabre una pieza corregida
+# (content/social/publicado/), larga la corrida de Redes en el momento, sin esperar al próximo turno.
+# Lo que sube el robot usa el token de Actions y no dispara este flujo, así que no se llama a sí mismo.
+name: Redes, baja ya
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/social/borrar.json'
+      - 'content/social/publicado/*.json'
+      - '.github/workflows/redes-baja.yml'
+
+permissions: {}
+
+jobs:
+  largar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Largar Redes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run redes.yml --repo "$GITHUB_REPOSITORY" --ref main
