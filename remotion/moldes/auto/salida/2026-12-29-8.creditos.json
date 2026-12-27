@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "i1": {
+   "medida": [
+    1491,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Casa de los Lirios 2.jpg"
+  },
+  "i2": {
+   "medida": [
+    1535,
+    2047
+   ],
+   "autor": "Elsapucai",
+   "lic": "Public domain",
+   "archivo": "Casa de los Lirios.JPG"
+  },
+  "i3": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "NahuelDim",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Fachada casa de los lirios.jpg"
+  },
+  "i4": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "NahuelDim",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Puerta de la casa de los lirios.jpg"
+  },
+  "p1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Falk2",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "J30 497 Plaza del Congreso.jpg"
+  },
+  "p2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Falk2",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "J30 498 Congreso de la Nación.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Dance Monster",
+  "credito": "Música: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
