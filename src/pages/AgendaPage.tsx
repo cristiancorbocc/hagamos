@@ -850,7 +850,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           {directa && acciones}
           <PhotoScope key={`${filterKey}|${query}`}>
           {/* Al cambiar de día o de filtro, la lista aparece con un fundido corto (sin movimiento si se pidió). */}
-          <div className="agenda-results">
+          <div className="agenda-results" id="planes-del-dia" tabIndex={-1}>
           {pagosArriba.length > 0 && visible.length > 0 && (
             <section className="agenda-section agenda-pagos" aria-labelledby="agenda-pagos">
               <h2 id="agenda-pagos" className="section-title">

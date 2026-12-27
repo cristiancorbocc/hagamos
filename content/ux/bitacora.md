@@ -3,6 +3,12 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (27/12/2026) · mejora M-2712: /agenda/ano-nuevo
+
+- Qué pasaba: 10 vistas en 28 días contra 66 de fin de año; el 1/1 no tenía «qué abre» ni accesos bajo el título.
+- Arreglo: dos accesos (Qué abre el 1 de enero, Planes del 1 de enero) a la vista a 375×667 en claro y oscuro, y bloque con 4 datos leídos hoy en la fuente (Subte, MALBA, Bellas Artes, Teatro Colón). Sin tercer acceso: no hay dato confirmado. Fin de año ya enlazaba a Año Nuevo («Otras fechas que vienen»).
+- Controles: tests de `src/events` y `src/components`, typecheck y `size` en verde. `check` y `qa:flujos` quedan para el orquestador.
+
 ## Guardián UX (27/12/2026) · las dos tareas de una persona real
 
 - Producción (6:00): `visual.json` sin problemas y `flujos.json` sin fallas. Local: `build` y `qa:flujos` 21 de 21 en verde. Sin cambios de código hoy: no se corrió `check` ni `qa:visual`.

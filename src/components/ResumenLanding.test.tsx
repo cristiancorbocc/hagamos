@@ -5,6 +5,7 @@ import { landingFromPath } from '../events/landings';
 import type { AgendaEvent } from '../events/importer';
 import { RouterProvider } from '../router';
 import { ResumenLanding as Resumen } from './ResumenLanding';
+import { queAbre } from '../events/queAbre31';
 
 const ResumenLanding = (props: React.ComponentProps<typeof Resumen>) => (
   <RouterProvider initialPath="/agenda">
@@ -75,9 +76,30 @@ describe('Accesos a las respuestas del 31 (M-2612)', () => {
     for (const a of links) expect(container.querySelector(a.getAttribute('href')!)).toBeTruthy();
   });
 
-  it('una fecha sin respuestas verificadas no muestra accesos', () => {
-    const landing = landingFromPath('/agenda/ano-nuevo', '2026-12-26')!;
-    const { container } = render(<ResumenLanding landing={landing} events={evs} today="2026-12-26" parte="accesos" />);
+  it('Año Nuevo: qué abre y planes del 1/1, con su respuesta con fuente (M-2712)', () => {
+    const landing = landingFromPath('/agenda/ano-nuevo', '2026-12-27')!;
+    const delUno = [{ ...plan('u', 'Plan U', 'teatro'), start: '2027-01-01', end: '2027-01-01' }];
+    const { container } = render(
+      <RouterProvider initialPath="/agenda/ano-nuevo">
+        <Resumen landing={landing} events={delUno} today="2026-12-27" parte="accesos" />
+        <Resumen landing={landing} events={delUno} today="2026-12-27" parte="preguntas" />
+      </RouterProvider>,
+    );
+    const links = [...container.querySelectorAll('.fecha-accesos a')];
+    expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['Qué abre el 1 de enero', '#que-abre-title'],
+      ['Planes del 1 de enero', '#planes-del-dia'],
+    ]);
+    const abre = container.querySelector('#que-abre-title')!.parentElement!;
+    expect(abre.textContent).toContain('De 8 a 22 h');
+    expect(abre.querySelectorAll('a[href^="https://"]').length).toBe(queAbre('2027-01-01').length);
+  });
+
+  it('una fecha sin datos verificados no muestra accesos', () => {
+    const landing = landingFromPath('/agenda/dia-de-reyes', '2026-12-26')!;
+    const reyes = [{ ...plan('r', 'Plan R', 'teatro'), start: landing.when, end: landing.when }];
+    const { container } = render(<ResumenLanding landing={landing} events={reyes} today="2026-12-26" parte="accesos" />);
+    expect(queAbre(landing.when)).toEqual([]);
     expect(container.querySelector('.fecha-accesos')).toBeNull();
   });
 });
