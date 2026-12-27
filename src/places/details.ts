@@ -3097,7 +3097,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
   },
   'parque-rivadavia': {
-    about: 'Se inauguró en 1928 sobre terrenos de la antigua finca de la familia Lezica y lo diseñó el paisajista Carlos Thays. Tiene unas 6 hectáreas, un pequeño lago artificial con anfiteatro, la noria original que hoy funciona como fuente y el Monumento a la Madre de Luis Perlotti. Todos los días hay feria de libros, revistas y discos usados, y los domingos la de sellos y monedas.',
+    about: 'Se inauguró en 1928 sobre terrenos de la antigua finca de la familia Lezica. Tiene unas 5,2 hectáreas según el catastro de la Ciudad, un pequeño lago artificial con anfiteatro, la noria original que hoy funciona como fuente y el Monumento a la Madre de Luis Perlotti. Todos los días hay feria de libros, revistas y discos usados, y los domingos la de sellos y monedas.',
     tip: 'Combinalo con el Parque Centenario, que queda a pocos minutos, y buscá la feria de filatelia un domingo. Confirmá días y horarios en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-rivadavia-0',
   },
