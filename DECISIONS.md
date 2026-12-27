@@ -1,6 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
 
+## Pasaporte por barrios: definiciones del juego (27/12/2026; en diseño, nada aprobado para construir)
+
+- **Nombre:** el dueño eligió «Pasaporte BA»; en revisión, porque otra organización porteña ya usa ese título en un programa de sellos.
+- **Objetivo** (dueño): interacción y que la gente vuelva. Para quienes viven en Buenos Aires y alrededores o vienen seguido; no para turistas.
+- **Check-in:** lo valida la ubicación. La foto es opcional y se filtra después. Un punto por lugar, sin repetir.
+- **Un pasaporte por barrio, con vencimiento** (dueño: «como la visa americana»): arranca Palermo con 10 lugares; se consigue, dura un tiempo y
+  para renovarlo se suman 5 lugares nuevos. Nunca se quita enseguida. El plazo es de 30 días desde que cada persona lo completa («quiere decir que el pasaporte es individual»); diez días antes se abren los 5 nuevos.
+- **Cuenta:** solo para jugar, con Google, desde los 18 años y declarándolo. La guía sigue abierta. Los demás ven solo el nombre de usuario.
+- **Fotos:** el permiso de uso, también comercial, va en términos y privacidad. Datos y fotos de jugadores, nunca en este repo.
+- **Antes de construir** (dueño: «no quiero romper con chehagamos»): nombre, consulta legal, pantallas y prueba en la calle; después QA completo.
+- **Compartir** puntos y lugares visitados en redes; tono de juego inspirado en Duolingo. Canje y versión para tiendas, más adelante.
+
 ## Voz de Elena más porteña (27/12/2026; dueño: «eso es lo que yo mejoraría a partir de ahora»)
 
 - **Lo medido:** en «¿Esto es una catedral europea?» Elena bajaba el tono al final (de 222 a 155 Hz), como si afirmara, y el silencio después de
