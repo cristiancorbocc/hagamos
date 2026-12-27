@@ -19,6 +19,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /scripts/
+            /src/
+            /content/feriados-ar.json
             /package.json
             /public/redes/v/2026-12-28-4.*
             /remotion/moldes/auto/salida/2026-12-28-4.*
