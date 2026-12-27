@@ -1,0 +1,535 @@
+{
+ "stem": "2026-12-29-7",
+ "molde": "de-que-barrio",
+ "tipo": "segmentos",
+ "componente": "barrio",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Danger Storm",
+  "credito": "Música: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/buque-museo-corbeta-uruguay (oficial; verificada por la curaduría el 14/12/2026, ficha del sitio: Corbeta Uruguay, construida en Inglaterra en 1874, la nave argentina más antigua que aún flota, museo desde 1960; el barrio Puerto Madero lo confirman los límites oficiales y las coordenadas)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-monte-de-piedad (oficial; verificada por la curaduría el 14/12/2026, ficha del sitio: Museo Monte de Piedad, inaugurado en agosto de 2003, ligado al antecedente histórico del Banco Ciudad, sobre la avenida Boedo; el barrio Boedo lo confirman los límites oficiales y las coordenadas)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-fotogr%C3%A1fico-simik (oficial; verificada por la curaduría el 14/12/2026, ficha del sitio: Museo Fotográfico Simik, abrió en febrero de 2002 con su primera vitrina, colección de cámaras y equipos históricos, sobre Federico Lacroze, en Chacarita; el barrio lo confirman los límites oficiales y las coordenadas)",
+  "Barrios: límites oficiales de la Ciudad (remotion/moldes/datos/barrios-svg.json); el robot comprueba cada punto por coordenadas"
+ ],
+ "fotos": {
+  "r1": {
+   "file": "J34 359 ARA Uruguay.jpg"
+  },
+  "r2": {
+   "file": "J34 358 Korvette Uruguay.jpg"
+  },
+  "r3": {
+   "file": "Puente de la Mujer y Corbeta Uruguay de noche.jpg"
+  },
+  "t1": {
+   "file": "Museo Monte De Piedad.jpg"
+  },
+  "t2": {
+   "file": "Banco Ciudad de Buenos Aires, Museo Monte De Piedad.jpg 04.jpg"
+  },
+  "t3": {
+   "file": "Banco Ciudad de Buenos Aires, Museo Monte De Piedad.jpg 02.jpg"
+  },
+  "c1": {
+   "file": "Fachada del Museo Fotográfico Simik.jpg"
+  },
+  "c2": {
+   "file": "Vitrina de exposicion.jpg"
+  },
+  "c3": {
+   "file": "Museo Fotográfico Simik 2.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¿De qué barrio es? Tres museos porteños que casi todos ubican mal."
+  },
+  {
+   "k": "c1",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Arrancamos con la Corbeta Uruguay."
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es de Puerto Madero: la construyeron en Inglaterra en mil ochocientos setenta y cuatro y es la nave argentina más antigua que aún flota."
+  },
+  {
+   "k": "c2",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Ahora, el Museo Monte de Piedad."
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es de Boedo: lo inauguraron en dos mil tres y está ligado a la historia del Banco Ciudad."
+  },
+  {
+   "k": "c3",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Y cerramos con el Museo Fotográfico Simik."
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es de Chacarita: abrió en dos mil dos con su primera vitrina de cámaras históricas."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 4,
+   "texto": "Mandáselo a quien va a errar en todas."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más juegos porteños en chehagamos punto com"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "loop": 9.6,
+  "albus": "lupa",
+  "intro": {
+   "lineas": [
+    "¿DE QUÉ BARRIO ES?",
+    "CASI TODOS LO ERRAN"
+   ],
+   "tiempos": [
+    "@intro:De",
+    "@intro:casi"
+   ]
+  },
+  "items": [
+   {
+    "lugar": "LA CORBETA URUGUAY",
+    "opciones": [
+     "RETIRO",
+     "PUERTO MADERO",
+     "SAN NICOLÁS"
+    ],
+    "correcta": 1,
+    "geo": "Puerto Madero",
+    "punto": [
+     -34.61454,
+     -58.36532
+    ],
+    "datos": [
+     "CONSTRUIDA EN 1874",
+     "LA MÁS ANTIGUA QUE FLOTA"
+    ],
+    "polaroid": {
+     "src": "@foto:r1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.65
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.546
+     },
+     "credito": "@credito:r1"
+    },
+    "planos": [
+     {
+      "src": "@foto:r1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.521
+      },
+      "credito": "@credito:r1"
+     },
+     {
+      "src": "@foto:r2",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.714
+      },
+      "credito": "@credito:r2"
+     },
+     {
+      "src": "@foto:r3",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.6
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.47,
+       "w": 0.504
+      },
+      "credito": "@credito:r3"
+     },
+     {
+      "src": "@foto:r2",
+      "a": {
+       "x": 0.55,
+       "y": 0.45,
+       "w": 0.75
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.42,
+       "w": 0.63
+      },
+      "credito": "@credito:r2"
+     }
+    ],
+    "tClaim": "@c1",
+    "tCount": "@v1-1.8",
+    "tVer": "@v1",
+    "tClave": null,
+    "tFin": "@c2",
+    "veredicto": "VERDAD",
+    "titular": [
+     "CORBETA URUGUAY"
+    ],
+    "prueba": "colores"
+   },
+   {
+    "lugar": "EL MONTE DE PIEDAD",
+    "opciones": [
+     "ALMAGRO",
+     "SAN CRISTÓBAL",
+     "BOEDO"
+    ],
+    "correcta": 2,
+    "geo": "Boedo",
+    "punto": [
+     -34.62365,
+     -58.41609
+    ],
+    "datos": [
+     "MUSEO DEL BANCO CIUDAD",
+     "INAUGURADO EN 2003"
+    ],
+    "polaroid": {
+     "src": "@foto:t1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.55
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.462
+     },
+     "credito": "@credito:t1"
+    },
+    "planos": [
+     {
+      "src": "@foto:t1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.42
+      },
+      "credito": "@credito:t1"
+     },
+     {
+      "src": "@foto:t2",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.714
+      },
+      "credito": "@credito:t2"
+     },
+     {
+      "src": "@foto:t3",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.7
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.47,
+       "w": 0.588
+      },
+      "credito": "@credito:t3"
+     },
+     {
+      "src": "@foto:t2",
+      "a": {
+       "x": 0.55,
+       "y": 0.45,
+       "w": 0.75
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.42,
+       "w": 0.63
+      },
+      "credito": "@credito:t2"
+     }
+    ],
+    "tClaim": "@c2",
+    "tCount": "@v2-1.8",
+    "tVer": "@v2",
+    "tClave": null,
+    "tFin": "@c3",
+    "veredicto": "VERDAD",
+    "titular": [
+     "MONTE DE PIEDAD"
+    ],
+    "prueba": "colores"
+   },
+   {
+    "lugar": "EL MUSEO SIMIK",
+    "opciones": [
+     "CHACARITA",
+     "COLEGIALES",
+     "VILLA CRESPO"
+    ],
+    "correcta": 0,
+    "geo": "Chacarita",
+    "punto": [
+     -34.58433,
+     -58.45372
+    ],
+    "datos": [
+     "MUSEO DE CÁMARAS",
+     "ABRIÓ EN 2002"
+    ],
+    "polaroid": {
+     "src": "@foto:c1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.65
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.546
+     },
+     "credito": "@credito:c1"
+    },
+    "planos": [
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.521
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c2",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.714
+      },
+      "credito": "@credito:c2"
+     },
+     {
+      "src": "@foto:c3",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.7
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.47,
+       "w": 0.588
+      },
+      "credito": "@credito:c3"
+     },
+     {
+      "src": "@foto:c2",
+      "a": {
+       "x": 0.55,
+       "y": 0.45,
+       "w": 0.75
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.42,
+       "w": 0.63
+      },
+      "credito": "@credito:c2"
+     }
+    ],
+    "tClaim": "@c3",
+    "tCount": "@v3-1.8",
+    "tVer": "@v3",
+    "tClave": null,
+    "tFin": "@fin",
+    "veredicto": "VERDAD",
+    "titular": [
+     "MUSEO SIMIK"
+    ],
+    "prueba": "colores"
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "MANDÁSELO A",
+    "QUIEN VA A ERRAR"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más juegos",
+    "porteños"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿De qué barrio es? Te muestro tres museos porteños que casi todos ubican mal."
+    },
+    {
+     "k": "c1",
+     "minBeats": 3,
+     "texto": "Arrancamos con la Corbeta Uruguay, el buque museo."
+    },
+    {
+     "k": "v1",
+     "minBeats": 5,
+     "texto": "Es de Puerto Madero, y la construyeron en Inglaterra en mil ochocientos setenta y cuatro: es la nave argentina más antigua que aún flota."
+    },
+    {
+     "k": "c2",
+     "minBeats": 3,
+     "texto": "Ahora, el Museo Monte de Piedad."
+    },
+    {
+     "k": "v2",
+     "minBeats": 5,
+     "texto": "Es de Boedo, y lo inauguraron en dos mil tres: está ligado a la historia del Banco Ciudad."
+    },
+    {
+     "k": "c3",
+     "minBeats": 3,
+     "texto": "Y cerramos con el Museo Fotográfico Simik."
+    },
+    {
+     "k": "v3",
+     "minBeats": 5,
+     "texto": "Es de Chacarita, y abrió en dos mil dos con su primera vitrina de cámaras históricas."
+    },
+    {
+     "k": "fin",
+     "minBeats": 2,
+     "texto": "Mandáselo a quien va a errar en todas."
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Y vos, cuántas acertaste? chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿De qué barrio es? Tres museos de Buenos Aires que casi todos ubican mal."
+    },
+    {
+     "k": "c1",
+     "texto": "Arrancamos con la Corbeta Uruguay, un buque museo."
+    },
+    {
+     "k": "v1",
+     "texto": "Es de Puerto Madero. La construyeron en Inglaterra en mil ochocientos setenta y cuatro y se convirtió en museo en mil novecientos sesenta: es la nave argentina más antigua que aún flota."
+    },
+    {
+     "k": "c2",
+     "texto": "Ahora, el Museo Monte de Piedad."
+    },
+    {
+     "k": "v2",
+     "texto": "Es de Boedo, sobre la avenida Boedo. Lo inauguraron en agosto de dos mil tres y está ligado a la historia del Banco Ciudad."
+    },
+    {
+     "k": "c3",
+     "texto": "Y cerramos con el Museo Fotográfico Simik."
+    },
+    {
+     "k": "v3",
+     "texto": "Es de Chacarita, sobre Federico Lacroze. Abrió en febrero de dos mil dos con su primera vitrina y hoy muestra cámaras y equipos históricos."
+    },
+    {
+     "k": "fin",
+     "minBeats": 3,
+     "texto": "Mandáselo a quien va a errar en todas y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más juegos porteños en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}
