@@ -7,14 +7,15 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | en pausa | 2026-12-24 12:19 | cuenta nueva @chehagamos.ba a mano (0 piezas medidas); la anterior quedó fija |
-| TikTok | al día | 2026-12-26 23:30 | hace 0 h |
-| YouTube | al día | 2026-12-26 23:44 | hace 0 h |
-| Facebook | al día | 2026-12-26 23:44 | hace 0 h |
-| Threads | al día | 2026-12-26 23:44 | hace 0 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2026-12-27 01:00 | hace 0 h |
+| YouTube | al día | 2026-12-27 01:00 | hace 0 h |
+| Facebook | al día | 2026-12-27 01:00 | hace 0 h |
+| Threads | al día | 2026-12-27 01:00 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-26 20:30 | El Monumento de los Españoles en números | – | – | – | – | – | – | – |
+| 2026-12-26 22:00 | ¿Esto es una catedral europea? | – | – | – | – | – | – | – |
+| 2026-12-26 20:30 | El Monumento de los Españoles en números | – | – | – | – | 21 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-26 18:30 | 3 muestras gratis para cerrar el año | – | – | – | – | – | – | – |
 | 2026-12-26 15:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-26 12:30 | Parque Rivadavia sin sufrir | – | – | – | – | – | – | – |

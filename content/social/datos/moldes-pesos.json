@@ -1,17 +1,17 @@
 {
- "generado": "2026-12-26",
+ "generado": "2026-12-27",
  "metrica": "rendimiento por pieza",
- "observaciones": 77,
+ "observaciones": 78,
  "directas": 0,
  "moldes": {
   "se-termina": {
    "peso": 0.023,
-   "n": 4,
-   "indice": 0.64,
+   "n": 5,
+   "indice": 0.61,
    "estado": "explorar (rinde menos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.198,
+   "peso": 0.197,
    "n": 8,
    "indice": 1.51,
    "estado": "explotar"
@@ -43,25 +43,25 @@
   "arma-tu-salida": {
    "peso": 0.023,
    "n": 1,
-   "indice": 2.04,
+   "indice": 2.05,
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.14,
+   "peso": 0.141,
    "n": 11,
-   "indice": 1.01,
+   "indice": 1.02,
    "estado": "explotar"
   },
   "barrio-que-no": {
    "peso": 0.18,
    "n": 4,
-   "indice": 1.35,
+   "indice": 1.36,
    "estado": "explotar"
   },
   "sin-sufrir": {
-   "peso": 0.149,
+   "peso": 0.15,
    "n": 12,
-   "indice": 1.09,
+   "indice": 1.1,
    "estado": "explotar"
   },
   "ciudad-numeros": {
@@ -87,7 +87,7 @@
   "Plan para hoy": {
    "n": 6,
    "seguidores": 3.9,
-   "indice": 0.79
+   "indice": 0.8
   },
   "Escapadas": {
    "n": 5,
@@ -107,7 +107,7 @@
   "Caballito": {
    "n": 1,
    "seguidores": 0.9,
-   "indice": 0.99
+   "indice": 1
   },
   "Comer y beber": {
    "n": 4,
@@ -117,17 +117,17 @@
   "Gratis": {
    "n": 9,
    "seguidores": 13.2,
-   "indice": 1.42
+   "indice": 1.43
   },
   "Historia y datos": {
    "n": 20,
-   "seguidores": 17.2,
-   "indice": 0.93
+   "seguidores": 17.4,
+   "indice": 0.94
   },
   "Paseos": {
    "n": 15,
-   "seguidores": 17.4,
-   "indice": 1.19
+   "seguidores": 17.6,
+   "indice": 1.21
   },
   "Barrios": {
    "n": 2,
@@ -135,9 +135,9 @@
    "indice": 1.32
   },
   "Agenda": {
-   "n": 4,
-   "seguidores": 5.9,
-   "indice": 1.32
+   "n": 5,
+   "seguidores": 6.2,
+   "indice": 1.2
   },
   "Cultura": {
    "n": 2,
@@ -147,24 +147,24 @@
   "San Telmo": {
    "n": 1,
    "seguidores": 1.8,
-   "indice": 1.22
+   "indice": 1.23
   }
  },
  "turnos": {
   "mañana": {
    "n": 16,
-   "seguidores": 13.5,
-   "indice": 0.91
+   "seguidores": 13.6,
+   "indice": 0.92
   },
   "tarde": {
    "n": 24,
-   "seguidores": 19.9,
+   "seguidores": 20.1,
    "indice": 0.9
   },
   "noche": {
-   "n": 37,
-   "seguidores": 38.9,
-   "indice": 1.11
+   "n": 38,
+   "seguidores": 39.5,
+   "indice": 1.1
   }
  }
 }

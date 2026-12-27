@@ -1,21 +1,7 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-26",
+ "actualizado": "2026-12-27",
  "entradas": [
-  {
-   "stem": "2026-12-16-3",
-   "date": "2026-12-16",
-   "publishAt": "08:00",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": null,
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-17T01:14:00.716Z"
-  },
   {
    "stem": "2026-12-16",
    "date": "2026-12-16",
@@ -938,7 +924,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-26T23:44:27.778Z"
+   "at": "2026-12-27T01:00:00.339Z"
   },
   {
    "stem": "2026-12-26-9",
@@ -966,7 +952,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-26T23:44:27.772Z"
+   "at": "2026-12-27T01:00:00.330Z"
   },
   {
    "stem": "2026-12-26-6",
@@ -980,7 +966,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-26T23:44:27.848Z"
+   "at": "2026-12-27T01:00:34.714Z"
   },
   {
    "stem": "2026-12-26-7",
@@ -994,7 +980,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-26T23:44:27.852Z"
+   "at": "2026-12-27T01:00:34.721Z"
   },
   {
    "stem": "2026-12-26-8",
@@ -1008,7 +994,21 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-26T23:44:27.856Z"
+   "at": "2026-12-27T01:00:34.728Z"
+  },
+  {
+   "stem": "2026-12-26-4",
+   "date": "2026-12-26",
+   "publishAt": "22:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "publicada",
+   "at": "2026-12-27T01:00:34.703Z"
   }
  ]
 }
