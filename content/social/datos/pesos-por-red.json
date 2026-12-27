@@ -1420,7 +1420,7 @@
     "gratis-y-bueno": {
      "peso": 0.023,
      "n": 9,
-     "indice": 0.53,
+     "indice": 0.54,
      "estado": "explorar (rinde menos)"
     },
     "historia-detras": {
@@ -1703,17 +1703,17 @@
     },
     "Historia y datos": {
      "n": 22,
-     "seguidores": 2242,
+     "seguidores": 2240,
      "indice": 0.97
     },
     "Paseos": {
      "n": 16,
-     "seguidores": 2660,
+     "seguidores": 2659,
      "indice": 1.48
     },
     "Barrios": {
      "n": 3,
-     "seguidores": 768,
+     "seguidores": 766,
      "indice": 1.71
     },
     "Agenda": {
@@ -1725,12 +1725,12 @@
    "turnos": {
     "noche": {
      "n": 68,
-     "seguidores": 6839,
+     "seguidores": 6836,
      "indice": 0.95
     },
     "tarde": {
      "n": 49,
-     "seguidores": 5524,
+     "seguidores": 5522,
      "indice": 1.06
     },
     "mañana": {
@@ -2007,12 +2007,12 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 14,
-     "seguidores": 1963,
+     "seguidores": 1961,
      "indice": 1.27
     },
     "sin-sufrir × Paseos": {
      "n": 11,
-     "seguidores": 1558,
+     "seguidores": 1557,
      "indice": 1.26
     },
     "barrio-que-no × Barrios": {
@@ -2043,12 +2043,12 @@
     "barrio-que-no × San Telmo": {
      "n": 1,
      "seguidores": 375,
-     "indice": 1.63
+     "indice": 1.64
     },
     "sin-molde × Barrios": {
      "n": 1,
-     "seguidores": 88,
-     "indice": 0.96
+     "seguidores": 86,
+     "indice": 0.95
     }
    }
   },

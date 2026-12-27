@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-27T23:30:32.245Z",
+  "fetchedAt": "2026-12-27T23:45:00.825Z",
   "account": {
     "viewCount": "16879",
     "subscriberCount": "27",
     "hiddenSubscriberCount": false,
-    "videoCount": "156"
+    "videoCount": "157"
   },
   "videos": [
+    {
+      "id": "Ja_sxNgKnEc",
+      "title": "Plaza Lavalle, San Nicolás: fútbol tenis, teqball y calistenia #Shorts",
+      "publishedAt": "2026-12-27T23:30:45Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "cSvjCZ7TmEQ",
       "title": "¿Borges laburó en la Biblioteca Miguel Cané? Sí, en Boedo #Shorts",
@@ -45,7 +56,7 @@
       "title": "¿De qué barrio es el Gran Rex? 3 lugares que casi todos erran #Shorts",
       "publishedAt": "2026-12-27T15:30:37Z",
       "privacy": "public",
-      "viewCount": "5",
+      "viewCount": "7",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "Puente Transbordador de La Boca en números: 112 años #Shorts",
       "publishedAt": "2026-12-27T11:00:38Z",
       "privacy": "public",
-      "viewCount": "13",
+      "viewCount": "10",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,8 +78,8 @@
       "title": "¿Esto es Europa? No, es Almagro: la Basílica de María Auxiliadora #Shorts",
       "publishedAt": "2026-12-27T01:00:39Z",
       "privacy": "public",
-      "viewCount": "122",
-      "likeCount": "5",
+      "viewCount": "142",
+      "likeCount": "6",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -78,7 +89,7 @@
       "title": "Monumento de los Españoles, en Palermo, en números: 24 metros #Shorts",
       "publishedAt": "2026-12-26T23:31:00Z",
       "privacy": "public",
-      "viewCount": "16",
+      "viewCount": "14",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -155,7 +166,7 @@
       "title": "Costanera Norte en Navidad: la única avenida que da al río #Shorts",
       "publishedAt": "2026-12-25T23:31:19Z",
       "privacy": "public",
-      "viewCount": "56",
+      "viewCount": "55",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -177,7 +188,7 @@
       "title": "San Telmo: la historia del barrio y 5 planes para hacer",
       "publishedAt": "2026-12-25T21:00:39Z",
       "privacy": "public",
-      "viewCount": "88",
+      "viewCount": "86",
       "likeCount": "5",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -223,17 +234,6 @@
           "answered": false
         }
       ]
-    },
-    {
-      "id": "lKxWMnbCXkw",
-      "title": "Torre Monumental, Retiro: el mirador que suena como el Big Ben #Shorts",
-      "publishedAt": "2026-12-25T01:00:42Z",
-      "privacy": "public",
-      "viewCount": "46",
-      "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
     }
   ]
 }
