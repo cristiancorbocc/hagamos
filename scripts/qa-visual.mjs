@@ -48,6 +48,10 @@ function pages() {
     '/barrios/palermo',
     '/mapa',
     '/recorridos',
+    // Las funciones del 27/12/2026.
+    '/nos-queda-bien?barrios=belgrano,san-telmo',
+    '/mis-dias',
+    '/en/my-days',
     '/escapadas',
     '/escapadas/chascomus',
     '/arma-tu-salida',

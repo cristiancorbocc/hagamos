@@ -27,3 +27,27 @@
   background: var(--brand-tint);
   color: var(--accent-strong);
 }
+
+/* Lo que cambió, lo de hoy y lo que termina, arriba de todo (27/12/2026). */
+.lista-novedades {
+  margin: var(--s4) 0;
+  padding: var(--s4);
+  border-radius: var(--r-card);
+  background: var(--brand-tint);
+}
+.lista-novedades h2 {
+  margin: 0 0 var(--s2);
+  font-size: 1.125rem;
+}
+.lista-novedades ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lista-novedades li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s3);
+  min-height: 44px;
+}

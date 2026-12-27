@@ -1,6 +1,20 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
 
+## Evolución: seis funciones para volver (27/12/2026; dueño: «Avanza con todo»)
+
+- **Puntaje, no texto obligatorio** (dueño: «debería ser una puntuación y opcional el comentario»): de 1 a 5 con un toque. La nota se
+  cuenta con Analytics, sin saber de quién es; el comentario llega por mail a chehagamos@gmail.com, se lee y no se publica. El promedio
+  se muestra con 5 opiniones o más y no va a los datos estructurados. En actividades aparece recién después del primer día.
+- **Volver sin cuentas ni avisos push:** Mi lista guarda en el navegador cómo estaba cada actividad y marca lo que cambió.
+- **Armá la noche** va en la ficha porque ahí entra la gente; la portada y Armá tu salida no se tocan hasta el 07/01. Si la actividad
+  arranca después de las 22:30 solo propone comer antes. No entra un lugar que, según su fuente, ese día no abre.
+- **Nos queda bien a todos** ordena por quien viaja más, en línea recta desde el centro del barrio, y lo dice.
+- **Mis días** reusa los recorridos ya verificados (en los dos idiomas) y los ubica en su mejor día; San Telmo, el domingo.
+- **/mcp** es de solo lectura, sin claves ni datos de personas. ChatGPT u otro asistente lo usa si la persona lo conecta; entrar a su
+  directorio pide cuenta y revisión: lo decide el dueño.
+- La página de error se baja aparte para no pasar los 150 kB de la primera visita.
+
 ## UX, avisos de error y plan B (27/12/2026; dueño: «Avanza con todo»)
 
 - **Hoy y Este finde** abren con una línea, los filtros y los planes. El párrafo con datos sigue en la página, después de la lista.

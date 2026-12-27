@@ -98,6 +98,8 @@ const FOOTER: ReadonlyArray<readonly [string, ReadonlyArray<readonly [string, st
       ['/de-visita', 'De visita'],
       ['/que-plan-va-con-vos', '¿Qué plan va con vos?'],
       ['/recorridos', 'Recorridos'],
+      ['/nos-queda-bien', 'Nos queda bien a todos'],
+      ['/mis-dias', 'Mis días en Buenos Aires'],
     ],
   ],
   [

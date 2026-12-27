@@ -11,9 +11,10 @@ type Dataset = { name: string; updated: string; note: string; items: Array<{ url
 
 describe('datos abiertos para agentes e IA', () => {
   it('publica índice, agenda, lugares, planes y guías con links absolutos al sitio', () => {
-    expect(Object.keys(files).sort()).toEqual(['/api/agenda.json', '/api/gratis.json', '/api/guias.json', '/api/index.json', '/api/lugares.json', '/api/planes.json']);
+    expect(Object.keys(files).sort()).toEqual(['/api/agenda.json', '/api/consulta.json', '/api/gratis.json', '/api/guias.json', '/api/index.json', '/api/lugares.json', '/api/planes.json']);
     for (const [path, data] of Object.entries(files)) {
-      if (path.endsWith('index.json')) continue;
+      // consulta.json es el resumen compacto para /mcp: se prueba en mcp.test.ts.
+      if (path.endsWith('index.json') || path.endsWith('consulta.json')) continue;
       const d = data as Dataset;
       expect(d.updated).toBe('2026-12-02');
       expect(d.note).toMatch(/confirmalos/);

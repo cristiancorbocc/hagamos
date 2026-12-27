@@ -35,6 +35,7 @@ jobs:
             src
             content/analytics
             content/orquestador
+            content/producto
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
@@ -78,13 +79,13 @@ jobs:
           GIT_PUSH_TOKEN: ${{ github.token }}
           SUBIDA_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- content/analytics content/orquestador/minutos.json)" ]; then
+          if [ -z "$(git status --porcelain -- content/analytics content/orquestador/minutos.json content/producto/opiniones.json)" ]; then
             echo "Sin reporte nuevo."
             exit 0
           fi
           git config user.name "hagamos-analytics-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/analytics content/orquestador/minutos.json
+          git add content/analytics content/orquestador/minutos.json content/producto/opiniones.json
           git commit -m "Analytics: reporte $(date -u +%F)"
           node scripts/lib/git-token.mjs empujar
           node scripts/subida/cloudflare.mjs avisar "analytics diario"

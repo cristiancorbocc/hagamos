@@ -1,4 +1,4 @@
-import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import './SavedPage.css';
 import { Albus } from '../components/Albus';
 import { ClearData } from '../components/ClearData';
@@ -15,6 +15,11 @@ import { todayInBuenosAires } from '../events/importer';
 import { PLACES } from '../places/places';
 import { ESCAPADAS, escapadaPath } from '../escapadas/escapadas';
 import { abrirSalida } from '../salida/miSalida';
+import { anotarVista, leerVista, novedadDe } from '../salida/novedades';
+import { downloadIcs } from '../events/calendar';
+import { ENDED_EVENTS } from '../events/terminadas';
+import { Opinar } from '../opinion/Opinar';
+import { yaOpino } from '../opinion/opinion';
 import { placePath } from '../places/paths';
 import { miFinde } from '../storage/miFinde';
 import { sortedItems, type Feedback, type ItemStatus } from '../storage/guestStorage';
@@ -73,6 +78,16 @@ function MiLista() {
     ...escapadas.slice(0, 4).map((x) => `• ${x.nombre}: ${SITE_URL}${escapadaPath(x.slug)}`),
   ];
   const listaUrl = lineas.length ? whatsappHref(`Che, ¿hacemos algo de esto?\n${lineas.join('\n')}`, 'lista') : null;
+  // Lo que cambió desde la última vez: se compara con lo anotado al entrar y después se anota lo de ahora.
+  const [vista] = useState(leerVista);
+  const ids = Object.values(guest.bookmarks ?? {}).filter((b) => b.kind === 'evento').map((b) => b.id).join(' ');
+  useEffect(() => anotarVista(ids ? ids.split(' ') : [], AGENDA_EVENTS, today), [ids, today]);
+  const novedades = finde.proximas.flatMap((e) => {
+    const n = novedadDe(e, vista[e.id], today);
+    return n ? [{ e, n }] : [];
+  });
+  const tituloPasada = (id: string) => vista[id]?.t ?? (ENDED_EVENTS.find((e) => e.id === id) ? displayTitle(ENDED_EVENTS.find((e) => e.id === id)!.title) : null);
+  const [porOpinar] = useState(() => finde.pasadas.find((b) => !yaOpino('event', b.id) && tituloPasada(b.id)));
   const [active, setActive] = useState<ItemStatus>('saved');
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -117,6 +132,22 @@ function MiLista() {
 
       {hayFinde && (
         <section aria-label="Planes guardados">
+            {novedades.length > 0 && (
+              <div className="lista-novedades">
+                <h2>Para tener en cuenta</h2>
+                <ul>
+                  {novedades.map(({ e, n }) => (
+                    <li key={e.id} data-novedad={n.tipo}>
+                      <Link to={agendaPath(e.id)} data-ev="select_content" data-ev-type="event" data-ev-id={e.id} data-ev-label="lista_novedad">
+                        {displayTitle(e.title)}
+                      </Link>
+                      <strong>{n.texto}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {porOpinar && <Opinar corto tipo="event" id={porOpinar.id} nombre={tituloPasada(porOpinar.id)!} />}
             <p className="saved-share">
               <button type="button" className="btn btn--secondary" onClick={abrirSalida} data-ev="salida_open" data-ev-label="desde_guardadas">
                 Armar una salida con esto<span className="visually-hidden"> (recorrido, WhatsApp y votación con las primeras 5)</span>
@@ -127,6 +158,13 @@ function MiLista() {
                 <a className="btn btn--primary" href={listaUrl} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="list" data-ev-label="whatsapp_lista">
                   Mandar mi lista al grupo<span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
                 </a>
+              </p>
+            )}
+            {finde.proximas.length > 0 && (
+              <p className="saved-share">
+                <button type="button" className="btn btn--quiet" onClick={() => downloadIcs(finde.proximas)} data-ev="add_to_calendar" data-ev-type="list" data-ev-label="lista">
+                  Agendar mi lista con aviso
+                </button>
               </p>
             )}
             {grupos.map((g) => (
@@ -191,7 +229,7 @@ function MiLista() {
                 <ul className="mi-finde-list">
                   {finde.pasadas.map((b) => (
                     <li key={b.id}>
-                      <span className="mi-finde-meta">Una actividad que ya terminó</span>
+                      <span className="mi-finde-meta">{tituloPasada(b.id) ?? 'Una actividad que ya terminó'}</span>
                       <button type="button" className="btn btn--quiet btn--small" onClick={() => toggleBookmark('evento', b.id)}>
                         Quitar
                       </button>

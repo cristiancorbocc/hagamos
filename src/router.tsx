@@ -246,6 +246,7 @@ export type Route =
   | { name: 'en-day-trips' }
   | { name: 'legal'; page: string }
   | { name: 'publica-evento' }
+  | { name: 'planificar'; page: string }
   | { name: 'not-found' };
 
 export function matchRoute(path: string): Route {
@@ -267,6 +268,7 @@ export function matchRoute(path: string): Route {
   // /agenda/findes-largos (GEO, 11/12/2026) comparte el trozo de /de-visita; va antes que la página de una actividad.
   if (clean === '/de-visita' || clean === '/agenda/findes-largos') return { name: 'visit' };
   if (clean === '/arma-tu-salida') return { name: 'salida' };
+  if (clean === '/nos-queda-bien' || clean === '/mis-dias' || clean === '/en/my-days') return { name: 'planificar', page: clean };
   if (clean === '/votar') return { name: 'votar' };
   if (clean === '/salida-armada') return { name: 'salida-armada' };
   const hoy = /^\/hoy\/([a-z0-9-]+)$/.exec(clean);

@@ -231,6 +231,11 @@ function Privacy() {
           tus fotos y no lo publicamos.
         </li>
         <li>
+          <strong>Si puntuás un plan o un lugar</strong>: contamos el puntaje con la medición de visitas, sin saber quién
+          sos. Si además escribís un comentario, nos llega por mail, lo leemos nosotros y no lo publicamos con tu nombre
+          (no te lo pedimos). En tu navegador queda anotado qué puntuaste, para no preguntarte dos veces.
+        </li>
+        <li>
           <strong>Si mejorás la ficha de tu lugar</strong> (ver <Link to="/para-lugares">Para bares, restaurantes y
           cafés</Link>): tu nombre, tu apellido y tu email los usamos solo para validar el pedido y responderte. No los
           publicamos.

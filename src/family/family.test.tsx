@@ -131,9 +131,9 @@ describe('familia: recorrido', () => {
     expect(screen.getByText(/En familia · 3 a 6 años/)).toBeInTheDocument();
   });
 
-  it('una edad que no existe es una página no encontrada', () => {
+  it('una edad que no existe es una página no encontrada', async () => {
     setup('/familia/adolescentes');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/no existe/i);
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(/no existe/i);
   });
 });
 

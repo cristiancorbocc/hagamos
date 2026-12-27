@@ -14,6 +14,7 @@ import { barrioOf, barrioSlug } from '../events/zones';
 import { barrioPaginaDeSlug } from '../places/barrios';
 import { barrioPath } from '../places/paths';
 import type { CardImage } from '../photos/referencia';
+import { Opinar } from '../opinion/Opinar';
 
 const TOP = 3;
 
@@ -104,6 +105,7 @@ export function FichaTerminada({ event: e, agenda = AGENDA_EVENTS, today, photo 
         {cuandoFue(e)}
         {e.venue ? ` · ${e.venue}` : ''}
       </p>
+      <Opinar tipo="event" id={e.id} nombre={displayTitle(e.title)} />
       {barrio && barrioPaginaDeSlug(barrioSlug(barrio)) && (
         <p>
           Si querés salir por {barrio}, mirá <Link to={barrioPath(barrioSlug(barrio))}>qué hacer en {barrio}</Link>: lugares verificados, planes de la agenda y

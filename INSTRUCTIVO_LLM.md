@@ -72,6 +72,8 @@ medición: GA4 + píxel de Meta (sin datos personales) → reportes diarios/sema
 (`scripts/social/almacen-videos.mjs`, `docs/MEDIOS_FUERA_DE_GIT.md`); los originales se borran a la semana de publicados y los robots
 bajan el repo sin los videos que no usan. Los lunes, `scripts/examen-fichas.mjs` compara 30 fichas al
 azar con su fuente: es la medida de si la agenda dice la verdad.
+Para que la gente vuelva sin cuentas (27/12/2026): «Armá la noche con este plan» en la ficha, Mi lista con novedades, «Nos queda bien a
+todos» por barrios, «Mis días» en dos idiomas, puntaje de 1 a 5 con comentario opcional y un servidor MCP de solo lectura para las IAs.
 Cada ficha tiene «¿Algún dato está mal? Avisanos» (27/12/2026): un toque, sin datos personales; lo avisado encabeza la revisión
 diaria. `/como-verificamos` explica los controles y, con lluvia o calor fuerte, «Hoy» y «Este finde» suman un plan B en salas.
 

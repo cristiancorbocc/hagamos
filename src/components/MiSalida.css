@@ -284,3 +284,9 @@
 .lista-pasos li + li {
   margin-top: 0.25rem;
 }
+
+.salida-parada__novedad {
+  display: block;
+  color: var(--accent);
+  font-size: 0.875rem;
+}

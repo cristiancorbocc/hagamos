@@ -27,6 +27,10 @@ const SALIDA_CSS = bySelector('.hoy-franja');
 const FICHAS_CSS = bySelector('.cal-block');
 const PAGE_CSS = [
   ['/escapadas', byName('EscapadasPage-')],
+  // Nos queda bien a todos y Mis días (27/12/2026).
+  ['/nos-queda-bien', byName('PlanificarPage-')],
+  ['/mis-dias', byName('PlanificarPage-')],
+  ['/en/my-days', byName('PlanificarPage-')],
   ['/mapa', byName('MapPage-')],
   ['/guardadas', byName('SavedPage-')],
   // /hoy/<barrio>, /salida-armada y /votar (07/12/2026: sin esto /hoy/palermo saltaba, CLS 0,27).

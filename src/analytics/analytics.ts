@@ -202,6 +202,11 @@ export type EventName =
   | 'reportar_costo'
   | 'reportar_lugar'
   | 'reportar_cerrado'
+  | 'opinion_1' // "¿Fuiste? ¿Valió la pena?": un evento por nota, con la página de la ficha (scripts/ga-report.mjs → content/producto/opiniones.json)
+  | 'opinion_2'
+  | 'opinion_3'
+  | 'opinion_4'
+  | 'opinion_5'
   | 'contact_click' // tocó un link de contacto
   | 'juego' // juegos en grupo (item_id = juego; label = inicio, ronda_N o fin; equipos, preguntas, tiempo; nunca nombres de equipo)
   | 'desafio_inicio' // empezó el Desafío del día (item_id = desafio-del-dia; fecha)

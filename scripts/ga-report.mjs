@@ -13,6 +13,7 @@ import { IA_SOURCES, SOCIAL_SOURCES, agruparFuentes, redDeFuente, resumirIas } f
 import { LIMPIO, firmasSospechosas } from './lib/ga-limpio.mjs';
 import { metaConGa, metaDelMes, pacing } from './lib/goal.mjs';
 import { seguimientoGsc } from './lib/experimentos.mjs';
+import { opinionesPorFicha } from './lib/opiniones.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
@@ -132,6 +133,18 @@ const reportes = await report(token, {
 })
   .then((rows) => rows.map((r) => ({ path: r.pagePath, motivo: r.eventName.slice(9), fecha: `${r.date.slice(0, 4)}-${r.date.slice(4, 6)}-${r.date.slice(6, 8)}`, personas: r.totalUsers })))
   .catch(() => []);
+
+// "¿Fuiste? ¿Valió la pena?" (27/12/2026): personas por nota y ficha, desde el primer día. Lo que la persona escribe no pasa
+// por acá. Si falla, queda el archivo de ayer.
+await report(token, {
+  dateRanges: [{ startDate: '2026-12-27', endDate: 'today' }],
+  dimensions: [{ name: 'pagePath' }, { name: 'eventName' }],
+  metrics: [{ name: 'totalUsers' }],
+  dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { matchType: 'BEGINS_WITH', value: 'opinion_' } } },
+  limit: 10000,
+})
+  .then((rows) => writeFileSync('content/producto/opiniones.json', `${JSON.stringify({ actualizado: fechaBA(), fichas: opinionesPorFicha(rows.map((r) => [r.pagePath, r.eventName, r.totalUsers])) }, null, 2)}\n`))
+  .catch((e) => console.log(`::warning::Opiniones no disponibles: ${e.message}`));
 
 // Redes → sitio: visitas por día, red, campaña (historia, shorts), pieza (utm_content) y página de llegada.
 // scripts/social/por-pieza.mjs cruza esto con lo publicado para saber qué pieza trajo gente y si esa gente se quedó:

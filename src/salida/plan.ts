@@ -62,7 +62,7 @@ const SKIP_CATEGORY: Partial<Record<Audience, ReadonlySet<string>>> = {
   group: new Set(['Infantil']),
 };
 /** Cursos, talleres y clases: están en la agenda pero no son una salida. */
-const NOT_AN_OUTING = /(^|[^a-záéíóúñ])(taller|talleres|curso|cursos|escuela|clase|clases|seminario|capacitaci[oó]n|inscripci[oó]n)([^a-záéíóúñ]|$)/i;
+export const NOT_AN_OUTING = /(^|[^a-záéíóúñ])(taller|talleres|curso|cursos|escuela|clase|clases|seminario|capacitaci[oó]n|inscripci[oó]n)([^a-záéíóúñ]|$)/i;
 /** Lugares que pueden ser el plan principal cuando la agenda no alcanza, según el momento. */
 const MAIN_KINDS: Record<Momento, ReadonlySet<PlaceKind>> = {
   tarde: new Set(['Museo', 'Cultura', 'Paseo', 'Parque', 'Mirador', 'Experiencia', 'Parque temático', 'Juegos', 'Feria y mercado']),
@@ -328,4 +328,43 @@ export function planQueryExtra(input: PlanInput, opcion: number, plan: Plan | nu
   if (fijado && plan) for (const p of plan.pasos) out.push(`${PARAM[p.franja]}=${encodeVoto([p.stop], 1)}`);
   else if (opcion > 0) out.push(`opcion=${opcion + 1}`);
   return out;
+}
+
+// ── "Armá la noche con este plan" (dueño, 27/12/2026) ────────────────────────────────────────────────────────────
+
+export interface Alrededor {
+  momento: Momento;
+  day: string;
+  /** Lugares a pie para antes y para después, del más cercano al más lejano. */
+  antes: Place[];
+  despues: Place[];
+}
+
+/** ¿De tarde o de noche? Según el horario de la fuente para ese día; sin horario, por el tipo de plan. */
+export function momentoDe(e: Pick<AgendaEvent, 'schedule' | 'category'>, day: string): { momento: Momento; tarde: boolean } {
+  const info = timeOn(e, day);
+  if (info?.kind === 'range') return { momento: info.from >= '18:00' ? 'noche' : 'tarde', tarde: false };
+  if (info) {
+    const t = info.times[0]!;
+    return { momento: t >= '18:00' || t < '06:00' ? 'noche' : 'tarde', tarde: t >= '22:30' || t < '06:00' };
+  }
+  const noche = ['Fiesta', 'Música', 'Teatro'].includes(e.category);
+  return { momento: noche ? 'noche' : 'tarde', tarde: e.category === 'Fiesta' };
+}
+
+/**
+ * Qué hacer antes y después de una actividad, a pie. Si empieza muy tarde (o es una fiesta) solo se propone comer
+ * antes: a la salida no sabemos qué está abierto. No entra un lugar que, según su fuente, ese día no abre.
+ */
+export function alrededorDe(e: AgendaEvent, today: string, excluir: readonly (string | undefined)[] = [], places: readonly Place[] = PLACES): Alrededor | null {
+  const main = principalDeEvento(e, today);
+  if (!main?.coords) return null;
+  const { momento, tarde } = momentoDe(e, main.day);
+  const input: PlanInput = { when: 'hoy', who: e.category === 'Infantil' ? 'family' : 'friends', zone: null, free: false, momento, techo: false };
+  const dia = weekday(main.day) as 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  const abren = places.filter((p) => !excluir.includes(p.id) && (!PLACE_HOURS[p.id] || Boolean(PLACE_HOURS[p.id]!.dias[dia])));
+  const lado = (f: 'antes' | 'despues') => vecinos(f, main, input, abren).slice(0, 6);
+  const comer = lado('despues');
+  const out = { momento, day: main.day, antes: tarde ? comer : lado('antes'), despues: tarde ? [] : comer };
+  return out.antes.length + out.despues.length > 0 ? out : null;
 }
