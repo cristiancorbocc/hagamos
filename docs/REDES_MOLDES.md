@@ -148,6 +148,8 @@ Mientras los moldes se arman afuera del robot, sale un solo corte para todas las
 **2. Gratis y bueno:** gratis confirmado en la fuente oficial. Las visitas guiadas con inscripción se dicen («con
 inscripción»). «Este finde» o «esta semana» solo con eventos gratis de la agenda, cada uno con su id (`gratis-con-fecha.mjs`
 frena si no); con lugares de siempre, «3 paseos gratis». Abre con foto y título completo desde el cuadro 0 (21/12/2026).
+- El gancho no nombra los días (27/12/2026): el robot abre cada día en la primera vez que la voz lo dice. «Entre el viernes y el domingo»
+  en el gancho adelantaba el viernes y mostraba el domingo antes que el sábado.
 
 **3. La historia detrás:** cuenta como «historia» para el tope de 2 por semana.
 
