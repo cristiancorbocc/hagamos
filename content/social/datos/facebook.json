@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-27T07:27:39.374Z",
+  "fetchedAt": "2026-12-27T11:01:21.467Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114348895566504",
+      "createdAt": "2026-12-27T11:00:38+0000",
+      "url": "https://www.facebook.com/reel/1752421596456206/",
+      "text": "¿Cuántos años tiene el Puente Transbordador Nicolás Avellaneda, en La Boca? ¡Ciento doce años!\nLo inauguraron en 1914, dejó de funcionar en 1960 y en 2023 volvi",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114239095566504",
       "createdAt": "2026-12-27T01:00:47+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-24T03:00:17+0000",
       "url": "https://www.facebook.com/reel/2052298209061647/",
       "text": "¿Salís después del brindis?\nPara la madrugada del 25 hay Hiedrah Navidad en Niceto Club, Santa Christmas en Moscu y Creta, Fiesta Obligado en Club Social 911 y ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113290465566504",
-      "createdAt": "2026-12-24T01:08:43+0000",
-      "url": "https://www.facebook.com/reel/1143560861819967/",
-      "text": "¡250 obras donó Guillermo Jaim Etcheverry, exrector de la UBA!\nEl Museo de Arte Tigre, en el ex Tigre Club, abrió en 2006 y tiene siete salas y terrazas sobre e",
       "reactions": 0,
       "comments": 0,
       "shares": 0

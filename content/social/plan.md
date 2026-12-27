@@ -2,7 +2,7 @@
 
 > Lo escribe `scripts/social/plan-dia.mjs`. La rutina escribe exactamente esto. Si un turno no se puede cumplir, va otro molde que no esté ese día, con el porqué en `"cambioDePlan"`: ningún turno queda vacío por el plan.
 
-Turnos escritos que siguieron el plan: **30 de 30**.
+Turnos escritos que siguieron el plan: **35 de 36**.
 
 ## 2026-12-28
 
