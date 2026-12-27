@@ -700,6 +700,20 @@
    "host": "complejoteatral.gob.ar",
    "ruta": "/agenda/",
    "c": 0
+  },
+  {
+   "at": "2026-12-27T14:51:41.656Z",
+   "quien": "curador",
+   "host": "bellasartes.gob.ar",
+   "ruta": "/paginas/planea-tu-visita/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-27T14:51:52.055Z",
+   "quien": "curador",
+   "host": "teatrocolon.org.ar",
+   "ruta": "/visitas-guiadas",
+   "c": 1
   }
  ]
 }
