@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-27T18:30:02.540Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2397059047714209",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-27-6",
     "texto_final": "Domingo 27: Le Wazzou polygame, cine africano en el Museo del Cine (La Boca). Lunes 28: Milonga de Campeones en la Casa de la Cultura. Martes 29: taller Leer y escribir la vida en la Casa de la Cultura. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Disco Con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes",
     "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
