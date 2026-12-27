@@ -742,5 +742,17 @@
     "url": "https://www.pinterest.com/pin/222787512814010010/",
     "sandbox": true,
     "at": "2026-12-27T15:31:04.620Z"
+  },
+  {
+    "clave": "/lugares/chuchu#a",
+    "path": "/lugares/chuchu",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "comer",
+    "id": "222787512814011437",
+    "url": "https://www.pinterest.com/pin/222787512814011437/",
+    "sandbox": true,
+    "at": "2026-12-27T17:29:07.163Z"
   }
 ]
