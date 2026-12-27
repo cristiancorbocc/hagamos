@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-27T11:00:05.041Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1752421596456206",
