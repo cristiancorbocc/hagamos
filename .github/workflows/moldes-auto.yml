@@ -1,72 +1,26 @@
-# Rama descartable: arma los videos del 29/12 para mirarlos. No escribe en el repo ni publica nada.
+# Rama descartable: trae a esta misma rama las hojas de cuadros de la prueba, para mirarlas. No toca main.
 name: Moldes automáticos
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  armar:
+  hojas:
+    if: github.ref == 'refs/heads/redes/prueba-29-12'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      max-parallel: 6
-      matrix:
-        stem: [2026-12-29-3, 2026-12-29-3.tiktok, 2026-12-29-3.youtube, 2026-12-29-6, 2026-12-29-6.tiktok, 2026-12-29-6.youtube, 2026-12-29-7, 2026-12-29-7.tiktok, 2026-12-29-7.youtube, 2026-12-29-4.tiktok, 2026-12-29-8.youtube]
+    timeout-minutes: 10
     steps:
-      # Sin el token en .git/config: npm ci, pip y la bajada de fotos y música no lo ven.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          persist-credentials: false
-          # Sin los videos ya hechos (dueño, 26/12/2026): este paso arma uno nuevo y no mira los otros.
-          sparse-checkout: |
-            /*
-            !/remotion/moldes/auto/salida/*.mp4
-            !/public/redes/v/*.mp4
-            !/content/youtube/*.mp4
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            remotion/package-lock.json
-      - name: Instalar
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          npm ci --no-audit --no-fund
-          npm ci --prefix remotion --no-audit --no-fund
-          npm install --prefix remotion --no-save --no-audit --no-fund @remotion/motion-blur@4.0.549
-          pip install -q --require-hashes -r scripts/social/requirements-tts.txt
-      - name: Armar y renderizar
+          filter: blob:none
+          sparse-checkout: .github
+      - name: Traer las hojas y subirlas a esta rama
         env:
-          STEM: ${{ matrix.stem }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # STEM puede ser "<pieza>" o "<pieza>.tiktok" / "<pieza>.youtube" (un corte de video por red, dueño 19/12/2026):
-          # misma composición, otra voz (auto-pieza.mjs aplica "cortes.<red>" de la pieza).
-          BASE="${STEM%%.*}"; CORTE=""
-          [ "$BASE" != "$STEM" ] && CORTE="${STEM#*.}"
-          case "$CORTE" in ''|tiktok|youtube) ;; *) echo "corte inválido"; exit 1;; esac
-          case "$BASE" in reserva-*) case "${BASE#reserva-}" in ''|*[!a-z0-9-]*) echo "nombre inválido"; exit 1;; esac;; *[!0-9-]*|'') echo "nombre inválido"; exit 1;; esac
-          node remotion/moldes/herramientas/auto-pieza.mjs "remotion/moldes/auto/piezas/$BASE.json" $CORTE
-          (cd remotion && npx remotion render moldes/src/auto.ts auto "../remotion/moldes/auto/salida/$STEM.mp4" --public-dir moldes/public --concurrency 2 --log warn)
-          # Créditos y hoja de cuadros: solo del video principal (los cortes usan las mismas fotos y música).
-          if [ -z "$CORTE" ]; then
-            cp remotion/moldes/public/auto/creditos.json "remotion/moldes/auto/salida/$STEM.creditos.json"
-            # Hoja de cuadros: 12 cuadros a lo largo del video, para mirarlo antes de pasarlo a la cola.
-            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "remotion/moldes/auto/salida/$STEM.mp4")
-            ffmpeg -v error -y -i "remotion/moldes/auto/salida/$STEM.mp4" -vf "fps=12/$dur,scale=270:-1,tile=6x2" -frames:v 1 "remotion/moldes/auto/salida/$STEM.hoja.jpg"
-          fi
-      # La hoja de cuadros también de los cortes: es para mirarlos.
-      - name: Hoja de cuadros
-        env:
-          STEM: ${{ matrix.stem }}
-        run: |
-          f="remotion/moldes/auto/salida/$STEM.mp4"; dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); echo "DURACION $STEM $dur"
-          ffmpeg -v error -y -i "$f" -vf "fps=18/$dur,scale=300:-1,tile=6x3" -frames:v 1 "remotion/moldes/auto/salida/$STEM.hoja.jpg"
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: hoja-${{ matrix.stem }}
-          path: remotion/moldes/auto/salida/${{ matrix.stem }}.hoja.jpg
-          retention-days: 3
+          gh run download 52104949047 --pattern 'hoja-*' --dir "$RUNNER_TEMP/h"
+          mkdir -p prueba-hojas && find "$RUNNER_TEMP/h" -name '*.jpg' -exec cp {} prueba-hojas/ \;
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse prueba-hojas && git commit -qm "Prueba: hojas de cuadros del 29/12" && git push origin HEAD:refs/heads/redes/prueba-29-12
