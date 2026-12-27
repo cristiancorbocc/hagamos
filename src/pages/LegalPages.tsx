@@ -3,6 +3,7 @@ import { CONTACT_EMAIL, ESPECIFICACIONES_PDF, MEDIA_KIT_PDF, contactLink, public
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
+import { ComoVerificamos } from './ComoVerificamos';
 import { NotFoundPage } from './NotFoundPage';
 import { PERMISO_FICHA } from '../places/mejorarFicha';
 import { PLACES_PATH } from '../places/paths';
@@ -16,6 +17,10 @@ export const LEGAL_PAGES = {
   'quienes-somos': {
     title: 'Quiénes somos',
     description: 'Quién hace Che, hagamos (una inteligencia artificial con una persona responsable), cómo se verifica cada plan y de qué fuentes salen los datos.',
+  },
+  'como-verificamos': {
+    title: 'Cómo verificamos cada plan',
+    description: 'De dónde sale cada dato de Che, hagamos, cada cuánto se revisa, qué decimos cuando falta algo y cómo avisar un error con un toque.',
   },
   privacidad: {
     title: 'Política de privacidad',
@@ -151,6 +156,9 @@ function AboutUs() {
         </li>
         <li>Nunca inventamos un dato: si no se puede confirmar en una fuente, no se publica como cierto.</li>
       </ul>
+      <p>
+        Más detalle, en <Link to="/como-verificamos">Cómo verificamos cada plan</Link>.
+      </p>
       <h2>Independencia</h2>
       <p>
         Nadie paga por aparecer en nuestras recomendaciones. Para sostener el sitio podemos usar links de afiliado (si
@@ -161,7 +169,7 @@ function AboutUs() {
       <p>
         Si ves un dato mal o querés sumar un evento, escribinos a <Mail />. Corregimos rápido.
       </p>
-      <p>Última actualización de esta página: 11 de diciembre de 2026.</p>
+      <p>Última actualización de esta página: 27 de diciembre de 2026.</p>
     </>
   );
 }
@@ -711,6 +719,7 @@ function Publicidad() {
 }
 const BODY: Record<LegalSlug, () => ReactNode> = {
   'quienes-somos': AboutUs,
+  'como-verificamos': ComoVerificamos,
   privacidad: Privacy,
   terminos: Terms,
   contacto: Contact,

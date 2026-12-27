@@ -23,6 +23,7 @@ export const PAGINAS_QUE_RESPONDEN: ReadonlyArray<readonly [string, string]> = [
   ['/agenda/categoria/musica', 'Recitales y música en vivo: cantidad de actividades, hoy, este finde y salas, con preguntas frecuentes (el teatro, en /agenda/categoria/teatro).'],
   ['/blog/piletas-en-buenos-aires-para-pasar-el-dia', 'Piletas y planes de verano para pasar el día.'],
   ['/agenda', 'Agenda cultural de Buenos Aires para los próximos 90 días: cantidad de actividades, hoy, este finde y gratis, con preguntas frecuentes.'],
+  ['/como-verificamos', 'De dónde sale cada dato, cada cuánto se revisa y qué se dice cuando falta algo.'],
   ['/quienes-somos', 'Quién hace Che, hagamos, cómo se verifica cada plan y de qué fuentes salen los datos.'],
   ['/en', 'Things to do in Buenos Aires (guide for visitors).'],
   ['/en/whats-on', 'Things to do in Buenos Aires this week and this weekend.'],

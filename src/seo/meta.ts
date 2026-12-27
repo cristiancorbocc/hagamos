@@ -1055,7 +1055,7 @@ function conFechaDeActualizacion(pages: PageMeta[], today: string): PageMeta[] {
 }
 
 /** Última vez que se tocó el texto de /quienes-somos (el mismo que dice la página). */
-export const ABOUT_UPDATED = '2026-12-11';
+export const ABOUT_UPDATED = '2026-12-27';
 
 export function seoPages(
   missions: readonly Mission[],
@@ -1858,6 +1858,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     `- [Armá tu salida](${absoluteUrl(SALIDA_PATH)}): una salida completa en una misma zona según cuándo, con quién y si tiene que ser gratis.`,
     `- [¿Qué plan va con vos?](${absoluteUrl(QUIZ_PATH)}): test de cuatro preguntas que termina en un plan real para ir.`,
     `- [Cómo funciona y preguntas frecuentes](${absoluteUrl('/como-funciona')})`,
+    `- [Cómo verificamos](${absoluteUrl('/como-verificamos')}): de dónde sale cada dato, cada cuánto se revisa y qué se dice cuando falta algo.`,
     `- [Quiénes somos](${absoluteUrl('/quienes-somos')}): quién hace el sitio, cómo se verifica cada plan y las fuentes de los datos.`,
     '',
     '## Guías',

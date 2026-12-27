@@ -1,6 +1,16 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
 
+## UX, avisos de error y plan B (27/12/2026; dueño: «Avanza con todo»)
+
+- **Hoy y Este finde** abren con una línea, los filtros y los planes. El párrafo con datos sigue en la página, después de la lista.
+- **Avisar un dato mal**: un toque, sin cuentas, formularios ni datos personales. Llega por Analytics (`reportar_horario`, `_costo`,
+  `_lugar`, `_cerrado`) y encabeza la revisión diaria. Un aviso no prueba un error: manda la fuente. Con la medición apagada no
+  llegaría, así que la ficha lo dice y ofrece el mail.
+- **/como-verificamos** cuenta solo controles que existen. El % de aciertos no se publica hasta tener exámenes reales de los lunes.
+- **Plan B**: aparece con 60 % de lluvia o 33° o más. "Bajo techo" se deduce por categoría y sala y, ante la duda, no se muestra
+  (`src/events/bajoTecho.ts`).
+
 ## Resumen de seis planes para las IAs: descartado (27/12/2026; dueño: «Entonces no»)
 
 - Se propuso poner arriba de `/agenda/hoy`, `/agenda/gratis` y `/agenda/fin-de-ano` un resumen de planes con lugar y hora, para que Gemini

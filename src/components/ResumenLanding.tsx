@@ -10,7 +10,8 @@ import type { FechaEspecial } from '../events/fechas';
 import { CalendarSubscribe } from './CalendarSubscribe';
 import { ElegidosFinde } from './ElegidosFinde';
 import { ListaCompleta } from './ListaCompleta';
-import { whenRange } from '../events/agenda';
+import { filterEvents, whenRange } from '../events/agenda';
+import { FraseClima, PlanB } from './PlanB';
 import { HoyPorHora } from './HoyPorHora';
 import { PlanesPorHora } from './PlanesPorHora';
 import { preguntasDelDia, queAbre } from '../events/queAbre31';
@@ -67,14 +68,29 @@ export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { 
   // /agenda/categoria/<slug>: la categoría sale de la dirección (así AgendaPage, que va en el JS de entrada, no la pasa).
   const slug = /^\/agenda\/categoria\/([a-z-]+)$/.exec(useRouter().path)?.[1];
   const categoria = slug ? categoryFromSlug(slug) : null;
-  if (parte === 'hoy') return <HoyPorHora hoy={hoy ?? []} todos={events} today={today} />;
+  if (parte === 'hoy')
+    return (
+      <>
+        <PlanB events={hoy ?? []} today={today} desde={today} hasta={today} />
+        <HoyPorHora hoy={hoy ?? []} todos={events} today={today} />
+      </>
+    );
   if (parte === 'lista') {
     // El finde se mira desde el sábado (o desde hoy, si ya empezó), no desde el jueves en que se abre la página.
     const primero = landing?.when === 'weekend' ? [today, whenRange('weekend', today)[0]].sort()[1]! : landing ? (desde ?? today) : today;
     return <ListaCompleta events={hoy ?? []} today={today} desde={primero} por={landing ? 'categoria' : 'mes'} titulo={landing ? 'La lista completa' : 'Todo lo que viene'} />;
   }
   if (parte === 'calendario') return landing ? <CalendarSubscribe temas={['finde', 'gratis']} /> : categoria === 'Música' ? <CalendarSubscribe temas={['musica']} /> : categoria === 'Infantil' ? <CalendarSubscribe temas={['chicos']} /> : null;
-  if (parte === 'elegidos') return <ElegidosFinde events={events} today={today} />;
+  // El finde, desde hoy si ya empezó: el pronóstico de un sábado que pasó no sirve.
+  const finde = whenRange('weekend', today);
+  const desdeFinde = finde[0] > today ? finde[0] : today;
+  if (parte === 'elegidos')
+    return (
+      <>
+        <ElegidosFinde events={events} today={today} />
+        <PlanB events={filterEvents(events, 'weekend', today)} today={today} desde={desdeFinde} hasta={finde[1]} />
+      </>
+    );
   if (parte === 'por-hora') return landing ? <PlanesPorHora events={events} day={landing.when} today={today} /> : null;
   if (parte === 'compartir') {
     if (!landing) return null;
@@ -105,7 +121,12 @@ export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { 
   const s = !landing ? (categoria ? categoriaSummary(categoria, events, today) : agendaSummary(events, today)) : landing.fecha ? fechaSummary(landing, events, today) : landingSummary(landing, events, today);
   if (!s) return null;
   if (parte === 'accesos') return landing && !landing.pasada ? <Accesos day={landing.when} /> : null;
-  if (parte === 'corto') return s.corto ? <p className="agenda-corto">{s.corto}</p> : null;
+  if (parte === 'corto')
+    return s.corto ? (
+      <p className="agenda-corto">
+        {s.corto} <FraseClima normal="Cada uno, con su fuente." desde={landing?.when === 'weekend' ? desdeFinde : today} hasta={landing?.when === 'weekend' ? finde[1] : today} />
+      </p>
+    ) : null;
   if (parte === 'resumen') return <p className="lead agenda-summary">{s.text}</p>;
   const abre = landing ? queAbre(landing.when) : [];
   return (

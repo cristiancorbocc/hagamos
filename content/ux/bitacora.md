@@ -3,6 +3,13 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Sesión con el dueño (27/12/2026) · hoy, este finde, fichas y lugares
+
+- Fichas de lugares: la página quedaba trabada 2,2 s al abrir (se limpiaba el nombre de la sala cientos de veces). Ahora la tarea más
+  larga dura 0,2 s en local y la barra fija aparece a 1 s. Test: 2.000 salas en menos de 1,5 s (`lugarDeSala.test.ts`).
+- `/agenda/hoy` y `/agenda/este-finde`: planes primero, elegidos con foto, plan B por lluvia o calor. "Avisanos" en cada ficha.
+- Quedó sin tocar la portada y "Armá tu salida": se miden primero (07/01).
+
 ## Guardián UX (26/12/2026, mediodía) · mejora M-2612: /agenda/fin-de-ano
 
 - Qué pasaba: qué abre y qué cierra, cómo volver y fuegos artificiales estaban solo al final (unas 8.000 px abajo en 375).

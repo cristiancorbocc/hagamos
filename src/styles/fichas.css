@@ -89,8 +89,7 @@
 .pronto {
   margin-top: var(--s5);
 }
-.pronto-list,
-.pronto-vacio {
+.pronto-list {
   min-height: 96px;
 }
 .pronto-list {
@@ -108,16 +107,6 @@
   flex: 0 0 min(78%, 17rem);
   margin: 0;
   scroll-snap-align: start;
-}
-/* Sin nada en las próximas 3 horas: el aviso ocupa el mismo lugar reservado, como caja (antes quedaba un hueco). */
-.pronto-vacio {
-  display: flex;
-  align-items: center;
-  margin: var(--s3) 0 0;
-  padding: var(--s3) var(--s4);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--r-card);
-  color: var(--ink-muted);
 }
 .pronto-list[aria-busy='true'] {
   margin-inline: 0;
@@ -142,6 +131,10 @@
   outline: none;
   box-shadow: var(--focus);
 }
+/* Sin esto la tarjeta aprieta los renglones y corta la "g". */
+.pronto-item > span {
+  flex: none;
+}
 .pronto-cuando {
   font-size: 0.875rem;
   color: var(--ink-muted);
@@ -161,10 +154,6 @@
   color: var(--ink-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
-}
-.pronto-vacio {
-  margin: var(--s3) 0 0;
-  color: var(--ink-muted);
 }
 @media (min-width: 768px) {
   .pronto-list {
@@ -568,4 +557,28 @@
   .selector .explore-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* "¿Algún dato está mal? Avisanos" (27/12/2026). */
+.avisar-dato {
+  margin: var(--s2) 0 var(--s4);
+}
+.avisar-dato > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.avisar-dato > .chip-row {
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.avisar-dato > p {
+  margin: var(--s2) 0 0;
+}
+.avisar-dato > p:empty {
+  display: none;
 }

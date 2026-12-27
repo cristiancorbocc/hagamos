@@ -238,3 +238,7 @@ mismo cambio.
   de la ficha, `--surface-muted` en oscuro. Pendiente del dueño: la etiqueta chica arriba del título de la portada.
 
 - 15/12/2026: "Mi lista" (dueño). Sumar un plan es siempre "+ Mi lista" (con texto, nunca solo un ícono) en tarjeta y ficha; la lista se explica la primera vez y en el panel, y se manda entera por WhatsApp agrupada por fecha con el link de cada ficha. Resumen al pasar el mouse: solo con mouse, 2 oraciones como mucho, nunca en el HTML prerenderizado.
+
+- 27/12/2026 (dueño: "Avanza con todo"): en "Hoy" y "Este finde", una línea y los planes primero; el texto largo va después de la lista.
+  Los bloques que dependen de la hora o del clima no se dibujan vacíos. Un ícono suelto lleva su palabra ("Mandar", "Cómo llegar").
+  La ficha no repite en los datos lo que ya dicen las etiquetas. El filtro de barrio vale para cualquier tipo de lugar.

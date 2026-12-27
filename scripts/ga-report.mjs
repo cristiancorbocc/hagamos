@@ -122,6 +122,17 @@ const [totals7, totals28, daily, pages, landings, events, devices, channels, noR
   }),
 ]);
 
+// "¿Algún dato está mal? Avisanos" (27/12/2026): qué fichas avisó la gente en 14 días. Si falla, el reporte sigue.
+const reportes = await report(token, {
+  dateRanges: range(14),
+  dimensions: [{ name: 'pagePath' }, { name: 'eventName' }, { name: 'date' }],
+  metrics: [{ name: 'totalUsers' }],
+  dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { matchType: 'BEGINS_WITH', value: 'reportar_' } } },
+  limit: 200,
+})
+  .then((rows) => rows.map((r) => ({ path: r.pagePath, motivo: r.eventName.slice(9), fecha: `${r.date.slice(0, 4)}-${r.date.slice(4, 6)}-${r.date.slice(6, 8)}`, personas: r.totalUsers })))
+  .catch(() => []);
+
 // Redes → sitio: visitas por día, red, campaña (historia, shorts), pieza (utm_content) y página de llegada.
 // scripts/social/por-pieza.mjs cruza esto con lo publicado para saber qué pieza trajo gente y si esa gente se quedó:
 // por utm_content donde el link no se lee (tarjeta de Threads, sticker, pines) y por página y día en el resto
@@ -346,6 +357,8 @@ const out = {
   // Meta (dueño, 17/12/2026): 2.000 sesiones en diciembre (antes 5.000 y 10.000); desde enero 2027, las del mes anterior + 20 % (scripts/lib/goal.mjs).
   // neededPerDay = ritmo que falta; pace7 = promedio de los últimos 7 días.
   goal: pacing(goalRows, today, metaDelMesActual),
+  // Datos mal que avisó la gente en las fichas: los toma scripts/revision-rotativa.mjs.
+  reportes,
   note: 'Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.',
   // Lo que GA muestra sin filtrar (28 días), para ver cuánto ruido se sacó.
   bruto28: bruto28 ? { ...bruto28, personasPct: bruto28.sessions ? Math.round(((totals28[0]?.sessions ?? 0) / bruto28.sessions) * 100) : null } : null,

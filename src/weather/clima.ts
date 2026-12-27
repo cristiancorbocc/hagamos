@@ -74,10 +74,10 @@ export function parseClima(json: unknown): Clima | null {
 
 type Store = Pick<Storage, 'getItem' | 'setItem'> | null;
 
-/** Pronóstico de hoy: del guardado si tiene menos de 30 minutos; si no, de Open-Meteo (con 4 segundos de límite). */
-export async function loadClima(fetchFn: typeof fetch, store: Store, now = Date.now()): Promise<Clima | null> {
+/** Un pedido a Open-Meteo: del guardado si tiene menos de 30 minutos; si no, de la red (con 4 segundos de límite). */
+async function pedir<T>(fetchFn: typeof fetch, store: Store, now: number, url: string, key: string, leer: (json: unknown) => T | null): Promise<T | null> {
   try {
-    const saved = JSON.parse(store?.getItem(CLIMA_KEY) ?? 'null') as { at: number; data: Clima } | null;
+    const saved = JSON.parse(store?.getItem(key) ?? 'null') as { at: number; data: T } | null;
     if (saved && now - saved.at < TTL && saved.data) return saved.data;
   } catch {
     // Guardado roto: se pide de nuevo.
@@ -85,12 +85,12 @@ export async function loadClima(fetchFn: typeof fetch, store: Store, now = Date.
   const ctrl = typeof AbortController === 'undefined' ? null : new AbortController();
   const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
   try {
-    const res = await fetchFn(CLIMA_URL, { signal: ctrl?.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+    const res = await fetchFn(url, { signal: ctrl?.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
     if (!res.ok) return null;
-    const data = parseClima(await res.json());
+    const data = leer(await res.json());
     if (data) {
       try {
-        store?.setItem(CLIMA_KEY, JSON.stringify({ at: now, data }));
+        store?.setItem(key, JSON.stringify({ at: now, data }));
       } catch {
         // Sin espacio o modo privado: no pasa nada.
       }
@@ -101,6 +101,54 @@ export async function loadClima(fetchFn: typeof fetch, store: Store, now = Date.
   } finally {
     if (timer) clearTimeout(timer);
   }
+}
+
+/** Pronóstico de hoy. */
+export const loadClima = (fetchFn: typeof fetch, store: Store, now = Date.now()) => pedir(fetchFn, store, now, CLIMA_URL, CLIMA_KEY, parseClima);
+
+/** Aviso para el plan B de "Hoy" y "Este finde" (27/12/2026): solo con lluvia probable o calor fuerte. */
+export interface Aviso {
+  tipo: 'lluvia' | 'calor';
+  /** Probabilidad de lluvia (%) o máxima (°C). */
+  valor: number;
+}
+export const DIAS_URL =
+  'https://api.open-meteo.com/v1/forecast?latitude=-34.61&longitude=-58.38' +
+  '&daily=temperature_2m_max,precipitation_probability_max&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=7';
+const DIAS_KEY = 'hagamos:clima-dias';
+
+type Dias = Array<{ fecha: string; max: number; lluvia: number }>;
+
+export function parseDias(json: unknown): Dias {
+  const d = (json as { daily?: { time?: string[]; temperature_2m_max?: number[]; precipitation_probability_max?: number[] } })?.daily;
+  return (d?.time ?? []).flatMap((fecha, i) => {
+    const max = d?.temperature_2m_max?.[i];
+    const lluvia = d?.precipitation_probability_max?.[i];
+    return typeof max === 'number' && typeof lluvia === 'number' ? [{ fecha, max, lluvia }] : [];
+  });
+}
+
+/** La lluvia manda; calor, desde 33°: en verano 30° es un día común y el aviso saldría siempre. */
+export function avisoDe(dias: Dias, desde: string, hasta: string): Aviso | null {
+  const rango = dias.filter((d) => d.fecha >= desde && d.fecha <= hasta);
+  if (rango.length === 0) return null;
+  const lluvia = Math.max(...rango.map((d) => d.lluvia));
+  if (lluvia >= 60) return { tipo: 'lluvia', valor: Math.round(lluvia) };
+  const max = Math.max(...rango.map((d) => d.max));
+  return max >= 33 ? { tipo: 'calor', valor: Math.round(max) } : null;
+}
+
+let enCurso: Promise<Dias | null> | null = null;
+/** El pronóstico de 7 días, una vez cada 30 minutos aunque lo pidan dos bloques. */
+export async function loadAviso(fetchFn: typeof fetch, store: Store, desde: string, hasta: string): Promise<Aviso | null> {
+  enCurso ??= pedir(fetchFn, store, Date.now(), DIAS_URL, DIAS_KEY, (j) => {
+    const d = parseDias(j);
+    return d.length > 0 ? d : null;
+  }).finally(() => {
+    enCurso = null;
+  });
+  const dias = await enCurso;
+  return dias && avisoDe(dias, desde, hasta);
 }
 
 /** Lo justo de cada lugar para la portada (sin cargar todo el catálogo; un test lo compara con src/places/places.ts). */

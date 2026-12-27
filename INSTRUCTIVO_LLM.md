@@ -72,6 +72,8 @@ medición: GA4 + píxel de Meta (sin datos personales) → reportes diarios/sema
 (`scripts/social/almacen-videos.mjs`, `docs/MEDIOS_FUERA_DE_GIT.md`); los originales se borran a la semana de publicados y los robots
 bajan el repo sin los videos que no usan. Los lunes, `scripts/examen-fichas.mjs` compara 30 fichas al
 azar con su fuente: es la medida de si la agenda dice la verdad.
+Cada ficha tiene «¿Algún dato está mal? Avisanos» (27/12/2026): un toque, sin datos personales; lo avisado encabeza la revisión
+diaria. `/como-verificamos` explica los controles y, con lluvia o calor fuerte, «Hoy» y «Este finde» suman un plan B en salas.
 
 **Lectura de páginas y métricas (19/12/2026):** los curadores leen las páginas con JavaScript con un navegador propio
 sin cabeza (Playwright, gratis) y Firecrawl queda solo para muros anti-robot. Instagram se lee únicamente por la API

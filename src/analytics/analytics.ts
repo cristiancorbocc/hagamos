@@ -198,6 +198,10 @@ export type EventName =
   | 'site_search' // buscó en el buscador general y hubo resultados (nunca el texto)
   | 'install_app' // agregó el acceso directo a la pantalla de inicio
   | 'affiliate_click' // tocó un link de afiliado, un Destacado o un patrocinio (type = civitatis, getyourguide, destacado o patrocinio)
+  | 'reportar_horario' // avisó un dato mal en una ficha (item_id; la página dice cuál): entra primero en la revisión diaria
+  | 'reportar_costo'
+  | 'reportar_lugar'
+  | 'reportar_cerrado'
   | 'contact_click' // tocó un link de contacto
   | 'juego' // juegos en grupo (item_id = juego; label = inicio, ronda_N o fin; equipos, preguntas, tiempo; nunca nombres de equipo)
   | 'desafio_inicio' // empezó el Desafío del día (item_id = desafio-del-dia; fecha)
@@ -255,6 +259,9 @@ export function trackEvent(name: EventName, params: EventParams = {}, w: Analyti
     metaConversion(conv, meta);
   }
 }
+
+/** ¿Un evento mandado ahora llega? No, con la medición apagada o bloqueada. */
+export const medicionLista = (w: AnalyticsWindow = window as AnalyticsWindow) => loaded && typeof w.gtag === 'function';
 
 /**
  * Clicks medidos por atributo, para no llenar los componentes de código: un link con data-ev="ticket_click"

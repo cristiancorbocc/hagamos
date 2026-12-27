@@ -7,6 +7,7 @@ import { MejorarFicha } from '../components/MejorarFicha';
 import { PageHeading } from '../components/PageHeading';
 import { PlaceCard, PlacePhoto } from '../components/PlaceCard';
 import { PlanThumb } from '../components/PlanThumb';
+import { AvisarDato } from '../components/AvisarDato';
 import { QuickActions } from '../components/QuickActions';
 import { AbiertoAhora } from '../components/AbiertoAhora';
 import { HorarioDeHoy, HorarioLugar } from '../components/HorarioLugar';
@@ -438,6 +439,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         )}
         Antes de ir, confirmá días, horarios y precios en el sitio oficial del lugar: cambian seguido.
       </p>
+      <AvisarDato tipo="place" id={p.id} nombre={p.name} />
       {type && (
         <p>
           Más para elegir: <Link to={typePath(type.slug)}>{type.title}</Link>.

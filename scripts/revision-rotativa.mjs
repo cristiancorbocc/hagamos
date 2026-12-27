@@ -33,7 +33,15 @@ export function rotation(items) {
   return [...items].sort((a, b) => a.last.localeCompare(b.last) || order[a.type] - order[b.type] || a.id.localeCompare(b.id));
 }
 
-export function revisionMarkdown(items, { perDay = 10, today = fechaBA() } = {}) {
+/** Lo que avisó la gente en las fichas (GA4, 14 días), lo último primero. La ruta viene de afuera: solo fichas del sitio. */
+export function avisosDeLaGente(reportes = []) {
+  return reportes
+    .filter((r) => /^\/(agenda|lugares)\/[a-z0-9-]+$/.test(r.path) && /^(horario|costo|lugar|cerrado)$/.test(r.motivo))
+    .sort((a, b) => b.fecha.localeCompare(a.fecha) || b.personas - a.personas);
+}
+
+export function revisionMarkdown(items, { perDay = 10, today = fechaBA(), reportes = [] } = {}) {
+  const avisos = avisosDeLaGente(reportes);
   const queue = rotation(items);
   const batch = queue.slice(0, perDay);
   const count = (t) => items.filter((i) => i.type === t).length;
@@ -45,6 +53,16 @@ export function revisionMarkdown(items, { perDay = 10, today = fechaBA() } = {})
     '',
     `Lo más viejo: ${queue[0]?.last || 'sin fecha'}. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.`,
     '',
+    ...(avisos.length > 0
+      ? [
+          '## Avisos de la gente (revisar primero, no cuentan en el lote)',
+          '',
+          'Alguien tocó "¿Algún dato está mal?". Abrir la fuente y corregir; si ya se corrigió después de esa fecha, seguir. Un aviso no prueba un error: manda la fuente.',
+          '',
+          ...avisos.map((r) => `- ${r.fecha} · **${r.motivo}** · https://www.chehagamos.com${r.path} (${r.personas} ${r.personas === 1 ? 'persona' : 'personas'})`),
+          '',
+        ]
+      : []),
     '## Lote de hoy',
     '',
     '| # | Tipo | Ítem | Última revisión | Dónde se edita |',
@@ -72,7 +90,13 @@ if (process.argv[1]?.endsWith('revision-rotativa.mjs')) {
   const { loadSite } = await import('./lib/ssr.mjs');
   const site = await loadSite();
   const items = reviewItems({ missions, places: site.PLACES, posts: site.POSTS });
+  let reportes = [];
+  try {
+    reportes = JSON.parse(readFileSync('content/analytics/latest.json', 'utf8')).reportes ?? [];
+  } catch {
+    // Sin reporte de Analytics: sale el lote de siempre.
+  }
   mkdirSync('content/producto', { recursive: true });
-  writeFileSync('content/producto/revision.md', revisionMarkdown(items, { perDay }));
+  writeFileSync('content/producto/revision.md', revisionMarkdown(items, { perDay, reportes }));
   console.log(`revisión: ${items.length} ítems; lote de hoy ${Math.min(perDay, items.length)} → content/producto/revision.md`);
 }

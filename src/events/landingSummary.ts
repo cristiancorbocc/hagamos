@@ -117,7 +117,7 @@ export function landingSummary(landing: Landing, events: readonly AgendaEvent[],
   const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}, por ejemplo ${join(free.slice(0, 2).map(label))}.` : '';
   const text = `${when} hay ${plural(list.length, 'actividad', 'actividades')} en ${plural(cuantosLugares(list), 'lugar', 'lugares')} de la Ciudad de Buenos Aires${cats ? `, entre ellas ${cats}` : ''}.${freeText} Todas, abajo, con su fuente oficial.`;
 
-  const corto = `${plural(list.length, 'plan', 'planes')} en ${plural(cuantosLugares(list), 'lugar', 'lugares')}${free.length > 0 ? `, ${free.length} gratis` : ''}. Cada uno, con su fuente.`;
+  const corto = `${plural(list.length, 'plan', 'planes')} en ${plural(cuantosLugares(list), 'lugar', 'lugares')}${free.length > 0 ? `, ${free.length} gratis` : ''}.`;
 
   const span = landing.when === 'today' ? 'hoy' : 'este fin de semana';
   const faq: LandingSummary['faq'] = [];

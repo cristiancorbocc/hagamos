@@ -3,6 +3,7 @@ import { COSTO_LABEL, costoDe } from '../events/costo';
 import { costoFrase } from '../events/costoFrase';
 import { ssrComponents } from '../ssrComponents';
 import { EventActions } from '../components/EventActions';
+import { AvisarDato } from '../components/AvisarDato';
 import { QuickActions } from '../components/QuickActions';
 import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
@@ -187,6 +188,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
         Fuente: <a href={e.sourceUrl}>{e.sourceName}</a> ({e.sourceLicense}). Antes de ir, confirmá días, horarios y
         precios en la fuente.
       </p>
+      <AvisarDato tipo="event" id={e.id} nombre={displayTitle(e.title)} />
       </div>
       </div>
     </article>

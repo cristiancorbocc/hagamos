@@ -30,6 +30,7 @@ dirección: siempre con `escribirDireccion`, nunca `history.replaceState` direct
 | `filtro` | Cambió un filtro en agenda, lugares, mapa o escapadas (1 por segundo como máximo; no cuenta la carga ni los filtros del link). Reemplaza desde el 07/12/2026 a `agenda_filter` (ya no se manda) y desde el 12/12/2026 a `filter` | content_type (agenda, lugares, mapa, escapadas), item_id (si fue un botón suelto: `abierto_ahora`, `seguir_donde_estabas`, `cerca_mio`, `barrio`…), when, momento, where, category, tipo, free, abierto, search (sí/no), results | |
 | `blog_cta` | desde un artículo fue a otra parte del sitio (tipo `arriba`: "Chusmeá más planes para vos" después de la respuesta; `portada` o `salida`: la caja "¿Y ahora qué hacemos?" del final; `post`: un botón propio del artículo) | label (a dónde) | |
 | `install_app` | instaló la app | | |
+| `reportar_horario`, `reportar_costo`, `reportar_lugar`, `reportar_cerrado` | "¿Algún dato está mal? Avisanos" en una ficha (27/12/2026): un evento por motivo, para leerlo por página; encabeza `content/producto/revision.md` | content_type, item_id | |
 | `contact_click` | "Sumá tu evento" | label | |
 | `quiz` | Test "¿Qué plan va con vos?" | content_type (answer, place, next), label (pregunta:respuesta o resultado) | |
 | `juego` | Juegos: Famoso por barrio (inicio, ronda_N, fin, video) y el link "Hoy en <barrio>" del Desafío del día | item_id (famoso-por-barrio o desafio-del-dia), label, equipos, preguntas, tiempo; al final, `minutos` reales (09/12/2026) | |
