@@ -9,8 +9,9 @@
 - **Un pasaporte por barrio, con letra y vencimiento** (dueño): los 10 lugares más emblemáticos dan el A, por 90 días. Desde el día 91 se
   suman 5 lugares y al completarlos se consigue el B (15 lugares), por 120 días. Después, una letra más y 30 días más cada vez. Es individual.
 - **Cuenta:** solo para jugar, con Google, desde los 18 años y declarándolo. La guía sigue abierta. Los demás ven solo el nombre de usuario.
-- **Fotos:** sirven para viralizar el pasaporte (dueño). Propuesta para la primera versión: van en la imagen para compartir, sin subirlas; guardarlas
-  para la guía viene después. Datos y fotos de jugadores, nunca en este repo.
+- **Fotos:** sirven para viralizar el pasaporte (dueño): van en la imagen para compartir, sin subirlas. Desde la primera versión también se
+  pueden usar en la guía si la persona acepta (dueño). Propuesta: permiso aparte y opcional en cada foto, revisada antes de publicarse.
+  Datos y fotos de jugadores, nunca en este repo.
 - **Antes de construir** (dueño: «no quiero romper con chehagamos»): pantallas, textos legales y prueba en la calle; después QA. Es un MVP de hasta 500 personas: marca, dominios y premios esperan.
 - **Compartir** puntos y lugares visitados en redes; tono de juego inspirado en Duolingo. Canje y versión para tiendas, más adelante.
 
