@@ -356,3 +356,14 @@ OSRM: Suipacha 136 km, 109 min (`dia`); Salto 214 km, 150 min (`finde`).
 ```
 
 Check del 26/12: en rojo solo por ortografía de la agenda (country, financista, surf, uranistas en /agenda/cur-con-la-nuestra..., cur-gauchos-del-mar..., cur-saraos-uranistas...); 2824 tests verdes. Se arregla sumando esas palabras a .cspell (no es de Escapadas, no lo toqué).
+
+## 2026-12-27
+
+No sumé escapada nueva hoy, ni en auto ni en avión. Suipacha y Salto (redactadas el 26/12) siguen frenadas solo por la foto: la API de Commons devolvió 429 ("too many requests") también hoy desde la nube. La prueba pide foto propia y no queda margen, así que no entran sin foto.
+
+Re-verificadas (en auto): Magdalena / Parque Costero del Sur (Infobae, 02/10/2026: más de 200 especies de aves, sendero Arroyo Villoldo, kayak, kitesurf, pesca, cabalgatas, camping, reserva de biosfera UNESCO; confirmado). Capilla del Señor (Ámbito: casco histórico, iglesia, museo del periodismo con imprenta Marinoni, estación, Estancia La Candelaria, Casa Miralejos; la fuente no menciona plaza ni fuente de los sapos, queda apoyada en la otra fuente). verified 27/12.
+
+### En avión
+Posadas sigue la más vieja (11/12): la página oficial de Parques Nacionales dio 404 y no pude confirmar vuelo directo; sin cambios. Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Suipacha, Salto (foto), Pergamino, Del Carril, Vagues.
+
+👤 Para el dueño: bajar las fotos de Salto y Suipacha desde otra red (comando en la bitácora del 26/12) para que entren las dos.

@@ -228,7 +228,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['Andá con tiempo para caminar: el encanto está en las calles.', 'Combina con Pilar o Luján en el mismo día.'],
     coords: [-34.28695, -59.10174],
     fuentes: ['https://www.ambito.com/lifestyle/la-joya-oculta-buenos-aires-perfecta-viajar-al-pasado-y-sentir-una-paz-absoluta-n6266812', 'https://buenosairesfreewalks.com/?p=3475'],
-    verified: '2026-12-11',
+    verified: '2026-12-27',
   },
   {
     slug: 'san-antonio-de-areco',
@@ -806,7 +806,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['En el parque casi no hay señal de celular y las calles son de tierra: armá el recorrido antes de salir.', 'Pasá el día entero en el parque: es un plan de naturaleza, no de ciudad.'],
     coords: [-35.08064, -57.51775],
     fuentes: ['https://www.infobae.com/sociedad/2026/10/02/tiene-25000-hectareas-alberga-a-200-especies-de-aves-y-playas-de-arena-y-barro-como-es-el-parque-costero-de-buenos-aires-reconocido-por-la-unesco/'],
-    verified: '2026-12-10',
+    verified: '2026-12-27',
   },
   {
     slug: 'roque-perez',
