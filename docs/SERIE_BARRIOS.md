@@ -83,6 +83,13 @@ programados** (dueño, 25/12): nunca reemplaza un turno.
   con San Telmo y él lo atribuye al arranque; reemplaza el «Hay un barrio de Buenos Aires que…» en Instagram). La pregunta va en el segundo 0,
   con el barrio nombrado y el hecho más fuerte a la vista, y se responde más adelante. Cada red lleva la suya: «¿Quién voló esta casa de
   Palermo con dinamita, y con público mirando?» (Instagram), «¿Por qué volaron una casa con dinamita en pleno Palermo?» (TikTok).
+- **El capítulo, siempre a la vista** (dueño, 27/12/2026): la franja de arriba dice «BUENOS AIRES, BARRIO POR BARRIO · CAPÍTULO N» todo el video y,
+  al presentar el barrio, va el cartel amarillo «CAPÍTULO N» (en Instagram, bajo el nombre; en TikTok, en la placa del gancho). También en la portada.
+- **El cierre manda a YouTube y a la web** (dueño, 27/12/2026: «que llame más la atención, que el capítulo completo está en YouTube»): primero, tarjeta
+  blanca grande «Mirá el capítulo N completo en», el logo de YouTube y @CheHagamos; después, «Más planes en <barrio>» y chehagamos.com. La voz lo
+  dice: «El capítulo completo está en YouTube. Y más planes en <barrio>, en chehagamos punto com». Reemplaza la línea chica del final.
+- **Base para copiar desde Recoleta:** `HAGAMOS_fuentes/vertical-palermo-v2/` (número en `CAP`; voz a +7 %; hasta 90 s). `node_modules` es un enlace:
+  recrearlo, no copiarlo.
 - **Un guion por red.** Instagram pide mandárselo a alguien que ame la Ciudad; TikTok cierra con otra pregunta.
 - **Cómo sale:** el dueño sube los dos archivos a mano. Instagram, porque la cuenta nueva no usa API; TikTok, porque su bandeja acepta
   hasta 5 envíos sin publicar en 24 h y ya la usan los 6 diarios.
