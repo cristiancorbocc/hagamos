@@ -26,6 +26,7 @@ import { argsCuadro, cuadro } from '../../../scripts/social/banco-pexels-video.m
 import { fotoDeFlickr } from '../../../scripts/social/banco-flickr.mjs';
 import { RATE_PRINCIPAL, conCorte } from './cortes.mjs';
 import { mapaRincon } from './mapa-rincon.mjs';
+import { respuestaDelGancho } from '../../../scripts/social/detalles.mjs';
 import { problemasDeRondas } from './barrio-de.mjs';
 import { eventosDeAgenda, problemasDeGratis } from '../../../scripts/social/gratis-con-fecha.mjs';
 import { errorDeDuracion, problemasDeCortes } from '../../../scripts/social/video-por-red.mjs';
@@ -393,7 +394,10 @@ async function main() {
   }
 
   const { c, fin, drop } = (s.tipo ?? 'dias') === 'segmentos' ? armarSegmentos(s, m, fotos) : armarDias(s, m, fotos);
-  if (s.componente === 'rincon') c.mapa.m = await mapaRincon(s); // calles reales de OpenStreetMap
+  if (s.componente === 'rincon') {
+    c.gancho.respuesta = respuestaDelGancho(s); // el sello dice lo mismo que la voz (dueño, 27/12/2026)
+    c.mapa.m = await mapaRincon(s); // calles reales de OpenStreetMap
+  }
   // Tope de duración de la red (video-por-red.json): un corte largo nunca se publica; el control mide el audio ya armado.
   // También el principal (22/12/2026: el Autódromo salía de 54 s con tope de 45 en Instagram).
   const largo = errorDeDuracion(corte ?? 'principal', fin);

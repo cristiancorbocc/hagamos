@@ -1,6 +1,7 @@
 {
  "stem": "reserva-rincon-iglesia-rusa-san-telmo",
  "molde": "barrio-que-no",
+ "nombre": "Iglesia Ortodoxa Rusa",
  "tipo": "segmentos",
  "componente": "rincon",
  "musica": {
@@ -51,17 +52,17 @@
    "at": 0.05,
    "pad": 0.05,
    "gap": 0.35,
-   "texto": "¿Esto es Moscú? No. Es San Telmo."
+   "texto": "¿La Iglesia Ortodoxa Rusa está en Moscú? No. Está en San Telmo."
   },
   {
    "k": "b",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "Es la Iglesia Ortodoxa Rusa, y tiene cinco cúpulas de estilo moscovita frente a un parque porteño."
+   "texto": "La Iglesia Ortodoxa Rusa tiene cinco cúpulas de estilo moscovita, frente a un parque porteño."
   },
   {
    "k": "c",
-   "gap": 1.0,
+   "gap": 1,
    "minBeats": 8,
    "texto": "La vas a encontrar en la manzana que forman Garay, Balcarce, Brasil y Defensa."
   },
@@ -96,12 +97,13 @@
   "albus": "lupa",
   "gancho": {
    "pregunta": [
-    "¿ESTO ES",
-    "MOSCÚ?"
+    "¿LA IGLESIA",
+    "ORTODOXA RUSA",
+    "ESTÁ EN MOSCÚ?"
    ],
    "tNo": "@a:No",
    "tLugar": "@a:San",
-   "lugar": "ES SAN TELMO",
+   "lugar": "ESTÁ EN SAN TELMO",
    "planos": [
     {
      "src": "@foto:i1",
@@ -334,12 +336,12 @@
    "segmentos": [
     {
      "k": "a",
-     "texto": "¿Esto es Moscú? No. Es San Telmo."
+     "texto": "¿La Iglesia Ortodoxa Rusa está en Moscú? No. Está en San Telmo."
     },
     {
      "k": "b",
      "minBeats": 5,
-     "texto": "Es la Iglesia Ortodoxa Rusa, y tiene cinco cúpulas de estilo moscovita frente a un parque porteño."
+     "texto": "La Iglesia Ortodoxa Rusa tiene cinco cúpulas de estilo moscovita, frente a un parque porteño."
     },
     {
      "k": "c",
@@ -373,11 +375,11 @@
    "segmentos": [
     {
      "k": "a",
-     "texto": "¿Esto es Moscú? No. Es San Telmo."
+     "texto": "¿La Iglesia Ortodoxa Rusa está en Moscú? No. Está en San Telmo."
     },
     {
      "k": "b",
-     "texto": "Es la Iglesia Ortodoxa Rusa, y tiene cinco cúpulas de estilo moscovita frente a un parque porteño."
+     "texto": "La Iglesia Ortodoxa Rusa tiene cinco cúpulas de estilo moscovita, frente a un parque porteño."
     },
     {
      "k": "c",

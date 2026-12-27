@@ -1,6 +1,7 @@
 {
  "stem": "2026-12-29-8",
  "molde": "barrio-que-no",
+ "nombre": "Casa de los Lirios",
  "tipo": "segmentos",
  "componente": "rincon",
  "musica": {
@@ -49,17 +50,17 @@
    "at": 0.05,
    "pad": 0.05,
    "gap": 0.35,
-   "texto": "¿Esto es Barcelona? No. Es Balvanera."
+   "texto": "¿La Casa de los Lirios está en Barcelona? No. Está en Balvanera."
   },
   {
    "k": "b",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "Es la Casa de los Lirios, y su fachada ondulada parece de Gaudí."
+   "texto": "La Casa de los Lirios tiene una fachada ondulada que parece de Gaudí."
   },
   {
    "k": "c",
-   "gap": 1.0,
+   "gap": 1,
    "minBeats": 8,
    "texto": "La vas a encontrar en la manzana que forman Mitre, Ayacucho, Rivadavia y Junín."
   },
@@ -94,12 +95,13 @@
   "albus": "lupa",
   "gancho": {
    "pregunta": [
-    "¿ESTO ES",
-    "BARCELONA?"
+    "¿LA CASA DE",
+    "LOS LIRIOS ESTÁ",
+    "EN BARCELONA?"
    ],
    "tNo": "@a:No",
    "tLugar": "@a:Balvanera",
-   "lugar": "ES BALVANERA",
+   "lugar": "ESTÁ EN BALVANERA",
    "planos": [
     {
      "src": "@foto:i1",
@@ -332,12 +334,12 @@
    "segmentos": [
     {
      "k": "a",
-     "texto": "¿Esto es Barcelona? No. Es Balvanera."
+     "texto": "¿La Casa de los Lirios está en Barcelona? No. Está en Balvanera."
     },
     {
      "k": "b",
      "minBeats": 5,
-     "texto": "Es la Casa de los Lirios, y su fachada ondulada parece de Gaudí."
+     "texto": "La Casa de los Lirios tiene una fachada ondulada que parece de Gaudí."
     },
     {
      "k": "c",
@@ -371,11 +373,11 @@
    "segmentos": [
     {
      "k": "a",
-     "texto": "¿Esto es Barcelona? No. Es Balvanera."
+     "texto": "¿La Casa de los Lirios está en Barcelona? No. Está en Balvanera."
     },
     {
      "k": "b",
-     "texto": "Es la Casa de los Lirios, y su fachada ondulada parece de Gaudí."
+     "texto": "La Casa de los Lirios tiene una fachada ondulada que parece de Gaudí."
     },
     {
      "k": "c",

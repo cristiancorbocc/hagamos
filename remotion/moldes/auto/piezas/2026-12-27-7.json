@@ -1,6 +1,7 @@
 {
  "stem": "2026-12-27-7",
  "molde": "barrio-que-no",
+ "nombre": "Biblioteca Miguel Cané",
  "tipo": "segmentos",
  "componente": "rincon",
  "musica": {
@@ -51,17 +52,17 @@
    "at": 0.05,
    "pad": 0.05,
    "gap": 0.35,
-   "texto": "¿Borges laburó acá? Sí. En la Biblioteca Miguel Cané, en Boedo."
+   "texto": "¿Borges laburó en la Biblioteca Miguel Cané? Sí. Y queda en Boedo."
   },
   {
    "k": "b",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "Es la Biblioteca Miguel Cané, en Carlos Calvo 4319: la primera biblioteca municipal de la Ciudad."
+   "texto": "La Biblioteca Miguel Cané está en Carlos Calvo 4319, y es la primera biblioteca municipal de la Ciudad."
   },
   {
    "k": "c",
-   "gap": 1.0,
+   "gap": 1,
    "minBeats": 8,
    "texto": "La vas a encontrar en la manzana que forman Estados Unidos, Muñiz, Carlos Calvo y Avenida La Plata."
   },
@@ -97,11 +98,13 @@
   "gancho": {
    "pregunta": [
     "¿BORGES",
-    "LABURÓ ACÁ?"
+    "LABURÓ EN LA",
+    "BIBLIOTECA",
+    "MIGUEL CANÉ?"
    ],
    "tNo": "@a:Sí",
    "tLugar": "@a:Boedo",
-   "lugar": "ES BOEDO",
+   "lugar": "QUEDA EN BOEDO",
    "planos": [
     {
      "src": "@foto:i1",
@@ -334,12 +337,12 @@
    "segmentos": [
     {
      "k": "a",
-     "texto": "¿Borges laburó acá? Sí. En la Biblioteca Miguel Cané, en Boedo."
+     "texto": "¿Borges laburó en la Biblioteca Miguel Cané? Sí. Y queda en Boedo."
     },
     {
      "k": "b",
      "minBeats": 5,
-     "texto": "Es la Biblioteca Miguel Cané, en Carlos Calvo 4319: la primera biblioteca municipal de la Ciudad."
+     "texto": "La Biblioteca Miguel Cané está en Carlos Calvo 4319, y es la primera biblioteca municipal de la Ciudad."
     },
     {
      "k": "c",
@@ -373,11 +376,11 @@
    "segmentos": [
     {
      "k": "a",
-     "texto": "¿Borges laburó acá? Sí. En la Biblioteca Miguel Cané, en Boedo."
+     "texto": "¿Borges laburó en la Biblioteca Miguel Cané? Sí. Y queda en Boedo."
     },
     {
      "k": "b",
-     "texto": "Es la Biblioteca Miguel Cané, en Carlos Calvo 4319: la primera biblioteca municipal de la Ciudad."
+     "texto": "La Biblioteca Miguel Cané está en Carlos Calvo 4319, y es la primera biblioteca municipal de la Ciudad."
     },
     {
      "k": "c",

@@ -42,6 +42,13 @@ describe('YouTube sin duplicados (RED-01)', () => {
     expect(r.registro.recuperado).toMatch(/ya estaba en el canal \(por huella\)/);
   });
 
+  it('un video dado de baja por el dueño no cuenta: la versión corregida se sube (27/12/2026)', async () => {
+    const subir = vi.fn(async () => ({ id: 'NUEVO' }));
+    const r = await youtubeSinDuplicar({ stem, post: pieza, canal: async () => [enCanal()], subir, bajas: ['XoImPdG7Ysk'] });
+    expect(subir).toHaveBeenCalledOnce();
+    expect(r).toMatchObject({ subio: true, registro: { id: 'NUEVO' } });
+  });
+
   it('un título repetido de otra pieza no se sube y queda como omitido, con el motivo', async () => {
     const subir = vi.fn();
     const r = await youtubeSinDuplicar({ stem, post: pieza, canal: async () => [enCanal({ id: 'IH5IphQsGmI', tags: [] })], subir, ajenos: { IH5IphQsGmI: '2026-12-08' } });

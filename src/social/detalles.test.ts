@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: módulo .mjs sin tipos
-import { frasesSueltas, problemasDeDetalles, problemasDeListas, problemasDeTexto } from '../../scripts/social/detalles.mjs';
+import { frasesSueltas, problemasDeDetalles, problemasDeListas, problemasDeRespuesta, problemasDeTexto, respuestaDelGancho } from '../../scripts/social/detalles.mjs';
 // @ts-expect-error: módulo .mjs sin tipos
 import { conCorte } from '../../remotion/moldes/herramientas/cortes.mjs';
 // @ts-expect-error: módulo .mjs sin tipos
@@ -12,6 +12,16 @@ describe('Detalles antes de publicar (dueño, 22/12/2026)', () => {
     expect(problemasDeTexto(['Guardalo y mandáselo.'])).toHaveLength(1);
     expect(problemasDeTexto(['Guardalo, mandáselo y suscribite.'])).toHaveLength(1);
     expect(problemasDeTexto(['Guardalo y mandáselo a quien no te lo va a creer.', 'Mandáselo al que no tiene plan.'])).toEqual([]);
+  });
+  it('la placa contesta lo mismo que la voz (dueño, 27/12/2026)', () => {
+    const rincon = (texto: string, tNo: string) => ({ componente: 'rincon', segmentos: [{ k: 'a', texto }], corte: { gancho: { tNo } } });
+    expect(respuestaDelGancho(rincon('¿Borges laburó en la Biblioteca Miguel Cané? Sí. Y queda en Boedo.', '@a:Sí'))).toBe('SÍ');
+    expect(respuestaDelGancho(rincon('¿La Casa Viacava está en Milán? No. Está en Almagro.', '@a:No'))).toBe('NO');
+    expect(problemasDeRespuesta(rincon('¿Borges laburó en la Biblioteca Miguel Cané? Sí. Y queda en Boedo.', '@a:No'))).toHaveLength(1);
+    expect(problemasDeRespuesta(rincon('¿Esto es Moscú? Es San Telmo.', '@a:No'))).toHaveLength(1);
+    const mito = (veredicto: string) => ({ segmentos: [{ k: 'v1', texto: 'Verdad. Es de 1811.' }], corte: { items: [{ veredicto, tVer: '@v1' }] } });
+    expect(problemasDeRespuesta(mito('VERDAD'))).toEqual([]);
+    expect(problemasDeRespuesta(mito('MITO'))).toHaveLength(1);
   });
   it('una persona va con nombre y apellido', () => {
     expect(problemasDeTexto(['Las regaló un exrector de la UBA.'])).toHaveLength(1);

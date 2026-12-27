@@ -55,6 +55,35 @@ export function problemasDeListas(pieza) {
   return e;
 }
 
+/**
+ * El «Sí» o «No» con que la voz contesta la pregunta del gancho, para el sello de la pantalla. Dueño, 27/12/2026 («decís sí,
+ * y la placa dice no»): el sello era un «NO.» fijo y la Biblioteca Miguel Cané contestaba «Sí».
+ * @param {any} pieza (con su corte ya aplicado) @returns {'SÍ' | 'NO'}
+ */
+export function respuestaDelGancho(pieza) {
+  const texto = String(pieza?.segmentos?.[0]?.texto ?? '');
+  const dicha = texto.match(/\?\s*(sí|no)(?=[\s.,:!])/iu)?.[1].toLowerCase();
+  if (!dicha) throw new Error(`el gancho no contesta «Sí» o «No» después de la pregunta («${texto}»)`);
+  const marca = String(pieza?.corte?.gancho?.tNo ?? '').split(':')[1]?.toLowerCase();
+  if (marca !== dicha) throw new Error(`el sello del gancho entra con «${marca}» y la voz contesta «${dicha}» (corte.gancho.tNo)`);
+  return dicha === 'sí' ? 'SÍ' : 'NO';
+}
+
+/** La placa y la voz contestan lo mismo: el sello del rincón y los veredictos de «¿Mito o verdad?». @param {any} pieza */
+export function problemasDeRespuesta(pieza) {
+  /** @type {string[]} */
+  const e = [];
+  if (pieza.componente === 'rincon') {
+    try { respuestaDelGancho(pieza); } catch (/** @type {any} */ err) { e.push(err.message); }
+  }
+  // «¿De qué barrio es?» reusa el campo por dentro y muestra el barrio, no el veredicto.
+  if (pieza.componente !== 'barrio') for (const x of (pieza.corte?.items ?? []).filter((/** @type {any} */ y) => y?.veredicto)) {
+    const voz = String((pieza.segmentos ?? []).find((/** @type {any} */ s) => `@${s.k}` === x.tVer)?.texto ?? '');
+    if (voz && !voz.toLowerCase().startsWith(x.veredicto.toLowerCase())) e.push(`la placa dice «${x.veredicto}» y la voz «${voz}»`);
+  }
+  return e;
+}
+
 /** Problemas de un guion (lista de textos). @param {string[]} textos */
 export function problemasDeTexto(textos) {
   /** @type {string[]} */
@@ -81,5 +110,5 @@ export function problemasDeDetalles(stem, pieza, conCorte) {
     const s = frasesSueltas((p.segmentos ?? []).filter((/** @type {any} */ x) => !/^(?:cierre|c\d)$/.test(x.k)).map((/** @type {any} */ x) => x.texto ?? ''));
     return s.length > 1 ? [`${n}: palabras sueltas, no un relato: ${s.map((x) => `«${x}»`).join(', ')}. Escribilas como frase entera, enganchada con la anterior`] : [];
   }) : [];
-  return pantalla.concat(relato, problemasDeListas(pieza).map((x) => `pantalla: ${x}`), versiones.flatMap(([n, p]) => problemasDeTexto((p.segmentos ?? []).map((/** @type {any} */ s) => s.texto ?? '')).map((x) => `${n}: ${x}`)));
+  return pantalla.concat(relato, problemasDeListas(pieza).map((x) => `pantalla: ${x}`), versiones.flatMap(([n, p]) => problemasDeRespuesta(p).map((x) => `${n}: ${x}`)), versiones.flatMap(([n, p]) => problemasDeTexto((p.segmentos ?? []).map((/** @type {any} */ s) => s.texto ?? '')).map((x) => `${n}: ${x}`)));
 }

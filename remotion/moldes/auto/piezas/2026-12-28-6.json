@@ -1,6 +1,7 @@
 {
  "stem": "2026-12-28-6",
  "molde": "barrio-que-no",
+ "nombre": "Casa Viacava",
  "tipo": "segmentos",
  "componente": "rincon",
  "musica": {
@@ -40,17 +41,17 @@
    "at": 0.05,
    "pad": 0.05,
    "gap": 0.35,
-   "texto": "¿Esto es Milán? No. Es la Casa Viacava, en Almagro."
+   "texto": "¿La Casa Viacava está en Milán? No. Está en Almagro."
   },
   {
    "k": "b",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "Es la Casa Viacava, en la avenida Rivadavia 3667: una fachada art nouveau en plena avenida."
+   "texto": "La Casa Viacava está en la avenida Rivadavia 3667, y tiene una fachada art nouveau en plena avenida."
   },
   {
    "k": "c",
-   "gap": 1.0,
+   "gap": 1,
    "minBeats": 8,
    "texto": "La vas a encontrar en la manzana que forman Bartolomé Mitre, Bulnes, Avenida Rivadavia y Jerónimo Salguero."
   },
@@ -85,12 +86,13 @@
   "albus": "lupa",
   "gancho": {
    "pregunta": [
-    "¿ESTO",
-    "ES MILÁN?"
+    "¿LA CASA",
+    "VIACAVA ESTÁ",
+    "EN MILÁN?"
    ],
    "tNo": "@a:No",
    "tLugar": "@a:Almagro",
-   "lugar": "ES ALMAGRO",
+   "lugar": "ESTÁ EN ALMAGRO",
    "planos": [
     {
      "src": "@foto:i1",
@@ -323,11 +325,11 @@
    "segmentos": [
     {
      "k": "a",
-     "texto": "¿Esto es Milán? No. Es la Casa Viacava, en Almagro."
+     "texto": "¿La Casa Viacava está en Milán? No. Está en Almagro."
     },
     {
      "k": "b",
-     "texto": "Es la Casa Viacava, en la avenida Rivadavia 3667: una fachada art nouveau en plena avenida.",
+     "texto": "La Casa Viacava está en la avenida Rivadavia 3667, y tiene una fachada art nouveau en plena avenida.",
      "minBeats": 5
     },
     {
@@ -361,11 +363,11 @@
    "segmentos": [
     {
      "k": "a",
-     "texto": "¿Esto es Milán? No. Es la Casa Viacava, en Almagro."
+     "texto": "¿La Casa Viacava está en Milán? No. Está en Almagro."
     },
     {
      "k": "b",
-     "texto": "Es la Casa Viacava, en la avenida Rivadavia 3667: una fachada art nouveau en plena avenida."
+     "texto": "La Casa Viacava está en la avenida Rivadavia 3667, y tiene una fachada art nouveau en plena avenida."
     },
     {
      "k": "c",
