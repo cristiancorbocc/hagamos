@@ -8,6 +8,7 @@ const post: Post = {
   description:
     'A three-day Buenos Aires itinerary: the historic center and San Telmo, La Boca and Puerto Madero, Recoleta and Palermo, plus a day trip for a fourth day.',
   published: '2026-12-02',
+  updated: '2026-12-27',
   lang: 'en',
   status: 'published',
   query: '3 days in buenos aires itinerary',

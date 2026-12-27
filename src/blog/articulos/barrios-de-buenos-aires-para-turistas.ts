@@ -6,7 +6,7 @@ const post: Post = {
   description:
     'Qué barrio de Buenos Aires visitar según lo que buscás: historia en el Centro y San Telmo, parques en Palermo, arte en Recoleta, tango en La Boca y escapadas.',
   published: '2026-11-30',
-  updated: '2026-12-02',
+  updated: '2026-12-27',
   status: 'published',
   query: 'barrios de buenos aires para turistas',
   cover: 'caminito',

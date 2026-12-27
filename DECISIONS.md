@@ -3499,3 +3499,8 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
 - Lote de revisión rotativa (10 guías): NO se revisó a fondo en esta ronda; no se cambiaron fechas `updated` sin verificar en la fuente. Queda para la próxima corrida.
 - Lugares nuevos, fotos, guías nuevas y propuestas del motor de crecimiento: no hechos hoy. Podio de piletas ya hecho el 24/12.
 - 👤 Para el dueño: no hay propuestas aprobadas pendientes; elegir propuesta (Aprobado el #47 o #48).
+
+## Mejora diaria (27/12/2026) — sesión acotada
+- Revisión rotativa: lote de 10 guías. Corregido en `free-things-to-do-in-buenos-aires` y `buenos-aires-nightlife-guide`: tranvía histórico de Caballito 16 a 19 h (antes 17 a 20; fuente turismo.buenosaires.gob.ar) y telescopios del Planetario "al anochecer" (sin hora fija confirmada). Sumé `updated` solo a las guías que cumplen el piso best-in-class; las que no llegan a 600 palabras (planes con amigos, navidad, chicos, verano, gratis) quedaron sin fecha nueva y vuelven al lote para reescribirse.
+- No se hicieron hoy: lugares nuevos (10 a 15), fotos, artículos nuevos ni propuestas del motor de crecimiento (sesión corta; sin verificación de fuentes a esa escala).
+- 👤 Para el dueño: sin propuestas nuevas hoy; no hay nada para elegir.

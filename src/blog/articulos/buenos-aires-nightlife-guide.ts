@@ -8,6 +8,7 @@ const post: Post = {
   description:
     'Buenos Aires at night: what time people go out, milongas, jazz clubs, historic bars, world-class cocktails, shows and free night plans, with checked times.',
   published: '2026-12-02',
+  updated: '2026-12-27',
   verified: '2026-12-02',
   lang: 'en',
   alternate: 'que-hacer-en-buenos-aires-de-noche',
@@ -57,7 +58,7 @@ const post: Post = {
         ['Obelisco viewpoint', 'Obelisco, San Nicolás', 'Sunday to Wednesday until 21 h; Thursday to Saturday until 23:45', 'Ticket'],
         ['Fuerza Bruta Aven (aerial show)', 'Sala SinPiso, Palermo', 'Thursday and Friday 21 h, Saturday 20 h, Sunday 19 h', 'Ticket'],
         ['Teatro Ciego: dinner in the dark', 'Teatro Ciego, Palermo', 'Thursday 21:30, Friday 21 h, Saturday 22 h, Sunday 20 h', 'Ticket'],
-        ['Telescope night', 'Planetario Galileo Galilei, Palermo', 'Saturday and Sunday, 20 h (if the sky is clear)', 'Free'],
+        ['Telescope night', 'Planetario Galileo Galilei, Palermo', 'Saturday and Sunday at dusk (if the sky is clear)', 'Free'],
       ],
     },
     {
@@ -119,7 +120,7 @@ const post: Post = {
     {
       type: 'list',
       items: [
-        'Telescope night at the Planetarium: Saturdays and Sundays at 20 h, if the sky is clear.',
+        'Telescope night at the Planetarium: Saturdays and Sundays at dusk, if the sky is clear.',
         'Milonga de campeones at the Casa de la Cultura: Mondays from 18 to 21 h, free entry.',
         'Walk Puerto Madero after dark, cross the lit Puente de la Mujer and follow the docks.',
         'Wander Plaza Serrano and the streets of Palermo Soho, which fill with people at night.',
