@@ -29,6 +29,16 @@ de la PC `che-hagamos-barrios-48h` (estado de cada capítulo en `HAGAMOS_fuentes
 - **Un dato plantado** al principio que vuelve (el arroyo; el secreto bajo la casa).
 - **Albus**: 4 o 5 apariciones de pocos segundos, reaccionando a la escena. Nunca habla ni tapa el dato.
 - **Voz** de Elena: +3 % en la apertura, +13 % en el resto. **Música** de Pixabay sin Content ID, cortina fija baja. Mezcla a −14 LUFS.
+- **Narración porteña** (dueño, 27/12/2026, desde Recoleta; vale para YouTube, Instagram y TikTok):
+  - **Cada idea, una oración completa:** quién, qué hizo, con qué y para quién. Nada de listas colgadas de dos puntos. Mal: «Compra terrenos en
+    su barrio, y los regala: una escuela, un museo, un jardín de infantes». Bien: «Con la plata de sus cuadros, Quinquela compró terrenos en
+    La Boca, y los donó para que el barrio tuviera una escuela, un museo y un jardín de infantes».
+  - **Cada oración se engancha con la anterior** («con eso», «por eso», «y ahí») y vuelve a nombrar a la persona si cambió el tema.
+  - **La pregunta se siente pregunta:** `voz.py` sube el final y deja 0,95 s antes de la respuesta. En el guion, la pregunta va entera en su oración
+    y la respuesta en otra («¿Esto es una catedral europea? No. Es Almagro.»); si la escena cambia, cambia con la respuesta, no antes.
+  - **Los nombres, como los decimos acá:** «Boca Juniors» se dice «Boca Yúniors». Se escribe normal; la pronunciación va en `PORTENO`, en `voz.py`.
+  - **Antes de grabar:** leer el guion de corrido, como si se lo contaras a un amigo. Si una frase queda en el aire, se reescribe. Con la voz lista,
+    mirar que cada pregunta diga «→ sube» o «→ ya subía».
 - **Fotos** (después de la apertura): Commons, con autor en pantalla y en la descripción, sin repetir de otros largos.
 
 ## Cómo se arma

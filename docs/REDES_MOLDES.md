@@ -48,7 +48,8 @@ Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
 - **Revisión:** antes de mandar, se revisa el video entero con la hoja de cuadros (uno cada 0,5 s).
 
 ### Voz, pantalla y textos
-- **Voz:** Elena (edge-tts es-AR-ElenaNeural) a +12–16 %, rioplatense, frases cortas.
+- **Voz:** Elena (edge-tts es-AR-ElenaNeural) a +12–16 %, rioplatense, frases cortas pero completas. Preguntas que suben, aire antes de
+  la respuesta y nombres a la porteña (dueño, 27/12/2026): reglas en `docs/SERIE_BARRIOS.md`, «Narración porteña»; lo hace `herramientas/voz.py`.
 - **Coherencia:** la pantalla nunca contradice a la voz.
 - **Subtítulos:** siempre prendidos, abajo, dentro de la zona segura (`scripts/social/zonas-seguras.json`).
 - **Sin superposiciones:** el video se piensa como un todo; textos, subtítulos y mapas no se pisan.

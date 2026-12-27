@@ -82,6 +82,11 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
      Calles adoquinadas.» Bien: «El sábado seguí en la Plaza Armenia, en Palermo, entre calles adoquinadas». Mal: «Mito.
      Tardó hasta 1983.» Bien: «Mito. Recién en 1983 lo declararon parque urbano, veintiún años después». `detalles.mjs`
      frena la versión con más de una frase sin verbo. Si no entra en el tope, sacá una parada entera.
+   - **Narración porteña (dueño, 27/12/2026; piezas nuevas):** cada idea es una oración completa (quién, qué hizo, con qué y para quién), nunca una
+     lista colgada de dos puntos: no «Compró terrenos: una escuela, un museo», sí «Compró terrenos y los donó para que el barrio tuviera una escuela
+     y un museo». La pregunta va entera en su oración y la respuesta en otra; `voz.py` sube el final de la pregunta y deja el suspenso solo
+     (contá 0,2 s más por pregunta, y hasta un golpe de música más si la respuesta está en el segmento siguiente). Un nombre que Elena diga mal
+     («Juniors») se escribe normal y se suma a `PORTENO` en `voz.py`.
    - **El relato primero (dueño, 22/12/2026: «No es sólo cortar por cortar u olvidarse las referencias. El relato tiene que mantenerse»):** cada corte se entiende solo, sin haber visto el principal. Conserva el nombre completo del lugar, su barrio, los números con su aclaración («más de», «unos») y el **remate** de cada dato. Se sacan adjetivos, saludos y repeticiones; nunca la referencia ni el porqué. Mal: «En 2016 hallaron restos arqueológicos», «Seis con la colección», «Fue cementerio.». Bien: «Y cerca hallaron, en 2016, restos arqueológicos». Al terminar, leé el corte entero en voz alta: si una frase necesita el principal para entenderse, se reescribe. Si no entra en el tope, sacá una parada entera (y su anuncio: «tres planes» pasa a «dos»), no media frase de cada una.
    - **Cuándo abre:** si un plan abre solo algunos días (findes, feriados) o queda lejos de la estación en una escapada «sin auto», va dicho en los tres guiones (Brandsen, 22/12).
    - **Navidad y Año Nuevo (24, 25 y 31/12, 1/1):** «abre los feriados» no alcanza. Museos, reservas, jardines y parques con reja

@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { frasesSueltas, problemasDeDetalles, problemasDeListas, problemasDeTexto } from '../../scripts/social/detalles.mjs';
 // @ts-expect-error: módulo .mjs sin tipos
 import { conCorte } from '../../remotion/moldes/herramientas/cortes.mjs';
+// @ts-expect-error: módulo .mjs sin tipos
+import { aireDePregunta } from '../../remotion/moldes/herramientas/auto-pieza.mjs';
 
 describe('Detalles antes de publicar (dueño, 22/12/2026)', () => {
   it('«mandáselo» dice a quién', () => {
@@ -55,5 +57,16 @@ describe('Detalles antes de publicar (dueño, 22/12/2026)', () => {
     const py = readFileSync('remotion/moldes/herramientas/voz.py', 'utf8');
     expect(py).toContain('para_la_voz(texto)');
     expect(py).toContain('como_se_escribe(ch["text"])');
+  });
+  it('las preguntas suben al final, dejan aire y «Juniors» se dice a la porteña (dueño, 27/12/2026)', () => {
+    const py = readFileSync('remotion/moldes/herramientas/voz.py', 'utf8');
+    expect(py).toContain('"Juniors": "Yúniors"');
+    expect(py).toContain('interpretar(out + ".mp3", texto, words)');
+    const aire = (n: string) => Number(new RegExp(`^${n} = ([\\d.]+)`, 'm').exec(py)?.[1]);
+    expect(aire('AIRE_PREGUNTA')).toBeGreaterThan(aire('AIRE_RESPUESTA'));
+    expect(aireDePregunta('2026-12-30-4', '¿Esto es una catedral europea?')).toBe(0.7);
+    expect(aireDePregunta('reserva-x', '¿Y el nombre?')).toBe(0.7);
+    expect(aireDePregunta('2026-12-29-4', '¿Y el nombre?')).toBe(0);
+    expect(aireDePregunta('2026-12-30-4', '¿Y el nombre? Mirá el mapa.')).toBe(0);
   });
 });

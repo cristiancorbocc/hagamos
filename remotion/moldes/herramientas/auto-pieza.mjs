@@ -264,20 +264,24 @@ const buscar = (pal, w, desde = 0, n = 1) => {
   return xs[n - 1];
 };
 
+/** Aire mínimo cuando un segmento termina en pregunta y la respuesta está en el siguiente (dueño, 27/12/2026: «dejar un espacio
+ *  muy chiquitito para el suspenso»). Rige para piezas del 30/12 en adelante y reservas; las anteriores quedan como se aprobaron. */
+export const aireDePregunta = (stem, texto) => (/\?["»)]?\s*$/.test(texto ?? '') && (!/^\d{4}/.test(stem ?? '') || stem.slice(0, 10) >= '2026-12-30') ? 0.7 : 0);
+
 /* ---------- Tipo "segmentos" ---------- */
 function armarSegmentos(s, m, fotos) {
   const B = m.beat, arriba = (t) => Math.ceil(t / B - 1e-6) * B, rate = s.rate ?? RATE_PRINCIPAL;
   const partes = {}, segs = [], palabras = [];
   let T = s.segmentos[0].at ?? 0, prev = null;
   for (const seg of s.segmentos) {
-    if (prev) T = arriba(Math.max(prev.fin + (prev.gap ?? 0.35), prev.T + (prev.minBeats ?? 0) * B));
+    if (prev) T = arriba(Math.max(prev.fin + Math.max(prev.gap ?? 0.35, aireDePregunta(s.stem, prev.texto)), prev.T + (prev.minBeats ?? 0) * B));
     const w = voz(seg.texto, join(AUTO, 's-' + seg.k), rate);
     const at = T + (seg.pad ?? (prev ? 0.1 : 0.02));
     segs.push({ src: `auto/s-${seg.k}.mp3`, at });
     const e = w[w.length - 1];
     if (seg.cierre) { const c = cierre(w, at); palabras.push(...c.palabras); partes.marca = c.marca; partes.desde = T; }
     else w.forEach((x) => palabras.push({ ...x, t: x.t + at }));
-    partes[seg.k] = { T, at, fin: at + e.t + e.d, w, gap: seg.gap, minBeats: seg.minBeats };
+    partes[seg.k] = { T, at, fin: at + e.t + e.d, w, gap: seg.gap, minBeats: seg.minBeats, texto: seg.texto };
     prev = partes[seg.k];
   }
   const fin2 = prev.fin + (s.cola ?? 1.3);
@@ -314,7 +318,7 @@ function armarDias(s, m, fotos) {
   const v = [], partes = []; let t = 0.02;
   for (const [i, seg] of s.segmentos.entries()) {
     const w = voz(seg.texto, join(AUTO, 's-' + seg.k), rate);
-    const at = i === 0 ? 0.02 : arriba(t + 0.3);
+    const at = i === 0 ? 0.02 : arriba(t + Math.max(0.3, aireDePregunta(s.stem, s.segmentos[i - 1].texto)));
     w.forEach((x) => v.push({ ...x, t: x.t + at }));
     partes.push({ archivo: join(AUTO, 's-' + seg.k + '.mp3'), at });
     const e = w[w.length - 1]; t = at + e.t + e.d;

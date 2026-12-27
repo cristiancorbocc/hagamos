@@ -1,6 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
 
+## Voz de Elena más porteña (27/12/2026; dueño: «eso es lo que yo mejoraría a partir de ahora»)
+
+- **Lo medido:** en «¿Esto es una catedral europea?» Elena bajaba el tono al final (de 222 a 155 Hz), como si afirmara, y el silencio después de
+  la pregunta era igual al de cualquier punto. Pasaba en más de la mitad de las preguntas de los moldes.
+- **Lo decidido:** `remotion/moldes/herramientas/voz.py` corrige solo la última palabra de la pregunta, sin cambiar de voz ni sumar programas: si ya
+  sube, no la toca. 0,95 s antes de la respuesta y 0,45 s después de un «No.»; el video casi no se alarga. Si algo falla, queda la voz original.
+- **Guion:** oraciones completas, sin listas colgadas de dos puntos. Nombres a la porteña en `PORTENO`. Lo aprobado no se rehace.
+
 ## Evolución: seis funciones para volver (27/12/2026; dueño: «Avanza con todo»)
 
 - **Puntaje, no texto obligatorio** (dueño: «debería ser una puntuación y opcional el comentario»): de 1 a 5 con un toque. La nota se
