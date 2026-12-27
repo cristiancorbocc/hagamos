@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-27T15:30:02.592Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1232067339519639",
@@ -29,6 +29,12 @@
     "huella": "chehagamos-2026-12-27",
     "texto_final": "Tres lugares porteños que casi todos ubican mal: el Gran Rex (San Nicolás), el Parque de Innovación (Núñez) y la Bombonera (La Boca). Mandáselo a quien va a errar en todas. https://www.chehagamos.com/juegos\n\nMúsica: «Scheming Weasel», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #barriosporteños #porteños",
     "link_final": "https://www.chehagamos.com/juegos",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-25-7 (2026-12-25)",
+    "at": "2026-12-27T15:30:25.740Z"
   }
 }
