@@ -1703,7 +1703,7 @@
     },
     "Historia y datos": {
      "n": 21,
-     "seguidores": 2226,
+     "seguidores": 2225,
      "indice": 1
     },
     "Paseos": {
@@ -1713,8 +1713,8 @@
     },
     "Barrios": {
      "n": 3,
-     "seguidores": 744,
-     "indice": 1.67
+     "seguidores": 766,
+     "indice": 1.7
     },
     "Agenda": {
      "n": 6,
@@ -1730,7 +1730,7 @@
     },
     "tarde": {
      "n": 49,
-     "seguidores": 5500,
+     "seguidores": 5521,
      "indice": 1.05
     },
     "mañana": {
@@ -1773,7 +1773,7 @@
     "sin-molde × Gratis": {
      "n": 4,
      "seguidores": 1309,
-     "indice": 2.19
+     "indice": 2.18
     },
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
@@ -2007,7 +2007,7 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 13,
-     "seguidores": 1947,
+     "seguidores": 1946,
      "indice": 1.33
     },
     "sin-sufrir × Paseos": {
@@ -2047,8 +2047,8 @@
     },
     "sin-molde × Barrios": {
      "n": 1,
-     "seguidores": 64,
-     "indice": 0.9
+     "seguidores": 86,
+     "indice": 0.95
     }
    }
   },

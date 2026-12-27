@@ -766,5 +766,17 @@
     "url": "https://www.pinterest.com/pin/222787512814013697/",
     "sandbox": true,
     "at": "2026-12-27T20:30:59.115Z"
+  },
+  {
+    "clave": "/escapadas/villa-paranacito#b",
+    "path": "/escapadas/villa-paranacito",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512814014899",
+    "url": "https://www.pinterest.com/pin/222787512814014899/",
+    "sandbox": true,
+    "at": "2026-12-27T22:27:24.087Z"
   }
 ]

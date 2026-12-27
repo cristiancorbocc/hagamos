@@ -1,20 +1,10 @@
 [
   {
-    "red": "facebook",
-    "id": "1074605515661611",
-    "stem": "2026-12-27-7",
-    "motivo": "Dueño 27/12: la voz decía «Sí» y la placa «NO»; sale la versión corregida"
-  },
-  {
-    "red": "youtube",
-    "id": "6byGoRJRZxU",
-    "stem": "2026-12-27-7",
-    "motivo": "Dueño 27/12: la voz decía «Sí» y la placa «NO»; sale la versión corregida"
-  },
-  {
     "red": "threads",
     "id": "18002128107048298",
     "stem": "2026-12-27-7",
-    "motivo": "Dueño 27/12: la voz decía «Sí» y la placa «NO»; sale la versión corregida"
+    "motivo": "Dueño 27/12: la voz decía «Sí» y la placa «NO»; sale la versión corregida",
+    "intentos": 1,
+    "error": "Application does not have permission for this action"
   }
 ]
