@@ -10,7 +10,10 @@
   suman 5 lugares y al completarlos se consigue el B (15 lugares), por 120 días. Después, una letra más y 30 días más cada vez. Es individual.
 - **Cuenta:** solo para jugar, con Google, desde los 18 años y declarándolo. La guía sigue abierta. Los demás ven solo el nombre de usuario.
 - **Un solo pasaporte por persona, con un logro por barrio** (dueño): el logro es el que lleva letra y vigencia. No se puede llamar «visa»: Visa
-  tiene la palabra registrada en juegos, web y publicidad (INPI, 27/12). Propuesta: «Residencia».
+  tiene la palabra registrada en juegos, web y publicidad (INPI, 27/12). «Residencia» descartado por el dueño
+  (todos residimos acá). Propuesta: «Licencia de calle», con clase A, B, C.
+- **Estilo** (dueño): el logro, caricatura inspirada en la visa estadounidense; los sellos, en los de Airbnb; el pasaporte, en el argentino.
+  Solo inspirados, nada igual: sin escudos ni símbolos oficiales.
 - **Sellos en vez de puntos** (dueño): check-in = sello plateado; con dos fotos o más, dorado. Todos dorados = logro dorado; si no, plateado.
 - **Fotos:** sirven para viralizar (dueño). El uso en guías, redes y comercial va en los términos que se aceptan al entrar con Google, en el primer
   check-in (dueño), a la vista en esa pantalla. Sin rostros reconocibles y revisadas antes de publicarse. Datos y fotos de jugadores, nunca en este repo.
