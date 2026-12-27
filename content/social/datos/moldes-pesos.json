@@ -11,9 +11,9 @@
    "estado": "explorar (rinde menos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.197,
+   "peso": 0.198,
    "n": 8,
-   "indice": 1.51,
+   "indice": 1.52,
    "estado": "explotar"
   },
   "historia-detras": {
@@ -65,7 +65,7 @@
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.148,
+   "peso": 0.147,
    "n": 14,
    "indice": 1.08,
    "estado": "explotar"
@@ -126,7 +126,7 @@
   },
   "Paseos": {
    "n": 15,
-   "seguidores": 17.6,
+   "seguidores": 17.5,
    "indice": 1.21
   },
   "Barrios": {
