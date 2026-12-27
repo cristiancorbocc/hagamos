@@ -83,10 +83,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://entradas.cckonex.org/list/la_bomba_de_tiempo": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://entradasba.buenosaires.gob.ar/evento/b07a12e5-4e35-4a2d-b358-5b5e67690d53": {
   "costo": null,
   "leida": "2026-12-26"
@@ -211,6 +207,10 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/a-skylit-drive-en-uniclub": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/adrian-lacroix-nomad": {
   "costo": null,
   "leida": "2026-12-26"
@@ -230,6 +230,10 @@
  "https://teatrina.com/obras/alan-zimmerman-trio-musica-de-mccoy-tyner": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/alcest-en-uniclub": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/alexis-y-fido": {
   "costo": null,
@@ -259,6 +263,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/animales-artificiales-ii": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/anita-donndorff-quartet": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -278,6 +286,10 @@
  "https://teatrina.com/obras/ardit-borda": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/astor-piazzolla-eterno": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/atr-sabado-16-de-enero": {
   "costo": null,
@@ -303,9 +315,17 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/bajotierra": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/ballet-of-lights-la-bella-durmiente-en-un-espectaculo-deslumbrante": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/ballet-porteno": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/baraka": {
   "costo": "entrada",
@@ -323,9 +343,17 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/bela-di-iorio-desde-lo-intimo": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/bernard-sellam-o-el-mas-grande-referente-del-blues-frances-o-junto-a-federico-verteramo-y-blues-crew": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/bersuit-vergarabat-en-el-teatro-flores": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/biografia-de-jorge-luis-borges": {
   "costo": "entrada",
@@ -531,6 +559,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/carlos-wernicke-bach-en-guitarra": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/casi-presente-agustina-aguilar": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -538,6 +570,14 @@
  "https://teatrina.com/obras/caso-diamante": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/cesar-banana-pueyrredon-inolvidable": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/chachara-y-charlingui": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/chapeaux-en-vivo": {
   "costo": "entrada",
@@ -559,17 +599,41 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/collision-course": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/coltrane-50s": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/compania-antonio-najarro-bolero-y-alento": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/conciertos-mariano-godoy": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/corey-harris-un-viaje-a-las-raices-del-blues": {
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/crashdiet-en-buenos-aires": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/cuando-la-esperanza-no-alcanza": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/cuestion-de-genero": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/damas-bravas": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/dame-tu-mano-2027-shaila-da-skate-asphix": {
   "costo": "entrada",
@@ -586,6 +650,14 @@
  "https://teatrina.com/obras/david-cross-band-larks-tongues-plus": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/de-romanticistas-shaolins-en-liverpool-club": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/del-inicio-a-la-trascendencia-sinfonias-1-y-9-de-beethoven": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/deny": {
   "costo": "entrada",
@@ -619,6 +691,14 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/ekathe": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/el-amor-esta-en-la-piel": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/el-circuito-espacio-escenico-abierto": {
   "costo": "gorra",
   "leida": "2026-12-26"
@@ -647,6 +727,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/el-loco-y-la-camisa-direccion-de-carlos-aringoli": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/el-mercado-de-todo-amor-julieta-diaz-y-gloria-carra": {
   "costo": null,
   "leida": "2026-12-26"
@@ -671,6 +755,18 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/el-unipersonal-de-laila-roth": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/ella-joe-y-friends-a-swinging-new-year": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/ella-para-mi": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/ellas-por-ellas-ayelen-secches-y-lucy-patane": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -682,6 +778,10 @@
  "https://teatrina.com/obras/encuentro-metalero-solidario-2027": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/esjusto-tablao-flamenco": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/especial-ano-nuevo": {
   "costo": null,
@@ -719,6 +819,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/evergreen-terrace": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/extremos": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -731,6 +835,14 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/feli-colina-presenta-la-otra-mejilla": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/felipe-pigna-y-pedro-saborido-historias-argentinas-parte-2": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/fenix-jazz-band-classics": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -738,6 +850,10 @@
  "https://teatrina.com/obras/fernando-y-uma-kabusacki": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/festival-latente-2027": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/fiesta-back-to-the-80s-vs-90s": {
   "costo": "entrada",
@@ -751,9 +867,25 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/fiesta-reventon-cumbia-salsa-y-boogaloo": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/fiesta-ricotera-xxl-100por-ciento-redondo": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/fila9-secret-show-vol-ii": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/fin-de-ano-en-el-querandi": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/flota-rapsodia-santafesina": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/flotante": {
   "costo": "entrada",
@@ -766,6 +898,10 @@
  "https://teatrina.com/obras/for-all-we-know-the-music-of-donny-hathaway": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/franchi-en-esto-es-cine-amigos": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/freya-skye-stars-aligne-tour": {
   "costo": null,
@@ -790,6 +926,14 @@
  "https://teatrina.com/obras/galneryus-the-cry-echoes-through-the-sky": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/game-over-no-va-mas": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/golda-meir-cuestion-de-estado": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/gonzalo-rodolico-improvisa-con": {
   "costo": null,
@@ -839,6 +983,18 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/hedwig-y-la-pulgada-furiosa": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/hellripper-en-uniclub": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/hirax-en-uniclub": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/homenaje-al-buena-vista-social-club-y-la-musica-cubana-o-habana-tropic-all-star": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -871,9 +1027,21 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/ingue": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/instrucciones-para-ensenarle-a-volar-a-mi-elefante-rosa": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/invasion-88-juntada-y-encuentro": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/isa-cullen-y-tobias-beccar": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/jack-johnson-surfilmusic-tour": {
   "costo": "entrada",
@@ -895,6 +1063,10 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/joe-fernandez-stand-up-astrologico": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/john-garcia-la-voz-de-kyuss": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -911,9 +1083,21 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/jose-y-el-toro": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/josi-dias-y-juan-nevani-samba-em-preludio": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/juan-salinas-sunday-funday": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/judia": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/jugando-a-los-discos-presenta-coolkid-b2b-lukas-y-all-night-long": {
   "costo": "entrada",
@@ -927,6 +1111,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/julieta-otero-no-me-acuerdo-las-cosas": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/jumanji-en-el-mundo-real": {
   "costo": null,
   "leida": "2026-12-26"
@@ -935,9 +1123,17 @@
   "costo": "gratis",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/karol-g-viajando-por-el-mundo-tropitour": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/kat-riggins-o-women-in-blues": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/kristallnacht": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/la-10-de-c4-todos-por-venezuela": {
   "costo": "entrada",
@@ -954,6 +1150,10 @@
  "https://teatrina.com/obras/la-bumm": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/la-cama-rota": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/la-casa-de-al-lado": {
   "costo": "entrada",
@@ -979,6 +1179,10 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/la-musica-de-wayne-shorter": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/la-navidad-de-la-familia-garcia": {
   "costo": null,
   "leida": "2026-12-26"
@@ -990,6 +1194,10 @@
  "https://teatrina.com/obras/la-oreja-de-van-gogh-tantas-cosas-que-contar": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/la-pulga-en-la-oreja": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/la-rosada-verano": {
   "costo": "entrada",
@@ -1003,6 +1211,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/la-verbena-de-la-paloma": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/la-verdad-de-los-mentirosos": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -1015,9 +1227,17 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/lara-castillo-quintet": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/las-gratitudes": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/las-reinas-del-salon": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/laugh-for-me-stand-up-en-palermo": {
   "costo": "entrada",
@@ -1027,9 +1247,21 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/lebanon-hanover-en-buenos-aires": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/leo-garcia-celebra-mar-25-anos": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/leon-moliner-crown-prince-of-the-blues": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/lions-law": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/lo-mejor-de-la-mississippi": {
   "costo": null,
@@ -1043,6 +1275,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/los-39-escalones": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/los-charros": {
   "costo": null,
   "leida": "2026-12-26"
@@ -1054,6 +1290,10 @@
  "https://teatrina.com/obras/los-mostri": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/los-sospechosos-del-piso-10": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/love-the-90s": {
   "costo": "entrada",
@@ -1067,6 +1307,10 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/lucas-en-liverpool": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/lucas-lauriente": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -1074,6 +1318,10 @@
  "https://teatrina.com/obras/lucho-pellegrini-new-orleans-party-trasnoche": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/lucila-f-day-quinteto-the-night-of-blues": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/ludovico-einaudi-solo-piano": {
   "costo": "entrada",
@@ -1103,6 +1351,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/manu-estrach-yendo-asi": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/manu-horazzi-papelera-de-reciclaje-851168": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -1111,9 +1363,17 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/manuel-moretti-demasiadas-pocas-cosas": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/margarita-xirgu-una-actriz-entre-dos-continentes": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/maria-becerra-quimera-tour": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/maria-daniela-y-su-sonido-lasser": {
   "costo": null,
@@ -1123,9 +1383,17 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/martin-dardik-probando-gambetas-con-el-trinche": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/martin-nevin-trio": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/martin-savi-en-el-teatro-astral": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/maza-jacinto-piazzolla-nuevas-musicas": {
   "costo": "entrada",
@@ -1146,6 +1414,14 @@
  "https://teatrina.com/obras/mi-amiga-la-oscuridad": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/mi-despues": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/mi-madre-queria-el-paraiso": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/michelangelo-legend-show-de-tango-y-folclore": {
   "costo": null,
@@ -1175,6 +1451,18 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/morite-beba": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/mortification-en-uniclub": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/muerte-violenta-en-club-v": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/musica-de-charly-parker-o-con-miguel-marengo-jeronimo-carmona-y-jeronimo-quaglia": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -1182,6 +1470,10 @@
  "https://teatrina.com/obras/musica-popular-de-brasil": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/my-hero-academia-in-concert": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/nat-king-cole-greatest-hits": {
   "costo": "entrada",
@@ -1203,9 +1495,25 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/nina-sessions-homenaje-a-nina-simone": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/no-soy-yo-sos-vos": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/noche-del-recuerdo": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/nuestro-romance": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/oconnor-y-darlotodo": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/os-paralamas-do-sucesso-y-nonpalidece": {
   "costo": "entrada",
@@ -1215,9 +1523,17 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/oxitocina-ines-y-los-perros": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/pablo-malaurie-el-hipnotizador-romantico-katya-ninja": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/pablo-novak-canta-a-chico-novarro": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/palabras-encadenadas": {
   "costo": null,
@@ -1227,6 +1543,14 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/para-anormales": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/paramo": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/pavlovsky-x-pavlovsky": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -1235,9 +1559,21 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/pelea-de-gallos-en-uniclub": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/pepi-taveira-swingante": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/percepcion-expandida": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/personalidades-biofarsa-de-un-ilusionista": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/piazzolla-tango-show-buenos-aires": {
   "costo": "entrada",
@@ -1279,9 +1615,17 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/quebraditos-en-liverpool-club": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/queen-del-chaco": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/queer-bernarda": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/querido-evan": {
   "costo": "entrada",
@@ -1298,6 +1642,10 @@
  "https://teatrina.com/obras/reik-tour-2027": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/reset": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/ricardo-montaner-el-ultimo-regreso-una-vuelta-mas-para-que-seas-feliz": {
   "costo": "entrada",
@@ -1319,9 +1667,17 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/rompiendo-espejos-y-el-farolito-en-liverpool-club": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/ruben-goldin-y-adrian-abonizio": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/rumores": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/rush-fifty-something": {
   "costo": "entrada",
@@ -1331,9 +1687,17 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/sade-y-jazz": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/samurai-o-la-musica-de-djavan-o-mastrostefano-rodriguez-ciminelli-fares-rotunno": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/sanluis-aunque-sea-todo-world-tour": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/santiago-garcia-presenta-psicosis": {
   "costo": null,
@@ -1355,13 +1719,25 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/sergio-pangaro-y-los-antillanos": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/serrat-a-la-carta": {
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/sex": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/sexualizarte": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/sidra-caliente": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/simona-la-musica-de-simon-diaz": {
   "costo": "entrada",
@@ -1374,6 +1750,10 @@
  "https://teatrina.com/obras/sinatra-y-jobim": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/social-distortion-en-argentina": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/sofia-viola-y-mel-muniz-en-el-tasso": {
   "costo": "entrada",
@@ -1395,6 +1775,10 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/stand-up-de-parejas-vamos-a-terapia": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/stanley-jordan": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -1406,6 +1790,14 @@
  "https://teatrina.com/obras/suavecita": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/summer-camp-pato-mallet-frsh-y-caniche": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/summer-camp-signo-abril-y-maca-viva-b2b-abuaf": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/sundays-by-groove": {
   "costo": null,
@@ -1451,9 +1843,17 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/thats-so-90s-kiki-ball": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/the-bird-the-music-of-charlie-parker": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/the-blue-hour": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/the-jazz-room-tributo-a-frank-sinatra-y-louis-armstrong": {
   "costo": "entrada",
@@ -1503,9 +1903,21 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/tocados-por-el-talento-folklore": {
+  "costo": null,
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/todo-para-abajo-quilmes-verano-ladron-estafador-y-los-totales": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/tom-jobim-100-anos": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/too-hot-show-en-buenos-aires": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/trastorno": {
   "costo": "entrada",
@@ -1527,6 +1939,18 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/uli-jon-roth-en-buenos-aires": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/ultratango": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/un-mismo-rio": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/un-poyo-rojo": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -1538,6 +1962,10 @@
  "https://teatrina.com/obras/valeria-lynch-valeria-mundial": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/venado-asesino": {
+  "costo": null,
+  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/versus-los-redondos-y-la-renga": {
   "costo": "entrada",
@@ -1551,6 +1979,14 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/wadu-wadu-tributo-oficial-a-virus": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
+ "https://teatrina.com/obras/warlock-corpse": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/waterloo-una-gran-fiesta-sobre-la-estupidez-de-enamorarse": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -1559,6 +1995,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://teatrina.com/obras/wild-nothing-en-buenos-aires": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
+ },
  "https://teatrina.com/obras/zambayonny-salvando-las-distancias": {
   "costo": null,
   "leida": "2026-12-26"
@@ -1566,6 +2006,10 @@
  "https://teatrina.com/obras/zimmerman-montauti-brandan-el-arte-del-trio-en-el-jazz": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://teatrina.com/obras/zingt-klezmorim": {
+  "costo": "entrada",
+  "leida": "2026-12-27"
  },
  "https://teatrociego.org/a-ciegas-gourmet/": {
   "costo": null,
