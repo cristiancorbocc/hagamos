@@ -294,7 +294,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['Entre semana muchos lugares cierran.', 'Confirmá en la fuente los días del tren turístico antes de ir.'],
     coords: [-34.69815, -59.31774],
     fuentes: ['https://www.canal26.com/turismo/2026/05/26/a-horas-de-caba-el-pueblito-bonaerense-perfecto-para-visitar-en-invierno-y-disfrutar-de-las-parrilladas-de-campo/', 'https://www.ambito.com/lifestyle/escapada-el-pueblo-una-hora-caba-donde-hacen-los-mejores-asados-la-region-n5983659'],
-    verified: '2026-12-11',
+    verified: '2026-12-28',
   },
   {
     slug: 'lobos',
@@ -828,7 +828,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['Los almacenes suelen abrir los fines de semana: confirmá cuál está abierto antes de ir.', 'Si vas en enero, confirmá la fecha de la Noche de los Almacenes.'],
     coords: [-35.39644, -59.33121],
     fuentes: ['https://www.canal26.com/turismo/2026/03/14/el-pueblo-bonaerense-que-se-volvio-una-joya-gastronomica-y-sorprende-a-todos-donde-queda-y-que-tiene-de-especial/', 'https://www.lanacion.com.ar/salud/descanso/a-1-hora-de-capital-federal-el-pueblo-que-conserva-antiguos-almacenes-de-campo-y-la-mejor-comida-nid03082026/'],
-    verified: '2026-12-11',
+    verified: '2026-12-28',
   },
   {
     slug: 'azcuenaga',

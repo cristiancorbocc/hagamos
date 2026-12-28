@@ -367,3 +367,14 @@ Re-verificadas (en auto): Magdalena / Parque Costero del Sur (Infobae, 02/10/202
 Posadas sigue la más vieja (11/12): la página oficial de Parques Nacionales dio 404 y no pude confirmar vuelo directo; sin cambios. Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Suipacha, Salto (foto), Pergamino, Del Carril, Vagues.
 
 👤 Para el dueño: bajar las fotos de Salto y Suipacha desde otra red (comando en la bitácora del 26/12) para que entren las dos.
+
+## 2026-12-28
+
+No sumé escapada nueva hoy, ni en auto ni en avión: la API de Commons sigue devolviendo 429 desde la nube (cuarto día), y sin foto real no entra ninguna. Suipacha y Salto siguen con foto de referencia.
+
+Re-verificadas (en auto): Tomás Jofré (Canal 26, 26/05/2026: unos 100 km, cerca de 20 restaurantes de campo, feria en la plaza, mejor de viernes a domingo; confirmado). Roque Pérez (Canal 26, 14/03/2026: unos 130 km por la ruta 205, almacenes de campo históricos, Cine Club Colón, Noche de los Almacenes; confirmado). verified 28/12.
+
+### En avión
+Posadas re-verificada: JetSMART vuela directo Aeroparque–Posadas, siete frecuencias semanales (nota de Promos Aéreas del 14/12/2026, abierta hoy; no la sumé a las fuentes porque el dominio frena la ortografía), y San Ignacio Miní confirmada en Wikipedia (Patrimonio de la Humanidad, 1984). verified 28/12. Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino, Del Carril, Vagues.
+
+👤 Para el dueño: Commons bloquea la nube con 429 hace días; bajar las fotos desde otra red para que entren escapadas nuevas.
