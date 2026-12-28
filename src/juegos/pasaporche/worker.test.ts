@@ -326,14 +326,14 @@ describe('entrada con mail y contraseña', () => {
     expect(await pedir('b@example.com', '2800:810::99')).toBe(429);
     expect(await pedir('b@example.com', '2800:811::99')).toBe(200);
   });
-  it('la limpieza diaria borra lo vencido aunque no entre nadie', async () => {
+  it('una consulta sin cuenta (la del robot guardián) borra lo vencido', async () => {
     const p = persona();
     await p.ir('mail', { mail: MAIL });
     await p.ir('codigo', { codigo: codigo(), clave: CLAVE });
     await p.ir('mail', { mail: MAIL });
     expect(todo()).toContain(MAIL);
     vi.useFakeTimers({ now: Date.now() + 25 * 3_600_000, toFake: ['Date'] });
-    await worker.scheduled(null, env);
+    await persona().ir('yo');
     expect(JSON.parse(todo()).flat()).toEqual([]);
   });
   it('mismo mail con Google garantizado: un solo pasaporte; sin garantía, no se une', async () => {

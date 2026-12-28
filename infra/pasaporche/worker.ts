@@ -287,7 +287,14 @@ async function entrarConClave(env: Env, desde: string, d: Record<string, unknown
   return json({ ok: true }, 200, [sesion]);
 }
 
+let ultimaLimpieza = 0;
+
 async function yo(r: Request, env: Env): Promise<Response> {
+  // Borra lo vencido, como mucho una vez por hora: el plan gratis no deja otro reloj (wrangler.toml).
+  if (Math.abs(segundos() - ultimaLimpieza) >= 3600) {
+    ultimaLimpieza = segundos();
+    await limpiarVencidos(env);
+  }
   const c = await cuentaDe(r, env);
   const hay = { correo: !!env.CORREO, fotos: !!env.FOTOS };
   if (c) return json({ cuenta: { usuario: c.usuario, sellos: await sellosDe(env, c.id) }, alta: false, hay });
@@ -522,9 +529,5 @@ export default {
       console.error('Pasaporche:', e instanceof Error ? e.message : 'error');
       return error('servidor', 500);
     }
-  },
-  /** Una vez por día (wrangler.toml), aunque no entre nadie: borra códigos, altas sin terminar, sesiones y frenos vencidos. */
-  async scheduled(_: unknown, env: Env): Promise<void> {
-    await limpiarVencidos(env);
   },
 };

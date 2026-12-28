@@ -11,6 +11,11 @@ const listar = () => {
   return JSON.parse(salida.slice(salida.indexOf('[')));
 };
 
+const prendida = (v) => /^s[ií]$/i.test((v ?? '').trim());
+const avisar = (que, v) => console.log(`::notice::${que}: ${prendida(v) ? 'prendidas' : (v ?? '').trim() ? 'apagadas' : 'apagadas (la variable falta o está vacía)'}`);
+avisar('Fotos', env.PASAPORCHE_FOTOS);
+avisar('Entradas por mail', env.PASAPORCHE_CORREO);
+
 let config = readFileSync('wrangler.toml', 'utf8');
 const nombres = [...config.matchAll(/^database_name = "([a-z-]+)"$/gm)].map((m) => m[1]);
 let bases = listar();
@@ -25,7 +30,7 @@ for (const nombre of nombres) {
   if (!/^[0-9a-f-]{36}$/.test(id ?? '')) throw new Error(`No encuentro la base ${nombre}`);
   config = config.replace(`PENDIENTE-${nombre}`, id);
 }
-if (env.PASAPORCHE_FOTOS === 'si') {
+if (prendida(env.PASAPORCHE_FOTOS)) {
   const deposito = 'pasaporche-fotos';
   if (!new RegExp(`\\b${deposito}\\b`).test(wrangler('r2', 'bucket', 'list', '--jurisdiction', 'eu'))) {
     wrangler('r2', 'bucket', 'create', deposito, '--jurisdiction', 'eu');
@@ -33,7 +38,7 @@ if (env.PASAPORCHE_FOTOS === 'si') {
   }
   config += `\n[[r2_buckets]]\nbinding = "FOTOS"\nbucket_name = "${deposito}"\njurisdiction = "eu"\n`;
 }
-if (env.PASAPORCHE_CORREO === 'si') {
+if (prendida(env.PASAPORCHE_CORREO)) {
   config += '\n[[send_email]]\nname = "CORREO"\nallowed_sender_addresses = ["pasaporche@chehagamos.com"]\n';
 }
 writeFileSync('wrangler.subida.toml', config);

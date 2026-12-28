@@ -19,7 +19,7 @@ Los dos archivos van a R2 (`pasaporche-fotos`) y en la base queda solo la ficha:
 **Dónde:** bases D1 en la Unión Europea (Cloudflare no ofrece Argentina): `pasaporche-cuentas` y una por barrio
 (`pasaporche-palermo`); R2 también en la Unión Europea. La región no se puede cambiar después de crearlas.
 
-**Limpieza:** una vez por día se borra lo vencido (códigos, altas sin terminar, sesiones, frenos). Una vez que haya fotos, no apagar
+**Limpieza:** lo vencido (códigos, altas sin terminar, sesiones, frenos) se borra con las consultas a `yo`, como mucho una vez por hora; el robot guardián consulta todos los días, aunque no entre nadie. Sin cron: el plan gratis permite 5 por cuenta y los usa el reloj de redes (28/12/2026). Una vez que haya fotos, no apagar
 `PASAPORCHE_FOTOS`: sin ese acceso, quien tenga fotos no puede borrar su cuenta. Nada se sube si fallan las pruebas del servidor.
 
 **Topes:** 10 cuentas en la prueba cerrada (después, 500: `TOPE_CUENTAS`), 60 check-ins por persona y por día, 5 códigos por mail y por día; el resto, en `topes.ts`. **Costo:** Google, sellos y 10 GB de fotos entran en el plan gratis. Mail y contraseña necesitan el plan de US$5 por mes: el gratis no manda mails a cualquiera y corta la cuenta de la contraseña a los 10 ms.
