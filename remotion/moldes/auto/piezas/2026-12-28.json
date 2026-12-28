@@ -34,7 +34,7 @@
    "Martes",
    "Miércoles"
   ],
-  "tres": "Las",
+  "tres": "Los",
   "gratis": "gratis",
   "guarda": "Guardalo"
  },
@@ -264,7 +264,7 @@
   },
   {
    "k": "tres",
-   "texto": "Las tres son gratis."
+   "texto": "Los tres son gratis."
   },
   {
    "k": "guarda",
@@ -293,7 +293,7 @@
     },
     {
      "k": "tres",
-     "texto": "Las tres son gratis."
+     "texto": "Los tres son gratis."
     },
     {
      "k": "guarda",
@@ -322,7 +322,7 @@
     },
     {
      "k": "tres",
-     "texto": "Las tres son gratis."
+     "texto": "Los tres son gratis."
     },
     {
      "k": "guarda",

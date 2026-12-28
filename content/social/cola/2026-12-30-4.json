@@ -3,7 +3,7 @@
   "publishAt": "22:00",
   "pillar": "Historia y datos",
   "molde": "ciudad-numeros",
-  "estilo": "naranja",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "Teatro Liceo, en San Nicolás, en números: más de 150 años #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "link": "https://www.chehagamos.com/lugares/teatro-liceo",
   "piezaDelDueno": {
@@ -68,5 +68,12 @@
   "revision": {
     "por": "robot",
     "fecha": "2026-12-28"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 6,
+    "total": 7,
+    "rol": "sigue"
   }
 }

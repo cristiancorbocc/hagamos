@@ -38,6 +38,13 @@ const Zigzag: React.FC<{ arriba?: boolean }> = ({ arriba }) => (
   </svg>
 );
 
+/** Tamaño del título para que nunca toque el borde (28/12/2026: «ESTA SEMANA» quedaba pegado a la derecha). La M y la W son
+ *  más anchas; la I y el espacio, más angostos. 930 px es el ancho útil entre márgenes. */
+export const tamTitulo = (l: string) => {
+  const ancho = [...l].reduce((n, ch) => n + (/[MW]/i.test(ch) ? 1.35 : ch === 'I' ? 0.5 : ch === ' ' ? 0.35 : 1), 0);
+  return Math.min(150, Math.round(930 / (0.7 * ancho)));
+};
+
 /** Ticket que se imprime línea por línea mientras habla el gancho. */
 const Ticket: React.FC<{ c: CorteG }> = ({ c }) => {
   const f = useCurrentFrame();
@@ -74,7 +81,7 @@ const Ticket: React.FC<{ c: CorteG }> = ({ c }) => {
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(18,18,18,0.7) 0%, rgba(18,18,18,0.45) 22%, rgba(18,18,18,0) 40%)' }} />
       <div style={{ position: 'absolute', top: 150, left: 70, right: 70 }}>
         {g.lineas.map((l, i) => (
-          <div key={i}><Letras texto={l} desde={-60} size={Math.min(150, Math.round(1480 / l.length))} color={i === g.lineas.length - 1 ? SOL : '#fff'} /></div>
+          <div key={i}><Letras texto={l} desde={-60} size={tamTitulo(l)} color={i === g.lineas.length - 1 ? SOL : '#fff'} /></div>
         ))}
       </div>
       <div style={{ position: 'absolute', left: 40, bottom: c.zonaAbajo + 8, fontFamily: F, fontWeight: 700, fontSize: 17, color: '#fff', opacity: 0.6 }}>{pl.credito}</div>

@@ -3,7 +3,7 @@
   "publishAt": "18:30",
   "pillar": "Paseos",
   "molde": "sin-sufrir",
-  "estilo": "papel",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "Parque Carlos Thays, Recoleta: Italpark, esculturas y torre #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-papel"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "link": "https://www.chehagamos.com/lugares/parque-carlos-thays",
   "piezaDelDueno": {
@@ -56,7 +56,7 @@
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
     "posicion": 4,
-    "total": 6,
+    "total": 7,
     "rol": "sigue"
   },
   "contexto": {
