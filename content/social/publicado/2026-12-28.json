@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-28T15:30:04.327Z",
-    "estado": "PROCESSING_DOWNLOAD"
+    "estado": "PUBLISH_COMPLETE"
   },
   "facebook": {
     "id": "1683601626790907",
@@ -32,5 +32,10 @@
     "corte": "youtube",
     "portada": true,
     "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "tarde: llegó más de 60 min después de su hora (12:30); lo retoma el reintento",
+    "recuperable": true,
+    "at": "2026-12-28T18:30:17.199Z"
   }
 }
