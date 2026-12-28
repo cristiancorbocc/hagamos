@@ -733,6 +733,25 @@
     "fetchedAt": "2026-12-03"
   },
   {
+    "id": "teatrina-cydeet",
+    "title": "Tributo a Luis Miguel: funk, soul y boleros",
+    "description": "",
+    "category": "Música",
+    "venue": "Jazz Voyeur Club",
+    "address": "Posadas 1557",
+    "barrio": "Recoleta",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "schedule": "Próxima función: dom 27/12. Más fechas y horarios en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/tributo-a-luis-miguel-funk-soul-y-boleros",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
+    "fetchedAt": "2026-12-26"
+  },
+  {
     "lat": null,
     "lng": null,
     "free": null,
@@ -833,25 +852,5 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
     "fetchedAt": "2026-12-15",
     "ticketUrl": "https://www.allaccess.com.ar/event/la-franela"
-  },
-  {
-    "id": "allaccess-1ph532a",
-    "title": "CATUPECU MACHU DESPIDE EL AÑO",
-    "description": "",
-    "category": "Música",
-    "venue": "Teatro Vorterix",
-    "address": "Av. Federico Lacroze 3455",
-    "barrio": "",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "schedule": "jue 17/12, 21:00 h. Entradas en AllAccess.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio",
-    "sourceName": "AllAccess",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-15",
-    "ticketUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio"
   }
 ]

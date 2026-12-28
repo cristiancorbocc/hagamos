@@ -319,8 +319,16 @@
     "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/3012-la-ultima-yerra-del-ano-6035": {
+    "leida": "2026-12-28",
+    "resultado": "sin fecha de inicio"
+  },
   "https://events.flashpass.com.ar/eventos/31-dic-ano-nuevo-9252": {
     "leida": "2026-12-23",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/3112-ano-nuevo-x-house-472": {
+    "leida": "2026-12-28",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/3112-newyear-house-1658": {
@@ -611,6 +619,10 @@
     "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/elites-nye-3611": {
+    "leida": "2026-12-28",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/escandalito-501-1730": {
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
@@ -895,9 +907,13 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/new-year-2027-7478": {
+    "leida": "2026-12-28",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/new-year-27-moscu-creta-buenos-aires-jueves-31-diciembre-1701": {
-    "leida": "2026-12-21",
-    "resultado": "ok"
+    "leida": "2026-12-28",
+    "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/new-year-new-mood-i-010127-4550": {
     "leida": "2026-12-23",
@@ -1038,6 +1054,10 @@
   "https://events.flashpass.com.ar/eventos/rubia-after-beach-8068": {
     "leida": "2026-12-24",
     "resultado": "fuera de CABA (Pinamar)"
+  },
+  "https://events.flashpass.com.ar/eventos/sab-0201-apertura-la-yerra-2027-3439": {
+    "leida": "2026-12-28",
+    "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/sabado-0201-bqe-beach-2027-3588": {
     "leida": "2026-12-22",
@@ -1304,8 +1324,8 @@
     "resultado": "ok"
   },
   "https://events.flashpass.com.ar/eventos/the-factory-techno-external-new-year-9276": {
-    "leida": "2026-12-21",
-    "resultado": "ok"
+    "leida": "2026-12-28",
+    "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/the-last-dance-7576": {
     "leida": "2026-12-23",
@@ -1476,7 +1496,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/ellas-para-siempre-en-cafe-berlin": {
-    "leida": "2026-12-21",
+    "leida": "2026-12-28",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/ensamble-de-rock-blues-en-ccnu": {
@@ -1548,7 +1568,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/joe-fernandez-en-cafe-berlin-2027-01-30-20-30-00-0300": {
-    "leida": "2026-12-21",
+    "leida": "2026-12-28",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/johnny-tedesco-en-cafe-berlin-18-12-26": {
@@ -1652,7 +1672,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/mike-stern-band-en-cafe-berlin-2027-03-13-20-30-00-0300": {
-    "leida": "2026-12-21",
+    "leida": "2026-12-28",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/mir-nicolas-en-club-re-quilmes": {

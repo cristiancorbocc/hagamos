@@ -23,10 +23,6 @@
   "costo": null,
   "leida": "2026-12-26"
  },
- "https://centroanafrank.com.ar/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/": {
   "costo": null,
   "leida": "2026-12-26"
@@ -83,14 +79,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://entradasba.buenosaires.gob.ar/evento/b07a12e5-4e35-4a2d-b358-5b5e67690d53": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://entradasba.buenosaires.gob.ar/visitas/132": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://laventanaweb.com/es": {
   "costo": null,
   "leida": "2026-12-26"
@@ -120,14 +108,6 @@
   "leida": "2026-12-26"
  },
  "https://malba.org.ar/evento/belkis-ayon-mito-y-desobediencia/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://museomoderno.org/exposiciones/bosques-umbral/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://museomoderno.org/exposiciones/luis-camnitzer-todo-por-aprender/": {
   "costo": null,
   "leida": "2026-12-26"
  },
@@ -196,10 +176,6 @@
   "leida": "2026-12-26"
  },
  "https://sansilvestrebuenosaires.com/2026/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://sturlaviajes.tur.ar/es/exp/PostalesdeBuenosAires": {
   "costo": null,
   "leida": "2026-12-26"
  },
@@ -355,10 +331,6 @@
   "costo": "entrada",
   "leida": "2026-12-27"
  },
- "https://teatrina.com/obras/biografia-de-jorge-luis-borges": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/biohazard": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -388,10 +360,6 @@
   "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/bonilla-dice-cosas": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/brazil-o-un-viaje-musical-por-brasil-o-ba-jazz-experience-presenta-a-ivan-buraschi-4tet": {
   "costo": "entrada",
   "leida": "2026-12-26"
  },
@@ -452,10 +420,6 @@
   "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/candlelight-las-cuatro-estaciones-de-vivaldi": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/candlelight-las-cuatro-estaciones-de-vivaldi-749748": {
   "costo": "entrada",
   "leida": "2026-12-26"
  },
@@ -558,10 +522,6 @@
  "https://teatrina.com/obras/carlos-michelini-quartet-plays-michael-brecker": {
   "costo": "entrada",
   "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/carlos-wernicke-bach-en-guitarra": {
-  "costo": null,
-  "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/casi-presente-agustina-aguilar": {
   "costo": "entrada",
@@ -683,10 +643,6 @@
   "costo": null,
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/duna-parte-tres": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/edgar-allan-poe-speakeasy-buenos-aires": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -766,14 +722,6 @@
  "https://teatrina.com/obras/ella-para-mi": {
   "costo": null,
   "leida": "2026-12-27"
- },
- "https://teatrina.com/obras/ellas-por-ellas-ayelen-secches-y-lucy-patane": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/emilio-del-guercio-despide-el-ano-en-trio-acustico": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/encuentro-metalero-solidario-2027": {
   "costo": "entrada",
@@ -907,10 +855,6 @@
   "costo": null,
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/fuera-de-servicio": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/funky-torinos": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -973,10 +917,6 @@
  },
  "https://teatrina.com/obras/hard-bop-6tet": {
   "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/heavy-noise-festival-2026-solidario": {
-  "costo": null,
   "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/hechizo-bienvenidos-a-hexe": {
@@ -1219,10 +1159,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/ladies-night-noche-de-musica-retro": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/lago-porteno": {
   "costo": null,
   "leida": "2026-12-26"
@@ -1301,10 +1237,6 @@
  },
  "https://teatrina.com/obras/lp-all-is-not-lost-2027": {
   "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/ls83": {
-  "costo": null,
   "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/lucas-en-liverpool": {
@@ -1603,14 +1535,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/power-up-orchestra-anime-y-videojuegos": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/print-en-vivo-invitados-especiales-mj-y-gonzalove": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/pundonor": {
   "costo": null,
   "leida": "2026-12-26"
@@ -1723,17 +1647,9 @@
   "costo": "entrada",
   "leida": "2026-12-27"
  },
- "https://teatrina.com/obras/serrat-a-la-carta": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/sex": {
   "costo": null,
   "leida": "2026-12-27"
- },
- "https://teatrina.com/obras/sexualizarte": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/sidra-caliente": {
   "costo": null,
@@ -1783,10 +1699,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/stevie-wonders-songs-in-the-key-of-life-50-anos": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/suavecita": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -1798,10 +1710,6 @@
  "https://teatrina.com/obras/summer-camp-signo-abril-y-maca-viva-b2b-abuaf": {
   "costo": "entrada",
   "leida": "2026-12-27"
- },
- "https://teatrina.com/obras/sundays-by-groove": {
-  "costo": null,
-  "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/sur-polara-en-biri-biri": {
   "costo": "entrada",
@@ -1923,15 +1831,7 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/tributo-a-luis-miguel-funk-soul-y-boleros": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/tributo-a-viejas-locas-e-intoxicados-bd79ac": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/trio-sin-tiempo-new-york-sessions-vol-2": {
   "costo": "entrada",
   "leida": "2026-12-26"
  },
@@ -1953,10 +1853,6 @@
  },
  "https://teatrina.com/obras/un-poyo-rojo": {
   "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/valentina-brishantina-pablo-y-las-letras": {
-  "costo": null,
   "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/valeria-lynch-valeria-mundial": {
@@ -2011,10 +1907,6 @@
   "costo": "entrada",
   "leida": "2026-12-27"
  },
- "https://teatrociego.org/a-ciegas-gourmet/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://teatrocolon.org.ar/produccion/el-cascanueces-2/": {
   "costo": null,
   "leida": "2026-12-26"
@@ -2062,6 +1954,10 @@
  "https://ticketera.bebopclub.com.ar/evento/13c9a4a1-067c-470e-a03c-96ad564d3f24": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://ticketera.bebopclub.com.ar/evento/1bf7d57f-8b45-47d5-b370-cb0440fbac4e": {
+  "costo": "entrada",
+  "leida": "2026-12-28"
  },
  "https://ticketera.bebopclub.com.ar/evento/23d09f2c-f254-4c4e-b12a-6e3588807aac": {
   "costo": "entrada",
@@ -2163,18 +2059,6 @@
   "costo": null,
   "leida": "2026-12-26"
  },
- "https://turismo.buenosaires.gob.ar/es/article/candlelight?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://turismo.buenosaires.gob.ar/es/article/descubr%C3%AD-buenos-aires-desde-el-bus-tur%C3%ADstico?dsd=QHS?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://turismo.buenosaires.gob.ar/es/article/mafalda-inmersiva?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad": {
   "costo": null,
   "leida": "2026-12-26"
@@ -2211,18 +2095,6 @@
   "costo": null,
   "leida": "2026-12-26"
  },
- "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/miju-museo-de-la-imaginaci%C3%B3n-y-el-juego?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-participativo-de-ciencias?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-colon?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://venti.live/evento/a-o-nuevo-con-ustedes": {
   "costo": null,
   "leida": "2026-12-26"
@@ -2253,10 +2125,6 @@
  },
  "https://venti.live/evento/big-youth-jm-25-aniversario-de-afro-studios-en-humboldt-niceto-club-18-a-os": {
   "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://venti.live/evento/black-cream-original-domingo-27-12": {
-  "costo": null,
   "leida": "2026-12-26"
  },
  "https://venti.live/evento/black-cream-original-jueves-31-12": {
@@ -2447,18 +2315,6 @@
   "costo": null,
   "leida": "2026-12-26"
  },
- "https://www.atrapalo.com.ar/entradas/club-de-humoristas-stand-up-show_e4873784/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://www.atrapalo.com.ar/entradas/explosivo-stand-up_e4895472/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://www.atrapalo.com/entradas/feliz-domingo-una-comedia-para-estirar-el-fin-de-semana-un-poco-mas_e4940573/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://www.bellasartes.gob.ar/exhibiciones/leandro-katz/": {
   "costo": null,
   "leida": "2026-12-26"
@@ -2523,19 +2379,11 @@
   "costo": null,
   "leida": "2026-12-26"
  },
- "https://www.cckonex.org/espectaculo/la-bomba-de-tiempo/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://www.crizia.com.ar/crizia/": {
   "costo": null,
   "leida": "2026-12-26"
  },
  "https://www.crobar.com.ar/club": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://www.entradauno.com/landing/la-caverna---?idEspectaculoCartel=15898&cHashValidacion=c83cead0f91a8818b3ca55901313a8da21f0e71c": {
   "costo": null,
   "leida": "2026-12-26"
  },
@@ -2552,14 +2400,6 @@
   "leida": "2026-12-26"
  },
  "https://www.latrastienda.com": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://www.latrastienda.com/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://www.microteatro.com.ar/": {
   "costo": null,
   "leida": "2026-12-26"
  }
