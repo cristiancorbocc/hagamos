@@ -1,0 +1,73 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    1263,
+    841
+   ],
+   "autor": "Jrivell",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Teatro Liceo - Buenos Aires.JPG"
+  },
+  "n2": {
+   "medida": [
+    1590,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-1049746",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n3": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-4722571",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n4": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5070057",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n5": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-7991321",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n6": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-10729285",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Deadly Roulette",
+  "credito": "Música: «Deadly Roulette», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
