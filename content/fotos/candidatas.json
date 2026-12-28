@@ -1188,5 +1188,27 @@
         "alto": 3684
       }
     ]
+  },
+  {
+    "id": "stylo-cafe",
+    "nombre": "Stylo Café",
+    "candidatas": [
+      {
+        "archivo": "Estacion Devoto.JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:Estacion_Devoto.JPG",
+        "autor": "Autor desconocido",
+        "licencia": "Public domain",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "Volúmenes de Devoto.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Vol%C3%BAmenes_de_Devoto.jpg",
+        "autor": "MilagrosPonce27",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3024,
+        "alto": 4032
+      }
+    ]
   }
 ]
