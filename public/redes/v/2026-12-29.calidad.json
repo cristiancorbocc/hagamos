@@ -1,0 +1,25 @@
+{
+  "guion": "b269f60b95466271",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3204937,
+  "seconds": 35.4,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-27",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-28T14:33:03.120Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "3ed718ef9e252ece8cf10b8bc863391636b6a052da29f46d136f24d9b203f150"
+}

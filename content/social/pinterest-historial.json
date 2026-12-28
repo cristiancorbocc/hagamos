@@ -790,5 +790,17 @@
     "url": "https://www.pinterest.com/pin/222787512814021912/",
     "sandbox": true,
     "at": "2026-12-28T12:04:20.712Z"
+  },
+  {
+    "clave": "/barrios/villa-devoto#a",
+    "path": "/barrios/villa-devoto",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512814023489",
+    "url": "https://www.pinterest.com/pin/222787512814023489/",
+    "sandbox": true,
+    "at": "2026-12-28T14:31:29.433Z"
   }
 ]

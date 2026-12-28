@@ -232,11 +232,15 @@ function Privacy() {
           guardan ni se mandan.
         </li>
         <li>
-          <strong>Cuentas del Pasaporche (prueba cerrada)</strong>: si entrás con Google, guardamos el código que identifica tu
-          cuenta, tu usuario y tus sellos, con día, hora, distancia al lugar y cantidad de fotos. Google también nos muestra tu
-          mail, pero no lo guardamos. Para dar el sello, tu ubicación va a nuestro servidor, se mide y se descarta. Los datos
+          <strong>Cuentas del Pasaporche (prueba cerrada)</strong>: si creás una cuenta, guardamos tu mail, tu usuario y tus sellos,
+          con día, hora, distancia al lugar y cantidad de fotos. Si entrás con Google, guardamos además el código que identifica
+          esa cuenta. Si entrás con mail, la contraseña se guarda cifrada de una forma que ni nosotros podemos leer; el mail se usa
+          solo para mandarte el código de entrada. Cuando el guardado de fotos está activo, las que subís quedan en tu cuenta, sin
+          el punto ni la fecha que el celular esconde en el archivo: Che, hagamos puede usarlas en sus guías, redes y publicidad,
+          sin caras reconocibles, y las podés borrar. Para frenar abusos se guarda por hasta un día una huella de tu conexión, no
+          la dirección. Para dar el sello, tu ubicación va a nuestro servidor, se mide y se descarta. Los datos
           quedan en la Unión Europea, en Cloudflare. Una cookie propia te mantiene adentro hasta 90 días. Podés borrar la
-          cuenta y los sellos desde «Mi cuenta»; las copias de respaldo se borran solas en hasta 30 días.
+          cuenta, los sellos y las fotos desde «Mi cuenta»; las copias de respaldo se borran solas en hasta 30 días.
         </li>
         <li>
           <strong>Si nos mandás fotos</strong> (ver <Link to="/fotosbuenosaires">Mandanos tus fotos</Link>): guardamos tu

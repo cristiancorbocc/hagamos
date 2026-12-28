@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-28",
-  "actualizado": "10:43",
+  "actualizado": "11:41",
   "piezas": {
     "2026-12-28": {
       "instagram": {
@@ -108,6 +108,10 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "00:41"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "11:30"
       }
     },
     "2026-12-27-8": {

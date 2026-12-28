@@ -3,7 +3,7 @@
   "publishAt": "15:30",
   "pillar": "Barrios",
   "molde": "barrio-que-no",
-  "estilo": "papel",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "¿La Casa Viacava está en Milán? No, está en Almagro #Shorts",
@@ -56,7 +56,7 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 3,
+    "posicion": 4,
     "total": 7,
     "rol": "sigue"
   },

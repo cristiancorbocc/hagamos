@@ -1,5 +1,6 @@
 # Worker del Pasaporche: ver worker.ts y README.md. Lo sube .github/workflows/pasaporche-worker.yml, que antes crea las
-# bases si faltan y escribe wrangler.subida.toml con sus números (preparar.mjs).
+# bases si faltan y escribe wrangler.subida.toml con sus números (preparar.mjs). Las fotos (R2) y los mails se suman ahí,
+# solo si el dueño los prendió: ver README.md.
 name = "pasaporche"
 main = "worker.ts"
 compatibility_date = "2026-12-01"

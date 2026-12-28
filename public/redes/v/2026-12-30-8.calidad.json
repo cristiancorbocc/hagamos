@@ -1,0 +1,25 @@
+{
+  "guion": "e8b8de460477e525",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2852455,
+  "seconds": 44.5,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-28",
+    "molde": "mito-o-verdad",
+    "musica": "Música: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-28T14:36:52.035Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "5a99f4f3f803d77e4f7195a30dadc8df0f4d6fabd987dcb15358da1d2becf944"
+}

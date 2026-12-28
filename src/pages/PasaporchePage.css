@@ -204,8 +204,32 @@
   width: 1.25rem;
   height: 1.25rem;
 }
-.pas-alta > label:first-child {
+.pas-alta > label:not(.pas-casilla) {
+  display: block;
+  margin-top: var(--s3);
   font-weight: 700;
+}
+.pas-fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: var(--s3);
+  margin: var(--s4) 0;
+  padding: 0;
+  list-style: none;
+}
+.pas-fotos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.pas-fotos .btn {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: var(--s1);
+  justify-content: center;
 }
 .pas-alta input:not([type='checkbox']) {
   display: block;

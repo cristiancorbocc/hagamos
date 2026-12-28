@@ -1,0 +1,25 @@
+{
+  "guion": "a342a15a4a23b725",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3268455,
+  "seconds": 38.8,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-27",
+    "molde": "de-que-barrio",
+    "musica": "Música: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-28T14:32:52.411Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "5dd07a8ed2576cbdf7990782d9f3e603dc12c87c23ad1432726278e4c07f9b64"
+}

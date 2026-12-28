@@ -2,18 +2,21 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import type { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import worker, { TOPE_CUENTAS, TOPE_INTENTOS, type Env } from '../../../infra/pasaporche/worker';
-import { TERMINOS } from './reglasCuenta';
+import { limpiarJpeg } from '../../../infra/pasaporche/jpeg';
+import { TOPE_CLAVES, TOPE_CUENTAS, TOPE_INTENTOS, TOPE_MAILS } from '../../../infra/pasaporche/topes';
+import * as programa from '../../../infra/pasaporche/worker';
+import type { Env } from '../../../infra/pasaporche/worker';
+import { FOTO_BYTES, FOTOS_POR_LUGAR, TERMINOS } from './reglasCuenta';
 
-// Servidor del Pasaporche contra una base SQLite real (la misma que usa Cloudflare D1), con Google simulado.
+// Servidor del Pasaporche contra una base SQLite real (la misma que usa Cloudflare D1), con Google, el correo y las fotos simulados.
 const { DatabaseSync: Sqlite } = createRequire(import.meta.url)('node:sqlite') as { DatabaseSync: typeof DatabaseSync };
 const abrir = (nombre: string) => {
   const db = new Sqlite(':memory:');
   db.exec(readFileSync(`infra/pasaporche/migraciones/${nombre}/0001_inicio.sql`, 'utf8'));
   const prepare = (sql: string) => {
-    let v: (string | number)[] = [];
+    let v: (string | number | null)[] = [];
     const q = {
-      bind: (...x: (string | number)[]) => ((v = x), q),
+      bind: (...x: (string | number | null)[]) => ((v = x), q),
       first: async () => db.prepare(sql).get(...v) ?? null,
       all: async () => ({ results: db.prepare(sql).all(...v) }),
       run: async () => ({ meta: { changes: Number(db.prepare(sql).run(...v).changes) } }),
@@ -22,6 +25,12 @@ const abrir = (nombre: string) => {
   };
   return { db, prepare };
 };
+
+const worker = programa.default;
+
+it('el archivo principal exporta solo el programa: con otra cosa, Cloudflare no arranca', () => {
+  expect(Object.keys(programa)).toEqual(['default']);
+});
 
 const SITIO = 'https://www.chehagamos.com';
 const API = `${SITIO}/api/pasaporche/`;
@@ -41,7 +50,7 @@ const persona = () => {
           ...(datos === undefined ? {} : { Origin: SITIO, 'Content-Type': 'application/json' }),
           ...cabeceras,
         },
-        body: datos === undefined ? undefined : JSON.stringify(datos),
+        body: datos === undefined ? undefined : datos instanceof Uint8Array ? (datos as BodyInit) : JSON.stringify(datos),
       }),
       env,
     );
@@ -101,11 +110,11 @@ describe('entrada con Google', () => {
   it('la primera vez pide usuario; la segunda entra directo a la misma cuenta', async () => {
     const p = persona();
     expect((await conGoogle(p, '111')).headers.get('Location')).toBe(`${SITIO}/juegos/pasaporche?prueba=1`);
-    expect(await (await p.ir('yo')).json()).toEqual({ cuenta: null, alta: true });
+    expect(await (await p.ir('yo')).json()).toEqual({ cuenta: null, alta: true, hay: { correo: false, fotos: false } });
     await alta(p, 'Cris_1');
     const otroCelular = persona();
     await conGoogle(otroCelular, '111');
-    expect(await (await otroCelular.ir('yo')).json()).toEqual({ cuenta: { usuario: 'cris_1', sellos: {} }, alta: false });
+    expect(await (await otroCelular.ir('yo')).json()).toMatchObject({ cuenta: { usuario: 'cris_1', sellos: {} }, alta: false });
   });
   it('rechaza un pedido que no salió de este navegador y una identidad que no es para nosotros', async () => {
     const p = persona();
@@ -114,10 +123,10 @@ describe('entrada con Google', () => {
     for (const mal of [{ aud: 'otro' }, { iss: 'https://malo.com' }, { nonce: 'viejo' }, { exp: 1 }, { sub: 5 }]) {
       const q = persona();
       expect((await conGoogle(q, '1', mal)).headers.get('Location')).toContain('entrada=no');
-      expect(await (await q.ir('yo')).json()).toEqual({ cuenta: null, alta: false });
+      expect(await (await q.ir('yo')).json()).toMatchObject({ cuenta: null, alta: false });
     }
   });
-  it('no guarda el mail ni los códigos de sesión', async () => {
+  it('un mail que Google no garantiza no se guarda; los códigos de sesión tampoco', async () => {
     const p = await nueva('111', 'cris');
     expect(todo()).not.toContain('privado@example.com');
     expect(todo()).not.toContain(p.cookies.get('__Host-pasaporche')!);
@@ -187,10 +196,10 @@ describe('puerta', () => {
     const vieja = p.cookies.get('__Host-pasaporche')!;
     await p.ir('salir', {});
     p.cookies.set('__Host-pasaporche', vieja);
-    expect(await (await p.ir('yo')).json()).toEqual({ cuenta: null, alta: false });
+    expect(await (await p.ir('yo')).json()).toMatchObject({ cuenta: null, alta: false });
     await conGoogle(p, '111');
     vi.useFakeTimers({ now: Date.now() + 91 * 86_400_000 });
-    expect(await (await p.ir('yo')).json()).toEqual({ cuenta: null, alta: false });
+    expect(await (await p.ir('yo')).json()).toMatchObject({ cuenta: null, alta: false });
   });
   it('borrar la cuenta elimina todo lo de esa persona y nada de otra', async () => {
     const a = await nueva('111', 'cris');
@@ -208,5 +217,203 @@ describe('puerta', () => {
     const r = await p.ir('yo');
     expect(r.status).toBe(500);
     expect(await r.text()).toBe('{"error":"servidor"}');
+  });
+});
+
+const MAIL = 'ana.perez@example.com';
+const CLAVE = 'mate amargo 7';
+describe('entrada con mail y contraseña', () => {
+  let enviados: { to: string; text: string }[];
+  const codigo = () => /es ([0-9]{6})/.exec(enviados.at(-1)!.text)![1]!;
+  const otro = (c: string) => String((Number(c) + 1) % 1_000_000).padStart(6, '0');
+  beforeEach(() => {
+    enviados = [];
+    env.CORREO = { send: async (m) => void enviados.push(m) };
+  });
+  const conMail = async (usuario = 'ana', mail = MAIL) => {
+    const p = persona();
+    expect((await p.ir('mail', { mail })).status).toBe(200);
+    expect((await p.ir('codigo', { codigo: codigo(), clave: CLAVE })).status).toBe(200);
+    expect(await (await p.ir('yo')).json()).toMatchObject({ cuenta: null, alta: true });
+    expect((await alta(p, usuario)).status).toBe(200);
+    return p;
+  };
+  it('sin el servicio de mails, esas puertas no existen', async () => {
+    env.CORREO = undefined;
+    for (const r of ['mail', 'codigo', 'clave']) expect((await persona().ir(r, { mail: MAIL, clave: CLAVE })).status).toBe(401);
+  });
+  it('crea la cuenta con el código y después entra desde otro celular; la contraseña y el código no quedan guardados', async () => {
+    const p = persona();
+    await p.ir('mail', { mail: ' Ana.Perez@Example.com ' });
+    expect(enviados[0]!.to).toBe(MAIL);
+    const c = codigo();
+    expect(todo()).not.toContain(c);
+    await p.ir('codigo', { codigo: c, clave: CLAVE });
+    await alta(p, 'ana');
+    expect(todo()).not.toContain(CLAVE);
+    const q = persona();
+    expect((await q.ir('clave', { mail: MAIL, clave: 'otra cosa 99' })).status).toBe(401);
+    expect((await q.ir('clave', { mail: MAIL, clave: CLAVE })).status).toBe(200);
+    expect(await (await q.ir('yo')).json()).toMatchObject({ cuenta: { usuario: 'ana' } });
+  });
+  it('responde igual si el mail tiene cuenta o no', async () => {
+    await conMail();
+    const r = async (ruta: string, d: object) => {
+      const x = await persona().ir(ruta, d);
+      return [x.status, await x.text()];
+    };
+    expect(await r('mail', { mail: MAIL })).toEqual(await r('mail', { mail: 'nadie@example.com' }));
+    expect(await r('clave', { mail: MAIL, clave: 'mal mal mal 1' })).toEqual(await r('clave', { mail: 'nadie@example.com', clave: 'mal mal mal 1' }));
+  });
+  it('el código: 5 intentos, 15 minutos, una sola vez y solo en el navegador que lo pidió', async () => {
+    const p = persona();
+    await p.ir('mail', { mail: MAIL });
+    const c = codigo();
+    expect((await persona().ir('codigo', { codigo: c, clave: CLAVE })).status).toBe(400);
+    for (let i = 0; i < 5; i++) expect(await (await p.ir('codigo', { codigo: otro(c), clave: CLAVE })).json()).toEqual({ error: 'codigo' });
+    expect(await (await p.ir('codigo', { codigo: c, clave: CLAVE })).json()).toEqual({ error: 'vencido' });
+    await p.ir('mail', { mail: MAIL });
+    const pase = p.cookies.get('__Host-pasaporche-mail')!;
+    expect((await p.ir('codigo', { codigo: codigo(), clave: CLAVE })).status).toBe(200);
+    p.cookies.set('__Host-pasaporche-mail', pase);
+    expect((await p.ir('codigo', { codigo: codigo(), clave: CLAVE })).status).toBe(400);
+    await p.ir('mail', { mail: MAIL });
+    vi.useFakeTimers({ now: Date.now() + 16 * 60_000, toFake: ['Date'] });
+    expect(await (await p.ir('codigo', { codigo: codigo(), clave: CLAVE })).json()).toEqual({ error: 'vencido' });
+  });
+  it('cambiar la contraseña cierra las otras sesiones y conserva la cuenta', async () => {
+    const vieja = await conMail();
+    const p = persona();
+    await p.ir('mail', { mail: MAIL });
+    await p.ir('codigo', { codigo: codigo(), clave: 'nueva frase 88' });
+    expect(await (await p.ir('yo')).json()).toMatchObject({ cuenta: { usuario: 'ana' } });
+    expect(await (await vieja.ir('yo')).json()).toMatchObject({ cuenta: null });
+    expect((await persona().ir('clave', { mail: MAIL, clave: CLAVE })).status).toBe(401);
+  });
+  it('rechaza mails y contraseñas flojas, y frena los abusos', async () => {
+    const p = persona();
+    for (const mail of ['ana', 'a@b', 'a b@example.com', 'ana@example.com\nBcc: x@y.com', 5]) expect((await p.ir('mail', { mail })).status).toBe(400);
+    expect(enviados).toHaveLength(0);
+    for (let i = 0; i < TOPE_MAILS; i++) await p.ir('mail', { mail: MAIL });
+    for (const clave of ['corta', 'aaaaaaaaaaaa', MAIL]) expect(await (await p.ir('codigo', { codigo: codigo(), clave })).json()).toEqual({ error: 'clave-corta' });
+    expect((await p.ir('mail', { mail: MAIL })).status).toBe(429);
+    for (let i = 0; i < TOPE_CLAVES; i++) expect((await persona().ir('clave', { mail: MAIL, clave: 'mal mal mal 1' })).status).toBe(401);
+    expect((await persona().ir('clave', { mail: MAIL, clave: CLAVE })).status).toBe(429);
+    vi.useFakeTimers({ now: Date.now() + 16 * 60_000, toFake: ['Date'] });
+    expect((await persona().ir('clave', { mail: MAIL, clave: CLAVE })).status).toBe(401);
+  });
+  it('mismo mail con Google garantizado: un solo pasaporte; sin garantía, no se une', async () => {
+    const mail = 'ana.perez@gmail.com';
+    await conMail('ana', mail);
+    const p = persona();
+    await conGoogle(p, '777', { email: mail, email_verified: true });
+    expect(await (await p.ir('yo')).json()).toMatchObject({ cuenta: { usuario: 'ana' } });
+    await conMail('beto', 'beto@example.com');
+    const q = persona();
+    await conGoogle(q, '888', { email: 'beto@example.com', email_verified: true });
+    expect(await (await q.ir('yo')).json()).toMatchObject({ cuenta: null, alta: true });
+    const x = persona();
+    await conGoogle(x, '999', { email: mail, email_verified: false });
+    expect(await (await x.ir('yo')).json()).toMatchObject({ cuenta: null, alta: true });
+  });
+  it('quien entró con Google puede sumar una contraseña con el mismo mail', async () => {
+    const mail = 'cris@gmail.com';
+    const g = persona();
+    await conGoogle(g, '111', { email: mail, email_verified: true });
+    await alta(g, 'cris');
+    const p = persona();
+    await p.ir('mail', { mail });
+    await p.ir('codigo', { codigo: codigo(), clave: CLAVE });
+    expect(await (await p.ir('yo')).json()).toMatchObject({ cuenta: { usuario: 'cris' } });
+  });
+  it('si el mail no sale, lo dice; y borrar la cuenta borra el mail', async () => {
+    const p = await conMail();
+    await p.ir('borrar', {});
+    expect(todo()).not.toContain(MAIL);
+    env.CORREO = { send: async () => Promise.reject(Object.assign(new Error('x'), { code: 'E_DAILY_LIMIT_EXCEEDED' })) };
+    expect((await persona().ir('mail', { mail: 'otra@example.com' })).status).toBe(503);
+  });
+});
+
+/** Un JPEG mínimo con un dato escondido (como el punto del GPS) y algo pegado al final. */
+const parte = (marca: number, texto: string) => [0xff, marca, 0, texto.length + 2, ...Buffer.from(texto)];
+const jpeg = (relleno = 200) =>
+  Uint8Array.from([0xff, 0xd8, ...parte(0xe0, 'JFIF'), ...parte(0xe1, 'Exif GPS-34.58'), ...parte(0xfe, 'comentario'), ...parte(0xdb, 'tabla'), ...parte(0xda, 'x'), ...Array<number>(relleno).fill(7), 0xff, 0xd9, ...Buffer.from('pegado')]);
+
+describe('fotos', () => {
+  let guardadas: Map<string, Uint8Array>;
+  beforeEach(() => {
+    guardadas = new Map();
+    env.FOTOS = {
+      put: async (k, v) => void guardadas.set(k, v),
+      get: async (k) => (guardadas.has(k) ? { body: guardadas.get(k) as BodyInit } : null),
+      delete: async (ks) => ks.forEach((k) => guardadas.delete(k)),
+    };
+  });
+  const subir = (p: Persona, foto = jpeg(), cab: Record<string, string> = {}, lugar = 'museo-evita') =>
+    p.ir(`foto?lugar=${lugar}`, foto, { 'Content-Type': 'image/jpeg', 'Content-Length': String(foto.length), ...cab });
+  it('le saca los datos escondidos a la foto y rechaza lo que no es un JPEG', () => {
+    const limpia = Buffer.from(limpiarJpeg(jpeg())!).toString('latin1');
+    expect(limpia).not.toMatch(/Exif|GPS|comentario|pegado/);
+    expect(limpia).toMatch(/JFIF.*tabla/s);
+    expect(limpiarJpeg(new Uint8Array(500))).toBeNull();
+    expect(limpiarJpeg(jpeg().subarray(0, 150))).toBeNull();
+    expect(limpiarJpeg(Uint8Array.from([0xff, 0xd8, 0xff, 0xe1, 0xff, 0xff, ...Array<number>(200).fill(0)]))).toBeNull();
+  });
+  it('guarda la foto aparte y en la base solo la ficha; con 2 queda dorado', async () => {
+    const p = await nueva('111', 'cris');
+    expect((await subir(p)).status).toBe(409);
+    expect(guardadas.size).toBe(0);
+    await p.ir('sello', EVITA);
+    await subir(p);
+    expect(await (await subir(p)).json()).toMatchObject({ sellos: { 'museo-evita': { fotos: 2 } } });
+    expect([...guardadas.keys()][0]).toMatch(/^palermo\/[0-9a-f-]{36}\/[0-9a-f-]{36}[.]jpg$/);
+    await subir(p);
+    expect((await subir(p)).status).toBe(409);
+    expect(guardadas.size).toBe(FOTOS_POR_LUGAR);
+  });
+  it('cada persona ve y borra solo sus fotos', async () => {
+    const a = await nueva('111', 'cris');
+    const b = await nueva('222', 'ana');
+    await a.ir('sello', EVITA);
+    await subir(a);
+    const { fotos } = (await (await a.ir('fotos')).json()) as { fotos: { id: string }[] };
+    const id = fotos[0]!.id;
+    const vista = await a.ir(`foto/${id}`);
+    expect(vista.headers.get('Content-Type')).toBe('image/jpeg');
+    expect((await b.ir(`foto/${id}`)).status).toBe(404);
+    expect((await persona().ir(`foto/${id}`)).status).toBe(401);
+    expect((await a.ir('foto/../x')).status).toBe(404);
+    expect((await b.ir('quitar-foto', { id })).status).toBe(404);
+    expect(guardadas.size).toBe(1);
+    expect(await (await a.ir('quitar-foto', { id })).json()).toMatchObject({ sellos: { 'museo-evita': { fotos: 0 } } });
+    expect(guardadas.size).toBe(0);
+  });
+  it('rechaza fotos pesadas, de otro tipo, de otro sitio o sin cuenta', async () => {
+    const p = await nueva('111', 'cris');
+    await p.ir('sello', EVITA);
+    expect((await subir(p, jpeg(), { 'Content-Length': String(FOTO_BYTES + 1) })).status).toBe(413);
+    expect((await subir(p, jpeg(FOTO_BYTES))).status).toBe(413);
+    expect((await subir(p, jpeg(FOTO_BYTES), { 'Content-Length': '10' })).status).toBe(400);
+    expect((await subir(p, jpeg(), { 'Content-Type': 'image/svg+xml' })).status).toBe(415);
+    expect((await subir(p, jpeg(), { Origin: 'https://malo.com' })).status).toBe(403);
+    expect((await subir(p, jpeg(), {}, 'otro')).status).toBe(400);
+    expect((await subir(persona())).status).toBe(401);
+    expect(guardadas.size).toBe(0);
+  });
+  it('si el archivo no se guarda, la ficha tampoco queda; borrar la cuenta borra sus fotos y no las de otra', async () => {
+    const [a, b] = [await nueva('111', 'cris'), await nueva('222', 'ana')];
+    for (const p of [a, b]) {
+      await p.ir('sello', EVITA);
+      await subir(p);
+    }
+    const { put } = env.FOTOS!;
+    env.FOTOS!.put = async () => Promise.reject(new Error('caído'));
+    expect((await subir(a)).status).toBe(500);
+    expect(palermo.db.prepare('SELECT * FROM fotos').all()).toHaveLength(2);
+    env.FOTOS!.put = put;
+    await a.ir('borrar', {});
+    expect(guardadas.size).toBe(1);
+    expect(palermo.db.prepare('SELECT * FROM fotos').all()).toHaveLength(1);
   });
 });
