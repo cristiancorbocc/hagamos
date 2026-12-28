@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Geoff Peters from Vancouver, BC, Canada",
+   "lic": "CC BY 2.0",
+   "archivo": "Negroni served in Vancouver BC.jpg"
+  },
+  "n2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Will Shenton",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Negroni on the Rocks.jpg"
+  },
+  "c1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Ulises Icardi",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Sede social del Club Atlético Atlanta.jpg"
+  },
+  "c2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Horacio Cambeiro",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Milanesa napolitana hecha en Argentina.jpg"
+  },
+  "s1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-8512617",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "s2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-9002849",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": "electro-swing-reels-124.mp3"
+}
