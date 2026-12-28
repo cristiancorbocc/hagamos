@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-28",
-  "actualizado": "19:19",
+  "actualizado": "19:31",
   "piezas": {
     "2026-12-28": {
       "instagram": {
@@ -187,9 +187,8 @@
     },
     "2026-12-28-5": {
       "threads": {
-        "estado": "omitido",
-        "motivo": "tarde: llegó más de 60 min después de su hora (11:55); lo retoma el reintento",
-        "hora": "15:30"
+        "estado": "publicado",
+        "hora": "19:31"
       },
       "instagram": {
         "estado": "pendiente",

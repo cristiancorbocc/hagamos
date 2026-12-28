@@ -8,17 +8,17 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 |---|---|---|---|
 | Instagram | al día | 2026-12-28 18:30 | 28 piezas de @chehagamos.ba, solo lectura, los lunes; 4 sin reconocer |
 | TikTok | al día | 2026-12-28 21:30 | hace 1 h |
-| YouTube | al día | 2026-12-28 22:19 | hace 0 h |
-| Facebook | al día | 2026-12-28 22:19 | hace 0 h |
-| Threads | al día | 2026-12-28 22:19 | hace 0 h; solo comentarios, la red no baja vistas |
+| YouTube | al día | 2026-12-28 22:32 | hace 0 h |
+| Facebook | al día | 2026-12-28 22:32 | hace 0 h |
+| Threads | al día | 2026-12-28 22:32 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-28 19:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 18:30 | La Basílica del Pilar en números | – | – | – | – | – | – | – |
 | 2026-12-28 15:30 | ¿La Casa Viacava está en Milán? | – | – | – | – | 59 | 1 / 0 / 0 | 1.7 % |
 | 2026-12-28 12:30 | 3 planes gratis esta semana | – | – | – | – | 70 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-28 12:00 |  | – | – | – | – | 125 | 2 / 0 / 0 | 1.6 % |
-| 2026-12-28 11:55 |  | – | – | – | – | – | – | – |
 | 2026-12-28 11:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 08:00 | Parque de los Niños sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-27 22:00 | 3 planes gratis para la semana | – | – | – | – | – | – | – |
