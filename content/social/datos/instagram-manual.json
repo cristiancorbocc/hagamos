@@ -1,12 +1,354 @@
 {
- "cuenta": "@chehagamos.ba",
- "desde": "2026-12-25",
- "fetchedAt": "2026-12-25T19:10:00-03:00",
- "seguidores": [
-  {
-   "at": "2026-12-25T19:10:00-03:00",
-   "n": 11
-  }
- ],
- "piezas": {}
+  "cuenta": "@chehagamos.ba",
+  "desde": "2026-12-25",
+  "fetchedAt": "2026-12-28T18:30:00.153Z",
+  "seguidores": [
+    {
+      "at": "2026-12-25T19:10:00-03:00",
+      "n": 11
+    },
+    {
+      "at": "2026-12-28T18:30:00.153Z",
+      "n": 95
+    }
+  ],
+  "piezas": {
+    "2026-12-28": {
+      "subido": "2026-12-28T15:38:13+0000",
+      "vistas": 71,
+      "alcance": 55,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 2,
+      "comentarios": 0,
+      "segundosVistos": 6.011,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-28-3": {
+      "subido": "2026-12-28T11:49:07+0000",
+      "vistas": 170,
+      "alcance": 142,
+      "guardados": 3,
+      "envios": 0,
+      "likes": 5,
+      "comentarios": 0,
+      "segundosVistos": 7.808,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-27-4": {
+      "subido": "2026-12-28T01:05:30+0000",
+      "vistas": 1728,
+      "alcance": 1444,
+      "guardados": 10,
+      "envios": 5,
+      "likes": 28,
+      "comentarios": 0,
+      "segundosVistos": 12.286,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-27-8": {
+      "subido": "2026-12-27T23:37:07+0000",
+      "vistas": 410,
+      "alcance": 355,
+      "guardados": 3,
+      "envios": 1,
+      "likes": 3,
+      "comentarios": 0,
+      "segundosVistos": 7.123,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-27-7": {
+      "subido": "2026-12-27T23:05:40+0000",
+      "vistas": 136,
+      "alcance": 123,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 1,
+      "comentarios": 0,
+      "segundosVistos": 4.593,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-27-6": {
+      "subido": "2026-12-27T18:38:06+0000",
+      "vistas": 156,
+      "alcance": 134,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 3,
+      "comentarios": 0,
+      "segundosVistos": 4.817,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-27": {
+      "subido": "2026-12-27T15:35:13+0000",
+      "vistas": 137,
+      "alcance": 116,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 1,
+      "comentarios": 0,
+      "segundosVistos": 4.934,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-27-3": {
+      "subido": "2026-12-27T13:01:59+0000",
+      "vistas": 125,
+      "alcance": 115,
+      "guardados": 1,
+      "envios": 0,
+      "likes": 3,
+      "comentarios": 0,
+      "segundosVistos": 3.742,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-26-4": {
+      "subido": "2026-12-27T01:15:21+0000",
+      "vistas": 178,
+      "alcance": 153,
+      "guardados": 1,
+      "envios": 0,
+      "likes": 2,
+      "comentarios": 0,
+      "segundosVistos": 4.813,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-26-8": {
+      "subido": "2026-12-27T00:22:50+0000",
+      "vistas": 139,
+      "alcance": 115,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 2,
+      "comentarios": 0,
+      "segundosVistos": 4.809,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-26-7": {
+      "subido": "2026-12-26T21:49:35+0000",
+      "vistas": 368,
+      "alcance": 303,
+      "guardados": 3,
+      "envios": 0,
+      "likes": 8,
+      "comentarios": 0,
+      "segundosVistos": 9.803,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-26-6": {
+      "subido": "2026-12-26T18:40:10+0000",
+      "vistas": 329,
+      "alcance": 280,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 9,
+      "comentarios": 0,
+      "segundosVistos": 9.296,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-26": {
+      "subido": "2026-12-26T15:35:46+0000",
+      "vistas": 1668,
+      "alcance": 1428,
+      "guardados": 7,
+      "envios": 6,
+      "likes": 27,
+      "comentarios": 3,
+      "segundosVistos": 8.157,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-26-3": {
+      "subido": "2026-12-26T12:44:32+0000",
+      "vistas": 835,
+      "alcance": 733,
+      "guardados": 1,
+      "envios": 0,
+      "likes": 15,
+      "comentarios": 0,
+      "segundosVistos": 8.082,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-25-8": {
+      "subido": "2026-12-25T23:30:09+0000",
+      "vistas": 273,
+      "alcance": 234,
+      "guardados": 1,
+      "envios": 0,
+      "likes": 9,
+      "comentarios": 0,
+      "segundosVistos": 6.153,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-25-7": {
+      "subido": "2026-12-25T21:42:39+0000",
+      "vistas": 255,
+      "alcance": 225,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 6,
+      "comentarios": 0,
+      "segundosVistos": 7.455,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-25-9": {
+      "subido": "2026-12-25T21:22:12+0000",
+      "vistas": 160,
+      "alcance": 135,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 6,
+      "comentarios": 0,
+      "segundosVistos": 9.198,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-25-6": {
+      "subido": "2026-12-25T18:35:02+0000",
+      "vistas": 273,
+      "alcance": 246,
+      "guardados": 2,
+      "envios": 2,
+      "likes": 4,
+      "comentarios": 0,
+      "segundosVistos": 8.32,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-25": {
+      "subido": "2026-12-25T15:48:42+0000",
+      "vistas": 121,
+      "alcance": 111,
+      "guardados": 0,
+      "envios": 1,
+      "likes": 3,
+      "comentarios": 0,
+      "segundosVistos": 4.206,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-25-3": {
+      "subido": "2026-12-25T11:25:11+0000",
+      "vistas": 560,
+      "alcance": 513,
+      "guardados": 3,
+      "envios": 1,
+      "likes": 15,
+      "comentarios": 1,
+      "segundosVistos": 6.919,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-23": {
+      "subido": "2026-12-25T05:54:16+0000",
+      "vistas": 121,
+      "alcance": 108,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 2,
+      "comentarios": 0,
+      "segundosVistos": 3.236,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-23-4": {
+      "subido": "2026-12-25T05:03:00+0000",
+      "vistas": 132,
+      "alcance": 113,
+      "guardados": 1,
+      "envios": 0,
+      "likes": 3,
+      "comentarios": 0,
+      "segundosVistos": 6.936,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-24-4": {
+      "subido": "2026-12-25T04:02:14+0000",
+      "vistas": 1224,
+      "alcance": 1063,
+      "guardados": 10,
+      "envios": 3,
+      "likes": 10,
+      "comentarios": 0,
+      "segundosVistos": 5.869,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-24-8": {
+      "subido": "2026-12-25T03:04:02+0000",
+      "vistas": 138,
+      "alcance": 117,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 5,
+      "comentarios": 0,
+      "segundosVistos": 5.818,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-24-7": {
+      "subido": "2026-12-25T02:07:13+0000",
+      "vistas": 127,
+      "alcance": 112,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 3,
+      "comentarios": 0,
+      "segundosVistos": 2.494,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-24-3": {
+      "subido": "2026-12-25T01:02:21+0000",
+      "vistas": 148,
+      "alcance": 126,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 3,
+      "comentarios": 0,
+      "segundosVistos": 5.578,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-23-7": {
+      "subido": "2026-12-24T22:15:13+0000",
+      "vistas": 27,
+      "alcance": 12,
+      "guardados": 0,
+      "envios": 0,
+      "likes": 2,
+      "comentarios": 0,
+      "segundosVistos": 4.988,
+      "visto": "2026-12-28T18:30:00.153Z"
+    },
+    "2026-12-23-9": {
+      "subido": "2026-12-24T21:38:14+0000",
+      "vistas": 152,
+      "alcance": 128,
+      "guardados": 0,
+      "envios": 1,
+      "likes": 3,
+      "comentarios": 0,
+      "segundosVistos": 8.347,
+      "visto": "2026-12-28T18:30:00.153Z"
+    }
+  },
+  "idCuenta": "17841471804304804",
+  "apiAt": "2026-12-28T18:30:00.153Z",
+  "apiError": null,
+  "sinPieza": [
+    {
+      "id": "18174848659465917",
+      "permalink": "https://www.instagram.com/reel/Dhfyh-MBN6S/",
+      "subido": "2026-12-28T15:09:49+0000",
+      "vistas": 150
+    },
+    {
+      "id": "18082244477450635",
+      "permalink": "https://www.instagram.com/reel/DhZMBc6hTcz/",
+      "subido": "2026-12-26T01:37:24+0000",
+      "vistas": 1657
+    },
+    {
+      "id": "18111205700653666",
+      "permalink": "https://www.instagram.com/reel/DhWcZc7BHLb/",
+      "subido": "2026-12-25T00:02:47+0000",
+      "vistas": 159
+    },
+    {
+      "id": "18121268096106300",
+      "permalink": "https://www.instagram.com/reel/DhWV1lEhodr/",
+      "subido": "2026-12-24T23:05:30+0000",
+      "vistas": 1416
+    }
+  ]
 }

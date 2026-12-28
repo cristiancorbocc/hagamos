@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-28",
-  "actualizado": "12:55",
+  "actualizado": "15:30",
   "piezas": {
     "2026-12-28": {
       "instagram": {
@@ -21,9 +21,9 @@
         "hora": "12:30"
       },
       "threads": {
-        "estado": "fallo",
-        "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
-        "hora": "12:55"
+        "estado": "omitido",
+        "motivo": "tarde: llegó más de 60 min después de su hora (12:30); lo retoma el reintento",
+        "hora": "15:30"
       }
     },
     "2026-12-28-3": {
@@ -66,16 +66,25 @@
     },
     "2026-12-28-6": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "15:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "publicado",
+        "hora": "15:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "bandeja",
+        "hora": "15:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "15:30"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "15:31"
       }
     },
     "2026-12-28-7": {
@@ -163,16 +172,16 @@
         "hora": "12:57"
       },
       "threads": {
-        "estado": "fallo",
-        "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
-        "hora": "12:55"
+        "estado": "omitido",
+        "motivo": "tarde: llegó más de 60 min después de su hora (12:00); lo retoma el reintento",
+        "hora": "15:30"
       }
     },
     "2026-12-28-5": {
       "threads": {
-        "estado": "fallo",
-        "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
-        "hora": "12:55"
+        "estado": "omitido",
+        "motivo": "tarde: llegó más de 60 min después de su hora (11:55); lo retoma el reintento",
+        "hora": "15:30"
       },
       "instagram": {
         "estado": "pendiente",
@@ -185,6 +194,29 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "12:10"
+      }
+    },
+    "2026-12-27-4": {
+      "instagram": {
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "21:51"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "21:51"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "21:51"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "21:51"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "15:32"
       }
     }
   }

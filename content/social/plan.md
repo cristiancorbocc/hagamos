@@ -17,4 +17,5 @@ Turnos escritos que siguieron el plan: **35 de 36**.
 
 ## Pruebas
 
-- **gratis-finde-con-eventos** (abierta, del 2026-12-29 al 2027-01-11): Los «gratis este finde» con eventos reales llegan a mucha más gente que una pieza común. Cambio: «Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día ("evento": "<id>"). Sin piezas medidas todavía.
+- **gratis-finde-con-eventos** (abierta, del 2026-12-29 al 2027-01-11): Los «gratis este finde» con eventos reales, que en Instagram rinden 10 veces lo normal, también levantan en TikTok. Cambio: «Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día ("evento": "<id>"). Sin piezas medidas todavía.
+- **se-termina-fecha** (abierta, del 2026-12-31 al 2027-01-13): Decir el día exacto en el gancho apura más que «se terminan». Cambio: El gancho de «se termina» dice el día («Hasta el domingo: 3 planes gratis»). Todo lo demás igual. Sin piezas medidas todavía.

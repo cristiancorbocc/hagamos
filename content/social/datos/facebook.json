@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-28T15:57:22.680Z",
+  "fetchedAt": "2026-12-28T18:32:20.558Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114767071566504",
+      "createdAt": "2026-12-28T18:30:53+0000",
+      "url": "https://www.facebook.com/reel/1155560863910345/",
+      "text": "¿La Casa Viacava está en Milán? No: está en Almagro (avenida Rivadavia 3667).\nEs una obra de 1917 del arquitecto italiano Virginio Colombo, con fachada art nouv",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114731035566504",
       "createdAt": "2026-12-28T15:53:55+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-25T18:30:42+0000",
       "url": "https://www.facebook.com/reel/2492941374776232/",
       "text": "Tres planes gratis en Buenos Aires para el feriado:\nla Fuente de las Nereidas, de Lola Mora, en la Costanera Sur (viernes 25), El hombre mosca en el Museo del C",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113809063566504",
-      "createdAt": "2026-12-25T15:30:37+0000",
-      "url": "https://www.facebook.com/reel/2236799063937540/",
-      "text": "Doce columnas.\n\nLa Catedral Metropolitana, en Plaza de Mayo, simboliza con ellas a los doce apóstoles; es Monumento Histórico Nacional desde 1942. ¿Las contaste",
       "reactions": 0,
       "comments": 0,
       "shares": 0
