@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-28T21:30:35.733Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1222732613421250",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-28-7",
     "texto_final": "La Basílica de Nuestra Señora del Pilar, en Recoleta, se inauguró en 1732: tiene 294 años. En 1942 la declararon Monumento Histórico Nacional, la proyectaron los arquitectos jesuitas Bianchi y Prímoli y su altar mayor tiene ornamentación inca del Alto Perú, trabajado en plata. https://www.chehagamos.com/barrios/recoleta\n\nMúsica: «Neon Laser Horizon», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #recoleta #datos",
     "link_final": "https://www.chehagamos.com/barrios/recoleta",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
