@@ -38,7 +38,7 @@ con `openid email` no aplica su lista de usuarios de prueba (support.google.com/
 4. Actions → **Worker del Pasaporche** → Run workflow. Sin alguna clave, termina sin subir nada y lo avisa.
 
 **Fotos (cuando se decida):** en Cloudflare, activar R2 y sumar `Workers R2 Storage → Edit` al token; en GitHub → Settings →
-Secrets and variables → Actions → Variables, `PASAPORCHE_FOTOS` = `si`; volver a correr el workflow.
+Secrets and variables → Actions → pestaña Variables (no Secrets), `PASAPORCHE_FOTOS` = `si`; volver a correr el workflow. Cargada el 28/12/2026.
 
 **Mail y contraseña (cuando se decida):** plan Workers Paid (US$5 por mes); Email Service → Email Sending → Onboard Domain
 con chehagamos.com; variable `PASAPORCHE_CORREO` = `si`; volver a correr. El servicio de Cloudflare está en Beta y arranca con un tope diario que no publica.
