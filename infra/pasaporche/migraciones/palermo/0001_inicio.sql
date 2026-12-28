@@ -6,6 +6,7 @@ CREATE TABLE sellos (
   hora TEXT NOT NULL,
   metros INTEGER NOT NULL,
   fotos INTEGER NOT NULL DEFAULT 0,
+  recuerdo TEXT, -- la foto que eligió para su pasaporte; si esa ya no está, vale la primera
   PRIMARY KEY (cuenta, lugar)
 ) WITHOUT ROWID;
 -- Qué foto es de quién y de dónde. La foto en sí va aparte, en R2 (palermo/<cuenta>/<id>.jpg): así la base queda liviana.

@@ -114,6 +114,7 @@ export async function misFotos(): Promise<FotoGuardada[]> {
     return [];
   }
 }
+export const elegirRecuerdo = (id: string) => actualizar('recuerdo', { id });
 export const quitarFoto = (id: string) => actualizar('quitar-foto', { id });
 
 /** Después de cada paso, el servidor dice si ya está adentro o le falta elegir usuario. */

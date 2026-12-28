@@ -5,7 +5,7 @@ Usa las mismas reglas que la página (`src/juegos/pasaporche/motor.ts`). Es apar
 
 - `GET entrar` y `volver`: ida y vuelta a Google (código + PKCE, `state` y `nonce`). `GET yo`: quién está y sus sellos.
 - `POST mail`, `codigo`, `clave`: entrada con mail (solo si está `CORREO`). El mismo código sirve para crear la cuenta y para
-  cambiar la contraseña. `POST crear`, `sello`, `foto`, `quitar-foto`, `salir`, `borrar`: solo desde el propio sitio.
+  cambiar la contraseña. `POST crear`, `sello`, `foto`, `recuerdo` (elige cuál queda en el pasaporte), `quitar-foto`, `salir`, `borrar`: solo desde el propio sitio.
 - `GET fotos` y `foto/<id>`: cada persona ve solo las suyas (solo si está `FOTOS`).
 
 **Qué guarda:** mail, usuario, código de la cuenta de Google (si la usa), resultado de scrypt de la contraseña (no se puede leer),

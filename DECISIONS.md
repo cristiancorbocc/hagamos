@@ -65,6 +65,9 @@
   Cloudflare no ofrece Argentina: se elige la Unión Europea, que la norma argentina reconoce con protección adecuada (el dueño preguntó por qué, 27/12).
 - **Gasto topeado** (dueño, 28/12: «vamos a topear el gasto a $5 dólares por mes por ahora»): Cloudflare no tiene un tope único para toda la
   cuenta, así que los mails se frenan en el programa (90 por día, dentro de los 3.000 incluidos) y las fotos de 10 cuentas no llegan a 1 GB.
+- **Para qué existe el Pasaporche** (dueño, 28/12): 1) que la gente **vuelva** y sume sesiones, que es lo que permite vender publicidad; 2) tener
+  **fotos propias** para las guías, porque las gratuitas no alcanzan; 3) darle a la persona un **recuerdo** de la ciudad. Compartir es clave. Cada
+  cambio se mide contra eso: GA cuenta check-ins, fotos y compartidos (`juego` y `share`, `pasaporche`), nunca el lugar ni la persona. El recuerdo se cambia cuando quiera.
 - **Qué fotos se guardan** (dueño, 28/12): con 2 fotos el sello es dorado. Una queda de recuerdo en el pasaporte, en tamaño chico; las demás se
   revisan **una vez por semana** (que muestren el lugar y no sean spam) y se borran, o pasan a la guía si son muy buenas: con 20 o 30 por lugar
   alcanza. La finalidad es **compartir**: historias, reels y mensajes de Instagram, Facebook, TikTok y WhatsApp; la imagen se arma en el celular.

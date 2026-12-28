@@ -1,5 +1,6 @@
 import './PasaporchePage.css';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { trackEvent } from '../analytics/analytics';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { hoyBA } from '../juegos/desafio';
 import {
@@ -8,6 +9,7 @@ import {
   borrarCuenta,
   conectar,
   crearCuenta,
+  elegirRecuerdo,
   entrarConClave,
   fotoEnCuenta,
   leerSesion,
@@ -26,7 +28,7 @@ import {
 import { FiltroTinta, LicenciaPalermo, Mira, Pagina, SelloSuelto } from '../juegos/pasaporche/dibujos';
 import { guardar, leer, suscribir } from '../juegos/pasaporche/guardado';
 import { LUGARES, lugar as buscar, type Lugar } from '../juegos/pasaporche/lugares';
-import { CLAVE_MAX, CLAVE_MIN } from '../juegos/pasaporche/reglasCuenta';
+import { CLAVE_MAX, CLAVE_MIN, FOTOS_POR_LUGAR } from '../juegos/pasaporche/reglasCuenta';
 import {
   ESTADO_VACIO,
   RADIO_METROS,
@@ -116,6 +118,9 @@ const LogoGoogle = () => (
   </svg>
 );
 
+/** Para saber si la gente vuelve y comparte: solo qué hizo, nunca en qué lugar ni quién. */
+const medir = (label: string) => trackEvent('juego', { item_id: 'pasaporche', label });
+
 /** /juegos/pasaporche: Beta (noindex, se entra desde /juegos). Sin cuenta, todo queda en este celular; con cuenta, en Cloudflare. */
 export function PasaporchePage() {
   const local = useSyncExternalStore(suscribir, leer, () => ESTADO_VACIO);
@@ -150,18 +155,19 @@ export function PasaporchePage() {
     if (ENTRADA_PUBLICA || conAtajos()) void conectar();
   }, []);
 
-  // Las fotos se buscan recién al abrir un sello: quien no las mira no gasta datos.
+  // Las fotos se buscan recién al abrir un sello o el pasaporte, y solo si hay alguna.
   const usuario = cuenta?.usuario;
-  const abierto = p.tipo === 'sello' ? p.id : '';
-  const guardadas = cuenta?.sellos[abierto]?.fotos ?? 0;
+  const abierto = p.tipo === 'sello' ? p.id : p.tipo;
+  const conFotos = p.tipo === 'sello' || p.tipo === 'pasaporte';
+  const guardadas = Object.values(cuenta?.sellos ?? {}).reduce((n, s) => n + s.fotos, 0);
   useEffect(() => {
-    if (!usuario || !guardadas || !servicios().fotos) return;
+    if (!usuario || !conFotos || !guardadas || !servicios().fotos) return;
     let vigente = true;
     void misFotos().then((f) => vigente && setFotos(f));
     return () => {
       vigente = false;
     };
-  }, [usuario, abierto, guardadas]);
+  }, [usuario, abierto, conFotos, guardadas]);
 
   const ir = (x: Pantalla) => {
     cancelar.current();
@@ -186,6 +192,7 @@ export function PasaporchePage() {
   const poner = async (l: Lugar, lectura?: Lectura) => {
     if (cuenta && lectura) await sellarEnCuenta(l.id, lectura);
     else guardar(sellar(leer(), l.id, hoy));
+    if (lectura) medir('checkin');
     ir({ tipo: 'sello', id: l.id, nuevo: true });
   };
   const checkIn = async () => {
@@ -210,6 +217,7 @@ export function PasaporchePage() {
     const s = estado.sellos[l.id];
     if (!s) return;
     setAviso('Preparando la imagen…');
+    const compartido = () => trackEvent('share', { content_type: 'juego', item_id: 'pasaporche', label: id || ultima?.lugar === l.id ? 'pasaporche_foto' : 'pasaporche_sello' });
     try {
       const { imagenSello } = await import('../juegos/pasaporche/imagen');
       let foto = !id && ultima?.lugar === l.id ? ultima.foto : undefined;
@@ -222,6 +230,7 @@ export function PasaporchePage() {
       const archivo = new File([blob], `pasaporche-${l.id}.${blob.type === 'image/jpeg' ? 'jpg' : 'png'}`, { type: blob.type });
       if (navigator.canShare?.({ files: [archivo] })) {
         await navigator.share({ files: [archivo] });
+        compartido();
         setAviso('');
         return;
       }
@@ -232,6 +241,7 @@ export function PasaporchePage() {
       a.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
       setAviso('Imagen guardada.');
+      compartido();
     } catch (e) {
       setAviso(e instanceof DOMException && e.name === 'AbortError' ? '' : 'No se pudo armar la imagen. Probá de nuevo.');
     }
@@ -544,6 +554,27 @@ export function PasaporchePage() {
     const suben = !!cuenta && servicios().fotos;
     const mias = suben ? fotos.filter((f) => f.lugar === l.id).slice(0, s.fotos) : [];
     const conFoto = ultima?.lugar === l.id;
+    const sacar = (
+      <label className={`btn ${oro ? 'btn--secondary' : 'btn--primary'} pas-foto`}>
+        {oro ? 'Sacar otra foto de recuerdo' : s.fotos ? 'Sacar la segunda foto' : 'Sacar una foto'}
+        <input
+          type="file"
+          accept="image/*"
+          capture="environment"
+          onChange={(e) => {
+            const archivo = e.target.files?.[0];
+            if (!archivo) return;
+            setUltima({ lugar: l.id, foto: archivo });
+            if (cuenta) void guardando(() => fotoEnCuenta(l.id, archivo).then(() => medir('foto')));
+            else {
+              guardar(sumarFoto(leer(), l.id));
+              medir('foto');
+            }
+            e.target.value = '';
+          }}
+        />
+      </label>
+    );
     const gano = p.nuevo && v.licencia?.desde === hoy && v.hechos === v.licencia.sellos ? v.licencia : null;
     cuerpo = (
       <>
@@ -569,27 +600,11 @@ export function PasaporchePage() {
               Ver mi licencia
             </button>
           ) : null}
-          {oro ? null : (
-            <label className="btn btn--primary pas-foto">
-              {s.fotos ? 'Sacar la segunda foto' : 'Sacar una foto'}
-              <input
-                type="file"
-                accept="image/*"
-                capture="environment"
-                onChange={(e) => {
-                  const archivo = e.target.files?.[0];
-                  if (!archivo) return;
-                  setUltima({ lugar: l.id, foto: archivo });
-                  if (cuenta) void guardando(() => fotoEnCuenta(l.id, archivo));
-                  else guardar(sumarFoto(leer(), l.id));
-                  e.target.value = '';
-                }}
-              />
-            </label>
-          )}
+          {oro ? null : sacar}
           <button type="button" className={`btn ${oro && !gano ? 'btn--primary' : 'btn--secondary'}`} onClick={() => void compartir(l, conFoto ? undefined : mias[0]?.id)}>
             {conFoto || mias.length ? 'Compartir mi foto' : 'Compartir mi sello'}
           </button>
+          {oro && suben && s.fotos < FOTOS_POR_LUGAR ? sacar : null}
           {gano ? null : volver}
         </div>
         <p role="status" className="pas-chico">
@@ -600,6 +615,13 @@ export function PasaporchePage() {
             {mias.map((f, i) => (
               <li key={f.id}>
                 <img src={rutaRecuerdo(f.id)} alt={`Tu foto ${i + 1} de ${l.nombre}`} width="160" height="160" loading="lazy" />
+                {i ? (
+                  <button type="button" className="btn btn--secondary" aria-label={`Usar la foto ${i + 1} de recuerdo`} disabled={ocupado} onClick={() => void guardando(() => elegirRecuerdo(f.id).then(misFotos).then((x) => (setFotos(x), setUltima(null))))}>
+                    Usar de recuerdo
+                  </button>
+                ) : (
+                  <strong className="pas-elegida">Tu recuerdo</strong>
+                )}
                 {mias.length > 1 ? (
                   <button type="button" className="btn btn--secondary" aria-label={`Compartir la foto ${i + 1}`} onClick={() => void compartir(l, f.id)}>
                     Compartir
@@ -620,12 +642,14 @@ export function PasaporchePage() {
         ) : null}
         <p className="pas-chico">
           {suben
-            ? 'Tu recuerdo queda en el pasaporte, en tamaño chico. Las demás fotos las revisamos: pueden pasar a la guía o borrarse. Sin caras reconocibles.'
+            ? `Tu recuerdo queda en el pasaporte y lo podés cambiar cuando quieras.${s.fotos >= FOTOS_POR_LUGAR ? ' Para sacar otra foto, borrá una.' : ''} Las demás las revisamos: pueden pasar a la guía o borrarse. Sin caras reconocibles.`
             : 'Acá tus fotos no se guardan: si querés compartirlas, hacelo antes de salir de esta página.'}
         </p>
       </>
     );
   } else {
+    // La primera foto de cada lugar es la de recuerdo.
+    const recuerdos = cuenta && servicios().fotos ? fotos.filter((f, i) => estado.sellos[f.lugar]?.fotos && fotos.findIndex((g) => g.lugar === f.lugar) === i) : [];
     const nuevos = v.segunda === 'abierta' ? LUGARES.filter((l) => l.tanda === 2 && !estado.sellos[l.id]).length : 0;
     cuerpo = (
       <>
@@ -671,6 +695,21 @@ export function PasaporchePage() {
         {v.segunda === 'abierta' ? <Pagina sellos={estado.sellos} tanda={2} vista={v} alTocar={ver} /> : null}
         <Pagina sellos={estado.sellos} tanda={1} vista={v} alTocar={ver} />
         {v.segunda === 'cerrada' ? <Pagina sellos={estado.sellos} tanda={2} vista={v} alTocar={ver} /> : null}
+        {recuerdos.length ? (
+          <>
+            <h2>Tus recuerdos</h2>
+            <ul className="pas-fotos">
+              {recuerdos.map((f) => (
+                <li key={f.id}>
+                  <button type="button" className="pas-recuerdo" onClick={() => ver(f.lugar)}>
+                    <img src={rutaRecuerdo(f.id)} alt="" width="160" height="160" loading="lazy" />
+                    {buscar(f.lugar)?.nombre}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
         <h2>Los lugares</h2>
         <ul className="pas-lista">
           {v.activos.map((l) => {

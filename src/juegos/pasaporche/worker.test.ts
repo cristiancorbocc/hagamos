@@ -435,6 +435,26 @@ describe('fotos', () => {
     expect(await (await a.ir('quitar-foto', { id })).json()).toMatchObject({ sellos: { 'museo-evita': { fotos: 0 } } });
     expect(guardadas.size).toBe(0);
   });
+  it('la primera foto es el recuerdo; se cambia eligiendo otra o subiendo una nueva', async () => {
+    const [a, b] = [await nueva('111', 'cris'), await nueva('222', 'ana')];
+    for (const p of [a, b]) await p.ir('sello', EVITA);
+    const ids = async () => ((await (await a.ir('fotos')).json()) as { fotos: { id: string }[] }).fotos.map((f) => f.id);
+    await subir(a);
+    const [primera] = await ids();
+    await subir(a);
+    expect((await ids())[0]).toBe(primera);
+    const segunda = (await ids())[1]!;
+    expect((await b.ir('recuerdo', { id: segunda })).status).toBe(404);
+    expect((await a.ir('recuerdo', { id: 'x' })).status).toBe(400);
+    expect((await a.ir('recuerdo', { id: segunda })).status).toBe(200);
+    expect((await ids())[0]).toBe(segunda);
+    await subir(a);
+    const tercera = (await ids())[0]!;
+    expect([primera, segunda]).not.toContain(tercera);
+    // Si borra el recuerdo, pasa a ser la primera que quedó.
+    await a.ir('quitar-foto', { id: tercera });
+    expect((await ids())[0]).not.toBe(tercera);
+  });
   it('rechaza fotos pesadas, de otro tipo, de otro sitio o sin cuenta', async () => {
     const p = await nueva('111', 'cris');
     await p.ir('sello', EVITA);

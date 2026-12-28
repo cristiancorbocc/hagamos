@@ -396,11 +396,24 @@ async function subirFoto(r: Request, env: Env, fotos: Fotos, cuenta: string): Pr
     await fotos.delete([archivo(cuenta, id), recuerdo(cuenta, id)]);
     return error('entrada', 401);
   }
-  return contarFoto(env, cuenta, lugar);
+  const respuesta = await contarFoto(env, cuenta, lugar);
+  // La primera queda de recuerdo. Si el sello ya era dorado, la foto nueva es para cambiarlo.
+  await env.PALERMO.prepare('UPDATE sellos SET recuerdo = ? WHERE cuenta = ? AND lugar = ? AND (recuerdo IS NULL OR fotos > 2)').bind(id, cuenta, lugar).run();
+  return respuesta;
 }
 
+/** La persona elige cuál de sus fotos queda de recuerdo en ese lugar. */
+async function elegirRecuerdo(env: Env, cuenta: string, d: Record<string, unknown>): Promise<Response> {
+  if (typeof d.id !== 'string' || !ID_FOTO.test(d.id)) return error('datos', 400);
+  const { meta } = await env.PALERMO.prepare('UPDATE sellos SET recuerdo = ? WHERE cuenta = ? AND lugar = (SELECT lugar FROM fotos WHERE id = ? AND cuenta = ?)').bind(d.id, cuenta, d.id, cuenta).run();
+  return meta.changes ? json({ sellos: await sellosDe(env, cuenta) }) : error('ruta', 404);
+}
+
+/** De cada lugar, primero la de recuerdo. */
 async function misFotos(env: Env, cuenta: string): Promise<Response> {
-  const { results } = await env.PALERMO.prepare('SELECT id, lugar FROM fotos WHERE cuenta = ? ORDER BY fecha, hora, id').bind(cuenta).all<{ id: string; lugar: string }>();
+  const { results } = await env.PALERMO.prepare(`SELECT f.id, f.lugar FROM fotos f JOIN sellos s ON s.cuenta = f.cuenta AND s.lugar = f.lugar
+      WHERE f.cuenta = ? ORDER BY f.lugar, f.id IS s.recuerdo DESC, f.fecha, f.hora, f.id`,
+  ).bind(cuenta).all<{ id: string; lugar: string }>();
   return json({ fotos: results });
 }
 
@@ -496,6 +509,7 @@ async function atender(r: Request, env: Env): Promise<Response> {
   if (ruta === 'sello') return ponerSello(env, c.id, datos);
   if (ruta === 'foto') return LUGARES.some((l) => l.id === datos.lugar) ? contarFoto(env, c.id, String(datos.lugar)) : error('datos', 400);
   if (ruta === 'quitar-foto' && env.FOTOS) return quitarFoto(env, env.FOTOS, c.id, datos);
+  if (ruta === 'recuerdo' && env.FOTOS) return elegirRecuerdo(env, c.id, datos);
   if (ruta === 'borrar') return borrar(env, c.id);
   return error('ruta', 404);
 }

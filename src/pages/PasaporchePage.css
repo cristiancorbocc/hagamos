@@ -231,6 +231,27 @@
   margin-top: var(--s1);
   justify-content: center;
 }
+.pas-elegida {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin-top: var(--s1);
+}
+.pas-recuerdo {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.pas-recuerdo img {
+  margin-bottom: var(--s1);
+}
 .pas-alta input:not([type='checkbox']) {
   display: block;
   width: 100%;
