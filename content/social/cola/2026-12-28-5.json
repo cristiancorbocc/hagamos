@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-28",
+  "publishAt": "11:55",
+  "horarioDelDueno": true,
+  "pillar": "Barrios",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/barrios/san-telmo",
+  "music": "ninguna",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-28",
+    "que": "San Telmo, capítulo 1 de «Buenos Aires, barrio por barrio», vertical aprobado el 25/12, a Threads con video (dueño, 28/12: «necesito que primero subas el vídeo de San Telmo con su respectivo copy… no quiero citas de ningún tipo»).",
+    "musica": "Pixabay Music, sin Content ID"
+  },
+  "sources": [
+    "remotion/moldes/piezas/youtube-03-san-telmo.md",
+    "docs/SERIE_BARRIOS.md"
+  ],
+  "slides": [],
+  "threads": {
+    "video": true,
+    "text": "Hay un barrio de Buenos Aires que todavía se camina sobre adoquines: San Telmo.\n\nAcá vivían las familias más ricas de la Ciudad, hasta que en 1871 llegó la fiebre amarilla y se mudaron al norte. A esas casonas llegaron los inmigrantes, y un siglo después nació la feria.\n\n¿Cuál es tu rincón preferido de San Telmo?\n\nPlanes en el barrio: https://www.chehagamos.com/barrios/san-telmo"
+  },
+  "facebook": {
+    "skip": true
+  },
+  "youtube": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  }
+}
