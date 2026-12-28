@@ -58,6 +58,7 @@ type Pantalla =
   | { tipo: 'lugar'; id: string }
   | { tipo: 'sello'; id: string; nuevo: boolean };
 
+const ALTA: Pantalla = { tipo: 'entrar' };
 const ESPERA_MS = 10_000;
 const PRECISION_BUENA = 20;
 
@@ -131,11 +132,16 @@ export function PasaporchePage() {
   const [ocupado, setOcupado] = useState(false);
   const sinCuenta = useRef(false);
   const atajos = useSyncExternalStore(sinCambios, conAtajos, () => false);
-  const [p, setP] = useState<Pantalla>({ tipo: 'pasaporte' });
+  const [pantalla, setP] = useState<Pantalla>({ tipo: 'pasaporte' });
+  /** Volvió de Google sin terminar: se le pide el usuario enseguida, salvo que elija mirar el pasaporte. */
+  const [despues, setDespues] = useState(false);
+  const p = pantalla.tipo === 'pasaporte' && sesion.tipo === 'alta' && !despues ? ALTA : pantalla;
   const [aviso, setAviso] = useState('');
   const [fotos, setFotos] = useState<FotoGuardada[]>([]);
   /** La última foto sacada, solo en la memoria de esta página: sirve para compartirla, con o sin cuenta. */
   const [ultima, setUltima] = useState<{ lugar: string; foto: Blob } | null>(null);
+  /** La foto que no llegó al servidor, para reintentar sin sacarla de nuevo. */
+  const [pendiente, setPendiente] = useState<File | null>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
   const primera = useRef(true);
   const cancelar = useRef<() => void>(() => {});
@@ -172,6 +178,8 @@ export function PasaporchePage() {
   const ir = (x: Pantalla) => {
     cancelar.current();
     setAviso('');
+    setPendiente(null);
+    if (sesion.tipo === 'alta' && x.tipo === 'pasaporte') setDespues(true);
     setP(x);
   };
   const ver = (id: string) => ir(estado.sellos[id] ? { tipo: 'sello', id, nuevo: false } : { tipo: 'lugar', id });
@@ -195,6 +203,14 @@ export function PasaporchePage() {
     if (lectura) medir('checkin');
     ir({ tipo: 'sello', id: l.id, nuevo: true });
   };
+  const subir = (l: Lugar, archivo: File) => {
+    setPendiente(archivo);
+    return guardando(async () => {
+      await fotoEnCuenta(l.id, archivo);
+      setPendiente(null);
+      medir('foto');
+    });
+  };
   const checkIn = async () => {
     if ((sesion.tipo === 'afuera' || sesion.tipo === 'alta') && !sinCuenta.current) return ir({ tipo: 'entrar' });
     ir({ tipo: 'buscando' });
@@ -203,7 +219,10 @@ export function PasaporchePage() {
     try {
       const l = await lectura.promesa;
       const { activos } = v;
-      const r = ubicar(l, activos);
+      const aca = ubicar(l, activos);
+      // Si está lejos de todo, se le muestra el más cercano que todavía no selló.
+      const faltan = activos.filter((x) => !estado.sellos[x.id]);
+      const r = aca.tipo === 'lejos' && faltan.length ? ubicar(l, faltan) : aca;
       // Para la prueba se anota siempre el lugar más cercano, aunque la señal sea mala.
       const cerca = ubicar({ ...l, precision: 0 }, activos);
       const primero = cerca.tipo === 'aca' ? cerca.opciones[0]! : cerca.tipo === 'lejos' ? cerca : null;
@@ -227,9 +246,10 @@ export function PasaporchePage() {
         foto = await r.blob();
       }
       const blob = await imagenSello(l, s, `Palermo: ${v.hechos} de ${v.activos.length}`, foto);
+      const text = `Sumé ${l.nombre} a mi Pasaporche: ${v.hechos} de ${v.activos.length} lugares de Palermo. https://www.chehagamos.com/juegos/pasaporche`;
       const archivo = new File([blob], `pasaporche-${l.id}.${blob.type === 'image/jpeg' ? 'jpg' : 'png'}`, { type: blob.type });
       if (navigator.canShare?.({ files: [archivo] })) {
-        await navigator.share({ files: [archivo] });
+        await navigator.share({ files: [archivo], text });
         compartido();
         setAviso('');
         return;
@@ -258,7 +278,26 @@ export function PasaporchePage() {
   );
 
   let cuerpo;
-  if (p.tipo === 'buscando') {
+  if (sesion.tipo === 'cargando') {
+    cuerpo = (
+      <>
+        {h1('Abriendo tu pasaporte')}
+        <progress className="pas-avance" aria-label="Abriendo tu pasaporte" />
+      </>
+    );
+  } else if (sesion.tipo === 'caida') {
+    cuerpo = (
+      <>
+        {h1('No pudimos abrir tu cuenta')}
+        <p role="status">Tus sellos siguen guardados. Fijate si tenés señal y probá de nuevo.</p>
+        <div className="pas-botones">
+          <button type="button" className="btn btn--primary" onClick={() => void conectar()}>
+            Reintentar
+          </button>
+        </div>
+      </>
+    );
+  } else if (p.tipo === 'buscando') {
     cuerpo = (
       <>
         {h1('Viendo dónde estás')}
@@ -300,10 +339,10 @@ export function PasaporchePage() {
         </>
       ) : r.tipo === 'lejos' ? (
         <>
-          {h1('Te falta un poquito')}
+          {h1(r.metros <= 200 ? 'Te falta un poquito' : `El más cercano: ${r.lugar.nombre}`)}
           <Mira lugar={r.lugar} adentro={false} />
           <p>
-            Lo más cercano es {r.lugar.nombre}, a {textoDistancia(r.metros)}. Acercate a menos de {RADIO_METROS} metros.
+            {r.lugar.nombre} está a {textoDistancia(r.metros)}. Acercate a menos de {RADIO_METROS} metros.
           </p>
           <div className="pas-botones">
             <button type="button" className="btn btn--primary" onClick={() => void checkIn()}>
@@ -554,18 +593,21 @@ export function PasaporchePage() {
     const suben = !!cuenta && servicios().fotos;
     const mias = suben ? fotos.filter((f) => f.lugar === l.id).slice(0, s.fotos) : [];
     const conFoto = ultima?.lugar === l.id;
+    const gano = p.nuevo && v.licencia?.desde === hoy && v.hechos === v.licencia.sellos ? v.licencia : null;
+    const subiendo = ocupado && !!pendiente;
     const sacar = (
-      <label className={`btn ${oro ? 'btn--secondary' : 'btn--primary'} pas-foto`}>
-        {oro ? 'Sacar otra foto de recuerdo' : s.fotos ? 'Sacar la segunda foto' : 'Sacar una foto'}
+      <label className={`btn ${oro || gano || (pendiente && !ocupado) ? 'btn--secondary' : 'btn--primary'} pas-foto`}>
+        {subiendo ? 'Subiendo…' : oro ? 'Sacar otra foto de recuerdo' : s.fotos ? 'Sacar la segunda foto' : 'Sacar una foto'}
         <input
           type="file"
           accept="image/*"
           capture="environment"
+          disabled={ocupado}
           onChange={(e) => {
             const archivo = e.target.files?.[0];
             if (!archivo) return;
             setUltima({ lugar: l.id, foto: archivo });
-            if (cuenta) void guardando(() => fotoEnCuenta(l.id, archivo).then(() => medir('foto')));
+            if (cuenta) void subir(l, archivo);
             else {
               guardar(sumarFoto(leer(), l.id));
               medir('foto');
@@ -575,7 +617,6 @@ export function PasaporchePage() {
         />
       </label>
     );
-    const gano = p.nuevo && v.licencia?.desde === hoy && v.hechos === v.licencia.sellos ? v.licencia : null;
     cuerpo = (
       <>
         {h1(oro ? '¡Sello dorado!' : p.nuevo ? `¡${l.nombre}, sellado!` : l.nombre)}
@@ -587,14 +628,20 @@ export function PasaporchePage() {
           <strong>
             {v.hechos} de {v.activos.length}.
           </strong>{' '}
-          {oro ? 'Ya está en tu página de Palermo.' : s.fotos ? 'Una foto más y es dorado.' : suben ? 'Con 2 fotos pasa a dorado: una te queda de recuerdo y la otra puede salir en la guía.' : 'Con 2 fotos del lugar pasa a dorado.'}
+          {oro ? 'Ya está en tu página de Palermo.' : s.fotos ? 'Una foto más y es dorado.' : suben ? 'Con 2 fotos pasa a dorado: una te queda de recuerdo y la otra puede salir en la guía.' : 'Con 2 fotos del lugar pasa a dorado. Sin cuenta, no se guardan.'}
         </p>
         {gano ? (
           <p className="pas-logro">
             Ganaste la Licencia Palermo clase {gano.clase}.
           </p>
         ) : null}
+        <p role="status">{aviso}</p>
         <div className="pas-botones">
+          {pendiente && !ocupado ? (
+            <button type="button" className="btn btn--primary" onClick={() => void subir(l, pendiente)}>
+              Reintentar con la misma foto
+            </button>
+          ) : null}
           {gano ? (
             <button type="button" className="btn btn--primary" onClick={() => ir({ tipo: 'pasaporte' })}>
               Ver mi licencia
@@ -607,9 +654,6 @@ export function PasaporchePage() {
           {oro && suben && s.fotos < FOTOS_POR_LUGAR ? sacar : null}
           {gano ? null : volver}
         </div>
-        <p role="status" className="pas-chico">
-          {aviso}
-        </p>
         {mias.length ? (
           <ul className="pas-fotos" aria-label="Tus fotos">
             {mias.map((f, i) => (
@@ -661,12 +705,16 @@ export function PasaporchePage() {
               ? 'Completaste todo lo que hay en Palermo.'
               : v.segunda === 'cerrada'
                 ? `Tenés los 10. En ${v.faltanDias} ${v.faltanDias === 1 ? 'día' : 'días'} se abren 5 lugares nuevos.`
-                : `${v.activos.length} lugares, ${v.activos.length} sellos. Tenés ${v.hechos}.`}
+                : v.hechos
+                  ? `${v.activos.length} lugares, ${v.activos.length} sellos. Tenés ${v.hechos}.`
+                  : `Andá a un lugar, hacé check-in a menos de ${RADIO_METROS} metros y llevate el sello. Con ${v.activos.length} ganás la Licencia Palermo.`}
         </p>
         <div className="pas-botones">
-          <button type="button" className="btn btn--primary" onClick={() => void checkIn()}>
-            Hacer check-in
-          </button>
+          {v.hechos < v.activos.length ? (
+            <button type="button" className="btn btn--primary" onClick={() => void checkIn()}>
+              Hacer check-in
+            </button>
+          ) : null}
           {cuenta ? (
             <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'cuenta' })}>
               Mi cuenta: {cuenta.usuario}
@@ -765,7 +813,7 @@ export function PasaporchePage() {
         {cuerpo}
         <p className="pas-chico">
           Beta. Tu ubicación se usa solo al hacer check-in.{' '}
-          {cuenta ? 'Tu pasaporte queda en tu cuenta.' : 'Tu pasaporte queda en este navegador: si borrás sus datos, se pierde.'}
+          {cuenta || sesion.tipo === 'cargando' || sesion.tipo === 'caida' ? 'Tu pasaporte queda en tu cuenta.' : 'Tu pasaporte queda en este navegador: si borrás sus datos, se pierde.'}
         </p>
       </div>
     </>

@@ -95,11 +95,12 @@ export async function imagenSello(lugar: Lugar, sello: Sello, avance: string, fo
   c.textAlign = 'left';
   c.fillStyle = '#f2c65a';
   c.font = `900 104px ${FUENTE}`;
-  c.fillText('Pasaporche', 80, 1510, 640);
+  c.fillText('Pasaporche', 80, 1490, 640);
   c.fillStyle = '#fff';
   c.font = `700 56px ${FUENTE}`;
-  c.fillText(imagen ? lugar.nombre : avance, 80, 1585, 920);
+  c.fillText(imagen ? lugar.nombre : avance, 80, imagen ? 1560 : 1580, 920);
   c.font = `500 44px ${FUENTE}`;
-  c.fillText('chehagamos.com/juegos', 80, 1650);
+  if (imagen) c.fillText(avance, 80, 1615, 920);
+  c.fillText('chehagamos.com/juegos', 80, 1670);
   return new Promise((ok, mal) => lienzo.toBlob((b) => (b ? ok(b) : mal(new Error('Sin imagen'))), imagen ? 'image/jpeg' : 'image/png', 0.9));
 }

@@ -8,7 +8,8 @@ const API = '/api/pasaporche/';
 export const ENTRAR = `${API}entrar`;
 
 export type Cuenta = { usuario: string; sellos: Record<string, Sello> };
-export type Sesion = { tipo: 'apagada' } | { tipo: 'afuera' } | { tipo: 'alta' } | { tipo: 'adentro'; cuenta: Cuenta };
+/** «caida»: este celular ya tenía cuenta y el servidor no contesta. No se muestra un pasaporte vacío ni se sella por afuera. */
+export type Sesion = { tipo: 'apagada' } | { tipo: 'cargando' } | { tipo: 'caida' } | { tipo: 'afuera' } | { tipo: 'alta' } | { tipo: 'adentro'; cuenta: Cuenta };
 export const APAGADA: Sesion = { tipo: 'apagada' };
 
 /** Qué tiene prendido el servidor: entrada con mail y lugar para guardar las fotos. */
@@ -22,8 +23,23 @@ export function suscribirSesion(f: () => void): () => void {
   oyentes.add(f);
   return () => oyentes.delete(f);
 }
+/** Solo dice que en este celular hay una cuenta abierta; no dice cuál. */
+export const TUVO_CUENTA = 'hagamos:pasaporche-cuenta';
+function teniaCuenta(): boolean {
+  try {
+    return window.localStorage.getItem(TUVO_CUENTA) === '1';
+  } catch {
+    return false;
+  }
+}
 function poner(s: Sesion) {
   actual = s;
+  try {
+    if (s.tipo === 'adentro') window.localStorage.setItem(TUVO_CUENTA, '1');
+    else if (s.tipo === 'afuera' || s.tipo === 'alta') window.localStorage.removeItem(TUVO_CUENTA);
+  } catch {
+    /* sin lugar donde anotarlo */
+  }
   oyentes.forEach((f) => f());
 }
 
@@ -69,15 +85,17 @@ async function pedir(ruta: string, datos: unknown = {}): Promise<Record<string, 
 
 /** Pregunta quién está. Sin servidor (o sin conexión), la entrada no se muestra. */
 export async function conectar(): Promise<void> {
+  const tenia = teniaCuenta();
+  if (tenia && actual.tipo !== 'adentro') poner({ tipo: 'cargando' });
   try {
     const r = await fetch(`${API}yo`);
-    if (!r.ok) return;
+    if (!r.ok) throw new Error(String(r.status));
     const j = (await r.json()) as { cuenta?: { usuario?: unknown; sellos?: unknown } | null; alta?: unknown; hay?: { correo?: unknown; fotos?: unknown } };
     hay = { correo: j.hay?.correo === true, fotos: j.hay?.fotos === true };
     if (j.cuenta && typeof j.cuenta.usuario === 'string') poner({ tipo: 'adentro', cuenta: { usuario: j.cuenta.usuario, sellos: limpios(j.cuenta.sellos) } });
     else poner({ tipo: j.alta === true ? 'alta' : 'afuera' });
   } catch {
-    /* sin servidor: queda apagada */
+    if (tenia && actual.tipo !== 'adentro') poner({ tipo: 'caida' });
   }
 }
 

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PasaporchePage } from '../../pages/PasaporchePage';
 import { RouterProvider, matchRoute } from '../../router';
 import { headTags, seoPages, sitemapXml } from '../../seo/meta';
+import { TUVO_CUENTA, conectar } from './cuenta';
 import { PASAPORCHE_KEY, guardar, leer, leerTexto } from './guardado';
 import { LUGARES, lugar } from './lugares';
 import { ESTADO_VACIO, distancia, informe, sellar, sumarDias, sumarFoto, ubicar, vista, type Estado } from './motor';
@@ -113,7 +114,7 @@ describe('recorrido', () => {
     gps(-34.6037, -58.3816);
     abrir();
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
-    expect(await screen.findByRole('heading', { name: 'Te falta un poquito' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /^El más cercano: / })).toBeInTheDocument();
     expect(leer().sellos).toEqual({});
   });
   it('los atajos de prueba solo se ven con ?prueba', () => {
@@ -131,5 +132,64 @@ describe('recorrido', () => {
     abrir();
     expect(screen.getByText(/abrió 5 lugares nuevos/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Hipódromo/ })).toBeInTheDocument();
+  });
+
+  it('lejos: muestra el más cercano que todavía no selló', async () => {
+    gps(-34.6037, -58.3816);
+    abrir();
+    const cercano = async () => {
+      await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
+      return (await screen.findByRole('heading', { name: /^El más cercano: / })).textContent!.replace('El más cercano: ', '');
+    };
+    const uno = await cercano();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver mi pasaporte' }));
+    act(() => guardar(sellar(leer(), LUGARES.find((l) => l.nombre === uno)!.id, '2027-01-09')));
+    expect(await cercano()).not.toBe(uno);
+  });
+
+  describe('con el servidor prendido', () => {
+    const json = (o: unknown, status = 200) => Promise.resolve(new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } }));
+    const servidor = (rutas: Record<string, () => Promise<Response>>) =>
+      vi.stubGlobal('fetch', vi.fn((u: string) => rutas[String(u).replace('/api/pasaporche/', '').replace(/[?].*/, '')]?.() ?? json({ error: 'ruta' }, 404)));
+    const cuenta = (sellos: unknown) => ({ cuenta: { usuario: 'cris', sellos }, hay: { correo: false, fotos: false } });
+    beforeEach(() => window.history.replaceState(null, '', '/juegos/pasaporche?prueba=1'));
+    afterEach(async () => {
+      servidor({ yo: () => json({ cuenta: null }) });
+      await act(() => conectar());
+      vi.unstubAllGlobals();
+      window.history.replaceState(null, '', '/');
+    });
+    it('vuelve de Google sin terminar: le pide el usuario enseguida, y puede dejarlo para después', async () => {
+      servidor({ yo: () => json({ cuenta: null, alta: true }) });
+      abrir();
+      expect(await screen.findByRole('heading', { name: 'Elegí tu usuario' })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Ver mi pasaporte' }));
+      expect(screen.getByRole('button', { name: 'Terminar de crear mi cuenta' })).toBeInTheDocument();
+    });
+    it('si el servidor no contesta y ya tenía cuenta, no muestra un pasaporte vacío: deja reintentar', async () => {
+      servidor({ yo: () => json({ error: 'servidor' }, 500) });
+      window.localStorage.setItem(TUVO_CUENTA, '1');
+      abrir();
+      expect(await screen.findByRole('heading', { name: 'No pudimos abrir tu cuenta' })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Hacer check-in' })).toBeNull();
+      servidor({ yo: () => json(cuenta({ malba: { fecha: '2027-01-09', fotos: 0 } })) });
+      await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Reintentar' })));
+      expect(await screen.findByRole('button', { name: 'Mi cuenta: cris' })).toBeInTheDocument();
+    });
+    it('si la foto no sube, lo dice y la reintenta sin sacarla de nuevo', async () => {
+      let anda = false;
+      servidor({
+        yo: () => json(cuenta({ malba: { fecha: '2027-01-09', fotos: 0 } })),
+        foto: () => (anda ? json({ sellos: { malba: { fecha: '2027-01-09', fotos: 1 } } }) : Promise.reject(new Error('sin red'))),
+      });
+      abrir();
+      fireEvent.click(await screen.findByRole('button', { name: /MALBA.*Plateado/ }));
+      await act(async () => void fireEvent.change(screen.getByLabelText('Sacar una foto'), { target: { files: [new File(['x'], 'a.jpg')] } }));
+      expect(await screen.findByText(/No pudimos guardar/)).toBeInTheDocument();
+      anda = true;
+      await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Reintentar con la misma foto' })));
+      expect(await screen.findByLabelText('Sacar la segunda foto')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Reintentar con la misma foto' })).toBeNull();
+    });
   });
 });
