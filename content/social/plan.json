@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-27T03:08:06.654Z",
+ "fetchedAt": "2026-12-28T19:46:53.114Z",
  "dias": {
   "2026-12-24": {
    "generado": "2026-12-22",
@@ -281,6 +281,58 @@
      "molde": "ciudad-numeros",
      "rol": "rinde",
      "motivo": "rinde 1.08 (1 = promedio; 14 piezas)"
+    }
+   ]
+  },
+  "2026-12-31": {
+   "generado": "2026-12-28",
+   "turnos": [
+    {
+     "hora": "08:00",
+     "stem": "2026-12-31-3",
+     "molde": "barrio-que-no",
+     "rol": "rinde",
+     "motivo": "rinde 1.5 (1 = promedio; 5 piezas)"
+    },
+    {
+     "hora": "12:30",
+     "stem": "2026-12-31",
+     "molde": "se-termina",
+     "rol": "prueba",
+     "prueba": "se-termina-fecha",
+     "motivo": "El gancho de «se termina» dice el día («Hasta el domingo: 3 planes gratis»). Todo lo demás igual."
+    },
+    {
+     "hora": "15:30",
+     "stem": "2026-12-31-6",
+     "molde": "a-o-b",
+     "rol": "rinde",
+     "motivo": "rinde 1.28 (1 = promedio; 11 piezas)",
+     "mundo": "comer"
+    },
+    {
+     "hora": "18:30",
+     "stem": "2026-12-31-7",
+     "molde": "gratis-y-bueno",
+     "rol": "prueba",
+     "prueba": "gratis-finde-con-eventos",
+     "motivo": "«Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día (\"evento\": \"<id>\")."
+    },
+    {
+     "hora": "20:30",
+     "stem": "2026-12-31-8",
+     "molde": "ciudad-numeros",
+     "rol": "rinde",
+     "motivo": "rinde 1.3 (1 = promedio; 16 piezas)",
+     "mundo": "adrenalina"
+    },
+    {
+     "hora": "22:00",
+     "stem": "2026-12-31-4",
+     "molde": "sin-sufrir",
+     "rol": "rinde",
+     "motivo": "rinde 1.46 (1 = promedio; 13 piezas)",
+     "mundo": "noche"
     }
    ]
   }

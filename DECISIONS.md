@@ -7,6 +7,14 @@
 - Civitatis va en español (fichas, escapadas y `/de-visita`) y GetYourGuide sigue en inglés: no compiten en la misma página.
 - Analytics cuenta clics; las reservas y la comisión se ven solo en el panel de cada partner.
 
+## La mitad del contenido nuevo es entretenimiento, aunque se pague (28/12/2026)
+
+- Dueño: «últimamente todo lo que es el contenido está virando mucho a lo gratis y lo cultural… hay láser, hay paintball, hay kartings…
+  Speakeasy, la noche de Buenos Aires… ferias con asado… nuestra propuesta de valor debe ser un poquito más total». Lo programado no se toca.
+- Causa: el plan diario elegía el molde y no el tema. Ahora 2 de 4 turnos (3 de 6) llevan un mundo que rota: adrenalina, noche, comer,
+  distinto. El control frena si la pieza habla de un museo. Lo gratis y lo cultural sigue en la otra mitad. También en guías y en el curador.
+- Se mide: el análisis de los lunes compara cada mundo contra lo libre; la proporción se revisa con 12 piezas medidas de entretenimiento.
+
 ## @chehagamos.ba lee las 91 cuentas de planes; se sube a mano (28/12/2026)
 
 - Dueño: «quiero seguir haciendo la auditoría sobre esas 91 cuentas para ver e inspirarme en nuevos planes […] no vamos a subir absolutamente

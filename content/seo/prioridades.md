@@ -21,6 +21,10 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
    in Palermo, Buenos Aires in 3 days, rainy day, safe at night. Con afiliados marcados donde corresponda.
 6. **GEO:** respuesta corta citable al principio de cada guía, con fuente y fecha; revisar una vez por mes qué
    citan las IAs (`content/seo/citas-ias.md`).
+7. **Entretenimiento pago y noche** (dueño, 28/12/2026: «nos estamos yendo muy para el lado cultural»): de cada 2 páginas o
+   guías nuevas, una es de esto: karting, láser, paintball, escape rooms, bares escondidos, coctelerías, boliches, asado y
+   ferias de comida. Mismo control de siempre: demanda real, 6 lugares o más con fuente, y nada que repita
+   `planes-distintos-en-buenos-aires` ni `bares-tematicos-y-ocultos-en-buenos-aires` (esas se mejoran, no se duplican).
 
 ## 2026-12-28 (lunes): ronda diaria
 

@@ -136,6 +136,14 @@ Al terminar, respondé en 5 líneas: tema, datos clave con su fuente, fotos eleg
 **El barrio que no te contaron (`"componente": "rincon"`, modelo `reserva-rincon-iglesia-rusa-san-telmo.json`, 21/12/2026):** un rincón que parece de otro lado, dentro de una manzana con cuatro calles. `"rincon": { "centro": [lat, lon] }` y en `corte.mapa.calles` las cuatro calles con su nombre de OpenStreetMap y su lado (n, e, s, o); el robot baja el mapa real y frena si no se cruzan o el lugar queda afuera. El año va con «DESDE»: usá uno sin discusión entre fuentes.
 **La pregunta del rincón nombra el lugar (dueño, 27/12/2026: «¿Borges laburó acá?» no decía dónde):** nunca «acá» ni «esto». La pieza lleva `"nombre"` y ese nombre entero va dentro de la pregunta, en las tres versiones y en `corte.gancho.pregunta` (hasta 4 renglones): «¿La Casa Viacava está en Milán? No. Está en Almagro.». Después de la pregunta la voz contesta «Sí» o «No» y el sello copia esa palabra solo; `corte.gancho.tNo` apunta a ella. El robot frena si falta algo o si la placa y la voz no coinciden (también en «¿Mito o verdad?»).
 
+## Los cuatro mundos (dueño, 28/12/2026)
+«Hay láser, hay paintball, hay kartings… obviamente que son pagas, pero el objetivo es ser inspiradores». «Speakeasy, la noche de Buenos Aires». «Planes más innovadores… ferias con asado». La mitad de los turnos trae un mundo en `plan.md`; va en la cola como `"mundo"`.
+- **De dónde sacar el tema:** `src/places/places.ts` por `kind`. `adrenalina`: Experiencia, Juegos, Deporte y aventura. `noche`: Coctelería, Cervecería, Boliche, Terraza, Música en vivo, Stand-up. `comer`: Parrilla, Bodegón, Pizzería, Restaurante, Feria y mercado. `distinto`: lo raro o lo nuevo (Teatro Ciego, Bar Mágico, vuelo en simulador) y eventos de la agenda (ferias de comida y fuegos, fiestas temáticas). Corré antes `sin-repetir.mjs <fecha>`.
+- **Contá qué se vive, no la historia del lugar:** qué hacés al entrar, con quién ir, qué sentís, qué lo hace distinto. Ej.: «Entrás por una puerta que no dice nada y adentro hay un bar de los años veinte». Nada de años, leyes ni arquitectos como eje. En `ciudad-numeros`, el número es de la experiencia (metros de pista, cantidad de salas), con fuente.
+- **Se paga y se dice:** «con entrada paga» o «se reserva»; sin precios. Nunca lo presentes como gratis.
+- **Fuente:** la web oficial del lugar vale como oficial. **Fotos:** las del lugar en su propia web van como `"prensa"`; el ambiente (barra, tragos, fuego, luces), de Pexels con «Fotos ilustrativas».
+- **La noche:** para mayores de 18 y sin invitar a tomar de más; los bares escondidos se nombran, no se arruina la sorpresa de cómo se entra si el lugar la cuida.
+
 ## Ajustes de la semana
 Los reescribe la rutina de redes los lunes a las 06:00 a partir de `content/social/datos/LEARNINGS.md` (dueño,
 19/12/2026). Aplicalos en cada pieza de la semana, sin romper nada de lo de arriba.

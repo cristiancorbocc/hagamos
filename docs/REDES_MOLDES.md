@@ -289,6 +289,10 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
   el molde con menos piezas medidas). Cada molde rota de horario, para separar qué hizo el molde y qué hizo la hora. Los
   pesos aprenden a las **24 h**: a esa altura una pieza ya tiene el 95 a 99 % de su resultado a 48 h (medido en 331
   publicaciones). Las pruebas viven en `content/social/pruebas.json` y se miden y cierran solas.
+- **La mitad de cada día es entretenimiento, aunque se pague** (dueño, 28/12/2026: «nuestra propuesta de valor debe ser un
+  poquito más total»): `plan-dia.mjs` le pone un mundo (`adrenalina`, `noche`, `comer`, `distinto`) a 2 de 4 turnos (3 de 6),
+  rotando; `--control` frena si la pieza no lo lleva o habla de un museo. La otra mitad sigue libre: gratis, cultura, escapadas.
+  El análisis de los lunes compara cada mundo contra lo libre. Al conectar un molde, sumarlo también a `MUNDOS_POR_MOLDE`.
 - **Al conectar un molde nuevo al robot,** sumarlo a `MOLDES_ROBOT` en `plan-dia.mjs`. Desde el 21/12/2026 hay 9 conectados para
   6 turnos.
 - **Los lunes:** ajustar los moldes que flojean (gancho, ritmo, duración, cierre) y proponer o armar moldes nuevos a

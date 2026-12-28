@@ -31,6 +31,10 @@ el 04/12/2026.
 >    repetir nada en 14 días. Si un turno pide `"prueba": "<id>"`, copialo en la cola y hacé **solo** el cambio que dice
 >    esa prueba. Si un molde no se puede cumplir (sin eventos reales, sin fotos), usá otro que no esté ese día y explicá
 >    por qué en `"cambioDePlan"` de la cola: ningún turno queda vacío por el plan.
+>    **Mitad entretenimiento (dueño, 28/12/2026: «nos estamos yendo muy para el lado cultural… páginas de cultura hay un
+>    montón»):** si el turno trae mundo en `plan.md` (`adrenalina`, `noche`, `comer`, `distinto`), la pieza es de ese mundo:
+>    copiá `"mundo": "<mundo>"` en la cola y elegí un lugar o evento **aunque se pague**. Se puede cambiar por otro de los
+>    cuatro, nunca por un museo, parque, teatro o edificio, ni con `cambioDePlan`. Cómo se cuenta: `BRIEF_AGENTE.md`, «Los cuatro mundos».
 >    **Antes de cada push:** `node scripts/social/plan-dia.mjs --control <fecha>`; en rojo no se sube.
 >    **Pruebas:** si `plan.md` dice que no hay ninguna abierta, abrí una en `content/social/pruebas.json` (copiá la forma de
 >    las que están): una hipótesis sacada de `LEARNINGS.md`, un solo cambio (gancho, largo, tema o cierre), meta en número,

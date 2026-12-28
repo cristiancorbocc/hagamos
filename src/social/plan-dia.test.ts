@@ -1,13 +1,13 @@
 // Plan del día y pruebas de redes (dueño, 21/12/2026). Sin red ni archivos.
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { MOLDES_ROBOT, armarPlan, controlar, cumplimiento, diasPorArmar, evaluarPrueba, medicionComoExperimento, medidasDe, problemasDePruebas } from '../../scripts/social/plan-dia.mjs';
+import { MOLDES_ROBOT, MUNDOS, MUNDOS_POR_MOLDE, armarPlan, controlar, cumplimiento, diasPorArmar, evaluarPrueba, medicionComoExperimento, medidasDe, problemasDePruebas } from '../../scripts/social/plan-dia.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { MOLDES } from '../../scripts/social/pieza-molde.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { evaluar } from '../../scripts/lib/experimentos.mjs';
 
-type Turno = { hora: string; stem: string; molde: string; rol: string; prueba?: string };
+type Turno = { hora: string; stem: string; molde: string; rol: string; prueba?: string; mundo?: string };
 const pesos = {
   moldes: {
     'gratis-y-bueno': { indice: 2, n: 4 }, 'ciudad-numeros': { indice: 1.17, n: 8 }, 'sin-sufrir': { indice: 1.09, n: 8 }, 'a-o-b': { indice: 1.01, n: 8 },
@@ -53,6 +53,45 @@ describe('plan del día', () => {
     expect(diasPorArmar({ '2026-12-24': { generado: '2026-12-22' } }, {}, '2026-12-22')).toEqual(['2026-12-25']);
     expect(diasPorArmar({ '2026-12-24': { generado: '2026-12-21' } }, {}, '2026-12-22')).toEqual(['2026-12-24', '2026-12-25']);
     expect(diasPorArmar({}, { '2026-12-24-3': {} }, '2026-12-22')).toEqual(['2026-12-25']);
+    expect(diasPorArmar({}, { '2026-12-24': {} }, '2026-12-22')).toEqual(['2026-12-25']);
+    // Un extra (serie de barrios, -9) no es un turno: el día se arma igual.
+    expect(diasPorArmar({}, { '2026-12-24-9': {} }, '2026-12-22')).toEqual(['2026-12-24', '2026-12-25']);
+  });
+});
+
+describe('mitad de entretenimiento (dueño, 28/12/2026)', () => {
+  const mundos = (p: Turno[]) => p.filter((t) => t.mundo).map((t) => t.mundo);
+  it('3 de 6 turnos y 2 de 4 llevan un mundo, distinto y que entra en su molde', () => {
+    for (const [p, n] of [[plan(), 3], [armarPlan({ fecha: '2027-01-02', pesos }) as Turno[], 2]] as const) {
+      expect(mundos(p)).toHaveLength(n);
+      expect(new Set(mundos(p)).size).toBe(n);
+      for (const t of p.filter((x) => x.mundo)) expect(MUNDOS_POR_MOLDE[t.molde]).toContain(t.mundo);
+    }
+  });
+  it('se cumple aunque lo que más rinde sea todo gratis y cultural, y nunca en el turno de una prueba', () => {
+    const cultural = { moldes: { 'gratis-y-bueno': { indice: 3, n: 9 }, 'barrio-que-no': { indice: 2.5, n: 9 }, 'escapada-sin-auto': { indice: 2, n: 1 } } };
+    expect(mundos(armarPlan({ fecha: '2027-01-02', pesos: cultural }) as Turno[])).toHaveLength(2);
+    const conPrueba = plan({ pruebas: [{ ...prueba, aplica: { molde: 'a-o-b' } }] });
+    expect(conPrueba.find((t) => t.prueba)?.mundo).toBeUndefined();
+    expect(mundos(conPrueba)).toHaveLength(3);
+  });
+  it('la noche va de tarde o de noche, y en 8 días salen los cuatro mundos parejos', () => {
+    const historia: (Turno & { fecha: string })[] = [];
+    for (let i = 2; i < 10; i++) {
+      const fecha = `2027-01-0${i}`;
+      const p = armarPlan({ fecha, pesos, historia }) as Turno[];
+      for (const t of p) if (t.mundo === 'noche') expect(t.hora >= '15:30').toBe(true);
+      historia.push(...p.map((t) => ({ ...t, fecha })));
+    }
+    for (const m of Object.keys(MUNDOS)) expect(historia.filter((t) => t.mundo === m).length).toBeGreaterThanOrEqual(3);
+  });
+  it('el control frena un turno sin mundo o con un museo, aunque haya cambio de plan', () => {
+    const p = { turnos: [{ hora: '18:30', stem: 'a', molde: 'a-o-b', mundo: 'noche' }] };
+    const tipo = (id?: string) => ({ malba: 'Museo', 'franks-bar': 'Coctelería' })[id ?? ''];
+    const cambio = 'Sin fotos libres de los dos lugares.';
+    expect(controlar(p, { a: { molde: 'sin-sufrir', cambioDePlan: cambio } }, tipo)).toHaveLength(1);
+    expect(controlar(p, { a: { molde: 'a-o-b', mundo: 'noche', link: 'https://www.chehagamos.com/lugares/malba' } }, tipo)).toHaveLength(1);
+    expect(controlar(p, { a: { molde: 'sin-sufrir', cambioDePlan: cambio, mundo: 'comer', link: 'https://www.chehagamos.com/lugares/franks-bar' } }, tipo)).toEqual([]);
   });
 });
 

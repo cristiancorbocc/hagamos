@@ -125,7 +125,7 @@ export function informe({ hoy, filas, ganchos = {}, escritas = [], pruebas = [],
   top([...todas].sort((a, b) => b.veces - a.veces).slice(0, 5), '## Lo mejor de toda la historia');
 
   L.push('', '## Qué rinde: la semana contra toda la historia', '', `Veces lo normal (1 = lo normal de la red). Con menos de ${MIN_FIRME} piezas es una pista.`);
-  for (const [dim, nombre] of [['molde', 'Molde'], ['gancho', 'Gancho'], ['turno', 'Momento']]) {
+  for (const [dim, nombre] of [['molde', 'Molde'], ['gancho', 'Gancho'], ['turno', 'Momento'], ['mundo', 'Mundo (entretenimiento contra libre)']]) {
     const ds = new Map(agruparVeces(sem, dim).map((x) => [x.valor, x]));
     const siempre = agruparVeces(todas, dim).filter((x) => !['sin-molde', '(video aparte)'].includes(x.valor) && (x.n >= 3 || ds.has(x.valor)));
     if (!siempre.length) continue;
