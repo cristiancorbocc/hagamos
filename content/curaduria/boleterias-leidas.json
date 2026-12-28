@@ -1267,8 +1267,16 @@
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/sunset-cachengue-8778": {
+    "leida": "2026-12-28",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/sunset-cachengue-9075": {
     "leida": "2026-12-23",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/sunset-cachengue-9111": {
+    "leida": "2026-12-28",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/sunset-cachengue-9243": {
@@ -1466,6 +1474,10 @@
   "https://livepass.com.ar/events/cosmic-funk-en-cafe-berlin-2026-12-26-23-00-00-0300": {
     "leida": "2026-12-26",
     "resultado": "ok"
+  },
+  "https://livepass.com.ar/events/ctm-en-san-miguel": {
+    "leida": "2026-12-28",
+    "resultado": "fuera de CABA (coordenadas)"
   },
   "https://livepass.com.ar/events/cuarteto-vega-cimino-lucero-ponsard-en-ccnu": {
     "leida": "2026-12-20",
@@ -1739,6 +1751,10 @@
     "leida": "2026-12-13",
     "resultado": "ok"
   },
+  "https://livepass.com.ar/events/piazzolla-lans-sivori-en-cafe-berlin": {
+    "leida": "2026-12-28",
+    "resultado": "ok"
+  },
   "https://livepass.com.ar/events/plan-vereda-en-ccnu": {
     "leida": "2026-12-13",
     "resultado": "ok"
@@ -1777,6 +1793,10 @@
   },
   "https://livepass.com.ar/events/show-de-ensambles-jazz-ba-en-ccnu-2026-12-19-17-30-00-0300": {
     "leida": "2026-12-13",
+    "resultado": "ok"
+  },
+  "https://livepass.com.ar/events/silvina-garre-en-cafe-berlin-2027-03-05-20-45-00-0300": {
+    "leida": "2026-12-28",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/sin-ley-en-club-re-quilmes": {
