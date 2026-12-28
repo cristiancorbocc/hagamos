@@ -2,7 +2,7 @@
   "date": "2026-12-28",
   "publishAt": "11:30",
   "pillar": "Barrios",
-  "estilo": "naranja",
+  "estilo": "papel",
   "link": "https://www.chehagamos.com/barrios/la-boca",
   "music": "ninguna",
   "piezaDelDueno": {
@@ -41,12 +41,12 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-naranja"
+    "variante": "tipo-papel"
   },
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 4,
+    "posicion": 2,
     "total": 7,
     "rol": "sigue"
   },

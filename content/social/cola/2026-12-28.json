@@ -3,7 +3,7 @@
   "publishAt": "12:30",
   "pillar": "Gratis",
   "molde": "gratis-y-bueno",
-  "estilo": "papel",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "Qué hacer gratis en Buenos Aires del 28 al 30 de diciembre #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-papel"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "link": "https://www.chehagamos.com/agenda/fin-de-ano",
   "piezaDelDueno": {
@@ -57,7 +57,7 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 2,
+    "posicion": 3,
     "total": 7,
     "rol": "sigue"
   },
