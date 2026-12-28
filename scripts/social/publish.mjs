@@ -34,7 +34,8 @@ import { SPECS, ganchoAparte, recortarHashtags } from './buenas-practicas.mjs';
 import { FEED_DESDE, SERIES, anotarSecuencia, hiloDe, serieDe } from './feed-armonia.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { estaPodada } from './podar-medios.mjs';
-import { REDES_BASE, anotarReintento, cerrada, igPausado, planDelReintento, sinPausadas } from './reintento.mjs';
+import { RUTA as RUTA_MANUAL, leerManual, lecturaDeApi, sumarLectura, tocaLeerApi } from './instagram-manual.mjs';
+import { REDES_BASE, anotarReintento, cerrada, frenoEscrituraIg, igPausado, planDelReintento, sinPausadas } from './reintento.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
 import { anotarHistorial, creditosDeVideo, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
 import * as X from './x.mjs';
@@ -207,7 +208,10 @@ const igReady = () => Boolean(env.IG_TOKEN && env.IG_USER_ID) && !igPausado();
  * @param {any} path
  * @param {any} [opts]
  */
-const ig = (path, opts = {}) => api(`${IG}${path}`, { token: env.IG_TOKEN, ...opts });
+const ig = async (path, opts = {}) => {
+  frenoEscrituraIg(opts.method);
+  return api(`${IG}${path}`, { token: env.IG_TOKEN, ...opts });
+};
 
 /**
  * @param {Post} post
@@ -302,7 +306,7 @@ async function igStories(urls, isVideo) {
 }
 
 /** Datos para que el agente aprenda: cuenta, últimas publicaciones con métricas y comentarios (sin nombres de usuario). */
-async function igSync() {
+async function igSync({ propios = true } = {}) {
   const account = await ig(`/${env.IG_USER_ID}?fields=followers_count,follows_count,media_count`);
   const { data: media = [] } = await ig(`/${env.IG_USER_ID}/media?fields=id,caption,media_type,timestamp,permalink,like_count,comments_count&limit=20`);
   for (const m of media) {
@@ -325,7 +329,7 @@ async function igSync() {
     } catch (e) {
       m.insights = { error: String(e.message).slice(0, 120) };
     }
-    if (m.comments_count > 0) {
+    if (propios && m.comments_count > 0) {
       const { data: comments = [] } = await ig(`/${m.id}/comments?fields=id,text,timestamp,replies{id,from}&limit=50`);
       // Sin nombre de usuario: no guardamos datos personales. Solo si ya respondimos nosotros.
       m.comments = comments.map((/** @type {any} */ c) => ({
@@ -339,7 +343,7 @@ async function igSync() {
   }
   // Los reels de prueba no siempre aparecen en la lista del perfil: se piden por id para poder compararlos.
   const vistos = new Set(media.map((/** @type {any} */ m) => m.id));
-  for (const id of idsDePrueba()) {
+  for (const id of propios ? idsDePrueba() : []) {
     if (vistos.has(id)) {
       media.find((/** @type {any} */ m) => m.id === id).prueba = true;
       continue;
@@ -353,6 +357,23 @@ async function igSync() {
     }
   }
   return { fetchedAt: new Date().toISOString(), account, media };
+}
+
+/** Cuenta que se sube a mano: baja los números de sus reels, solo lectura (dueño, 28/12/2026). Un error no frena a las otras redes. */
+async function igLeerManual() {
+  const manual = leerManual() ?? { cuenta: '@chehagamos.ba', desde: '2026-12-25' };
+  const at = new Date().toISOString();
+  try {
+    const dir = 'content/social/cola';
+    const cola = readdirSync(dir).filter((f) => /^\d{4}-\d\d-\d\d.*\.json$/.test(f)).map((f) => ({ stem: f.slice(0, -5), post: readJson(`${dir}/${f}`, {}) }));
+    const { sinPieza, ...lectura } = lecturaDeApi(await igSync({ propios: false }), cola, at);
+    writeJson(RUTA_MANUAL, { ...sumarLectura(manual, lectura), apiAt: at, apiError: null, sinPieza });
+    return `Instagram: ${lectura.piezas.length} reels leídos, ${sinPieza.length} sin pieza (solo lectura; se sube a mano)`;
+  } catch (e) {
+    const apiError = String(e.message).slice(0, 160);
+    writeJson(RUTA_MANUAL, { ...manual, apiAt: at, apiError });
+    return `Aviso: Instagram no dejó leer las métricas (${apiError})`;
+  }
 }
 
 /**
@@ -1191,6 +1212,8 @@ export async function main() {
     }
     if (!DRY) writeJson(repliesPath, replies);
     report.push(`Instagram: ${sent} respuestas enviadas`);
+  } else if (igPausado() && !DRY && env.IG_TOKEN && tocaLeerApi(leerManual(), env.IG_USER_ID, fechaBA(new Date()), fechaBA)) {
+    report.push(await igLeerManual());
   } else report.push(igPausado() ? 'Instagram: en pausa (content/social/PAUSA-instagram); las demás redes siguen' : 'Instagram: sin credenciales (no se publica)');
 
   // 1b) Threads: renovar el token largo (60 días) cada 7. Un error acá no frena a las otras redes.

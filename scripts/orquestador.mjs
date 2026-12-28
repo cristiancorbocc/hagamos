@@ -111,6 +111,24 @@ const relojes = ROBOTS_RELOJ.map((r) => {
   }
 });
 
+// 1b bis) Pistas de redes: que haya leído cuentas, no solo que haya corrido (28/12/2026: falló cuatro noches en silencio).
+const meta = leerJson('content/curaduria/pistas-estado.json')?.meta;
+if (meta?.ultimo) {
+  const leyo = meta.leidas ?? (meta.resultado === 'ok' ? 1 : 0);
+  const poco = meta.de && leyo < meta.de / 2;
+  relojes.push({
+    id: 'pistas-lectura', nombre: 'Pistas de Instagram: lectura real', estado: !leyo ? ROJO : poco ? AMARILLO : VERDE, atrasoMin: null,
+    nota: leyo ? `${meta.de ? `leyó ${leyo} de ${meta.de} cuentas` : 'leyó'} (${meta.ultimo})` : `no leyó ninguna (${meta.ultimo}): ${String(meta.resultado).slice(0, 110)}`,
+  });
+}
+
+const igApi = leerJson('content/social/datos/instagram-manual.json');
+const igVieja = !igApi?.apiAt || now - Date.parse(igApi.apiAt) > 30 * 36e5;
+relojes.push({
+  id: 'instagram-metricas', nombre: 'Métricas de @chehagamos.ba', estado: igApi?.apiError ? ROJO : igVieja ? AMARILLO : VERDE, atrasoMin: null,
+  nota: igApi?.apiError ?? (igVieja ? 'sin lectura por la API en más de 30 h (¿están IG_TOKEN e IG_USER_ID de la cuenta nueva?)' : `${Object.keys(igApi.piezas ?? {}).length} piezas; ${igApi.sinPieza?.length ?? 0} reels sin reconocer`),
+});
+
 // 1c) Agenda desde la PC del dueño (tarea de Windows, sin cron de Actions): por su último commit.
 try {
   const ultima = git('log', '-1', '-E', '--grep=^Agenda desde la PC: [0-9]+ de fuentes', '--format=%ct').trim();

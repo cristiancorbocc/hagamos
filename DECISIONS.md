@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## @chehagamos.ba lee las 91 cuentas de planes; se sube a mano (28/12/2026)
+
+- Dueño: «quiero seguir haciendo la auditoría sobre esas 91 cuentas para ver e inspirarme en nuevos planes […] no vamos a subir absolutamente
+  nada vía API». Y después: «sí quiero la API para bajar información y que vos hagas un reporte interno […] Lo único que no quiero es subir
+  contenido». Los números de sus reels se leen una vez por día y entran al análisis de los lunes. Reemplaza lo del 24/12 en un solo punto: la cuenta nueva sí se conecta, pero solo para leer.
+- Riesgo avisado: según soporte de Meta, @chehagamos cayó por usar la API siendo nueva. Por eso lee una cuenta cada 2 segundos y, con tres
+  rechazos seguidos, corta. El parte avisa si no leyó.
+
 ## Lo prometido al dueño sale, llega y se controla (28/12/2026; auditoría de procesos)
 
 - **Análisis de contenido, todos los lunes** (dueño): la semana pasada y toda la historia, «para comenzar a evaluar y armar diferentes tipos de

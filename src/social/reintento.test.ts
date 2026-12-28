@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 // @ts-expect-error módulo .mjs sin tipos
 import { THREADS_TARDE_MIN, decidirYoutube, isDue } from '../../scripts/social/publish.mjs';
 // @ts-expect-error módulo .mjs sin tipos
-import { REDES_BASE, THREADS_VENTANA_MIN, anotarReintento, cerrada, enVentanaNormal, pendientes, problemasDeReintento, planDelReintento, redesListas, redesPendientes, igPausado, sinPausadas, turnoActual } from '../../scripts/social/reintento.mjs';
+import { REDES_BASE, THREADS_VENTANA_MIN, anotarReintento, cerrada, enVentanaNormal, frenoEscrituraIg, pendientes, problemasDeReintento, planDelReintento, redesListas, redesPendientes, igPausado, sinPausadas, turnoActual } from '../../scripts/social/reintento.mjs';
 // @ts-expect-error módulo .mjs sin tipos
 import { prepararReserva } from '../../scripts/social/reintento-reserva.mjs';
 
@@ -272,6 +272,12 @@ describe('RED-14: reintento de un reel sin voz', () => {
     expect(problemasDeReintento({}, 'x', o)).toEqual([]);
     expect(problemasDeReintento({ voz: { texto: 'hola' } }, 'sin-sello', o)).toEqual([]);
     rmSync(root, { recursive: true, force: true });
+  });
+
+  it('en pausa nada escribe en Instagram por la API; leer sí (dueño, 28/12/2026)', () => {
+    for (const m of ['POST', 'delete']) expect(() => frenoEscrituraIg(m, true)).toThrow(/en pausa/);
+    expect(() => frenoEscrituraIg(undefined, true)).not.toThrow();
+    expect(() => frenoEscrituraIg('POST', false)).not.toThrow();
   });
 
   it('la pausa de Instagram saca solo a Instagram (dueño, 24/12/2026)', () => {

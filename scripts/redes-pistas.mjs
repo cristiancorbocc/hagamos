@@ -26,6 +26,9 @@ import { actualizarInteres } from '../src/events/interes.ts';
 export const CUENTAS = 'content/curaduria/cuentas-pistas.json';
 export const ESTADO = 'content/curaduria/pistas-estado.json';
 export const INFORME = 'content/curaduria/pistas-redes.md';
+/** Una lectura cada 2 s y freno a los 3 rechazos: la cuenta que lee es nueva (28/12/2026). */
+export const PAUSA_META_MS = 2000;
+export const FALLOS_META_MAX = 3;
 /** Interés por actividad (me gusta + comentarios de posts que la nombran): lo lee la portada, "Destacados de hoy". */
 export const INTERES = 'content/agenda/interes.json';
 export const META_BASE = 'https://graph.facebook.com/v23.0';
@@ -171,18 +174,26 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
   const mes = mesDe(hoy);
   const lecturas = [];
   const leidosConInteres = [];
+  let leidasMeta = 0;
+  let fallosSeguidos = 0;
   for (const c of elegirCuentas(conf.cuentas ?? [], estado.leidas ?? {}, porNoche)) {
     let posts = null;
     let via = '';
     const errores = [];
-    if (metaListo) {
+    // Tres rechazos seguidos: es el permiso o la cuenta, no una cuenta ajena. No se insiste con las que faltan (28/12/2026).
+    if (metaListo && fallosSeguidos >= FALLOS_META_MAX) errores.push(`Meta: no se insiste, ${FALLOS_META_MAX} rechazos seguidos`);
+    else if (metaListo) {
+      if (fetchImpl === fetch && lecturas.length) await new Promise((r) => setTimeout(r, PAUSA_META_MS));
       try {
         posts = await leerMeta(c.handle, env, fetchImpl);
         via = 'Meta';
+        leidasMeta += 1;
+        fallosSeguidos = 0;
         estado.meta = { ultimo: hoy, resultado: 'ok' };
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e);
         errores.push(msg);
+        fallosSeguidos += 1;
         estado.meta = { ultimo: hoy, resultado: msg };
       }
     }
@@ -215,6 +226,7 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
     lecturas.push({ handle: c.handle, via: via || 'sin leer', error: posts ? '' : errores.join('; '), posts: nuevos });
     console.log(`pistas: @${c.handle} ${posts ? `${via}, ${nuevos.length} posts nuevos` : `no se pudo leer (${errores.join('; ')})`}`);
   }
+  if (metaListo) estado.meta = { ...estado.meta, leidas: leidasMeta, de: lecturas.length };
   estado.vistos = podarVistos(estado.vistos ?? {}, hoy);
   estado.leidas = Object.fromEntries(Object.entries(estado.leidas ?? {}).sort(([a], [b]) => a.localeCompare(b)));
   console.log(`pistas: créditos de Firecrawl en ${mes}: ${estado.creditos?.[mes] ?? 0} de ${tope}`);

@@ -17,6 +17,10 @@ export function frescura(datos = {}, { ahora = new Date(), pausadoIg = false, ma
     const corte = d.fetchedAt ?? null;
     if (red === 'instagram' && pausadoIg) {
       const n = Object.keys(manual?.piezas ?? {}).length;
+      if (manual?.apiAt) {
+        const horas = Math.round((ahora.getTime() - Date.parse(manual.apiAt)) / 36e5);
+        return { red, nombre, estado: manual.apiError || horas > HORAS_VIEJO + 6 ? 'atrasada' : 'al día', corte: manual.fetchedAt ?? null, nota: manual.apiError ? String(manual.apiError).slice(0, 120) : `${n} piezas de ${manual.cuenta}, solo lectura; ${manual.sinPieza?.length ?? 0} sin reconocer` };
+      }
       return { red, nombre, estado: 'en pausa', corte, nota: `cuenta nueva ${manual?.cuenta ?? '@chehagamos.ba'} a mano (${n} piezas medidas); la anterior quedó fija` };
     }
     if (!corte) return { red, nombre, estado: 'sin datos', corte, nota: d.error ? String(d.error).slice(0, 120) : '' };

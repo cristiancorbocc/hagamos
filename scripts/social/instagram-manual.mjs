@@ -1,6 +1,6 @@
 // Instagram a mano (dueño, 25/12/2026: «Usemos sólo esos datos para hacer el análisis e ir aprendiendo»). La cuenta nueva
-// @chehagamos.ba no se conecta a la API: los números salen de las capturas de Estadísticas que manda el dueño por chat y
-// de lo que muestra el perfil público. Las dos cuentas nunca se mezclan (otra audiencia, otro promedio): con MIN_PIEZAS
+// @chehagamos.ba se sube a mano. Desde el 28/12/2026 los números los baja la API una vez por día, solo lectura (`lecturaDeApi`; dueño:
+// «sí quiero la API para bajar información […] lo único que no quiero es subir»); las capturas del dueño quedan de respaldo. Las dos cuentas nunca se mezclan (otra audiencia, otro promedio): con MIN_PIEZAS
 // medidas decide SOLO la nueva; hasta ahí sigue de punto de partida lo aprendido con la anterior. Sin esa espera, el
 // mejor molde («Gratis y bueno», 1,58) bajaba a 0,69 sin un solo dato en contra (medido el 25/12/2026).
 //   node scripts/social/instagram-manual.mjs <lectura.json>     suma una lectura (nada inventado: dato que no se lee, no va)
@@ -81,6 +81,44 @@ export function separarCuentaAnterior(hist, desde) {
   const fechas = Object.fromEntries(Object.entries(hist?.fechas ?? {}).map(([f, { instagram, ...r }]) => [f, instagram == null ? r : f < desde ? { ...r, instagram_anterior: instagram } : { ...r, instagram }]));
   return { ...hist, fechas };
 }
+
+/** La cuenta que Meta cerró: sus números no se piden más ni se mezclan con los de la nueva. */
+export const CUENTA_ANTERIOR = '17841440453287173';
+
+const palabras = (s) => new Set(String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z0-9]{4,}/g) ?? []);
+const textosDe = (p) => [p.title, p.instagram?.caption, p.tiktok?.title, p.tiktok?.caption, p.youtube?.title, p.youtube?.description, p.facebook?.text].filter(Boolean).join(' ');
+
+/**
+ * De qué pieza es un reel subido a mano (puro): la que comparte las palabras del comienzo del texto, escrita para esos días. Si dos
+ * se parecen igual o ninguna alcanza, null: queda en `sinPieza` y no se adivina. `cola`: [{ stem, post }].
+ */
+export function piezaDe(m, cola) {
+  const inicio = palabras(String(m.caption ?? '').replace(/#\S+/g, '').slice(0, 160));
+  if (inicio.size < 3) return null;
+  const dias = (stem) => (Date.parse(m.timestamp) - Date.parse(`${stem.slice(0, 10)}T00:00:00-03:00`)) / 864e5;
+  const [a, b] = cola
+    .filter(({ stem }) => dias(stem) >= -1 && dias(stem) <= 4)
+    .map(({ stem, post }) => { const t = palabras(textosDe(post)); return { stem, parecido: [...inicio].filter((x) => t.has(x)).length / inicio.size }; })
+    .sort((x, y) => y.parecido - x.parecido);
+  return a && a.parecido >= 0.6 && a.parecido - (b?.parecido ?? 0) >= 0.15 ? a.stem : null;
+}
+
+/** Lo que devuelve la API con la forma de una lectura (puro). Un reel cuyos números fallaron no entra: no se carga como cero. */
+export function lecturaDeApi({ account, media = [] }, cola, at) {
+  const piezas = [], sinPieza = [];
+  for (const m of media) {
+    const i = m.insights ?? {};
+    if (i.error || (i.views == null && i.reach == null)) continue;
+    const stem = piezaDe(m, cola);
+    if (!stem || piezas.some((p) => p.stem === stem)) { sinPieza.push({ id: m.id, permalink: m.permalink, subido: m.timestamp, vistas: i.views }); continue; }
+    piezas.push({ stem, subido: m.timestamp, vistas: i.views, alcance: i.reach, guardados: i.saved, envios: i.shares, likes: m.like_count, comentarios: m.comments_count, follows: i.follows,
+      segundosVistos: i.ig_reels_avg_watch_time == null ? null : i.ig_reels_avg_watch_time / 1000 });
+  }
+  return { at, seguidores: account?.followers_count, piezas, sinPieza };
+}
+
+/** ¿Toca leer? Una vez por día y nunca con el número de la cuenta anterior. */
+export const tocaLeerApi = (manual, idCuenta, hoy, fecha) => Boolean(idCuenta) && idCuenta !== CUENTA_ANTERIOR && !(manual?.apiAt && fecha(new Date(manual.apiAt)) === hoy);
 
 if (process.argv[1]?.endsWith('instagram-manual.mjs')) {
   const l = JSON.parse(readFileSync(process.argv[2], 'utf8'));

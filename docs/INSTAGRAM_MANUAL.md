@@ -6,8 +6,10 @@ Dueño, 24/12/2026: el soporte de Meta le dijo que el problema con @chehagamos f
 abre otra cuenta y **el primer y el segundo mes se sube a mano**; después se evalúa volver a la API.
 
 ## Reglas
-- `content/social/PAUSA-instagram` queda puesto hasta que el dueño diga que se vuelve a la API. La cuenta nueva no se conecta a la
-  App, a los secretos (`IG_TOKEN`, `IG_USER_ID`) ni a ninguna herramienta de terceros.
+- **Por la API solo se lee; nunca se sube** (dueño, 28/12/2026: «no vamos a subir absolutamente nada vía API […] lo vamos a seguir subiendo de
+  manera manual»). La cuenta se conecta (`IG_TOKEN`, `IG_USER_ID`) para dos lecturas: las 91 cuentas de planes (`scripts/redes-pistas.mjs`, cada noche)
+  y los números de los reels propios (`publish.mjs`, una vez por día; dueño: «sí quiero la API para bajar información»). `content/social/PAUSA-instagram` queda puesto hasta que el dueño lo diga: con ese archivo, `frenoEscrituraIg` corta
+  publicar, responder y borrar. Ninguna herramienta de terceros.
 - **Misma frecuencia que las otras redes desde el 25/12/2026** (dueño, 24/12). Dos tareas de la PC le mandan al dueño, en cada turno,
   «el video, la imagen de portada, el texto y nada más» (`che-hagamos-reel-instagram-en-punto` y `-y-media`; bajan con
   `C:\Users\ACER\HAGAMOS_reels-a-mano\bajar.mjs`). Necesitan la PC prendida y Claude abierto. Claude había sugerido uno por día.
@@ -21,7 +23,9 @@ abre otra cuenta y **el primer y el segundo mes se sube a mano**; después se ev
 3. Instagram → + → Reel → elegir el video → Siguiente (sin sumar música: ya la trae).
 4. Editar portada → elegir la portada descargada. Pegar el texto. Compartir.
 
-## Cómo aprende sin API (dueño, 25/12/2026: «Usemos sólo esos datos para hacer el análisis e ir aprendiendo»)
+Desde el 28/12/2026 los números los baja la API. Lo de abajo queda de respaldo por si la lectura falla o deja reels sin reconocer (`sinPieza`).
+
+## Cómo aprende con capturas (dueño, 25/12/2026: «Usemos sólo esos datos para hacer el análisis e ir aprendiendo»)
 1. Una vez por semana (lunes) el dueño manda por chat capturas del Panel profesional: resumen de 7 días y la lista de reels por
    visualizaciones, alcance, guardados y compartidos; de los dos mejores, sus estadísticas (retención y seguidores).
 2. Quien las recibe arma la lectura (formato arriba de `scripts/social/instagram-manual.mjs`), pieza por pieza con el turno de la cola. **Dato

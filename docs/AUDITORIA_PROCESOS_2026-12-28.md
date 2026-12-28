@@ -18,6 +18,7 @@ podía salir seis horas tarde, quedar solo en el repositorio o cortarse por un p
 | Respuesta de mails (09:00) | Se cortó 11 veces entre el 10 y el 28/12 | Quedaba esperando un permiso que nadie veía. El patrón apunta a que escribía en una carpeta protegida | El registro y las instrucciones viven en otra carpeta, comandos de a uno. **Falta verla terminar una corrida** |
 | Consultas comerciales por mail | Se anotaban en la planilla y nadie avisaba ni contestaba | La tarea de contactos solo lee y la de las 09:00 solo sabía de difusión | Modelo D con el criterio del dueño, y aviso al celular de todo mail que lo espera |
 | Reporte al anunciante (lunes 09:00) | Salía, pero el dueño no se enteraba | Sin aviso y fuera de la tabla de `ESTADO.md` | Aviso al celular: salió, rebotó o no salió |
+| Pistas de Instagram (91 cuentas) | Corre a horario, pero no lee ninguna desde el 24/12. La primera versión de esta auditoría la daba por buena: error | Apunta a la cuenta que Meta cerró, y nadie miraba el resultado | El parte avisa si no leyó. 👤 Cargar el token y el número de @chehagamos.ba |
 | Threads | Sin publicar desde el 27/12 22:00 | El cambio de contraseña anuló el permiso | 👤 Renovarlo: pasos en `content/orquestador/pendientes-dueno.md` |
 | Instagram | 0 piezas medidas en la cuenta nueva | Va a mano y se mide con capturas | 👤 Mandar las capturas de los lunes |
 
@@ -36,8 +37,8 @@ podía salir seis horas tarde, quedar solo en el repositorio o cortarse por un p
 
 ## Lo que funciona bien
 
-Las 14 rutinas de la nube (curadores, guardianes, SEO, contenido nuevo, orquestador), analytics y guardián a horario, pistas
-de redes, Pinterest (5 por día), YouTube, Facebook, subida del sitio, agenda desde la compu, pedido de fotos a lugares, citas en
+Las 14 rutinas de la nube (curadores, guardianes, SEO, contenido nuevo, orquestador), analytics y guardián a horario,
+Pinterest (5 por día), YouTube, Facebook, subida del sitio, agenda desde la compu, pedido de fotos a lugares, citas en
 IAs y respaldo al Drive.
 
 ## Cómo no vuelve a pasar
