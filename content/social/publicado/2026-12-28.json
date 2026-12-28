@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-28T15:30:04.327Z",
-    "corte": "tiktok"
+    "estado": "PROCESSING_DOWNLOAD"
   },
   "facebook": {
     "id": "1683601626790907",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-28",
     "texto_final": "Lunes 28: Arte Mutante, de Raúl Pesce, en el Centro Cultural de la Cooperación. Martes 29: fotos inéditas de Alicia D'Amico en el Teatro San Martín. Miércoles 30: clase de folklore y peña en la Casa de la Cultura. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes",
     "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
