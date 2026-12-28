@@ -1253,19 +1253,19 @@
     },
     "Agenda": {
      "n": 7,
-     "seguidores": 105,
+     "seguidores": 103,
      "indice": 0.4
     }
    },
    "turnos": {
     "noche": {
      "n": 69,
-     "seguidores": 7048,
+     "seguidores": 7047,
      "indice": 0.97
     },
     "tarde": {
      "n": 51,
-     "seguidores": 5597,
+     "seguidores": 5596,
      "indice": 1.04
     },
     "mañana": {
@@ -1562,7 +1562,7 @@
     },
     "se-termina × Agenda": {
      "n": 6,
-     "seguidores": 93,
+     "seguidores": 91,
      "indice": 0.43
     },
     "a-o-b × Cultura": {
