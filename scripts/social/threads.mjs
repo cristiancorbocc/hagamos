@@ -20,6 +20,8 @@ import { conTextoFinal } from './texto-final.mjs';
 import { motivoMeta } from './meta-errores.mjs';
 import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
 
+/** @typedef {Record<string, any>} Post Pieza de la cola (la misma forma abierta que en publish.mjs). */
+
 export const TH = 'https://graph.threads.net/v1.0';
 export const MAX_CHARS = 480; // Threads permite 500: margen para que nunca corte.
 export const MIN_ANTICIPACION_MIN = 240; // 4 h entre ahora y el inicio del evento (hora de Buenos Aires).

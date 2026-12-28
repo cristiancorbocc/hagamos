@@ -25,7 +25,7 @@ podía salir seis horas tarde, quedar solo en el repositorio o cortarse por un p
 
 | Proceso | Reparo | Mejora |
 |---|---|---|
-| Publicación de redes | 86 % en hora del 20 al 26/12; el 27/12 dos turnos salieron más de 80 minutos tarde | Threads explica buena parte. Volver a medir el lunes 04/01 |
+| Publicación de redes | 83 % en hora del 21 al 27/12; el 27/12 dos turnos salieron más de 80 minutos tarde | Threads explica buena parte. Volver a medir el lunes 04/01 |
 | Agenda de las 03:30 | Falló el 26 y el 27/12; la corrida siguiente anduvo | La vigila la alarma. Si falla un tercer día, buscar la causa |
 | Examen de fichas | «100 % bien» sale de 3 fichas: 27 de 30 quedan para mirar a mano | El orquestador completa las 27; hasta entonces el número no vale |
 | TikTok | 31 de 43 videos de la semana salieron sin texto | TikTok no deja cargarlo desde la bandeja: 👤 pegarlo al publicar |
