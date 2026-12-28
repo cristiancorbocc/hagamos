@@ -5,13 +5,13 @@
 - Muestra: 12 Shorts; promedio de la cuenta **30 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (34 vistas, n=4); menos **26 a 40 s** (22, n=6).
-- Cómo arranca el título: más **otro** (43 vistas, n=6); menos **número + categoría ("3 mercados…")** (8, n=4).
+- Duración: más **más de 40 s** (34 vistas, n=4); menos **26 a 40 s** (21, n=6).
+- Cómo arranca el título: más **otro** (42 vistas, n=6); menos **número + categoría ("3 mercados…")** (8, n=4).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 86 | 5 | placas | sin dato | San Telmo: la historia del barrio y 5 planes para hacer |
+| 88 | 5 | placas | sin dato | San Telmo: la historia del barrio y 5 planes para hacer |
 | 56 | 1 | placas | más de 40 s | Costanera Norte en Navidad: la única avenida que da al río #Shorts |
 | 56 | 1 | placas | más de 40 s | ¿De qué barrio es el Luna Park? 3 lugares que casi todos erran #Shorts |
 | 43 | 2 | placas | 26 a 40 s | Puerto Madero, La Boca y Mataderos: 3 planes gratis #Shorts |
@@ -25,14 +25,14 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin dato | 2 (poco) | 48 | 3 |
+| sin dato | 2 (poco) | 49 | 3 |
 | más de 40 s | 4 | 34 | 0.5 |
-| 26 a 40 s | 6 | 22 | 0.7 |
+| 26 a 40 s | 6 | 21 | 0.7 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| otro | 6 | 43 | 1.5 |
+| otro | 6 | 42 | 1.5 |
 | pregunta | 2 (poco) | 37 | 0.5 |
 | número + categoría ("3 mercados…") | 4 | 8 | 0.5 |
 

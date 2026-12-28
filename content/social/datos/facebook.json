@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-28T00:51:59.144Z",
+  "fetchedAt": "2026-12-28T00:58:51.234Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114531391566504",
+      "createdAt": "2026-12-28T00:52:06+0000",
+      "url": "https://www.facebook.com/reel/2832648003799344/",
+      "text": "Tres planes gratis para la semana:\nÁrbol, las fotos de Ángela Copello en la Casa de la Cultura (lunes 28), Estado de Asamblea, de Gabriela Golder, en ArtHaus (m",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114518983566504",
       "createdAt": "2026-12-27T23:30:38+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-24T23:30:58+0000",
       "url": "https://www.facebook.com/reel/1489100776644028/",
       "text": "¡Desde 1580 en su sitio! El Cabildo guarda el Estandarte Real y el Arca de Caudales; el museo abrió en 1939.\n¿Lo conocías por dentro? https://www.chehagamos.com",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113583493566504",
-      "createdAt": "2026-12-24T21:30:36+0000",
-      "url": "https://www.facebook.com/reel/1774389320795757/",
-      "text": "¿Mito o verdad? El MARQ, en Retiro, es enorme (mito:\ntiene 280 m² en cuatro pisos), funciona en un viejo tanque de agua (verdad: edificio de 1915) y lo creó la ",
       "reactions": 0,
       "comments": 0,
       "shares": 0
