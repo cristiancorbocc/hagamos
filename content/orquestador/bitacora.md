@@ -541,3 +541,8 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - Parte 🟡 (0 en rojo). Redes: 6 turnos vencidos salieron en las 5 redes (TikTok a bandeja), sin fallos sin recuperar, Pinterest 5/5.
 - Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Agenda: nada vencido. Sin despachos.
 - Amarillos: puntualidad semanal 86 % (Threads 70 %); meta del mes fuera de ritmo (proyección 1276 de 2000); redes sociales ▼56 %; posible robot en Analytics (3 sesiones San Nicolás). Sin pendientes nuevos para el dueño.
+
+## Orquestador (27/12/2026 23:30)
+- Parte 🔴 (1 en rojo). Redes: 6 turnos vencidos; 18:30 salió 88 min tarde y 20:30 82 min tarde (cron atrasado de GitHub); 22:00 no salió en Threads por token invalidado (cambio de contraseña). Pinterest 5/5, TikTok 19/20 sin perdidos.
+- Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Agenda de mañana: nada vencido. Sin despachos posibles: el token es un secreto (tarea del dueño).
+- Pendiente nuevo para el dueño: renovar `THREADS_ACCESS_TOKEN`. Puntualidad semanal 86 % (Threads 70 %).

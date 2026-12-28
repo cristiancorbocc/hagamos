@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-27T14:48:38.137Z",
+  "generadoEn": "2026-12-28T02:37:02.515Z",
   "fecha": "2026-12-27",
-  "hora": "11:48",
+  "hora": "23:37",
   "general": "🔴",
   "senales": [
     {
@@ -118,13 +118,35 @@
     }
   ],
   "turnos": {
-    "estado": "🟢",
-    "vencidos": 1,
-    "problemas": []
+    "estado": "🔴",
+    "vencidos": 6,
+    "problemas": [
+      {
+        "fecha": "2026-12-27",
+        "hora": "18:30",
+        "stem": "2026-12-27-7",
+        "grave": true,
+        "falta": "salió 88 min tarde (facebook, tiktok, youtube)"
+      },
+      {
+        "fecha": "2026-12-27",
+        "hora": "20:30",
+        "stem": "2026-12-27-8",
+        "grave": true,
+        "falta": "salió 82 min tarde (threads)"
+      },
+      {
+        "fecha": "2026-12-27",
+        "hora": "22:00",
+        "stem": "2026-12-27-4",
+        "grave": false,
+        "falta": "falta en threads"
+      }
+    ]
   },
   "puntualidad": {
     "estado": "🟡",
-    "nota": "20/12 al 26/12: 86 % en hora (173 de 201; Instagram 92 %, Facebook 91 %, TikTok (bandeja) 88 %, YouTube 91 %, Threads 70 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
+    "nota": "20/12 al 26/12: 86 % en hora (173 de 201; Instagram 92 %, Facebook 91 %, TikTok (bandeja) 88 %, YouTube 91 %, Threads 70 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 1. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
     "estado": "🟢",
@@ -137,7 +159,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 337 ms) · 2016 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 378 ms) · 2017 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -203,7 +225,7 @@
   },
   "agenda": {
     "estado": "🟢",
-    "nota": "1211 planes vigentes · próximos 14 días: 93 % con hora (meta 90) y 58 % con costo confirmado (meta 80) · Firecrawl: quedan 955 de 1000 hasta el 06/01 (93 por día) · gasto del período por quién: curador 42, import-events 4, navegador 0 · lecturas gratis por el navegador propio: 54",
+    "nota": "1211 planes vigentes · próximos 14 días: 93 % con hora (meta 90) y 58 % con costo confirmado (meta 80) · Firecrawl: quedan 516 de 1000 hasta el 06/01 (52 por día) · gasto del período por quién: curador 44, import-events 4, navegador 0 · lecturas gratis por el navegador propio: 54",
     "cuenta": {
       "total": 1211,
       "stand-up": 33,
@@ -223,64 +245,65 @@
   },
   "pedidos": [
     "👤 Para el dueño: bajar las fotos de Salto y Suipacha desde otra red (comando en la bitácora del 26/12) para que entren las dos. _(content/escapadas/bitacora.md)_",
-    "👤 Para el dueño: si el 10/01 siguen sin fuente de 2026, conviene que una sesión con red mire a mano Doda, V_ONCE y La Ópera antes del tope del 16/01. _(content/guardian/bitacora.md)_",
-    "👤 Para el dueño: proponemos sumar un botón \"+\" de Mi lista en cada tarjeta de la agenda (hoy hay que abrir el plan y bajar). _(content/ux/bitacora.md)_"
+    "👤 Para el dueño: si el 10/01 siguen sin fuente de 2026, conviene que una sesión con red mire a mano Doda, V_ONCE y La Ópera antes del tope del 16/01. _(content/guardian/bitacora.md)_"
   ],
-  "avisos": [],
+  "avisos": [
+    "🟡 El repo es una copia corta (shallow): las edades pueden salir falsas. Corré `git fetch --unshallow` y repetí."
+  ],
   "relojes": [
     {
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
       "estado": "🟢",
-      "atrasoMin": 20,
-      "nota": "tocaba 12-27 03:30 ART; guardó 12-27 04:01, atraso 20 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
       "estado": "🟢",
-      "atrasoMin": 15,
-      "nota": "tocaba 12-27 04:30 ART; guardó 12-27 04:48, atraso 15 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟢",
-      "atrasoMin": 51,
-      "nota": "tocaba 12-27 06:00 ART; guardó 12-27 07:02, atraso 51 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🟢",
-      "atrasoMin": 25,
-      "nota": "tocaba 12-27 00:20 ART; guardó 12-27 00:46, atraso 25 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "semanal",
       "nombre": "Resumen semanal (lunes)",
-      "estado": "🔴",
-      "atrasoMin": 184,
-      "nota": "tocaba 12-21 08:47 ART; guardó 12-21 11:54, atraso 184 min"
+      "estado": "🟢",
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "agenda-pc",
       "nombre": "Agenda desde la PC (Teatrina)",
-      "estado": "🟢",
+      "estado": "🟡",
       "atrasoMin": null,
-      "nota": "subió hace 1 h"
+      "nota": "no se pudo medir: la copia del repo es corta (git fetch --unshallow y repetí)"
     }
   ],
   "fallosRedes": {
-    "estado": "🟢",
-    "nota": "sin fallos sin recuperar (ayer y hoy)"
+    "estado": "🟡",
+    "nota": "1 fallo(s) sin recuperar entre ayer y hoy: threads ×1 (2026-12-27-4: Error validating access token: The session has been invalidated because the user changed t)"
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 1/5 (tocaban 1 a las 11:48), último pin 2026-12-27 10:30.",
-    "hoy": 1,
-    "esperados": 1,
-    "ultimo": "2026-12-27 10:30",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:37), último pin 2026-12-27 19:27.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-27 19:27",
     "errorsSeguidos": 0
   },
   "mediciones": {
@@ -294,9 +317,9 @@
     "filas": []
   },
   "estadoMd": {
-    "estado": "🟢",
-    "lineas": 130,
-    "nota": "130 líneas, dentro de la regla."
+    "estado": "🟡",
+    "lineas": 134,
+    "nota": "134 líneas (la regla es ~120): condensar ESTADO.md."
   },
   "indexacion": {
     "estado": "🟡",

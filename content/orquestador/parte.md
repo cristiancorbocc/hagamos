@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-27 11:48 (Buenos Aires)
+# Parte del orquestador · 2026-12-27 23:37 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,12 +7,15 @@
 
 ## Redes (relojito)
 
-- 🟢 Turnos de hoy ya vencidos: 1, todos salieron en las 5 redes del robot (TikTok, a la bandeja).
-- 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
-- 🟡 Puntualidad de la semana: 20/12 al 26/12: 86 % en hora (173 de 201; Instagram 92 %, Facebook 91 %, TikTok (bandeja) 88 %, YouTube 91 %, Threads 70 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟢 Pinterest (5 pines por día): hoy 1/5 (tocaban 1 a las 11:48), último pin 2026-12-27 10:30.
-- Seguidores (la meta de las redes): Instagram 11 (sin 7 días) · Facebook 3 (+2 en 7 días) · YouTube 27 (+10 en 7 días) · Threads 1 (0 en 7 días) · TikTok 43 (+18 en 7 días)
-- 🟢 TikTok (lo publica el dueño desde la bandeja): 18 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 19 enviados. Se publican desde la notificación de TikTok.
+- 🔴 Turnos de hoy ya vencidos: 6.
+  - 18:30 (`publicado/2026-12-27-7.json`): salió 88 min tarde (facebook, tiktok, youtube)
+  - 20:30 (`publicado/2026-12-27-8.json`): salió 82 min tarde (threads)
+  - 22:00 (`publicado/2026-12-27-4.json`): falta en threads
+- 🟡 Fallos de ayer y hoy (`content/social/turnos/`): 1 fallo(s) sin recuperar entre ayer y hoy: threads ×1 (2026-12-27-4: Error validating access token: The session has been invalidated because the user changed t)
+- 🟡 Puntualidad de la semana: 20/12 al 26/12: 86 % en hora (173 de 201; Instagram 92 %, Facebook 91 %, TikTok (bandeja) 88 %, YouTube 91 %, Threads 70 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 1. Detalle: `node scripts/social/puntualidad.mjs`.
+- 🟢 Pinterest (5 pines por día): hoy 5/5 (tocaban 5 a las 23:37), último pin 2026-12-27 19:27.
+- Seguidores (la meta de las redes): Instagram 11 (sin 7 días) · Facebook 3 (+2 en 7 días) · YouTube 27 (+10 en 7 días) · Threads 1 (0 en 7 días) · TikTok 44 (+19 en 7 días)
+- 🟢 TikTok (lo publica el dueño desde la bandeja): 19 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 20 enviados. Se publican desde la notificación de TikTok.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
 
 ## Robots y agentes
@@ -40,12 +43,12 @@
 
 | | Robot | Detalle |
 |---|---|---|
-| 🟢 | Agenda + Quality Gate | tocaba 12-27 03:30 ART; guardó 12-27 04:01, atraso 20 min |
-| 🟢 | Analytics diario | tocaba 12-27 04:30 ART; guardó 12-27 04:48, atraso 15 min |
-| 🟢 | Robot guardián | tocaba 12-27 06:00 ART; guardó 12-27 07:02, atraso 51 min |
-| 🟢 | Pistas de redes | tocaba 12-27 00:20 ART; guardó 12-27 00:46, atraso 25 min |
-| 🔴 | Resumen semanal (lunes) | tocaba 12-21 08:47 ART; guardó 12-21 11:54, atraso 184 min |
-| 🟢 | Agenda desde la PC (Teatrina) | subió hace 1 h |
+| 🟢 | Agenda + Quality Gate | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Analytics diario | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Robot guardián | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Pistas de redes | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Resumen semanal (lunes) | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟡 | Agenda desde la PC (Teatrina) | no se pudo medir: la copia del repo es corta (git fetch --unshallow y repetí) |
 
 - Actions: 28476 min en 2026-12 en 3853 corridas (top 3: CI 10012 min, Subida a Cloudflare 6646 min, Redes 3786 min)
 
@@ -55,13 +58,13 @@
 
 ## Experimentos (registro único)
 
-- 27 experimentos para leer esta semana, 14 sin datos (21 con la fecha ya vencida; detalle en content/experimentos.md)
+- 28 experimentos para leer esta semana, 15 sin datos (21 con la fecha ya vencida; detalle en content/experimentos.md)
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 337 ms) · 2016 planes en la guía (piso 1000)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 378 ms) · 2017 planes en la guía (piso 1000)
 - 🟢 Recorrido del robot guardián: 2000 páginas sin problemas
-- 🟢 Cobertura de la agenda: 1211 planes vigentes · próximos 14 días: 93 % con hora (meta 90) y 58 % con costo confirmado (meta 80) · Firecrawl: quedan 955 de 1000 hasta el 06/01 (93 por día) · gasto del período por quién: curador 42, import-events 4, navegador 0 · lecturas gratis por el navegador propio: 54
+- 🟢 Cobertura de la agenda: 1211 planes vigentes · próximos 14 días: 93 % con hora (meta 90) y 58 % con costo confirmado (meta 80) · Firecrawl: quedan 516 de 1000 hasta el 06/01 (52 por día) · gasto del período por quién: curador 44, import-events 4, navegador 0 · lecturas gratis por el navegador propio: 54
 
 ## Números (medición)
 
@@ -94,10 +97,13 @@
 ## Vencimientos y orden
 
 - 🟢 Vencimiento de tokens: 2 al día.
-- 🟢 ESTADO.md: 130 líneas, dentro de la regla.
+- 🟡 ESTADO.md: 134 líneas (la regla es ~120): condensar ESTADO.md.
 
 ## 👤 Para charlar con el dueño
 
 - 👤 Para el dueño: bajar las fotos de Salto y Suipacha desde otra red (comando en la bitácora del 26/12) para que entren las dos. _(content/escapadas/bitacora.md)_
 - 👤 Para el dueño: si el 10/01 siguen sin fuente de 2026, conviene que una sesión con red mire a mano Doda, V_ONCE y La Ópera antes del tope del 16/01. _(content/guardian/bitacora.md)_
-- 👤 Para el dueño: proponemos sumar un botón "+" de Mi lista en cada tarjeta de la agenda (hoy hay que abrir el plan y bajar). _(content/ux/bitacora.md)_
+
+## Avisos del parte
+
+- 🟡 El repo es una copia corta (shallow): las edades pueden salir falsas. Corré `git fetch --unshallow` y repetí.
