@@ -23,12 +23,14 @@
   fecha; el día 91 se abren Museo Sívori, Hipódromo, Plaza Italia, Pasaje Santa Rosa y C3 (Centro Cultural de la Ciencia) (propuesta de Claude). Los 10 no se pierden.
 - **Beta** (dueño, 27/12 a la noche: «Lanzalo en Beta para que pueda probarlo»): tarjeta con link en /juegos, sin comunicación y todavía noindex. Los atajos de
   prueba solo se ven con `?prueba=1`.
-- **Entrada con Google y base en Cloudflare** (dueño, 27/12: «Avanzá con la entrada con Google y Cloudflare»): programa `infra/pasaporche`, sin mail ni
+- **Entrada con Google y base en Cloudflare** (reemplazada el 28/12 por Hostinger, nunca se activó; dueño, 27/12: «Avanzá con la entrada con Google y Cloudflare»): programa `infra/pasaporche`, sin mail ni
   punto exacto guardados. Hasta que la abogada apruebe los términos, solo se ve con `?prueba=1` y hay un tope de 10 cuentas.
   Cloudflare no ofrece Argentina: se elige la Unión Europea, que la norma argentina reconoce con protección adecuada (el dueño preguntó por qué, 27/12).
 - **Pensado para crecer:** reglas (`motor.ts`), lugares y guardado separados de las pantallas (`src/juegos/pasaporche/`), para usarlas en el servidor o en otra versión.
-- **Dónde viven los datos: Cloudflare** (dueño, 27/12, con los costos a la vista: a gran escala sale menos que Hostinger). Programa y base propios,
-  separados de la guía, en la Unión Europea y con una base por barrio desde el primer día. Hostinger queda solo para el dominio.
+- **Dónde viven los datos: Hostinger** (dueño, 28/12: «quiero hacerlo vía Hostinger»; reemplaza a Cloudflare, decidido el 27/12). Cuentas, sellos y programa
+  del juego van ahí, separados de la guía; el sitio sigue donde está. Hoy en Hostinger solo está pago el dominio: el hosting lo contrata el dueño.
+- **Dos puertas de entrada** (dueño, 28/12): Google, o mail y contraseña. Con mail hay que confirmarlo, poder recuperar la contraseña y guardar la
+  dirección: cambian los textos legales, que decían que no se guardaba.
 - **Fotos:** sirven para viralizar (dueño). El uso en guías, redes y comercial va en los términos que se aceptan al entrar con Google, en el primer
   check-in (dueño), a la vista en esa pantalla. Sin rostros reconocibles y revisadas antes de publicarse. Datos y fotos de jugadores, nunca en este repo.
 - **Antes de construir** (dueño: «no quiero romper con chehagamos»): pantallas, textos legales y prueba en la calle; después QA. Es un MVP de hasta 500 personas: marca, dominios y premios esperan.
