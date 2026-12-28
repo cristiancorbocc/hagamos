@@ -1,12 +1,7 @@
 {
-  "fetchedAt": "2026-12-28T15:10:47.834Z",
+  "fetchedAt": "2026-12-28T15:35:08.867Z",
   "account": {},
   "posts": [
-    {
-      "id": "18152316856494426",
-      "stem": "2026-12-14",
-      "error": "Threads GET /18152316856494426/replies → Error validating access token: The session has been invalidated because the use"
-    },
     {
       "id": "17948156820090952",
       "stem": "2026-12-14-6",

@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-28T15:10:33.012Z",
+  "fetchedAt": "2026-12-28T15:35:01.746Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114722785566504",
+      "createdAt": "2026-12-28T15:30:56+0000",
+      "url": "https://www.facebook.com/reel/1683601626790907/",
+      "text": "Tres planes gratis esta semana:\nArte Mutante en el Centro Cultural de la Cooperación (lunes 28), las fotos inéditas de Alicia D'Amico en el Teatro San Martín (m",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114660229566504",
       "createdAt": "2026-12-28T11:00:38+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-25T11:00:35+0000",
       "url": "https://www.facebook.com/reel/1157713956889737/",
       "text": "¿London City o Café Roma? Uno sobre Avenida de Mayo (café desde 1954), el otro en La Boca (abierto desde 1905).\nLos dos son Bares Notables de la Ciudad. Contano",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113616571566504",
-      "createdAt": "2026-12-25T01:00:32+0000",
-      "url": "https://www.facebook.com/reel/1064223180056740/",
-      "text": "¿Finde largo sin plan?\nLa Torre Monumental, en Retiro, tiene un mirador con vista al barrio y al puerto, y su reloj toca la misma melodía que el Big Ben. El vie",
       "reactions": 0,
       "comments": 0,
       "shares": 0

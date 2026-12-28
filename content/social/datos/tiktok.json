@@ -1,121 +1,131 @@
 {
-  "fetchedAt": "2026-12-28T11:00:04.735Z",
+  "fetchedAt": "2026-12-28T15:30:07.199Z",
   "account": {
+    "video_count": 158,
     "follower_count": 46,
     "following_count": 1,
-    "likes_count": 555,
-    "video_count": 157
+    "likes_count": 557
   },
   "videos": [
     {
-      "like_count": 1,
+      "id": "7724320743600786695",
+      "like_count": 0,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724320743600786695?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Lunes y ya necesitás aire? Tres planes en el Parque de los Niños, en Núñez, sobre el Río de la Plata. 1. Caminá el paseo junto al agua. 2. Según la Ciudad, tiene bicisendas: llevá la bici o los rollers. 3. Armá un picnic: hay mesas para eso. De yapa: una pasarela lo conecta con la costa de Vicente López. Confirmá el horario antes de ir. Guardalo y mandáselo a quien siempre dice que en la ciudad no hay verde. Más planes: link en el perfil. Fotos ilustrativas.",
+      "view_count": 57,
+      "comment_count": 0,
+      "create_time": 1798458594
+    },
+    {
+      "comment_count": 0,
+      "create_time": 1798419974,
+      "id": "7724154884282404103",
+      "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724154884282404103?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Querés arrancar la semana sin gastar en entrada? Lunes, las fotos de árboles de Ángela Copello en la Casa de la Cultura. Martes, Estado de Asamblea en ArtHaus. Miércoles, recorrido por las fotos de José Luis Perotta en el Museo de la Ciudad. Confirmalo en la fuente antes de ir. #buenosaires #gratis #planes #cultura",
-      "view_count": 100,
-      "comment_count": 0,
-      "create_time": 1798419974,
-      "id": "7724154884282404103"
+      "view_count": 119
     },
     {
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724132098323287304?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Domingo a la noche y mañana se labura? Cerrá el finde en la Plaza Lavalle, en San Nicolás, frente a Tribunales: fútbol tenis, teqball, calistenia al aire libre y hamacas con forma de bailarinas. Confirmá el horario antes de ir. #buenosaires #sannicolas #paseos #plazalavalle ",
-      "view_count": 10,
       "comment_count": 0,
       "create_time": 1798414658,
       "id": "7724132098323287304",
       "like_count": 0,
-      "share_count": 0
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724132098323287304?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Domingo a la noche y mañana se labura? Cerrá el finde en la Plaza Lavalle, en San Nicolás, frente a Tribunales: fútbol tenis, teqball, calistenia al aire libre y hamacas con forma de bailarinas. Confirmá el horario antes de ir. #buenosaires #sannicolas #paseos #plazalavalle ",
+      "view_count": 10
     },
     {
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724124035214347528?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Borges laburó en la Biblioteca Miguel Cané? Sí. Fue bibliotecario ahí, en Boedo (Carlos Calvo 4319), de 1937 a 1946, y en la planta alta todavía están su escritorio y su máquina de escribir. #buenosaires #boedo #borges #bibliotecas",
-      "view_count": 264,
+      "view_count": 309,
       "comment_count": 0,
       "create_time": 1798412796,
       "id": "7724124035214347528",
       "like_count": 5,
-      "share_count": 1
+      "share_count": 1,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724124035214347528?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Borges laburó en la Biblioteca Miguel Cané? Sí. Fue bibliotecario ahí, en Boedo (Carlos Calvo 4319), de 1937 a 1946, y en la planta alta todavía están su escritorio y su máquina de escribir. #buenosaires #boedo #borges #bibliotecas"
     },
     {
+      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724055066851806482?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Se te termina el finde largo y no sabés adónde ir? Van tres planes gratis que se terminan en diciembre: cine africano hoy domingo 27 en el Museo del Cine, milonga con clase de tango el lunes 28 y taller de escritura el martes 29 en la Casa de la Cultura, siempre a las 18 h. Confirmalo en la fuente antes de ir. #buenosaires #gratis #planes #milonga",
-      "view_count": 183,
+      "view_count": 200,
       "comment_count": 0,
       "create_time": 1798396739,
       "id": "7724055066851806482",
-      "like_count": 1,
-      "share_count": 0
+      "like_count": 1
     },
     {
-      "comment_count": 0,
-      "create_time": 1798385764,
       "id": "7724007972795469064",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724007972795469064?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿En qué barrio está el Gran Rex? ¿Y el Parque de Innovación? ¿Y la Bombonera? Mandáselo a quien va a errar en todas. #buenosaires #barriosporteños #porteños #labombonera",
-      "view_count": 3
+      "view_count": 3,
+      "comment_count": 0,
+      "create_time": 1798385764
     },
     {
-      "like_count": 3,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723968734917823751?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Sabías que el Puente Transbordador Nicolás Avellaneda, en La Boca, tiene 112 años? Se inauguró en 1914, dejó de funcionar en 1960 y en 2023 volvió a abrir al público: ¿lo viste de cerca alguna vez? #buenosaires #laboca #datos #puentetransbordador",
-      "view_count": 356,
+      "view_count": 370,
       "comment_count": 0,
       "create_time": 1798376627,
-      "id": "7723968734917823751"
+      "id": "7723968734917823751",
+      "like_count": 4,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7723968734917823751?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
-      "title": "¿Esto es una catedral europea? No, es Almagro: la Basílica de San Carlos y María Auxiliadora, en Hipólito Yrigoyen 3999, terminada en 1910. Ahí bautizaron a Jorge Mario Bergoglio, el futuro papa Francisco, el 25 de diciembre de 1936. Fotos ilustrativas. #buenosaires #almagro #rincones #papafrancisco",
-      "view_count": 518,
-      "comment_count": 0,
-      "create_time": 1798334192,
       "id": "7723786436259974406",
       "like_count": 31,
       "share_count": 3,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723786436259974406?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7723786436259974406?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Esto es una catedral europea? No, es Almagro: la Basílica de San Carlos y María Auxiliadora, en Hipólito Yrigoyen 3999, terminada en 1910. Ahí bautizaron a Jorge Mario Bergoglio, el futuro papa Francisco, el 25 de diciembre de 1936. Fotos ilustrativas. #buenosaires #almagro #rincones #papafrancisco",
+      "view_count": 519,
+      "comment_count": 0,
+      "create_time": 1798334192
     },
     {
+      "create_time": 1798330766,
+      "id": "7723771698260086034",
       "like_count": 7,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723771698260086034?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Sabías que el Monumento de los Españoles, en Palermo, mide más de veinticuatro metros? Fue un regalo de la colectividad española en 1910, y la figura de arriba es la República, de mármol: ¿la viste de cerca alguna vez? #buenosaires #palermo #datos #monumentodelosespañoles",
-      "view_count": 355,
-      "comment_count": 1,
-      "create_time": 1798330766,
-      "id": "7723771698260086034"
+      "view_count": 356,
+      "comment_count": 1
     },
     {
-      "comment_count": 0,
-      "create_time": 1798321825,
-      "id": "7723733321800305928",
-      "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723733321800305928?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Querés cerrar el año con cultura y sin pagar entrada? Tres muestras gratis: Renata Schussheim en el Centro Cultural Recoleta (domingo 27), Juan Carlos Romero en el Centro Cultural de la Cooperación (lunes 28) y Alicia D'Amico en la FotoGalería Sara Facio del Teatro San Martín (martes 29). Confirmalo en la fuente antes de ir.",
-      "view_count": 136
+      "view_count": 136,
+      "comment_count": 0,
+      "create_time": 1798321825,
+      "id": "7723733321800305928",
+      "like_count": 1
     },
     {
-      "create_time": 1798310464,
       "id": "7723684524932025608",
       "like_count": 6,
       "share_count": 1,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723684524932025608?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿En qué barrio está la Casa Rosada? ¿Y los Tribunales? ¿Y el Congreso? Mandáselo a quien va a errar en todas. #buenosaires #barriosporteños #porteños #casarosada",
       "view_count": 452,
-      "comment_count": 0
+      "comment_count": 0,
+      "create_time": 1798310464
     },
     {
+      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723637088322653448?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Sábado de finde largo y sin plan? Caminá el Parque Rivadavia, en Caballito: feria de libros y discos usados, una antigua noria hecha fuente y un lago artificial. Mirá el horario de la feria antes de ir. #buenosaires #caballito #paseos #parquerivadavia",
-      "view_count": 580,
+      "view_count": 582,
       "comment_count": 0,
       "create_time": 1798299403,
       "id": "7723637088322653448",
-      "like_count": 4,
-      "share_count": 0
+      "like_count": 4
     },
     {
       "share_count": 0,
@@ -128,54 +138,54 @@
       "like_count": 3
     },
     {
-      "create_time": 1798248826,
-      "id": "7723419816538787090",
-      "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723419816538787090?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 125,
-      "comment_count": 0
+      "comment_count": 0,
+      "create_time": 1798248826,
+      "id": "7723419816538787090",
+      "like_count": 0
     },
     {
-      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723388438744943880?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 221,
+      "view_count": 222,
       "comment_count": 0,
       "create_time": 1798241525,
       "id": "7723388438744943880",
-      "like_count": 7
+      "like_count": 7,
+      "share_count": 0
     },
     {
+      "title": "",
       "view_count": 150,
       "comment_count": 0,
       "create_time": 1798234389,
       "id": "7723357829754604808",
       "like_count": 0,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723357829754604808?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": ""
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7723357829754604808?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723355414058126610?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Por qué las familias más ricas de Buenos Aires abandonaron San Telmo? 🦟 La historia del barrio más chico de la Ciudad. ¿Y vos, qué conocés de San Telmo? #SanTelmo #BuenosAires #HistoriaArgentina #Argentina",
-      "view_count": 1478,
-      "comment_count": 0,
       "create_time": 1798233831,
       "id": "7723355414058126610",
       "like_count": 69,
-      "share_count": 1
+      "share_count": 1,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7723355414058126610?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Por qué las familias más ricas de Buenos Aires abandonaron San Telmo? 🦟 La historia del barrio más chico de la Ciudad. ¿Y vos, qué conocés de San Telmo? #SanTelmo #BuenosAires #HistoriaArgentina #Argentina",
+      "view_count": 1496,
+      "comment_count": 0
     },
     {
+      "create_time": 1798213822,
       "id": "7723269481862040840",
       "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723269481862040840?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 146,
-      "comment_count": 0,
-      "create_time": 1798213822
+      "comment_count": 0
     },
     {
       "create_time": 1798197996,
@@ -188,24 +198,14 @@
       "comment_count": 0
     },
     {
-      "comment_count": 0,
-      "create_time": 1798160667,
-      "id": "7723041170649107719",
-      "like_count": 9,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723041170649107719?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 392
-    },
-    {
-      "like_count": 0,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723020150177385736?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 5,
+      "view_count": 392,
       "comment_count": 0,
-      "create_time": 1798155780,
-      "id": "7723020150177385736"
+      "create_time": 1798160667,
+      "id": "7723041170649107719",
+      "like_count": 9
     }
   ]
 }
