@@ -5,6 +5,8 @@
 //   - avisoComercialHorizontal(stem, post): aviso si una pieza comercial nueva no trae su 16:9 de YouTube.
 import { problemasDeDetalles } from './detalles.mjs';
 import { problemasDeSalida } from './salida.mjs';
+import { problemasDeCielo } from './pronostico.mjs';
+import { lugaresDelSitio } from './anti-turista.mjs';
 import { readFileSync } from 'node:fs';
 
 export const VIDEO_POR_RED = JSON.parse(readFileSync(new URL('./video-por-red.json', import.meta.url), 'utf8'));
@@ -105,7 +107,8 @@ export function problemasDeCortes(stem, pieza, conCorte) {
   }
   if (e.length) return e;
   const salida = pieza.componente === 'salida' ? ['principal', ...NOMBRES_CORTE.filter((c) => pieza.cortes?.[c])].flatMap((c) => problemasDeSalida(c === 'principal' ? pieza : conCorte(pieza, c)).map((x) => `${c}: ${x}`)) : [];
-  return [...salida, ...problemasDeNombre(stem, pieza, conCorte), ...problemasDeDetalles(stem, pieza, conCorte)];
+  const cielo = pieza.componente === 'cielo' ? ['principal', ...NOMBRES_CORTE.filter((c) => pieza.cortes?.[c])].flatMap((c) => problemasDeCielo(c === 'principal' ? pieza : conCorte(pieza, c), lugaresDelSitio()).map((x) => `${c}: ${x}`)) : [];
+  return [...salida, ...cielo, ...problemasDeNombre(stem, pieza, conCorte), ...problemasDeDetalles(stem, pieza, conCorte)];
 }
 
 /** Error claro para auto-pieza.mjs cuando el audio ya armado de un corte pasa el máximo de su red (nunca se publica uno largo). */

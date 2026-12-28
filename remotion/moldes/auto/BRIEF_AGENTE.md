@@ -157,6 +157,26 @@ Una noche entera en un barrio: previa, cena y cierre, a pie. Va solo en turnos d
 - **Cola:** `link` a `https://www.chehagamos.com/arma-tu-salida`, y una placa por parada: `{ "kind": "item", "lugar": "<id>", "title": "<nombre>" }`,
   para que ningún lugar se repita en el mes. Se paga y se dice en el texto, sin precios.
 
+## Plan según el cielo (`"componente": "cielo"`, modelo `reserva-cielo-calor.json`; conectado el 28/12/2026)
+Tres planes para el clima de ESE día. `plan.md` lo pide solo si el pronóstico es noticia (tormenta, 32 °C o más, 12 °C o menos) y dice cuál.
+- **Pieza:** `"cielo": { "tipo": "lluvia|calor|frio", "planes": ["<id>", "<id>", "<id>"] }` con ids de `src/places/places.ts`, y `corte.clima` igual al
+  tipo. `corte.pron` va vacío (`{}`): el robot pone el número real y su fuente. `"ejemplo"` es solo del modelo: en una pieza con fecha no va.
+- **La voz no dice grados ni porcentaje** (el pronóstico se mueve). El gancho pregunta y contesta «¡Mejor!»: «¿Te derretís de calor? ¡Mejor!».
+- **Los tres planes sirven para ese cielo y abren ese día**, con fuente. Lluvia: bajo techo (el robot frena los de aire libre). Calor: hielo, agua,
+  helado, terraza al caer el sol. Frío: adentro y caliente. Cada uno abre con su verbo: PATINÁ, PEDÍ, SUBÍ.
+- **Cola:** `"cielo": "<tipo>"`, el `"mundo"` del plan y una placa por plan con su `lugar`. Si el tiempo cambia, en el turno entra una reserva sola.
+- Si el armado frena porque el pronóstico cambió, va otro molde con el porqué en `"cambioDePlan"`. Nunca es una reserva.
+
+## La historia detrás (`"componente": "historia"`, modelo `reserva-historia-obelisco.json`; conectado el 28/12/2026)
+Un lugar y el dato que nadie cuenta. Una por semana como mucho (el dueño pidió menos cultura) y nunca en un turno con mundo.
+- **`"nombre"`** entero en la primera frase de las tres versiones. El gancho es la pregunta y `gancho.sello` es la respuesta que dice la voz.
+- **`corte.tiempos`:** 3 o 4, en orden, el último siempre HOY (qué se puede hacer ahí). Tipos: `cuenta` (cuadritos que se encienden hasta `total`: días,
+  años, salas; hasta 60), `archivo` (foto vieja enmarcada con `pie`: qué se ve y de qué año) y `foto` (entera). `dato` es el sello que cae con la voz.
+- **Fotos:** las viejas, de Commons en dominio público, y `pie` con el año de la foto (no el del hecho que se cuenta, si es otro). Una foto que no es del
+  lugar lleva `"ilustrativa": true`.
+- **Fuente oficial**; personas con nombre y apellido. Mejor si termina en algo para hacer que en una fecha.
+- **Cola:** una placa con el `lugar`; el molde ya cuenta solo para el tope de 2 historias por semana.
+
 ## Ajustes de la semana
 Los reescribe la rutina de redes los lunes a las 06:00 a partir de `content/social/datos/LEARNINGS.md` (dueño,
 19/12/2026). Aplicalos en cada pieza de la semana, sin romper nada de lo de arriba.

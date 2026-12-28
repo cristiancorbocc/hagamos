@@ -36,6 +36,7 @@ el 04/12/2026.
 >    copiá `"mundo": "<mundo>"` en la cola y elegí un lugar o evento **aunque se pague**. Se puede cambiar por otro de los
 >    cuatro, nunca por un museo, parque, teatro o edificio, ni con `cambioDePlan`. Cómo se cuenta: `BRIEF_AGENTE.md`, «Los cuatro mundos».
 >    Si pide `arma-tu-salida`, seguí «Armá tu salida» del mismo brief; sin tres lugares confirmados a pie, va otro molde de noche.
+>    `plan-segun-el-cielo` e `historia-detras` también tienen su sección en el brief; el primero lleva `"cielo": "<tipo>"` en la cola.
 >    **Antes de cada push:** `node scripts/social/plan-dia.mjs --control <fecha>`; en rojo no se sube.
 >    **Pruebas:** si `plan.md` dice que no hay ninguna abierta, abrí una en `content/social/pruebas.json` (copiá la forma de
 >    las que están): una hipótesis sacada de `LEARNINGS.md`, un solo cambio (gancho, largo, tema o cierre), meta en número,

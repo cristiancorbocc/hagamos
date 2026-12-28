@@ -153,7 +153,8 @@ frena si no); con lugares de siempre, «3 paseos gratis». Abre con foto y títu
 - El gancho no nombra los días (27/12/2026): el robot abre cada día en la primera vez que la voz lo dice. «Entre el viernes y el domingo»
   en el gancho adelantaba el viernes y mostraba el domingo antes que el sábado.
 
-**3. La historia detrás:** cuenta como «historia» para el tope de 2 por semana.
+**3. La historia detrás:** cuenta como «historia» para el tope de 2 por semana; el plan pide una cada 7 días como mucho (28/12/2026, menos cultura).
+- El robot usa `Detras.tsx`, con la gramática de la pieza aprobada del Cabildo (`Historia.tsx`, dibujada a medida) y los datos de cada lugar.
 
 **4. ¿Mito o verdad porteño?**
 - El veredicto puede ser «en duda» si las fuentes no cierran: nunca se fuerza un sí o un no.
@@ -198,7 +199,9 @@ frena si no); con lugares de siempre, «3 paseos gratis». Abre con foto y títu
 **6. Plan según el cielo**
 - Pronóstico de Open-Meteo, con la fuente en pantalla.
 - Cada plan muestra un dato comprobado para ESE día, por ejemplo «abre los lunes»; un lugar que cierra ese día no entra.
-- Variantes por clima: lluvia (vidrio mojado), calor y frío.
+- Variantes por clima: lluvia (vidrio mojado), calor (sol que gira) y frío (vaho).
+- Sale a la mañana, para el mismo día, solo con tormenta (70 % y 3 mm), 32 °C o más, o 12 °C o menos (`scripts/social/pronostico.mjs`). El número lo pone
+  el robot al armar; en el turno se vuelve a mirar y, si el tiempo cambió, entra una reserva en el mismo horario.
 
 ### YouTube horizontal (formato 15) — criterio aprobado (dueño, 14/12/2026: «Te quedó hermoso el vídeo. Documentá este criterio»)
 
@@ -293,7 +296,7 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
   poquito más total»): `plan-dia.mjs` le pone un mundo (`adrenalina`, `noche`, `comer`, `distinto`) a 2 de 4 turnos (3 de 6),
   rotando; `--control` frena si la pieza no lo lleva o habla de un museo. La otra mitad sigue libre: gratis, cultura, escapadas.
   El análisis de los lunes compara cada mundo contra lo libre. Al conectar un molde, sumarlo también a `MUNDOS_POR_MOLDE`.
-- **Al conectar un molde nuevo al robot,** sumarlo a `MOLDES_ROBOT` en `plan-dia.mjs`. Desde el 28/12/2026 hay 10 conectados.
+- **Al conectar un molde nuevo al robot,** sumarlo a `MOLDES_ROBOT` en `plan-dia.mjs`. Desde el 28/12/2026 están los 12 conectados.
 - **Los lunes:** ajustar los moldes que flojean (gancho, ritmo, duración, cierre) y proponer o armar moldes nuevos a
   partir de lo que funcionó. Cada cambio y cada molde nuevo, con su porqué y sus números, en `LEARNINGS.md`.
 - **Sonido en sync y letra pareja (dueño 20/12):** cada efecto suena en el cuadro en que aparece lo que acompaña (el tic
@@ -306,7 +309,8 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
   `etiqueta`, `total` y `remate`), Escapada sin auto (`escapada`), ¿Mito o verdad? (`mito`), A o B (`duelo`) y, desde el 21/12/2026
   (dueño: «Dale»), ¿De qué barrio es? (`barrio`) y El barrio que no te contaron (`rincon`). Desde el 28/12/2026 (dueño: «Dale,
   conectalo»), Armá tu salida (`salida`): solo en turnos de noche, desde el 02/01/2027 y con 3 días entre una y otra, porque usa tres lugares
-  que no se repiten en 30 días (`SOLO_EN` en `plan-dia.mjs`). Falta conectar: La historia detrás y Plan según el cielo.
+  que no se repiten en 30 días (`SOLO_EN` en `plan-dia.mjs`). El mismo día (dueño: «Dale, conectá también los dos
+  moldes que faltan»), Plan según el cielo (`cielo`) y La historia detrás (`historia`): **los 12 están conectados.**
 - Las piezas que salen de la grilla no se borran: quedan en `remotion/moldes/auto/guardadas/`.
 - **Cada red, su versión (dueño 19/12: «que no todo el contenido sea lo mismo para todas las redes… una forma diferente
   de armar el mismo contenido para TikTok, para Instagram y para YouTube»).** Ese día Instagram rondaba 80 seguidores y

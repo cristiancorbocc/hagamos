@@ -27,6 +27,8 @@ import { fotoDeFlickr } from '../../../scripts/social/banco-flickr.mjs';
 import { RATE_PRINCIPAL, conCorte } from './cortes.mjs';
 import { mapaRincon } from './mapa-rincon.mjs';
 import { mapaSalida, prepararSalida } from './mapa-salida.mjs';
+import { CIELOS, bajarPronostico, pastilla } from '../../../scripts/social/pronostico.mjs';
+import { fechaBA } from '../../../src/lib/fechaBA.ts';
 import { respuestaDelGancho } from '../../../scripts/social/detalles.mjs';
 import { problemasDeRondas } from './barrio-de.mjs';
 import { eventosDeAgenda, problemasDeGratis } from '../../../scripts/social/gratis-con-fecha.mjs';
@@ -167,12 +169,12 @@ async function fotoCommons(archivo, destino) {
   const md = info.extmetadata ?? {};
   const lic = sinHtml(md.LicenseShortName?.value);
   if (!/^(CC0|Public domain|CC BY(-SA)? [\d.]+)/i.test(lic)) throw new Error(`licencia no apta para «${archivo}»: ${lic}`);
-  const autor = sinHtml(md.Artist?.value).replace(/^I´?m the owner of this work, User:/, '');
+  const autor = sinHtml(md.Artist?.value).replace(/^I´?m the owner of this work, User:/, '').replace(/^(?:unknown author\s*)+$/i, 'autor desconocido');
   // Sin autor no hay crédito limpio (dueño: «© chico» con nombre): esa foto no entra.
   if (!/^(CC0|Public domain)/i.test(lic) && (!autor || /unknown author|desconocido/i.test(autor))) throw new Error(`«${archivo}» no tiene autor para el crédito`);
   const { buf } = await conReintentos(`foto ${archivo}`, () => safeDownload(info.thumburl ?? info.url, { headers: UA }));
   writeFileSync(destino, buf);
-  return { medida: [info.thumbwidth ?? info.width, info.thumbheight ?? info.height], autor, lic, archivo };
+  return { medida: [info.thumbwidth ?? info.width, info.thumbheight ?? info.height], autor, lic: /^public domain$/i.test(lic) ? 'dominio público' : lic, archivo };
 }
 
 /** Foto de Pexels (licencia sin atribución obligatoria): solo las miradas y aptas del banco. */
@@ -353,6 +355,15 @@ function armarDias(s, m, fotos) {
   return { c, fin, drop: dias[1] + 0.1 };
 }
 
+/** «Plan según el cielo»: el número de la pantalla es el pronóstico real del día de la pieza. Un modelo sin fecha lleva "ejemplo". */
+async function pronosticoDe(s) {
+  if (/^reserva-/.test(s.stem)) return { ...s.cielo.ejemplo, fuente: 'Muestra del molde: pronóstico de ejemplo' };
+  const fecha = s.stem.slice(0, 10), dia = (await conReintentos('pronóstico', bajarPronostico))[fecha];
+  if (!dia) throw new Error(`Open-Meteo no da pronóstico para el ${fecha}`);
+  if (!CIELOS[s.cielo.tipo].sigue(dia)) throw new Error(`el pronóstico del ${fecha} ya no es de ${s.cielo.tipo} (${Math.round(dia.max)} °C, lluvia ${Math.round(dia.lluvia)} %): va otro molde`);
+  return pastilla(fecha, s.cielo.tipo, dia, fechaBA());
+}
+
 async function main() {
   const archivo = process.argv[2];
   if (!archivo || !existsSync(archivo)) throw new Error('uso: auto-pieza.mjs remotion/moldes/auto/piezas/<stem>.json');
@@ -404,6 +415,7 @@ async function main() {
     c.mapa = await mapaSalida(s); // calles y recorrido a pie reales (28/12/2026)
     prepararSalida(c, c.mapa);
   }
+  if (s.componente === 'cielo') c.pron = await pronosticoDe(s);
   // Tope de duración de la red (video-por-red.json): un corte largo nunca se publica; el control mide el audio ya armado.
   // También el principal (22/12/2026: el Autódromo salía de 54 s con tope de 45 en Instagram).
   const largo = errorDeDuracion(corte ?? 'principal', fin);

@@ -21,6 +21,8 @@ import { EscapadaSinAuto } from './Escapada';
 import { Barrio } from './Barrio';
 import { RinconNo } from './Rincon';
 import { Salida } from './Salida';
+import { Detras } from './Detras';
+import { CieloV2 } from './CieloV2';
 import { FOTOS16 } from './fotos16';
 import mapa2 from '../datos/mapa2.json';
 import pieza from '../public/auto/corte.json';
@@ -32,6 +34,7 @@ const COMPONENTES: Record<string, React.ComponentType<any>> = {
   senior: conPotencia(Senior as any), gratis: conPotencia(Gratis as any), duelo: conPotencia(DueloAB as any), guia: conPotencia(GuiaSinSufrir as any),
   numeros: conPotencia(CiudadNumeros as any), mito: conPotencia(Mito as any), escapada: conPotencia(EscapadaSinAuto as any),
   salida: conPotencia(Salida as any), // 28/12/2026, dueño: «Dale, conectalo»
+  historia: conPotencia(Detras as any), cielo: conPotencia(CieloV2 as any), // 28/12/2026, dueño: «conectá también los dos moldes que faltan»
   barrio: conPotencia(Barrio as any), rincon: conPotencia(RinconNo as any), // 21/12/2026, dueño: «Dale»
 };
 

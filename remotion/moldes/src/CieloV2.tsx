@@ -20,7 +20,41 @@ const fr = (s: number) => Math.round(s * FPS);
 const AZUL = '#6FA8DC';
 
 export type PlanS2 = PlanS & { verbo: string; tVerbo: number };
-export type CorteS2 = Omit<CorteS, 'planes'> & { planes: PlanS2[]; musicaDesde: number; tMejor: number; tLlueve: number; pregunta: string };
+/** Variantes por clima (docs/REDES_MOLDES.md): la lluvia aprobada, y calor y frío con la misma estructura. */
+export type Clima = 'lluvia' | 'calor' | 'frio';
+export type CorteS2 = Omit<CorteS, 'planes'> & { planes: PlanS2[]; musicaDesde: number; tMejor: number; tLlueve: number; pregunta: string; clima?: Clima; pron: { valor?: number; sufijo?: string } };
+
+const FONDO: Record<Clima, string | undefined> = { lluvia: undefined, calor: 'linear-gradient(180deg, #7a2206 0%, #1c0a04 100%)', frio: 'linear-gradient(180deg, #16324a 0%, #0a121c 100%)' };
+/** El cielo del día sobre la foto: lluvia en diagonal, sol que gira y aire que hierve, o vaho frío. */
+const Ambiente: React.FC<{ clima?: Clima; n?: number; fuerza?: number }> = ({ clima = 'lluvia', n = 45, fuerza = 1 }) => {
+  const f = useCurrentFrame();
+  if (clima === 'lluvia') return <Lluvia n={n} fuerza={fuerza} />;
+  if (clima === 'calor') return (
+    <AbsoluteFill style={{ pointerEvents: 'none', opacity: fuerza }}>
+      <AbsoluteFill style={{ background: 'linear-gradient(200deg, rgba(255,150,20,0.42) 0%, rgba(255,74,28,0.12) 45%, rgba(0,0,0,0) 70%)', mixBlendMode: 'screen' }} />
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <g transform={`translate(1010 90) rotate(${f * 0.5})`}>
+          {Array.from({ length: 14 }, (_, i) => <path key={i} d="M-16 190 L16 190 L0 330 Z" fill={SOL} opacity={0.75} transform={`rotate(${(i * 360) / 14}) scale(${1 + 0.05 * Math.sin(f / 6 + i)})`} />)}
+          <circle r={150} fill={SOL} />
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none', opacity: fuerza }}>
+      <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(120,190,255,0.30) 0%, rgba(120,190,255,0.06) 60%)', mixBlendMode: 'screen' }} />
+      {Array.from({ length: 7 }, (_, i) => <div key={i} style={{ position: 'absolute', left: ((random('vx' + i) * 1500 + f * (1.5 + i * 0.4)) % 1700) - 500, top: 200 + random('vy' + i) * 1100, width: 620, height: 260, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(235,245,255,0.20), rgba(235,245,255,0) 70%)' }} />)}
+    </AbsoluteFill>
+  );
+};
+/** El dibujito de la pastilla: en SVG, porque la máquina del robot no siempre tiene emojis en color. */
+const Icono: React.FC<{ clima?: Clima }> = ({ clima = 'lluvia' }) => (
+  <svg width={56} height={50} viewBox="0 0 56 50">
+    {clima === 'lluvia' ? <><path d="M14 32 A11 11 0 0 1 16 11 A15 15 0 0 1 44 14 A10 10 0 0 1 45 32 Z" fill="#c9d3e0" /><path d="M30 28 L22 41 L29 41 L25 50 L38 36 L31 36 L35 28 Z" fill={SOL} /></>
+      : clima === 'calor' ? <><circle cx={28} cy={25} r={11} fill={SOL} />{Array.from({ length: 8 }, (_, i) => <line key={i} x1={28} y1={8} x2={28} y2={2} stroke={SOL} strokeWidth={4} strokeLinecap="round" transform={`rotate(${i * 45} 28 25)`} />)}</>
+        : Array.from({ length: 3 }, (_, i) => <line key={i} x1={28} y1={4} x2={28} y2={46} stroke="#cfe6ff" strokeWidth={5} strokeLinecap="round" transform={`rotate(${i * 60} 28 25)`} />)}
+  </svg>
+);
 
 /* Cortes en cada golpe, con destello y empuje alterno */
 export const Golpes: React.FC<{ planos: PlanS['planos']; dur: number; paso?: number; oscuro?: number }> = ({ planos, dur, paso = BF, oscuro = 0.15 }) => {
@@ -72,14 +106,14 @@ const Gancho: React.FC<{ c: CorteS2; dur: number }> = ({ c, dur }) => {
   const enMejor = f >= fm - 3 && sale < 1;
   const k = Math.floor(f / (BF / 2));
   const tamL = Math.min(118, Math.round(1250 / Math.max(...c.intro.lineas.map((l) => l.length))));
-  const prob = Math.round(interpolate(f, [fm + BF * 2 + 6, fm + BF * 2 + 24], [0, c.pron.prob], { ...clamp, easing: Easing.out(Easing.cubic) }));
+  const prob = Math.round(interpolate(f, [fm + BF * 2 + 6, fm + BF * 2 + 24], [0, c.pron.valor ?? c.pron.prob], { ...clamp, easing: Easing.out(Easing.cubic) }));
   return (
     <AbsoluteFill style={{ background: TIN }}>
       <Sacudir en={0} fuerza={22}>
         <Golpes planos={todos} dur={dur} paso={BF / 2} oscuro={0.45} />
       </Sacudir>
-      <Lluvia n={130} />
-      <Relampago en={[0, 7, fr(c.tLlueve) + 2]} />
+      <Ambiente clima={c.clima} n={130} />
+      {(c.clima ?? 'lluvia') === 'lluvia' && <Relampago en={[0, 7, fr(c.tLlueve) + 2]} />}
       {/* ¿LLUEVE? desde el cuadro 0 */}
       {f < fm && (
         <Sacudir en={fr(c.tLlueve)} fuerza={20}>
@@ -111,9 +145,9 @@ const Gancho: React.FC<{ c: CorteS2; dur: number }> = ({ c, dur }) => {
           </div>
           <div style={{ position: 'absolute', left: M, top: 640, display: 'flex', alignItems: 'center', gap: 18, padding: '18px 30px', borderRadius: 999, background: 'rgba(10,14,22,0.75)', border: '2px solid rgba(255,255,255,0.25)',
             transform: `scale(${interpolate(f, [fm + BF * 2 + 4, fm + BF * 2 + 12], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2)) })})`, transformOrigin: 'left center' }}>
-            <span style={{ fontSize: 50 }}>⛈️</span>
+            <Icono clima={c.clima} />
             <span style={{ fontFamily: F, fontWeight: 900, fontSize: 40, color: '#fff' }}>{c.pron.dia}</span>
-            <span style={{ fontFamily: F, fontWeight: 900, fontSize: 40, color: SOL }}>{prob} % LLUVIA</span>
+            <span style={{ fontFamily: F, fontWeight: 900, fontSize: 40, color: SOL }}>{prob} {c.pron.sufijo ?? '% LLUVIA'}</span>
           </div>
           <div style={{ position: 'absolute', left: M, top: 740, fontFamily: F, fontWeight: 700, fontSize: 22, color: '#fff', opacity: 0.6 }}>{c.pron.fuente}</div>
         </>
@@ -136,8 +170,8 @@ const Plan2: React.FC<{ c: CorteS2; p: PlanS2; dur: number; i: number }> = ({ c,
       <Sacudir en={fv} fuerza={26}>
         <Golpes planos={p.planos} dur={dur} oscuro={f < fn ? 0.45 : 0.15} />
       </Sacudir>
-      <Lluvia n={45} fuerza={0.55} />
-      <Gotas semilla={'q' + i} n={18} />
+      <Ambiente clima={c.clima} n={45} fuerza={0.55} />
+      {(c.clima ?? 'lluvia') === 'lluvia' && <Gotas semilla={'q' + i} n={18} />}
       <div style={{ position: 'absolute', top: 210, left: M, right: M }}>
         <div style={{ fontFamily: F, fontWeight: 900, fontSize: 210, lineHeight: 0.85, color: 'transparent', WebkitTextStroke: `5px ${SOL}`, transform: `scale(${num})`, transformOrigin: 'left top' }}>{p.n}</div>
       </div>
@@ -172,11 +206,14 @@ const Plan2: React.FC<{ c: CorteS2; p: PlanS2; dur: number; i: number }> = ({ c,
 /* ---------- Montaje ---------- */
 export const CieloV2: React.FC<{ c: CorteS2 }> = ({ c }) => {
   const pl = c.planes;
+  const llueve = (c.clima ?? 'lluvia') === 'lluvia';
+  // Albus termina arriba de los subtítulos, también en YouTube (franja de abajo más alta).
+  const topAlbus = Math.min(480, 1920 - c.zonaAbajo - 130 - 820);
   const bordes = [0, ...pl.map((p) => p.t), c.fin.t, c.web.desde - 0.1, c.fin2];
   const escenas: React.ReactNode[] = [
     <Gancho c={c} dur={fr(bordes[1]) + 14} />,
-    ...pl.map((p, i) => <Limpia><Plan2 c={c} p={p} i={i} dur={fr(bordes[i + 2]) - fr(bordes[i + 1]) + 14} /></Limpia>),
-    <Limpia><Guarda c={c as any} dur={fr(bordes[pl.length + 2]) - fr(bordes[pl.length + 1])} /></Limpia>,
+    ...pl.map((p, i) => <Limpia escobilla={llueve}><Plan2 c={c} p={p} i={i} dur={fr(bordes[i + 2]) - fr(bordes[i + 1]) + 14} /></Limpia>),
+    <Limpia escobilla={llueve}><Guarda c={c as any} top={topAlbus} fondo={FONDO[c.clima ?? 'lluvia']} ambiente={llueve ? undefined : <Ambiente clima={c.clima} fuerza={0.8} />} dur={fr(bordes[pl.length + 2]) - fr(bordes[pl.length + 1])} /></Limpia>,
     <Web c={c as any} dur={fr(c.fin2) - fr(bordes[pl.length + 2])} />,
   ];
   const hablando = (x: number) => c.palabras.some((p) => x >= p.t - 0.12 && x <= p.t + p.d + 0.12);

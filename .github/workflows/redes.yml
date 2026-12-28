@@ -89,6 +89,8 @@ jobs:
         id: reemplazo
         if: github.event_name != 'push'
         run: |
+          # Pronóstico fresco: «Plan según el cielo» no sale si el tiempo cambió, y el plan lo pide solo si hace falta (28/12/2026).
+          node scripts/social/pronostico.mjs
           stems=$(node scripts/social/reemplazo.mjs hoy)
           if [ -z "$stems" ]; then echo "Nada para reemplazar."; exit 0; fi
           npm ci --no-audit --no-fund

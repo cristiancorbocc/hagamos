@@ -17,7 +17,10 @@
 - Se mide: el análisis de los lunes compara cada mundo contra lo libre; la proporción se revisa con 12 piezas medidas de entretenimiento.
 - **«Armá tu salida» al robot** (dueño: «Dale, conectalo… para los turnos de noche»): tres paradas a pie en un barrio, con mapa y recorrido reales. Desde el
   02/01/2027 (lo ya planeado no cambia; el 31/12 y el 1/1 muchos lugares cierran), después de las 20:00 y con 3 días entre una y otra: usa tres lugares
-  por video y ninguno se repite en 30 días.
+  por video y ninguno se repite en 30 días. Tiene el turno asegurado cuando le toca: compitiendo por rendimiento no salía hasta el 09/01.
+- **Los otros dos moldes también** (dueño: «Dale, conectá también los dos moldes que faltan»). «Plan según el cielo»: a la mañana y solo con tormenta, 32 °C o
+  más, o 12 °C o menos; el número lo pone el robot y, si el tiempo cambia antes del turno, entra una reserva. «La historia detrás»: el tope del dueño
+  es 2 por semana, va 1 porque el mismo día pidió menos cultura; no entra en la mitad de entretenimiento. Desde el 02/01/2027.
 
 ## @chehagamos.ba lee las 91 cuentas de planes; se sube a mano (28/12/2026)
 

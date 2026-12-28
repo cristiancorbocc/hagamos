@@ -1,0 +1,335 @@
+{
+ "stem": "reserva-historia-obelisco",
+ "molde": "historia-detras",
+ "tipo": "segmentos",
+ "componente": "historia",
+ "nombre": "Obelisco de Buenos Aires",
+ "musica": "cama-lofi-voz-82.mp3",
+ "musicaDesde": 0,
+ "bpm": 82,
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/atractivo/obelisco (oficial, leída 28/12/2026: inaugurado el 23/05/1936, 31 días de obra, 157 operarios; tres años después el Concejo Deliberante votó su demolición; la cuestionó el presidente Roberto Ortiz y la vetó el intendente Arturo Goyeneche; mirador a casi 70 metros)"
+ ],
+ "fotos": {
+  "hoy": {
+   "file": "El Obelisco 2012.jpg"
+  },
+  "noche": {
+   "pexels": 33476541
+  },
+  "obra": {
+   "file": "Buenos Aires - San Nicolás - Construcción del Obelisco.jpg"
+  },
+  "inau": {
+   "file": "Inauguración Obelisco by Juan di Sandro.jpg"
+  },
+  "cop": {
+   "file": "Horacio Coppola - Buenos Aires 1936 - Obelisco.jpg"
+  },
+  "vista": {
+   "pexels": 22690642
+  }
+ },
+ "segmentos": [
+  {
+   "k": "gancho",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.35,
+   "texto": "¿Al Obelisco de Buenos Aires lo quisieron tirar abajo? Sí, y hasta lo votaron."
+  },
+  {
+   "k": "p1",
+   "texto": "Lo levantaron en 1936, en apenas 31 días, con 157 operarios que trabajaron a una velocidad récord."
+  },
+  {
+   "k": "p2",
+   "texto": "Pero la obra fue muy resistida y, tres años después, el Concejo Deliberante votó su demolición."
+  },
+  {
+   "k": "p3",
+   "texto": "El presidente Roberto Ortiz cuestionó la decisión y el intendente Arturo Goyeneche la vetó."
+  },
+  {
+   "k": "p4",
+   "texto": "Por eso sigue ahí, y hoy hasta podés subir al mirador, a casi setenta metros de altura."
+  },
+  {
+   "k": "fin",
+   "pad": 0.25,
+   "texto": "Mandáselo a quien pasa por ahí todos los días y no lo sabe."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más planes con historia, en chehagamos punto com"
+  }
+ ],
+ "drop": "@p2",
+ "corte": {
+  "gancho": {
+   "lineas": [
+    "¿TIRAR",
+    "ABAJO EL",
+    "OBELISCO?"
+   ],
+   "tiempos": [
+    0,
+    0.12,
+    0.24
+   ],
+   "sello": "LO VOTARON",
+   "tSello": "@gancho:votaron",
+   "planos": [
+    {
+     "src": "@foto:hoy",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.42
+     },
+     "credito": "@credito:hoy"
+    }
+   ]
+  },
+  "tiempos": [
+   {
+    "tipo": "cuenta",
+    "t": "@p1",
+    "etiqueta": "1936",
+    "titulo": [
+     "UNA OBRA",
+     "RÉCORD"
+    ],
+    "tTitulo": "@p1:levantaron",
+    "total": 31,
+    "enCuenta": "@p1:31",
+    "dato": {
+     "n": "31",
+     "t": "DÍAS DE OBRA",
+     "en": "@p1:días"
+    },
+    "planos": [
+     {
+      "src": "@foto:obra",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.42
+      },
+      "credito": "@credito:obra"
+     }
+    ]
+   },
+   {
+    "tipo": "archivo",
+    "t": "@p2",
+    "etiqueta": "TRES AÑOS DESPUÉS",
+    "titulo": [
+     "EL CONCEJO",
+     "VOTA"
+    ],
+    "tTitulo": "@p2:resistida",
+    "pie": "LA INAUGURACIÓN, EN 1936",
+    "dato": {
+     "n": "DEMOLICIÓN",
+     "t": "",
+     "en": "@p2:demolición"
+    },
+    "planos": [
+     {
+      "src": "@foto:inau",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "credito": "@credito:inau"
+     }
+    ]
+   },
+   {
+    "tipo": "foto",
+    "t": "@p3",
+    "etiqueta": "EL VETO",
+    "titulo": [
+     "ARTURO",
+     "GOYENECHE"
+    ],
+    "tTitulo": "@p3:Goyeneche-0.3",
+    "dato": {
+     "n": "VETADA",
+     "t": "",
+     "en": "@p3:vetó"
+    },
+    "planos": [
+     {
+      "src": "@foto:cop",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.72
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.62
+      },
+      "credito": "@credito:cop"
+     }
+    ]
+   },
+   {
+    "tipo": "foto",
+    "t": "@p4",
+    "etiqueta": "HOY",
+    "titulo": [
+     "SE PUEDE",
+     "SUBIR"
+    ],
+    "tTitulo": "@p4:hoy",
+    "dato": {
+     "n": "CASI 70",
+     "t": "METROS",
+     "en": "@p4:setenta"
+    },
+    "planos": [
+     {
+      "src": "@foto:vista",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.9
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.8
+      },
+      "credito": "@credito:vista"
+     },
+     {
+      "src": "@foto:noche",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.9
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.8
+      },
+      "credito": "@credito:noche"
+     }
+    ]
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "MANDÁSELO A",
+    "QUIEN PASA",
+    "POR AHÍ",
+    "TODOS LOS DÍAS"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más planes",
+    "con historia"
+   ],
+   "marca": "@marca"
+  },
+  "albus": "mariposa"
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Sabías que al Obelisco de Buenos Aires lo quisieron demoler? Sí, y hasta lo votaron."
+    },
+    {
+     "k": "p1",
+     "texto": "Lo levantaron en 1936 y tardaron nada más que 31 días, con 157 operarios a toda velocidad."
+    },
+    {
+     "k": "p2",
+     "texto": "A mucha gente no le gustó: la obra fue muy resistida y, a los tres años, el Concejo Deliberante votó la demolición."
+    },
+    {
+     "k": "p3",
+     "texto": "Se salvó porque el intendente Arturo Goyeneche la vetó."
+    },
+    {
+     "k": "p4",
+     "texto": "Y mirá lo que es la vida: hoy la gente sube al mirador, a casi setenta metros."
+    },
+    {
+     "k": "fin",
+     "texto": "Mandáselo a quien pasa por ahí todos los días."
+    },
+    {
+     "k": "cierre",
+     "texto": "Más planes, en chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Por qué quisieron tirar abajo el Obelisco de Buenos Aires? Primero lo votaron, y ahora te cuento cómo se salvó."
+    },
+    {
+     "k": "p1",
+     "texto": "Lo levantaron en 1936, para los cuatrocientos años de la primera fundación de la ciudad. La obra tardó apenas 31 días, con 157 operarios."
+    },
+    {
+     "k": "p2",
+     "texto": "Pero fue muy resistida y, tres años después, el Concejo Deliberante votó su demolición por razones estéticas, económicas y de seguridad."
+    },
+    {
+     "k": "p3",
+     "texto": "El presidente Roberto Ortiz cuestionó la decisión y el intendente Arturo Goyeneche la vetó."
+    },
+    {
+     "k": "p4",
+     "texto": "Por eso sigue en pie, y hoy podés subir en ascensor hasta el mirador, a casi setenta metros de altura."
+    },
+    {
+     "k": "fin",
+     "texto": "Suscribite si querés conocer la historia de otro lugar."
+    },
+    {
+     "k": "cierre",
+     "texto": "Más planes con historia, en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}
