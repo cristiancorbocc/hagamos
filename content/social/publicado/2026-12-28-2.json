@@ -17,10 +17,5 @@
     "format": "video",
     "at": "2026-12-28T15:57:17.988Z",
     "estado": "SEND_TO_USER_INBOX"
-  },
-  "threads": {
-    "omitido": "tarde: llegó más de 60 min después de su hora (12:00); lo retoma el reintento",
-    "recuperable": true,
-    "at": "2026-12-28T18:30:17.238Z"
   }
 }
