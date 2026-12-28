@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-28T11:00:25.080Z",
+  "fetchedAt": "2026-12-28T11:14:29.434Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114660229566504",
+      "createdAt": "2026-12-28T11:00:38+0000",
+      "url": "https://www.facebook.com/reel/1930945868323929/",
+      "text": "¿Lunes y ya necesitás aire?\nEl Parque de los Niños, en Núñez, sobre el Río de la Plata, tiene paseo junto al agua, bicisendas, mesas para picnic y una pasarela ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114531391566504",
       "createdAt": "2026-12-28T00:52:06+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-25T01:00:32+0000",
       "url": "https://www.facebook.com/reel/1064223180056740/",
       "text": "¿Finde largo sin plan?\nLa Torre Monumental, en Retiro, tiene un mirador con vista al barrio y al puerto, y su reloj toca la misma melodía que el Big Ben. El vie",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113604217566504",
-      "createdAt": "2026-12-24T23:30:58+0000",
-      "url": "https://www.facebook.com/reel/1489100776644028/",
-      "text": "¡Desde 1580 en su sitio! El Cabildo guarda el Estandarte Real y el Arca de Caudales; el museo abrió en 1939.\n¿Lo conocías por dentro? https://www.chehagamos.com",
       "reactions": 0,
       "comments": 0,
       "shares": 0

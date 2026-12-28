@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-28T11:00:25.365Z",
+  "fetchedAt": "2026-12-28T11:14:29.909Z",
   "account": {
     "viewCount": "17219",
     "subscriberCount": "27",
     "hiddenSubscriberCount": false,
-    "videoCount": "158"
+    "videoCount": "159"
   },
   "videos": [
+    {
+      "id": "4ky843ZGxF4",
+      "title": "Parque de los Niños, Núñez: paseo, bicisendas y picnic #Shorts",
+      "publishedAt": "2026-12-28T11:00:51Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "_aYH6krqVnA",
       "title": "3 planes gratis en Buenos Aires para arrancar la semana #Shorts",
@@ -67,7 +78,7 @@
       "title": "¿De qué barrio es el Gran Rex? 3 lugares que casi todos erran #Shorts",
       "publishedAt": "2026-12-27T15:30:37Z",
       "privacy": "public",
-      "viewCount": "16",
+      "viewCount": "13",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "44",
       "likeCount": "2",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "moAbbylJx7M",
-      "title": "La Catedral Metropolitana de Buenos Aires en números: 12 columnas #Shorts",
-      "publishedAt": "2026-12-25T15:30:44Z",
-      "privacy": "public",
-      "viewCount": "34",
-      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

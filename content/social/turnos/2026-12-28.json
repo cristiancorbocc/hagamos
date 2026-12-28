@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-28",
-  "actualizado": "08:00",
+  "actualizado": "08:14",
   "piezas": {
     "2026-12-28": {
       "instagram": {
@@ -37,7 +37,7 @@
       "threads": {
         "estado": "fallo",
         "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
-        "hora": "08:00"
+        "hora": "08:14"
       }
     },
     "2026-12-28-4": {
