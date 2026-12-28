@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2026-12-28T14:30:54.636Z",
+  "fetchedAt": "2026-12-28T14:41:46.694Z",
   "account": {
-    "viewCount": "17219",
+    "viewCount": "17364",
     "subscriberCount": "27",
     "hiddenSubscriberCount": false,
-    "videoCount": "159"
+    "videoCount": "160"
   },
   "videos": [
     {
       "id": "QBG3sLm_xrM",
       "title": "La Boca: la historia del barrio y 5 planes para hacer",
-      "publishedAt": "2026-12-28T14:30:42Z",
+      "publishedAt": "2026-12-28T14:31:16Z",
       "privacy": "public",
       "viewCount": "0",
       "likeCount": "0",
@@ -23,7 +23,7 @@
       "title": "Parque de los Niños, Núñez: paseo, bicisendas y picnic #Shorts",
       "publishedAt": "2026-12-28T11:00:51Z",
       "privacy": "public",
-      "viewCount": "5",
+      "viewCount": "0",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +56,7 @@
       "title": "¿Borges laburó en la Biblioteca Miguel Cané? Sí, en Boedo #Shorts",
       "publishedAt": "2026-12-27T22:58:19Z",
       "privacy": "public",
-      "viewCount": "12",
+      "viewCount": "11",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -100,7 +100,7 @@
       "title": "Puente Transbordador de La Boca en números: 112 años #Shorts",
       "publishedAt": "2026-12-27T11:00:38Z",
       "privacy": "public",
-      "viewCount": "35",
+      "viewCount": "34",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
