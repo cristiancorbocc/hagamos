@@ -43,6 +43,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GOOGLE_CLIENT_ID: ${{ secrets.PASAPORCHE_GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.PASAPORCHE_GOOGLE_CLIENT_SECRET }}
+          PASAPORCHE_FOTOS: ${{ vars.PASAPORCHE_FOTOS }}
+          PASAPORCHE_CORREO: ${{ vars.PASAPORCHE_CORREO }}
           WRANGLER_SEND_METRICS: 'false'
         working-directory: infra/pasaporche
         run: |

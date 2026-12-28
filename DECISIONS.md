@@ -23,15 +23,14 @@
   fecha; el día 91 se abren Museo Sívori, Hipódromo, Plaza Italia, Pasaje Santa Rosa y C3 (Centro Cultural de la Ciencia) (propuesta de Claude). Los 10 no se pierden.
 - **Beta** (dueño, 27/12 a la noche: «Lanzalo en Beta para que pueda probarlo»): tarjeta con link en /juegos, sin comunicación y todavía noindex. Los atajos de
   prueba solo se ven con `?prueba=1`.
-- **Entrada con Google y base en Cloudflare** (reemplazada el 28/12 por Hostinger, nunca se activó; dueño, 27/12: «Avanzá con la entrada con Google y Cloudflare»): programa `infra/pasaporche`, sin mail ni
-  punto exacto guardados. Hasta que la abogada apruebe los términos, solo se ve con `?prueba=1` y hay un tope de 10 cuentas.
+- **Entrada con Google y base en Cloudflare** (dueño, 27/12: «Avanzá con la entrada con Google y Cloudflare»): programa `infra/pasaporche`, sin
+  punto exacto guardado (desde el 28/12 sí se guarda el mail). Hasta que la abogada apruebe los términos, solo se ve con `?prueba=1` y hay un tope de 10 cuentas.
   Cloudflare no ofrece Argentina: se elige la Unión Europea, que la norma argentina reconoce con protección adecuada (el dueño preguntó por qué, 27/12).
 - **Pensado para crecer:** reglas (`motor.ts`), lugares y guardado separados de las pantallas (`src/juegos/pasaporche/`), para usarlas en el servidor o en otra versión.
-- **Dónde viven los datos: Hostinger** (dueño, 28/12: «quiero hacerlo vía Hostinger»; reemplaza a Cloudflare, decidido el 27/12). Cuentas, sellos y programa
-  del juego van ahí, separados de la guía; el sitio sigue donde está. Hoy en Hostinger solo está pago el dominio: el hosting lo contrata el dueño.
-  **En pausa** (dueño, 28/12: le parece caro para una prueba; «Primero camino Palermo»): cuentas y hosting se deciden con los resultados del 03/01.
-- **Dos puertas de entrada** (dueño, 28/12): Google, o mail y contraseña. Con mail hay que confirmarlo, poder recuperar la contraseña y guardar la
-  dirección: cambian los textos legales, que decían que no se guardaba.
+- **Dónde viven los datos: Cloudflare** (dueño, 28/12: «Vamos a avanzar con Cloudflare»; el mismo día evaluó Hostinger y lo descartó por costo al crecer).
+  Empieza gratis; US$5 por mes al sumar mail y contraseña. Pasar de gratis a pago no muda la base. Hostinger queda solo para el dominio.
+- **Dos puertas de entrada** (dueño, 28/12): Google, o mail y contraseña; Facebook recién si escala. Mismo mail = un solo pasaporte.
+- **Fotos en binario y fuera de la base** (28/12): la foto achicada va a R2 y en la base queda la ficha; así los 5 GB no se gastan en fotos.
 - **Fotos:** sirven para viralizar (dueño). El uso en guías, redes y comercial va en los términos que se aceptan al entrar con Google, en el primer
   check-in (dueño), a la vista en esa pantalla. Sin rostros reconocibles y revisadas antes de publicarse. Datos y fotos de jugadores, nunca en este repo.
 - **Antes de construir** (dueño: «no quiero romper con chehagamos»): pantallas, textos legales y prueba en la calle; después QA. Es un MVP de hasta 500 personas: marca, dominios y premios esperan.

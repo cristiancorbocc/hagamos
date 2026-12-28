@@ -8,15 +8,24 @@ import {
   borrarCuenta,
   conectar,
   crearCuenta,
+  entrarConClave,
   fotoEnCuenta,
   leerSesion,
+  misFotos,
+  pedirCodigo,
+  quitarFoto,
+  rutaFoto,
   salirDeCuenta,
   sellarEnCuenta,
+  servicios,
   suscribirSesion,
+  usarCodigo,
+  type FotoGuardada,
 } from '../juegos/pasaporche/cuenta';
 import { FiltroTinta, LicenciaPalermo, Mira, Pagina, SelloSuelto } from '../juegos/pasaporche/dibujos';
 import { guardar, leer, suscribir } from '../juegos/pasaporche/guardado';
 import { LUGARES, lugar as buscar, type Lugar } from '../juegos/pasaporche/lugares';
+import { CLAVE_MAX, CLAVE_MIN } from '../juegos/pasaporche/reglasCuenta';
 import {
   ESTADO_VACIO,
   RADIO_METROS,
@@ -39,6 +48,8 @@ type Pantalla =
   | { tipo: 'buscando' }
   | { tipo: 'error'; texto: string }
   | { tipo: 'entrar' }
+  | { tipo: 'mail' }
+  | { tipo: 'codigo'; mail: string }
   | { tipo: 'cuenta' }
   | { tipo: 'resultado'; r: Resultado; lectura: Lectura }
   | { tipo: 'lugar'; id: string }
@@ -92,7 +103,7 @@ const conAtajos = () => new URLSearchParams(window.location.search).has('prueba'
 
 /** Google volvió sin entrada: la persona canceló o el pedido venció. */
 const volvioSinEntrar = () => new URLSearchParams(window.location.search).get('entrada') === 'no';
-/** La entrada con Google se abre a todos cuando la abogada apruebe los términos. Hasta entonces, solo con ?prueba. */
+/** La entrada se abre a todos cuando la abogada apruebe los términos. Hasta entonces, solo con ?prueba. */
 const ENTRADA_PUBLICA = false;
 
 const LogoGoogle = () => (
@@ -116,6 +127,7 @@ export function PasaporchePage() {
   const atajos = useSyncExternalStore(sinCambios, conAtajos, () => false);
   const [p, setP] = useState<Pantalla>({ tipo: 'pasaporte' });
   const [aviso, setAviso] = useState('');
+  const [fotos, setFotos] = useState<FotoGuardada[]>([]);
   const titulo = useRef<HTMLHeadingElement>(null);
   const primera = useRef(true);
   const cancelar = useRef<() => void>(() => {});
@@ -134,6 +146,19 @@ export function PasaporchePage() {
   useEffect(() => {
     if (ENTRADA_PUBLICA || conAtajos()) void conectar();
   }, []);
+
+  // Las fotos se buscan recién al abrir un sello: quien no las mira no gasta datos.
+  const usuario = cuenta?.usuario;
+  const abierto = p.tipo === 'sello' ? p.id : '';
+  const guardadas = cuenta?.sellos[abierto]?.fotos ?? 0;
+  useEffect(() => {
+    if (!usuario || !guardadas || !servicios().fotos) return;
+    let vigente = true;
+    void misFotos().then((f) => vigente && setFotos(f));
+    return () => {
+      vigente = false;
+    };
+  }, [usuario, abierto, guardadas]);
 
   const ir = (x: Pantalla) => {
     cancelar.current();
@@ -306,12 +331,18 @@ export function PasaporchePage() {
           <input id="pas-usuario" name="usuario" required minLength={3} maxLength={20} autoComplete="off" autoCapitalize="none" spellCheck={false} aria-describedby="pas-usuario-ayuda" />
           <p id="pas-usuario-ayuda" className="pas-chico">De 3 a 20 letras sin tilde o números. No uses tu nombre completo.</p>
           <p>
-            Guardamos el código de tu cuenta de Google, tu usuario y tus sellos, con día, hora y distancia al lugar. No guardamos tu mail, tu nombre ni el punto
-            donde estás. Los datos quedan en la Unión Europea, en Cloudflare. Podés borrar todo desde «Mi cuenta».
+            Guardamos tu mail, tu usuario y tus sellos, con día, hora y distancia al lugar; si entrás con Google, también el código de esa cuenta. No guardamos tu
+            nombre ni el punto donde estás. Los datos quedan en la Unión Europea, en Cloudflare. Podés borrar todo desde «Mi cuenta».
           </p>
+          {servicios().fotos ? (
+            <p>
+              <strong>Las fotos que subas también se guardan, y Che, hagamos puede usarlas en sus guías, redes y publicidad.</strong> Nunca publicamos caras
+              reconocibles.
+            </p>
+          ) : null}
           <label className="pas-casilla">
             <input type="checkbox" name="acepto" required />
-            <span>Tengo 18 años o más y acepto participar de esta prueba, con esos datos.</span>
+            <span>Tengo 18 años o más y acepto participar de esta prueba, con {servicios().fotos ? 'esos datos y ese uso de mis fotos' : 'esos datos'}.</span>
           </label>
           <div className="pas-botones">
             <button type="submit" className="btn btn--primary" disabled={ocupado}>
@@ -327,12 +358,44 @@ export function PasaporchePage() {
     cuerpo = (
       <>
         {h1('Guardá tu pasaporte')}
-        <p>Con tu cuenta de Google, los sellos quedan guardados aunque cambies de celular. Los que juntaste sin cuenta no pasan: se arranca de cero.</p>
+        <p>Con una cuenta, los sellos quedan guardados aunque cambies de celular. Los que juntaste sin cuenta no pasan: se arranca de cero.</p>
         <div className="pas-botones">
           <a className="btn btn--secondary pas-google" href={ENTRAR}>
             <LogoGoogle />
             Continuar con Google
           </a>
+        </div>
+        {servicios().correo ? (
+          <>
+            <h2>O con tu mail</h2>
+            <form
+              className="pas-alta"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const d = new FormData(e.currentTarget);
+                void guardando(async () => {
+                  await entrarConClave(String(d.get('mail')), String(d.get('clave')));
+                  ir({ tipo: 'pasaporte' });
+                });
+              }}
+            >
+              <label htmlFor="pas-mail">Mail</label>
+              <input id="pas-mail" name="mail" type="email" required maxLength={200} autoComplete="username" autoCapitalize="none" spellCheck={false} />
+              <label htmlFor="pas-clave">Contraseña</label>
+              <input id="pas-clave" name="clave" type="password" required maxLength={CLAVE_MAX} autoComplete="current-password" />
+              <div className="pas-botones">
+                <button type="submit" className="btn btn--primary" disabled={ocupado}>
+                  Entrar
+                </button>
+                <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'mail' })}>
+                  Crear cuenta u olvidé mi contraseña
+                </button>
+              </div>
+              <p role="status">{aviso}</p>
+            </form>
+          </>
+        ) : null}
+        <div className="pas-botones">
           <button
             type="button"
             className="btn btn--secondary"
@@ -344,6 +407,72 @@ export function PasaporchePage() {
             Seguir sin cuenta
           </button>
         </div>
+      </>
+    );
+  } else if (p.tipo === 'mail') {
+    cuerpo = (
+      <>
+        {h1('Te mandamos un código')}
+        <p>Escribí tu mail y te llega un código de 6 números. Sirve para crear tu cuenta o para cambiar la contraseña.</p>
+        <form
+          className="pas-alta"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const mail = String(new FormData(e.currentTarget).get('mail')).trim();
+            void guardando(async () => {
+              await pedirCodigo(mail);
+              ir({ tipo: 'codigo', mail });
+            });
+          }}
+        >
+          <label htmlFor="pas-mail">Mail</label>
+          <input id="pas-mail" name="mail" type="email" required maxLength={200} autoComplete="email" autoCapitalize="none" spellCheck={false} />
+          <div className="pas-botones">
+            <button type="submit" className="btn btn--primary" disabled={ocupado}>
+              Mandame el código
+            </button>
+            <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'entrar' })}>
+              Volver
+            </button>
+          </div>
+          <p role="status">{aviso}</p>
+        </form>
+      </>
+    );
+  } else if (p.tipo === 'codigo') {
+    cuerpo = (
+      <>
+        {h1('Revisá tu mail')}
+        <p>
+          Mandamos un código a <strong>{p.mail}</strong>. Si no lo ves, mirá en spam. Vale 15 minutos.
+        </p>
+        <form
+          className="pas-alta"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const d = new FormData(e.currentTarget);
+            void guardando(async () => {
+              await usarCodigo(String(d.get('codigo')), String(d.get('clave')));
+              ir(leerSesion().tipo === 'alta' ? { tipo: 'entrar' } : { tipo: 'pasaporte' });
+            });
+          }}
+        >
+          <input type="hidden" name="usuario" autoComplete="username" value={p.mail} readOnly />
+          <label htmlFor="pas-codigo">Código de 6 números</label>
+          <input id="pas-codigo" name="codigo" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" maxLength={7} />
+          <label htmlFor="pas-clave">Tu contraseña nueva</label>
+          <input id="pas-clave" name="clave" type="password" required minLength={CLAVE_MIN} maxLength={CLAVE_MAX} autoComplete="new-password" aria-describedby="pas-clave-ayuda" />
+          <p id="pas-clave-ayuda" className="pas-chico">De {CLAVE_MIN} caracteres o más. Una frase corta es fácil de recordar.</p>
+          <div className="pas-botones">
+            <button type="submit" className="btn btn--primary" disabled={ocupado}>
+              Guardar y entrar
+            </button>
+            <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'mail' })}>
+              Pedir otro código
+            </button>
+          </div>
+          <p role="status">{aviso}</p>
+        </form>
       </>
     );
   } else if (p.tipo === 'cuenta' && cuenta) {
@@ -367,9 +496,9 @@ export function PasaporchePage() {
             type="button"
             className="btn btn--secondary"
             disabled={ocupado}
-            onClick={() => window.confirm('¿Borrar tu cuenta y todos tus sellos? No se puede deshacer.') && cerrar(borrarCuenta)}
+            onClick={() => window.confirm('¿Borrar tu cuenta, tus sellos y tus fotos? No se puede deshacer.') && cerrar(borrarCuenta)}
           >
-            Borrar mi cuenta y mis sellos
+            Borrar mi cuenta y todo lo mío
           </button>
         </div>
         <p role="status">{aviso}</p>
@@ -403,6 +532,8 @@ export function PasaporchePage() {
     const l = buscar(p.id)!;
     const s = estado.sellos[p.id]!;
     const oro = esDorado(s);
+    const suben = !!cuenta && servicios().fotos;
+    const mias = suben ? fotos.filter((f) => f.lugar === l.id).slice(0, s.fotos) : [];
     const gano = p.nuevo && v.licencia?.desde === hoy && v.hechos === v.licencia.sellos ? v.licencia : null;
     cuerpo = (
       <>
@@ -436,8 +567,9 @@ export function PasaporchePage() {
                 accept="image/*"
                 capture="environment"
                 onChange={(e) => {
-                  if (!e.target.files?.length) return;
-                  if (cuenta) void guardando(() => fotoEnCuenta(l.id));
+                  const archivo = e.target.files?.[0];
+                  if (!archivo) return;
+                  if (cuenta) void guardando(() => fotoEnCuenta(l.id, archivo));
                   else guardar(sumarFoto(leer(), l.id));
                   e.target.value = '';
                 }}
@@ -452,7 +584,29 @@ export function PasaporchePage() {
         <p role="status" className="pas-chico">
           {aviso}
         </p>
-        <p className="pas-chico">En esta Beta las fotos se cuentan, pero no se guardan ni se mandan. Sin caras reconocibles.</p>
+        {mias.length ? (
+          <ul className="pas-fotos" aria-label="Tus fotos">
+            {mias.map((f, i) => (
+              <li key={f.id}>
+                <img src={rutaFoto(f.id)} alt={`Tu foto ${i + 1} de ${l.nombre}`} width="160" height="160" loading="lazy" />
+                <button
+                  type="button"
+                  className="btn btn--secondary"
+                  aria-label={`Borrar la foto ${i + 1}`}
+                  disabled={ocupado}
+                  onClick={() => window.confirm('¿Borrar esta foto? Si te quedan menos de 2, el sello vuelve a plateado.') && void guardando(() => quitarFoto(f.id))}
+                >
+                  Borrar
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <p className="pas-chico">
+          {suben
+            ? 'Tus fotos quedan en tu cuenta y las podés borrar. Sin caras reconocibles.'
+            : 'En esta Beta las fotos se cuentan, pero no se guardan ni se mandan. Sin caras reconocibles.'}
+        </p>
       </>
     );
   } else {
@@ -479,7 +633,7 @@ export function PasaporchePage() {
             </button>
           ) : sesion.tipo === 'afuera' ? (
             <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'entrar' })}>
-              Entrar con Google
+              {servicios().correo ? 'Entrar' : 'Entrar con Google'}
             </button>
           ) : sesion.tipo === 'alta' ? (
             <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'entrar' })}>

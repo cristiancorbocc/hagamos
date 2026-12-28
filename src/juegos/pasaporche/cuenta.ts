@@ -1,8 +1,8 @@
 // La cuenta del Pasaporche en el navegador: habla con infra/pasaporche/worker.ts. La sesión va en una cookie que este
-// código no puede leer. Si el servidor no está, el juego sigue andando sin cuenta.
+// código no puede leer, y la contraseña no se guarda acá. Si el servidor no está, el juego sigue andando sin cuenta.
 import { leerTexto } from './guardado';
 import type { Lectura, Sello } from './motor';
-import { TERMINOS } from './reglasCuenta';
+import { CLAVE_MIN, FOTOS_POR_LUGAR, TERMINOS } from './reglasCuenta';
 
 const API = '/api/pasaporche/';
 export const ENTRAR = `${API}entrar`;
@@ -10,6 +10,10 @@ export const ENTRAR = `${API}entrar`;
 export type Cuenta = { usuario: string; sellos: Record<string, Sello> };
 export type Sesion = { tipo: 'apagada' } | { tipo: 'afuera' } | { tipo: 'alta' } | { tipo: 'adentro'; cuenta: Cuenta };
 export const APAGADA: Sesion = { tipo: 'apagada' };
+
+/** Qué tiene prendido el servidor: entrada con mail y lugar para guardar las fotos. */
+let hay = { correo: false, fotos: false };
+export const servicios = () => hay;
 
 let actual: Sesion = APAGADA;
 const oyentes = new Set<() => void>();
@@ -28,7 +32,18 @@ const MENSAJES: Record<string, string> = {
   ocupado: 'Ese usuario ya está tomado. Probá con otro.',
   completo: 'Ya se llenaron los lugares de esta prueba.',
   acepto: 'Falta marcar la casilla.',
-  entrada: 'Se cerró tu entrada. Volvé a entrar con Google.',
+  entrada: 'Se cerró tu entrada. Volvé a entrar.',
+  mail: 'Ese mail no parece completo. Revisalo.',
+  correo: 'No pudimos mandar el mail. Probá en unos minutos o entrá con Google.',
+  codigo: 'Ese código no es. Fijate en el último mail que te mandamos.',
+  vencido: 'Ese código ya no sirve. Pedí uno nuevo.',
+  clave: 'El mail o la contraseña no coinciden.',
+  'clave-corta': `La contraseña lleva ${CLAVE_MIN} caracteres o más, que no sean todos iguales ni tu mail.`,
+  espera: 'Hubo muchos intentos seguidos. Esperá un rato y probá de nuevo.',
+  foto: 'No pudimos leer esa foto. Probá con otra.',
+  'foto-grande': 'Esa foto pesa demasiado. Probá con otra.',
+  'fotos-llenas': `Ya guardaste ${FOTOS_POR_LUGAR} fotos de este lugar.`,
+  'tope-fotos': 'Llegaste al máximo de fotos de hoy. Seguí mañana.',
   lejos: 'Para sellar tenés que estar a menos de 50 metros. Probá el check-in de nuevo.',
   tope: 'Llegaste al máximo de check-ins de hoy. Seguí mañana.',
 };
@@ -38,10 +53,11 @@ const SIN_RED = 'No pudimos guardar. Revisá tu conexión y probá de nuevo.';
 const limpios = (sellos: unknown) => leerTexto(JSON.stringify({ v: 1, sellos })).sellos;
 
 async function pedir(ruta: string, datos: unknown = {}): Promise<Record<string, unknown>> {
+  const foto = datos instanceof Blob;
   let r: Response;
   let j: Record<string, unknown>;
   try {
-    r = await fetch(API + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
+    r = await fetch(API + ruta, { method: 'POST', headers: { 'Content-Type': foto ? datos.type : 'application/json' }, body: foto ? datos : JSON.stringify(datos) });
     j = (await r.json()) as Record<string, unknown>;
   } catch {
     throw new Error(SIN_RED);
@@ -51,12 +67,13 @@ async function pedir(ruta: string, datos: unknown = {}): Promise<Record<string, 
   throw new Error((typeof j.error === 'string' && MENSAJES[j.error]) || SIN_RED);
 }
 
-/** Pregunta quién está. Sin servidor (o sin conexión), la entrada con Google no se muestra. */
+/** Pregunta quién está. Sin servidor (o sin conexión), la entrada no se muestra. */
 export async function conectar(): Promise<void> {
   try {
     const r = await fetch(`${API}yo`);
     if (!r.ok) return;
-    const j = (await r.json()) as { cuenta?: { usuario?: unknown; sellos?: unknown } | null; alta?: unknown };
+    const j = (await r.json()) as { cuenta?: { usuario?: unknown; sellos?: unknown } | null; alta?: unknown; hay?: { correo?: unknown; fotos?: unknown } };
+    hay = { correo: j.hay?.correo === true, fotos: j.hay?.fotos === true };
     if (j.cuenta && typeof j.cuenta.usuario === 'string') poner({ tipo: 'adentro', cuenta: { usuario: j.cuenta.usuario, sellos: limpios(j.cuenta.sellos) } });
     else poner({ tipo: j.alta === true ? 'alta' : 'afuera' });
   } catch {
@@ -75,7 +92,37 @@ async function actualizar(ruta: string, datos: unknown): Promise<void> {
   if (actual.tipo === 'adentro') poner({ tipo: 'adentro', cuenta: { ...actual.cuenta, sellos: limpios(sellos) } });
 }
 export const sellarEnCuenta = (lugar: string, l: Lectura) => actualizar('sello', { lugar, ...l });
-export const fotoEnCuenta = (lugar: string) => actualizar('foto', { lugar });
+/** Con lugar para fotos, la achica en el celular y la manda; si no, solo la cuenta. */
+export async function fotoEnCuenta(lugar: string, archivo: File): Promise<void> {
+  if (!hay.fotos) return actualizar('foto', { lugar });
+  const { achicar } = await import('./foto');
+  return actualizar(`foto?lugar=${encodeURIComponent(lugar)}`, await achicar(archivo));
+}
+export type FotoGuardada = { id: string; lugar: string };
+export const rutaFoto = (id: string) => `${API}foto/${id}`;
+export async function misFotos(): Promise<FotoGuardada[]> {
+  try {
+    const r = await fetch(`${API}fotos`);
+    const j = (await r.json()) as { fotos?: unknown };
+    return r.ok && Array.isArray(j.fotos)
+      ? j.fotos.filter((f): f is FotoGuardada => typeof f?.id === 'string' && /^[0-9a-f-]{36}$/.test(f.id) && typeof f.lugar === 'string')
+      : [];
+  } catch {
+    return [];
+  }
+}
+export const quitarFoto = (id: string) => actualizar('quitar-foto', { id });
+
+/** Después de cada paso, el servidor dice si ya está adentro o le falta elegir usuario. */
+export async function entrarConClave(mail: string, clave: string): Promise<void> {
+  await pedir('clave', { mail, clave });
+  await conectar();
+}
+export const pedirCodigo = async (mail: string): Promise<void> => void (await pedir('mail', { mail }));
+export async function usarCodigo(codigo: string, clave: string): Promise<void> {
+  await pedir('codigo', { codigo: codigo.replace(/\D/g, ''), clave });
+  await conectar();
+}
 
 export async function salirDeCuenta(): Promise<void> {
   await pedir('salir');
