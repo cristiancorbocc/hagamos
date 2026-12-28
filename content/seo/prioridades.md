@@ -22,6 +22,20 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
 6. **GEO:** respuesta corta citable al principio de cada guía, con fuente y fecha; revisar una vez por mes qué
    citan las IAs (`content/seo/citas-ias.md`).
 
+## 2026-12-28 (lunes): ronda diaria
+
+**Meta:** 1.290 sesiones en diciembre al 27/12 (596 orgánicas de Google/Bing, 315 de asistentes de IA, 290 directas, 58 de redes, 31 sin asignar). Ritmo de 7 días: 110 por día (sube desde 88; 177 a 201 diarias del 25 al 27/12); proyección 1.730 contra la meta de 2.000; faltan unas 178 por día. No está en camino, pero se acerca. Search Console (28/11 a 26/12), clics / impr. / pos.: feriado-8-de-diciembre 70 / 1.247 / 8,4; `/agenda/este-finde` 50 / 816 / 8,7 (se mide el 10/01); fin-de-ano 26 / 429 / 5,2; piletas 23 / 972 / 8,8 (se mide el 07/01); gratis 18 / 445 / 10,5 (se mide el 08/01); navidad 13 / 336 / 8,3; enero-2027 12 / 224 / 5,9; `/agenda/finde-2-y-3-de-enero` 8 / 61 / 13 % (pos. 5,3). **Bing:** `bing.json` generado hoy (28/12), al día; volumen mínimo.
+
+**Hallazgo:** las búsquedas "qué hacer hoy" (decenas de variantes, 1 a 23 impr. cada una) rankean en pos. 14 a 70 y casi todas con la home, no con `/agenda/hoy`, que figura en el sitemap pero no tiene impresiones propias. Tenía solo 58 links entrantes contra 267 de `/agenda/este-finde`.
+
+**GEO (WebSearch, 28/12):** para "qué hacer hoy en Buenos Aires 28 de diciembre 2026" salen Time Out, quevibra.com.ar, vamosplan.com, Vidriera Buenos Aires, eqradio y Meteored (nota de 2025). chehagamos.com no aparece. Esas páginas listan planes del día sin tabla por hora; la ventaja de `/agenda/hoy` es la fecha del día, las funciones por hora y la fuente de cada plan.
+
+**Cerré hoy:** técnica: auditoría con 0 errores y 0 avisos (2.474 indexables, 2.430 en el sitemap); nada que cerrar. Datos (SA-14): `FechasQueVienen` suma el botón "Qué hacer hoy" junto a "Qué hacer este finde" en cada página de fecha (feriados, Navidad, Año Nuevo, Reyes, meses), para darle a `/agenda/hoy` los links internos que le faltaban. Se mide el 11/01 contra 0 impresiones propias y las búsquedas "que hacer hoy en buenos aires" (pos. 14,5 con la home). No se tocó ningún título ni descripción: todos están dentro de los 14 días de medición.
+
+**Próximas 3:** (1) 03/01 y 04/01: medir `/agenda/ano-nuevo` y fin-de-ano; 06/01 `/agenda/diciembre-2026` (2 %); 07/01 piletas; (2) `/agenda/gratis` con "esta semana" en el título cuando pasen los 14 días (08/01); (3) calendario de fechas: Reyes (5/01), Carnaval 8 y 9/02/2027 y San Valentín con planes reales y fuente.
+
+**Bitácora:** el ritmo de 7 días subió de 88 a 110 sesiones por día y las IAs pasaron de 219 a 315 sesiones en el mes (24 %): ya son el segundo canal. `/agenda/finde-2-y-3-de-enero` ya trae 8 clics con 61 impresiones (13 %, pos. 5,3): las páginas de finde con fecha rinden mejor que las genéricas.
+
 ## 2026-12-27 (domingo): ronda diaria
 
 **Meta:** 1.109 sesiones en diciembre al 26/12 (537 orgánicas de Google/Bing, 268 directas, 219 de asistentes de IA, 57 de redes, 28 sin asignar). Ritmo de 7 días: 88 por día (sube desde 68); proyección 1.549 contra la meta de 2.000; faltan unas 179 por día. No está en camino, pero el ritmo sigue mejorando. Search Console (27/11 a 25/12), clics / impr. / pos.: `/agenda/feriado-8-de-diciembre` 70 / 1.247 / 8,4; `/agenda/este-finde` 31 / 539 / 8,6 (se mide el 10/01); piletas (blog) 23 / 898 / 8,8 (título cambiado el 24/12, se mide el 07/01); `/agenda/fin-de-ano` 19 / 304 / 5,5; `/agenda/navidad` 13 / 332 / 8,3 (de 11 / 261 el 24/12); `/agenda/gratis` 12 / 350 / 10,3 (se mide el 08/01); `/agenda/enero-2027` 11 / 193 / 5,8; `/agenda/diciembre-2026` 8 / 443 / 1,8 % (se mide el 06/01); `/agenda/nochebuena` 8 / 178 / 5,9.
