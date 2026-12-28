@@ -1,9 +1,9 @@
 {
- "generado": "2026-12-27T14:44:31.526Z",
- "desde": "2026-11-29",
- "hasta": "2026-12-25",
- "impresiones": 333,
- "clics": 11,
+ "generado": "2026-12-28T07:46:52.688Z",
+ "desde": "2026-11-30",
+ "hasta": "2026-12-26",
+ "impresiones": 364,
+ "clics": 12,
  "dias": [
   {
    "dia": "2026-12-10",
@@ -83,6 +83,11 @@
   {
    "dia": "2026-12-25",
    "impresiones": 20,
+   "clics": 1
+  },
+  {
+   "dia": "2026-12-26",
+   "impresiones": 31,
    "clics": 1
   }
  ],
@@ -438,10 +443,58 @@
  ],
  "paginas": [
   {
+   "clave": "https://www.chehagamos.com/agenda/cur-mercado-navideno-parque-patricios-2026",
+   "impresiones": 8,
+   "clics": 3,
+   "posicion": 4
+  },
+  {
    "clave": "https://www.chehagamos.com/agenda/allaccess-cwtu8b",
-   "impresiones": 21,
+   "impresiones": 38,
+   "clics": 1,
+   "posicion": 5.4
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/il-ombu",
+   "impresiones": 9,
+   "clics": 1,
+   "posicion": 7
+  },
+  {
+   "clave": "https://www.chehagamos.com/agenda/cur-mercado-navideno-plaza-echeverria-2026",
+   "impresiones": 3,
+   "clics": 1,
+   "posicion": 3
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/fundacion-beethoven",
+   "impresiones": 3,
    "clics": 1,
    "posicion": 5
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/hormiga-negra-almagro",
+   "impresiones": 2,
+   "clics": 1,
+   "posicion": 7
+  },
+  {
+   "clave": "https://www.chehagamos.com/agenda/enero-2027",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 4
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/bodegon-club-kimberley",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 6
+  },
+  {
+   "clave": "https://www.chehagamos.com/agenda/tba-16g6w8m",
+   "impresiones": 13,
+   "clics": 0,
+   "posicion": 4
   },
   {
    "clave": "https://www.chehagamos.com/lugares/gridx-kart-lanus",
@@ -450,16 +503,40 @@
    "posicion": 6
   },
   {
-   "clave": "https://www.chehagamos.com/agenda/tba-16g6w8m",
-   "impresiones": 6,
+   "clave": "https://www.chehagamos.com/lugares/centro-cultural-rojas",
+   "impresiones": 8,
    "clics": 0,
-   "posicion": 4
+   "posicion": 7
   },
   {
    "clave": "https://www.chehagamos.com/lugares/polideportivo-pereyra",
-   "impresiones": 4,
+   "impresiones": 6,
+   "clics": 0,
+   "posicion": 4.7
+  },
+  {
+   "clave": "https://www.chehagamos.com/agenda/cur-gala-enchantee-fin-de-ano-reconquista-2026",
+   "impresiones": 5,
    "clics": 0,
    "posicion": 6
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/el-boliche-de-nico",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/floralis",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/narda-comedor",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 9
   },
   {
    "clave": "https://www.chehagamos.com/lugares/parque-naciones-unidas",
@@ -468,10 +545,28 @@
    "posicion": 3
   },
   {
+   "clave": "https://www.chehagamos.com/agenda/cur-misa-navidad-catedral-2026",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/cc-julio-cortazar",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
    "clave": "https://www.chehagamos.com/lugares/piegari-ristorante",
    "impresiones": 2,
    "clics": 0,
    "posicion": 8
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/polideportivo-martin-fierro",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 2
   },
   {
    "clave": "https://www.chehagamos.com/lugares/polideportivo-pomar",
@@ -480,16 +575,58 @@
    "posicion": 9
   },
   {
+   "clave": "https://www.chehagamos.com/lugares/torino-norte",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 10
+  },
+  {
+   "clave": "https://www.chehagamos.com/agenda/cur-mercado-navideno-parque-centenario-2026",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 5
+  },
+  {
+   "clave": "https://www.chehagamos.com/agenda/teatrina-1ifj5gk",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/bodegon-1901",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 9
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/bodegon-caballito",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/cafe-plaza-caballito",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 10
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/cantina-pierino",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
    "clave": "https://www.chehagamos.com/lugares/cc-homero-manzi",
    "impresiones": 1,
    "clics": 0,
    "posicion": 7
   },
   {
-   "clave": "https://www.chehagamos.com/lugares/cc-julio-cortazar",
+   "clave": "https://www.chehagamos.com/lugares/estilo-campo",
    "impresiones": 1,
    "clics": 0,
-   "posicion": 10
+   "posicion": 7
   },
   {
    "clave": "https://www.chehagamos.com/lugares/nd-ateneo-teatro",
@@ -502,6 +639,30 @@
    "impresiones": 1,
    "clics": 0,
    "posicion": 7
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/plaza-canada",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/plaza-el-principito",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/polideportivo-dorrego",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 6
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/teatro-border-palermo",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 8
   },
   {
    "clave": "https://www.chehagamos.com/lugares/torre-monumental",
