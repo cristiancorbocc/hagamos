@@ -1,19 +1,29 @@
 {
   "fecha": "2026-12-28",
-  "actualizado": "12:10",
+  "actualizado": "12:30",
   "piezas": {
     "2026-12-28": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "12:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "publicado",
+        "hora": "12:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "bandeja",
+        "hora": "12:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "12:30"
+      },
+      "threads": {
+        "estado": "fallo",
+        "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
+        "hora": "12:30"
       }
     },
     "2026-12-28-3": {
@@ -133,21 +143,16 @@
         "hora": "20:30"
       },
       "threads": {
-        "estado": "omitido",
-        "motivo": "tarde: llegó más de 60 min después de su hora (20:30); lo retoma el reintento",
-        "hora": "21:51"
-      },
-      "general": {
         "estado": "fallo",
-        "motivo": "falta el video public/redes/v/2026-12-27-8.mp4",
-        "hora": "08:00"
+        "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
+        "hora": "12:30"
       }
     },
     "2026-12-28-2": {
       "general": {
         "estado": "fallo",
         "motivo": "el video es de una codificación vieja (barrio-vertical)",
-        "hora": "12:10"
+        "hora": "12:30"
       },
       "instagram": {
         "estado": "pendiente",
@@ -166,7 +171,7 @@
       "threads": {
         "estado": "fallo",
         "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
-        "hora": "12:10"
+        "hora": "12:30"
       },
       "instagram": {
         "estado": "pendiente",
