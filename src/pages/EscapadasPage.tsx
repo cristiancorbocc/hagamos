@@ -1,3 +1,5 @@
+import { ToursCivitatis } from '../monetizacion/Afiliado';
+import { CIVITATIS_POR_ESCAPADA } from '../monetizacion/config';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useMedirFiltros } from '../analytics/useMedirFiltros';
 import './EscapadasPage.css';
@@ -225,6 +227,7 @@ function Detail({ e }: { e: Escapada }) {
           </li>
         ))}
       </ol>
+      <ToursCivitatis ubicacion={`escapada_${e.slug}`} tour={CIVITATIS_POR_ESCAPADA[e.slug]} />
       <h2 className="section-title">Dónde comer</h2>
       <p>{e.comer}</p>
       <h2 className="section-title">Cómo llegar</h2>

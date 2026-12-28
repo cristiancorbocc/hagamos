@@ -4,21 +4,44 @@ import { describe, expect, it } from 'vitest';
 import { seoPages } from '../seo/meta';
 import { matchRoute } from '../router';
 import { ALL_MISSIONS } from '../content/catalog';
-import { AfiliadoLink, DestacadoCard, ETIQUETA_AFILIADO, AVISO_COMISION_EN, ETIQUETA_DESTACADO, ToursGuiados, ETIQUETA_PATROCINADO, PatrocinioJuegosCard } from './Afiliado';
+import { eventFromElement } from '../analytics/analytics';
+import { AVISO_COMISION_ES, AfiliadoLink, ToursCivitatis, DestacadoCard, ETIQUETA_AFILIADO, AVISO_COMISION_EN, ETIQUETA_DESTACADO, ToursGuiados, ETIQUETA_PATROCINADO, PatrocinioJuegosCard } from './Afiliado';
 import { CONTACT_EMAIL, PUBLICIDAD_ASUNTO, publicidadLink } from '../config/site';
 import { FORMATOS_PUBLICIDAD } from '../pages/LegalPages';
-import { CIVITATIS_AFILIADO, GYG_BA, GYG_POR_LUGAR, GYG_TOUR_BA, PATROCINIO_JUEGOS, UTM_PATROCINIO, civitatisUrl, getYourGuideUrl, urlConUtm } from './config';
+import { CIVITATIS_AFILIADO, CIVITATIS_BA, CIVITATIS_POR_ESCAPADA, CIVITATIS_POR_LUGAR, GYG_BA, GYG_POR_LUGAR, GYG_TOUR_BA, PATROCINIO_JUEGOS, UTM_PATROCINIO, civitatisUrl, getYourGuideUrl, urlConUtm } from './config';
 
 const URL_OK = 'https://www.civitatis.com/es/buenos-aires/';
 
-describe('monetización (apagada por defecto)', () => {
-  it('viene apagada', () => {
-    expect(CIVITATIS_AFILIADO).toBe('');
-    expect(civitatisUrl(URL_OK)).toBeNull();
+describe('monetización', () => {
+  it('Civitatis (28/12/2026): número de afiliado del dueño y la ubicación como campaña', () => {
+    expect(CIVITATIS_AFILIADO).toBe('117587');
+    expect(civitatisUrl(URL_OK, undefined, 'de_visita')).toBe(`${URL_OK}?aid=117587&cmp=de_visita`);
+    expect(civitatisUrl(URL_OK, '')).toBeNull();
+  });
+
+  it('tarjeta de Civitatis: sponsored, comisión avisada y clic medido por partner y ubicación', () => {
+    expect(render(<ToursCivitatis ubicacion="x" tour={CIVITATIS_BA} codigo="" />).container).toBeEmptyDOMElement();
+    expect(render(<ToursCivitatis ubicacion="x" />).container).toBeEmptyDOMElement();
+    render(<ToursCivitatis ubicacion="de_visita" tour={CIVITATIS_BA} />);
+    const a = screen.getByRole('link', { name: new RegExp(CIVITATIS_BA.cta) });
+    expect(a.getAttribute('rel')).toContain('sponsored');
+    expect(eventFromElement(a)).toEqual({ name: 'affiliate_click', params: { content_type: 'civitatis', item_id: 'de_visita', label: undefined } });
+    expect(screen.getByText(AVISO_COMISION_ES)).toBeInTheDocument();
+  });
+
+  it('Civitatis por ficha: solo lugares y escapadas que existen, links válidos y sin precios', async () => {
+    const { PLACES } = await import('../places/places');
+    const { ESCAPADAS } = await import('../escapadas/escapadas');
+    for (const id of Object.keys(CIVITATIS_POR_LUGAR)) expect(PLACES.some((p) => p.id === id), id).toBe(true);
+    for (const id of Object.keys(CIVITATIS_POR_ESCAPADA)) expect(ESCAPADAS.some((e) => e.slug === id), id).toBe(true);
+    for (const t of [...Object.values(CIVITATIS_POR_LUGAR), ...Object.values(CIVITATIS_POR_ESCAPADA)]) {
+      expect(civitatisUrl(t.url), t.url).toContain('aid=117587');
+      expect(`${t.titulo} ${t.gancho} ${t.cta}`).not.toMatch(/[$€]|gratis/i);
+    }
   });
 
   it('link apagado no dibuja nada', () => {
-    const { container } = render(<AfiliadoLink url={URL_OK}>Tour</AfiliadoLink>);
+    const { container } = render(<AfiliadoLink url={URL_OK} codigo="">Tour</AfiliadoLink>);
     expect(container).toBeEmptyDOMElement();
   });
 

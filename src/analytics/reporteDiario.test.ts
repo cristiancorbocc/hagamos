@@ -50,6 +50,18 @@ describe('reporte diario', () => {
     expect(md).toContain('| Clicks en la tarjeta | nuevo (3 vs 0) |');
     expect(md).toContain('| Clicks cada 100 vistas | 7,5 % | 6,7 % |');
   });
+
+  it('muestra los clics por partner y dónde tocaron, también en cero (28/12/2026)', () => {
+    const md = armarReporte({
+      ...base,
+      partners: [
+        { nombre: 'Civitatis', dia: { actual: 2, previo: 0 }, semana: { actual: 3, previo: 0 }, donde: [{ id: 'lugar_tigre', clics: 3 }] },
+        { nombre: 'GetYourGuide', dia: { actual: 0, previo: 0 }, semana: { actual: 0, previo: 0 }, donde: [] },
+      ],
+    });
+    expect(md).toContain('| Civitatis | nuevo (2 vs 0) | nuevo (3 vs 0) | lugar_tigre (3) |');
+    expect(md).toContain('| GetYourGuide | sin cambios (0 vs 0) | sin cambios (0 vs 0) | — |');
+  });
 });
 
 describe('reporte semanal', () => {

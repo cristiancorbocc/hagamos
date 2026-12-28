@@ -42,7 +42,7 @@ const ayer = new Date(Date.parse(`${hoyBA}T12:00:00Z`) - 86400000).toISOString()
 const mesMeta = ayer.slice(0, 7);
 
 const IA = 'chatgpt|openai|perplexity|gemini|bard|copilot|claude';
-const [totales, eventos, canales, organicas, ia, mes, patroClicks, patroVistas] = await Promise.all([
+const [totales, eventos, canales, organicas, ia, mes, patroClicks, patroVistas, partnerClics] = await Promise.all([
   ga({ dateRanges: RANGOS, dimensionFilter: HOST, metrics: [{ name: 'sessions' }, { name: 'engagedSessions' }, { name: 'totalUsers' }] }),
   ga({
     dateRanges: RANGOS,
@@ -78,6 +78,13 @@ const [totales, eventos, canales, organicas, ia, mes, patroClicks, patroVistas] 
     dateRanges: RANGOS,
     metrics: [{ name: 'screenPageViews' }],
     dimensionFilter: y({ filter: { fieldName: 'pagePath', stringFilter: { matchType: 'FULL_REGEXP', value: '/juegos/?' } } }),
+  }),
+  // Clics por partner de afiliados y por ubicación (dueño, 28/12/2026).
+  ga({
+    dateRanges: RANGOS,
+    dimensions: [{ name: 'customEvent:content_type' }, { name: 'customEvent:item_id' }],
+    metrics: [{ name: 'eventCount' }],
+    dimensionFilter: y({ filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'affiliate_click' } } }),
   }),
 ]);
 
@@ -149,6 +156,17 @@ const pv = porRango(patroVistas, 'screenPageViews');
 const patroPor = (a, p) => ({ clicks: par(pc, a, p), personas: par(pp, a, p), vistas: par(pv, a, p) });
 const patrocinio = PATROCINIO_JUEGOS ? { marca: PATROCINIO_JUEGOS.marca, dia: patroPor('ayer', 'anteayer'), semana: patroPor('semana', 'semanaPrevia') } : null;
 
+const partners = Object.entries({ civitatis: 'Civitatis', getyourguide: 'GetYourGuide' }).map(([tipo, nombre]) => {
+  const filas = partnerClics.filter((x) => x['customEvent:content_type'] === tipo);
+  const m = porRango(filas, 'eventCount');
+  const donde = filas
+    .filter((x) => x.dateRange === 'semana')
+    .map((x) => ({ id: x['customEvent:item_id'], clics: x.eventCount }))
+    .sort((a, b) => b.clics - a.clics)
+    .slice(0, 5);
+  return { nombre, dia: par(m, 'ayer', 'anteayer'), semana: par(m, 'semana', 'semanaPrevia'), donde };
+});
+
 const md = armarReporte({
   fecha: ayer,
   dia: bloque('ayer', 'anteayer'),
@@ -160,6 +178,7 @@ const md = armarReporte({
   meta,
   planesNuevos: planesNuevosDelDia(ayer),
   patrocinio,
+  partners,
 });
 writeFileSync(OUT, md);
 writeFileSync(`${OUT}.titulo`, `📊 Reporte diario · ${ayer}`);

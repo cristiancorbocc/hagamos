@@ -1,3 +1,5 @@
+import { ToursCivitatis } from '../monetizacion/Afiliado';
+import { CIVITATIS_BA } from '../monetizacion/config';
 import { PageHeading } from '../components/PageHeading';
 import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates, highlights } from '../events/agenda';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
@@ -123,6 +125,8 @@ export function VisitPage({ events = AGENDA_EVENTS, now }: { events?: readonly A
           </li>
         </ul>
       </section>
+
+      <ToursCivitatis ubicacion="de_visita" tour={CIVITATIS_BA} />
 
       <section className="home-city" aria-labelledby="visit-plans">
         <h2 id="visit-plans" className="section-title">

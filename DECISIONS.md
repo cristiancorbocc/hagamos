@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Civitatis prendido y clics medidos por partner (28/12/2026)
+
+- Dueño: «Me gustaría que midamos el clic en cada uno de los partners». Cada clic es `affiliate_click` en GA4 con el partner (`content_type`) y la
+  ubicación (`item_id`); sale en el reporte diario, también cuando da cero. A Civitatis la misma ubicación le llega como campaña (`cmp`).
+- Civitatis va en español (fichas, escapadas y `/de-visita`) y GetYourGuide sigue en inglés: no compiten en la misma página.
+- Analytics cuenta clics; las reservas y la comisión se ven solo en el panel de cada partner.
+
 ## @chehagamos.ba lee las 91 cuentas de planes; se sube a mano (28/12/2026)
 
 - Dueño: «quiero seguir haciendo la auditoría sobre esas 91 cuentas para ver e inspirarme en nuevos planes […] no vamos a subir absolutamente
