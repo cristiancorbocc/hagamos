@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-28T11:00:02.086Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1930945868323929",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-28-3",
     "texto_final": "Qué hacer un lunes en el Parque de los Niños, en Núñez, sobre el Río de la Plata: paseo junto al agua, bicisendas, mesas para picnic y una pasarela a la costa de Vicente López, según la Ciudad. Confirmá el horario antes de ir. https://www.chehagamos.com/lugares/parque-de-los-ninos\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #nunez #paseos",
     "link_final": "https://www.chehagamos.com/lugares/parque-de-los-ninos",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
