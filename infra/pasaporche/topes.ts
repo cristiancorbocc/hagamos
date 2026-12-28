@@ -5,8 +5,12 @@ export const TOPE_INTENTOS = 60;
 /** Mails con código: por dirección y por hora, y en total por día (para que un abuso no salga caro). */
 export const TOPE_MAILS = 3;
 export const TOPE_MAILS_DIA = 200;
-/** Contraseñas probadas por mail y pedidos por conexión, cada 15 minutos. */
+/** Por día: a una misma dirección (5 códigos de 5 intentos: adivinar uno llevaría más de un siglo) y pedidos por una misma conexión. */
+export const TOPE_MAILS_DIRECCION = 5;
+export const TOPE_MAILS_CONEXION = 20;
+/** Cada 15 minutos: contraseñas probadas por mail desde una conexión, por mail desde todas, y pedidos por conexión. */
 export const TOPE_CLAVES = 10;
+export const TOPE_CLAVES_MAIL = 50;
 export const TOPE_CONEXION = 40;
 export const TOPE_CODIGOS = 5;
 export const TOPE_FOTOS_DIA = 60;

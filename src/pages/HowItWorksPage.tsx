@@ -42,7 +42,7 @@ export function HowItWorksPage() {
           Mientras la pestaña esté abierta: qué planes ya viste, para no repetirlos.
         </li>
         <li>
-          No pedimos nombre, email, ubicación ni datos de la relación. No hay cuentas, y lo que guardás nunca sale de
+          No pedimos nombre, email, ubicación ni datos de la relación. La guía no usa cuentas, y lo que guardás nunca sale de
           tu navegador.
         </li>
         {analyticsEnabled() ? (

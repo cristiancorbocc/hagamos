@@ -18,7 +18,10 @@ archivo va a R2 (`pasaporche-fotos`) y en la base queda solo la ficha: los 5 GB 
 **Dónde:** bases D1 en la Unión Europea (Cloudflare no ofrece Argentina): `pasaporche-cuentas` y una por barrio
 (`pasaporche-palermo`); R2 también en la Unión Europea. La región no se puede cambiar después de crearlas.
 
-**Topes:** 10 cuentas en la prueba cerrada (después, 500: `TOPE_CUENTAS`), 60 check-ins por persona y por día. **Costo:** Google, sellos y 10 GB de fotos entran en el plan gratis. Mail y contraseña necesitan el plan de US$5 por mes: el gratis no manda mails a cualquiera y corta la cuenta de la contraseña a los 10 ms.
+**Limpieza:** una vez por día se borra lo vencido (códigos, altas sin terminar, sesiones, frenos). Una vez que haya fotos, no apagar
+`PASAPORCHE_FOTOS`: sin ese acceso, quien tenga fotos no puede borrar su cuenta. Nada se sube si fallan las pruebas del servidor.
+
+**Topes:** 10 cuentas en la prueba cerrada (después, 500: `TOPE_CUENTAS`), 60 check-ins por persona y por día, 5 códigos por mail y por día; el resto, en `topes.ts`. **Costo:** Google, sellos y 10 GB de fotos entran en el plan gratis. Mail y contraseña necesitan el plan de US$5 por mes: el gratis no manda mails a cualquiera y corta la cuenta de la contraseña a los 10 ms.
 
 **Límite conocido:** un celular puede mentir su ubicación. El servidor aplica las reglas, pero no puede probar que el GPS sea verdadero.
 

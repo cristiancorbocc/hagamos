@@ -22,7 +22,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Nada se sube si las pruebas del servidor fallan. Sin claves a mano: acá se instalan paquetes.
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.nvmrc
+            /package.json
+            /package-lock.json
+            /infra/pasaporche/
+            /src/juegos/pasaporche/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx vitest run src/juegos/pasaporche/worker.test.ts
+
   subir:
+    needs: probar
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

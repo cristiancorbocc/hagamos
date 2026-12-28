@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import type { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { limpiarJpeg } from '../../../infra/pasaporche/jpeg';
-import { TOPE_CLAVES, TOPE_CUENTAS, TOPE_INTENTOS, TOPE_MAILS } from '../../../infra/pasaporche/topes';
+import { TOPE_CLAVES, TOPE_CLAVES_MAIL, TOPE_CUENTAS, TOPE_INTENTOS, TOPE_MAILS, TOPE_MAILS_CONEXION, TOPE_MAILS_DIRECCION } from '../../../infra/pasaporche/topes';
 import * as programa from '../../../infra/pasaporche/worker';
 import type { Env } from '../../../infra/pasaporche/worker';
 import { FOTO_BYTES, FOTOS_POR_LUGAR, TERMINOS } from './reglasCuenta';
@@ -47,7 +47,7 @@ const persona = () => {
         method: datos === undefined ? 'GET' : 'POST',
         headers: {
           Cookie: [...cookies].map(([k, v]) => `${k}=${v}`).join('; '),
-          ...(datos === undefined ? {} : { Origin: SITIO, 'Content-Type': 'application/json' }),
+          ...(datos === undefined ? {} : { Origin: SITIO, 'Content-Type': 'application/json', 'Content-Length': String(JSON.stringify(datos).length) }),
           ...cabeceras,
         },
         body: datos === undefined ? undefined : datos instanceof Uint8Array ? (datos as BodyInit) : JSON.stringify(datos),
@@ -190,6 +190,7 @@ describe('puerta', () => {
     expect((await p.ir('borrar', {}, { 'Content-Type': 'text/plain' })).status).toBe(415);
     expect((await p.ir('foto', { lugar: 'x'.repeat(3000) })).status).toBe(400);
     expect((await p.ir('borrar')).status).toBe(404);
+    expect((await p.ir('borrar', {}, { 'Content-Length': '' })).status).toBe(411);
   });
   it('salir y vencer la sesión cierran la entrada', async () => {
     const p = await nueva('111', 'cris');
@@ -302,6 +303,39 @@ describe('entrada con mail y contraseña', () => {
     vi.useFakeTimers({ now: Date.now() + 16 * 60_000, toFake: ['Date'] });
     expect((await persona().ir('clave', { mail: MAIL, clave: CLAVE })).status).toBe(401);
   });
+  it('probar claves ajenas no deja afuera a la persona, y hay un máximo entre todas las conexiones', async () => {
+    await conMail();
+    const desde = (ip: string, clave: string) => persona().ir('clave', { mail: MAIL, clave }, { 'CF-Connecting-IP': ip }).then((r) => r.status);
+    for (let i = 0; i < TOPE_CLAVES; i++) await desde('1.1.1.1', 'mal mal mal 1');
+    expect(await desde('1.1.1.1', CLAVE)).toBe(429);
+    expect(await desde('2.2.2.2', CLAVE)).toBe(200);
+    cuentas.db.prepare('UPDATE frenos SET cantidad = ?').run(TOPE_CLAVES_MAIL); // como si hubieran probado tantas veces desde muchas conexiones
+    expect(await desde('4.4.4.4', CLAVE)).toBe(429);
+  });
+  it('por día: pocos códigos a un mismo mail, y una conexión no deja sin códigos a las demás', async () => {
+    const pedir = (mail: string, ip: string) => persona().ir('mail', { mail }, { 'CF-Connecting-IP': ip }).then((r) => r.status);
+    const inicio = Date.now();
+    for (let i = 0; i < TOPE_MAILS_DIRECCION; i++) {
+      vi.useFakeTimers({ now: inicio + i * 61 * 60_000, toFake: ['Date'] });
+      expect(await pedir(MAIL, `1.1.1.${i}`)).toBe(200);
+    }
+    vi.useFakeTimers({ now: inicio + 10 * 3_600_000, toFake: ['Date'] });
+    expect(await pedir(MAIL, '9.9.9.9')).toBe(429);
+    // Misma red IPv6, direcciones distintas: cuenta como una sola conexión.
+    for (let i = 0; i < TOPE_MAILS_CONEXION; i++) expect(await pedir(`a${i}@example.com`, i % 2 ? `2800:810::${i + 1}` : `2800:810:0:0:5:6:7:${i}`)).toBe(200);
+    expect(await pedir('b@example.com', '2800:810::99')).toBe(429);
+    expect(await pedir('b@example.com', '2800:811::99')).toBe(200);
+  });
+  it('la limpieza diaria borra lo vencido aunque no entre nadie', async () => {
+    const p = persona();
+    await p.ir('mail', { mail: MAIL });
+    await p.ir('codigo', { codigo: codigo(), clave: CLAVE });
+    await p.ir('mail', { mail: MAIL });
+    expect(todo()).toContain(MAIL);
+    vi.useFakeTimers({ now: Date.now() + 25 * 3_600_000, toFake: ['Date'] });
+    await worker.scheduled(null, env);
+    expect(JSON.parse(todo()).flat()).toEqual([]);
+  });
   it('mismo mail con Google garantizado: un solo pasaporte; sin garantía, no se une', async () => {
     const mail = 'ana.perez@gmail.com';
     await conMail('ana', mail);
@@ -348,6 +382,7 @@ describe('fotos', () => {
       put: async (k, v) => void guardadas.set(k, v),
       get: async (k) => (guardadas.has(k) ? { body: guardadas.get(k) as BodyInit } : null),
       delete: async (ks) => ks.forEach((k) => guardadas.delete(k)),
+      list: async ({ prefix }) => ({ objects: [...guardadas.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) }),
     };
   });
   const subir = (p: Persona, foto = jpeg(), cab: Record<string, string> = {}, lugar = 'museo-evita') =>
@@ -415,5 +450,26 @@ describe('fotos', () => {
     await a.ir('borrar', {});
     expect(guardadas.size).toBe(1);
     expect(palermo.db.prepare('SELECT * FROM fotos').all()).toHaveLength(1);
+  });
+  it('si se borra la cuenta mientras sube una foto o entra un sello, no queda nada suelto', async () => {
+    const p = await nueva('111', 'cris');
+    await p.ir('sello', EVITA);
+    const { put } = env.FOTOS!;
+    env.FOTOS!.put = async (k, v, o) => {
+      await p.ir('borrar', {});
+      return put(k, v, o);
+    };
+    expect((await subir(p)).status).toBe(401);
+    expect(guardadas.size).toBe(0);
+    env.FOTOS!.put = put;
+    const q = await nueva('222', 'ana');
+    const preparar = palermo.prepare;
+    palermo.prepare = (sql) => {
+      if (sql.startsWith('INSERT OR IGNORE INTO sellos')) cuentas.db.exec('DELETE FROM cuentas');
+      return preparar(sql);
+    };
+    expect((await q.ir('sello', EVITA)).status).toBe(401);
+    palermo.prepare = preparar;
+    expect(palermo.db.prepare('SELECT * FROM sellos').all()).toHaveLength(0);
   });
 });

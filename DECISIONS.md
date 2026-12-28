@@ -30,6 +30,7 @@
 - **Dónde viven los datos: Cloudflare** (dueño, 28/12: «Vamos a avanzar con Cloudflare»; el mismo día evaluó Hostinger y lo descartó por costo al crecer).
   Empieza gratis; US$5 por mes al sumar mail y contraseña. Pasar de gratis a pago no muda la base. Hostinger queda solo para el dominio.
 - **Dos puertas de entrada** (dueño, 28/12): Google, o mail y contraseña; Facebook recién si escala. Mismo mail = un solo pasaporte.
+  **La Beta va con registro** (dueño, 28/12: «El beta tiene que considerar también el registro»): las dos puertas se activan con las claves y el plan del dueño.
 - **Fotos en binario y fuera de la base** (28/12): la foto achicada va a R2 y en la base queda la ficha; así los 5 GB no se gastan en fotos.
 - **Fotos:** sirven para viralizar (dueño). El uso en guías, redes y comercial va en los términos que se aceptan al entrar con Google, en el primer
   check-in (dueño), a la vista en esa pantalla. Sin rostros reconocibles y revisadas antes de publicarse. Datos y fotos de jugadores, nunca en este repo.

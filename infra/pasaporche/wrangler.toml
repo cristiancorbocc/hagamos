@@ -9,6 +9,10 @@ preview_urls = false
 
 routes = [{ pattern = "www.chehagamos.com/api/pasaporche/*", zone_name = "chehagamos.com" }]
 
+# Limpieza diaria de lo vencido, 04:20 de Buenos Aires.
+[triggers]
+crons = ["20 7 * * *"]
+
 [[d1_databases]]
 binding = "CUENTAS"
 database_name = "pasaporche-cuentas"

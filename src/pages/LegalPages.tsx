@@ -178,7 +178,8 @@ function Privacy() {
   return (
     <>
       <p className="lead">
-        En pocas palabras: no tenemos cuentas, no te pedimos datos personales y lo que guardás queda en tu dispositivo.
+        En pocas palabras: para usar la guía no hace falta cuenta ni datos personales, y lo que guardás queda en tu dispositivo.
+        Solo un juego en prueba, Pasaporche, tiene cuentas opcionales: abajo está qué guarda.
         Medimos las visitas con Google Analytics y el píxel de Meta para saber qué funciona, y lo podés desactivar.
       </p>
       <h2>Quién es responsable</h2>
@@ -233,12 +234,13 @@ function Privacy() {
         </li>
         <li>
           <strong>Cuentas del Pasaporche (prueba cerrada)</strong>: si creás una cuenta, guardamos tu mail, tu usuario y tus sellos,
-          con día, hora, distancia al lugar y cantidad de fotos. Si entrás con Google, guardamos además el código que identifica
+          con día, hora, distancia al lugar y cantidad de fotos, además de cuándo creaste la cuenta, qué versión de los términos
+          aceptaste y cuántos check-ins probaste en el día. Si entrás con Google, guardamos además el código que identifica
           esa cuenta. Si entrás con mail, la contraseña se guarda cifrada de una forma que ni nosotros podemos leer; el mail se usa
           solo para mandarte el código de entrada. Cuando el guardado de fotos está activo, las que subís quedan en tu cuenta, sin
           el punto ni la fecha que el celular esconde en el archivo: Che, hagamos puede usarlas en sus guías, redes y publicidad,
-          sin caras reconocibles, y las podés borrar. Para frenar abusos se guarda por hasta un día una huella de tu conexión, no
-          la dirección. Para dar el sello, tu ubicación va a nuestro servidor, se mide y se descarta. Los datos
+          sin caras reconocibles, y las podés borrar. De cada foto anotamos el lugar, el día, la hora en que la subiste y cuánto
+          pesa. Para frenar abusos se guarda por hasta dos días una huella de tu conexión, no la dirección. Para dar el sello, tu ubicación va a nuestro servidor, se mide y se descarta. Los datos
           quedan en la Unión Europea, en Cloudflare. Una cookie propia te mantiene adentro hasta 90 días. Podés borrar la
           cuenta, los sellos y las fotos desde «Mi cuenta»; las copias de respaldo se borran solas en hasta 30 días.
         </li>

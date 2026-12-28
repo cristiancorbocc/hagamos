@@ -3,12 +3,12 @@
 // Seguridad (skill appsec-hardening-guardian): la sesión va en una cookie que el código de la página no puede leer; todo
 // POST exige venir del propio sitio; la distancia se mide acá y el punto exacto se descarta sin guardarlo ni anotarlo.
 import { Buffer } from 'node:buffer';
-import { randomBytes, randomInt, scrypt, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, randomInt, scrypt, timingSafeEqual } from 'node:crypto';
 import { LUGARES } from '../../src/juegos/pasaporche/lugares';
 import { ESTADO_VACIO, sellar, ubicar, vista, type Estado } from '../../src/juegos/pasaporche/motor';
 import { CLAVE_MAX, CLAVE_MIN, FOTO_BYTES, FOTOS_POR_LUGAR, MAIL, TERMINOS, USUARIO } from '../../src/juegos/pasaporche/reglasCuenta';
 import { limpiarJpeg } from './jpeg';
-import { TOPE_CUENTAS, TOPE_INTENTOS, TOPE_MAILS, TOPE_MAILS_DIA, TOPE_CLAVES, TOPE_CONEXION, TOPE_CODIGOS, TOPE_FOTOS_DIA } from './topes';
+import * as T from './topes';
 
 type Fila = Record<string, string | number | null>;
 type Consulta = {
@@ -22,6 +22,7 @@ type Fotos = {
   put(clave: string, cuerpo: Uint8Array, o: { httpMetadata: { contentType: string } }): Promise<unknown>;
   get(clave: string): Promise<{ body: BodyInit } | null>;
   delete(claves: string[]): Promise<unknown>;
+  list(o: { prefix: string }): Promise<{ objects: { key: string }[] }>;
 };
 type Correo = { send(m: { to: string; from: { email: string; name: string }; subject: string; text: string }): Promise<unknown> };
 /** FOTOS y CORREO son opcionales: sin ellos, las fotos solo se cuentan y se entra solo con Google (plan gratis). */
@@ -49,6 +50,20 @@ const base64url = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+
 const azar = () => base64url(crypto.getRandomValues(new Uint8Array(32)));
 const huella = async (s: string) => base64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))));
 
+/** Con llave: sin ella, probar todas las conexiones posibles contra la base no dice de quién es cada huella. */
+const huellaDeFreno = (env: Env, que: string) => createHmac('sha256', env.GOOGLE_CLIENT_SECRET).update(`freno:${que}`).digest('base64url');
+const soltarFreno = (env: Env, que: string) => env.CUENTAS.prepare('DELETE FROM frenos WHERE huella = ?').bind(huellaDeFreno(env, que)).run();
+
+/** De dónde viene el pedido. En IPv6 cada casa tiene millones de direcciones: se cuenta la red (los primeros cuatro grupos). */
+function conexion(r: Request): string {
+  const ip = r.headers.get('CF-Connecting-IP') ?? '';
+  if (!ip.includes(':')) return ip;
+  const [antes = '', despues = ''] = ip.split('::');
+  const a = antes ? antes.split(':') : [];
+  const d = despues ? despues.split(':') : [];
+  return [...a, ...Array<string>(ip.includes('::') ? Math.max(0, 8 - a.length - d.length) : 0).fill('0'), ...d].slice(0, 4).join(':');
+}
+
 /** Cuenta un uso y dice si todavía está permitido. Se guarda la huella de lo que se cuenta, nunca el mail ni la conexión. */
 async function permitir(env: Env, que: string, tope: number, dura: number): Promise<boolean> {
   const t = segundos();
@@ -56,7 +71,7 @@ async function permitir(env: Env, que: string, tope: number, dura: number): Prom
     `INSERT INTO frenos (huella, cantidad, vence) VALUES (?, 1, ?) ON CONFLICT (huella) DO UPDATE SET
       cantidad = CASE WHEN vence <= ? THEN 1 ELSE cantidad + 1 END, vence = CASE WHEN vence <= ? THEN excluded.vence ELSE vence END RETURNING cantidad`,
   )
-    .bind(await huella(que), t + dura, t, t)
+    .bind(huellaDeFreno(env, que), t + dura, t, t)
     .first<{ cantidad: number }>();
   return !!r && r.cantidad <= tope;
 }
@@ -203,11 +218,14 @@ const mailDe = (d: Record<string, unknown>) => (typeof d.mail === 'string' && d.
 const claveDe = (d: Record<string, unknown>) => (typeof d.clave === 'string' && d.clave.length <= CLAVE_MAX ? d.clave : '');
 
 /** Manda un código de 6 números. Sirve para crear la cuenta y para cambiar la contraseña, y responde igual exista o no la cuenta. */
-async function pedirCodigo(env: Env, correo: Correo, d: Record<string, unknown>): Promise<Response> {
+async function pedirCodigo(env: Env, correo: Correo, desde: string, d: Record<string, unknown>): Promise<Response> {
   const mail = mailDe(d);
   if (!MAIL.test(mail)) return error('mail', 400);
-  if (!(await permitir(env, `mail:${mail}`, TOPE_MAILS, 3600))) return error('espera', 429);
-  if (!(await permitir(env, 'mails', TOPE_MAILS_DIA, DIA))) return error('espera', 429);
+  // Primero lo que gasta cada conexión: una sola no puede dejar sin códigos a los demás. El tope diario por mail hace inviable adivinar.
+  if (!(await permitir(env, `mails-de:${desde}`, T.TOPE_MAILS_CONEXION, DIA))) return error('espera', 429);
+  if (!(await permitir(env, `mail:${mail}`, T.TOPE_MAILS, 3600))) return error('espera', 429);
+  if (!(await permitir(env, `mail-dia:${mail}`, T.TOPE_MAILS_DIRECCION, DIA))) return error('espera', 429);
+  if (!(await permitir(env, 'mails', T.TOPE_MAILS_DIA, DIA))) return error('espera', 429);
   await limpiarVencidos(env);
   const [pase, codigo] = [azar(), String(randomInt(1_000_000)).padStart(6, '0')];
   await env.CUENTAS.prepare('INSERT INTO codigos (huella, mail, codigo, vence) VALUES (?, ?, ?, ?)').bind(await huella(pase), mail, await huella(`${pase}.${codigo}`), segundos() + 15 * MINUTO).run();
@@ -232,7 +250,7 @@ async function usarCodigo(r: Request, env: Env, d: Record<string, unknown>): Pro
   if (typeof d.codigo !== 'string' || !/^[0-9]{6}$/.test(d.codigo) || !pase) return error('codigo', 400);
   const id = await huella(pase);
   // El intento se descuenta antes de comparar: muchos pedidos a la vez no suman intentos.
-  const { meta } = await env.CUENTAS.prepare('UPDATE codigos SET intentos = intentos + 1 WHERE huella = ? AND vence > ? AND intentos < ?').bind(id, segundos(), TOPE_CODIGOS).run();
+  const { meta } = await env.CUENTAS.prepare('UPDATE codigos SET intentos = intentos + 1 WHERE huella = ? AND vence > ? AND intentos < ?').bind(id, segundos(), T.TOPE_CODIGOS).run();
   if (!meta.changes) return error('vencido', 400);
   const fila = await env.CUENTAS.prepare('SELECT mail FROM codigos WHERE huella = ? AND codigo = ?').bind(id, await huella(`${pase}.${d.codigo}`)).first<{ mail: string }>();
   if (!fila) return error('codigo', 400);
@@ -246,18 +264,27 @@ async function usarCodigo(r: Request, env: Env, d: Record<string, unknown>): Pro
   if (!cuenta) return json({ ok: true }, 200, [limpiar, await abrirAlta(env, null, fila.mail, guardada)]);
   await env.CUENTAS.prepare('UPDATE cuentas SET clave = ? WHERE id = ?').bind(guardada, cuenta.id).run();
   await env.CUENTAS.prepare('DELETE FROM sesiones WHERE cuenta = ?').bind(cuenta.id).run();
-  await env.CUENTAS.prepare('DELETE FROM frenos WHERE huella = ?').bind(await huella(`clave:${fila.mail}`)).run();
+  await soltarFreno(env, `clave:${fila.mail}`);
   return json({ ok: true }, 200, [limpiar, await abrirSesion(env, cuenta.id)]);
 }
 
-async function entrarConClave(env: Env, d: Record<string, unknown>): Promise<Response> {
+async function entrarConClave(env: Env, desde: string, d: Record<string, unknown>): Promise<Response> {
   const [mail, clave] = [mailDe(d), claveDe(d)];
   if (!MAIL.test(mail) || !clave) return error('clave', 401);
-  if (!(await permitir(env, `clave:${mail}`, TOPE_CLAVES, 15 * MINUTO))) return error('espera', 429);
+  // Por mail y conexión: quien prueba claves ajenas se frena a sí mismo, no al dueño de la cuenta. Y un máximo por mail entre todas.
+  if (!(await permitir(env, `clave:${mail}:${desde}`, T.TOPE_CLAVES, 15 * MINUTO))) return error('espera', 429);
+  if (!(await permitir(env, `clave:${mail}`, T.TOPE_CLAVES_MAIL, 15 * MINUTO))) return error('espera', 429);
   const cuenta = await env.CUENTAS.prepare('SELECT id, clave FROM cuentas WHERE mail = ?').bind(mail).first<{ id: string; clave: string | null }>();
   if (!(await claveVale(clave, cuenta?.clave)) || !cuenta) return error('clave', 401);
-  await env.CUENTAS.prepare('DELETE FROM frenos WHERE huella = ?').bind(await huella(`clave:${mail}`)).run();
-  return json({ ok: true }, 200, [await abrirSesion(env, cuenta.id)]);
+  const sesion = await abrirSesion(env, cuenta.id);
+  // Si justo cambiaron la contraseña, la vieja ya no abre nada.
+  const sigue = await env.CUENTAS.prepare('SELECT 1 AS si FROM cuentas WHERE id = ? AND clave = ?').bind(cuenta.id, cuenta.clave).first();
+  if (!sigue) {
+    await env.CUENTAS.prepare('DELETE FROM sesiones WHERE huella = ?').bind(await huella(sesion.slice(COOKIE_SESION.length + 1, sesion.indexOf(';')))).run();
+    return error('clave', 401);
+  }
+  await soltarFreno(env, `clave:${mail}:${desde}`);
+  return json({ ok: true }, 200, [sesion]);
 }
 
 async function yo(r: Request, env: Env): Promise<Response> {
@@ -278,7 +305,7 @@ async function crear(r: Request, env: Env, d: Record<string, unknown>): Promise<
   const { meta } = await env.CUENTAS.prepare(
     'INSERT OR IGNORE INTO cuentas (id, google, mail, clave, usuario, terminos, creada) SELECT ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM cuentas) < ?',
   )
-    .bind(id, alta.google, alta.mail, alta.clave, usuario, TERMINOS, enBA().slice(0, 19), TOPE_CUENTAS)
+    .bind(id, alta.google, alta.mail, alta.clave, usuario, TERMINOS, enBA().slice(0, 19), T.TOPE_CUENTAS)
     .run();
   if (!meta.changes) {
     const otro = await env.CUENTAS.prepare('SELECT 1 AS si FROM cuentas WHERE usuario = ?').bind(usuario).first();
@@ -292,6 +319,9 @@ async function crear(r: Request, env: Env, d: Record<string, unknown>): Promise<
 
 const numero = (x: unknown, min: number, max: number): x is number => typeof x === 'number' && Number.isFinite(x) && x >= min && x <= max;
 
+/** Si la persona borró la cuenta mientras se guardaba algo suyo, eso también se borra. */
+const sigueLaCuenta = (env: Env, cuenta: string) => env.CUENTAS.prepare('SELECT 1 AS si FROM cuentas WHERE id = ?').bind(cuenta).first();
+
 async function ponerSello(env: Env, cuenta: string, d: Record<string, unknown>): Promise<Response> {
   if (!numero(d.lat, -90, 90) || !numero(d.lng, -180, 180) || !numero(d.precision, 0, 1e7) || typeof d.lugar !== 'string') return error('datos', 400);
   const ahora = enBA();
@@ -299,7 +329,7 @@ async function ponerSello(env: Env, cuenta: string, d: Record<string, unknown>):
   const { meta } = await env.CUENTAS.prepare(
     'UPDATE cuentas SET intentos = CASE WHEN dia_intentos = ? THEN intentos + 1 ELSE 1 END, dia_intentos = ? WHERE id = ? AND (dia_intentos <> ? OR intentos < ?)',
   )
-    .bind(hoy, hoy, cuenta, hoy, TOPE_INTENTOS)
+    .bind(hoy, hoy, cuenta, hoy, T.TOPE_INTENTOS)
     .run();
   if (!meta.changes) return error('tope', 429);
   const estado: Estado = { ...ESTADO_VACIO, sellos: await sellosDe(env, cuenta) };
@@ -309,6 +339,10 @@ async function ponerSello(env: Env, cuenta: string, d: Record<string, unknown>):
   await env.PALERMO.prepare('INSERT OR IGNORE INTO sellos (cuenta, lugar, fecha, hora, metros) VALUES (?, ?, ?, ?, ?)')
     .bind(cuenta, aca.lugar.id, hoy, ahora.slice(11, 16), aca.metros)
     .run();
+  if (!(await sigueLaCuenta(env, cuenta))) {
+    await env.PALERMO.prepare('DELETE FROM sellos WHERE cuenta = ?').bind(cuenta).run();
+    return error('entrada', 401);
+  }
   return json({ sellos: sellar(estado, aca.lugar.id, hoy).sellos });
 }
 
@@ -328,7 +362,7 @@ async function subirFoto(r: Request, env: Env, fotos: Fotos, cuenta: string): Pr
   if (!LUGARES.some((l) => l.id === lugar)) return error('datos', 400);
   if (!(peso > 0)) return error('datos', 411);
   if (peso > FOTO_BYTES) return error('foto-grande', 413);
-  if (!(await permitir(env, `foto:${cuenta}`, TOPE_FOTOS_DIA, DIA))) return error('tope-fotos', 429);
+  if (!(await permitir(env, `foto:${cuenta}`, T.TOPE_FOTOS_DIA, DIA))) return error('tope-fotos', 429);
   const limpia = limpiarJpeg(new Uint8Array(await r.arrayBuffer()));
   if (!limpia || limpia.length > FOTO_BYTES) return error('foto', 400);
   const id = crypto.randomUUID();
@@ -346,6 +380,11 @@ async function subirFoto(r: Request, env: Env, fotos: Fotos, cuenta: string): Pr
   } catch (e) {
     await env.PALERMO.prepare('DELETE FROM fotos WHERE id = ?').bind(id).run();
     throw e;
+  }
+  // Si en el medio se borró la foto o la cuenta, la ficha ya no está: el archivo tampoco queda.
+  if (!(await env.PALERMO.prepare('SELECT 1 AS si FROM fotos WHERE id = ?').bind(id).first())) {
+    await fotos.delete([archivo(cuenta, id)]);
+    return error('entrada', 401);
   }
   return contarFoto(env, cuenta, lugar);
 }
@@ -377,20 +416,26 @@ async function salir(r: Request, env: Env): Promise<Response> {
   return json({ ok: true }, 200, [galleta(COOKIE_SESION, '', 0), galleta(COOKIE_ALTA, '', 0)]);
 }
 
-/** Borra todo lo de la persona. La cuenta va al final: si algo falla antes, puede volver a pedirlo. */
-async function borrar(env: Env, cuenta: string): Promise<Response> {
-  const { results } = await env.PALERMO.prepare('SELECT id FROM fotos WHERE cuenta = ?').bind(cuenta).all<{ id: string }>();
-  if (results.length) {
-    if (!env.FOTOS) throw new Error('hay fotos y falta FOTOS');
-    await env.FOTOS.delete(results.map((f) => archivo(cuenta, f.id)));
-  }
-  await env.PALERMO.prepare('DELETE FROM fotos WHERE cuenta = ?').bind(cuenta).run();
+/** Sellos, fichas y archivos. Los archivos se buscan por la carpeta de la persona, no por las fichas: así no queda ninguno suelto. */
+async function vaciar(env: Env, cuenta: string): Promise<void> {
+  if (!env.FOTOS && (await env.PALERMO.prepare('SELECT 1 AS si FROM fotos WHERE cuenta = ?').bind(cuenta).first())) throw new Error('hay fotos y falta FOTOS');
   await env.PALERMO.prepare('DELETE FROM sellos WHERE cuenta = ?').bind(cuenta).run();
+  await env.PALERMO.prepare('DELETE FROM fotos WHERE cuenta = ?').bind(cuenta).run();
+  // Son como mucho 45 (15 lugares por 3): entran en una sola lista.
+  const claves = (await env.FOTOS?.list({ prefix: archivo(cuenta, '').replace('.jpg', '') }))?.objects.map((o) => o.key) ?? [];
+  if (claves.length) await env.FOTOS!.delete(claves);
+}
+
+/** Borra todo lo de la persona. La cuenta va después: si algo falla antes, puede volver a pedirlo. */
+async function borrar(env: Env, cuenta: string): Promise<Response> {
+  await vaciar(env, cuenta);
   // Un alta abierta con el mismo mail también es de esta persona.
   await env.CUENTAS.prepare('DELETE FROM altas WHERE mail = (SELECT mail FROM cuentas WHERE id = ?)').bind(cuenta).run();
   await env.CUENTAS.prepare('DELETE FROM codigos WHERE mail = (SELECT mail FROM cuentas WHERE id = ?)').bind(cuenta).run();
   await env.CUENTAS.prepare('DELETE FROM sesiones WHERE cuenta = ?').bind(cuenta).run();
   await env.CUENTAS.prepare('DELETE FROM cuentas WHERE id = ?').bind(cuenta).run();
+  // Otra pasada, por si algo se estaba guardando justo en ese momento.
+  await vaciar(env, cuenta);
   return json({ ok: true }, 200, [galleta(COOKIE_SESION, '', 0)]);
 }
 
@@ -415,7 +460,9 @@ async function atender(r: Request, env: Env): Promise<Response> {
     return c ? subirFoto(r, env, env.FOTOS, c.id) : error('entrada', 401);
   }
   if (!(r.headers.get('Content-Type') ?? '').startsWith('application/json')) return error('datos', 415);
-  const texto = Number(r.headers.get('Content-Length') ?? 0) > 2000 ? '' : await r.text();
+  const largo = Number(r.headers.get('Content-Length') ?? 0);
+  if (!(largo > 0)) return error('datos', 411);
+  const texto = largo > 2000 ? '' : await r.text();
   let d: unknown = null;
   try {
     if (texto.length <= 2000) d = JSON.parse(texto);
@@ -427,9 +474,9 @@ async function atender(r: Request, env: Env): Promise<Response> {
   if (ruta === 'crear') return crear(r, env, datos);
   if (ruta === 'salir') return salir(r, env);
   if (env.CORREO && (ruta === 'mail' || ruta === 'codigo' || ruta === 'clave')) {
-    if (!(await permitir(env, `conexion:${r.headers.get('CF-Connecting-IP') ?? ''}`, TOPE_CONEXION, 15 * MINUTO))) return error('espera', 429);
-    if (ruta === 'mail') return pedirCodigo(env, env.CORREO, datos);
-    return ruta === 'codigo' ? usarCodigo(r, env, datos) : entrarConClave(env, datos);
+    if (!(await permitir(env, `conexion:${conexion(r)}`, T.TOPE_CONEXION, 15 * MINUTO))) return error('espera', 429);
+    if (ruta === 'mail') return pedirCodigo(env, env.CORREO, conexion(r), datos);
+    return ruta === 'codigo' ? usarCodigo(r, env, datos) : entrarConClave(env, conexion(r), datos);
   }
   const c = await cuentaDe(r, env);
   if (!c) return error('entrada', 401);
@@ -448,5 +495,9 @@ export default {
       console.error('Pasaporche:', e instanceof Error ? e.message : 'error');
       return error('servidor', 500);
     }
+  },
+  /** Una vez por día (wrangler.toml), aunque no entre nadie: borra códigos, altas sin terminar, sesiones y frenos vencidos. */
+  async scheduled(_: unknown, env: Env): Promise<void> {
+    await limpiarVencidos(env);
   },
 };
