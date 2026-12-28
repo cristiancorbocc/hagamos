@@ -14,13 +14,16 @@ export const MIN_PIEZAS = 12; // dos días de turnos completos
 export const ARCHIVO = 'instagram-manual.json';
 export const RUTA = `content/social/datos/${ARCHIVO}`;
 const NUMEROS = ['vistas', 'alcance', 'guardados', 'envios', 'likes', 'comentarios', 'follows', 'segundosVistos', 'duracion'];
+/** @param {any} x */
 const iso = (x) => typeof x === 'string' && Number.isFinite(Date.parse(x));
 
+/** @param {string} [datos] @returns {any} */
 export const leerManual = (datos = 'content/social/datos') => (existsSync(`${datos}/${ARCHIVO}`) ? JSON.parse(readFileSync(`${datos}/${ARCHIVO}`, 'utf8')) : null);
 
-/** Problemas de una lectura (vacío = bien). `enCola(stem)` dice si la pieza existe en la cola. */
+/** Problemas de una lectura (vacío = bien). `enCola(stem)` dice si la pieza existe en la cola.
+ * @param {any} l @param {(stem: string) => boolean} [enCola] */
 export function problemasDeLectura(l, enCola = () => true) {
-  const out = [];
+  /** @type {string[]} */ const out = [];
   if (!iso(l?.at)) out.push('"at" tiene que ser la fecha y hora de la captura');
   if (l?.seguidores != null && !(Number.isInteger(l.seguidores) && l.seguidores >= 0)) out.push('"seguidores" inválido');
   for (const p of l?.piezas ?? []) {
@@ -33,7 +36,8 @@ export function problemasDeLectura(l, enCola = () => true) {
   return out;
 }
 
-/** Suma una lectura (puro). Por pieza queda la captura más nueva; un dato que esa captura no muestra conserva el anterior. */
+/** Suma una lectura (puro). Por pieza queda la captura más nueva; un dato que esa captura no muestra conserva el anterior.
+ * @param {any} manual @param {any} l */
 export function sumarLectura(manual, l) {
   const piezas = { ...(manual.piezas ?? {}) };
   for (const { stem, ...p } of l.piezas ?? []) {
@@ -41,16 +45,17 @@ export function sumarLectura(manual, l) {
     if (previo && Date.parse(previo.visto) > Date.parse(l.at)) continue;
     piezas[stem] = { ...previo, ...Object.fromEntries(Object.entries(p).filter(([, v]) => v != null)), visto: l.at };
   }
-  const seguidores = l.seguidores == null ? manual.seguidores : [...(manual.seguidores ?? []).filter((s) => s.at !== l.at), { at: l.at, n: l.seguidores }].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const seguidores = l.seguidores == null ? manual.seguidores : [...(manual.seguidores ?? []).filter((/** @type {any} */ s) => s.at !== l.at), { at: l.at, n: l.seguidores }].sort((/** @type {any} */ a, /** @type {any} */ b) => Date.parse(a.at) - Date.parse(b.at));
   return { ...manual, fetchedAt: Date.parse(l.at) > Date.parse(manual.fetchedAt ?? 0) ? l.at : manual.fetchedAt, seguidores, piezas };
 }
 
 /**
  * Las piezas a mano con la forma que da la API. Solo entran las leídas con 24 h o más de subidas (HORAS_LECTURA): una
  * captura temprana haría parecer flojo a un reel recién subido.
+ * @param {any} manual @param {number} [horas] @returns {any[]}
  */
 export function mediaManual(manual, horas = 24) {
-  return Object.entries(manual?.piezas ?? {})
+  return Object.entries(/** @type {Record<string, any>} */ (manual?.piezas ?? {}))
     .filter(([, p]) => Date.parse(p.visto) - Date.parse(p.subido) >= horas * 3600e3)
     .map(([stem, p]) => ({
       id: `mano:${stem}`, stem, timestamp: p.subido, like_count: p.likes, comments_count: p.comentarios, molde: p.molde, tema: p.tema,
@@ -61,41 +66,47 @@ export function mediaManual(manual, horas = 24) {
     }));
 }
 
-/** Las piezas de la cuenta nueva si ya alcanzan para decidir; si no, null y sigue la referencia anterior. */
+/** Las piezas de la cuenta nueva si ya alcanzan para decidir; si no, null y sigue la referencia anterior. @param {any} manual */
 export function mediaQueDecide(manual) {
   const media = manual ? mediaManual(manual) : [];
   return media.length >= MIN_PIEZAS ? media : null;
 }
 
-/** El Instagram de una pieza: por el turno si se subió a mano, por el id si salió por la API. */
+/** El Instagram de una pieza: por el turno si se subió a mano, por el id si salió por la API.
+ * @param {string} stem @param {any} publicado @param {any[]} media */
 export const buscarInstagram = (stem, publicado, media) => media.find((m) => (m.stem ? m.stem === stem : publicado?.instagram?.id != null && String(m.id) === String(publicado.instagram.id))) ?? null;
 
-/** La cuenta con la forma de instagram.json; los seguidores solo cuentan el día en que se leyeron. */
+/** La cuenta con la forma de instagram.json; los seguidores solo cuentan el día en que se leyeron.
+ * @param {any} manual @param {string} hoy @param {(d: Date) => string} fecha */
 export function cuentaManual(manual, hoy, fecha) {
-  const s = (manual?.seguidores ?? []).filter((x) => fecha(new Date(x.at)) === hoy).at(-1);
+  const s = (manual?.seguidores ?? []).filter((/** @type {any} */ x) => fecha(new Date(x.at)) === hoy).at(-1);
   return { account: s ? { followers_count: s.n } : {}, media: mediaManual(manual) };
 }
 
-/** Separa los seguidores de la cuenta anterior: compararlos con los de la nueva daría una caída que no existió. */
+/** Separa los seguidores de la cuenta anterior: compararlos con los de la nueva daría una caída que no existió.
+ * @param {any} hist @param {string} desde */
 export function separarCuentaAnterior(hist, desde) {
-  const fechas = Object.fromEntries(Object.entries(hist?.fechas ?? {}).map(([f, { instagram, ...r }]) => [f, instagram == null ? r : f < desde ? { ...r, instagram_anterior: instagram } : { ...r, instagram }]));
+  const fechas = Object.fromEntries(Object.entries(/** @type {Record<string, any>} */ (hist?.fechas ?? {})).map(([f, { instagram, ...r }]) => [f, instagram == null ? r : f < desde ? { ...r, instagram_anterior: instagram } : { ...r, instagram }]));
   return { ...hist, fechas };
 }
 
 /** La cuenta que Meta cerró: sus números no se piden más ni se mezclan con los de la nueva. */
 export const CUENTA_ANTERIOR = '17841440453287173';
 
+/** @param {any} s @returns {Set<string>} */
 const palabras = (s) => new Set(String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z0-9]{4,}/g) ?? []);
+/** @param {any} p */
 const textosDe = (p) => [p.title, p.instagram?.caption, p.tiktok?.title, p.tiktok?.caption, p.youtube?.title, p.youtube?.description, p.facebook?.text].filter(Boolean).join(' ');
 
 /**
  * De qué pieza es un reel subido a mano (puro): la que comparte las palabras del comienzo del texto, escrita para esos días. Si dos
  * se parecen igual o ninguna alcanza, null: queda en `sinPieza` y no se adivina. `cola`: [{ stem, post }].
+ * @param {any} m @param {{ stem: string, post: any }[]} cola @returns {string | null}
  */
 export function piezaDe(m, cola) {
   const inicio = palabras(String(m.caption ?? '').replace(/#\S+/g, '').slice(0, 160));
   if (inicio.size < 3) return null;
-  const dias = (stem) => (Date.parse(m.timestamp) - Date.parse(`${stem.slice(0, 10)}T00:00:00-03:00`)) / 864e5;
+  const dias = (/** @type {string} */ stem) => (Date.parse(m.timestamp) - Date.parse(`${stem.slice(0, 10)}T00:00:00-03:00`)) / 864e5;
   const [a, b] = cola
     .filter(({ stem }) => dias(stem) >= -1 && dias(stem) <= 4)
     .map(({ stem, post }) => { const t = palabras(textosDe(post)); return { stem, parecido: [...inicio].filter((x) => t.has(x)).length / inicio.size }; })
@@ -103,9 +114,10 @@ export function piezaDe(m, cola) {
   return a && a.parecido >= 0.6 && a.parecido - (b?.parecido ?? 0) >= 0.15 ? a.stem : null;
 }
 
-/** Lo que devuelve la API con la forma de una lectura (puro). Un reel cuyos números fallaron no entra: no se carga como cero. */
+/** Lo que devuelve la API con la forma de una lectura (puro). Un reel cuyos números fallaron no entra: no se carga como cero.
+ * @param {any} datos @param {{ stem: string, post: any }[]} cola @param {string} at */
 export function lecturaDeApi({ account, media = [] }, cola, at) {
-  const piezas = [], sinPieza = [];
+  /** @type {any[]} */ const piezas = [], /** @type {any[]} */ sinPieza = [];
   for (const m of media) {
     const i = m.insights ?? {};
     if (i.error || (i.views == null && i.reach == null)) continue;
@@ -117,7 +129,8 @@ export function lecturaDeApi({ account, media = [] }, cola, at) {
   return { at, seguidores: account?.followers_count, piezas, sinPieza };
 }
 
-/** ¿Toca leer? Una vez por día y nunca con el número de la cuenta anterior. */
+/** ¿Toca leer? Una vez por día y nunca con el número de la cuenta anterior.
+ * @param {any} manual @param {string | undefined} idCuenta @param {string} hoy @param {(d: Date) => string} fecha */
 export const tocaLeerApi = (manual, idCuenta, hoy, fecha) => Boolean(idCuenta) && idCuenta !== CUENTA_ANTERIOR && !(manual?.apiAt && fecha(new Date(manual.apiAt)) === hoy);
 
 if (process.argv[1]?.endsWith('instagram-manual.mjs')) {
