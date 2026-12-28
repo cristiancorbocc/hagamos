@@ -378,7 +378,10 @@ export function esListaFija(/** @type {string} */ path) {
  */
 export function claveThreads(post, text) {
   const path = new URL(post.link).pathname;
-  if (HUB.test(path) || esListaFija(path)) return `texto:${createHash('sha256').update(text).digest('hex').slice(0, 16)}`;
+  // La página va dentro de la clave (27/12/2026): «3 planes gratis que se terminan» a /agenda/fin-de-ano no es la misma
+  // pieza que el mismo gancho a /agenda/navidad (el 26/12 y el 27/12 Threads frenó fin de año como «repetido» de Navidad).
+  const pagina = path.replace(/\/$/, '') || '/';
+  if (HUB.test(path) || esListaFija(path)) return `texto:${createHash('sha256').update(`${pagina}\n${text}`).digest('hex').slice(0, 16)}`;
   return `url:${path.replace(/\/$/, '')}`;
 }
 /**

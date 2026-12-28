@@ -22,6 +22,18 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
 6. **GEO:** respuesta corta citable al principio de cada guía, con fuente y fecha; revisar una vez por mes qué
    citan las IAs (`content/seo/citas-ias.md`).
 
+## 2026-12-27 (domingo): ronda diaria
+
+**Meta:** 1.109 sesiones en diciembre al 26/12 (537 orgánicas de Google/Bing, 268 directas, 219 de asistentes de IA, 57 de redes, 28 sin asignar). Ritmo de 7 días: 88 por día (sube desde 68); proyección 1.549 contra la meta de 2.000; faltan unas 179 por día. No está en camino, pero el ritmo sigue mejorando. Search Console (27/11 a 25/12), clics / impr. / pos.: `/agenda/feriado-8-de-diciembre` 70 / 1.247 / 8,4; `/agenda/este-finde` 31 / 539 / 8,6 (se mide el 10/01); piletas (blog) 23 / 898 / 8,8 (título cambiado el 24/12, se mide el 07/01); `/agenda/fin-de-ano` 19 / 304 / 5,5; `/agenda/navidad` 13 / 332 / 8,3 (de 11 / 261 el 24/12); `/agenda/gratis` 12 / 350 / 10,3 (se mide el 08/01); `/agenda/enero-2027` 11 / 193 / 5,8; `/agenda/diciembre-2026` 8 / 443 / 1,8 % (se mide el 06/01); `/agenda/nochebuena` 8 / 178 / 5,9.
+
+**Bing:** `bing.json` generado hoy (27/12): volumen mínimo (1 a 2 impresiones por búsqueda; la mejor, "mercado navideño del cgba en parque patricios", pos. 2); sin señal para decidir.
+
+**GEO (WebSearch, 27/12):** para "qué hacer en Buenos Aires 1 de enero 2027" y "qué hacer en Buenos Aires en enero 2027" salen Time Out, Forbes Argentina, Meteored, C5N y la agenda de turismo.buenosaires.gob.ar, casi todos de 2025 y 2026, y sin programa oficial para el 1/01/2027. chehagamos.com no aparece. La ventaja sigue siendo la fecha 2027 con fuente: `/agenda/enero-2027` (549 planes, 29 gratis) y `/agenda/ano-nuevo`.
+
+**Cerré hoy:** técnica: auditoría con 0 errores y 0 avisos (2.318 indexables, 2.274 en el sitemap; 0 huérfanas, cortas, repetidas, sin alt ni cortadas); nada que cerrar. Datos: medición de `/agenda/navidad` (13 clics, 332 impr., ya con título "qué se hizo y qué viene": sube sola) y revisión de `/agenda/tba-qw6co2` (final de polo, 1.573 impr., CTR 0,1 %: la página ya dice "Ya terminó" con la hora y lleva a lo que sigue; es una consulta puntual que se agotó, no se toca). **No se cambió ningún título ni descripción:** `/agenda/gratis` (descripción 25/12), piletas (24/12), diciembre (23/12) y fin-de-ano (26/12) están dentro de los 14 días de medición; cambiarlas ahora mezclaría las lecturas.
+
+**Próximas 3:** (1) 03/01 y 04/01: medir `/agenda/ano-nuevo` y fin-de-ano; (2) 06/01 `/agenda/diciembre-2026` (1,8 %) y 07/01 piletas; probar en `/agenda/gratis` un título con "esta semana" (la búsqueda "eventos locales gratuitos esta semana" tiene 49 impr. en pos. 11,1) cuando pasen los 14 días; (3) calendario de fechas: Reyes (5/01), Carnaval 8 y 9/02/2027 y San Valentín con planes reales y fuente.
+
 ## 2026-12-26 (sábado): medición `google-fechas-1`
 
 **Lectura:** no llega al umbral de `S-0912-paginas-fechas` (74 sesiones de Google por página), pero las páginas de fechas crecen. GA4 hasta el 25/12, todos los canales: `/agenda/navidad` 62 sesiones de entrada (47 el 25/12), `/agenda/fin-de-ano` 27, `/agenda/nochebuena` 22, `/agenda/ano-nuevo` 6, Reyes 0. Search Console hasta el 24/12 (clics / impr. / pos.): navidad 11 / 261 / 8,4; fin-de-ano 16 / 189 / 5,6; nochebuena 8 / 169 / 5,8; ano-nuevo 4 / 68 / 12,3. Las cuatro suman 39 clics contra 15 del 19/12 (`M-2112` pide 40 al 04/01).

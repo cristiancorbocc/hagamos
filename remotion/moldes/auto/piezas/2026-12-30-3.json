@@ -1,0 +1,316 @@
+{
+ "stem": "2026-12-30-3",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Club Diver",
+  "credito": "Música: «Club Diver», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://buenosaires.gob.ar/gcaba_historico/noticias/un-espacio-renovado-para-el-juego-y-el-deporte-en-plaza-nicolas-granada (oficial, Gobierno de la Ciudad, verificada por la curaduría el 14/12/2026: la Ciudad renovó por completo en marzo de 2025 la Plaza Nicolás Granada, en Zelarrayán y Murguiondo, Villa Lugano, con patio de juegos, estaciones de ejercicio al aire libre, cancha de básquet informal, nuevos caminos y más vegetación; plaza pública, gratis en nuestra ficha)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/plaza-clemente (oficial, verificada por la curaduría el 14/12/2026: Plaza Clemente, en Colegiales, lleva el nombre del personaje de Caloi, tiene forma de gota, anfiteatro, observatorio de mariposas, patio de juegos inclusivo y senda de vegetación educativa; plaza pública, gratis en nuestra ficha)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-roca (oficial, verificada por la curaduría el 14/12/2026: Parque Roca, en Villa Soldati, creado en 1978 sobre la vieja Quinta del Molino; canchas, pileta, pista de atletismo y el estadio Mary Terán de Weiss, inaugurado en 2006; parque público, gratis en nuestra ficha)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PASEOS GRATIS",
+   "VIE · SÁB · DOM"
+  ],
+  "en": [
+   "tres",
+   "paseos"
+  ],
+  "sello": "SIN PAGAR ENTRADA",
+  "enSello": "entrada",
+  "fecha": "1 AL 3 DE ENERO"
+ },
+ "anclas": {
+  "dias": [
+   "viernes",
+   "sábado",
+   "domingo"
+  ],
+  "tres": "Las",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / con cuál arrancás."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "cl1": {
+   "file": "GCBA Plaza Clemente 1.jpg"
+  },
+  "cl2": {
+   "file": "GCBA Plaza Clemente 2.jpg"
+  },
+  "ro1": {
+   "file": "Cubierta Estadio Weiss (01).jpg"
+  },
+  "ro2": {
+   "file": "Cubierta Estadio Weiss (02).jpg"
+  },
+  "gr1": {
+   "file": "GCBA Plaza Nicolás Granada DSC_7379.JPG"
+  }
+ },
+ "dias": [
+  {
+   "dia": "VIERNES",
+   "corto": "VIE",
+   "num": "1",
+   "lugar": "Plaza Nicolás Granada",
+   "barrio": "Villa Lugano",
+   "que": "Plaza renovada",
+   "punto": [
+    -34.6712,
+    -58.4682
+   ],
+   "claves": [
+    "Granada",
+    "básquet"
+   ],
+   "planos": [
+    {
+     "foto": "gr1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "gr1",
+     "a": {
+      "x": 0.6,
+      "y": 0.45,
+      "w": 0.7
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "2",
+   "lugar": "Plaza Clemente",
+   "barrio": "Colegiales",
+   "que": "Observatorio de mariposas",
+   "punto": [
+    -34.58073,
+    -58.44557
+   ],
+   "claves": [
+    "Caloi",
+    "mariposas"
+   ],
+   "planos": [
+    {
+     "foto": "cl1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "cl2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "cl1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "3",
+   "lugar": "Parque Roca",
+   "barrio": "Villa Soldati",
+   "que": "Pista y estadio",
+   "punto": [
+    -34.67586,
+    -58.44246
+   ],
+   "claves": [
+    "Weiss",
+    "atletismo"
+   ],
+   "planos": [
+    {
+     "foto": "ro1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ro2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ro1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Tenés libre el viernes feriado? Acá van tres paseos gratis, uno por día, hasta el domingo."
+  },
+  {
+   "k": "vie",
+   "texto": "El viernes uno, caminá por la Plaza Nicolás Granada, en Villa Lugano, que la Ciudad renovó en 2025 con patio de juegos, estaciones de ejercicio y una cancha de básquet."
+  },
+  {
+   "k": "sab",
+   "texto": "El sábado, en la Plaza Clemente, en Colegiales, que lleva el nombre del personaje de Caloi, mirá el observatorio de mariposas y sentate en el anfiteatro."
+  },
+  {
+   "k": "dom",
+   "texto": "Y el domingo, en el Parque Roca, en Villa Soldati, caminá hasta el estadio Mary Terán de Weiss y la pista de atletismo."
+  },
+  {
+   "k": "tres",
+   "texto": "Las tres son gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos con cuál arrancás."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Tenés libre el viernes feriado? Te dejo tres paseos gratis, uno por día, hasta el domingo."
+    },
+    {
+     "k": "vie",
+     "texto": "El viernes uno, caminá por la Plaza Nicolás Granada, en Villa Lugano, que la Ciudad renovó en 2025 con patio de juegos, estaciones de ejercicio y una cancha de básquet."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado, en la Plaza Clemente, en Colegiales, que lleva el nombre del personaje de Caloi, mirá el observatorio de mariposas y sentate en el anfiteatro."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo, en el Parque Roca, en Villa Soldati, caminá hasta el estadio Mary Terán de Weiss y la pista de atletismo."
+    },
+    {
+     "k": "tres",
+     "texto": "Las tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y decime con cuál arrancás."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires entre el viernes feriado y el domingo? Acá van tres paseos sin pagar entrada, uno por día."
+    },
+    {
+     "k": "vie",
+     "texto": "El viernes uno, caminá por la Plaza Nicolás Granada, en Zelarrayán y Murguiondo, en Villa Lugano, que la Ciudad renovó por completo en 2025, con patio de juegos, estaciones de ejercicio y una cancha de básquet."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado, en la Plaza Clemente, en Colegiales, que lleva el nombre del personaje de Caloi, mirá el observatorio de mariposas y sentate en el anfiteatro."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo, en el Parque Roca, en Villa Soldati, que se creó en 1978, caminá hasta el estadio Mary Terán de Weiss y la pista de atletismo."
+    },
+    {
+     "k": "tres",
+     "texto": "Las tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo para el finde y suscribite."
+    }
+   ]
+  }
+ },
+ "remate": "LOS 3, GRATIS"
+}

@@ -47,12 +47,16 @@ export const esPiezaNueva = (stem = '') => /^\d{4}-\d{2}-\d{2}/.test(stem) && st
 // moldes de un solo lugar, la pieza lleva "nombre" (el completo) y la primera frase de cada versión lo dice entero.
 export const NOMBRE_DESDE = '2026-12-26';
 export const MOLDES_DE_UN_LUGAR = ['mito-o-verdad', 'ciudad-numeros', 'historia-detras'];
+// Dueño, 27/12/2026: «¿Borges laburó acá?» no decía dónde. «El barrio que no te contaron» también nombra el lugar en la
+// pregunta, en la voz y en la pantalla. Rige también para las reservas (no tienen fecha y salen después).
+export const RINCON_NOMBRE_DESDE = '2026-12-27-7';
 const plano = (/** @type {any} */ t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9ñ]+/g, ' ').trim();
 
 /** Errores si el gancho del principal o de un corte no dice el nombre completo del lugar. @param {string} stem @param {any} pieza @param {(p: any, c: string) => any} conCorte */
 export function problemasDeNombre(stem, pieza, conCorte) {
   if (!pieza?.nombre) {
-    const exige = MOLDES_DE_UN_LUGAR.includes(pieza?.molde) && esPiezaNueva(stem) && stem.slice(0, 10) >= NOMBRE_DESDE;
+    const exige = (MOLDES_DE_UN_LUGAR.includes(pieza?.molde) && esPiezaNueva(stem) && stem.slice(0, 10) >= NOMBRE_DESDE)
+      || (pieza?.molde === 'barrio-que-no' && (stem.startsWith('reserva-') || (esPiezaNueva(stem) && stem >= RINCON_NOMBRE_DESDE)));
     return exige ? ['falta "nombre": el nombre completo del lugar o tema (ej.: "Pirámide de Mayo"); el gancho de cada versión lo tiene que decir entero'] : [];
   }
   /** @type {string[]} */
@@ -61,6 +65,16 @@ export function problemasDeNombre(stem, pieza, conCorte) {
     if (c !== 'principal' && !pieza.cortes?.[c]) continue;
     const p = c === 'principal' ? pieza : conCorte(pieza, c);
     if (!` ${plano(p.segmentos?.[0]?.texto)} `.includes(` ${plano(pieza.nombre)} `)) e.push(`${c === 'principal' ? 'el principal' : `cortes.${c}`}: la primera frase no dice «${pieza.nombre}» entero («${p.segmentos?.[0]?.texto ?? ''}»)`);
+  }
+  if (pieza.molde === 'barrio-que-no') {
+    const nombre = ` ${plano(pieza.nombre)} `;
+    const cartel = (pieza.corte?.gancho?.pregunta ?? []).join(' ');
+    if (!` ${plano(cartel)} `.includes(nombre)) e.push(`pantalla: la pregunta del gancho no dice «${pieza.nombre}» entero («${cartel}»)`);
+    for (const c of ['principal', ...NOMBRES_CORTE]) {
+      if (c !== 'principal' && !pieza.cortes?.[c]) continue;
+      const texto = String((c === 'principal' ? pieza : conCorte(pieza, c)).segmentos?.[0]?.texto ?? '');
+      if (!` ${plano(texto.split('?')[0])} `.includes(nombre)) e.push(`${c}: el nombre va en la pregunta, no en la respuesta («${texto}»)`);
+    }
   }
   return e;
 }

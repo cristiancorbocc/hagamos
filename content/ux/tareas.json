@@ -100,14 +100,27 @@
     "tarea": "Guardar dos planes y volver a encontrarlos en Mi lista",
     "desde": "/",
     "logro": "los dos planes en Mi lista",
-    "toques": 6
+    "toques": 6,
+    "ultima": {
+      "fecha": "2026-12-28",
+      "resultado": "con-trabas",
+      "toques": 6,
+      "pantallas": 2,
+      "traba": "Las tarjetas de /agenda/hoy no tienen botón de agregar: hay que abrir cada plan y bajar para encontrarlo"
+    }
   },
   {
     "id": "escapada-en-el-dia",
     "tarea": "Encontrar una escapada para ir y volver en el día, a menos de 2 horas",
     "desde": "/",
     "logro": "ficha de la escapada con el tiempo de viaje a la vista",
-    "toques": 4
+    "toques": 4,
+    "ultima": {
+      "fecha": "2026-12-28",
+      "resultado": "ok",
+      "toques": 3,
+      "pantallas": 0
+    }
   },
   {
     "id": "mapa-cerca",

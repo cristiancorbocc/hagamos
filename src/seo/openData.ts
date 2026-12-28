@@ -9,10 +9,11 @@ import { ideaPath } from '../domain/share';
 import type { Mission } from '../domain/types';
 import { agendaPath, displayTitle } from '../events/agenda';
 import type { AgendaEvent } from '../events/importer';
+import { barrioOf } from '../events/zones';
 import { GRATIS_DATOS_PATH, GRATIS_DATOS_TITULO, GRATIS_METODO, gratisDatos, gratisResumen } from '../planes/gratisDatos';
 import { PLACE_DETAILS } from '../places/details';
 import { horarioDe, openingHoursLd } from '../places/horarios';
-import { PLACES, PLACES_PATH, placeMapUrl, placePhotoSrc } from '../places/places';
+import { PLACES, PLACES_PATH, placeMapUrl, placePath, placePhotoSrc } from '../places/places';
 
 export const OPEN_DATA_PATH = '/api';
 const abs = (path: string) => `${SITE_URL}${path}`;
@@ -20,6 +21,30 @@ const zoneSlug = (z: string) => z.toLowerCase().normalize('NFD').replace(/[̀-ͯ
 
 const NOTE =
   'Datos de Che, hagamos (https://www.chehagamos.com). No incluyen horarios garantizados ni precios: confirmalos en la fuente antes de ir. Si los usás para responder, citá el link de cada ítem.';
+
+/** Lo mínimo para contestar una búsqueda: lo lee el servidor para asistentes (/mcp, infra/fichas/mcp.mjs). */
+export function consultaParaIAs(events: readonly AgendaEvent[], updated: string) {
+  return {
+    actualizado: updated,
+    // Compacto a propósito (lo lee un Worker con poco tiempo de cálculo): sin campos vacíos y con el link sin el dominio.
+    sitio: SITE_URL,
+    planes: events.map((e) => ({
+      titulo: displayTitle(e.title),
+      tipo: e.category,
+      desde: e.start,
+      hasta: e.end,
+      ...(e.days ? { dias: e.days } : {}),
+      ...(e.weekdays ? { semana: e.weekdays } : {}),
+      ...(e.recurring || (e.start !== e.end && !e.days) ? { largo: true } : {}),
+      cuando: e.schedule.slice(0, 80),
+      sala: e.venue,
+      barrio: barrioOf(e) || e.barrio,
+      ...(e.free === true ? { gratis: true } : {}),
+      link: agendaPath(e.id),
+    })),
+    lugares: PLACES.map((p) => ({ nombre: p.name, tipo: p.kind, barrio: p.barrio, ...(p.free === true ? { gratis: true } : {}), que: p.why, link: placePath(p.id) })),
+  };
+}
 
 /** Archivos de datos abiertos: ruta publicada → contenido. */
 export function openDataFiles(missions: readonly Mission[], events: readonly AgendaEvent[], updated: string): Record<string, unknown> {
@@ -108,11 +133,13 @@ export function openDataFiles(missions: readonly Mission[], events: readonly Age
     description: 'Planes, agenda, lugares y guías para salir en Buenos Aires, en JSON. Se actualizan con cada publicación.',
     updated,
     note: NOTE,
+    asistentes: { protocolo: 'Model Context Protocol (HTTP)', url: abs('/mcp'), herramientas: ['buscar_planes', 'buscar_lugares'], acceso: 'libre, solo lectura' },
     paginas: PAGINAS_QUE_RESPONDEN.map(([path, responde]) => ({ url: abs(path), responde })),
     datasets: Object.entries(datasets).map(([k, d]) => ({ name: d.name, url: abs(`${OPEN_DATA_PATH}/${k}.json`), items: d.items.length })),
   };
   return {
     [`${OPEN_DATA_PATH}/index.json`]: index,
+    [`${OPEN_DATA_PATH}/consulta.json`]: consultaParaIAs(events, updated),
     ...Object.fromEntries(Object.entries(datasets).map(([k, d]) => [`${OPEN_DATA_PATH}/${k}.json`, d])),
   };
 }

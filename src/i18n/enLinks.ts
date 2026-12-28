@@ -20,6 +20,7 @@ const TWINS: Readonly<Record<string, string>> = {
   '/recorridos': '/en/walks',
   '/blog': '/en/guides',
   '/agenda': '/en/whats-on',
+  '/mis-dias': '/en/my-days',
   '/escapadas': '/en/day-trips',
 };
 

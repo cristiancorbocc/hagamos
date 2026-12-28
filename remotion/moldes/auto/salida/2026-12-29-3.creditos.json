@@ -1,0 +1,27 @@
+{
+ "fotos": {
+  "c1": {
+   "medida": [
+    2400,
+    1735
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "El Boliche de Roberto.jpg"
+  },
+  "v1": {
+   "medida": [
+    2400,
+    1714
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Hotel Savoy, Buenos Aires, bar.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Cipher",
+  "credito": "Música: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

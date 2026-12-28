@@ -3,6 +3,20 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (28/12/2026) · las dos tareas de una persona real
+
+- Producción (6:00): `visual.json` y `flujos.json` sin problemas. Local: `build` y `qa:flujos` 21 de 21 en verde. Sin cambios de código hoy: no se corrió `check` ni `qa:visual`.
+- **Tarea 1 · guardar dos planes y volver a encontrarlos en Mi lista (meta 6): con trabas, 6 toques, 3 pantallas bajadas.** Pasos: "Todo lo de hoy" → "Visita Cementerio de la Recoleta" → bajar → "Agregar a mi lista" → volver → "Feria de libros del Parque Rivadavia" → bajar 2 → "Agregar a mi lista" → "Mi lista" (panel con los dos planes). Traba repetida de ayer: las tarjetas de /agenda/hoy no tienen botón de agregar; hay que abrir cada plan y bajar.
+- **Tarea 2 · escapada para ir y volver en el día (meta 4): ok, 3 toques, 0 pantallas.** Pasos: "Escapadas" → "Para el día" (34) → "San Isidro y su casco histórico" → ficha con "en auto" a la vista. Sin trabas.
+- Sin arreglos hoy: la traba de la tarea 1 cambia las tarjetas de la agenda y está propuesta al dueño desde ayer.
+- 👤 Para el dueño: sigue pendiente la propuesta de sumar un botón "+" de Mi lista en cada tarjeta de la agenda.
+
+## Guardián UX (27/12/2026) · mejora M-2712: /agenda/ano-nuevo
+
+- Qué pasaba: 10 vistas en 28 días contra 66 de fin de año; el 1/1 no tenía «qué abre» ni accesos bajo el título.
+- Arreglo: dos accesos (Qué abre el 1 de enero, Planes del 1 de enero) a la vista a 375×667 en claro y oscuro, y bloque con 4 datos leídos hoy en la fuente (Subte, MALBA, Bellas Artes, Teatro Colón). Sin tercer acceso: no hay dato confirmado. Fin de año ya enlazaba a Año Nuevo («Otras fechas que vienen»).
+- Controles: tests de `src/events` y `src/components`, typecheck y `size` en verde. `check` y `qa:flujos` quedan para el orquestador.
+
 ## Guardián UX (27/12/2026) · las dos tareas de una persona real
 
 - Producción (6:00): `visual.json` sin problemas y `flujos.json` sin fallas. Local: `build` y `qa:flujos` 21 de 21 en verde. Sin cambios de código hoy: no se corrió `check` ni `qa:visual`.

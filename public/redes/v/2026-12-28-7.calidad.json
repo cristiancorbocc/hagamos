@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2661065,
-  "seconds": 42.8,
+  "bitrate": 2465973,
+  "seconds": 41,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -14,12 +14,12 @@
   "portada": 0,
   "hechoAfuera": {
     "aprobadoPor": "robot (molde aprobado por el dueño)",
-    "fecha": "2026-12-26",
+    "fecha": "2026-12-27",
     "molde": "ciudad-numeros",
     "musica": "Música: «Neon Laser Horizon», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-26T15:17:08.494Z",
+  "at": "2026-12-28T00:46:32.705Z",
   "ok": true,
   "problems": [],
-  "sha256": "81f9b6724d45ce76520995e2a6643458394f5d36ac31993a6e4e7cabe02ab7d4"
+  "sha256": "a1e1e42e25010e31a6ebe2f586ce119f2558aca44a2e7511422346611261cb06"
 }

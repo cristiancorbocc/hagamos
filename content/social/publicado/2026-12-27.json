@@ -1,0 +1,40 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-27T15:30:00.468Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7724006141827500084",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-27T15:30:02.592Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1232067339519639",
+    "url": "https://www.facebook.com/reel/1232067339519639",
+    "format": "reel",
+    "at": "2026-12-27T15:30:15.015Z",
+    "texto_final": "¿En qué barrio está el Gran Rex? En San Nicolás. ¿Y el Parque de Innovación? En Núñez. ¿Y la Bombonera? En La Boca.\nÚltimo domingo del finde largo: mandáselo a quien va a errar en todas. ¿Cuántas acertaste? https://www.chehagamos.com/fb/juegos",
+    "link_final": "https://www.chehagamos.com/fb/juegos"
+  },
+  "youtube": {
+    "id": "077fWJ3Smmo",
+    "url": "https://www.youtube.com/shorts/077fWJ3Smmo",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-27T15:30:18.881Z",
+    "titulo": "¿De qué barrio es el Gran Rex? 3 lugares que casi todos erran #Shorts",
+    "huella": "chehagamos-2026-12-27",
+    "texto_final": "Tres lugares porteños que casi todos ubican mal: el Gran Rex (San Nicolás), el Parque de Innovación (Núñez) y la Bombonera (La Boca). Mandáselo a quien va a errar en todas. https://www.chehagamos.com/juegos\n\nMúsica: «Scheming Weasel», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #barriosporteños #porteños",
+    "link_final": "https://www.chehagamos.com/juegos",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-25-7 (2026-12-25)",
+    "at": "2026-12-27T15:30:25.740Z"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-30",
+  "publishAt": "20:30",
+  "pillar": "Historia y datos",
+  "molde": "mito-o-verdad",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Mito o verdad? 3 datos del Teatro Ópera, en Corrientes #Shorts",
+    "description": "El Teatro Ópera, sobre la avenida Corrientes, en San Nicolás: qué es verdad y qué es mito. https://www.chehagamos.com/lugares/teatro-opera\n\nMúsica: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons y Pexels (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares/teatro-opera",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-28",
+    "que": "Molde 4 «¿Mito o verdad porteño?» aprobado por el dueño, con tres datos del Teatro Ópera, sobre la avenida Corrientes, en San Nicolás.",
+    "musica": "Música: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-%C3%B3pera"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Mito o verdad?",
+      "subtitle": "3 datos del Teatro Ópera"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Un teatro con luz de gas en 1872? Es el Teatro Ópera, en Corrientes. ¿Cuántas acertás?\n\n1. El edificio de hoy es de 1872: MITO (sus raíces son de 1872; el actual es de 1936).\n2. Fue el primer teatro porteño con luz de gas: VERDAD (en 1872).\n3. Su fachada art decó se inspiró en el Colón: MITO (se inspiró en el Rex de París).\n\nGuardalo y mandáselo a quien siempre dice «vamos a ver un musical». Link en el perfil: chehagamos.com\n\n#buenosaires #corrientes #mitooverdad #teatro\n\nMúsica: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "¿Mito o verdad? Tres cosas del Teatro Ópera, en Corrientes. El edificio de hoy es de 1872 (mito: es de 1936; las raíces sí son de 1872), fue el primer teatro porteño con luz de gas (verdad) y su fachada se inspiró en el Colón (mito: en el Rex de París). Contanos cuántas acertaste. https://www.chehagamos.com/lugares/teatro-opera"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Mito o verdad? El teatro de la luz de gas",
+    "caption": "¿Cuántas acertás? Más lugares con historia: link en el perfil. #buenosaires #corrientes #mitooverdad #teatro\n\nMúsica: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-28"
+  },
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana."
+  }
+}

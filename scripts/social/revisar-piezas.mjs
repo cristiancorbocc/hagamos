@@ -10,7 +10,7 @@
 // Lo que no puede ver: una foto que el servidor niega o que pesa de más, y una bajada que se corta.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { controlarRepetidos, controlarRotacion, limpia } from '../../remotion/moldes/herramientas/auto-pieza.mjs';
+import { aireDePregunta, controlarRepetidos, controlarRotacion, limpia } from '../../remotion/moldes/herramientas/auto-pieza.mjs';
 import { problemasDeRondas } from '../../remotion/moldes/herramientas/barrio-de.mjs';
 import { conCorte } from '../../remotion/moldes/herramientas/cortes.mjs';
 import { eventosDeAgenda, problemasDeGratis } from './gratis-con-fecha.mjs';
@@ -31,7 +31,9 @@ export function duracionProbable(p) {
   const t = textos.join(' ');
   const cuenta = (/** @type {RegExp} */ r) => (t.match(r) ?? []).length;
   const rate = 1 + (Number.parseFloat(p.rate ?? '18') || 0) / 100;
-  return (POR_LETRA * cuenta(/\S/g) + POR_CIFRA * cuenta(/\d/g) + POR_PAUSA * cuenta(/[,.:;?]/g)) / rate + POR_PARTE * textos.length + (DE_MOLDE[p.componente] ?? 0);
+  // Desde el 30/12 la pregunta que cierra una parte deja 0,7 s de suspenso en vez de 0,35 (dueño, 27/12/2026).
+  const suspenso = textos.slice(0, -1).filter((x) => aireDePregunta(p.stem, x)).length * 0.35;
+  return suspenso + (POR_LETRA * cuenta(/\S/g) + POR_CIFRA * cuenta(/\d/g) + POR_PAUSA * cuenta(/[,.:;?]/g)) / rate + POR_PARTE * textos.length + (DE_MOLDE[p.componente] ?? 0);
 }
 
 /* ---------- Palabras y fotos ---------- */

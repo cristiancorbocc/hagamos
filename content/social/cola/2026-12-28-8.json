@@ -6,8 +6,8 @@
   "estilo": "noche",
   "music": "ninguna",
   "youtube": {
-    "title": "¿De qué barrio es la Estación Retiro? 3 lugares que casi todos erran #Shorts",
-    "description": "Tres lugares porteños que casi todos ubican mal: la Basílica de San José de Flores (Flores), la Estación Retiro (Retiro) y los Bosques de Palermo (Palermo). Mandáselo a quien va a errar en todas. https://www.chehagamos.com/juegos\n\nMúsica: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #barriosporteños #porteños"
+    "title": "¿De qué barrio es el Movistar Arena? 3 lugares que casi todos erran #Shorts",
+    "description": "¿De qué barrio son el Abasto Shopping, las Galerías Pacífico y el Movistar Arena? Tres rondas para ver cuánto conocés Buenos Aires. https://www.chehagamos.com/juegos\n\nMúsica: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video).\n\n#buenosaires #barriosporteños #porteños"
   },
   "pinterest": {
     "skip": true
@@ -21,21 +21,20 @@
   },
   "link": "https://www.chehagamos.com/juegos",
   "piezaDelDueno": {
-    "aprobada": "2026-12-26",
-    "que": "Molde «¿De qué barrio es?»: Basílica de Flores, Estación Retiro y Bosques de Palermo, tres lugares que casi todos ubican mal.",
+    "aprobada": "2026-12-27",
+    "que": "Molde «¿De qué barrio es?»: Abasto Shopping, Galerías Pacífico y Movistar Arena (dueño, 27/12: el nombre del lugar no puede decir el barrio).",
     "musica": "Música: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
   "sources": [
-    "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/bas%C3%ADlica-de-san-jos%C3%A9-de-flores",
-    "https://turismo.buenosaires.gob.ar/es/atractivo/estacion-retiro",
-    "https://www.argentina.gob.ar/noticias/2-de-agosto-de-1915-inauguracion-de-la-estacion-retiro",
-    "https://turismo.buenosaires.gob.ar/es/atractivo/bosques-de-palermo"
+    "https://www.abasto-shopping.com.ar/",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/galer%C3%ADas-pac%C3%ADfico",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/movistar-arena"
   ],
   "slides": [
     {
       "kind": "cover",
       "title": "¿De qué barrio es?",
-      "subtitle": "Basílica de Flores, Estación Retiro y Bosques de Palermo"
+      "subtitle": "Abasto Shopping, Galerías Pacífico y Movistar Arena"
     },
     {
       "kind": "closing",
@@ -45,15 +44,15 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "¿En qué barrio está la Basílica de San José de Flores? ¿Y la Estación Retiro? ¿Y los Bosques de Palermo?\n\n1. Basílica de San José de Flores: Flores. La inauguraron en 1883 y fue el lugar de culto del papa Francisco en su infancia y adolescencia.\n2. Estación Retiro: Retiro. La inauguraron en 1915 con todas sus piezas fabricadas en el Reino Unido.\n3. Bosques de Palermo: Palermo. Los impulsó Sarmiento y ocupan 370 hectáreas.\n\nMandáselo a quien va a errar en todas. Más juegos: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #barriosporteños #porteños"
+    "caption": "¿En qué barrio está el Abasto Shopping? ¿Y las Galerías Pacífico? ¿Y el Movistar Arena?\n\nJugá las tres rondas antes de ver la respuesta y contanos cuántas acertaste.\n\nMandáselo a quien va a errar en todas. Más juegos: link en el perfil.\n\nMúsica: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #barriosporteños #porteños"
   },
   "facebook": {
-    "text": "¿En qué barrio está la Basílica de San José de Flores? En Flores. ¿Y la Estación Retiro? En Retiro. ¿Y los Bosques de Palermo? En Palermo. Mandáselo a quien va a errar en todas. ¿Cuántas acertaste? https://www.chehagamos.com/juegos"
+    "text": "¿En qué barrio está el Abasto Shopping? ¿Y las Galerías Pacífico? ¿Y el Movistar Arena? Jugá las tres rondas y contanos cuántas acertaste. Más juegos: https://www.chehagamos.com/juegos"
   },
   "tiktok": {
     "format": "video",
     "title": "¿De qué barrio es? Casi todos lo erran",
-    "caption": "¿De qué barrio es la Estación Retiro? Contá cuántos errás. Más juegos: link en el perfil. #buenosaires #barriosporteños #porteños\n\nMúsica: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+    "caption": "¿De qué barrio es el Movistar Arena? Contá cuántos errás. Más juegos: link en el perfil. #buenosaires #barriosporteños #porteños\n\nMúsica: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)."
   },
   "hilo": {
     "serie": "radar-de-barrio",
@@ -78,6 +77,6 @@
   },
   "revision": {
     "por": "robot",
-    "fecha": "2026-12-26"
+    "fecha": "2026-12-27"
   }
 }

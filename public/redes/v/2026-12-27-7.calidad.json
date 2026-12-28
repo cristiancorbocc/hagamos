@@ -1,11 +1,11 @@
 {
-  "guion": "14df9806380b07f7",
+  "guion": "8e90a447087c09f3",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3650772,
-  "seconds": 40,
+  "bitrate": 3690255,
+  "seconds": 38.8,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "barrio-que-no",
     "musica": "Música: «Jet Fueled Vixen», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-25T11:45:24.608Z",
+  "at": "2026-12-27T22:33:15.136Z",
   "ok": true,
   "problems": [],
-  "sha256": "c3cd663d7b7517b4bab3dabdd75c24c5b02413576ce8ebfd11f02e35c8fbed29"
+  "sha256": "8aca6c20c4e22d706db8f5da75e78e15739e7ce247341e74f7c55945ee1b8943"
 }

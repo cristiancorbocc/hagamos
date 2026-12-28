@@ -18,6 +18,11 @@ describe('¿De qué barrio es?: el barrio se comprueba por coordenadas', () => {
     expect(problemasDeRondas([ronda(), ronda(), ronda({ opciones: ['CONGRESO', 'SAN NICOLÁS', 'BALVANERA'] })]).join()).toContain('48 barrios oficiales');
     expect(problemasDeRondas([ronda({ punto: undefined })]).length).toBe(2);
   });
+  it('frena un lugar que ya dice el barrio (dueño, 27/12/2026)', () => {
+    const retiro = ronda({ lugar: 'LA ESTACIÓN RETIRO', opciones: ['SAN NICOLÁS', 'MONSERRAT', 'RETIRO'], geo: 'Retiro', punto: [-34.5918, -58.3745] });
+    expect(problemasDeRondas([ronda(), ronda(), retiro]).join()).toContain('se contesta solo');
+    expect(problemasDeRondas([ronda(), ronda(), ronda({ lugar: 'LA BASÍLICA DE FLORES', opciones: ['FLORES', 'SAN NICOLÁS', 'BALVANERA'] })]).join()).toContain('se contesta solo');
+  });
 });
 
 describe('El barrio que no te contaron: mapa real', () => {

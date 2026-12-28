@@ -2,6 +2,14 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-28) — lunes (nube)
+- Reporte del robot (27/12): 2000 páginas, 0 problemas; 6 fuentes sin responder (museo-historico-nacional timeout, 5 de movistararena TypeError repetidas): red, no 404; no se saca nada.
+- Lunes agenda: `events.json` 856 actividades, 837 con `fetchedAt` de los últimos 4 días: sana. Fotos: sin foto propia 335/855 lugares (van con referencia), agenda 537/1027 (refrescó content/fotos/cobertura.*).
+- Volátil re-verificado y puesto al 28/12: Doda (Meetup de noches de juegos jueves en otoño 2026 + ficha Carta actualizada 12/07/2026; Fitz Roy 1855).
+- No concluyentes (siguen al 03/12; tope 45 días = 16/01): La Ópera (WebSearch solo trae otras óperas/teatro Ópera 2026, nada de ese local), V_ONCE, The Argentine Experience y el resto del lote del 03/12 sin probar hoy.
+- 👤 Para el dueño: igual que ayer, antes del 16/01 conviene que alguien con red mire a mano La Ópera y V_ONCE.
+- `npm run check` en verde. Seguridad `--prod` no corrida (sin red al sitio desde acá).
+
 ## Guardián (2026-12-27) — domingo (nube)
 - Reporte del robot (26/12): 2000 páginas, 0 problemas; 11 fuentes sin responder (timeouts, TypeError de movistararena repetido): red, no 404; no se saca nada.
 - Volátil re-verificado y puesto al 27/12: Campo de Golf de la Ciudad (página oficial buenosaires.gob.ar: martes a domingo 8 a 16, reserva previa, Av. Tornquist 6397).

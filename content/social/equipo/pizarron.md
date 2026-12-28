@@ -251,3 +251,5 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 1. TikTok: promedio 215 vistas (n=10); 08:00 con 443 vistas y 12 inter. (n=1), Historia y datos pierde con 162 (n=4, -24 %); estilo noche +35 % (n=3), naranja -45 %.
 2. Moldes TikTok y YouTube coinciden: ciudad-numeros 1,25 / 1,40 (n=14) y barrio-que-no 1,23 / 2,07 (n=4) arriba; marca 0,60 / 0,41 y se-termina 0,71 / 0,50 abajo. gratis-y-bueno rinde en Instagram (3,58, n=6) pero no acá (0,80 / 0,56).
 3. Sitio: 1.109 sesiones en 26 días (55,5 % de 2.000; proyección 1.549; necesita 179/día, ritmo 88); salto del 25 y 26/12 (177 y 211) sin red atribuible; Organic Social 57 en el mes.
+
+**redes-datos:** 28/12 hallazgos: (1) Parque Rivadavia 574 y catedral europea 507 vistas en TikTok (+135 %/+107 %), YouTube catedral 200 (+388 %). (2) Estilo noche 246 vistas (+41 %, n=3) vs naranja 112 (-36 %, n=4). (3) Sitio: 1.290/2.000 sesiones, proyección 1.730, Instagram 39 sesiones de personas con 250 s.

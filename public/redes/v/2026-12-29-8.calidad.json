@@ -1,0 +1,25 @@
+{
+  "guion": "0e4420ffb1ae2d51",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4700584,
+  "seconds": 31.7,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-27",
+    "molde": "barrio-que-no",
+    "musica": "Música: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-28T00:48:01.641Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "5805e6cca88874531f7b4b98e775d710f5e694a38503753b0ea0e847e73e6636"
+}

@@ -1013,10 +1013,11 @@ export function registroDelCanal({ video, por, deOtraPieza }, { stem, titulo }) 
  * siempre, así la corrida siguiente tampoco insiste.
  * @param {Record<string, any>} opts
  */
-export async function youtubeSinDuplicar({ stem, post, published = {}, canal, subir, ajenos = {} }) {
+export async function youtubeSinDuplicar({ stem, post, published = {}, canal, subir, ajenos = {}, bajas = [] }) {
   if (salio(published.youtube)) return { registro: published.youtube, subio: false, motivo: 'ya estaba en el registro' };
   const titulo = ytMetadata(post, 'public', stem)?.snippet.title ?? '';
-  const ya = yaEnElCanal({ stem, titulo }, (await canal()) ?? [], ajenos);
+  // Un video dado de baja por el dueño queda privado en el canal: no cuenta como subido, así entra su versión corregida (27/12/2026).
+  const ya = yaEnElCanal({ stem, titulo }, ((await canal()) ?? []).filter((/** @type {any} */ v) => !bajas.includes(v.id)), ajenos);
   if (ya) {
     const registro = registroDelCanal(ya, { stem, titulo });
     return { registro, subio: false, motivo: registro.recuperado ?? registro.omitido };
@@ -1441,6 +1442,7 @@ export async function main() {
             stem,
             post,
             published,
+            bajas: [...readJson('content/social/borrados.json', []), ...readJson('content/social/borrar.json', [])].filter((/** @type {any} */ b) => (b.network ?? b.red) === 'youtube' && !b.noBorrado).map((/** @type {any} */ b) => b.id),
             canal: async () => (ytVideos ??= await ytCanal(tok).catch((e) => (report.push(`Aviso: YouTube sin la lista del canal (${String(e.message).slice(0, 120)}): se compara por título con los datos de la corrida anterior`), ytCanalDeDatos()))),
             subir: () => ytUpload(post, ytArchivo(post, vYT.file), tok, stem),
             ajenos: (ytAjenos ??= youtubeDeRegistros()),

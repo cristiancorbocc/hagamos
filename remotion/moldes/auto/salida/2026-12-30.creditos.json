@@ -1,0 +1,46 @@
+{
+ "fotos": {
+  "i1": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Leandro Kibisz",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Buenos Aires - Catedral Anglicana de San Juan Bautista 01.JPG"
+  },
+  "i2": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "B1mbo",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Catedral Anglicana de San Juan Bautista, Buenos Aires 001.JPG"
+  },
+  "p1": {
+   "medida": [
+    3840,
+    1899
+   ],
+   "autor": "Ezarate",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "PlazadeMayo-nov2019.jpg"
+  },
+  "p2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Gobierno de la Ciudad de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Pza de Mayo.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Move Forward",
+  "credito": "Música: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "archivo": "Move Forward"
+ }
+}

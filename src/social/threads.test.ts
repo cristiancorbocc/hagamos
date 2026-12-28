@@ -156,6 +156,17 @@ describe('Threads: repetidos, modos y credenciales', () => {
     expect(claveThreads({ ...post, link: 'https://www.chehagamos.com/agenda/cur-un-plan' }, 'x')).toBe('url:/agenda/cur-un-plan');
   });
 
+  it('el mismo texto a otra página de lista no es repetido; a la misma página, sí (27/12/2026)', () => {
+    const texto = '3 planes gratis que se terminan';
+    const navidad = claveThreads({ ...post, link: 'https://www.chehagamos.com/agenda/navidad' }, texto);
+    const finDeAno = claveThreads({ ...post, link: 'https://www.chehagamos.com/agenda/fin-de-ano' }, texto);
+    expect(finDeAno).not.toBe(navidad);
+    expect(claveThreads({ ...post, link: 'https://www.chehagamos.com/agenda/navidad/' }, texto)).toBe(navidad);
+    const ahora = Date.parse('2026-12-27T18:30:00Z');
+    expect(repetido(finDeAno, [{ clave: navidad, stem: '2026-12-25-4', at: '2026-12-25T15:00:00Z' }], ahora)).toBeNull();
+    expect(repetido(navidad, [{ clave: navidad, stem: '2026-12-25-4', at: '2026-12-25T15:00:00Z' }], ahora)).toBeTruthy();
+  });
+
   it('texto por defecto; video solo con THREADS_MODE=video y el .mp4 listo', () => {
     expect(thMode({})).toBe('text');
     const base = { stem: 's', nowMs: baEpoch('2026-12-07', '08:00'), hoy: '2026-12-07', agenda: [], historial: [] };

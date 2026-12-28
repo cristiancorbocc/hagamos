@@ -1,0 +1,36 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-28T11:00:00.843Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7724307703758964788",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-28T11:00:02.086Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1930945868323929",
+    "url": "https://www.facebook.com/reel/1930945868323929",
+    "format": "reel",
+    "at": "2026-12-28T11:00:14.611Z",
+    "texto_final": "¿Lunes y ya necesitás aire?\nEl Parque de los Niños, en Núñez, sobre el Río de la Plata, tiene paseo junto al agua, bicisendas, mesas para picnic y una pasarela a la costa de Vicente López, según la Ciudad. Confirmá el horario antes de ir. ¿Con quién te armás el picnic? https://www.chehagamos.com/fb/lugares/parque-de-los-ninos\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.",
+    "link_final": "https://www.chehagamos.com/fb/lugares/parque-de-los-ninos"
+  },
+  "youtube": {
+    "id": "4ky843ZGxF4",
+    "url": "https://www.youtube.com/shorts/4ky843ZGxF4",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-28T11:00:18.528Z",
+    "titulo": "Parque de los Niños, Núñez: paseo, bicisendas y picnic #Shorts",
+    "huella": "chehagamos-2026-12-28-3",
+    "texto_final": "Qué hacer un lunes en el Parque de los Niños, en Núñez, sobre el Río de la Plata: paseo junto al agua, bicisendas, mesas para picnic y una pasarela a la costa de Vicente López, según la Ciudad. Confirmá el horario antes de ir. https://www.chehagamos.com/lugares/parque-de-los-ninos\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #nunez #paseos",
+    "link_final": "https://www.chehagamos.com/lugares/parque-de-los-ninos",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  }
+}

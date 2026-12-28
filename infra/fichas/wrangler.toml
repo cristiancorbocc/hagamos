@@ -8,6 +8,8 @@ workers_dev = false
 routes = [
   { pattern = "www.chehagamos.com/api/ficha", zone_name = "chehagamos.com" },
   { pattern = "www.chehagamos.com/api/evento", zone_name = "chehagamos.com" },
+  { pattern = "www.chehagamos.com/api/opinion", zone_name = "chehagamos.com" },
+  { pattern = "www.chehagamos.com/mcp", zone_name = "chehagamos.com" },
 ]
 
 [vars]

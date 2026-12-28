@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-30",
+  "publishAt": "22:00",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Teatro Liceo, en San Nicolás, en números: más de 150 años #Shorts",
+    "description": "¿Cuántos años tiene el Teatro Liceo, en San Nicolás? Más de 150: abrió en 1872 con el nombre de El Dorado y es la sala teatral más antigua de la ciudad que sigue en pie. En 1986 lo reconocieron como testimonio vivo de la memoria porteña y en 2006 una restauración recuperó su estructura y sus materiales originales. https://www.chehagamos.com/lugares/teatro-liceo\n\nMúsica: «Deadly Roulette», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #teatro #datos"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/lugares/teatro-liceo",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-28",
+    "que": "Molde «La ciudad en números»: el Teatro Liceo, en San Nicolás, con más de 150 años, tres fechas clave y su primer nombre, El Dorado.",
+    "musica": "Música: «Deadly Roulette», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-liceo"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Teatro Liceo en números",
+      "subtitle": "San Nicolás"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuántos años tiene el Teatro Liceo, en San Nicolás? ¡Más de ciento cincuenta!\n\nAbrió en 1872 con el nombre de El Dorado y es la sala teatral más antigua de la ciudad que sigue en pie. En 1986 lo reconocieron como testimonio vivo de la memoria porteña y en 2006 una restauración recuperó su estructura y sus materiales originales.\n\n¿Ya fuiste? Contanos en los comentarios. Más datos así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Deadly Roulette», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #teatro #datos"
+  },
+  "facebook": {
+    "text": "¿Cuántos años tiene el Teatro Liceo, en San Nicolás? ¡Más de ciento cincuenta, desde 1872! ¿Ya fuiste? Más del lugar: https://www.chehagamos.com/lugares/teatro-liceo"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Teatro Liceo en números",
+    "caption": "Teatro Liceo, San Nicolás: más de 150 años y 3 fechas clave. ¿Ya fuiste? Guardalo. Más datos: link en el perfil. #buenosaires #teatro #datos\n\nMúsica: «Deadly Roulette», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana."
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-28"
+  }
+}

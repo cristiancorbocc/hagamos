@@ -1,0 +1,28 @@
+{
+ "fotos": {
+  "c1": {
+   "medida": [
+    2400,
+    1746
+   ],
+   "autor": "Taken by the uploader, w:es:Usuario:Barcex",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - Avenida Corrientes - Teatro Astral.jpg"
+  },
+  "v1": {
+   "medida": [
+    3647,
+    2047
+   ],
+   "autor": "Musicajamasoida",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Teatro Avenida 1.JPG"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Riptide",
+  "bpm": 128,
+  "credito": "Música: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

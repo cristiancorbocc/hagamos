@@ -8,6 +8,9 @@ description: Use when adding, verifying, updating or removing a place on Che, ha
 Checklist completo en `docs/AGENTES.md` → "Al sumar un lugar". Resumen:
 
 1. **Verificar** que existe y está abierto en su fuente oficial (o medio confiable del año). Guardar `source` y `verified`.
+   Toda cifra (superficie, año, altura) lleva respaldo oficial (dueño, 27/12/2026: «Lo que no quiero que pase es que los
+   datos que compartamos no estén respaldados»). Superficie de parques: contrastar con «Espacios verdes catastrales» de
+   data.buenosaires.gob.ar (la web de turismo redondea). Si dos fuentes no coinciden, va la medida o no va el dato.
 2. **Ficha**: `places.ts` (id, nombre, barrio, zona por `zoneOfBarrio`, tipo, `why` de 50-170), `details.ts` (`about`
    25+ palabras, `tip`, `source`). Sin horarios ni precios. `free` solo espacio público.
 3. **Coordenadas** en `coords.ts` (el test lo exige: sale en /mapa y en el ItemList con GeoCoordinates).

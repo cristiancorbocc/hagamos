@@ -1,0 +1,25 @@
+/* "Armá la noche con este plan" (27/12/2026): se baja con la ficha de una actividad. */
+.noche__rotulo {
+  display: block;
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.noche__plan {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-control);
+  background: var(--brand-tint);
+}
+.noche__cambiar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+.noche__acciones {
+  flex-wrap: wrap;
+  margin-top: var(--s4);
+}

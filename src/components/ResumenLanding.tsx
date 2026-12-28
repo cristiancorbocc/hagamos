@@ -14,7 +14,7 @@ import { filterEvents, whenRange } from '../events/agenda';
 import { FraseClima, PlanB } from './PlanB';
 import { HoyPorHora } from './HoyPorHora';
 import { PlanesPorHora } from './PlanesPorHora';
-import { preguntasDelDia, queAbre } from '../events/queAbre31';
+import { ACCESOS_DEL_DIA, preguntasDelDia, queAbre } from '../events/queAbre31';
 import { mensajeFecha, mensajeFinde } from '../events/mensajeFinde';
 
 /** Las preguntas de esa noche llevan ancla: ahí caen los accesos de arriba. */
@@ -28,13 +28,15 @@ const ancla = (landing: Landing | undefined, q: string) => {
  * agenda). Salen de los mismos datos con fuente; sin datos para ese día, nada. No tocan la dirección ni el historial.
  */
 function Accesos({ day }: { day: string }) {
+  const nombres = ACCESOS_DEL_DIA[day];
   const accesos = [
-    ...(queAbre(day).length > 0 ? [{ id: 'que-abre-title', acceso: 'Qué abre y qué cierra' }] : []),
+    ...(queAbre(day).length > 0 ? [{ id: 'que-abre-title', acceso: nombres?.abre ?? 'Qué abre y qué cierra' }] : []),
+    ...(nombres ? [{ id: 'planes-del-dia', acceso: nombres.planes }] : []),
     ...preguntasDelDia(day),
   ];
   if (accesos.length === 0) return null;
   return (
-    <nav className="fecha-accesos" aria-label="Respuestas rápidas de esa noche">
+    <nav className="fecha-accesos" aria-label={nombres ? 'Respuestas rápidas de ese día' : 'Respuestas rápidas de esa noche'}>
       {accesos.map(({ id, acceso }) => (
         <a
           key={id}

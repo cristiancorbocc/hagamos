@@ -1,6 +1,7 @@
 /**
  * Formato 9, "El barrio que no te contaron": un rincón a 20 minutos que parece de otro lado.
- * - Gancho con pregunta que descoloca («¿ESTO ES LONDRES?»), sello «NO.» con golpe y barrido «ES CABALLITO».
+ * - Gancho con pregunta que nombra el lugar («¿LA CASA VIACAVA ESTÁ EN MILÁN?»), sello «NO.» o «SÍ.» con golpe y barrido
+ *   «ESTÁ EN ALMAGRO». El sello sale de lo que dice la voz (dueño, 27/12/2026: la voz decía «Sí» y la placa «NO»).
  * - Nombre y por qué (dato oficial), mapa real de OpenStreetMap con las calles que lo encierran encendiéndose con la voz,
  *   la protección de la Ciudad con su año y un dato de cercanía. Cierre con Albus paseando con paraguas.
  * Música propia de MusicGen (folk de paseo), cortes en cada golpe.
@@ -24,7 +25,7 @@ export type Calle = { n: string; label: string[]; en: number; lado: 'n' | 's' | 
 export type CorteI = {
   red: string; zonaAbajo: number; musica: string; musicaDesde: number; beat: number;
   segs: { src: string; at: number }[]; palabras: { t: number; d: number; w: string }[];
-  gancho: { pregunta: [string, string]; tNo: number; tLugar: number; lugar: string; planos: Plano[] };
+  gancho: { pregunta: string[]; /** 'NO' o 'SÍ': lo pone auto-pieza.mjs con la palabra que dice la voz. */ respuesta?: string; tNo: number; tLugar: number; lugar: string; planos: Plano[] };
   nombre: { t: number; tTitulo: number; titulo: [string, string]; tChip: number; chip: [string, string]; planos: Plano[] };
   mapa: { t: number; m: MapaI; calles: Calle[]; tLleno: number; rotulo: string };
   /** «anio» puede ser otro número (la altura de la calle): ahí «etiqueta» dice qué es, porque «DESDE 380» mentía (22/12/2026). */
@@ -58,18 +59,19 @@ const Gancho: React.FC<{ c: CorteI; dur: number }> = ({ c, dur }) => {
   const g = c.gancho; const fn = fr(g.tNo), fl = fr(g.tLugar);
   const sello = interpolate(f, [fn - 1, fn + 5], [3, 1], { ...clamp, easing: EXPO });
   const barra = interpolate(f, [fl - 1, fl + 7], [0, 1], { ...clamp, easing: EXPO });
-  const tamP = Math.min(190, Math.round(1250 / Math.max(...g.pregunta.map((l) => l.length))));
+  // Con el nombre completo la pregunta lleva hasta 4 renglones: siempre termina arriba del sello (top 760).
+  const tamP = Math.min(190, Math.round(1250 / Math.max(...g.pregunta.map((l) => l.length))), Math.round(440 / g.pregunta.length));
   return (
     <AbsoluteFill style={{ background: TIN }}>
       <Sacudir en={0} fuerza={16}><Golpes planos={g.planos} dur={dur} paso={c.beat * FPS} oscuro={0.35} /></Sacudir>
       <div style={{ position: 'absolute', top: 260, width: '100%' }}>
-        {g.pregunta.map((l, i) => <div key={i} style={{ marginTop: i ? 8 : 0 }}><RGB texto={l} tam={tamP} color={i ? SOL : '#fff'} desde={i * 4} rot={-2} /></div>)}
+        {g.pregunta.map((l, i) => <div key={i} style={{ marginTop: i ? 8 : 0 }}><RGB texto={l} tam={tamP} color={i >= g.pregunta.length / 2 ? SOL : '#fff'} desde={i * 4} rot={-2} /></div>)}
       </div>
       {f >= fn - 1 && f < fl + 4 && (
         <Sacudir en={fn} fuerza={34}>
           <div style={{ position: 'absolute', top: 760, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: interpolate(f, [fl, fl + 4], [1, 0], clamp) }}>
             <div style={{ transform: `scale(${sello}) rotate(-8deg)`, border: `16px solid ${NAR}`, borderRadius: 30, padding: '10px 60px 26px', background: 'rgba(18,18,18,0.6)' }}>
-              <span style={{ fontFamily: F, fontWeight: 900, fontSize: 260, color: NAR, letterSpacing: -8 }}>NO.</span>
+              <span style={{ fontFamily: F, fontWeight: 900, fontSize: 260, color: NAR, letterSpacing: -8 }}>{g.respuesta ?? 'NO'}.</span>
             </div>
           </div>
         </Sacudir>

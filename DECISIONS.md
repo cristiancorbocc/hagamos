@@ -13,6 +13,8 @@
   arriba del tope frena; cerca del tope, avisa. `auto-pieza.mjs` sigue midiendo el audio y tiene la última palabra.
 - **Probado contra esos armados:** de 39 fallas distintas marca 30 y avisa 2. Las otras 7 son bajadas de fotos o música, que no se ven en el texto.
   De los videos que se armaron bien, frenó uno de más (44,6 s reales, estimó 46).
+  Repetido el 28/12 con la voz nueva (el suspenso después de la pregunta ya cuenta): de 15 fallas del 29 y el 30/12 marca 14 y avisa la otra;
+  ninguna falsa en 30 videos buenos. Ese día los del 30/12 ya armados seguían fuera de la cola: falta la corrida que pide `seguir`.
 - **Causa 2:** `moldes-auto.yml` mira qué pasar a la cola al empezar, y lo que sube con el token de Actions no dispara otra corrida. Lo recién
   armado esperaba a que alguien subiera otra cosa o lo corriera a mano (22, 24 y 25/12).
 - **Arreglo:** un último paso (`seguir`, `moldes-seguir.mjs`) pide otra corrida solo si un video que faltaba ya está armado y no pasó. Lo que
@@ -20,6 +22,60 @@
 - **Qué cambia:** el video entra a la cola apenas se arma. La hoja de cuadros se sigue mirando en las corridas de las 06:00 y las 14:00, con el
   video ya en la cola: si algo está mal, se corrige la pieza y se borra su video, como hasta ahora.
 
+## Pasaporte por barrios: definiciones del juego (27/12/2026; en diseño, nada aprobado para construir)
+
+- **Nombre:** elegido por el dueño; se anota acá cuando se haga público.
+- **Objetivo** (dueño): interacción y que la gente vuelva. Para quienes viven en Buenos Aires y alrededores o vienen seguido; no para turistas.
+- **Check-in:** lo valida la ubicación. La foto es opcional y se filtra después. Un punto por lugar, sin repetir.
+- **Un pasaporte por barrio, con letra y vencimiento** (dueño): los 10 lugares más emblemáticos dan el A, por 90 días. Desde el día 91 se
+  suman 5 lugares y al completarlos se consigue el B (15 lugares), por 120 días. Después, una letra más y 30 días más cada vez. Es individual.
+- **Cuenta:** solo para jugar, con Google, desde los 18 años y declarándolo. La guía sigue abierta. Los demás ven solo el nombre de usuario.
+- **Un solo pasaporte por persona, con un logro por barrio** (dueño): el logro es el que lleva letra y vigencia. No se puede llamar «visa»: Visa
+  tiene la palabra registrada en juegos, web y publicidad (INPI, 27/12). «Residencia» descartado por el dueño
+  (todos residimos acá). Elegido por el dueño: «Licencia [barrio]» (ej. «Licencia Palermo»),
+  con clase A, B, C. La foto es un animal porteño con accesorios, sin género; nunca la cara de la persona. Se elige entre
+  carpincho, paloma, cotorra, perro, tortuga y Albus, y se cambia cuando se quiera (dueño). Los sellos parecen de tinta (dueño).
+- **Estilo** (dueño): el logro, caricatura inspirada en la visa estadounidense; los sellos, en los de Airbnb; el pasaporte, en el argentino.
+  Solo inspirados, nada igual: sin escudos ni símbolos oficiales.
+- **Sellos en vez de puntos** (dueño): check-in = sello plateado; con dos fotos o más, dorado. Todos dorados = logro dorado; si no, plateado.
+- **Prueba en la calle** (dueño, 27/12: «Las pantallas están ok», «mantenerlo todavía como página oculta»): `/juegos/pasaporche`, sin links, noindex y sin cuentas; la
+  usan el dueño y 2 o 3 amigos del 31/12 al 03/01. Todo queda en el celular. En /juegos se anuncia «Próximamente» y Boardbuster pasa a un casillero.
+  Los 50 metros se miden desde el borde del lugar (contorno de OpenStreetMap), no desde el centro. Con 10 sellos aparece la página 2 tapada con su
+  fecha; el día 91 se abren Museo Sívori, Hipódromo, Plaza Italia, Pasaje Santa Rosa y C3 (Centro Cultural de la Ciencia) (propuesta de Claude). Los 10 no se pierden.
+- **Beta** (dueño, 27/12 a la noche: «Lanzalo en Beta para que pueda probarlo»): tarjeta con link en /juegos, sin comunicación y todavía noindex. Los atajos de
+  prueba solo se ven con `?prueba=1`.
+- **Entrada con Google y base en Cloudflare** (dueño, 27/12: «Avanzá con la entrada con Google y Cloudflare»): programa `infra/pasaporche`, sin mail ni
+  punto exacto guardados. Hasta que la abogada apruebe los términos, solo se ve con `?prueba=1` y hay un tope de 10 cuentas.
+  Cloudflare no ofrece Argentina: se elige la Unión Europea, que la norma argentina reconoce con protección adecuada (el dueño preguntó por qué, 27/12).
+- **Pensado para crecer:** reglas (`motor.ts`), lugares y guardado separados de las pantallas (`src/juegos/pasaporche/`), para usarlas en el servidor o en otra versión.
+- **Dónde viven los datos: Cloudflare** (dueño, 27/12, con los costos a la vista: a gran escala sale menos que Hostinger). Programa y base propios,
+  separados de la guía, en la Unión Europea y con una base por barrio desde el primer día. Hostinger queda solo para el dominio.
+- **Fotos:** sirven para viralizar (dueño). El uso en guías, redes y comercial va en los términos que se aceptan al entrar con Google, en el primer
+  check-in (dueño), a la vista en esa pantalla. Sin rostros reconocibles y revisadas antes de publicarse. Datos y fotos de jugadores, nunca en este repo.
+- **Antes de construir** (dueño: «no quiero romper con chehagamos»): pantallas, textos legales y prueba en la calle; después QA. Es un MVP de hasta 500 personas: marca, dominios y premios esperan.
+- **Compartir** puntos y lugares visitados en redes; tono de juego inspirado en Duolingo. Canje y versión para tiendas, más adelante.
+
+## Voz de Elena más porteña (27/12/2026; dueño: «eso es lo que yo mejoraría a partir de ahora»)
+
+- **Lo medido:** en «¿Esto es una catedral europea?» Elena bajaba el tono al final (de 222 a 155 Hz), como si afirmara, y el silencio después de
+  la pregunta era igual al de cualquier punto. Pasaba en más de la mitad de las preguntas de los moldes.
+- **Lo decidido:** `remotion/moldes/herramientas/voz.py` corrige solo la última palabra de la pregunta, sin cambiar de voz ni sumar programas: si ya
+  sube, no la toca. 0,95 s antes de la respuesta y 0,45 s después de un «No.»; el video casi no se alarga. Si algo falla, queda la voz original.
+- **Guion:** oraciones completas, sin listas colgadas de dos puntos. Nombres a la porteña en `PORTENO`. Lo aprobado no se rehace.
+
+## Evolución: seis funciones para volver (27/12/2026; dueño: «Avanza con todo»)
+
+- **Puntaje, no texto obligatorio** (dueño: «debería ser una puntuación y opcional el comentario»): de 1 a 5 con un toque. La nota se
+  cuenta con Analytics, sin saber de quién es; el comentario llega por mail a chehagamos@gmail.com, se lee y no se publica. El promedio
+  se muestra con 5 opiniones o más y no va a los datos estructurados. En actividades aparece recién después del primer día.
+- **Volver sin cuentas ni avisos push:** Mi lista guarda en el navegador cómo estaba cada actividad y marca lo que cambió.
+- **Armá la noche** va en la ficha porque ahí entra la gente; la portada y Armá tu salida no se tocan hasta el 07/01. Si la actividad
+  arranca después de las 22:30 solo propone comer antes. No entra un lugar que, según su fuente, ese día no abre.
+- **Nos queda bien a todos** ordena por quien viaja más, en línea recta desde el centro del barrio, y lo dice.
+- **Mis días** reusa los recorridos ya verificados (en los dos idiomas) y los ubica en su mejor día; San Telmo, el domingo.
+- **/mcp** es de solo lectura, sin claves ni datos de personas. ChatGPT u otro asistente lo usa si la persona lo conecta; entrar a su
+  directorio pide cuenta y revisión: lo decide el dueño.
+- La página de error se baja aparte para no pasar los 150 kB de la primera visita.
 
 ## UX, avisos de error y plan B (27/12/2026; dueño: «Avanza con todo»)
 

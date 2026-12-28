@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-31",
+  "publishAt": "15:30",
+  "pillar": "Barrios",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/barrios/palermo",
+  "music": "ninguna",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-27",
+    "que": "Serie «Buenos Aires, barrio por barrio», capítulo 3: Palermo (formato 15). El dueño vio el video completo y lo aprobó el 27/12/2026 («Muy buen contenido de Palermo… El resto está ok»; solo pidió cambiar el arranque de Instagram). Va solo a YouTube: sube en el turno de las 15:30 como privado y YouTube lo hace público a las 18:00."
+  },
+  "sources": [
+    "src/places/places.ts#rosedal",
+    "src/places/places.ts#jardin-japones",
+    "src/places/places.ts#planetario",
+    "src/places/places.ts#malba",
+    "src/places/places.ts#palermo-soho",
+    "remotion/moldes/piezas/youtube-05-palermo.md"
+  ],
+  "slides": [],
+  "youtube": {
+    "formato": "normal",
+    "lista": "barrio-por-barrio",
+    "video": "content/youtube/palermo-historia-y-5-planes.mp4",
+    "miniatura": "content/youtube/palermo-historia-y-5-planes.jpg",
+    "programar": "18:00",
+    "title": "Palermo: la historia del barrio y 5 planes para hacer",
+    "description": "¿Quién voló esta casa de Palermo? La historia del barrio más grande de Buenos Aires: la quinta de Juan Manuel de Rosas, el barco varado donde se bailaba, la noche de 1899 en que la Ciudad dinamitó el caserón y el monumento que pusieron donde estaba su dormitorio. Y cinco planes para hacer hoy. Más planes en el barrio: https://www.chehagamos.com/yt/barrios/palermo\n\nCapítulo 3 de «Buenos Aires, barrio por barrio».\n\n0:00 Palermo\n0:32 Dónde queda y de dónde sale el nombre\n1:02 Hacia 1838: la quinta de Rosas y el barco varado\n1:35 1852 y 1875: de la quinta al parque\n2:07 1899: la noche de la dinamita\n2:34 1900: el monumento a Sarmiento, donde estaba el dormitorio\n3:05 El Palermo de Borges\n3:32 Plan 1: el Rosedal\n3:43 Plan 2: Jardín Japonés\n3:55 Plan 3: Planetario\n4:06 Plan 4: MALBA\n4:16 Plan 5: Palermo Soho\n4:28 ¿Cuál es para vos?\n\nConfirmá días y horarios en la fuente oficial de cada lugar antes de salir.\n\nFuentes: Turismo de la Ciudad de Buenos Aires, D. Schávelzon y J. Ramos («El Caserón de Rosas», Centro de Arqueología Urbana, UBA), MALBA, Billiken, Canal 26 y Wikipedia.\n\nFotos (Wikimedia Commons): Beatrice Murch, Denise Mayumi, Luis Argerich, Omar Uran (CC BY 2.0); Gobierno de la Ciudad de Buenos Aires (CC BY 2.5 AR); Gervacio Rosales, OneEuropeanHeart (CC BY 3.0); P. Hughes, ProtoplasmaKid (CC BY 4.0); Liam Quinn (CC BY-SA 2.0); Angiebri, Carlos Berzzi, Fernando de Gorocica, HalloweenHJB, Helge Høifødt, Jddios26, Maria Theoktisto, Ramon Corvera, Rodarte (CC BY-SA 3.0); B.jars, Bernard Gagnon, ElGuruCesar, Roberto Fiadone, Seauton (escultura de Auguste Rodin) (CC BY-SA 4.0). Obras en dominio público o sin restricciones: Carlos Morel, Christiano Junior, Ignacio Baz, Peuser, Photoglob Co., Revista Boom, Dirección Municipal de Paseos, Internet Archive Book Images. Mapa: datos abiertos de la Ciudad. Música (Pixabay): «Road Adventure» y «Afro House».",
+    "sha256": "ed6b049e0dec9858c8ab48c6b469f92cd16347bc89e5975a2dbfdbdf575a2eff"
+  },
+  "facebook": {
+    "skip": true
+  },
+  "threads": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 4,
+    "total": 7,
+    "rol": "sigue"
+  }
+}

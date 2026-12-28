@@ -31,6 +31,7 @@ dirección: siempre con `escribirDireccion`, nunca `history.replaceState` direct
 | `blog_cta` | desde un artículo fue a otra parte del sitio (tipo `arriba`: "Chusmeá más planes para vos" después de la respuesta; `portada` o `salida`: la caja "¿Y ahora qué hacemos?" del final; `post`: un botón propio del artículo) | label (a dónde) | |
 | `install_app` | instaló la app | | |
 | `reportar_horario`, `reportar_costo`, `reportar_lugar`, `reportar_cerrado` | "¿Algún dato está mal? Avisanos" en una ficha (27/12/2026): un evento por motivo, para leerlo por página; encabeza `content/producto/revision.md` | content_type, item_id | |
+| `opinion_1`, `opinion_2`, `opinion_3`, `opinion_4`, `opinion_5` | "¿Fuiste? ¿Valió la pena?" (27/12/2026): un evento por nota, siempre con la página de la ficha, aunque se opine desde Mi lista. El robot los suma en `content/producto/opiniones.json`; el promedio se ve con 5 opiniones o más. El comentario no pasa por GA: llega por mail | content_type, item_id | |
 | `contact_click` | "Sumá tu evento" | label | |
 | `quiz` | Test "¿Qué plan va con vos?" | content_type (answer, place, next), label (pregunta:respuesta o resultado) | |
 | `juego` | Juegos: Famoso por barrio (inicio, ronda_N, fin, video) y el link "Hoy en <barrio>" del Desafío del día | item_id (famoso-por-barrio o desafio-del-dia), label, equipos, preguntas, tiempo; al final, `minutos` reales (09/12/2026) | |

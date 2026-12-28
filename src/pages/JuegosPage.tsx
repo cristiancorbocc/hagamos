@@ -7,6 +7,7 @@ import { Link } from "../router";
 import { DESAFIO_PATH, FAMOSO_PATH, PREGUNTAS_POR_DEFECTO, duracionEstimada } from "../juegos/famosoPorBarrio";
 import { FAMOSOS } from "../juegos/famosos";
 import { JUEGOS_FAQ } from "../juegos/faq";
+import { PASAPORCHE_PATH } from "../juegos/pasaporche/ruta";
 import { PatrocinioJuegosCard } from "../monetizacion/Afiliado";
 import { PATROCINIO_JUEGOS } from "../monetizacion/config";
 
@@ -59,9 +60,29 @@ export function JuegosPage() {
               <span className="juegos-caja-cta">Jugar el de hoy →</span>
             </Link>
           </li>
+          <li>
+            {/* En Beta y sin comunicación (dueño, 27/12/2026: "Lanzalo en Beta para que pueda probarlo"). */}
+            <Link to={PASAPORCHE_PATH} className="juegos-caja juegos-caja--pasaporche">
+              <span className="juegos-caja-arriba">
+                <span className="juegos-caja-tipo">En la calle</span>
+                <span className="juegos-pronto juegos-beta">Beta</span>
+              </span>
+              <span className="juegos-caja-titulo">Pasaporche</span>
+              <span className="juegos-caja-texto">Andá a un lugar, hacé check-in y llevate el sello. Con 10 ganás la licencia del barrio.</span>
+              <span className="juegos-caja-datos">
+                <span>10 sellos</span>
+                <span>empieza por Palermo</span>
+              </span>
+              <span className="juegos-caja-cta">Juntar sellos →</span>
+            </Link>
+          </li>
+          {/* Patrocinio (dueño, 15/12/2026); ocupa un casillero, igual que los juegos (dueño, 27/12/2026). */}
+          {PATROCINIO_JUEGOS ? (
+            <li>
+              <PatrocinioJuegosCard p={PATROCINIO_JUEGOS} />
+            </li>
+          ) : null}
         </ul>
-        {/* Patrocinio (dueño, 15/12/2026): tercera tarjeta, ancho de las dos de arriba. */}
-        <PatrocinioJuegosCard p={PATROCINIO_JUEGOS} />
         <p className="hero-more">
           ¿Querés jugar con juegos de mesa de verdad? <Link to="/blog/alquiler-de-juegos-de-mesa-en-buenos-aires">Guía para alquilar juegos de mesa en Buenos Aires</Link>.
         </p>

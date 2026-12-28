@@ -1,0 +1,233 @@
+/* Pasaporche (prueba escondida, 27/12/2026). Una columna de celular también en la compu. */
+.pas {
+  max-width: 26rem;
+  margin: 0 auto;
+  padding-bottom: var(--s7);
+}
+.pas h1 {
+  margin: var(--s2) 0;
+  font-size: 2rem;
+  scroll-margin-top: var(--s4);
+}
+.pas h1:focus {
+  outline: none;
+}
+.pas h2 {
+  margin: var(--s5) 0 var(--s2);
+  font-size: 1.375rem;
+}
+.pas p {
+  margin: var(--s2) 0;
+}
+.pas svg:not(.pas-defs) {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--s4) 0;
+  font-family: var(--font-display);
+}
+.pas .pas-sello {
+  width: 78%;
+  margin-inline: auto;
+  padding: var(--s3);
+  border-radius: var(--r-dialog);
+  background: #f6f5f2;
+}
+.pas-defs {
+  position: absolute;
+}
+.pas-mono {
+  font-family: ui-monospace, Consolas, monospace;
+}
+.pas-toque {
+  cursor: pointer;
+}
+.pas-botones {
+  display: grid;
+  gap: var(--s2);
+  margin: var(--s4) 0;
+}
+.pas-botones .btn,
+.pas-prueba .btn {
+  width: 100%;
+  min-height: 3rem;
+  justify-content: center;
+}
+.pas-foto {
+  position: relative;
+  cursor: pointer;
+}
+.pas-foto input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.pas-foto:focus-within {
+  box-shadow: var(--focus);
+}
+.pas-avance {
+  width: 100%;
+  height: 0.875rem;
+  border: 0;
+  border-radius: 999px;
+  appearance: none;
+  overflow: hidden;
+  background: var(--border);
+}
+.pas-avance::-webkit-progress-bar {
+  background: var(--border);
+}
+.pas-avance::-webkit-progress-value {
+  background: var(--brand);
+}
+.pas-avance::-moz-progress-bar {
+  background: var(--brand);
+}
+/* Sin valor (buscando la ubicación): una franja que va y viene. */
+.pas-avance:indeterminate {
+  background: linear-gradient(90deg, var(--border) 35%, var(--brand) 50%, var(--border) 65%) 0 0 / 250% 100%;
+  animation: pas-busca 1.6s ease-in-out infinite alternate;
+}
+.pas-avance:indeterminate::-webkit-progress-bar {
+  background: transparent;
+}
+@keyframes pas-busca {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+.pas-chico {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+.pas-logro {
+  padding: var(--s3);
+  border-radius: var(--r-dialog);
+  background: var(--sun);
+  color: var(--on-sun);
+  font-weight: 800;
+}
+.pas-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pas-lista button {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--s2) 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pas-lista button:focus-visible,
+.pas-prueba summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.pas-lista span:first-child {
+  font-weight: 700;
+}
+.pas-prueba {
+  margin: var(--s5) 0;
+  padding: 0 var(--s3);
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--r-dialog);
+}
+.pas-prueba summary {
+  min-height: 2.75rem;
+  padding: var(--s3) 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pas-prueba .btn {
+  margin-bottom: var(--s2);
+}
+.pas-golpe {
+  animation: pas-golpe 380ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.pas-pagina--nueva .pas-toque {
+  animation: pas-aparece 400ms both;
+}
+.pas-pagina--nueva .pas-toque:nth-of-type(2) {
+  animation-delay: 120ms;
+}
+.pas-pagina--nueva .pas-toque:nth-of-type(3) {
+  animation-delay: 240ms;
+}
+.pas-pagina--nueva .pas-toque:nth-of-type(4) {
+  animation-delay: 360ms;
+}
+.pas-pagina--nueva .pas-toque:nth-of-type(5) {
+  animation-delay: 480ms;
+}
+@keyframes pas-golpe {
+  from {
+    transform: scale(1.8) rotate(9deg);
+    opacity: 0;
+  }
+}
+@keyframes pas-aparece {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pas-golpe,
+  .pas-avance:indeterminate,
+  .pas-pagina--nueva .pas-toque {
+    animation: none;
+  }
+}
+.pas-botones .pas-google,
+.pas-botones .pas-google:hover {
+  gap: var(--s2);
+  background: #fff;
+  color: #1f1f1f;
+  border-color: #747775;
+}
+.pas .pas-google svg {
+  margin: 0;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.pas-alta > label:first-child {
+  font-weight: 700;
+}
+.pas-alta input:not([type='checkbox']) {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: var(--s1);
+  padding: 0 var(--s3);
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.pas-casilla {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  min-height: 3rem;
+}
+.pas-casilla input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}

@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-papel"
   },
   "link": "https://www.chehagamos.com/lugares/el-boliche-de-roberto",
   "piezaDelDueno": {
@@ -70,5 +70,12 @@
     "mood_calendario": "semana",
     "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
     "serie": "radar-de-barrio"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 6,
+    "rol": "abre"
   }
 }

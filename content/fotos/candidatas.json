@@ -1166,5 +1166,27 @@
         "alto": 3120
       }
     ]
+  },
+  {
+    "id": "the-rouge",
+    "nombre": "The Rouge",
+    "candidatas": [
+      {
+        "archivo": "Elsalvador5218.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Elsalvador5218.jpg",
+        "autor": "Kunbu3",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 10236,
+        "alto": 5758
+      },
+      {
+        "archivo": "Ispica-CABA.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Ispica-CABA.jpg",
+        "autor": "Ezarate",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4152,
+        "alto": 3684
+      }
+    ]
   }
 ]

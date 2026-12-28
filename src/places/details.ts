@@ -1826,6 +1826,11 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Queda sobre la avenida Boedo: sirve para una parrilla de barrio y para seguir la noche por las esquinas del tango. Confirmá días y horarios en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-mirasol-de-boedo',
   },
+  'el-sanjuanino': {
+    about: 'Bodegón de cocina norteña en la calle Posadas, a metros de Callao, que Enrique Baudonnet abrió en 1960 con recetas de San Juan y que hoy administra Gladys Mauri, socia fundadora desde 1977. Se hizo conocido por las empanadas, el locro y los platos regionales, en un salón sencillo entre restaurantes y hoteles de lujo.',
+    tip: 'Sirve para una comida norteña tradicional cerca de Callao: en el almuerzo hay muchos turistas y a la noche se llena de vecinos. Confirmá días y horarios en la fuente.',
+    source: 'https://www.infogastronomica.com.ar/un-clasico-de-recoleta-el-bodegon-famoso-por-sus-empanadas-ubicado-entre-restaurantes-de-lujo-con-precios-accesibles/',
+  },
   'la-estancia-asador-criollo': {
     about: 'Es un asador criollo en plena calle Lavalle, a metros del Obelisco, que abrió en noviembre de 1962 de la mano de inmigrantes españoles. En la vidriera se ven el cabrito y el lechón girando a la rueda criolla y, del otro lado, la parrilla con tira de asado, vacío y achuras. La Ciudad lo distinguió como Restaurante Icónico y una nota de 2012 ya festejaba sus primeros cincuenta años.',
     tip: 'Queda sobre la peatonal Lavalle: sirve para comer carne asada antes o después de una función en el centro. Confirmá días y horarios en la fuente.',
@@ -3097,7 +3102,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
   },
   'parque-rivadavia': {
-    about: 'Se inauguró en 1928 sobre terrenos de la antigua finca de la familia Lezica y lo diseñó el paisajista Carlos Thays. Tiene unas 6 hectáreas, un pequeño lago artificial con anfiteatro, la noria original que hoy funciona como fuente y el Monumento a la Madre de Luis Perlotti. Todos los días hay feria de libros, revistas y discos usados, y los domingos la de sellos y monedas.',
+    about: 'Se inauguró en 1928 sobre terrenos de la antigua finca de la familia Lezica. Tiene unas 5,2 hectáreas según el catastro de la Ciudad, un pequeño lago artificial con anfiteatro, la noria original que hoy funciona como fuente y el Monumento a la Madre de Luis Perlotti. Todos los días hay feria de libros, revistas y discos usados, y los domingos la de sellos y monedas.',
     tip: 'Combinalo con el Parque Centenario, que queda a pocos minutos, y buscá la feria de filatelia un domingo. Confirmá días y horarios en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-rivadavia-0',
   },

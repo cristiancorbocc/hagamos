@@ -1,8 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './MiSalida.css';
 import { SALIDA_MAX, moveStop, writeSalida } from '../salida/miSalida';
 import { legLabel, legs, resolveStop, routeUrl, WALK_LIMIT_MIN, type ResolvedStop } from '../salida/resolve';
 import { useMiSalida } from '../salida/useMiSalida';
+import { leerVista, novedadDe } from '../salida/novedades';
+import { AGENDA_EVENTS } from '../events/agenda';
+import { todayInBuenosAires } from '../events/importer';
 import { Link } from '../router';
 import { SITE_URL } from '../config/site';
 import { LISTA_WHATSAPP_MAX, listaWhatsappText } from '../salida/compartir';
@@ -17,6 +20,11 @@ const Chevron = ({ up }: { up?: boolean }) => (
 export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const stops = useMiSalida();
+  const [vista] = useState(leerVista);
+  const novedad = (id: string) => {
+    const e = AGENDA_EVENTS.find((x) => x.id === id);
+    return e ? novedadDe(e, vista[id], todayInBuenosAires()) : null;
+  };
   const resolved = stops.map((s) => resolveStop(s)).filter((r): r is ResolvedStop => r !== null);
   // El recorrido en el mapa usa las primeras 5 de las guardadas, en el orden de la lista.
   const plan = resolved.slice(0, SALIDA_MAX);
@@ -92,6 +100,7 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
                       {r.free && ' · Gratis'}
                     </span>
                     {r.when && <span className="salida-parada__meta">{r.when}</span>}
+                    {r.stop.k === 'evento' && novedad(r.stop.id) && <strong className="salida-parada__novedad">{novedad(r.stop.id)!.texto}</strong>}
                   </div>
                   <div className="salida-parada__acciones">
                     <button type="button" className="salida-icon" disabled={i === 0} onClick={() => writeSalida(moveStop(stops, stops.indexOf(r.stop), -1))} aria-label={`Subir “${r.title}”`}>

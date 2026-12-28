@@ -11,7 +11,7 @@ import { SelloLugares } from './SelloLugares';
 
 // Páginas de confianza: quiénes somos, privacidad y términos. Texto claro y honesto, sin letra chica.
 // Redactadas por Claude el 02/12/2026; conviene revisión de un abogado antes de pedir AdSense (ver DECISIONS.md).
-export const LEGAL_UPDATED = '4 de diciembre de 2026';
+export const LEGAL_UPDATED = '27 de diciembre de 2026';
 
 export const LEGAL_PAGES = {
   'quienes-somos': {
@@ -226,9 +226,27 @@ function Privacy() {
           «Ahora no».
         </li>
         <li>
+          <strong>Pasaporche (Beta), sin cuenta</strong>: cuando tocás «Hacer check-in», tu navegador nos da tu ubicación solo para
+          medir la distancia al lugar, sin salir de tu celular. En tu navegador quedan tus sellos con su fecha y, de cada
+          check-in, el lugar más cercano, la distancia y la hora; nunca el punto exacto. Las fotos se cuentan, pero no se
+          guardan ni se mandan.
+        </li>
+        <li>
+          <strong>Cuentas del Pasaporche (prueba cerrada)</strong>: si entrás con Google, guardamos el código que identifica tu
+          cuenta, tu usuario y tus sellos, con día, hora, distancia al lugar y cantidad de fotos. Google también nos muestra tu
+          mail, pero no lo guardamos. Para dar el sello, tu ubicación va a nuestro servidor, se mide y se descarta. Los datos
+          quedan en la Unión Europea, en Cloudflare. Una cookie propia te mantiene adentro hasta 90 días. Podés borrar la
+          cuenta y los sellos desde «Mi cuenta»; las copias de respaldo se borran solas en hasta 30 días.
+        </li>
+        <li>
           <strong>Si nos mandás fotos</strong> (ver <Link to="/fotosbuenosaires">Mandanos tus fotos</Link>): guardamos tu
           nombre, tu Instagram y tu portfolio para el crédito, junto a la foto. Tu mail lo usamos solo para hablar de
           tus fotos y no lo publicamos.
+        </li>
+        <li>
+          <strong>Si puntuás un plan o un lugar</strong>: contamos el puntaje con la medición de visitas, sin saber quién
+          sos. Si además escribís un comentario, nos llega por mail, lo leemos nosotros y no lo publicamos con tu nombre
+          (no te lo pedimos). En tu navegador queda anotado qué puntuaste, para no preguntarte dos veces.
         </li>
         <li>
           <strong>Si mejorás la ficha de tu lugar</strong> (ver <Link to="/para-lugares">Para bares, restaurantes y

@@ -22,6 +22,16 @@ export function MiSalidaAcceso() {
     window.addEventListener(ABRIR_SALIDA, abrir);
     return () => window.removeEventListener(ABRIR_SALIDA, abrir);
   }, []);
+  // Si algo de la lista es hoy, termina o cambió, el botón lo dice (27/12/2026). Se mira aparte: no suma a la primera visita.
+  const [avisos, setAvisos] = useState(0);
+  useEffect(() => {
+    const ids = stops.filter((s) => s.k === 'evento').map((s) => s.id);
+    let vivo = true;
+    if (ids.length) void import('../salida/novedades').then((n) => vivo && setAvisos(n.contarNovedades(ids)));
+    return () => {
+      vivo = false;
+    };
+  }, [stops, path]);
   if (!stops.length && !open) return null;
   return (
     <>
@@ -31,7 +41,7 @@ export function MiSalidaAcceso() {
             <path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z" />
             <circle cx="12" cy="11" r="2.2" />
           </svg>
-          Mi lista
+          {avisos && stops.some((s) => s.k === 'evento') ? `Mi lista · ${avisos} para ver` : 'Mi lista'}
           <span className="salida-fab__n">
             {stops.length}
             <span className="visually-hidden"> {stops.length === 1 ? 'plan' : 'planes'}</span>

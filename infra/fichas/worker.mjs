@@ -1,9 +1,12 @@
 // Worker "fichas" (dueño, 16/12/2026): recibe el formulario "Mejorar mi ficha" en www.chehagamos.com/api/ficha y
 // manda el pedido con las fotos a chehagamos@gmail.com por Email Routing de Cloudflare (gratis). No guarda nada ni
 // publica nada: la tarea de las 9:07 valida el mail, pide "Confirmo" y recién ahí publica. Ver README.md.
+// Desde el 27/12/2026 recibe el puntaje de una ficha (/api/opinion) y contesta a las IAs en /mcp (solo lectura).
 // Desde el 17/12/2026 también recibe "Publicá tu evento gratis" en /api/evento (mismo mail, misma regla: no publica).
 import { EmailMessage } from 'cloudflare:email';
 import { MAX_FOTOS_EVENTO, MAX_TOTAL_EVENTO_BYTES, armarMimeEvento, validarEvento } from './evento.mjs';
+import { MAX_MCP_BYTES, responderMcp } from './mcp.mjs';
+import { MAX_OPINION_BYTES, armarMimeOpinion, validarOpinion } from './opinion.mjs';
 import { MAX_TOTAL_BYTES, SITIO, armarMime, validarPedido } from './pedido.mjs';
 
 const CAMPOS = ['id', 'nombre', 'apellido', 'email', 'datos', 'autorizo', 'web', 't'];
@@ -84,11 +87,55 @@ async function evento(request, env) {
   return enviar(env, raw, 'eventos');
 }
 
+async function opinion(request, env) {
+  const parar = frenar(request, MAX_OPINION_BYTES);
+  if (parar) return parar;
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return respuesta({ ok: false, error: 'formulario' }, 400);
+  }
+  const r = validarOpinion(leer(form, ['ruta', 'nota', 'comentario', 'web', 't']));
+  if (r.robot) return respuesta({ ok: true });
+  if (r.error) return respuesta({ ok: false, error: r.error }, 400);
+  const raw = armarMimeOpinion({ opinion: r.opinion, de: env.REMITENTE, para: env.DESTINO, fecha: new Date(), idMensaje: crypto.randomUUID() });
+  return enviar(env, raw, 'opiniones');
+}
+
+// Datos públicos, sin cookies ni claves: cualquier asistente puede leerlos, también desde un navegador.
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id' };
+let consulta = { hasta: 0, datos: null };
+async function traerConsulta() {
+  if (consulta.datos && Date.now() < consulta.hasta) return consulta.datos;
+  const r = await fetch(`${SITIO}/api/consulta.json`);
+  if (!r.ok) throw new Error(String(r.status));
+  consulta = { hasta: Date.now() + 10 * 60_000, datos: await r.json() };
+  return consulta.datos;
+}
+
+async function mcp(request) {
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (request.method !== 'POST') return respuesta({ error: 'Servidor MCP de Che, hagamos: solo POST. Más datos en https://www.chehagamos.com/api/index.json' }, 405, { ...CORS, Allow: 'POST, OPTIONS' });
+  const texto = Number(request.headers.get('Content-Length') ?? 0) > MAX_MCP_BYTES ? null : await request.text();
+  if (texto === null || texto.length > MAX_MCP_BYTES) return respuesta({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Request too large' } }, 413, CORS);
+  let mensaje;
+  try {
+    mensaje = JSON.parse(texto);
+  } catch {
+    return respuesta({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400, CORS);
+  }
+  const r = await responderMcp(mensaje, traerConsulta);
+  return r === null ? new Response(null, { status: 202, headers: CORS }) : respuesta(r, 200, CORS);
+}
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/ficha') return ficha(request, env);
     if (pathname === '/api/evento') return evento(request, env);
+    if (pathname === '/api/opinion') return opinion(request, env);
+    if (pathname === '/mcp') return mcp(request);
     return respuesta({ ok: false, error: 'ruta' }, 404);
   },
 };
