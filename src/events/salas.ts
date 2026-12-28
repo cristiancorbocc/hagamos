@@ -36,6 +36,8 @@ export interface SalaAbierta {
   categoria: string;
   /** La sala está en la Ciudad (verificado a mano): no se exige localidad en cada evento. */
   siempreCaba?: boolean;
+  /** La cartelera trae solo el día: la hora está en el texto de la ficha de cada función. */
+  horaEnFicha?: true;
 }
 
 /**
@@ -52,6 +54,7 @@ export const SALAS_ABIERTAS: readonly SalaAbierta[] = [
     direccion: 'Uriarte 1658',
     categoria: 'Música',
     siempreCaba: true,
+    horaEnFicha: true,
   },
 ];
 
@@ -265,6 +268,38 @@ export function importCartelera(html: string, sala: SalaAbierta, hoy: string): {
     };
   });
   return juntar(hechos);
+}
+
+// ---------- Hora escrita en la ficha de la función ----------
+
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+/**
+ * Las horas que la ficha muestra para ese día ("Dom 07 Febrero · HORARIOS · 19:00 hs Show", Bebop Club, 28/12/2026).
+ * Solo las escritas en la tarjeta de ese día; las de puertas o apertura no son la del show.
+ */
+export function horasDeFicha(html: string, dia: string): string[] {
+  const texto = html
+    .replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ');
+  const tarjeta = new RegExp(`(?<!\\d)0?${Number(dia.slice(8, 10))} ${MESES[Number(dia.slice(5, 7)) - 1]} HORARIOS((?: \\d{1,2}:\\d{2} ?hs\\.?(?: (?:Show|Puertas|Apertura|Cena))?)+)`, 'gi');
+  const horas = new Set<string>();
+  for (const m of texto.matchAll(tarjeta)) {
+    for (const h of m[1]!.matchAll(/(\d{1,2}):(\d{2}) ?hs\.?(?: (Show|Puertas|Apertura|Cena))?/gi)) {
+      if (!h[3] || /show/i.test(h[3])) horas.add(`${h[1]!.padStart(2, '0')}:${h[2]}`);
+    }
+  }
+  return [...horas].sort();
+}
+
+/** La función con la hora de su ficha; la misma si la ficha no la dice o si ya la tenía. */
+export function conHoraDeFicha(e: AgendaEvent, html: string, nombre: string): AgendaEvent {
+  if (e.start !== e.end) return e;
+  const horas = horasDeFicha(html, e.start);
+  if (horas.length === 0) return e;
+  const juntas = horas.length === 1 ? horas[0]! : `${horas.slice(0, -1).join(', ')} y ${horas[horas.length - 1]}`;
+  return { ...e, schedule: horarioDeFicha(e.start, e.end, juntas, nombre) };
 }
 
 // ---------- Venti (API pública de la portada) ----------

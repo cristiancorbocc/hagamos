@@ -265,8 +265,28 @@ const fechaCorta = (s: string | undefined): string | null => {
   return m ? `20${m[3]}-${m[2]!.padStart(2, '0')}-${m[1]!.padStart(2, '0')}` : null;
 };
 
+const DIA_BN = '(?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bados?|domingos?|feriados)';
+const TRAMO_BN = `(?:de )?${DIA_BN}(?:(?: a | y |, )${DIA_BN})*(?: de)? \\d{1,2}(?:[:.]\\d{2})? a \\d{1,2}(?:[:.]\\d{2})?(?: ?hs?\\b\\.?)`;
+
+/**
+ * Los días y horas que dice el texto de la ficha ("de lunes a viernes de 9 a 21 hs. y sábados y domingos de 12 a 19 hs.").
+ * El encabezado trae una sola franja sin días y no alcanza (28/12/2026). Si el texto no lo dice, o dice dos cosas, nada.
+ */
+export function horarioDeNotaBn(html: string): string | null {
+  const texto = limpio(html.replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, ''), html.length);
+  const hallados = new Set(
+    [...texto.matchAll(new RegExp(`${TRAMO_BN}(?:(?: y |, | )${TRAMO_BN})*`, 'gi'))].map((m) =>
+      m[0]
+        .toLowerCase()
+        .replace(/ ?\bhs?\b\.?/g, ' h')
+        .replace(/^(?!de )/, 'de '),
+    ),
+  );
+  return hallados.size === 1 ? [...hallados][0]! : null;
+}
+
 /** Muestras, música, cine y charlas de la Biblioteca y su museo. Los talleres tienen inscripción y cupo: no entran. */
-export function importBibliotecaNacional(paginas: string[], hoy: string): LecturaAgenda {
+export function importBibliotecaNacional(paginas: string[], hoy: string, notas: ReadonlyMap<string, string> = new Map()): LecturaAgenda {
   const vistos = new Map<string, AgendaEvent>();
   const rejected: InformeAgenda['rejected'] = [];
   const links = new Set<string>();
@@ -289,7 +309,9 @@ export function importBibliotecaNacional(paginas: string[], hoy: string): Lectur
         rejected.push({ title: titulo, reason });
         continue;
       }
-      const horario = horas.length > 1 && horas[0] !== horas[1] ? `de ${horas[0]} a ${horas[1]} h` : horas[0] ? `${horas[0]} h` : '';
+      // En algo de varios días, la franja del encabezado no dice qué días vale: solo sirve lo que dice el texto.
+      const franja = horas.length > 1 && horas[0] !== horas[1] ? `de ${horas[0]} a ${horas[1]} h` : horas[0] ? `${horas[0]} h` : '';
+      const horario = start === end ? franja : (horarioDeNotaBn(notas.get(url) ?? '') ?? '');
       const dias = start === end ? conDia(start) : `Hasta el ${end.slice(8, 10)}/${end.slice(5, 7)}/${end.slice(0, 4)}`;
       const event: AgendaEvent = {
         id: `${BN.id}-${hashId(url)}`,
@@ -304,7 +326,7 @@ export function importBibliotecaNacional(paginas: string[], hoy: string): Lectur
         free: null,
         start,
         end,
-        schedule: `${dias}${horario ? `, ${horario}` : ''}. Días de apertura en ${BN.nombre}.`,
+        schedule: `${dias}${horario ? `, ${horario}. Días de apertura` : '. Días y horarios'} en ${BN.nombre}.`,
         sourceUrl: url,
         sourceName: BN.nombre,
         sourceLicense: AGENDAS_LICENSE,

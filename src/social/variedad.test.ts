@@ -87,7 +87,7 @@ describe('variedad de los videos de Remotion (dueño: "no quiero que salgan todo
     // La base es la última pieza del robot: las de molde traen su video hecho y no pasan por `remotion` (14/12), y el
     // largo horizontal de YouTube (formato 15) no tiene reel.
     const base = readdirSync('content/social/cola').filter((f) => f.endsWith('.json')).sort()
-      .map((f) => JSON.parse(readFileSync(`content/social/cola/${f}`, 'utf8'))).filter((p) => !p.molde && p.instagram).at(-1);
+      .map((f) => JSON.parse(readFileSync(`content/social/cola/${f}`, 'utf8'))).filter((p) => !p.molde && !p.piezaDelDueno && p.instagram).at(-1);
     const errores = validatePost({ ...base, tiktok: { ...base.tiktok, format: 'video' }, remotion: { ...lista, look: undefined, musica: { id: 'x' } } }).join('\n');
     expect(errores).toMatch(/remotion: falta remotion.look/);
     expect(errores).toMatch(/sin "musica"/);

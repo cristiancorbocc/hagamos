@@ -44,6 +44,14 @@ describe('videos del turno', () => {
     ]);
   });
 
+  it('trae la de ayer a la que solo le falta Threads: el reintento la toma (2026-12-27-8, 28/12/2026)', () => {
+    const root = nueva();
+    cola(root, '2026-12-23-8', pieza('2026-12-23', '20:30', { link: 'https://www.chehagamos.com/lugares/plaza-lavalle' }));
+    const salio = { id: '1' };
+    escribir(root, 'content/social/publicado/2026-12-23-8.json', { instagram: salio, tiktok: salio, facebook: salio, youtube: salio, threads: { omitido: 'tarde', recuperable: true } });
+    expect(patronesDelTurno({ nowMs, root })).toContain('/public/redes/v/2026-12-23-8.mp4');
+  });
+
   it('espera a la hora exacta solo si falta poco', () => {
     const root = nueva();
     cola(root, '2026-12-24-6', pieza('2026-12-24', '18:00'));

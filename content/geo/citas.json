@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21",
+ "generado": "2026-12-28",
  "ias": [
   "ChatGPT",
   "Copilot",
@@ -9,18 +9,18 @@
  ],
  "meses": {
   "2026-12": {
-   "medicion": "2026-12-21",
+   "medicion": "2026-12-28",
    "preguntas": 20,
-   "preguntas_citadas_en_alguna_ia": 0,
-   "pct_preguntas_citadas": 0,
-   "pct_respuestas_citadas": 0,
+   "preguntas_citadas_en_alguna_ia": 4,
+   "pct_preguntas_citadas": 20,
+   "pct_respuestas_citadas": 8.3,
    "ias": {
     "ChatGPT": {
-     "medidas": 17,
-     "nombra": 0,
-     "linkea": 0,
-     "pct_citadas": 0,
-     "pct_con_link": 0
+     "medidas": 20,
+     "nombra": 4,
+     "linkea": 4,
+     "pct_citadas": 20,
+     "pct_con_link": 20
     },
     "Copilot": {
      "medidas": 0,
@@ -37,48 +37,100 @@
      "pct_con_link": null
     },
     "Gemini": {
-     "medidas": 0,
-     "nombra": 0,
-     "linkea": 0,
-     "pct_citadas": null,
-     "pct_con_link": null
-    },
-    "Google AI Overviews": {
-     "medidas": 4,
+     "medidas": 20,
      "nombra": 0,
      "linkea": 0,
      "pct_citadas": 0,
      "pct_con_link": 0
+    },
+    "Google AI Overviews": {
+     "medidas": 20,
+     "nombra": 1,
+     "linkea": 1,
+     "pct_citadas": 5,
+     "pct_con_link": 5
     }
    },
    "quien_gana_en_su_lugar": [
     {
      "n": 1,
-     "texto": "ChatGPT: QueVibra; ChatGPT: ColorMusic Argentina"
+     "texto": "ChatGPT: loomi.fun; Gemini: cckonex.org; Google AI Overviews: turismo.buenosaires.gob.ar; Google AI Overviews: eventbrite.com.ar"
     },
     {
      "n": 2,
-     "texto": "ChatGPT: Qué Pasa En BA"
+     "texto": "ChatGPT: quepasaen.com; Gemini: teatrocolon.org.ar; Google AI Overviews: turismo.buenosaires.gob.ar; Google AI Overviews: Buenos Aires Secreta"
     },
     {
      "n": 3,
-     "texto": "ChatGPT: Qué Pasa En BA"
+     "texto": "Gemini: turismo.buenosaires.gob.ar; Google AI Overviews: turismo.buenosaires.gob.ar; Google AI Overviews: instagram.com/bacultura"
+    },
+    {
+     "n": 4,
+     "texto": "ChatGPT: turismo.buenosaires.gob.ar; Gemini: turismo.buenosaires.gob.ar; Google AI Overviews: turismo.buenosaires.gob.ar; Google AI Overviews: instagram.com/bacultura"
+    },
+    {
+     "n": 5,
+     "texto": "ChatGPT: turismo.buenosaires.gob.ar; Gemini: es.wikipedia.org; Google AI Overviews: turismo.buenosaires.gob.ar; Google AI Overviews: Civitatis"
+    },
+    {
+     "n": 6,
+     "texto": "ChatGPT: bairessecreta.com; ChatGPT: timeout.com; Gemini: dazzlerpalermo.com; Google AI Overviews: turismo.buenosaires.gob.ar"
     },
     {
      "n": 7,
-     "texto": "ChatGPT: Buenos Aires Secreta"
+     "texto": "ChatGPT: input.ink; ChatGPT: diariopopular.com.ar; Google AI Overviews: Buenos Aires Connect"
     },
     {
      "n": 8,
-     "texto": "ChatGPT: buenosaires.gob.ar"
+     "texto": "ChatGPT: buenosaires.gob.ar; ChatGPT: turismo.buenosaires.gob.ar; Gemini: buenosaires.gob.ar; Google AI Overviews: turismo.buenosaires.gob.ar; Google AI Overviews: Buenos Aires Secreta"
+    },
+    {
+     "n": 9,
+     "texto": "ChatGPT: faena.com; ChatGPT: forbesargentina.com; Google AI Overviews: Buenos Aires Secreta; Google AI Overviews: Buenos Aires Connect"
+    },
+    {
+     "n": 10,
+     "texto": "Gemini: teatrocolon.org.ar; Google AI Overviews: turismo.buenosaires.gob.ar; Google AI Overviews: instagram.com/turismobuenosairesok"
+    },
+    {
+     "n": 11,
+     "texto": "Google AI Overviews: Buenos Aires Free Walks; Google AI Overviews: turismo.buenosaires.gob.ar"
     },
     {
      "n": 12,
-     "texto": "ChatGPT: buenosaires.gob.ar"
+     "texto": "Gemini: turismo.buenosaires.gob.ar; Google AI Overviews: hellotickets.es"
     },
     {
      "n": 13,
-     "texto": "ChatGPT: buenosaires.gob.ar; ChatGPT: turismo.buenosaires.gob.ar"
+     "texto": "Gemini: argentina.gob.ar; Gemini: Uber; Google AI Overviews: JetSMART; Google AI Overviews: turismo.buenosaires.gob.ar"
+    },
+    {
+     "n": 14,
+     "texto": "ChatGPT: meliarecoletaplaza.ar; Gemini: Buenos Aires Connect; Google AI Overviews: Tripadvisor; Google AI Overviews: Tangol Tours"
+    },
+    {
+     "n": 15,
+     "texto": "Gemini: turismo.buenosaires.gob.ar; Google AI Overviews: Tripadvisor; Google AI Overviews: Buenos Aires Secreta"
+    },
+    {
+     "n": 16,
+     "texto": "Gemini: es.wikipedia.org; Gemini: CN Navegación; Google AI Overviews: instagram.com (Puebleando)"
+    },
+    {
+     "n": 17,
+     "texto": "Gemini: Buenos Aires Secreta; Google AI Overviews: Reddit; Google AI Overviews: Blog Flybondi"
+    },
+    {
+     "n": 18,
+     "texto": "Gemini: Mis Fotosecuencias; Google AI Overviews: Reddit; Google AI Overviews: Time Out"
+    },
+    {
+     "n": 19,
+     "texto": "ChatGPT: timeout.com; Gemini: es.wikipedia.org; Google AI Overviews: turismo.buenosaires.gob.ar; Google AI Overviews: feverup.com"
+    },
+    {
+     "n": 20,
+     "texto": "ChatGPT: turismo.buenosaires.gob.ar; ChatGPT: buenosaires.gob.ar; Gemini: turismo.buenosaires.gob.ar; Gemini: Elebaires Spanish School; Google AI Overviews: Buenos Aires Secreta; Google AI Overviews: YouTube (Travel Tips Group)"
     }
    ]
   }

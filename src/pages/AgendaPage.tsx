@@ -547,7 +547,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
       )}
       {/* En la agenda general el resumen va después de la lista (auditoría UX-04, 22/12/2026): en el celular ocupaba la
           primera pantalla y no se veía ningún plan. En las páginas de una fecha o de "hoy" sigue arriba: es la respuesta. */}
-      {directa && conResumen && (
+      {directa && (conResumen || landing?.path === '/agenda/hoy') && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="corto" />
         </Suspense>

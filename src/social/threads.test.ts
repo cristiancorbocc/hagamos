@@ -91,6 +91,24 @@ describe('Threads: texto', () => {
     expect(threadsText(conLink, { tarjeta: false })).toBe('Mataderos: https://www.chehagamos.com/th/lugares/feria-mataderos');
   });
 
+  // Control del 28/12/2026: en los moldes sin líneas de planes salía «¿De qué barrio es?» repetido y sin nombres.
+  it('sin líneas de planes usa el texto de Facebook de la pieza, sin su link; si no entra, saca oraciones enteras', () => {
+    const molde = {
+      ...post,
+      slides: [{ kind: 'cover', title: '¿De qué barrio es?' }, { kind: 'closing', title: 'Che, hagamos' }],
+      instagram: { format: 'reel', caption: 'Tres rondas.' },
+      facebook: { text: '¿En qué barrio está el Abasto Shopping? Jugá las tres rondas y contanos cuántas acertaste. Más juegos: https://www.chehagamos.com/juegos\n\nFotos: Wikimedia Commons' },
+    };
+    const t = threadsText(molde);
+    expect(t).toBe('¿En qué barrio está el Abasto Shopping?\n\nJugá las tres rondas y contanos cuántas acertaste.\n\nFeria de Mataderos: cómo llegar y la fuente para confirmar horarios, en el link de abajo.');
+    expect(threadsProblems(t)).toEqual([]);
+    const largo = { ...molde, facebook: { text: `¿Gancho? ${'Una oración bastante larga de relleno. '.repeat(20)}¿Con quién vas? https://www.chehagamos.com/juegos` } };
+    const l = threadsText(largo);
+    expect(l.length).toBeLessThanOrEqual(MAX_CHARS);
+    expect(l.startsWith('¿Gancho?')).toBe(true);
+    expect(l).toContain('relleno. ¿Con quién vas?');
+  });
+
   it('frena secretos, links ajenos, “app”, precios y marketing', () => {
     expect(threadsProblems('Mirá https://otro.com')).toContain('solo links a https://www.chehagamos.com');
     expect(threadsProblems(`token EAA${'a'.repeat(70)} https://www.chehagamos.com/`).join()).toMatch(/secreto/);

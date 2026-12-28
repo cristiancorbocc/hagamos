@@ -3,6 +3,12 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (28/12/2026) · M-2812: /agenda/hoy en una fecha especial
+
+Encargo del orquestador (sin las dos tareas del día). Quien llegaba a `/agenda/hoy` el 31/12 o el 1/1 tenía la página de la fecha
+solo como una ficha más en la fila de fechas. Ahora, si hoy es una fecha especial, hay un botón arriba de todo ("Hoy es 31 de
+diciembre: qué abre, fuegos y cómo volver →"), visible a 375×667 en claro y oscuro. `/hoy` usa otro componente: no se tocó.
+
 ## Guardián UX (28/12/2026) · las dos tareas de una persona real
 
 - Producción (6:00): `visual.json` y `flujos.json` sin problemas. Local: `build` y `qa:flujos` 21 de 21 en verde. Sin cambios de código hoy: no se corrió `check` ni `qa:visual`.
