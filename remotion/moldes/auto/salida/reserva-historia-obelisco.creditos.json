@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "hoy": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Ciudad de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "El Obelisco 2012.jpg"
+  },
+  "noche": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-33476541",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "obra": {
+   "medida": [
+    2047,
+    1937
+   ],
+   "autor": "autor desconocido",
+   "lic": "dominio público",
+   "archivo": "Buenos Aires - San Nicolás - Construcción del Obelisco.jpg"
+  },
+  "inau": {
+   "medida": [
+    1499,
+    1235
+   ],
+   "autor": "Juan di Sandro",
+   "lic": "dominio público",
+   "archivo": "Inauguración Obelisco by Juan di Sandro.jpg"
+  },
+  "cop": {
+   "medida": [
+    1764,
+    2314
+   ],
+   "autor": "Horacio Coppola",
+   "lic": "dominio público",
+   "archivo": "Horacio Coppola - Buenos Aires 1936 - Obelisco.jpg"
+  },
+  "vista": {
+   "medida": [
+    1491,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-22690642",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": "cama-lofi-voz-82.mp3"
+}
