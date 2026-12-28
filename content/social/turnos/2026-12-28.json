@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-28",
-  "actualizado": "05:23",
+  "actualizado": "08:00",
   "piezas": {
     "2026-12-28": {
       "instagram": {
@@ -18,16 +18,26 @@
     },
     "2026-12-28-3": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "08:00"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "publicado",
+        "hora": "08:00"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "bandeja",
+        "hora": "08:00"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "08:00"
+      },
+      "threads": {
+        "estado": "fallo",
+        "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
+        "hora": "08:00"
       }
     },
     "2026-12-28-4": {
@@ -98,6 +108,35 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "00:41"
+      }
+    },
+    "2026-12-27-8": {
+      "instagram": {
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "20:30"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "20:30"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "20:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "20:30"
+      },
+      "threads": {
+        "estado": "omitido",
+        "motivo": "tarde: llegó más de 60 min después de su hora (20:30); lo retoma el reintento",
+        "hora": "21:51"
+      },
+      "general": {
+        "estado": "fallo",
+        "motivo": "falta el video public/redes/v/2026-12-27-8.mp4",
+        "hora": "08:00"
       }
     }
   }

@@ -1,8 +1,8 @@
 {
   "_nota": "Reintentos de lo que falló (scripts/social/reintento.mjs): un reintento por turno, como máximo.",
-  "turno": "2026-12-27T22:00",
+  "turno": "2026-12-28T08:00",
   "intentos": {
-    "2026-12-27-8|threads": 1
+    "2026-12-27-8|threads": 2
   },
   "historial": [
     {
@@ -21,6 +21,13 @@
     },
     {
       "turno": "2026-12-27T22:00",
+      "stem": "2026-12-27-8",
+      "red": "threads",
+      "modo": "original",
+      "salio": false
+    },
+    {
+      "turno": "2026-12-28T08:00",
       "stem": "2026-12-27-8",
       "red": "threads",
       "modo": "original",
