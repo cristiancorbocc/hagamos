@@ -136,8 +136,8 @@ Al terminar, respondé en 5 líneas: tema, datos clave con su fuente, fotos eleg
 ## Ajustes de la semana
 Los reescribe la rutina de redes los lunes a las 06:00 a partir de `content/social/datos/LEARNINGS.md` (dueño,
 19/12/2026). Aplicalos en cada pieza de la semana, sin romper nada de lo de arriba.
-- Semana del 21/12/2026 (muestra de 9 piezas: pistas, no leyes; fuente: LEARNINGS «Reglas para el próximo guion»).
-- Semana pasada: primera revisión, nada que comprobar todavía.
-1. **Gancho con número o lista** («3 planes gratis…», «¿A o B?» con dos nombres): índice 46.9 (n=2) contra 3.6 de la afirmación (n=4). Meta: al menos 4 de cada 6 piezas del día abren con número o con duelo; el lunes 28/12 comparar el índice de esos ganchos contra el 19.54 de la cuenta.
-2. **Duración del principal de 40 a 45 s** (índice 23.7, n=3) contra 25 a 40 s (17.5, n=6). Meta: la mayoría de los principales entre 40 y 45 s (sin pasar el máximo de 45 s); TikTok va con el relato completo, hasta 45 s (dueño, 22/12). Comparar el 28/12.
-3. **Turno de las 08:00 con «Gratis y bueno»** (índice 92.4, n=1) como prueba, y como mucho 1 «La ciudad en números» por día (índice 0.9, n=3). Meta: 3 piezas de Gratis y bueno a las 08:00 esta semana para pasar de n=1 a n=4.
+- Semana del 28/12/2026 (fuente: LEARNINGS «Semana contra semana» y «Reglas para el próximo guion»; muestras chicas: pistas, no leyes).
+- Semana pasada: (1) gancho con número o lista: se cumple en parte, hoy es el tipo con mejor índice (29.9, n=28), así que se queda. (2) Principal de 40 a 45 s: no se pudo comprobar, LEARNINGS ya no separa ese tramo (25 a 40 s: 16.7, n=46); se deja como pista sin meta. (3) Gratis y bueno a las 08:00: sin dato propio todavía; el molde sigue entre los que mejor rinden (18 %), se queda y arranca la prueba «gratis-finde-con-eventos».
+1. **Gancho con número o lista** («3 planes gratis…», «¿A o B?» con dos nombres): índice 29.9 (n=28) contra el promedio 14.3 de la cuenta. Meta: al menos 4 de cada 6 piezas del día abren con número o con duelo; el lunes 04/01 comparar contra 14.3.
+2. **Alcance por pieza** (199 por pieza, antes 206; retención 17 %): cada pieza abre con una imagen y un cartel que se entiendan sin conocernos y el primer dato llega antes del segundo 5. Meta: alcance medio por pieza ≥ 210 y retención ≥ 18 % el 04/01.
+3. **Turno de noche y barrios:** noche rinde 1.12 (n=41) y Barrios 1.52 (n=3). Meta: «barrio-que-no» al menos 3 veces en la semana, una de ellas a las 20:30 o 22:00, para pasar de n=3 a n=6.
