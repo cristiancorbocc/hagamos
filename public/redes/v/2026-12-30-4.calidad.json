@@ -1,0 +1,25 @@
+{
+  "guion": "ad1e6719b31cb6fc",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 1721082,
+  "seconds": 42.5,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-28",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Deadly Roulette», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-28T12:00:16.105Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "f03718246644444736336a87540fb8034687a071bd87bc2032d932b48d62e9cf"
+}
