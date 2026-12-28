@@ -31,7 +31,7 @@
       "at": 0.05,
       "pad": 0.05,
       "gap": 0.3,
-      "texto": "¿Cuánto sabés del Teatro Ópera, sobre la avenida Corrientes, en San Nicolás? Van tres frases. Contá cuántas acertás."
+      "texto": "¿Cuánto sabés del Teatro Ópera, en la avenida Corrientes? Van tres frases. Contá cuántas acertás."
     },
     {
       "k": "c1",
@@ -376,7 +376,7 @@
       "segmentos": [
         {
           "k": "intro",
-          "texto": "¿Sabías que el Teatro Ópera, sobre la avenida Corrientes, en San Nicolás, fue el primer teatro porteño con luz de gas? Contá cuántas acertás de tres."
+          "texto": "¿Cuánto sabés del Teatro Ópera, en la avenida Corrientes? Van tres, contá cuántas acertás."
         },
         {
           "k": "c1",

@@ -10,9 +10,9 @@
  "rate": "+18%",
  "zonaAbajo": 420,
  "fuentes": [
-  "https://turismo.buenosaires.gob.ar/es/24-48-72/bienestar (oficial, verificada por la curaduría el 21/12/2026 y leída en la agenda curada el 27/12/2026: Turismo Buenos Aires propone empezar la recorrida por Villa Devoto en la esquina Diego Armando Maradona, en Segurola y Habana, y la recomienda para la mañana; todos los días, gratuito)",
-  "https://linda.buenosaires.gob.ar/eventos/homenaje-renata-schussheim (oficial, verificada por la curaduría el 24/12/2026 y leída en la agenda curada el 27/12/2026: muestra en la Sala Histórica del Centro Cultural Recoleta, Junín 1930, con documentos, fotos y dos esculturas Anubis de Renata Schussheim, la artista que acompañó al centro por más de cuatro décadas; del 26/12/2026 al 28/02/2027, entrada libre y gratuita; sábados y domingos a las 11 h)",
-  "https://turismo.buenosaires.gob.ar/es/24-48-72/sinpausa (oficial, verificada por la curaduría el 21/12/2026 y leída en la agenda curada el 27/12/2026: recorrido a pie por Villa Urquiza y Coghlan, donde los vecinos pintaron las fachadas de sus casas; Turismo Buenos Aires sugiere salir de Crisólogo Larralde y Rómulo Naón y pasar por el Pasaje Valderrama y por Estomba; todos los días, gratuito)"
+  "https://turismo.buenosaires.gob.ar/es/24-48-72/bienestar (oficial, verificada por la curaduría el 21/12/2026 y leída en la página el 27/12/2026: Turismo Buenos Aires propone empezar la recorrida por Villa Devoto en la esquina Diego Armando Maradona, en Segurola y Habana, y la recomienda para la mañana; todos los días, gratuito)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/calle-lanin (oficial, leída 27/12/2026: el Pasaje Lanín, en Barracas, entre Brandsen 2100 y avenida Suárez 2001; frentes de casas intervenidos por el artista Marino Santa María, que vive en esa calle, con figuras abstractas, mosaicos venecianos y azulejos, a lo largo de tres cuadras; es una calle, se recorre gratis todos los días)",
+  "https://turismo.buenosaires.gob.ar/es/24-48-72/sinpausa (oficial, verificada por la curaduría el 21/12/2026 y leída en la página el 27/12/2026: circuito de arte callejero por Coghlan y Villa Urquiza, en las fachadas de casas de vecinos; Turismo Buenos Aires sugiere salir de Crisólogo Larralde y Rómulo Naón y pasar por el Pasaje Valderrama y por Estomba; todos los días, gratuito)"
  ],
  "cierre": "Para que no falte plan. chehagamos punto com",
  "gancho": {
@@ -34,7 +34,7 @@
    "sábado",
    "domingo"
   ],
-  "tres": "Las",
+  "tres": "tres",
   "gratis": "gratis",
   "guarda": "Guardalo"
  },
@@ -56,11 +56,11 @@
   "de2": {
    "file": "Edificio Habana 4134, esquina Lincoln.jpg"
   },
-  "re1": {
-   "file": "Centro Cultural Recoleta, Buenos Aires.jpg"
+  "la1": {
+   "file": "Pasaje Lanín, Barracas 07.jpg"
   },
-  "re2": {
-   "file": "Vista aérea del Barrio Recoleta 01.jpg"
+  "la2": {
+   "file": "Calle Lanín, Buenos Aires 03.jpg"
   },
   "vu1": {
    "file": "Residencia en calle estomba vurquiza.jpg"
@@ -132,21 +132,20 @@
    "dia": "SÁBADO",
    "corto": "SÁB",
    "num": "2",
-   "lugar": "Centro Cultural / Recoleta",
-   "barrio": "Recoleta",
-   "que": "Renata Schussheim",
+   "lugar": "Pasaje / Lanín",
+   "barrio": "Barracas",
+   "que": "Frentes de mosaicos",
    "punto": [
-    -34.5863,
-    -58.39251
+    -34.6378,
+    -58.3807
    ],
    "claves": [
-    "Renata",
-    "Anubis"
+    "Lanín",
+    "mosaicos"
    ],
-   "evento": "cur-homenaje-renata-schussheim-recoleta-2026",
    "planos": [
     {
-     "foto": "re1",
+     "foto": "la1",
      "a": {
       "x": 0.5,
       "y": 0.4,
@@ -159,7 +158,7 @@
      }
     },
     {
-     "foto": "re2",
+     "foto": "la2",
      "a": {
       "x": 0.5,
       "y": 0.4,
@@ -172,7 +171,7 @@
      }
     },
     {
-     "foto": "re1",
+     "foto": "la1",
      "a": {
       "x": 0.55,
       "y": 0.45,
@@ -248,7 +247,7 @@
  "segmentos": [
   {
    "k": "gancho",
-   "texto": "¿Tenés libre el viernes feriado? Acá van tres paseos gratis, uno por día, hasta el domingo."
+   "texto": "¿Querés arrancar el año paseando? Acá van tres paseos gratis, sin pagar entrada, uno por día."
   },
   {
    "k": "vie",
@@ -256,15 +255,15 @@
   },
   {
    "k": "sab",
-   "texto": "El sábado, en el Centro Cultural Recoleta, mirá el homenaje a Renata Schussheim, con documentos, fotos y dos esculturas Anubis."
+   "texto": "El sábado seguí en Barracas y caminá el Pasaje Lanín: tres cuadras con los frentes de las casas llenos de mosaicos, obra de Marino Santa María."
   },
   {
    "k": "dom",
-   "texto": "Y el domingo, en Villa Urquiza, recorré a pie calles con fachadas que pintaron los vecinos, con parada por el Pasaje Valderrama y por Estomba."
+   "texto": "Y el domingo, en Villa Urquiza, recorré a pie un circuito de fachadas pintadas, con parada por el Pasaje Valderrama y por Estomba."
   },
   {
    "k": "tres",
-   "texto": "Las tres son gratis."
+   "texto": "Los tres son gratis."
   },
   {
    "k": "guarda",
@@ -277,7 +276,7 @@
    "segmentos": [
     {
      "k": "gancho",
-     "texto": "¿Tenés libre el viernes feriado de Año Nuevo? Acá van tres paseos gratis, uno por día, hasta el domingo."
+     "texto": "¿Año nuevo y cero ganas de gastar? Acá van tres paseos gratis, sin pagar entrada, uno por día."
     },
     {
      "k": "vie",
@@ -285,15 +284,15 @@
     },
     {
      "k": "sab",
-     "texto": "El sábado, en el Centro Cultural Recoleta, mirá el homenaje a Renata Schussheim, con documentos, fotos y dos esculturas Anubis."
+     "texto": "El sábado seguí en Barracas, en el Pasaje Lanín, donde Marino Santa María llenó de mosaicos los frentes de las casas a lo largo de tres cuadras."
     },
     {
      "k": "dom",
-     "texto": "Y el domingo, en Villa Urquiza, recorré a pie calles con fachadas que pintaron los vecinos, y pasá por el Pasaje Valderrama y por Estomba."
+     "texto": "Y el domingo, en Villa Urquiza, recorré a pie un circuito de fachadas pintadas, y pasá por el Pasaje Valderrama y por Estomba."
     },
     {
      "k": "tres",
-     "texto": "Las tres son gratis."
+     "texto": "Los tres son gratis."
     },
     {
      "k": "guarda",
@@ -306,7 +305,7 @@
    "segmentos": [
     {
      "k": "gancho",
-     "texto": "¿Qué hacer gratis en Buenos Aires entre el viernes feriado y el domingo? Acá van tres paseos sin pagar entrada, uno por día."
+     "texto": "¿Qué hacer gratis en Buenos Aires para arrancar el año? Acá van tres paseos sin pagar entrada, uno por día."
     },
     {
      "k": "vie",
@@ -314,15 +313,15 @@
     },
     {
      "k": "sab",
-     "texto": "El sábado, el Centro Cultural Recoleta, en Junín 1930, tiene el homenaje a Renata Schussheim, la artista que lo acompañó por más de cuatro décadas, con documentos, fotos y dos esculturas Anubis."
+     "texto": "El sábado, en Barracas, caminá el Pasaje Lanín. Marino Santa María, que vive en esa calle, empezó por el frente de su taller, los vecinos le pidieron que siguiera y hoy son tres cuadras de casas con mosaicos."
     },
     {
      "k": "dom",
-     "texto": "Y el domingo, en Villa Urquiza y Coghlan, recorré a pie calles con fachadas que pintaron los vecinos, con parada por el Pasaje Valderrama y por Estomba."
+     "texto": "Y el domingo, en Villa Urquiza y Coghlan, recorré a pie un circuito de fachadas pintadas, con parada por el Pasaje Valderrama y por Estomba."
     },
     {
      "k": "tres",
-     "texto": "Las tres son gratis."
+     "texto": "Los tres son gratis."
     },
     {
      "k": "guarda",
@@ -332,5 +331,5 @@
   }
  },
  "remate": "LOS 3, GRATIS",
- "cambioDePlan": "El plan pedía «gratis este finde» con un evento gratis por día, pero la agenda no tiene eventos gratis de corta duración (menos de 31 días) para el 1, 2 y 3 de enero: solo Estado de Asamblea (ya usado el 27/12) y El San Martín en los '80 (ya usado el 28/12). Salen tres paseos gratis de siempre, con gancho «3 paseos gratis» y sin «este finde», como pide el robot."
+ "cambioDePlan": "El plan pedía «gratis este finde» con un evento gratis por día, pero la agenda no tiene eventos gratis de corta duración (menos de 31 días) para el 1, 2 y 3 de enero: solo Estado de Asamblea (ya usado el 27/12) y El San Martín en los '80 (ya usado el 28/12). Salen tres paseos gratis de siempre, con gancho «3 paseos gratis» y sin «este finde», como pide el robot. Cambio del 27/12: el sábado era el homenaje a Renata Schussheim, que ya salió el 26/12; va el Pasaje Lanín, en Barracas."
 }
