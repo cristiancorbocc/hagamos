@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-28",
-  "actualizado": "12:34",
+  "actualizado": "12:42",
   "piezas": {
     "2026-12-28": {
       "instagram": {
@@ -23,7 +23,7 @@
       "threads": {
         "estado": "fallo",
         "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
-        "hora": "12:34"
+        "hora": "12:42"
       }
     },
     "2026-12-28-3": {
@@ -149,29 +149,31 @@
       }
     },
     "2026-12-28-2": {
-      "general": {
-        "estado": "fallo",
-        "motivo": "el video es de una codificación vieja (barrio-vertical)",
-        "hora": "12:34"
-      },
       "instagram": {
-        "estado": "pendiente",
-        "hora": "12:10"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "12:43"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "12:10"
+        "estado": "publicado",
+        "hora": "12:53"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "12:10"
+        "estado": "fallo",
+        "motivo": "Las placas no están publicadas en el sitio todavía",
+        "hora": "12:42"
+      },
+      "threads": {
+        "estado": "fallo",
+        "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
+        "hora": "12:42"
       }
     },
     "2026-12-28-5": {
       "threads": {
         "estado": "fallo",
         "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
-        "hora": "12:34"
+        "hora": "12:42"
       },
       "instagram": {
         "estado": "pendiente",
