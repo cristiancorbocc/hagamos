@@ -11,11 +11,11 @@
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 200 | 6 | placas | más de 40 s | ¿Esto es Europa? No, es Almagro: la Basílica de María Auxiliadora #Shorts |
+| 201 | 6 | placas | más de 40 s | ¿Esto es Europa? No, es Almagro: la Basílica de María Auxiliadora #Shorts |
 | 130 | 5 | placas | sin dato | San Telmo: la historia del barrio y 5 planes para hacer |
 | 57 | 1 | placas | más de 40 s | Costanera Norte en Navidad: la única avenida que da al río #Shorts |
 | 57 | 1 | placas | más de 40 s | ¿De qué barrio es el Luna Park? 3 lugares que casi todos erran #Shorts |
-| 34 | 0 | placas | más de 40 s | Puente Transbordador de La Boca en números: 112 años #Shorts |
+| 35 | 0 | placas | más de 40 s | Puente Transbordador de La Boca en números: 112 años #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
@@ -33,7 +33,7 @@
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | pregunta | 3 | 92 | 2.3 |
-| otro | 5 | 52 | 1.2 |
+| otro | 5 | 53 | 1.2 |
 | número + categoría ("3 mercados…") | 4 | 10 | 0.3 |
 
 ## Momento en el título

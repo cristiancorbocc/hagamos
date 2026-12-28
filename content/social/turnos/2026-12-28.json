@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-28",
-  "actualizado": "11:41",
+  "actualizado": "12:10",
   "piezas": {
     "2026-12-28": {
       "instagram": {
@@ -141,6 +141,44 @@
         "estado": "fallo",
         "motivo": "falta el video public/redes/v/2026-12-27-8.mp4",
         "hora": "08:00"
+      }
+    },
+    "2026-12-28-2": {
+      "general": {
+        "estado": "fallo",
+        "motivo": "el video es de una codificación vieja (barrio-vertical)",
+        "hora": "12:10"
+      },
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "12:10"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "12:10"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "12:10"
+      }
+    },
+    "2026-12-28-5": {
+      "threads": {
+        "estado": "fallo",
+        "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
+        "hora": "12:10"
+      },
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "12:10"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "12:10"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "12:10"
       }
     }
   }
