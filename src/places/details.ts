@@ -2129,7 +2129,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'el-aleman-devoto': {
     about: 'El Alemán está en la Avenida San Martín 5992, en Villa Devoto. Time Out lo destaca como un bodegón centenario: la guía cuenta que celebra 116 años de historia, lo que lo ubica entre los locales gastronómicos más antiguos del barrio. Es una casa de comida tradicional.',
     tip: 'Villa Devoto es de los barrios más lindos para caminar: pasá por la Plaza Arenales, que ya está en la guía, antes o después de comer. Confirmá días y horarios en la fuente.',
-    source: 'https://www.canal26.com/general/2025/11/02/el-bodegon-de-villa-devoto-que-mantiene-viva-la-gastronomia-alemana-con-recetas-autenticas-y-porciones-abundantes/',
+    source: 'https://www.timeout.com/es/buenos-aires/bodegones-mejores-propuestas-para-comer-rico-y-barato',
   },
   'montanese': {
     about: 'Montañeses funciona dentro del Club Montañeses, en Avenida Jorge Newbery 2818, en Colegiales. Time Out señala que el club tiene más de 100 años de historia y lo incluye entre los bodegones para comer rico. Es una cocina de club social, abierta a quienes quieran comer ahí.',

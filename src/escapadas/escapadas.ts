@@ -131,7 +131,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     duracion: ['dia'],
     chicos: true,
     actividades: [
-      { titulo: 'Visita guiada', texto: 'La entrada incluye un recorrido guiado de unos 90 minutos y después se puede seguir por el predio hasta el cierre. Las entradas se compran online y por adelantado.' },
+      { titulo: 'Visita guiada', texto: 'La entrada incluye un recorrido guiado de alrededor de una hora y cuarto y después se puede seguir por el predio hasta el cierre. Las entradas se compran online y por adelantado.' },
       { titulo: 'Fotos', texto: 'Es uno de los lugares más fotogénicos cerca de Buenos Aires: llevá el celular cargado.' },
       { titulo: 'La historia', texto: 'La armó un empresario, Antonio Campana, con piezas rescatadas de demoliciones. La guía cuenta cómo nació.' },
     ],

@@ -12,6 +12,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { traerVideo, videosDe } from './almacen-videos.mjs';
 import { fechaBA, salioEnTodas, stemsPodables } from './podar-medios.mjs';
+import { REDES_REINTENTO, redesPendientes } from './reintento.mjs';
+import { horaBA } from '../../src/lib/fechaBA.ts';
 
 const COLA = 'content/social/cola';
 const PUBLICADO = 'content/social/publicado';
@@ -34,7 +36,7 @@ const leer = (f, def) => {
 /** @param {any} post */
 const horaDe = (post) => Date.parse(`${post?.date}T${post?.publishAt ?? '12:00'}:00-03:00`);
 
-/** Piezas de la cola: [{ stem, post, at, falta }]; falta = a alguna red todavía no le salió.
+/** Piezas de la cola: [{ stem, post, pub, at, falta }]; falta = a alguna red todavía no le salió.
  * @param {string} [root] */
 export function piezasDeCola(root = '.') {
   const dir = `${root}/${COLA}`;
@@ -44,7 +46,7 @@ export function piezasDeCola(root = '.') {
     .filter((s) => STEM.test(s))
     .map((stem) => ({ stem, post: leer(`${dir}/${stem}.json`, null), pub: leer(`${root}/${PUBLICADO}/${stem}.json`, null) }))
     .filter(({ post }) => post && !post.borrado)
-    .map(({ stem, post, pub }) => ({ stem, post, at: horaDe(post), falta: !(pub && salioEnTodas(post, pub)) }));
+    .map(({ stem, post, pub }) => ({ stem, post, pub, at: horaDe(post), falta: !(pub && salioEnTodas(post, pub)) }));
 }
 
 /** Patrones de sparse-checkout de los videos de unas piezas (principal, cortes por red y el horizontal de YouTube).
@@ -63,7 +65,12 @@ export function patronesDe(piezas) {
  * hasta que salió en todas sus redes, y sin su video la corrida quedaría en rojo. Las reservas van siempre: reemplazo.mjs solo ofrece las que tienen su video.
  * @param {{ nowMs?: number, root?: string }} [o] */
 export function patronesDelTurno({ nowMs = Date.now(), root = '.' } = {}) {
-  const piezas = piezasDeCola(root).filter((p) => p.stem.startsWith(fechaBA(nowMs)) || (p.falta && p.at >= nowMs - ATRAS_HORAS * 36e5 && p.at <= nowMs + ADELANTE_MIN * 6e4));
+  const hoy = fechaBA(nowMs);
+  const now = { date: hoy, time: horaBA(nowMs) };
+  // El reintento (reintento.mjs) puede tomar una pieza que "salió en todas" para Instagram, TikTok y Facebook pero a la
+  // que le falta YouTube o Threads: sin su video, publish.mjs la marcaba "falta el video" (2026-12-27-8, 28/12 08:00).
+  const porReintentar = (/** @type {any} */ p) => redesPendientes(p.post, p.pub, now, nowMs, undefined, REDES_REINTENTO).length > 0;
+  const piezas = piezasDeCola(root).filter((p) => p.stem.startsWith(hoy) || ((p.falta || porReintentar(p)) && p.at >= nowMs - ATRAS_HORAS * 36e5 && p.at <= nowMs + ADELANTE_MIN * 6e4));
   return [...patronesDe(piezas), '/public/redes/v/reserva-*.mp4'];
 }
 

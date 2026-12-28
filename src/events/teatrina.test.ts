@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { validateEvent } from './importer';
-import { extraerObras, extraerSalas, fechaProxima, importTeatrina, textoDePagina } from './teatrina';
+import { reusarFunciones, funcionesDeObra, conFunciones, extraerObras, extraerSalas, fechaProxima, importTeatrina, textoDePagina } from './teatrina';
 
 // Páginas armadas como las sirve teatrina.com (Next.js, 12/12/2026): la lista viaja en self.__next_f.push([1,"…"])
 // y Next.js parte filas largas en líneas aparte ("$L31") que llegan más abajo en la página.
@@ -128,5 +128,29 @@ describe('Teatrina: obras', () => {
     expect(extraerObras(html)).toEqual([{ obra: 'obra-html', titulo: 'Obra HTML', sala: 'itaca', salaNombre: 'Ítaca', fecha: 'dom, 13 dic' }]);
     const salas = `<h2>Almagro</h2><ul><li><a href="/salas/itaca">Ítaca</a><span> · Humahuaca 4027</span></li></ul>`;
     expect(extraerSalas(salas).get('itaca')).toEqual({ nombre: 'Ítaca', direccion: 'Humahuaca 4027', barrio: 'Almagro' });
+  });
+});
+
+describe('Teatrina: la ficha trae las funciones de a 10', () => {
+  const funcion = (inicio: string) => ({ '@type': 'TheaterEvent', startDate: `${inicio}:00-03:00`, location: { url: 'https://teatrina.com/salas/microteatro' } });
+  const inicios = [
+    ...['06', '07'].flatMap((d) => ['20:50', '21:20', '21:50', '22:20'].map((h) => `2027-01-${d}T${h}`)),
+    '2027-01-08T20:50',
+    '2027-01-08T21:20',
+  ];
+  const ficha = (total: number) =>
+    `<script type="application/ld+json">${JSON.stringify(inicios.map(funcion))}</script><dd>Hasta el 22/1/27 · ${total}<!-- --> funciones</dd>`;
+  const base = { id: 'teatrina-x', title: 'Dos pa dos', description: '', category: 'Teatro', venue: 'Microteatro', address: 'Serrano 1139', barrio: 'Palermo', lat: null, lng: null, free: null, start: '2027-01-06', end: '2027-01-06', schedule: 'x', sourceUrl: 'https://teatrina.com/obras/dos-pa-dos', sourceName: 'Teatrina', sourceLicense: 'x', fetchedAt: '2026-12-28' };
+
+  it('no termina en la última leída ni muestra un día a medias', () => {
+    const e = conFunciones(base, funcionesDeObra(ficha(44), 'microteatro', '2026-12-28'));
+    expect(e).toMatchObject({ start: '2027-01-06', end: '2027-01-22', days: ['2027-01-06', '2027-01-07'] });
+    expect(e.schedule).toContain('Hay funciones hasta el 22/01.');
+    const otroDia = reusarFunciones({ ...base, start: '2027-01-07' }, e, { [base.sourceUrl]: { leida: '2027-01-06', resultado: 'ok' } }, '2027-01-07');
+    expect(otroDia).toMatchObject({ start: '2027-01-07', end: '2027-01-22', days: ['2027-01-07'] });
+  });
+
+  it('con la lista completa termina en la última función', () => {
+    expect(conFunciones(base, funcionesDeObra(ficha(10), 'microteatro', '2026-12-28'))).toMatchObject({ end: '2027-01-08', days: ['2027-01-06', '2027-01-07', '2027-01-08'] });
   });
 });

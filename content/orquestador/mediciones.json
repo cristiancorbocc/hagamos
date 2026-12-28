@@ -3,13 +3,13 @@
   "mediciones": [
     {
       "id": "citas-ias-lunes",
-      "fecha": "2026-12-28",
+      "fecha": "2027-01-04",
       "que": "Citas de IAs del lunes (se salteó el 14/12)",
       "como": "content/seo/citas-ias.md",
       "hecha": false,
       "resultado": null,
       "cadaDias": 7,
-      "ultimoResultado": "21/12: ChatGPT 0/17, AI Overviews 0/4; Perplexity, Copilot y Gemini sin medir (piden cuenta o no responden). 1 sesión desde IAs en 7 días (content/seo/citas-ias.md)"
+      "ultimoResultado": "28/12: GA4 312 sesiones desde IAs en 7 días (antes 1; este-finde 56, hoy 42, fin de año 28, Navidad 26); búsqueda web 0/5 con chehagamos.com; respuestas de las IAs sin leer. Decisión: las páginas de fecha siguen primeras, sin cambio de títulos; seguir las sesiones de GA4 (content/seo/citas-ias.md)"
     },
     {
       "id": "clics-fichas-titulos",
@@ -64,8 +64,8 @@
       "fecha": "2026-12-28",
       "que": "Evento `filtro` y embudo de GA4",
       "como": "Google Analytics 4 (Eventos y Exploración de embudo)",
-      "hecha": false,
-      "resultado": null
+      "hecha": true,
+      "resultado": "28/12: el evento filtro SÍ llega a GA4 (28 días: 253 eventos, 104 usuarios; explore 157/86). Para referencia, mismos 28 días: select_content 197 usuarios, ticket_click 82, directions_click 21; son conteos sueltos, no un embudo: latest.json no trae la secuencia ni el detalle por página de filtro, y la Exploración de embudo de GA4 no se miró"
     },
     {
       "id": "menu-nav",

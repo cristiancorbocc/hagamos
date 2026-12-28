@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fichasEntradasBa, importBibliotecaNacional, importEntradasBa, importHoyMilonga, importKonex, paginasBn, paginasKonex, sinBajas, textoDeDias } from './agendasPropias';
+import { fichasEntradasBa, horarioDeNotaBn, importBibliotecaNacional, importEntradasBa, importHoyMilonga, importKonex, paginasBn, paginasKonex, sinBajas, textoDeDias } from './agendasPropias';
 import { BOLETERIAS, eventosDeFicha, fechaConPalabras } from './boleterias';
 import { validateEvent } from './importer';
 
@@ -81,8 +81,25 @@ describe('Biblioteca Nacional', () => {
     const html = panel('a', 'BN | Exposiciones', '7/12/24 - 31/03/27 <br>14:00 - 19:00 hs.') + panel('b', 'BN | Talleres', '16/04/26 - 4/12/27') + panel('c', 'MLL | Música', '4/12/26 19:00 hs.');
     const { events, report } = importBibliotecaNacional([html, html], HOY);
     expect(events).toHaveLength(1);
-    expect(events[0]).toMatchObject({ start: '2024-12-07', end: '2027-03-31', category: 'Exposición', schedule: 'Hasta el 31/03/2027, de 14:00 a 19:00 h. Días de apertura en Biblioteca Nacional.' });
+    expect(events[0]).toMatchObject({ start: '2024-12-07', end: '2027-03-31', category: 'Exposición', schedule: 'Hasta el 31/03/2027. Días y horarios en Biblioteca Nacional.' });
     expect(report.totalInSource).toBe(3);
+  });
+
+  // El texto de la ficha manda: el encabezado dice 09:00 - 21:00 y los fines de semana es de 12 a 19 (28/12/2026).
+  const nota = '<p>Se puede visitar del 21 de agosto al 31 de marzo de 2027 de lunes a viernes de 9 a 21 hs. y sábados y domingos de 12 a 19 hs. en las salas.</p>';
+  const lista = panel('v', 'BN | Exposiciones', '21/08/26 - 31/03/27 <br>09:00 - 21:00 hs.');
+  const url = 'https://www.bn.gov.ar/agenda-cultural/v';
+
+  it('una muestra lleva los días y horas del texto', () => {
+    expect(importBibliotecaNacional([lista], HOY, new Map([[url, nota]])).events[0]!.schedule).toBe(
+      'Hasta el 31/03/2027, de lunes a viernes de 9 a 21 h y sábados y domingos de 12 a 19 h. Días de apertura en Biblioteca Nacional.',
+    );
+    expect(horarioDeNotaBn('<p>se puede visitar de martes a domingos de 14 a 19 hs. en el Centro</p>')).toBe('de martes a domingos de 14 a 19 h');
+  });
+
+  it('sin la ficha, o sin días en el texto, no publica horario', () => {
+    expect(importBibliotecaNacional([lista], HOY).events[0]!.schedule).toBe('Hasta el 31/03/2027. Días y horarios en Biblioteca Nacional.');
+    expect(horarioDeNotaBn('<p>Abre de 9 a 21 hs.</p>')).toBeNull();
   });
 
   it('pide tres meses', () => expect(paginasBn(HOY)[1]).toBe('https://www.bn.gov.ar/agenda-cultural?mes=01%2F2027'));

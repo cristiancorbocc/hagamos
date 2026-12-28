@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BOLETERIAS, eventosDeFicha, linksDeSitemap } from './boleterias.ts';
-import { fechaIcs, importCartelera, importIcs, importTribe, importVenti, SALAS_ABIERTAS, urlTribe, type SalaAbierta } from './salas.ts';
+import { fechaIcs, conHoraDeFicha, horasDeFicha, importCartelera, importIcs, importTribe, importVenti, SALAS_ABIERTAS, urlTribe, type SalaAbierta } from './salas.ts';
 import { ENABLED_SOURCES } from './sources.ts';
 
 const HOY = '2026-12-17';
@@ -187,5 +187,23 @@ describe('Registro de fuentes', () => {
     expect(ids).toEqual(expect.arrayContaining(['venti', 'salas-abiertas']));
     expect(ids).not.toContain('alpogo');
     expect(ids).not.toContain('eventbrite');
+  });
+});
+
+describe('Bebop Club: la hora está en el texto de la ficha', () => {
+  const tarjeta = (dia: string, mes: string, hora: string) =>
+    `<div class="font-bold">Dom<!-- --> <!-- -->${dia}</div><div class="text-xs">${mes}</div></div><div><div>HORARIOS</div><div><span>${hora} hs<br/><span class="text-xs">Show</span></span></div></div>`;
+  const bebop = SALAS_ABIERTAS.find((s) => s.id === 'bebop-club')!;
+  const cartelera = `<script type="application/ld+json">${JSON.stringify({ '@type': 'MusicEvent', name: 'Elis & Tom', url: 'https://ticketera.bebopclub.com.ar/evento/505afab5', startDate: '2027-02-07', location: { name: 'Bebop Club' } })}</script>`;
+  const sinHora = importCartelera(cartelera, bebop, HOY).events[0]!;
+
+  it('toma la hora de la tarjeta de ese día, no la de otro', () => {
+    expect(sinHora.schedule).toContain('Hora a confirmar');
+    expect(horasDeFicha(tarjeta('07', 'Febrero', '19:00') + tarjeta('17', 'Febrero', '22:00'), '2027-02-07')).toEqual(['19:00']);
+    expect(conHoraDeFicha(sinHora, tarjeta('07', 'Febrero', '19:00'), 'Bebop Club').schedule).toBe('dom 07/02, 19:00 h. Entradas en Bebop Club.');
+  });
+
+  it('si la ficha no la muestra, queda a confirmar', () => {
+    expect(conHoraDeFicha(sinHora, tarjeta('08', 'Febrero', '19:00'), 'Bebop Club')).toBe(sinHora);
   });
 });

@@ -442,7 +442,7 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'sofa-bar': [-34.58661, -58.44528],
   'le-club-bacan': [-34.59153, -58.37903],
   'casa-cavia': [-34.57746, -58.40714],
-  'milion': [-34.60285, -58.38796],
+  'milion': [-34.59656, -58.3884],
   'trade-sky-bar': [-34.60328, -58.37054],
   'secuaz': [-34.60005, -58.50779],
   'el-limon': [-34.59477, -58.43501],
