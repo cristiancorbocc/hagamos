@@ -97,6 +97,33 @@ export function lineasDePlanes(post) {
     .map((/** @type {any} */ l) => `• ${limpio(l.replace(/^(\p{Extended_Pictographic}|️|[•·-])+\s*/u, ''))}`);
 }
 
+/**
+ * Copy del post con video (dueño, 28/12/2026: «En el copy no quiero citas de ningún tipo… subas todo vídeo. Ya no más texto»):
+ * el texto de Facebook de la pieza, sin música, fotos, fuentes ni «según…», y el link corto en su renglón.
+ * @param {Post} post @param {string} link @returns {string | null}
+ */
+export function copyDeVideo(post, link) {
+  const fb = post.piezaDelDueno && post.facebook?.text;
+  if (!fb) return null;
+  const parrafos = sanitize(fb).split('\n').filter((l) => !/^(M[uú]sica|Fotos?|Mapa|Fuentes?|Cr[eé]ditos?)\b/i.test(l.trim()));
+  const limpioDeCitas = parrafos
+    .join('\n')
+    .replace(/,? según (la Ciudad|Turismo( de)? (la Ciudad|Buenos Aires)|su sitio|la fuente)( oficial)?/gi, '')
+    .replace(/confirm(alo|á) en la fuente(?: antes de ir)?/gi, (m) => (m[0] === 'C' ? 'Confirmá antes de ir' : 'confirmá antes de ir'))
+    .replace(/\s*https:\/\/www\.chehagamos\.com\/\S*/g, ' ')
+    .replace(/ (?:[^.?!\n]*):\s*$/g, '');
+  const texto = `${sanitize(limpioDeCitas)}\n\n${link}`;
+  return texto.length <= MAX_CHARS ? texto : null;
+}
+
+/** Lo que piden las licencias (música CC BY) va en una respuesta al propio post, nunca en el copy. @param {Post} post */
+export function creditosDeVideo(post) {
+  const textos = [post.facebook?.text, post.instagram?.caption, post.tiktok?.caption, post.youtube?.description].filter(Boolean).join('\n');
+  const musica = textos.match(/^Música: .*CC BY.*$/m)?.[0]?.trim();
+  if (!musica) return null;
+  return `${conPunto(musica)}${/fotos ilustrativas/i.test(textos) ? ' Fotos ilustrativas.' : ''}`;
+}
+
 /** ¿El link va en la tarjeta? Sí en los posts de texto; un video no lleva tarjeta (link_attachment es solo de texto). */
 const conTarjeta = () => thMode() !== 'video';
 
@@ -122,6 +149,8 @@ export function threadsText(post, { tarjeta = conTarjeta() } = {}) {
     const conCabecera = cabecera && !conLink.includes(cabecera.split('\n')[0]) ? `${cabecera}\n\n${conLink}` : conLink;
     return conCabecera.length <= MAX_CHARS ? conCabecera : conLink;
   }
+  const deVideo = link && copyDeVideo(original, link);
+  if (deVideo) return deVideo;
   const cover = (post.slides ?? []).find((/** @type {any} */ s) => s.kind === 'cover');
   const closing = (post.slides ?? []).find((/** @type {any} */ s) => s.kind === 'closing');
   const gancho = limpio(post.threads?.gancho ?? cover?.title ?? post.pillar ?? '');

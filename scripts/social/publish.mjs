@@ -36,7 +36,7 @@ import { qualityProblems } from './calidad.mjs';
 import { estaPodada } from './podar-medios.mjs';
 import { REDES_BASE, anotarReintento, cerrada, igPausado, planDelReintento, sinPausadas } from './reintento.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
-import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
+import { anotarHistorial, creditosDeVideo, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
 import * as X from './x.mjs';
 import { SEGUIDORES_MINIMOS, TRIAL_PARAMS, esPrueba, idsDePrueba, rechazoDePrueba, seguidoresInstagram } from './reels-prueba.mjs';
 import { motivoMeta } from './meta-errores.mjs';
@@ -1483,6 +1483,8 @@ export async function main() {
       const nowMs = Date.now();
       const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: leerHistorial(), mode: thModoDe(post), hayVideo: existsSync(videoFile), videoUrl });
       if (DRY) log(`[prueba] ${mostrarPrueba(prep, now)}`);
+      // Dueño, 28/12/2026: «subas todo vídeo. Ya no más texto». Sin el video no sale texto: queda en rojo y se reintenta.
+      else if (thModoDe(post) === 'video' && prep.payload.media_type !== 'VIDEO') failures.push(`Threads (${stem}): falta el video del turno; no sale como texto`);
       else if (!prep.sale) {
         anotar('threads', { omitido: prep.motivos.join(' · ').slice(0, 400), at: new Date().toISOString() });
         report.push(`Threads: ${stem} no sale (${prep.motivos[0]})`);
@@ -1492,6 +1494,8 @@ export async function main() {
           anotar('threads', await publicarThreads(prep));
           anotarHistorial({ clave: prep.clave, stem, id: published.threads.id, at: published.threads.at });
           report.push(`Threads publicado: ${published.threads.permalink ?? published.threads.id}`);
+          const creditos = prep.payload.media_type === 'VIDEO' ? creditosDeVideo(post) : null;
+          if (creditos) await thResponder(published.threads.id, creditos).catch((/** @type {any} */ e) => report.push(`Aviso: Threads salió sin la respuesta con el crédito de la música (${metaReason(e)})`));
         } catch (e) {
           failures.push(`Threads: ${metaReason(e)}`);
         }

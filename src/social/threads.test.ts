@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  copyDeVideo,
+  creditosDeVideo,
   MAX_CHARS,
   baEpoch,
   chequeoHorario,
@@ -348,5 +350,20 @@ describe('Threads: contenedor perdido (RED-02, turno 12:30 del 17/12/2026)', () 
     await expect(publicarThreads(prep, { env: { THREADS_ACCESS_TOKEN: 't' }, sleep: async () => {} })).rejects.toThrow(/Media Not Found/);
     vi.unstubAllGlobals();
     expect(contenedores).toBe(3);
+  });
+});
+
+describe('Threads todo video (dueño, 28/12/2026)', () => {
+  const pieza = {
+    piezaDelDueno: { aprobada: '2026-12-28' },
+    link: 'https://www.chehagamos.com/lugares/parque-de-los-ninos',
+    facebook: { text: '¿Lunes? El parque tiene bicisendas, según la Ciudad. Confirmalo en la fuente. ¿Con quién vas? https://www.chehagamos.com/lugares/parque-de-los-ninos\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.' },
+  };
+  it('el copy va sin citas de música, fotos ni fuentes, con el link en su renglón', () => {
+    expect(copyDeVideo(pieza, 'https://www.chehagamos.com/th/x')).toBe('¿Lunes? El parque tiene bicisendas. Confirmá antes de ir. ¿Con quién vas?\n\nhttps://www.chehagamos.com/th/x');
+  });
+  it('el crédito que exige la licencia de la música va en una respuesta, solo si es CC BY', () => {
+    expect(creditosDeVideo(pieza)).toBe('Música: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0. Fotos ilustrativas.');
+    expect(creditosDeVideo({ facebook: { text: 'Hola' } })).toBeNull();
   });
 });

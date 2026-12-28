@@ -251,7 +251,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          THREADS_MODE: ${{ vars.THREADS_MODE }}
+          THREADS_MODE: video # dueño, 28/12/2026: «subas todo vídeo. Ya no más texto»
           IG_PRUEBA: ${{ vars.IG_PRUEBA }}
           SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
           # publish.mjs sube a main el registro de cada red apenas responde (registro.mjs): solo importa archivos propios.

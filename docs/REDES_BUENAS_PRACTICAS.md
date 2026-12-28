@@ -166,6 +166,7 @@ ninguno muestra `?utm_…`, y la medición en GA4 sigue (es obligatoria).
   de `facebook.com` sin campaña contra 65 con UTM (25/11 al 09/12).
 - **Threads, post de texto:** el texto no lleva URL y cierra con "El plan completo, en el link de abajo.". El link va en
   la tarjeta (`link_attachment`), con la UTM. Threads la muestra con foto, título y dominio, nunca la URL entera.
+- **Threads es todo video desde el 28/12/2026** (dueño: «Ya no más texto»), con copy sin citas de música, fotos ni fuentes.
 - **Threads, post de video** (`THREADS_MODE=video`): el video no lleva tarjeta, así que el texto termina con
   `https://www.chehagamos.com/th/<ruta>`.
 - **YouTube** (desde el 09/12 a la noche): la descripción del Short muestra `https://www.chehagamos.com/yt/<ruta>` una
