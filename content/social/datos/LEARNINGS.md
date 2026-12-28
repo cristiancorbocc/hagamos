@@ -34,7 +34,7 @@
 ## Las 5 de mayor impacto
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
 |---|---|---|---|---|---|---|---|
-| 2026-12-26 | render: placas | Parque Rivadavia sin sufrir | 51 | 7 | 6 | 3 | 1925 |
+| 2026-12-26 | render: placas | Parque Rivadavia sin sufrir | 51 | 7 | 6 | 3 | 1923 |
 | 2026-12-24-4 | render: placas | Torre Monumental sin sufrir | 42 | 10 | 3 | 0 | 1662 |
 | 2026-12-16-6 | render: placas | La Noche de las Librerías sin sufrir | 20 | 0 | 5 | 0 | 153 |
 | 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 20 | 0 | 0 | 10 | 1333 |
@@ -90,7 +90,7 @@
   - Rinde: moldes barrio-que-no (1.37, n=6) · ciudad-numeros (1.23, n=15) · a-o-b (1.08, n=11); temas Experiencia distinta (1.7, n=2) · Barrios (1.49, n=4) · Historia y datos (1.27, n=21); turnos tarde (1.09, n=52); gancho brecha de curiosidad (~258).
   - Cambiar: moldes marca (0.59, n=5) · se-termina (0.74, n=6) · gratis-y-bueno (0.78, n=8); temas Marca (0.65, n=3) · Presentación (0.71, n=3) · San Telmo (0.72, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=154
-  - Rinde: moldes barrio-que-no (1.97, n=6) · sin-sufrir (1.41, n=13) · ciudad-numeros (1.37, n=16); temas Comer (2, n=2) · Salir (1.63, n=2) · Barrios (1.6, n=5); turnos tarde (1.05, n=51); gancho brecha de curiosidad (~145).
+  - Rinde: moldes barrio-que-no (1.97, n=6) · sin-sufrir (1.41, n=13) · ciudad-numeros (1.38, n=16); temas Comer (2, n=2) · Salir (1.63, n=2) · Barrios (1.6, n=5); turnos tarde (1.05, n=51); gancho brecha de curiosidad (~145).
   - Cambiar: moldes marca (0.42, n=8) · se-termina (0.43, n=7) · gratis-y-bueno (0.54, n=9); temas Agenda (0.4, n=7) · Marca (0.42, n=7) · Palermo (0.64, n=6); molde × tema a evitar marca × Marca (0.42, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 

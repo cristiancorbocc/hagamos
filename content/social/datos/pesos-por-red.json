@@ -1007,9 +1007,9 @@
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.18,
+     "peso": 0.181,
      "n": 16,
-     "indice": 1.37,
+     "indice": 1.38,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
@@ -1243,7 +1243,7 @@
     },
     "Paseos": {
      "n": 16,
-     "seguidores": 2664,
+     "seguidores": 2662,
      "indice": 1.5
     },
     "Barrios": {
@@ -1253,19 +1253,19 @@
     },
     "Agenda": {
      "n": 7,
-     "seguidores": 105,
+     "seguidores": 103,
      "indice": 0.4
     }
    },
    "turnos": {
     "noche": {
      "n": 70,
-     "seguidores": 7063,
+     "seguidores": 7062,
      "indice": 0.97
     },
     "tarde": {
      "n": 51,
-     "seguidores": 5599,
+     "seguidores": 5596,
      "indice": 1.05
     },
     "mañana": {
@@ -1547,7 +1547,7 @@
     },
     "sin-sufrir × Paseos": {
      "n": 11,
-     "seguidores": 1562,
+     "seguidores": 1560,
      "indice": 1.28
     },
     "barrio-que-no × Barrios": {
@@ -1562,7 +1562,7 @@
     },
     "se-termina × Agenda": {
      "n": 6,
-     "seguidores": 93,
+     "seguidores": 91,
      "indice": 0.43
     },
     "a-o-b × Cultura": {
