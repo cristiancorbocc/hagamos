@@ -32,5 +32,10 @@
     "corte": "youtube",
     "portada": true,
     "lista": "Finde en CABA"
+  },
+  "threads": {
+    "omitido": "tarde: llegó más de 60 min después de su hora (20:30); lo retoma el reintento",
+    "recuperable": true,
+    "at": "2026-12-28T00:51:56.552Z"
   }
 }
