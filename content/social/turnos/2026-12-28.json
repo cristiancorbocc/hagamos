@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-28",
-  "actualizado": "12:42",
+  "actualizado": "12:55",
   "piezas": {
     "2026-12-28": {
       "instagram": {
@@ -23,7 +23,7 @@
       "threads": {
         "estado": "fallo",
         "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
-        "hora": "12:42"
+        "hora": "12:55"
       }
     },
     "2026-12-28-3": {
@@ -159,21 +159,20 @@
         "hora": "12:53"
       },
       "tiktok": {
-        "estado": "fallo",
-        "motivo": "Las placas no están publicadas en el sitio todavía",
-        "hora": "12:42"
+        "estado": "bandeja",
+        "hora": "12:57"
       },
       "threads": {
         "estado": "fallo",
         "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
-        "hora": "12:42"
+        "hora": "12:55"
       }
     },
     "2026-12-28-5": {
       "threads": {
         "estado": "fallo",
         "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
-        "hora": "12:42"
+        "hora": "12:55"
       },
       "instagram": {
         "estado": "pendiente",

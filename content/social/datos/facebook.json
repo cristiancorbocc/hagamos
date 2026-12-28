@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-28T15:53:17.897Z",
+  "fetchedAt": "2026-12-28T15:57:22.680Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114731035566504",
+      "createdAt": "2026-12-28T15:53:55+0000",
+      "url": "https://www.facebook.com/reel/1229285566106655/",
+      "text": "¿Qué tiene que ver medio pañuelo con los colores de La Boca?\n\nLos inmigrantes que llegaron al puerto pintaron sus casas de chapa con la pintura que sobraba en l",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114722785566504",
       "createdAt": "2026-12-28T15:30:56+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-25T15:30:37+0000",
       "url": "https://www.facebook.com/reel/2236799063937540/",
       "text": "Doce columnas.\n\nLa Catedral Metropolitana, en Plaza de Mayo, simboliza con ellas a los doce apóstoles; es Monumento Histórico Nacional desde 1942. ¿Las contaste",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113747923566504",
-      "createdAt": "2026-12-25T11:00:35+0000",
-      "url": "https://www.facebook.com/reel/1157713956889737/",
-      "text": "¿London City o Café Roma? Uno sobre Avenida de Mayo (café desde 1954), el otro en La Boca (abierto desde 1905).\nLos dos son Bares Notables de la Ciudad. Contano",
       "reactions": 0,
       "comments": 0,
       "shares": 0
