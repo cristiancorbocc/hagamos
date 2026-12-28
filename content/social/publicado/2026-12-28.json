@@ -8,7 +8,8 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-28T15:30:04.327Z",
-    "estado": "PUBLISH_COMPLETE"
+    "estado": "PUBLICADO_A_MANO",
+    "nota": "28/12/2026: el dueño avisó que lo subió a mano; en la cuenta hay uno solo, de las 13:06 (id 7724386932817546503). La API de TikTok daba este envío como PUBLISH_COMPLETE. No reenviar."
   },
   "facebook": {
     "id": "1683601626790907",
