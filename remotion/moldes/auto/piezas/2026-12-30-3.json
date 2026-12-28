@@ -34,7 +34,7 @@
    "sábado",
    "domingo"
   ],
-  "tres": "Ninguno",
+  "tres": "tres",
   "gratis": "gratis",
   "guarda": "Guardalo"
  },
@@ -267,7 +267,7 @@
   },
   {
    "k": "tres",
-   "texto": "Ninguno cobra entrada, son gratis."
+   "texto": "Los tres son gratis."
   },
   {
    "k": "guarda",
@@ -296,7 +296,7 @@
     },
     {
      "k": "tres",
-     "texto": "Ninguno cobra entrada, son gratis."
+     "texto": "Los tres son gratis."
     },
     {
      "k": "guarda",
@@ -325,7 +325,7 @@
     },
     {
      "k": "tres",
-     "texto": "Ninguno cobra entrada, son gratis."
+     "texto": "Los tres son gratis."
     },
     {
      "k": "guarda",
