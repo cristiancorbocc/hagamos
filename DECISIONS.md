@@ -4,7 +4,8 @@
 
 - Dueño: «quiero seguir haciendo la auditoría sobre esas 91 cuentas para ver e inspirarme en nuevos planes […] no vamos a subir absolutamente
   nada vía API». Y después: «sí quiero la API para bajar información y que vos hagas un reporte interno […] Lo único que no quiero es subir
-  contenido». Los números de sus reels se leen una vez por día y entran al análisis de los lunes. Reemplaza lo del 24/12 en un solo punto: la cuenta nueva sí se conecta, pero solo para leer.
+  contenido». Los números de sus reels se leen una vez por semana, los lunes, y entran al análisis («no hace falta todos los días. Tampoco me gusta
+  llamar la atención de Meta»); las 91 cuentas, 13 por noche: cada una, una vez por semana. Reemplaza lo del 24/12 en un solo punto: la cuenta nueva sí se conecta, pero solo para leer.
 - Riesgo avisado: según soporte de Meta, @chehagamos cayó por usar la API siendo nueva. Por eso lee una cuenta cada 2 segundos y, con tres
   rechazos seguidos, corta. El parte avisa si no leyó.
 

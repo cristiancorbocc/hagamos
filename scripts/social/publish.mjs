@@ -34,7 +34,7 @@ import { SPECS, ganchoAparte, recortarHashtags } from './buenas-practicas.mjs';
 import { FEED_DESDE, SERIES, anotarSecuencia, hiloDe, serieDe } from './feed-armonia.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { estaPodada } from './podar-medios.mjs';
-import { RUTA as RUTA_MANUAL, leerManual, lecturaDeApi, sumarLectura, tocaLeerApi } from './instagram-manual.mjs';
+import { RUTA as RUTA_MANUAL, idConocido, idDeLaPagina, leerManual, lecturaDeApi, sumarLectura, tocaLeerApi } from './instagram-manual.mjs';
 import { REDES_BASE, anotarReintento, cerrada, frenoEscrituraIg, igPausado, planDelReintento, sinPausadas } from './reintento.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
 import { anotarHistorial, creditosDeVideo, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
@@ -306,9 +306,9 @@ async function igStories(urls, isVideo) {
 }
 
 /** Datos para que el agente aprenda: cuenta, últimas publicaciones con métricas y comentarios (sin nombres de usuario). */
-async function igSync({ propios = true } = {}) {
-  const account = await ig(`/${env.IG_USER_ID}?fields=followers_count,follows_count,media_count`);
-  const { data: media = [] } = await ig(`/${env.IG_USER_ID}/media?fields=id,caption,media_type,timestamp,permalink,like_count,comments_count&limit=20`);
+async function igSync({ propios = true, cuantas = 20, cuenta = env.IG_USER_ID } = {}) {
+  const account = await ig(`/${cuenta}?fields=followers_count,follows_count,media_count`);
+  const { data: media = [] } = await ig(`/${cuenta}/media?fields=id,caption,media_type,timestamp,permalink,like_count,comments_count&limit=${cuantas}`);
   for (const m of media) {
     try {
       // Sonda real del 18/12/2026 (content/social/meta-sonda.json): en reels Meta NO da follows, profile_visits ni
@@ -363,15 +363,17 @@ async function igSync({ propios = true } = {}) {
 async function igLeerManual() {
   const manual = leerManual() ?? { cuenta: '@chehagamos.ba', desde: '2026-12-25' };
   const at = new Date().toISOString();
+  let idCuenta = idConocido(env, manual);
   try {
+    idCuenta ??= idDeLaPagina(await ig(`/${env.FB_PAGE_ID}?fields=instagram_business_account{id,username}`));
     const dir = 'content/social/cola';
     const cola = readdirSync(dir).filter((f) => /^\d{4}-\d\d-\d\d.*\.json$/.test(f)).map((f) => ({ stem: f.slice(0, -5), post: readJson(`${dir}/${f}`, {}) }));
-    const { sinPieza, ...lectura } = lecturaDeApi(await igSync({ propios: false }), cola, at);
-    writeJson(RUTA_MANUAL, { ...sumarLectura(manual, lectura), apiAt: at, apiError: null, sinPieza });
+    const { sinPieza, ...lectura } = lecturaDeApi(await igSync({ propios: false, cuantas: 50, cuenta: idCuenta }), cola, at);
+    writeJson(RUTA_MANUAL, { ...sumarLectura(manual, lectura), idCuenta, apiAt: at, apiError: null, sinPieza });
     return `Instagram: ${lectura.piezas.length} reels leídos, ${sinPieza.length} sin pieza (solo lectura; se sube a mano)`;
   } catch (e) {
     const apiError = String(e.message).slice(0, 160);
-    writeJson(RUTA_MANUAL, { ...manual, apiAt: at, apiError });
+    writeJson(RUTA_MANUAL, { ...manual, idCuenta, apiAt: at, apiError });
     return `Aviso: Instagram no dejó leer las métricas (${apiError})`;
   }
 }
@@ -1212,7 +1214,7 @@ export async function main() {
     }
     if (!DRY) writeJson(repliesPath, replies);
     report.push(`Instagram: ${sent} respuestas enviadas`);
-  } else if (igPausado() && !DRY && env.IG_TOKEN && tocaLeerApi(leerManual(), env.IG_USER_ID, fechaBA(new Date()), fechaBA)) {
+  } else if (igPausado() && !DRY && env.IG_TOKEN && tocaLeerApi(leerManual(), fechaBA(new Date()), fechaBA)) {
     report.push(await igLeerManual());
   } else report.push(igPausado() ? 'Instagram: en pausa (content/social/PAUSA-instagram); las demás redes siguen' : 'Instagram: sin credenciales (no se publica)');
 

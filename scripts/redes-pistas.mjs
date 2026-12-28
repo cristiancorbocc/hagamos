@@ -21,6 +21,7 @@ import { fechaBA } from '../src/lib/fechaBA.ts';
 import { ENDPOINT, archivosEnv, loadKey } from './firecrawl-scrape.mjs';
 import { gastoHoy, leerLibro, registrarGasto } from './lib/firecrawl-gasto.mjs';
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
+import { idConocido, leerManual } from './social/instagram-manual.mjs';
 import { actualizarInteres } from '../src/events/interes.ts';
 
 export const CUENTAS = 'content/curaduria/cuentas-pistas.json';
@@ -169,7 +170,10 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
   let permisoFirecrawl;
   const tope = Number(conf.topeMensualFirecrawl ?? 80);
   const dias = Number(conf.dias ?? 10);
-  const metaListo = String(env.IG_TOKEN ?? '').startsWith('EAA') && /^\d+$/.test(String(env.IG_USER_ID ?? ''));
+  // El número lo trae el secreto o lo encontró el robot de redes; con el de la cuenta cerrada no se pregunta nada (28/12/2026).
+  const idCuenta = idConocido(env, leerManual());
+  const metaListo = String(env.IG_TOKEN ?? '').startsWith('EAA') && idCuenta !== null;
+  if (!metaListo) estado.meta = { ultimo: hoy, resultado: 'falta IG_TOKEN o el número de la cuenta nueva' };
   const key = loadKey(env, archivosEnv());
   const mes = mesDe(hoy);
   const lecturas = [];
@@ -185,7 +189,7 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
     else if (metaListo) {
       if (fetchImpl === fetch && lecturas.length) await new Promise((r) => setTimeout(r, PAUSA_META_MS));
       try {
-        posts = await leerMeta(c.handle, env, fetchImpl);
+        posts = await leerMeta(c.handle, { ...env, IG_USER_ID: idCuenta }, fetchImpl);
         via = 'Meta';
         leidasMeta += 1;
         fallosSeguidos = 0;

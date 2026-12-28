@@ -1,5 +1,5 @@
 // Instagram a mano (dueño, 25/12/2026: «Usemos sólo esos datos para hacer el análisis e ir aprendiendo»). La cuenta nueva
-// @chehagamos.ba se sube a mano. Desde el 28/12/2026 los números los baja la API una vez por día, solo lectura (`lecturaDeApi`; dueño:
+// @chehagamos.ba se sube a mano. Desde el 28/12/2026 los números los baja la API una vez por semana, los lunes, solo lectura (`lecturaDeApi`; dueño:
 // «sí quiero la API para bajar información […] lo único que no quiero es subir»); las capturas del dueño quedan de respaldo. Las dos cuentas nunca se mezclan (otra audiencia, otro promedio): con MIN_PIEZAS
 // medidas decide SOLO la nueva; hasta ahí sigue de punto de partida lo aprendido con la anterior. Sin esa espera, el
 // mejor molde («Gratis y bueno», 1,58) bajaba a 0,69 sin un solo dato en contra (medido el 25/12/2026).
@@ -129,9 +129,30 @@ export function lecturaDeApi({ account, media = [] }, cola, at) {
   return { at, seguidores: account?.followers_count, piezas, sinPieza };
 }
 
-/** ¿Toca leer? Una vez por día y nunca con el número de la cuenta anterior.
- * @param {any} manual @param {string | undefined} idCuenta @param {string} hoy @param {(d: Date) => string} fecha */
-export const tocaLeerApi = (manual, idCuenta, hoy, fecha) => Boolean(idCuenta) && idCuenta !== CUENTA_ANTERIOR && !(manual?.apiAt && fecha(new Date(manual.apiAt)) === hoy);
+export const USUARIO = 'chehagamos.ba';
+
+/** El número de la cuenta nueva si ya se conoce: el secreto IG_USER_ID o el que el robot encontró; nunca el de la anterior.
+ * @param {any} env @param {any} [manual] @returns {string | null} */
+export const idConocido = (env, manual) => [env?.IG_USER_ID, manual?.idCuenta].find((x) => /^\d+$/.test(String(x ?? '')) && String(x) !== CUENTA_ANTERIOR) ?? null;
+
+/** El número de la cuenta según la página de Facebook a la que está vinculada (puro): así el dueño no lo tiene que buscar (28/12/2026).
+ * @param {any} pagina respuesta de /{página}?fields=instagram_business_account{id,username} */
+export function idDeLaPagina(pagina) {
+  const c = pagina?.instagram_business_account;
+  if (c?.username === USUARIO && /^\d+$/.test(String(c.id))) return String(c.id);
+  throw new Error(c ? `la página de Facebook tiene vinculada @${c.username ?? 'otra cuenta'}, no @${USUARIO}` : `la página de Facebook no tiene vinculada @${USUARIO}, o al token le falta permiso para verla`);
+}
+
+/** ¿Toca leer? Una vez por semana, el lunes antes del análisis (dueño, 28/12/2026: «no hace falta todos los días. Tampoco me gusta llamar
+ * la atención de Meta»). Si ese lunes no se pudo, el día siguiente.
+ * @param {any} manual @param {string} hoy @param {(d: Date) => string} fecha */
+export function tocaLeerApi(manual, hoy, fecha) {
+  if (!manual?.apiAt) return true;
+  const ultima = fecha(new Date(manual.apiAt));
+  const dia = new Date(`${hoy}T12:00:00Z`);
+  const lunes = new Date(dia.getTime() - ((dia.getUTCDay() + 6) % 7) * 864e5).toISOString().slice(0, 10);
+  return ultima < lunes || Boolean(manual.apiError && ultima !== hoy);
+}
 
 if (process.argv[1]?.endsWith('instagram-manual.mjs')) {
   const l = JSON.parse(readFileSync(process.argv[2], 'utf8'));

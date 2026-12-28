@@ -7,8 +7,8 @@ abre otra cuenta y **el primer y el segundo mes se sube a mano**; después se ev
 
 ## Reglas
 - **Por la API solo se lee; nunca se sube** (dueño, 28/12/2026: «no vamos a subir absolutamente nada vía API […] lo vamos a seguir subiendo de
-  manera manual»). La cuenta se conecta (`IG_TOKEN`, `IG_USER_ID`) para dos lecturas: las 91 cuentas de planes (`scripts/redes-pistas.mjs`, cada noche)
-  y los números de los reels propios (`publish.mjs`, una vez por día; dueño: «sí quiero la API para bajar información»). `content/social/PAUSA-instagram` queda puesto hasta que el dueño lo diga: con ese archivo, `frenoEscrituraIg` corta
+  manera manual»). La cuenta se conecta (`IG_TOKEN`; el número lo encuentra el robot por la página de Facebook) para dos lecturas, las menos posibles: las 91 cuentas de planes (`scripts/redes-pistas.mjs`, 13 por
+  noche: cada una, una vez por semana) y los números de los reels propios (`publish.mjs`, los lunes antes del análisis; dueño: «sí quiero la API para bajar información»). `content/social/PAUSA-instagram` queda puesto hasta que el dueño lo diga: con ese archivo, `frenoEscrituraIg` corta
   publicar, responder y borrar. Ninguna herramienta de terceros.
 - **Misma frecuencia que las otras redes desde el 25/12/2026** (dueño, 24/12). Dos tareas de la PC le mandan al dueño, en cada turno,
   «el video, la imagen de portada, el texto y nada más» (`che-hagamos-reel-instagram-en-punto` y `-y-media`; bajan con

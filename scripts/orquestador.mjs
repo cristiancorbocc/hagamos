@@ -123,10 +123,10 @@ if (meta?.ultimo) {
 }
 
 const igApi = leerJson('content/social/datos/instagram-manual.json');
-const igVieja = !igApi?.apiAt || now - Date.parse(igApi.apiAt) > 30 * 36e5;
+const igVieja = !igApi?.apiAt || now - Date.parse(igApi.apiAt) > 8 * 864e5;
 relojes.push({
   id: 'instagram-metricas', nombre: 'Métricas de @chehagamos.ba', estado: igApi?.apiError ? ROJO : igVieja ? AMARILLO : VERDE, atrasoMin: null,
-  nota: igApi?.apiError ?? (igVieja ? 'sin lectura por la API en más de 30 h (¿están IG_TOKEN e IG_USER_ID de la cuenta nueva?)' : `${Object.keys(igApi.piezas ?? {}).length} piezas; ${igApi.sinPieza?.length ?? 0} reels sin reconocer`),
+  nota: igApi?.apiError ?? (igVieja ? 'sin lectura por la API en más de 8 días (¿están IG_TOKEN e IG_USER_ID de la cuenta nueva?)' : `${Object.keys(igApi.piezas ?? {}).length} piezas; ${igApi.sinPieza?.length ?? 0} reels sin reconocer`),
 });
 
 // 1c) Agenda desde la PC del dueño (tarea de Windows, sin cron de Actions): por su último commit.

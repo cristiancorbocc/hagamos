@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { MIN_PIEZAS, buscarInstagram, cuentaManual, lecturaDeApi, mediaManual, tocaLeerApi, problemasDeLectura, separarCuentaAnterior, sumarLectura } from '../../scripts/social/instagram-manual.mjs';
+import { MIN_PIEZAS, buscarInstagram, cuentaManual, idConocido, idDeLaPagina, lecturaDeApi, mediaManual, tocaLeerApi, problemasDeLectura, separarCuentaAnterior, sumarLectura } from '../../scripts/social/instagram-manual.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { publicaciones } from '../../scripts/social/historial.mjs';
 import { fechaBA } from '../lib/fechaBA';
@@ -64,12 +64,22 @@ describe('Instagram a mano', () => {
     expect(problemasDeLectura(l)).toEqual([]);
     expect(mediaManual(sumarLectura({}, l))).toHaveLength(1);
   });
-  it('lee una vez por día y nunca la cuenta que Meta cerró', () => {
+  it('lee una vez por semana, los lunes', () => {
     const at = { apiAt: '2026-12-28T11:00:00Z' };
-    expect(tocaLeerApi(null, '99', '2026-12-28', fechaBA)).toBe(true);
-    expect(tocaLeerApi(at, '99', '2026-12-28', fechaBA)).toBe(false);
-    expect(tocaLeerApi(at, '99', '2026-12-29', fechaBA)).toBe(true);
-    expect(tocaLeerApi(null, '17841440453287173', '2026-12-28', fechaBA)).toBe(false);
+    expect(tocaLeerApi(null, '2026-12-28', fechaBA)).toBe(true);
+    expect(tocaLeerApi(at, '2026-12-28', fechaBA)).toBe(false);
+    expect(tocaLeerApi(at, '2027-01-03', fechaBA)).toBe(false); // domingo de la misma semana
+    expect(tocaLeerApi(at, '2027-01-04', fechaBA)).toBe(true); // lunes siguiente
+    expect(tocaLeerApi({ ...at, apiError: 'x' }, '2026-12-29', fechaBA)).toBe(true); // el lunes falló: reintenta al otro día
+  });
+  it('encuentra solo el número de la cuenta nueva y nunca usa el de la que Meta cerró', () => {
+    const vieja = { IG_USER_ID: '17841440453287173' };
+    expect(idConocido(vieja, null)).toBeNull();
+    expect(idConocido(vieja, { idCuenta: '55' })).toBe('55');
+    expect(idConocido({ IG_USER_ID: '77' }, { idCuenta: '55' })).toBe('77');
+    expect(idDeLaPagina({ instagram_business_account: { id: '55', username: 'chehagamos.ba' } })).toBe('55');
+    expect(() => idDeLaPagina({ instagram_business_account: { id: '9', username: 'chehagamos' } })).toThrow(/vinculada @chehagamos,/);
+    expect(() => idDeLaPagina({ id: '1' })).toThrow(/no tiene vinculada/);
   });
   it('frena una lectura mal cargada', () => {
     expect(problemasDeLectura(lectura('2026-12-27T20:00:00-03:00', [pieza('a')]))).toEqual([]);
