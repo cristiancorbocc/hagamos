@@ -1,0 +1,24 @@
+{
+  "guion": "e49063fb9d706a0f",
+  "version": "barrio-vertical",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2494433,
+  "seconds": 75.9,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-28",
+    "musica": "Pixabay Music, sin Content ID"
+  },
+  "at": "2026-12-28T14:44:34.400Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "f7be84a299266b2dfabaf372d0fcd96313ff89b2383e4b9f1be087f158663e10"
+}
