@@ -1444,7 +1444,7 @@
     "plan-segun-el-cielo": {
      "peso": 0.023,
      "n": 1,
-     "indice": 0.96,
+     "indice": 0.95,
      "estado": "explorar (pocos datos)"
     },
     "arma-tu-salida": {
@@ -1454,27 +1454,27 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.173,
+     "peso": 0.171,
      "n": 11,
-     "indice": 1.32,
+     "indice": 1.31,
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.259,
+     "peso": 0.265,
      "n": 5,
-     "indice": 2.08,
+     "indice": 2.14,
      "estado": "explotar"
     },
     "sin-sufrir": {
-     "peso": 0.18,
+     "peso": 0.178,
      "n": 13,
-     "indice": 1.38,
+     "indice": 1.37,
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.181,
+     "peso": 0.179,
      "n": 15,
-     "indice": 1.39,
+     "indice": 1.38,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
@@ -1499,12 +1499,12 @@
     "Barrio en 1 minuto": {
      "n": 1,
      "seguidores": 126,
-     "indice": 1.05
+     "indice": 1.04
     },
     "El finde": {
      "n": 1,
      "seguidores": 130,
-     "indice": 1.06
+     "indice": 1.05
     },
     "Lugar con historia": {
      "n": 1,
@@ -1523,7 +1523,7 @@
     },
     "Gratis": {
      "n": 14,
-     "seguidores": 1640,
+     "seguidores": 1646,
      "indice": 1.08
     },
     "¿Adiviná dónde es?": {
@@ -1534,12 +1534,12 @@
     "Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 1.98
+     "indice": 1.97
     },
     "Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.12
+     "indice": 3.11
     },
     "Hoy": {
      "n": 1,
@@ -1549,7 +1549,7 @@
     "Salir": {
      "n": 2,
      "seguidores": 537,
-     "indice": 1.61
+     "indice": 1.6
     },
     "Cultura": {
      "n": 3,
@@ -1674,7 +1674,7 @@
     "Caballito": {
      "n": 2,
      "seguidores": 72,
-     "indice": 0.74
+     "indice": 0.73
     },
     "Barracas": {
      "n": 1,
@@ -1684,7 +1684,7 @@
     "Villa Devoto": {
      "n": 1,
      "seguidores": 62,
-     "indice": 0.9
+     "indice": 0.89
     },
     "Historia": {
      "n": 1,
@@ -1703,39 +1703,39 @@
     },
     "Historia y datos": {
      "n": 22,
-     "seguidores": 2248,
-     "indice": 0.97
+     "seguidores": 2251,
+     "indice": 0.96
     },
     "Paseos": {
      "n": 16,
-     "seguidores": 2660,
+     "seguidores": 2662,
      "indice": 1.47
     },
     "Barrios": {
      "n": 4,
-     "seguidores": 939,
-     "indice": 1.69
+     "seguidores": 1009,
+     "indice": 1.78
     },
     "Agenda": {
      "n": 6,
-     "seguidores": 94,
+     "seguidores": 96,
      "indice": 0.43
     }
    },
    "turnos": {
     "noche": {
      "n": 69,
-     "seguidores": 6990,
-     "indice": 0.95
+     "seguidores": 7049,
+     "indice": 0.96
     },
     "tarde": {
      "n": 49,
-     "seguidores": 5550,
+     "seguidores": 5570,
      "indice": 1.06
     },
     "mañana": {
      "n": 32,
-     "seguidores": 3422,
+     "seguidores": 3426,
      "indice": 1
     }
    },
@@ -1748,12 +1748,12 @@
     "sin-molde × Barrio en 1 minuto": {
      "n": 1,
      "seguidores": 126,
-     "indice": 1.05
+     "indice": 1.04
     },
     "sin-molde × El finde": {
      "n": 1,
      "seguidores": 130,
-     "indice": 1.06
+     "indice": 1.05
     },
     "sin-molde × Lugar con historia": {
      "n": 1,
@@ -1772,8 +1772,8 @@
     },
     "sin-molde × Gratis": {
      "n": 4,
-     "seguidores": 1309,
-     "indice": 2.19
+     "seguidores": 1312,
+     "indice": 2.18
     },
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
@@ -1783,12 +1783,12 @@
     "sin-molde × Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 1.98
+     "indice": 1.97
     },
     "sin-molde × Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.12
+     "indice": 3.11
     },
     "sin-molde × Hoy": {
      "n": 1,
@@ -1798,7 +1798,7 @@
     "sin-molde × Salir": {
      "n": 2,
      "seguidores": 537,
-     "indice": 1.61
+     "indice": 1.6
     },
     "sin-molde × Cultura": {
      "n": 1,
@@ -1933,7 +1933,7 @@
     "sin-molde × Villa Devoto": {
      "n": 1,
      "seguidores": 62,
-     "indice": 0.9
+     "indice": 0.89
     },
     "ciudad-numeros × Plan para hoy": {
      "n": 1,
@@ -1987,7 +1987,7 @@
     },
     "gratis-y-bueno × Gratis": {
      "n": 9,
-     "seguidores": 309,
+     "seguidores": 312,
      "indice": 0.49
     },
     "mito-o-verdad × Historia y datos": {
@@ -1997,7 +1997,7 @@
     },
     "de-que-barrio × Historia y datos": {
      "n": 3,
-     "seguidores": 77,
+     "seguidores": 79,
      "indice": 0.62
     },
     "sin-sufrir × Gratis": {
@@ -2007,27 +2007,27 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 14,
-     "seguidores": 1969,
+     "seguidores": 1970,
      "indice": 1.26
     },
     "sin-sufrir × Paseos": {
      "n": 11,
-     "seguidores": 1558,
+     "seguidores": 1560,
      "indice": 1.26
     },
     "barrio-que-no × Barrios": {
      "n": 3,
-     "seguidores": 826,
-     "indice": 1.79
+     "seguidores": 880,
+     "indice": 1.87
     },
     "a-o-b × Paseos": {
      "n": 5,
      "seguidores": 1102,
-     "indice": 1.67
+     "indice": 1.66
     },
     "se-termina × Agenda": {
      "n": 5,
-     "seguidores": 82,
+     "seguidores": 84,
      "indice": 0.47
     },
     "a-o-b × Cultura": {
@@ -2047,8 +2047,8 @@
     },
     "sin-molde × Barrios": {
      "n": 1,
-     "seguidores": 113,
-     "indice": 1.02
+     "seguidores": 129,
+     "indice": 1.05
     }
    }
   },
