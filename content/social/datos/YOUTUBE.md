@@ -2,46 +2,46 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 12 Shorts; promedio de la cuenta **30 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 13 Shorts; promedio de la cuenta **40 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (34 vistas, n=4); menos **26 a 40 s** (21, n=6).
-- Cómo arranca el título: más **otro** (42 vistas, n=6); menos **número + categoría ("3 mercados…")** (8, n=4).
+- Duración: más **más de 40 s** (57 vistas, n=5); menos **26 a 40 s** (22, n=6).
+- Cómo arranca el título: más **pregunta** (73 vistas, n=3); menos **número + categoría ("3 mercados…")** (8, n=4).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 88 | 5 | placas | sin dato | San Telmo: la historia del barrio y 5 planes para hacer |
+| 146 | 6 | placas | más de 40 s | ¿Esto es Europa? No, es Almagro: la Basílica de María Auxiliadora #Shorts |
+| 96 | 5 | placas | sin dato | San Telmo: la historia del barrio y 5 planes para hacer |
 | 56 | 1 | placas | más de 40 s | Costanera Norte en Navidad: la única avenida que da al río #Shorts |
 | 56 | 1 | placas | más de 40 s | ¿De qué barrio es el Luna Park? 3 lugares que casi todos erran #Shorts |
 | 43 | 2 | placas | 26 a 40 s | Puerto Madero, La Boca y Mataderos: 3 planes gratis #Shorts |
-| 32 | 1 | placas | 26 a 40 s | La Catedral Metropolitana de Buenos Aires en números: 12 columnas #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 12 | 30 | 1 |
+| placas | 13 | 40 | 1.4 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin dato | 2 (poco) | 49 | 3 |
-| más de 40 s | 4 | 34 | 0.5 |
-| 26 a 40 s | 6 | 21 | 0.7 |
+| más de 40 s | 5 | 57 | 1.6 |
+| sin dato | 2 (poco) | 53 | 3 |
+| 26 a 40 s | 6 | 22 | 0.7 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| otro | 6 | 42 | 1.5 |
-| pregunta | 2 (poco) | 37 | 0.5 |
+| pregunta | 3 | 73 | 2.3 |
+| otro | 6 | 45 | 1.5 |
 | número + categoría ("3 mercados…") | 4 | 8 | 0.5 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 12 | 30 | 1 |
+| sin momento | 13 | 40 | 1.4 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 12 | 30 | 1 |
+| sin voz | 13 | 40 | 1.4 |
