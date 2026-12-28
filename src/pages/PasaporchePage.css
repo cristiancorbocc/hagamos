@@ -191,3 +191,43 @@
     animation: none;
   }
 }
+.pas-botones .pas-google,
+.pas-botones .pas-google:hover {
+  gap: var(--s2);
+  background: #fff;
+  color: #1f1f1f;
+  border-color: #747775;
+}
+.pas .pas-google svg {
+  margin: 0;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.pas-alta > label:first-child {
+  font-weight: 700;
+}
+.pas-alta input:not([type='checkbox']) {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: var(--s1);
+  padding: 0 var(--s3);
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.pas-casilla {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  min-height: 3rem;
+}
+.pas-casilla input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}

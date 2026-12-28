@@ -226,10 +226,17 @@ function Privacy() {
           «Ahora no».
         </li>
         <li>
-          <strong>Pasaporche (Beta)</strong>: cuando tocás «Hacer check-in», tu navegador nos da tu ubicación solo para
+          <strong>Pasaporche (Beta), sin cuenta</strong>: cuando tocás «Hacer check-in», tu navegador nos da tu ubicación solo para
           medir la distancia al lugar, sin salir de tu celular. En tu navegador quedan tus sellos con su fecha y, de cada
           check-in, el lugar más cercano, la distancia y la hora; nunca el punto exacto. Las fotos se cuentan, pero no se
           guardan ni se mandan.
+        </li>
+        <li>
+          <strong>Cuentas del Pasaporche (prueba cerrada)</strong>: si entrás con Google, guardamos el código que identifica tu
+          cuenta, tu usuario y tus sellos, con día, hora, distancia al lugar y cantidad de fotos. Google también nos muestra tu
+          mail, pero no lo guardamos. Para dar el sello, tu ubicación va a nuestro servidor, se mide y se descarta. Los datos
+          quedan en la Unión Europea, en Cloudflare. Una cookie propia te mantiene adentro hasta 90 días. Podés borrar la
+          cuenta y los sellos desde «Mi cuenta»; las copias de respaldo se borran solas en hasta 30 días.
         </li>
         <li>
           <strong>Si nos mandás fotos</strong> (ver <Link to="/fotosbuenosaires">Mandanos tus fotos</Link>): guardamos tu

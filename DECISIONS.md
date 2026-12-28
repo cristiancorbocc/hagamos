@@ -23,6 +23,9 @@
   fecha; el día 91 se abren Museo Sívori, Hipódromo, Plaza Italia, Pasaje Santa Rosa y C3 (Centro Cultural de la Ciencia) (propuesta de Claude). Los 10 no se pierden.
 - **Beta** (dueño, 27/12 a la noche: «Lanzalo en Beta para que pueda probarlo»): tarjeta con link en /juegos, sin comunicación y todavía noindex. Los atajos de
   prueba solo se ven con `?prueba=1`.
+- **Entrada con Google y base en Cloudflare** (dueño, 27/12: «Avanzá con la entrada con Google y Cloudflare»): programa `infra/pasaporche`, sin mail ni
+  punto exacto guardados. Hasta que la abogada apruebe los términos, solo se ve con `?prueba=1` y hay un tope de 10 cuentas.
+  Cloudflare no ofrece Argentina: se elige la Unión Europea, que la norma argentina reconoce con protección adecuada (el dueño preguntó por qué, 27/12).
 - **Pensado para crecer:** reglas (`motor.ts`), lugares y guardado separados de las pantallas (`src/juegos/pasaporche/`), para usarlas en el servidor o en otra versión.
 - **Dónde viven los datos: Cloudflare** (dueño, 27/12, con los costos a la vista: a gran escala sale menos que Hostinger). Programa y base propios,
   separados de la guía, en la Unión Europea y con una base por barrio desde el primer día. Hostinger queda solo para el dominio.

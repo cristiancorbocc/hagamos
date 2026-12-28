@@ -50,3 +50,6 @@ scripts/visual/__pycache__/
 
 # Moldes automáticos: la carpeta pública se arma en cada corrida (remotion/moldes/herramientas/auto-pieza.mjs)
 remotion/moldes/public/
+
+# Config de subida del Worker del Pasaporche (la escribe preparar.mjs)
+infra/pasaporche/wrangler.subida.toml

@@ -2,6 +2,18 @@ import './PasaporchePage.css';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { hoyBA } from '../juegos/desafio';
+import {
+  ENTRAR,
+  APAGADA,
+  borrarCuenta,
+  conectar,
+  crearCuenta,
+  fotoEnCuenta,
+  leerSesion,
+  salirDeCuenta,
+  sellarEnCuenta,
+  suscribirSesion,
+} from '../juegos/pasaporche/cuenta';
 import { FiltroTinta, LicenciaPalermo, Mira, Pagina, SelloSuelto } from '../juegos/pasaporche/dibujos';
 import { guardar, leer, suscribir } from '../juegos/pasaporche/guardado';
 import { LUGARES, lugar as buscar, type Lugar } from '../juegos/pasaporche/lugares';
@@ -26,7 +38,9 @@ type Pantalla =
   | { tipo: 'pasaporte' }
   | { tipo: 'buscando' }
   | { tipo: 'error'; texto: string }
-  | { tipo: 'resultado'; r: Resultado; precision: number }
+  | { tipo: 'entrar' }
+  | { tipo: 'cuenta' }
+  | { tipo: 'resultado'; r: Resultado; lectura: Lectura }
   | { tipo: 'lugar'; id: string }
   | { tipo: 'sello'; id: string; nuevo: boolean };
 
@@ -76,9 +90,29 @@ const sinCambios = () => () => {};
 /** Los atajos de prueba (sellar sin ir, adelantar días) solo se ven con ?prueba en la dirección. */
 const conAtajos = () => new URLSearchParams(window.location.search).has('prueba');
 
-/** /juegos/pasaporche: Beta sin cuentas (noindex, se entra desde /juegos). Todo queda en este celular. */
+/** Google volvió sin entrada: la persona canceló o el pedido venció. */
+const volvioSinEntrar = () => new URLSearchParams(window.location.search).get('entrada') === 'no';
+/** La entrada con Google se abre a todos cuando la abogada apruebe los términos. Hasta entonces, solo con ?prueba. */
+const ENTRADA_PUBLICA = false;
+
+const LogoGoogle = () => (
+  <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+    <path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 0 1 9.77 24c0-1.6.27-3.14.76-4.59l-7.98-6.19A23.99 23.99 0 0 0 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+  </svg>
+);
+
+/** /juegos/pasaporche: Beta (noindex, se entra desde /juegos). Sin cuenta, todo queda en este celular; con cuenta, en Cloudflare. */
 export function PasaporchePage() {
-  const estado = useSyncExternalStore(suscribir, leer, () => ESTADO_VACIO);
+  const local = useSyncExternalStore(suscribir, leer, () => ESTADO_VACIO);
+  const sesion = useSyncExternalStore(suscribirSesion, leerSesion, () => APAGADA);
+  const cuenta = sesion.tipo === 'adentro' ? sesion.cuenta : null;
+  const estado = cuenta ? { ...local, sellos: cuenta.sellos, adelanto: 0 } : local;
+  const sinEntrar = useSyncExternalStore(sinCambios, volvioSinEntrar, () => false);
+  const [ocupado, setOcupado] = useState(false);
+  const sinCuenta = useRef(false);
   const atajos = useSyncExternalStore(sinCambios, conAtajos, () => false);
   const [p, setP] = useState<Pantalla>({ tipo: 'pasaporte' });
   const [aviso, setAviso] = useState('');
@@ -97,6 +131,9 @@ export function PasaporchePage() {
     titulo.current?.scrollIntoView({ block: 'start' });
   }, [p]);
   useEffect(() => () => cancelar.current(), []);
+  useEffect(() => {
+    if (ENTRADA_PUBLICA || conAtajos()) void conectar();
+  }, []);
 
   const ir = (x: Pantalla) => {
     cancelar.current();
@@ -104,29 +141,45 @@ export function PasaporchePage() {
     setP(x);
   };
   const ver = (id: string) => ir(estado.sellos[id] ? { tipo: 'sello', id, nuevo: false } : { tipo: 'lugar', id });
-  const poner = (l: Lugar) => {
-    guardar(sellar(leer(), l.id, hoy));
+  /** Un pedido al servidor por vez; si falla, lo dice en la misma pantalla. */
+  const guardando = async (accion: () => Promise<void>) => {
+    if (ocupado) return;
+    setOcupado(true);
+    setAviso('Guardando…');
+    try {
+      await accion();
+      setAviso('');
+    } catch (e) {
+      setAviso(e instanceof Error ? e.message : 'No se pudo guardar. Probá de nuevo.');
+    } finally {
+      setOcupado(false);
+    }
+  };
+  const poner = async (l: Lugar, lectura?: Lectura) => {
+    if (cuenta && lectura) await sellarEnCuenta(l.id, lectura);
+    else guardar(sellar(leer(), l.id, hoy));
     ir({ tipo: 'sello', id: l.id, nuevo: true });
   };
   const checkIn = async () => {
+    if ((sesion.tipo === 'afuera' || sesion.tipo === 'alta') && !sinCuenta.current) return ir({ tipo: 'entrar' });
     ir({ tipo: 'buscando' });
     const lectura = leerUbicacion();
     cancelar.current = lectura.cancelar;
     try {
       const l = await lectura.promesa;
-      const activos = armarVista(leer(), hoy).activos;
+      const { activos } = v;
       const r = ubicar(l, activos);
       // Para la prueba se anota siempre el lugar más cercano, aunque la señal sea mala.
       const cerca = ubicar({ ...l, precision: 0 }, activos);
       const primero = cerca.tipo === 'aca' ? cerca.opciones[0]! : cerca.tipo === 'lejos' ? cerca : null;
       if (primero) guardar(anotar(leer(), { lugar: primero.lugar.nombre, metros: primero.metros, precision: Math.round(l.precision), hora: ahora(), valio: r.tipo === 'aca' }));
-      setP({ tipo: 'resultado', r, precision: Math.round(l.precision) });
+      setP({ tipo: 'resultado', r, lectura: l });
     } catch (e) {
       setP({ tipo: 'error', texto: e instanceof Error ? e.message : 'No pudimos ver dónde estás.' });
     }
   };
   const compartir = async (l: Lugar) => {
-    const s = leer().sellos[l.id];
+    const s = estado.sellos[l.id];
     if (!s) return;
     setAviso('Preparando la imagen…');
     try {
@@ -225,14 +278,103 @@ export function PasaporchePage() {
           <p>{r.opciones.length > 1 ? 'Hay más de un lugar a menos de 50 metros. Elegí el tuyo.' : r.opciones[0]!.metros ? `Estás a ${textoDistancia(r.opciones[0]!.metros)}. Vale hasta ${RADIO_METROS}.` : 'Estás adentro.'}</p>
           <div className="pas-botones">
             {r.opciones.map(({ lugar: l }) => (
-              <button key={l.id} type="button" className="btn btn--primary" onClick={() => (estado.sellos[l.id] ? ver(l.id) : poner(l))}>
+              <button key={l.id} type="button" className="btn btn--primary" disabled={ocupado} onClick={() => (estado.sellos[l.id] ? ver(l.id) : void guardando(() => poner(l, p.lectura)))}>
                 {estado.sellos[l.id] ? `Ver el sello: ${l.nombre}` : `Sellar ${l.nombre}`}
               </button>
             ))}
             {volver}
           </div>
+          <p role="status">{aviso}</p>
         </>
       );
+  } else if (p.tipo === 'entrar' && sesion.tipo === 'alta') {
+    cuerpo = (
+      <>
+        {h1('Elegí tu usuario')}
+        <form
+          className="pas-alta"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const usuario = String(new FormData(e.currentTarget).get('usuario') ?? '');
+            void guardando(async () => {
+              await crearCuenta(usuario);
+              ir({ tipo: 'pasaporte' });
+            });
+          }}
+        >
+          <label htmlFor="pas-usuario">Usuario</label>
+          <input id="pas-usuario" name="usuario" required minLength={3} maxLength={20} autoComplete="off" autoCapitalize="none" spellCheck={false} aria-describedby="pas-usuario-ayuda" />
+          <p id="pas-usuario-ayuda" className="pas-chico">De 3 a 20 letras sin tilde o números. No uses tu nombre completo.</p>
+          <p>
+            Guardamos el código de tu cuenta de Google, tu usuario y tus sellos, con día, hora y distancia al lugar. No guardamos tu mail, tu nombre ni el punto
+            donde estás. Los datos quedan en la Unión Europea, en Cloudflare. Podés borrar todo desde «Mi cuenta».
+          </p>
+          <label className="pas-casilla">
+            <input type="checkbox" name="acepto" required />
+            <span>Tengo 18 años o más y acepto participar de esta prueba, con esos datos.</span>
+          </label>
+          <div className="pas-botones">
+            <button type="submit" className="btn btn--primary" disabled={ocupado}>
+              Crear mi cuenta
+            </button>
+            {volver}
+          </div>
+          <p role="status">{aviso}</p>
+        </form>
+      </>
+    );
+  } else if (p.tipo === 'entrar' && sesion.tipo === 'afuera') {
+    cuerpo = (
+      <>
+        {h1('Guardá tu pasaporte')}
+        <p>Con tu cuenta de Google, los sellos quedan guardados aunque cambies de celular. Los que juntaste sin cuenta no pasan: se arranca de cero.</p>
+        <div className="pas-botones">
+          <a className="btn btn--secondary pas-google" href={ENTRAR}>
+            <LogoGoogle />
+            Continuar con Google
+          </a>
+          <button
+            type="button"
+            className="btn btn--secondary"
+            onClick={() => {
+              sinCuenta.current = true;
+              ir({ tipo: 'pasaporte' });
+            }}
+          >
+            Seguir sin cuenta
+          </button>
+        </div>
+      </>
+    );
+  } else if (p.tipo === 'cuenta' && cuenta) {
+    const cerrar = (accion: () => Promise<void>) =>
+      void guardando(async () => {
+        await accion();
+        ir({ tipo: 'pasaporte' });
+      });
+    cuerpo = (
+      <>
+        {h1(cuenta.usuario)}
+        <p>
+          Tenés {v.hechos} {v.hechos === 1 ? 'sello' : 'sellos'}. Quedan guardados en tu cuenta.
+        </p>
+        <div className="pas-botones">
+          {volver}
+          <button type="button" className="btn btn--secondary" disabled={ocupado} onClick={() => cerrar(salirDeCuenta)}>
+            Salir
+          </button>
+          <button
+            type="button"
+            className="btn btn--secondary"
+            disabled={ocupado}
+            onClick={() => window.confirm('¿Borrar tu cuenta y todos tus sellos? No se puede deshacer.') && cerrar(borrarCuenta)}
+          >
+            Borrar mi cuenta y mis sellos
+          </button>
+        </div>
+        <p role="status">{aviso}</p>
+      </>
+    );
   } else if (p.tipo === 'lugar') {
     const l = buscar(p.id)!;
     cuerpo = (
@@ -249,9 +391,9 @@ export function PasaporchePage() {
           </a>
           {volver}
         </div>
-        {atajos ? (<details className="pas-prueba">
+        {atajos && !cuenta ? (<details className="pas-prueba">
           <summary>Solo para la prueba</summary>
-          <button type="button" className="btn btn--secondary" onClick={() => poner(l)}>
+          <button type="button" className="btn btn--secondary" onClick={() => void poner(l)}>
             Sellar sin ir
           </button>
         </details>) : null}
@@ -294,7 +436,9 @@ export function PasaporchePage() {
                 accept="image/*"
                 capture="environment"
                 onChange={(e) => {
-                  if (e.target.files?.length) guardar(sumarFoto(leer(), l.id));
+                  if (!e.target.files?.length) return;
+                  if (cuenta) void guardando(() => fotoEnCuenta(l.id));
+                  else guardar(sumarFoto(leer(), l.id));
                   e.target.value = '';
                 }}
               />
@@ -329,10 +473,24 @@ export function PasaporchePage() {
           <button type="button" className="btn btn--primary" onClick={() => void checkIn()}>
             Hacer check-in
           </button>
+          {cuenta ? (
+            <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'cuenta' })}>
+              Mi cuenta: {cuenta.usuario}
+            </button>
+          ) : sesion.tipo === 'afuera' ? (
+            <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'entrar' })}>
+              Entrar con Google
+            </button>
+          ) : sesion.tipo === 'alta' ? (
+            <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'entrar' })}>
+              Terminar de crear mi cuenta
+            </button>
+          ) : null}
         </div>
+        {sinEntrar && sesion.tipo === 'afuera' ? <p role="status">No se completó la entrada con Google. Probá de nuevo.</p> : null}
         {v.licencia ? (
           <>
-            <LicenciaPalermo licencia={v.licencia} />
+            <LicenciaPalermo licencia={v.licencia} titular={cuenta?.usuario} />
             {v.licencia.clase === 'A' && v.segunda === 'abierta' ? (
               <p>
                 <strong>Sumá los 5 nuevos y pasás a clase B, por 120 días.</strong>
@@ -370,6 +528,8 @@ export function PasaporchePage() {
             >
               Copiar resultados
             </button>
+            {cuenta ? null : (
+              <>
             <button type="button" className="btn btn--secondary" onClick={() => guardar(v.activos.reduce((e, l, i) => (i % 3 === 1 ? sellar(e, l.id, hoy) : sumarFoto(sumarFoto(sellar(e, l.id, hoy), l.id), l.id)), leer()))}>
               Completar los que faltan
             </button>
@@ -379,6 +539,8 @@ export function PasaporchePage() {
             <button type="button" className="btn btn--secondary" onClick={() => window.confirm('¿Borrar todos los sellos y las mediciones de este celular?') && guardar(ESTADO_VACIO)}>
               Empezar de nuevo
             </button>
+              </>
+            )}
           </div>
           <p role="status">{aviso}</p>
         </details>) : null}
@@ -392,7 +554,10 @@ export function PasaporchePage() {
       <div className="pas">
         <FiltroTinta />
         {cuerpo}
-        <p className="pas-chico">Beta. Tu ubicación se usa solo al hacer check-in. Tu pasaporte queda en este navegador: si borrás sus datos, se pierde.</p>
+        <p className="pas-chico">
+          Beta. Tu ubicación se usa solo al hacer check-in.{' '}
+          {cuenta ? 'Tu pasaporte queda en tu cuenta.' : 'Tu pasaporte queda en este navegador: si borrás sus datos, se pierde.'}
+        </p>
       </div>
     </>
   );

@@ -68,6 +68,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Cuentas del Pasaporche: siempre directo al servidor, nunca una copia guardada en el celular.
+  if (url.pathname.startsWith('/api/pasaporche/')) return;
   if (request.mode === 'navigate') return event.respondWith(networkFirstPage(request));
   if (url.pathname.startsWith('/assets/')) return event.respondWith(cacheFirst(request, ASSETS));
   event.respondWith(staleWhileRevalidate(request));

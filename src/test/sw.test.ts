@@ -99,6 +99,12 @@ describe('service worker (public/sw.js)', () => {
     expect(await h.request('/x', 'cors', 'https://wa.me')).toBe('NO INTERCEPTADO');
   });
 
+  it('las cuentas del Pasaporche van siempre directo al servidor y nunca quedan en el celular', async () => {
+    const h = harness({ value: true });
+    expect(await h.request('/api/pasaporche/yo')).toBe('NO INTERCEPTADO');
+    expect(await h.request('/api/pasaporche/entrar', 'navigate')).toBe('NO INTERCEPTADO');
+  });
+
   it('al activar una versión nueva borra las cachés viejas', async () => {
     const h = harness({ value: true });
     h.store.set('pages-v0', new Map());

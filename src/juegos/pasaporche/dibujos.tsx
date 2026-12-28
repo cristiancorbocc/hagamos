@@ -142,7 +142,7 @@ export function Pagina({ sellos, tanda, vista, alTocar }: { sellos: Record<strin
 const mrz = (s: string) => s.padEnd(40, '<').slice(0, 40);
 const SELVA = Array.from({ length: 22 }, (_, i) => onda(84 + i * 13, 9, 46)).join('');
 
-export function LicenciaPalermo({ licencia: l }: { licencia: Licencia }) {
+export function LicenciaPalermo({ licencia: l, titular = 'Carpincho' }: { licencia: Licencia; titular?: string }) {
   const [c0, c1, papel, trama] = l.dorada ? ['#fff0b8', '#e3a92e', '#fbe6ab', '#c98f1f'] : ['#f7f9fb', '#a9b4c0', '#e6ebf0', '#8b97a5'];
   const metal = l.dorada ? 'Dorada' : 'Plateada';
   const dato = (x: number, y: number, titulo: string, valor: string) => (
@@ -175,7 +175,7 @@ export function LicenciaPalermo({ licencia: l }: { licencia: Licencia }) {
           <rect x="24" y="96" width="194" height="14" fill="#8fd0c4" />
         </g>
         <rect x="24" y="96" width="194" height="232" rx="10" fill="none" stroke={TINTA} strokeWidth="4" />
-        {dato(240, 122, 'Titular', 'Carpincho')}
+        {dato(240, 122, 'Titular', titular)}
         {dato(240, 192, 'Sellos', `${l.sellos} de ${l.sellos}`)}
         {dato(400, 192, l.vigente ? 'Vence' : 'Venció', fechaCorta(l.vence))}
         {l.vigente ? dato(240, 262, 'Habilita a', 'Caminar sin rumbo') : null}
@@ -183,7 +183,7 @@ export function LicenciaPalermo({ licencia: l }: { licencia: Licencia }) {
         <text x="578" y="142" fontSize="46" fontWeight="900" textAnchor="middle">{l.clase}</text>
         <rect y="348" width="640" height="82" fill="#fff" />
         <g className="pas-mono" fontSize="24" fontWeight="500">
-          <text x="24" y="381" textLength="592">{mrz('LIC<PALERMO<<CARPINCHO')}</text>
+          <text x="24" y="381" textLength="592">{mrz(`LIC<PALERMO<<${titular.toUpperCase().replace(/[^A-Z0-9]/g, '<')}`)}</text>
           <text x="24" y="412" textLength="592">{mrz(`${l.clase}<<${l.sellos}<SELLOS<<${metal.toUpperCase()}<<${l.vence.replaceAll('-', '')}`)}</text>
         </g>
       </g>
