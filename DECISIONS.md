@@ -63,6 +63,8 @@
 - **Entrada con Google y base en Cloudflare** (dueño, 27/12: «Avanzá con la entrada con Google y Cloudflare»): programa `infra/pasaporche`, sin
   punto exacto guardado (desde el 28/12 sí se guarda el mail). Hasta que la abogada apruebe los términos, solo se ve con `?prueba=1` y hay un tope de 10 cuentas.
   Cloudflare no ofrece Argentina: se elige la Unión Europea, que la norma argentina reconoce con protección adecuada (el dueño preguntó por qué, 27/12).
+- **Gasto topeado** (dueño, 28/12: «vamos a topear el gasto a $5 dólares por mes por ahora»): Cloudflare no tiene un tope único para toda la
+  cuenta, así que los mails se frenan en el programa (90 por día, dentro de los 3.000 incluidos) y las fotos de 10 cuentas no llegan a 1 GB.
 - **Pensado para crecer:** reglas (`motor.ts`), lugares y guardado separados de las pantallas (`src/juegos/pasaporche/`), para usarlas en el servidor o en otra versión.
 - **Dónde viven los datos: Cloudflare** (dueño, 28/12: «Vamos a avanzar con Cloudflare»; el mismo día evaluó Hostinger y lo descartó por costo al crecer).
   Empieza gratis; US$5 por mes al sumar mail y contraseña. Pasar de gratis a pago no muda la base. Hostinger queda solo para el dominio.

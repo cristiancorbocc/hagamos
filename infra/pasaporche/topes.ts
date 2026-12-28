@@ -4,7 +4,8 @@ export const TOPE_CUENTAS = 10;
 export const TOPE_INTENTOS = 60;
 /** Mails con código: por dirección y por hora, y en total por día (para que un abuso no salga caro). */
 export const TOPE_MAILS = 3;
-export const TOPE_MAILS_DIA = 200;
+/** 90 por 31 días = 2.790: nunca pasa los 3.000 mails por mes incluidos en el plan de US$5 (dueño, 28/12/2026). */
+export const TOPE_MAILS_DIA = 90;
 /** Por día: a una misma dirección (5 códigos de 5 intentos: adivinar uno llevaría más de un siglo) y pedidos por una misma conexión. */
 export const TOPE_MAILS_DIRECCION = 5;
 export const TOPE_MAILS_CONEXION = 20;
