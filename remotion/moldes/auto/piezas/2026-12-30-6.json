@@ -13,15 +13,27 @@
   "zonaAbajo": 420,
   "cola": 1.3,
   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-astral (oficial, verificada por la curaduría el 14/12/2026 según nuestra ficha: Teatro Astral, joya arquitectónica de la avenida Corrientes, fundado en 1927 por la familia Méndez, fachada art decó de Alberto Bourdon y techo corredizo poco común; por su escenario pasaron Gardel, Tita Merello y Susana Giménez, y también el rock de los setenta; barrio San Nicolás)",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-regio (oficial, ficha del sitio en src/places/details.ts: Teatro Regio, sobre la avenida Córdoba, abrió el 24 de mayo de 1929; edificio de estilo barroco español con techo corredizo; mural «La Bienvenida», de Ariel Mlynarzewicz, de 2009, en la cúpula)",
     "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-avenida (oficial, verificada por la curaduría según nuestra ficha: Teatro Avenida, ícono de la Avenida de Mayo, inaugurado en 1908, sede histórica de compañías españolas de zarzuela y flamenco; allí se estrenó La casa de Bernarda Alba en 1945; sala en herradura que mejora la acústica; desde fines de los noventa se dedica sobre todo a la ópera; barrio Monserrat)"
   ],
   "fotos": {
     "c1": {
-      "file": "Buenos Aires - Avenida Corrientes - Teatro Astral.jpg"
+      "file": "Teatro Regio, año 2021.jpg"
+    },
+    "c2": {
+      "file": "Teatro Regio, interior 01.jpg"
+    },
+    "c3": {
+      "file": "Teatro Regio, interior 03.jpg"
     },
     "v1": {
       "file": "Teatro Avenida 1.JPG"
+    },
+    "v2": {
+      "file": "Teatro Avenida-Cúpula.jpg"
+    },
+    "v3": {
+      "file": "Teatro Avenida-Escenario.jpg"
     }
   },
   "segmentos": [
@@ -30,13 +42,13 @@
       "at": 0,
       "pad": 0.05,
       "gap": 0.3,
-      "texto": "¿Teatro Astral, en Corrientes, o Teatro Avenida, en la Avenida de Mayo? Sin tibios."
+      "texto": "¿Teatro Regio, en la avenida Córdoba, o Teatro Avenida, en la Avenida de Mayo? Sin tibios."
     },
     {
       "k": "a",
       "gap": 0.3,
       "minBeats": 8,
-      "texto": "A: el Teatro Astral, en Corrientes, abrió en mil novecientos veintisiete, con fachada art decó y un techo corredizo poco común."
+      "texto": "A: el Teatro Regio, en la avenida Córdoba, abrió en mil novecientos veintinueve, con estilo barroco español y un techo corredizo."
     },
     {
       "k": "b",
@@ -48,13 +60,13 @@
       "k": "duelo",
       "gap": 0.5,
       "minBeats": 6,
-      "texto": "En edad gana el Avenida: abrió en mil novecientos ocho; el Astral, en mil novecientos veintisiete."
+      "texto": "En edad gana el Avenida: abrió en mil novecientos ocho; el Regio, en mil novecientos veintinueve."
     },
     {
       "k": "porteno",
       "gap": 0.35,
       "minBeats": 6,
-      "texto": "¿Qué porteño sos? Si te gusta ir a lo grande y de noche, sos A. Si preferís lo clásico y bien escuchado, sos B."
+      "texto": "¿Qué porteño sos? Si te gusta descubrir una joya de barrio, sos A. Si preferís una noche de gala, sos B."
     },
     {
       "k": "fin",
@@ -75,7 +87,7 @@
     "gancho": {
       "a": [
         "¿TEATRO",
-        "ASTRAL"
+        "REGIO"
       ],
       "b": [
         "¿O TEATRO",
@@ -90,20 +102,20 @@
         "letra": "A",
         "nombre": [
           "EL TEATRO",
-          "ASTRAL"
+          "REGIO"
         ],
-        "tNombre": "@a:Astral",
+        "tNombre": "@a:Regio",
         "ilustrativa": false,
         "t": "@a",
         "fin": "@b",
         "chips": [
           {
-            "t": "ABRIÓ EN 1927",
-            "en": "@a:veintisiete"
+            "t": "ABRIÓ EN 1929",
+            "en": "@a:veintinueve"
           },
           {
-            "t": "FACHADA ART DECÓ",
-            "en": "@a:decó"
+            "t": "BARROCO ESPAÑOL",
+            "en": "@a:barroco"
           },
           {
             "t": "TECHO CORREDIZO",
@@ -121,37 +133,37 @@
             "b": {
               "x": 0.5,
               "y": 0.5,
-              "w": 0.62
+              "w": 0.656
             },
             "credito": "@credito:c1"
           },
           {
-            "src": "@foto:c1",
+            "src": "@foto:c2",
             "a": {
-              "x": 0.45,
-              "y": 0.68,
-              "w": 0.4
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.7
             },
             "b": {
-              "x": 0.45,
-              "y": 0.7,
-              "w": 0.32
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.574
             },
-            "credito": "@credito:c1"
+            "credito": "@credito:c2"
           },
           {
-            "src": "@foto:c1",
+            "src": "@foto:c3",
             "a": {
-              "x": 0.55,
-              "y": 0.4,
-              "w": 0.5
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.9
             },
             "b": {
-              "x": 0.55,
-              "y": 0.38,
-              "w": 0.42
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.738
             },
-            "credito": "@credito:c1"
+            "credito": "@credito:c3"
           }
         ]
       },
@@ -190,37 +202,37 @@
             "b": {
               "x": 0.5,
               "y": 0.5,
-              "w": 0.6
+              "w": 0.615
             },
             "credito": "@credito:v1"
           },
           {
-            "src": "@foto:v1",
+            "src": "@foto:v2",
             "a": {
-              "x": 0.65,
-              "y": 0.32,
-              "w": 0.35
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.9
             },
             "b": {
-              "x": 0.66,
-              "y": 0.34,
-              "w": 0.28
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.738
             },
-            "credito": "@credito:v1"
+            "credito": "@credito:v2"
           },
           {
-            "src": "@foto:v1",
+            "src": "@foto:v3",
             "a": {
-              "x": 0.25,
-              "y": 0.55,
-              "w": 0.4
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.9
             },
             "b": {
-              "x": 0.25,
-              "y": 0.55,
-              "w": 0.32
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.738
             },
-            "credito": "@credito:v1"
+            "credito": "@credito:v3"
           }
         ]
       }
@@ -229,15 +241,15 @@
       "t": "@duelo",
       "filas": [
         {
-          "a": "TEATRO ASTRAL",
+          "a": "TEATRO REGIO",
           "b": "TEATRO AVENIDA",
-          "enA": "@duelo:Astral",
+          "enA": "@duelo:Regio",
           "enB": "@duelo:Avenida"
         },
         {
-          "a": "ABRIÓ EN 1927",
+          "a": "ABRIÓ EN 1929",
           "b": "ABRIÓ EN 1908",
-          "enA": "@duelo:veintisiete",
+          "enA": "@duelo:veintinueve",
           "enB": "@duelo:ocho"
         }
       ]
@@ -245,12 +257,12 @@
     "porteno": {
       "t": "@porteno",
       "a": [
-        "A LO GRANDE",
-        "Y DE NOCHE"
+        "UNA JOYA",
+        "DE BARRIO"
       ],
       "b": [
-        "LO CLÁSICO",
-        "Y ESCUCHADO"
+        "UNA NOCHE",
+        "DE GALA"
       ],
       "enA": "@porteno:A",
       "enB": "@porteno:B"
@@ -278,11 +290,11 @@
       "segmentos": [
         {
           "k": "intro",
-          "texto": "¿Teatro Astral, en Corrientes, o Teatro Avenida, en la Avenida de Mayo? Sin tibios, elegí uno."
+          "texto": "¿Teatro Regio, en la avenida Córdoba, o Teatro Avenida, en la Avenida de Mayo? Sin tibios, elegí uno."
         },
         {
           "k": "a",
-          "texto": "Si vas por la A, el Teatro Astral abrió en mil novecientos veintisiete en Corrientes, con fachada art decó y un techo corredizo poco común."
+          "texto": "Si vas por la A, el Teatro Regio abrió en mil novecientos veintinueve en la avenida Córdoba, con estilo barroco español y un techo corredizo."
         },
         {
           "k": "b",
@@ -290,11 +302,11 @@
         },
         {
           "k": "duelo",
-          "texto": "Ojo con la edad: el Astral es de mil novecientos veintisiete, pero el Avenida abrió en mil novecientos ocho."
+          "texto": "Ojo con la edad: el Regio es de mil novecientos veintinueve, pero el Avenida abrió en mil novecientos ocho."
         },
         {
           "k": "porteno",
-          "texto": "¿Qué porteño sos? Si te gusta ir a lo grande y de noche, sos A. Si preferís lo clásico y bien escuchado, sos B."
+          "texto": "¿Qué porteño sos? Si te gusta descubrir una joya de barrio, sos A. Si preferís una noche de gala, sos B."
         },
         {
           "k": "fin",
@@ -302,7 +314,7 @@
         },
         {
           "k": "cierre",
-          "texto": "¿Teatro Astral o Teatro Avenida? chehagamos punto com"
+          "texto": "¿Teatro Regio o Teatro Avenida? chehagamos punto com"
         }
       ]
     },
@@ -311,11 +323,11 @@
       "segmentos": [
         {
           "k": "intro",
-          "texto": "¿Qué teatro elegís en Buenos Aires, el Teatro Astral, en Corrientes, o el Teatro Avenida, en la Avenida de Mayo? Sin tibios."
+          "texto": "¿Qué teatro elegís en Buenos Aires, el Teatro Regio, en la avenida Córdoba, o el Teatro Avenida, en la Avenida de Mayo? Sin tibios."
         },
         {
           "k": "a",
-          "texto": "A: el Teatro Astral, sobre la avenida Corrientes, lo fundó en mil novecientos veintisiete la familia Méndez, con fachada art decó y un techo corredizo poco común, y por su escenario pasaron Gardel y Tita Merello."
+          "texto": "A: el Teatro Regio, sobre la avenida Córdoba, abrió en mil novecientos veintinueve, con estilo barroco español, un techo corredizo y un mural de Ariel Mlynarzewicz en la cúpula."
         },
         {
           "k": "b",
@@ -323,11 +335,11 @@
         },
         {
           "k": "duelo",
-          "texto": "Los dos tienen historia, pero el Teatro Avenida abrió en mil novecientos ocho, y el Teatro Astral, en mil novecientos veintisiete."
+          "texto": "Los dos tienen historia, pero el Teatro Avenida abrió en mil novecientos ocho, y el Teatro Regio, en mil novecientos veintinueve."
         },
         {
           "k": "porteno",
-          "texto": "¿Qué porteño sos? Si te gusta ir a lo grande y de noche, sos A. Si preferís lo clásico y bien escuchado, sos B."
+          "texto": "¿Qué porteño sos? Si te gusta descubrir una joya de barrio, sos A. Si preferís una noche de gala, sos B."
         },
         {
           "k": "fin",

@@ -178,6 +178,7 @@ async function fotoCommons(archivo, destino) {
 async function fotoPexels(id, destino) {
   const m = pexelsAptas().find((x) => String(x.pexels) === String(id));
   if (!m) throw new Error(`Pexels ${id} no está mirada y apta en content/social/banco/pexels.json`);
+  if (m.cara) throw new Error(`Pexels ${id} muestra una cara reconocible: elegí otra`);
   const { buf } = await conReintentos(`Pexels ${id}`, () => safeDownload(pexelsUrl(id, m.vertical), { headers: UA }));
   writeFileSync(destino, buf);
   const medida = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', destino])

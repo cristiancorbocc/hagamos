@@ -29,13 +29,16 @@
    "file": "Buenos Aires - Catedral Anglicana de San Juan Bautista 01.JPG"
   },
   "i2": {
-   "file": "Catedral Anglicana de San Juan Bautista, Buenos Aires 001.JPG"
+   "file": "Buenos Aires - San Nicolás - Catedral Anglicana de San Juan Bautista.JPG"
   },
   "p1": {
    "file": "PlazadeMayo-nov2019.jpg"
   },
   "p2": {
    "file": "Pza de Mayo.jpg"
+  },
+  "i3": {
+   "file": "Buenos Aires - Catedral Anglicana de San Juan Bautista 02.JPG"
   }
  },
  "segmentos": [
@@ -98,32 +101,32 @@
    "lugar": "ESTÁ EN SAN NICOLÁS",
    "planos": [
     {
-     "src": "@foto:i1",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.9
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.45,
-      "w": 0.75
-     },
-     "credito": "@credito:i1"
-    },
-    {
      "src": "@foto:i2",
      "a": {
       "x": 0.5,
       "y": 0.5,
-      "w": 0.9
+      "w": 0.8
      },
      "b": {
       "x": 0.5,
-      "y": 0.46,
-      "w": 0.75
+      "y": 0.5,
+      "w": 0.656
      },
      "credito": "@credito:i2"
+    },
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.697
+     },
+     "credito": "@credito:i1"
     }
    ]
   },
@@ -141,6 +144,20 @@
    ],
    "planos": [
     {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.45,
+      "y": 0.55,
+      "w": 0.6
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.55,
+      "w": 0.492
+     },
+     "credito": "@credito:i2"
+    },
+    {
      "src": "@foto:i1",
      "a": {
       "x": 0.5,
@@ -149,24 +166,10 @@
      },
      "b": {
       "x": 0.5,
-      "y": 0.59,
-      "w": 0.588
+      "y": 0.62,
+      "w": 0.574
      },
      "credito": "@credito:i1"
-    },
-    {
-     "src": "@foto:i2",
-     "a": {
-      "x": 0.5,
-      "y": 0.4,
-      "w": 0.8
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.37,
-      "w": 0.672
-     },
-     "credito": "@credito:i2"
     }
    ]
   },
@@ -221,18 +224,18 @@
    ],
    "planos": [
     {
-     "src": "@foto:i2",
+     "src": "@foto:i3",
      "a": {
       "x": 0.5,
-      "y": 0.55,
-      "w": 0.6
+      "y": 0.5,
+      "w": 0.7
      },
      "b": {
       "x": 0.5,
-      "y": 0.52,
-      "w": 0.504
+      "y": 0.5,
+      "w": 0.574
      },
-     "credito": "@credito:i2"
+     "credito": "@credito:i3"
     },
     {
      "src": "@foto:i1",
@@ -243,8 +246,8 @@
      },
      "b": {
       "x": 0.5,
-      "y": 0.27,
-      "w": 0.462
+      "y": 0.3,
+      "w": 0.451
      },
      "credito": "@credito:i1"
     }

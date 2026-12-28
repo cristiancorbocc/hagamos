@@ -75,6 +75,7 @@ Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
 - La toma que nombra un lugar muestra ese lugar; las de ambiente pueden ser ilustrativas («Fotos ilustrativas» en el texto).
 - Nunca IA, Google Maps ni Unsplash.
 - Sin caras reconocibles ni marcas legibles, y nunca sacarles color.
+- Variedad de fotos (28/12/2026): una distinta cada 3 tomas, ninguna más de 3 veces, 2 por lado o por día; lo controla `problemasDeFotos` (`scripts/social/detalles.mjs`).
 - Siempre se miran antes de usarlas.
 
 ### Albus

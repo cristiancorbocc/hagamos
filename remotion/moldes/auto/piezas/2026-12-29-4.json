@@ -56,7 +56,7 @@
   {
    "k": "otras",
    "gap": 0.3,
-   "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda en Monserrat, pegado a la Plaza de Mayo."
+   "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda pegado a la Plaza de Mayo."
   },
   {
    "k": "fin",
@@ -228,8 +228,8 @@
      "en": "@otras:actualidad"
     },
     {
-     "t": "MONSERRAT, PLAZA DE MAYO",
-     "en": "@otras:Monserrat"
+     "t": "JUNTO A PLAZA DE MAYO",
+     "en": "@otras:Plaza"
     }
    ],
    "planos": [
@@ -315,7 +315,7 @@
     },
     {
      "k": "otras",
-     "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda en Monserrat, pegado a la Plaza de Mayo."
+     "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda pegado a la Plaza de Mayo."
     },
     {
      "k": "fin",
@@ -345,7 +345,7 @@
     },
     {
      "k": "otras",
-     "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda en Monserrat, pegado a la Plaza de Mayo."
+     "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda pegado a la Plaza de Mayo."
     },
     {
      "k": "fin",

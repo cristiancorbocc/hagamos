@@ -367,7 +367,7 @@ if (process.argv[1]?.endsWith('banco-commons.mjs')) {
     if (!r.length) console.log('Sin fotos de Commons para esa búsqueda en el banco.');
     // Pexels (sin crédito obligatorio): mismas palabras sobre el tema de cada foto ya mirada.
     const { aptas } = await import('./banco-pexels.mjs');
-    const px = buscarLocal({ fotos: aptas().map((m) => ({ ...m, file: m.tema, calidad: 0 })) },
+    const px = buscarLocal({ fotos: aptas().filter((m) => !m.cara).map((m) => ({ ...m, file: m.tema, calidad: 0 })) },
       process.argv[3] && !process.argv[3].startsWith('--') ? process.argv[3] : '',
       { lugar: arg('lugar'), vertical: process.argv.includes('--vertical'), n: Number(arg('n', 15)) });
     for (const m of px) console.log(`PX  "pexels": ${m.pexels} | ${m.vertical ? 'vertical' : 'horizontal'} | ${m.tema}${m.lugar ? ` | lugar:${m.lugar}` : ''}`);

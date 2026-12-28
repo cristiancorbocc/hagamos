@@ -43,6 +43,8 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
      `banco-commons.mjs buscar`. El crédito con autor y licencia sale solo. No busques en flickr.com con un script.
    - También Commons en vivo si abre desde tu entorno (licencia CC0, dominio público, CC BY o CC BY-SA, autor conocido).
    - Lado corto ≥ 1080 px. Gente de fondo o de espaldas está bien; lo que no va es una cara reconocible como protagonista.
+   - **Variedad (dueño, 28/12/2026, «chequea todo para los próximos videos»):** una foto distinta cada 3 tomas como mínimo, ninguna más de 3 veces, 2 por lado en «A o B» y 2 por día en «Gratis y bueno» (el robot frena: `problemasDeFotos`). Buscá en Commons por categoría si el buscador falla. Mirá cada foto: lo que se ve tiene que ser lo que dice la voz (una estatua cualquiera no va cuando se nombra a Minujín o Botero; una lápida no va en «seis columnas»), sin carteles de marcas ni afiches con caras.
+   - **Sin relleno:** un «detalle más» no repite lo que ya dijo el gancho (el barrio, el año). El mismo tema (tres teatros, tres museos) no llena el día.
    - La toma que nombra o muestra un lugar tiene que ser ese lugar. Las demás (ambiente: ciudad, comida, tango, río,
      público) pueden ser **ilustrativas** con «Fotos ilustrativas» en el texto de la publicación. No cambies de tema
      porque falten fotos exactas de todo. Nunca IA, Google Maps ni Unsplash.
