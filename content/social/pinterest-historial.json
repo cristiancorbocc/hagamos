@@ -778,5 +778,17 @@
     "url": "https://www.pinterest.com/pin/222787512814014899/",
     "sandbox": true,
     "at": "2026-12-27T22:27:24.087Z"
+  },
+  {
+    "clave": "/barrios/saavedra#a",
+    "path": "/barrios/saavedra",
+    "tipo": "lista",
+    "origen": "dia",
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512814021912",
+    "url": "https://www.pinterest.com/pin/222787512814021912/",
+    "sandbox": true,
+    "at": "2026-12-28T12:04:20.712Z"
   }
 ]
