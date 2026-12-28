@@ -288,8 +288,10 @@ describe('estados y degradación', () => {
     expect(screen.getByRole('link', { name: 'Buscar otros planes' })).toBeInTheDocument();
   });
 
-  it('ruta desconocida', () => {
+  it('ruta desconocida', async () => {
     setup({ path: '/cualquier-cosa' });
+    // La página de error se baja aparte (27/12/2026).
+    await screen.findByRole('search');
     expect(heading()).toHaveTextContent('Esta página no existe');
     // UX-10: buscador que lleva a /buscar y barrios que existen.
     expect(screen.getByRole('search')).toHaveAttribute('action', '/buscar');

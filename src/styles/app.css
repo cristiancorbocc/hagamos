@@ -3541,6 +3541,9 @@ h3,
 .agenda-summary {
   margin-bottom: var(--s4);
 }
+#planes-del-dia {
+  scroll-margin-top: 11rem;
+}
 .agenda-faq {
   margin-top: var(--s5);
 }

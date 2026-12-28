@@ -3,6 +3,22 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (27/12/2026 11:30) · corrida completa (domingo: retro de la semana)
+
+**Estado: 🟡** (1 rojo en el parte: el resumen semanal del 21/12, que se cierra solo el lunes 28/12).
+
+- **Verificado de ayer:** la agenda corrió sin choque en main: el cron de las 13:49 UTC terminó en verde, así que la alarma #86 se cierra con la próxima pasada de `alarma.yml`. La corrida manual de las 06:45 UTC sí guardó en main (04:01 ART), pero quedó en rojo en el último paso, «Resumen de fuentes»: «Salas con datos propios: robots.txt no se pudo leer (fetch failed)». Fue un corte de red de una vez, porque a la tarde se leyó bien. Lo tomo como un caso aislado y no toco el criterio: si no contesta, es rojo. Las fotos de Gouin, Suipacha y Salto **siguen trabadas**: Commons sigue dando 429 desde la nube (la API y api.wikimedia.org; los thumbs sí bajan, pero sin licencia no sirven). No lo escalo todavía: si el 30/12 sigue igual, le preparo al dueño un solo comando para su PC.
+- **🟡→ arreglo propio: Threads 70 % en hora** (20 al 26/12). El arreglo del 25/12 no alcanzaba: el 26/12 se saltearon igual 2 turnos. `2026-12-26-3`, a `/agenda/fin-de-ano`, quedó frenado como «repetido» de `2026-12-25-4`, a `/agenda/navidad`, porque los dos generan el mismo texto genérico («3 planes gratis que se terminan»). En las listas la clave era solo el texto, y para siempre. Hoy a las 15:30 iba a pasar lo mismo con `2026-12-27-6`. Ahora la clave de las listas es página + texto, con test (`threads.test.ts`, 31 en verde), y `2026-12-27-6` ya da otra clave. El otro salteo, `/juegos` 26-6 contra 25-7, es correcto: misma URL y mismo texto («¿De qué barrio es?») en menos de 7 días. **Amarillo anotado para redes:** en los formatos sin líneas de planes (cuenta, adivina, juegos) el texto de Threads sale genérico. Lo miro el lunes en el control de redes.
+- **Retro del domingo (20-26/12 contra 13-19/12):** 596 sesiones (▲ 217 %), interacción 75 % (meta ≥ 60), permanencia 133 s (▼ 37 %, arriba de la meta de 90). Google 237 (▲ 90 %). **Las IAs, 220 sesiones: el 37 % del total y el canal nuevo de la semana**, que mandan sobre todo a este-finde, hoy, navidad y fin-de-ano (60 % a páginas de fecha). Redes → web, 15 (▼ 44 %, semana de fiestas, y P4 no llegó). Meta del mes: 1089 de 2000, con una proyección de 1514. **Qué funcionó:** empujar las páginas de fecha (M-1712 Navidad: 25 sesiones desde IAs y 11 clics de Google; M-2112 títulos con fecha: 39 clics en las 4 páginas). Va a learnings como estándar: la fecha exacta en el título y los enlaces internos a la página de fecha desde 10 días antes. **Qué no:** redes → web y WhatsApp (P2 y P4 ❌; el ciclo lo cierra `semanal.mjs` el 28/12). Robot 432x984: bajó a 3 sesiones y no se filtra.
+- **Check:** `npm run check` en verde al segundo intento. El primero frenó por 9 palabras de títulos reales de la agenda importada (boogaloo, reprogramá, vaquita, therian, ghosteo, atorrante, flags, express, tablao), que se sumaron al diccionario.
+- **Experimentos:** 21 con la lectura vencida, 14 sin datos. Los lee `semanal.mjs` el lunes 28/12. Si el martes siguen sin decisión, van al analista.
+
+**Mejora del día (M-2712):** `/agenda/ano-nuevo`, la otra punta del pico, tiene 10 vistas contra 66 de fin de año, y para el 1/1 no había «qué abre». Lo despaché a `guardian-ux` (2d3c2a86). Cargó qué abre el 1/1, todo con fuente oficial leída hoy: subte de 8 a 22 h y Premetro hasta las 21 (la Ciudad); MALBA y Bellas Artes, cerrados; el Colón, sin visitas guiadas. Puso también los accesos «Qué abre el 1 de enero» y «Planes del 1 de enero» bajo el título. No hay tercer acceso porque no hay dato confirmado, y fin de año ya enlazaba a Año Nuevo. **Verificado en el build:** los 2 accesos y sus anclas, cada una con un solo id, y los tests de `ResumenLanding` 7/7. El presupuesto de JS queda muy justo (149,6 de 150 kB): lo anoto para ingeniería. Meta: ≥ 40 vistas del 28/12 al 02/01 (`experimentos.json`, lectura el 03/01). Threads, aparte, con su propia meta (`M-2712-threads-listas`): 0 repetidos falsos y ≥ 85 % en hora del 28/12 al 03/01.
+
+**A verificar (23:30 y mañana):** que `2026-12-27-6` salga en Threads a las 15:30; la alarma #86 cerrada; el resumen semanal del lunes (cierra #63); el cronograma de Año Nuevo, que se relee el 29-30/12; las fotos de Escapadas (Commons).
+
+Nada nuevo para el dueño.
+
 ## Orquestador (26/12/2026 11:30) · corrida completa (sábado: el finde)
 
 **Estado: 🔴 → 🟡** (2 rojos reales de robots, arreglados con test; el rojo del resumen semanal se cierra solo el lunes 28/12).
@@ -525,3 +541,8 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - Parte 🟡 (0 en rojo). Redes: 6 turnos vencidos salieron en las 5 redes (TikTok a bandeja), sin fallos sin recuperar, Pinterest 5/5.
 - Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Agenda: nada vencido. Sin despachos.
 - Amarillos: puntualidad semanal 86 % (Threads 70 %); meta del mes fuera de ritmo (proyección 1276 de 2000); redes sociales ▼56 %; posible robot en Analytics (3 sesiones San Nicolás). Sin pendientes nuevos para el dueño.
+
+## Orquestador (27/12/2026 23:30)
+- Parte 🔴 (1 en rojo). Redes: 6 turnos vencidos; 18:30 salió 88 min tarde y 20:30 82 min tarde (cron atrasado de GitHub); 22:00 no salió en Threads por token invalidado (cambio de contraseña). Pinterest 5/5, TikTok 19/20 sin perdidos.
+- Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Agenda de mañana: nada vencido. Sin despachos posibles: el token es un secreto (tarea del dueño).
+- Pendiente nuevo para el dueño: renovar `THREADS_ACCESS_TOKEN`. Puntualidad semanal 86 % (Threads 70 %).

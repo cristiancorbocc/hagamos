@@ -1,0 +1,45 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-27T18:30:00.747Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7724052376629495829",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-27T18:30:02.540Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "2397059047714209",
+    "url": "https://www.facebook.com/reel/2397059047714209",
+    "format": "reel",
+    "at": "2026-12-27T18:30:21.654Z",
+    "texto_final": "Tres planes gratis que se terminan en diciembre:\nLe Wazzou polygame en el Museo del Cine (domingo 27, 18 h), la Milonga de Campeones en la Casa de la Cultura (lunes 28, 18 h) y el taller Leer y escribir la vida, también en la Casa de la Cultura (martes 29, 18 h). Contame a cuál vas. Confirmalo en la fuente. https://www.chehagamos.com/fb/agenda/fin-de-ano",
+    "link_final": "https://www.chehagamos.com/fb/agenda/fin-de-ano"
+  },
+  "youtube": {
+    "id": "SBc0Se9ZoUQ",
+    "url": "https://www.youtube.com/shorts/SBc0Se9ZoUQ",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-27T18:30:26.797Z",
+    "titulo": "Planes gratis del 27 al 29 de diciembre en Buenos Aires #Shorts",
+    "huella": "chehagamos-2026-12-27-6",
+    "texto_final": "Domingo 27: Le Wazzou polygame, cine africano en el Museo del Cine (La Boca). Lunes 28: Milonga de Campeones en la Casa de la Cultura. Martes 29: taller Leer y escribir la vida en la Casa de la Cultura. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Disco Con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes",
+    "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
+  },
+  "threads": {
+    "id": "17929479528452914",
+    "permalink": "https://www.threads.com/@chehagamos/post/Dhdk1z5IyuX",
+    "mode": "text",
+    "clave": "texto:1f1a11fc06ccc867",
+    "at": "2026-12-27T18:30:48.376Z",
+    "texto_final": "3 planes gratis que se terminan\n\nChe, hagamos. Día, lugar y la fuente para confirmar, en el link de abajo.",
+    "link_final": "https://www.chehagamos.com/agenda/fin-de-ano?utm_source=threads&utm_medium=social&utm_campaign=perfil&utm_content=2026-12-27-6"
+  }
+}

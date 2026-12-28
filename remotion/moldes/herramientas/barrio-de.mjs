@@ -36,6 +36,12 @@ export function problemasDeRondas(items) {
     const q = `«${r.lugar}»`;
     if (r.opciones?.length !== 3 || new Set(r.opciones.map(normal)).size !== 3) out.push(`${q}: van 3 opciones distintas`);
     for (const o of r.opciones ?? []) if (!oficiales.has(normal(o))) out.push(`${q}: «${o}» no es uno de los 48 barrios oficiales`);
+    // Dueño, 27/12/2026: «Estación Retiro, ¿dónde queda? Retiro… el juego no tiene sentido». El nombre no puede decir un barrio.
+    const palabras = ` ${String(r.lugar ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, ' ').trim()} `;
+    for (const o of new Set([...(r.opciones ?? []), r.geo ?? ''])) {
+      const b = String(o).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+      if (b && palabras.includes(` ${b} `)) { out.push(`${q}: el nombre del lugar ya dice un barrio de las opciones («${o}»): el juego se contesta solo, cambiá el lugar`); break; }
+    }
     const ok = r.opciones?.[r.correcta];
     if (!datos().barrios[r.geo]) out.push(`${q}: "geo" tiene que ser un nombre de barrios-svg.json`);
     if (normal(ok ?? '') !== normal(r.geo ?? '')) out.push(`${q}: la opción correcta («${ok}») no es el barrio del mapa («${r.geo}»)`);

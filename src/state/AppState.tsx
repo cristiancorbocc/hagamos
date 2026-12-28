@@ -355,7 +355,7 @@ export function AppStateProvider({
   );
 
   const clearAll = useCallback(() => {
-    const ok = clearGuestData([local, sessionKV], [GUEST_STORAGE_KEY, LEGACY_SALIDA_KEY, SESSION_STORAGE_KEY]);
+    const ok = clearGuestData([local, sessionKV], [GUEST_STORAGE_KEY, LEGACY_SALIDA_KEY, SESSION_STORAGE_KEY, 'hagamos:lista-vista', 'hagamos:opine']);
     const empty = emptyGuestData();
     guestRef.current = empty;
     setGuest(empty);

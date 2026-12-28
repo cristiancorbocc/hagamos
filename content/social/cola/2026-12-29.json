@@ -56,9 +56,9 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 1,
-    "total": 4,
-    "rol": "abre"
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue"
   },
   "contexto": {
     "dia_semana": "martes",

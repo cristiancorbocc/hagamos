@@ -9,6 +9,7 @@ const post: Post = {
   description:
     'The best free things to do in Buenos Aires: parks, historic squares, street fairs, riverside walks, free telescope nights and tango, picked by neighborhood.',
   published: '2026-12-02',
+  updated: '2026-12-27',
   verified: '2026-12-02',
   lang: 'en',
   alternate: 'que-hacer-gratis-en-buenos-aires',
@@ -97,8 +98,8 @@ const post: Post = {
     {
       type: 'list',
       items: [
-        'Telescope nights at the Planetarium: on Saturdays and Sundays at 20 h, if the sky is clear, you can look through telescopes for free in front of the building.',
-        'Historic tramway in Caballito: free rides on old wooden trams on Saturdays and holidays, from 17 to 20 h.',
+        'Telescope nights at the Planetarium: on Saturdays and Sundays at dusk, if the sky is clear (check the Planetarium site for the exact time), you can look through telescopes for free in front of the building.',
+        'Historic tramway in Caballito: free rides on old wooden trams on Saturdays and holidays, from 16 to 19 h (confirm holiday hours with the tramway association).',
         'Milonga de campeones at the Casa de la Cultura: free tango on Mondays from 18 to 21 h, in the old La Prensa building on Avenida de Mayo.',
       ],
     },

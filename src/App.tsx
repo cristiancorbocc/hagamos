@@ -6,7 +6,6 @@ import { categoryFromSlug } from './events/categories';
 import { landingFromPath } from './events/landings';
 import { ageFromSlug } from './family/family';
 import { HomePage } from './pages/HomePage';
-import { NotFoundPage } from './pages/NotFoundPage';
 import { RouterProvider, matchRoute, takeRestoreY, useRouter } from './router';
 import { PhotoScope } from './components/PhotoScope';
 import { ssrComponents } from './ssrComponents';
@@ -33,6 +32,17 @@ const LazyEnWhatsOn = lazy(() => import('./pages/EnWhatsOnPage').then((m) => ({ 
 const LazyEnDayTrips = lazy(() => import('./pages/EnDayTripsPage').then((m) => ({ default: m.EnDayTripsPage })));
 // Mapa (con la lista de lugares y sus coordenadas): se baja solo al abrirlo.
 const LazyMap = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })));
+const LazyNotFound = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+/** Se baja aparte (27/12/2026): casi nadie la ve y ocupaba lugar en la primera visita de todos. */
+function NotFoundPage() {
+  const P = ssrComponents.NotFound ?? LazyNotFound;
+  return (
+    <Suspense fallback={<p role="status">Cargando…</p>}>
+      <P />
+    </Suspense>
+  );
+}
+const LazyPlanificar = lazy(() => import('./pages/PlanificarPage').then((m) => ({ default: m.PlanificarPage })));
 const LazyRecorridos = lazy(() => import('./pages/RecorridosPage').then((m) => ({ default: m.RecorridosPage })));
 const LazyEscapadas = lazy(() => import('./pages/EscapadasPage').then((m) => ({ default: m.EscapadasPage })));
 const LazyEnCasa = lazy(() => import('./pages/ColeccionesPage').then((m) => ({ default: m.EnCasaRuta })));
@@ -42,6 +52,7 @@ const LazyQuiz = lazy(() => import('./pages/QuizPage').then((m) => ({ default: m
 // Juegos (08/12/2026, escondidos hasta el lanzamiento): se bajan solo al abrirlos.
 const LazyJuegos = lazy(() => import('./pages/JuegosPage').then((m) => ({ default: m.JuegosPage })));
 const LazyFamoso = lazy(() => import('./pages/FamosoPorBarrioPage').then((m) => ({ default: m.FamosoPorBarrioPage })));
+const LazyPasaporche = lazy(() => import('./pages/PasaporchePage').then((m) => ({ default: m.PasaporchePage })));
 const LazyDesafio = lazy(() => import('./pages/DesafioPage').then((m) => ({ default: m.DesafioPage })));
 const LazyCredits = lazy(() => import('./pages/PlacesPage').then((m) => ({ default: m.PhotoCreditsPage })));
 const LazyVotar = lazy(() => import('./pages/VotarPage').then((m) => ({ default: m.VotarPage })));
@@ -158,6 +169,14 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
         </Suspense>
       );
     }
+    case 'planificar': {
+      const P = ssrComponents.Planificar ?? LazyPlanificar;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P key={route.page} page={route.page} />
+        </Suspense>
+      );
+    }
     case 'recorridos': {
       const P = ssrComponents.Recorridos ?? LazyRecorridos;
       return (
@@ -210,6 +229,8 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
       const P =
         route.juego === 'desafio'
           ? (ssrComponents.Desafio ?? LazyDesafio)
+          : route.juego === 'pasaporche'
+            ? (ssrComponents.Pasaporche ?? LazyPasaporche)
           : route.juego
             ? (ssrComponents.FamosoPorBarrio ?? LazyFamoso)
             : (ssrComponents.Juegos ?? LazyJuegos);

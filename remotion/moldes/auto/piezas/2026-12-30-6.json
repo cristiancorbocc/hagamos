@@ -1,0 +1,343 @@
+{
+  "stem": "2026-12-30-6",
+  "molde": "a-o-b",
+  "tipo": "segmentos",
+  "componente": "duelo",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Riptide",
+    "bpm": 128,
+    "credito": "Música: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-astral (oficial, verificada por la curaduría el 14/12/2026 según nuestra ficha: Teatro Astral, joya arquitectónica de la avenida Corrientes, fundado en 1927 por la familia Méndez, fachada art decó de Alberto Bourdon y techo corredizo poco común; por su escenario pasaron Gardel, Tita Merello y Susana Giménez, y también el rock de los setenta; barrio San Nicolás)",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-avenida (oficial, verificada por la curaduría según nuestra ficha: Teatro Avenida, ícono de la Avenida de Mayo, inaugurado en 1908, sede histórica de compañías españolas de zarzuela y flamenco; allí se estrenó La casa de Bernarda Alba en 1945; sala en herradura que mejora la acústica; desde fines de los noventa se dedica sobre todo a la ópera; barrio Monserrat)"
+  ],
+  "fotos": {
+    "c1": {
+      "file": "Buenos Aires - Avenida Corrientes - Teatro Astral.jpg"
+    },
+    "v1": {
+      "file": "Teatro Avenida 1.JPG"
+    }
+  },
+  "segmentos": [
+    {
+      "k": "intro",
+      "at": 0,
+      "pad": 0.05,
+      "gap": 0.3,
+      "texto": "¿Teatro Astral, en Corrientes, o Teatro Avenida, en la Avenida de Mayo? Sin tibios."
+    },
+    {
+      "k": "a",
+      "gap": 0.3,
+      "minBeats": 8,
+      "texto": "A: el Teatro Astral, en Corrientes, abrió en mil novecientos veintisiete, con fachada art decó y un techo corredizo poco común."
+    },
+    {
+      "k": "b",
+      "gap": 0.3,
+      "minBeats": 8,
+      "texto": "B: el Teatro Avenida, en la Avenida de Mayo, abrió en mil novecientos ocho, con sala en herradura y hoy casi todo es ópera."
+    },
+    {
+      "k": "duelo",
+      "gap": 0.5,
+      "minBeats": 6,
+      "texto": "En edad gana el Avenida: abrió en mil novecientos ocho; el Astral, en mil novecientos veintisiete."
+    },
+    {
+      "k": "porteno",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "¿Qué porteño sos? Si te gusta ir a lo grande y de noche, sos A. Si preferís lo clásico y bien escuchado, sos B."
+    },
+    {
+      "k": "fin",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 5,
+      "texto": "Comentá A o B."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Los dos, en un toque. chehagamos punto com"
+    }
+  ],
+  "drop": "@b",
+  "corte": {
+    "gancho": {
+      "a": [
+        "¿TEATRO",
+        "ASTRAL"
+      ],
+      "b": [
+        "¿O TEATRO",
+        "AVENIDA?"
+      ],
+      "enB": "@intro:Avenida",
+      "tTibios": "@intro:Sin",
+      "sello": "SIN TIBIOS"
+    },
+    "lados": [
+      {
+        "letra": "A",
+        "nombre": [
+          "EL TEATRO",
+          "ASTRAL"
+        ],
+        "tNombre": "@a:Astral",
+        "ilustrativa": false,
+        "t": "@a",
+        "fin": "@b",
+        "chips": [
+          {
+            "t": "ABRIÓ EN 1927",
+            "en": "@a:veintisiete"
+          },
+          {
+            "t": "FACHADA ART DECÓ",
+            "en": "@a:decó"
+          },
+          {
+            "t": "TECHO CORREDIZO",
+            "en": "@a:corredizo"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:c1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.8
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.62
+            },
+            "credito": "@credito:c1"
+          },
+          {
+            "src": "@foto:c1",
+            "a": {
+              "x": 0.45,
+              "y": 0.68,
+              "w": 0.4
+            },
+            "b": {
+              "x": 0.45,
+              "y": 0.7,
+              "w": 0.32
+            },
+            "credito": "@credito:c1"
+          },
+          {
+            "src": "@foto:c1",
+            "a": {
+              "x": 0.55,
+              "y": 0.4,
+              "w": 0.5
+            },
+            "b": {
+              "x": 0.55,
+              "y": 0.38,
+              "w": 0.42
+            },
+            "credito": "@credito:c1"
+          }
+        ]
+      },
+      {
+        "letra": "B",
+        "nombre": [
+          "EL TEATRO",
+          "AVENIDA"
+        ],
+        "tNombre": "@b:Avenida",
+        "ilustrativa": false,
+        "t": "@b",
+        "fin": "@duelo",
+        "chips": [
+          {
+            "t": "ABRIÓ EN 1908",
+            "en": "@b:ocho"
+          },
+          {
+            "t": "SALA EN HERRADURA",
+            "en": "@b:herradura"
+          },
+          {
+            "t": "HOY, ÓPERA",
+            "en": "@b:ópera"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:v1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.75
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.6
+            },
+            "credito": "@credito:v1"
+          },
+          {
+            "src": "@foto:v1",
+            "a": {
+              "x": 0.65,
+              "y": 0.32,
+              "w": 0.35
+            },
+            "b": {
+              "x": 0.66,
+              "y": 0.34,
+              "w": 0.28
+            },
+            "credito": "@credito:v1"
+          },
+          {
+            "src": "@foto:v1",
+            "a": {
+              "x": 0.25,
+              "y": 0.55,
+              "w": 0.4
+            },
+            "b": {
+              "x": 0.25,
+              "y": 0.55,
+              "w": 0.32
+            },
+            "credito": "@credito:v1"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "t": "@duelo",
+      "filas": [
+        {
+          "a": "TEATRO ASTRAL",
+          "b": "TEATRO AVENIDA",
+          "enA": "@duelo:Astral",
+          "enB": "@duelo:Avenida"
+        },
+        {
+          "a": "ABRIÓ EN 1927",
+          "b": "ABRIÓ EN 1908",
+          "enA": "@duelo:veintisiete",
+          "enB": "@duelo:ocho"
+        }
+      ]
+    },
+    "porteno": {
+      "t": "@porteno",
+      "a": [
+        "A LO GRANDE",
+        "Y DE NOCHE"
+      ],
+      "b": [
+        "LO CLÁSICO",
+        "Y ESCUCHADO"
+      ],
+      "enA": "@porteno:A",
+      "enB": "@porteno:B"
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "COMENTÁ",
+        "A O B"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Los dos,",
+        "en un toque"
+      ],
+      "marca": "@marca"
+    }
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+20%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Teatro Astral, en Corrientes, o Teatro Avenida, en la Avenida de Mayo? Sin tibios, elegí uno."
+        },
+        {
+          "k": "a",
+          "texto": "Si vas por la A, el Teatro Astral abrió en mil novecientos veintisiete en Corrientes, con fachada art decó y un techo corredizo poco común."
+        },
+        {
+          "k": "b",
+          "texto": "Si vas por la B, el Teatro Avenida, en la Avenida de Mayo, abrió en mil novecientos ocho, tiene una sala en herradura y hoy casi todo es ópera."
+        },
+        {
+          "k": "duelo",
+          "texto": "Ojo con la edad: el Astral es de mil novecientos veintisiete, pero el Avenida abrió en mil novecientos ocho."
+        },
+        {
+          "k": "porteno",
+          "texto": "¿Qué porteño sos? Si te gusta ir a lo grande y de noche, sos A. Si preferís lo clásico y bien escuchado, sos B."
+        },
+        {
+          "k": "fin",
+          "texto": "Comentá A o B y defendelo."
+        },
+        {
+          "k": "cierre",
+          "texto": "¿Teatro Astral o Teatro Avenida? chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Qué teatro elegís en Buenos Aires, el Teatro Astral, en Corrientes, o el Teatro Avenida, en la Avenida de Mayo? Sin tibios."
+        },
+        {
+          "k": "a",
+          "texto": "A: el Teatro Astral, sobre la avenida Corrientes, lo fundó en mil novecientos veintisiete la familia Méndez, con fachada art decó y un techo corredizo poco común, y por su escenario pasaron Gardel y Tita Merello."
+        },
+        {
+          "k": "b",
+          "texto": "B: el Teatro Avenida, sobre la Avenida de Mayo, abrió en mil novecientos ocho como sede de compañías españolas de zarzuela y flamenco, y hoy, con su sala en herradura, se dedica sobre todo a la ópera."
+        },
+        {
+          "k": "duelo",
+          "texto": "Los dos tienen historia, pero el Teatro Avenida abrió en mil novecientos ocho, y el Teatro Astral, en mil novecientos veintisiete."
+        },
+        {
+          "k": "porteno",
+          "texto": "¿Qué porteño sos? Si te gusta ir a lo grande y de noche, sos A. Si preferís lo clásico y bien escuchado, sos B."
+        },
+        {
+          "k": "fin",
+          "texto": "Comentá A o B y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Más teatros de Buenos Aires en chehagamos punto com"
+        }
+      ]
+    }
+  }
+}

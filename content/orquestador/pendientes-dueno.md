@@ -13,3 +13,5 @@ copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la 
   1) subí una historia (para "Qué es", el video de presentación vertical) y tocá **Destacar**, después **Nueva**, y
   ponele el nombre; 2) mantené apretada la destacada y tocá **Editar destacada**; 3) tocá **Editar portada** y elegí
   la tapa. Sale bien si en el perfil se ven las seis, cada una con su palabra.
+
+- 👤 **Che, falta renovar el token de Threads** (pedido 27/12/2026). Threads rechaza el token ("The session has been invalidated because the user changed their password"): el turno de las 22:00 del 27/12 no salió en Threads y los siguientes fallarán igual. Las otras 4 redes siguen bien. Propongo regenerarlo. Paso a paso: 1) entrá a developers.facebook.com → tu app → **Casos de uso** → Threads → **Configuración** → **Generar token** de la cuenta de Threads; 2) copialo; 3) en GitHub, repo `cristiancorbocc/hagamos` → **Settings** → **Secrets and variables** → **Actions** → **THREADS_ACCESS_TOKEN** → **Update** → pegalo → **Update secret**. Sale bien si el próximo turno aparece en Threads y el parte del orquestador deja de marcar fallo en threads.

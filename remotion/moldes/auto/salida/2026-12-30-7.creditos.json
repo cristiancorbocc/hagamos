@@ -1,0 +1,36 @@
+{
+ "fotos": {
+  "par": {
+   "medida": [
+    800,
+    599
+   ],
+   "autor": "Schummy",
+   "lic": "Public domain",
+   "archivo": "Parque Thays.jpg"
+  },
+  "pal": {
+   "medida": [
+    2400,
+    2400
+   ],
+   "autor": "Rodrigo Paredes from Ciudad Autónoma de Buenos Aires, Argentina",
+   "lic": "CC BY 2.0",
+   "archivo": "Palm (23916304894).jpg"
+  },
+  "esc": {
+   "medida": [
+    1714,
+    2400
+   ],
+   "autor": "https://www.flickr.com/people/davidw/",
+   "lic": "CC BY 2.0",
+   "archivo": "Parque Thays Sculpture.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Cut and Run",
+  "credito": "Música: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

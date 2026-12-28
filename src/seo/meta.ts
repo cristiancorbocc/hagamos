@@ -36,6 +36,8 @@ import { eventPhoto } from '../photos/eventPhoto';
 import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
 import { QUIZ_PATH } from '../domain/quiz';
+import { MITAD_DESCRIPTION, MITAD_FAQ, MITAD_PATH, MITAD_TITLE } from '../salida/aMitad';
+import { MIS_DIAS_DESCRIPTION, MIS_DIAS_FAQ, MIS_DIAS_PATH, MIS_DIAS_TITLE, MY_DAYS_DESCRIPTION, MY_DAYS_FAQ, MY_DAYS_PATH, MY_DAYS_TITLE } from '../salida/misDias';
 import { RECORRIDOS, RECORRIDOS_PATH, recorridoPath } from '../places/recorridos';
 import { ESCAPADAS, ESCAPADAS_PATH, escapadaFaq, escapadaPath, escapadasPorDistancia, lugarDe, provinciaDe, tiempoLabel } from '../escapadas/escapadas';
 import { AVION_PATH, ESCAPADAS_AVION, avionFaq, avionPath, avionPorVuelo } from '../escapadas/avion';
@@ -1288,6 +1290,17 @@ export function seoPages(
       ],
       listed: true,
     },
+    // Pasaporche (dueño, 27/12/2026): Beta sin comunicación: se entra desde /juegos, noindex y fuera del sitemap.
+    {
+      path: '/juegos/pasaporche',
+      file: 'juegos/pasaporche.html',
+      title: seoTitle('Pasaporche (Beta)', SITE_NAME),
+      description: 'Juego en Beta para juntar sellos en lugares de Buenos Aires: andá, hacé check-in y ganá la licencia del barrio.',
+      type: 'website',
+      jsonLd: [],
+      listed: false,
+      noindex: true,
+    },
     {
       path: '/creditos-fotos',
       file: 'creditos-fotos.html',
@@ -1411,6 +1424,37 @@ export function seoPages(
       description: clip(SALIDA_DESCRIPTION),
       type: 'website' as const,
       jsonLd: [faqLd(SALIDA_FAQ.map((f) => ({ question: f.q, answer: f.a }))), crumbsLd([['Armá tu salida', SALIDA_PATH]])],
+      listed: true,
+    },
+    // Nos queda bien a todos y Mis días en Buenos Aires (dueño, 27/12/2026).
+    {
+      path: MITAD_PATH,
+      file: 'nos-queda-bien.html',
+      title: seoTitle(MITAD_TITLE, SITE_NAME),
+      description: clip(MITAD_DESCRIPTION),
+      type: 'website',
+      jsonLd: [faqLd(MITAD_FAQ.map((f) => ({ question: f.q, answer: f.a }))), crumbsLd([['Nos queda bien a todos', MITAD_PATH]])],
+      listed: true,
+    },
+    {
+      path: MIS_DIAS_PATH,
+      file: 'mis-dias.html',
+      alternates: langAlternates(MIS_DIAS_PATH, MY_DAYS_PATH),
+      title: seoTitle(MIS_DIAS_TITLE, SITE_NAME),
+      description: clip(MIS_DIAS_DESCRIPTION),
+      type: 'website',
+      jsonLd: [faqLd(MIS_DIAS_FAQ.map((f) => ({ question: f.q, answer: f.a }))), crumbsLd([['Mis días en Buenos Aires', MIS_DIAS_PATH]])],
+      listed: true,
+    },
+    {
+      path: MY_DAYS_PATH,
+      file: 'en/my-days.html',
+      lang: 'en',
+      alternates: langAlternates(MIS_DIAS_PATH, MY_DAYS_PATH),
+      title: seoTitle(MY_DAYS_TITLE, SITE_NAME),
+      description: clip(MY_DAYS_DESCRIPTION),
+      type: 'website',
+      jsonLd: [faqLd(MY_DAYS_FAQ.map((f) => ({ question: f.q, answer: f.a }))), crumbsLd([['My days', MY_DAYS_PATH]], true)],
       listed: true,
     },
     {

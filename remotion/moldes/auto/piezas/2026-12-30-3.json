@@ -1,0 +1,338 @@
+{
+ "stem": "2026-12-30-3",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Club Diver",
+  "credito": "Música: «Club Diver», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://buenosaires.gob.ar/noticias/historias-de-mi-comuna-barrio-butteler-y-plaza-enrique-santos-discepolo (oficial, Gobierno de la Ciudad, leída 28/12/2026: calle Azucena Butteler en forma de X, entre Zelarrayán, Senillosa, avenida La Plata y avenida Cobo; 64 casas; en el centro, la plaza Enrique Santos Discépolo, que se llamó Plaza Escondida; Área de Protección Histórica 26 desde 2010; barrio Parque Chacabuco según el mapa oficial de barrios; es vía pública)",
+  "https://buenosaires.gob.ar/gcaba_historico/noticias/historias-de-mi-comuna-la-iglesia-transparente (oficial, Gobierno de la Ciudad, leída 28/12/2026: Tinogasta 5850, Villa Real; obra del arquitecto Murillo Luque, construida entre 1969 y 1970, hormigón a la vista y ventanales de acrílico de colores; los vecinos la llaman Transparente porque el interior se ve desde afuera; se mira desde la vereda)",
+  "https://buenosaires.gob.ar/noticias/historias-de-mi-comuna-el-palacio-de-los-bichos (oficial, Gobierno de la Ciudad, leída 28/12/2026: Campana 3220, esquina Tinogasta; cinco pisos con torreón y cúpula; los vecinos lo llaman así por las figuras de animales de sus paredes; barrio Villa del Parque según el mapa oficial de barrios; se mira desde la vereda; no se dice el año porque hay una foto anterior a la fecha de la nota)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PASEOS GRATIS",
+   "VIE · SÁB · DOM"
+  ],
+  "en": [
+   "tres",
+   "paseos"
+  ],
+  "sello": "SIN PAGAR ENTRADA",
+  "enSello": "entrada",
+  "fecha": "1 AL 3 DE ENERO"
+ },
+ "anclas": {
+  "dias": [
+   "viernes",
+   "sábado",
+   "domingo"
+  ],
+  "tres": "Ninguno",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / con cuál arrancás."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "bu1": {
+   "file": "Butteler-Plaza Discépolo.jpg"
+  },
+  "bu2": {
+   "file": "Calle Butteler - Plaza Discépolo.jpg"
+  },
+  "bu3": {
+   "file": "Barrio Azucena Butteler 02.jpg"
+  },
+  "tr1": {
+   "file": "Iglesia Transparente, Villa Real 01.jpg"
+  },
+  "tr2": {
+   "file": "Iglesia Transparente, Villa Real 02.jpg"
+  },
+  "pb1": {
+   "file": "Palacio de los bichos 1.jpg"
+  },
+  "pb2": {
+   "file": "Palacio de los bichos 2.jpg"
+  },
+  "pb3": {
+   "file": "Palacio de los bichos 3.jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "VIERNES",
+   "corto": "VIE",
+   "num": "1",
+   "lugar": "Calle / Butteler",
+   "barrio": "Parque Chacabuco",
+   "que": "Una calle en X",
+   "punto": [
+    -34.6352,
+    -58.4264
+   ],
+   "claves": [
+    "equis",
+    "plaza"
+   ],
+   "planos": [
+    {
+     "foto": "bu1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "bu3",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "bu2",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "2",
+   "lugar": "Iglesia / Transparente",
+   "barrio": "Villa Real",
+   "que": "Ventanales de colores",
+   "punto": [
+    -34.62169,
+    -58.52609
+   ],
+   "claves": [
+    "Transparente",
+    "colores"
+   ],
+   "planos": [
+    {
+     "foto": "tr1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "tr2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "tr1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "3",
+   "lugar": "Palacio de / los Bichos",
+   "barrio": "Villa del Parque",
+   "que": "Torreón y animales",
+   "punto": [
+    -34.6033,
+    -58.4925
+   ],
+   "claves": [
+    "Bichos",
+    "animales"
+   ],
+   "planos": [
+    {
+     "foto": "pb1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "pb3",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "pb2",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Querés ver tres rarezas porteñas sin pagar entrada? Acá van tres paseos gratis, uno por día."
+  },
+  {
+   "k": "vie",
+   "texto": "El viernes uno, feriado, caminá por la calle Butteler, en Parque Chacabuco, que tiene forma de equis y una plaza escondida en el medio."
+  },
+  {
+   "k": "sab",
+   "texto": "El sábado, en Villa Real, mirá desde la vereda la Iglesia Transparente, un templo de hormigón con ventanales de colores que dejan ver el interior."
+  },
+  {
+   "k": "dom",
+   "texto": "Y el domingo, en Villa del Parque, buscá el Palacio de los Bichos, un edificio con torreón que los vecinos llaman así por los animales de sus paredes."
+  },
+  {
+   "k": "tres",
+   "texto": "Ninguno cobra entrada, son gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos con cuál arrancás."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Conocés estas tres rarezas de Buenos Aires? Te dejo tres paseos sin pagar entrada, uno por día."
+    },
+    {
+     "k": "vie",
+     "texto": "El viernes uno, feriado, caminá por la calle Butteler, en Parque Chacabuco, que tiene forma de equis y una plaza escondida en el medio."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado, en Villa Real, mirá desde la vereda la Iglesia Transparente, un templo de hormigón con ventanales de colores que dejan ver el interior."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo, en Villa del Parque, buscá el Palacio de los Bichos, un edificio con torreón que los vecinos llaman así por los animales de sus paredes."
+    },
+    {
+     "k": "tres",
+     "texto": "Ninguno cobra entrada, son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y decime cuál no conocías."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué lugares raros se pueden ver gratis en Buenos Aires? Acá van tres paseos sin pagar entrada, uno por día."
+    },
+    {
+     "k": "vie",
+     "texto": "El viernes uno, feriado, caminá por la calle Butteler, en Parque Chacabuco, que tiene forma de equis, sesenta y cuatro casas y una plaza escondida en el medio."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado, en Tinogasta 5850, en Villa Real, mirá desde la vereda la Iglesia Transparente, un templo de hormigón que se terminó en 1970, con ventanales de colores que dejan ver el interior."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo, en Campana 3220, en Villa del Parque, buscá el Palacio de los Bichos, un edificio de cinco pisos con torreón que los vecinos llaman así por los animales de sus paredes."
+    },
+    {
+     "k": "tres",
+     "texto": "Ninguno cobra entrada, son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo para el finde y suscribite."
+    }
+   ]
+  }
+ },
+ "remate": "LOS 3, GRATIS"
+}

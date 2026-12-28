@@ -23,7 +23,7 @@ const reb = (t: number, a: number, damping = 11) => (t < a ? 0 : spring({ frame:
 type Lugar = 'colores' | 'tango' | 'futbol' | 'puerto' | 'chapa' | 'fuego' | 'plaza' | 'orfanato' | 'carbon' | 'regala' | 'caminito' | 'final';
 export type Escena = Lugar | 'mapa' | 'panuelo' | 'planes' | 'fin' | 'cierre';
 /** k: segundo en que pasa lo importante de la escena (se pinta, se apaga el fuego, aparece el museo…). */
-export type Paso = { a: number; e: Escena; l1?: string; l2?: string; k?: number };
+export type Paso = { a: number; e: Escena; l1?: string; l2?: string; k?: number; cap?: boolean };
 type Luz = { l: Lugar; w: number; arriba: string; abajo: string; tinte: string; noche: number };
 const dia = { arriba: '#4aa8dc', abajo: '#fff0c4', tinte: '#ffffff', noche: 0 }, ocaso = { arriba: '#ff8a3c', abajo: '#ffdc7c', tinte: '#ffdfc0', noche: 0 }, noct = { arriba: '#0c1236', abajo: '#3a3f7a', tinte: '#8c92c8', noche: 1 };
 const E: Record<Escena, Luz> = {
@@ -124,16 +124,26 @@ const Medio: React.FC<{ t: number; f: number; a: number; fin: number; v: number 
 };
 
 /* el cierre de siempre: bloque naranja con la web, «Che, hagamos.» y Albus festejando */
-const Cierre: React.FC<{ t: number; a: number }> = ({ t, a }) => {
+const CAP = 2;
+/** Cartel «CAPÍTULO N»: va pegado al nombre del barrio cada vez que se lo presenta. */
+const Capitulo: React.FC<{ s?: number }> = ({ s = 1 }) => <span style={{ display: 'inline-block', background: SOL, color: TIN, fontWeight: 900, fontSize: 50, letterSpacing: 3, lineHeight: 1, padding: '12px 26px 14px', borderRadius: 12, transform: `scale(${s})` }}>CAPÍTULO {CAP}</span>;
+const Cierre: React.FC<{ t: number; a: number; web: number }> = ({ t, a, web }) => {
   if (t < a) return null;
-  const e = reb(t, a + 0.15, 12), url = 'chehagamos.com', n = Math.round(interpolate(t, [a + 0.3, a + 1.1], [0, url.length], cl));
+  const y = reb(t, a + 0.1, 12), e = reb(t, web, 12), url = 'chehagamos.com', n = Math.round(interpolate(t, [web + 0.1, web + 0.8], [0, url.length], cl)), late = 1 + 0.045 * Math.max(0, Math.sin((t - a - 0.9) * 5)) * (t < web ? 1 : 0.4);
   return <AbsoluteFill style={{ background: '#121212', clipPath: `circle(${sale(t, a, 0.45) * 125}% at 50% 42%)`, fontFamily: F }}>
-    <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 44%, rgba(255,74,28,0.34) 0%, rgba(255,74,28,0) 46%)' }} />
-    <div style={{ position: 'absolute', left: 80, top: 330, fontWeight: 900, fontSize: 96, lineHeight: 1.02, letterSpacing: -3, color: '#fff', opacity: sale(t, a + 0.1) }}>Más planes<br /><span style={{ color: SOL }}>en La Boca</span></div>
-    <div style={{ position: 'absolute', left: 50, right: 50, top: 640, height: 150, borderRadius: 18, background: NAR, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${e})`, boxShadow: '0 0 90px rgba(255,74,28,0.5)' }}><span style={{ fontWeight: 900, fontSize: 98, letterSpacing: -3, color: TIN }}>{url.slice(0, n)}</span></div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 822, textAlign: 'center', fontWeight: 900, fontSize: 64, letterSpacing: -2, color: '#fff', opacity: sale(t, a + 0.7) }}>Che, hagamos<span style={{ color: NAR }}>.</span></div>
-    <Sequence from={0} layout="none"><AlbusAccion accion="pelotita" W={1080} H={1190} S={250} desde={Math.round((a + 0.5) * 30)} /></Sequence>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 1420, textAlign: 'center', fontWeight: 700, fontSize: 34, color: '#fff', opacity: 0.8 * sale(t, a + 1) }}>El capítulo completo, en YouTube</div>
+    <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 32%, rgba(255,0,0,0.30) 0%, rgba(255,74,28,0) 48%)' }} />
+    <div style={{ position: 'absolute', left: 60, right: 60, top: 262, height: 420, borderRadius: 34, background: '#fff', transform: `scale(${y})`, boxShadow: '0 0 90px rgba(255,0,0,0.35)' }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 34, textAlign: 'center', fontWeight: 900, fontSize: 68, lineHeight: 1.04, letterSpacing: -2, color: TIN }}>Mirá el capítulo {CAP}<br />completo en</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 204, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 24 }}>
+        <svg width={170} height={120} viewBox="0 3.5 24 17" style={{ transform: `scale(${late})` }}><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#ff0000" /><path d="M9.545 15.568V8.432L15.818 12z" fill="#fff" /></svg>
+        <span style={{ fontWeight: 900, fontSize: 118, letterSpacing: -6, lineHeight: 1, color: TIN }}>YouTube</span>
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 344, textAlign: 'center', fontWeight: 800, fontSize: 42, color: '#c40000' }}>@CheHagamos</div>
+    </div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 722, textAlign: 'center', fontWeight: 900, fontSize: 58, letterSpacing: -2, color: '#fff', opacity: sale(t, web - 0.2) }}>Más planes <span style={{ color: SOL }}>en La Boca</span></div>
+    <div style={{ position: 'absolute', left: 60, right: 60, top: 806, height: 132, borderRadius: 18, background: NAR, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${e})` }}><span style={{ fontWeight: 900, fontSize: 92, letterSpacing: -3, color: TIN }}>{url.slice(0, n)}</span></div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 956, textAlign: 'center', fontWeight: 900, fontSize: 52, letterSpacing: -2, color: '#fff', opacity: sale(t, web + 0.4) }}>Che, hagamos<span style={{ color: NAR }}>.</span></div>
+    <Sequence from={0} layout="none"><AlbusAccion accion="pelotita" W={1080} H={1225} S={190} desde={Math.round((a + 0.5) * 30)} /></Sequence>
   </AbsoluteFill>;
 };
 
@@ -168,16 +178,16 @@ export const Barrio: React.FC<{ red: 'dig' | 'dtt'; W: Palabra[]; P: Paso[]; fin
         <g opacity={sol} transform={`translate(540 ${900 - 260 * sol})`}><circle r={620} fill="url(#solg)" opacity={0.6} /><circle r={330} fill="#ffe59a" /></g>
         {Array.from({ length: 5 }, (_, i) => <g key={i} opacity={0.26} fill="#fff" transform={`translate(${((i * 380 + f * (0.8 + i * 0.15) - cx * 0.08) % 1500 + 1500) % 1500 - 200} ${290 + ((i * 131) % 380)})`}><ellipse rx={150} ry={20} /><ellipse cx={-40} cy={-16} rx={70} ry={22} /><ellipse cx={44} cy={-12} rx={56} ry={17} /></g>)}
       </svg>
-      {titulo > 0 && <div style={{ position: 'absolute', left: 0, right: 0, top: (portada ? 320 : 290) + 420 * (1 - titulo), textAlign: 'center', opacity: Math.min(1, titulo * 1.6) }}><div style={{ fontWeight: 900, fontSize: 200, lineHeight: 1, letterSpacing: -7, color: '#fff', textShadow: `0 10px 0 ${NAR}, 0 18px 40px rgba(0,0,0,0.45)`, whiteSpace: 'nowrap' }}>LA BOCA</div>{portada && <div style={{ display: 'inline-block', marginTop: 22, background: TIN, color: SOL, fontWeight: 800, fontSize: 42, padding: '8px 24px 12px', borderRadius: 12 }}>La historia del barrio</div>}</div>}
+      {titulo > 0 && <div style={{ position: 'absolute', left: 0, right: 0, top: (portada ? 262 : 290) + 420 * (1 - titulo), textAlign: 'center', opacity: Math.min(1, titulo * 1.6) }}><div style={{ fontWeight: 900, fontSize: 200, lineHeight: 1, letterSpacing: -7, color: '#fff', textShadow: `0 10px 0 ${NAR}, 0 18px 40px rgba(0,0,0,0.45)`, whiteSpace: 'nowrap' }}>LA BOCA</div><div style={{ marginTop: 30 }}>{portada ? <span style={{ display: 'inline-block', background: SOL, color: TIN, fontWeight: 900, fontSize: 40, lineHeight: 1, padding: '14px 26px 16px', borderRadius: 12 }}>CAPÍTULO {CAP} · La historia del barrio</span> : <Capitulo />}</div></div>}
       {capa(Fondo, true)}
       {capa(Frente)}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 1130, bottom: 0, background: 'linear-gradient(180deg, rgba(18,18,18,0), rgba(18,18,18,0.72) 45%)' }} />
       {P.map((p, i) => p.e === 'mapa' ? <Mapa key={i} t={t} a={p.a} fin={P[i + 1].a} {...tMapa} /> : p.e === 'planes' ? <Planes key={i} t={t} f={f} a={p.a} fin={P[i + 1].a} en={tPlanes} /> : p.e === 'panuelo' ? <Medio key={i} t={t} f={f} a={p.a} fin={P[i + 1].a} v={Math.min(tOtra, P[i + 1].a - 0.9)} /> : null)}
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.42) 100%)' }} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 222, background: TIN }}><div style={{ position: 'absolute', left: 0, right: 0, bottom: 20, textAlign: 'center', fontWeight: 800, fontSize: 29, letterSpacing: 4, color: SOL }}>BUENOS AIRES, BARRIO POR BARRIO</div></div>
-      {!portada && P0.l1 && (() => { const s = sale(t, P0.a + (ix ? 0.45 : 0.1), 0.45) * (1 - lin(t, (P[ix + 1]?.a ?? fin) - 0.2, P[ix + 1]?.a ?? fin)); return <div style={{ position: 'absolute', left: 80, top: 268, borderLeft: `10px solid ${NAR}`, background: 'rgba(18,18,18,0.8)', padding: '14px 32px 20px 26px', color: '#fff', opacity: s, transform: `translateX(${-34 * (1 - s)}px)` }}><div style={{ fontWeight: 900, fontSize: P0.l1.length > 14 ? 58 : 84, lineHeight: 1.05, letterSpacing: -2, whiteSpace: 'nowrap' }}>{P0.l1}</div>{P0.l2 && <div style={{ fontWeight: 700, fontSize: 38, color: SOL, marginTop: 4 }}>{P0.l2}</div>}</div>; })()}
-      {P.filter((p) => p.e === 'cierre').map((p) => <Cierre key={p.a} t={t} a={p.a} />)}
-      {verSub && <div style={{ position: 'absolute', left: 80, right: 140, bottom: 600, display: 'flex', justifyContent: 'center' }}><div style={{ background: 'rgba(18,18,18,0.86)', borderRadius: 18, padding: '14px 30px 18px', fontWeight: 900, fontSize: 60, letterSpacing: -1, color: '#fff', whiteSpace: 'nowrap' }}>{(e === 'cierre' && /chehagamos|punto|com/.test(sub.map((q) => q.w).join(' ')) ? [{ t: sub[0].t, d: 1, w: 'chehagamos.com' }] : sub).map((p, i, L) => <span key={i} style={{ color: t >= p.t - 0.04 && (i === L.length - 1 || t < L[i + 1].t - 0.04) ? SOL : '#fff' }}>{p.w}{i < L.length - 1 ? ' ' : ''}</span>)}</div></div>}
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 222, background: TIN }}><div style={{ position: 'absolute', left: 0, right: 0, bottom: 20, textAlign: 'center', fontWeight: 800, fontSize: 29, letterSpacing: 3, whiteSpace: 'nowrap', color: SOL }}>BUENOS AIRES, BARRIO POR BARRIO<span style={{ color: '#fff' }}> · CAPÍTULO {CAP}</span></div></div>
+      {!portada && P0.l1 && (() => { const s = sale(t, P0.a + (ix ? 0.45 : 0.1), 0.45) * (1 - lin(t, (P[ix + 1]?.a ?? fin) - 0.2, P[ix + 1]?.a ?? fin)); return <div style={{ position: 'absolute', left: 80, top: 268, borderLeft: `10px solid ${NAR}`, background: 'rgba(18,18,18,0.8)', padding: '14px 32px 20px 26px', color: '#fff', opacity: s, transform: `translateX(${-34 * (1 - s)}px)` }}><div style={{ fontWeight: 900, fontSize: P0.l1.length > 14 ? 58 : 84, lineHeight: 1.05, letterSpacing: -2, whiteSpace: 'nowrap' }}>{P0.l1}</div>{P0.cap && <div style={{ margin: '14px 0 8px' }}><Capitulo /></div>}{P0.l2 && <div style={{ fontWeight: 700, fontSize: 38, color: SOL, marginTop: 4 }}>{P0.l2}</div>}</div>; })()}
+      {P.filter((p) => p.e === 'cierre').map((p) => <Cierre key={p.a} t={t} a={p.a} web={p.k ?? p.a + 2.4} />)}
+      {verSub && <div style={{ position: 'absolute', left: 80, right: 140, bottom: 600, display: 'flex', justifyContent: 'center' }}><div style={{ background: 'rgba(18,18,18,0.86)', borderRadius: 18, padding: '14px 30px 18px', fontWeight: 900, fontSize: 60, letterSpacing: -1, color: '#fff', whiteSpace: 'nowrap' }}>{(e === 'cierre' && /chehagamos|punto|\bcom\b/.test(sub.map((q) => q.w).join(' ')) ? [{ t: sub[0].t, d: 1, w: 'chehagamos.com' }] : sub).map((p, i, L) => <span key={i} style={{ color: t >= p.t - 0.04 && (i === L.length - 1 || t < L[i + 1].t - 0.04) ? SOL : '#fff' }}>{p.w}{i < L.length - 1 ? ' ' : ''}</span>)}</div></div>}
       {!portada && <Sonido red={red} cortes={P.slice(1).map((p) => p.a)} dig={P.find((p) => p.e === 'cierre')!.a} fin={fin} />}
     </AbsoluteFill>
   );

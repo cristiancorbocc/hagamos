@@ -95,5 +95,27 @@
     "motivo": "Dueño 14/12: queda privado hasta que el dueño lo borre",
     "at": "2026-12-15T11:01:14.699Z",
     "noBorrado": "The video that you are trying to update cannot be found. Check the value of the <code>id</code> field in the request body to ensure that it is correct."
+  },
+  {
+    "network": "facebook",
+    "id": "1074605515661611",
+    "stem": "2026-12-27-7",
+    "motivo": "Dueño 27/12: la voz decía «Sí» y la placa «NO»; sale la versión corregida",
+    "at": "2026-12-27T22:26:43.510Z"
+  },
+  {
+    "network": "youtube",
+    "id": "6byGoRJRZxU",
+    "stem": "2026-12-27-7",
+    "motivo": "Dueño 27/12: la voz decía «Sí» y la placa «NO»; sale la versión corregida",
+    "at": "2026-12-27T22:26:48.312Z"
+  },
+  {
+    "network": "threads",
+    "id": "18002128107048298",
+    "stem": "2026-12-27-7",
+    "motivo": "Dueño 27/12: la voz decía «Sí» y la placa «NO»; sale la versión corregida",
+    "at": "2026-12-27T22:58:02.147Z",
+    "noBorrado": "Application does not have permission for this action"
   }
 ]

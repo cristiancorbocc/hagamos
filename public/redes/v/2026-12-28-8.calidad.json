@@ -1,11 +1,11 @@
 {
-  "guion": "10b83da67b26c45d",
+  "guion": "bba0d25be4fa411b",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3330276,
-  "seconds": 40.1,
+  "bitrate": 2754154,
+  "seconds": 42,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -14,12 +14,12 @@
   "portada": 0,
   "hechoAfuera": {
     "aprobadoPor": "robot (molde aprobado por el dueño)",
-    "fecha": "2026-12-26",
+    "fecha": "2026-12-27",
     "molde": "de-que-barrio",
     "musica": "Música: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-26T15:17:22.535Z",
+  "at": "2026-12-28T00:46:44.206Z",
   "ok": true,
   "problems": [],
-  "sha256": "265674a0021c783331f2422ec4340521449cc3453a181b2dc43f2a46743253a4"
+  "sha256": "ea2a11ff9ace99a676afb33daa768c9b2f9c194c83ed761bc3f57c475d8282e7"
 }

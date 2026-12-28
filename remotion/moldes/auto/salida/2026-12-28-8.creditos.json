@@ -1,76 +1,85 @@
 {
  "fotos": {
-  "r1": {
-   "medida": [
-    1800,
-    2400
-   ],
-   "autor": "Frodar",
-   "lic": "CC BY-SA 4.0",
-   "archivo": "Basílica de Flores.jpg"
-  },
-  "r2": {
-   "medida": [
-    1800,
-    2400
-   ],
-   "autor": "Vi238",
-   "lic": "CC BY-SA 3.0",
-   "archivo": "Basílica de San José de Flores vista desde la plaza.JPG"
-  },
-  "r3": {
-   "medida": [
-    2400,
-    1600
-   ],
-   "autor": "Hernán Piñera from Marbella",
-   "lic": "CC BY-SA 2.0",
-   "archivo": "San José de Flores (39690414084).jpg"
-  },
-  "t1": {
+  "a1": {
    "medida": [
     2400,
     1800
    ],
-   "autor": "Sombra Inquieta",
+   "autor": "C09pp",
    "lic": "CC BY-SA 4.0",
-   "archivo": "Estación Retiro, Buenos Aires.jpg"
+   "archivo": "Fachada abasto.jpg"
   },
-  "t2": {
+  "a2": {
    "medida": [
-    2400,
-    1804
+    1535,
+    2047
    ],
-   "autor": "Carlos Ravazzani",
+   "autor": "Paulo JC Nogueira",
    "lic": "CC BY-SA 3.0",
-   "archivo": "ESTACION RETIRO.JPG"
+   "archivo": "Mercado de Abasto Provedor, Buenos Aires - Argentina - panoramio.jpg"
   },
-  "t3": {
+  "a3": {
    "medida": [
-    2400,
-    1600
+    1800,
+    2400
    ],
-   "autor": "Defensoría del Pueblo de la Ciudad de Buenos Aires",
+   "autor": "C09pp",
    "lic": "CC BY-SA 4.0",
-   "archivo": "DefPuebloCABA - Estación Retiro Mitre (5).jpg"
+   "archivo": "Techo mercado de abasto.jpg"
   },
-  "c1": {
+  "g1": {
    "medida": [
     2400,
-    1800
+    2121
    ],
-   "autor": "Andrew Milligan sumo",
-   "lic": "CC BY 2.0",
-   "archivo": "Bosques de Palermo, Buenos Aires (26920710171).jpg"
+   "autor": "Jrivell",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Galerías Pacífico Buenos Aires.jpg"
   },
-  "c2": {
+  "g2": {
    "medida": [
-    2400,
-    1600
+    1600,
+    2400
    ],
-   "autor": "Gustav´s from Caracas, Venezuela",
+   "autor": "Dennis G. Jarvis",
    "lic": "CC BY-SA 2.0",
-   "archivo": "Bosques de Palermo (5298452559).jpg"
+   "archivo": "Argentina-02436 - Galerias Pacífico Mall (49024399697).jpg"
+  },
+  "g3": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Eugenio Hansen, OFS",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Galerías Pacífico .jpg"
+  },
+  "m1": {
+   "medida": [
+    2400,
+    1807
+   ],
+   "autor": "BugWarp",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Movistar Arena junio de 2025 - BugWarp 01.jpg"
+  },
+  "m2": {
+   "medida": [
+    2400,
+    1807
+   ],
+   "autor": "BugWarp",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Movistar Arena junio de 2025 - BugWarp 02.jpg"
+  },
+  "m3": {
+   "medida": [
+    2400,
+    1807
+   ],
+   "autor": "BugWarp",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Movistar Arena junio de 2025 - BugWarp 04.jpg"
   }
  },
  "musica": {

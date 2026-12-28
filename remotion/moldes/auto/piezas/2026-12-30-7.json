@@ -1,0 +1,427 @@
+{
+ "stem": "2026-12-30-7",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Cut and Run",
+  "credito": "Música: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-carlos-thays (oficial, verificada por la curaduría el 14/12/2026: Parque Carlos Thays, en Recoleta, más de cuatro hectáreas sobre Libertador y Callao, donde funcionó el parque de diversiones Italpark hasta 1990; esculturas de Marta Minujín dedicada a las Naciones Unidas, Torso Masculino de Fernando Botero y El Árbol de Néstor Basterretxea; en la esquina, la antigua torre de agua de 1915, hoy sede del Museo de Arquitectura; no se pudo reabrir el 28/12/2026 por falta de red a sitios oficiales)"
+ ],
+ "fotos": {
+  "par": {
+   "file": "Parque Thays.jpg"
+  },
+  "pal": {
+   "file": "Palm (23916304894).jpg"
+  },
+  "esc": {
+   "file": "Parque Thays Sculpture.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Miércoles, saliste del laburo y querés caminar? Tres planes a pie en el Parque Carlos Thays, en Recoleta, con más de cuatro hectáreas."
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Uno: caminá donde estuvo el parque de diversiones Italpark, que funcionó acá hasta 1990, según la Ciudad."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Dos: buscá las esculturas de Marta Minujín, de Fernando Botero y El Árbol de Néstor Basterretxea."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Tres: llegá hasta la esquina y mirá la torre de agua de 1915, que hoy es el Museo de Arquitectura."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Y de yapa, los tres planes están juntos, sobre Libertador y Callao."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Confirmá horarios antes de ir. Guardalo y mandáselo a quien sale del laburo y no sabe adónde caminar."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "senala",
+  "gancho": {
+   "tema": "PARQUE CARLOS THAYS",
+   "lineas": [
+    {
+     "t": "MIÉRCOLES",
+     "en": 0
+    },
+    {
+     "t": "QUERÉS CAMINAR",
+     "en": "@intro:caminar"
+    }
+   ],
+   "tError": "@intro:Thays",
+   "sello": [
+    "ITALPARK",
+    "HASTA 1990"
+   ],
+   "planos": [
+    {
+     "src": "@foto:par",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.66
+     },
+     "credito": "@credito:par"
+    },
+    {
+     "src": "@foto:esc",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.42
+     },
+     "credito": "@credito:esc"
+    },
+    {
+     "src": "@foto:pal",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "credito": "@credito:pal"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "EX",
+     "ITALPARK"
+    ],
+    "tTitulo": "@uno:Italpark",
+    "chips": [
+     {
+      "t": "ITALPARK",
+      "en": "@uno:Italpark"
+     },
+     {
+      "t": "HASTA 1990",
+      "en": "@uno:1990"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:par",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.66
+      },
+      "credito": "@credito:par"
+     },
+     {
+      "src": "@foto:pal",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "credito": "@credito:pal"
+     }
+    ],
+    "resumen": "EL EX ITALPARK"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "BUSCÁ LAS",
+     "ESCULTURAS"
+    ],
+    "tTitulo": "@dos:esculturas",
+    "chips": [
+     {
+      "t": "MINUJÍN",
+      "en": "@dos:Minujín"
+     },
+     {
+      "t": "BOTERO",
+      "en": "@dos:Botero"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:esc",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.42
+      },
+      "credito": "@credito:esc"
+     },
+     {
+      "src": "@foto:par",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "credito": "@credito:par"
+     }
+    ],
+    "resumen": "LAS ESCULTURAS"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "TORRE DE",
+     "AGUA, 1915"
+    ],
+    "tTitulo": "@tres:torre",
+    "chips": [
+     {
+      "t": "TORRE DE AGUA",
+      "en": "@tres:torre"
+     },
+     {
+      "t": "MUSEO",
+      "en": "@tres:Museo"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:pal",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "credito": "@credito:pal"
+     },
+     {
+      "src": "@foto:par",
+      "a": {
+       "x": 0.7,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.7,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:par"
+     }
+    ],
+    "resumen": "TORRE DE AGUA"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "LIBERTADOR",
+    "Y CALLAO"
+   ],
+   "tTitulo": "@yapa:Libertador",
+   "chips": [
+    {
+     "t": "LIBERTADOR",
+     "en": "@yapa:Libertador"
+    },
+    {
+     "t": "CALLAO",
+     "en": "@yapa:Callao"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:par",
+     "a": {
+      "x": 0.78,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.72,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:par"
+    },
+    {
+     "src": "@foto:pal",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:pal"
+    }
+   ],
+   "resumen": "UN SOLO PARQUE"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "CONFIRMÁ HORARIOS",
+    "MANDÁSELO A QUIEN",
+    "NO SABE ADÓNDE IR"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Miércoles, saliste del laburo y querés caminar? El Parque Carlos Thays, en Recoleta, tiene más de cuatro hectáreas y tres planes a pie."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: caminá donde estuvo el parque de diversiones Italpark, que funcionó acá hasta 1990, según la Ciudad."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: buscá las esculturas de Marta Minujín, de Fernando Botero y El Árbol de Néstor Basterretxea."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: llegá hasta la esquina y mirá la torre de agua de 1915, que hoy es el Museo de Arquitectura."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, los tres planes están juntos, en el Parque Carlos Thays, sobre Libertador y Callao."
+    },
+    {
+     "k": "fin",
+     "texto": "Confirmá horarios antes de ir. ¿A quién te llevás a caminar?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Y así se corta el miércoles en el Parque Carlos Thays. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Querés caminar por Recoleta un miércoles después del trabajo? El Parque Carlos Thays, sobre Libertador y Callao, tiene más de cuatro hectáreas, según la Ciudad."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: caminá donde estuvo el parque de diversiones Italpark, que funcionó acá hasta 1990, según la Ciudad."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: buscá las esculturas de Marta Minujín, de Fernando Botero y El Árbol de Néstor Basterretxea."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: llegá hasta la esquina y mirá la torre de agua de 1915, que hoy es el Museo de Arquitectura."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, en el Parque Carlos Thays los tres planes están juntos, sobre Libertador y Callao."
+    },
+    {
+     "k": "fin",
+     "texto": "Confirmá horarios antes de ir. Guardalo para tu próxima caminata y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más paseos así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

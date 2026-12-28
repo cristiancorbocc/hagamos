@@ -1,11 +1,11 @@
 {
-  "guion": "345ae6579cf49f32",
+  "guion": "2f84cdb7b72c221f",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4361928,
-  "seconds": 29.6,
+  "bitrate": 4404934,
+  "seconds": 30.6,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -14,12 +14,12 @@
   "portada": 0,
   "hechoAfuera": {
     "aprobadoPor": "robot (molde aprobado por el dueño)",
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-27",
     "molde": "barrio-que-no",
     "musica": "Música: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-23T05:47:36.610Z",
+  "at": "2026-12-27T23:01:26.280Z",
   "ok": true,
   "problems": [],
-  "sha256": "b6ac52e4cb0ceee28832ce52cd4b0ec8bb9e648d7c6cfdcc90e5c55d2260d681"
+  "sha256": "684ae788e29c297c38a8591dc384a8355550761a06d06447c67039ceee62bdd2"
 }

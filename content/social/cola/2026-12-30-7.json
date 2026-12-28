@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-30",
+  "publishAt": "18:30",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Parque Carlos Thays, Recoleta: Italpark, esculturas y torre #Shorts",
+    "description": "Qué hacer a pie en el Parque Carlos Thays, en Recoleta, después del trabajo: el ex Italpark, las esculturas de Marta Minujín, Fernando Botero y Néstor Basterretxea y la torre de agua de 1915, según la Ciudad. Confirmá horarios antes de ir. https://www.chehagamos.com/lugares/parque-carlos-thays\n\nMúsica: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #recoleta #paseo"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares/parque-carlos-thays",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-26",
+    "que": "Molde «Sin sufrir»: tres planes a pie en el Parque Carlos Thays, en Recoleta, para un miércoles después del trabajo, y una yapa.",
+    "musica": "Música: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-carlos-thays"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Parque Carlos Thays sin sufrir",
+      "subtitle": "Recoleta"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Saliste del laburo y querés caminar? Tres planes a pie en el Parque Carlos Thays, en Recoleta.\n\n1. Caminá donde estuvo el parque de diversiones Italpark, hasta 1990, según la Ciudad.\n2. Buscá las esculturas de Marta Minujín, de Fernando Botero y El Árbol de Néstor Basterretxea.\n3. Llegá hasta la esquina y mirá la torre de agua de 1915, hoy Museo de Arquitectura.\nDe yapa: los tres planes están juntos, sobre Libertador y Callao.\n\nConfirmá horarios antes de ir. Guardalo y mandáselo a quien sale del laburo y no sabe adónde caminar. Más planes: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #recoleta #paseo"
+  },
+  "facebook": {
+    "text": "¿Miércoles, saliste del laburo y querés caminar? El Parque Carlos Thays, en Recoleta, tiene más de cuatro hectáreas, esculturas de Marta Minujín, Fernando Botero y Néstor Basterretxea, y una torre de agua de 1915, según la Ciudad. Confirmá horarios antes de ir. ¿A quién te llevás a caminar? https://www.chehagamos.com/lugares/parque-carlos-thays\n\nMúsica: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Parque Carlos Thays sin sufrir",
+    "caption": "¿Saliste del laburo y querés caminar? El Parque Carlos Thays, en Recoleta, tiene el ex Italpark y esculturas.\nMás planes: link en el perfil. #buenosaires #recoleta #paseo\n\nMúsica: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-28"
+  }
+}

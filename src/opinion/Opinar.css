@@ -1,0 +1,68 @@
+/* "¿Fuiste? ¿Valió la pena?" (27/12/2026): se baja con las fichas y Mi lista. */
+.opinar {
+  margin: var(--s5) 0;
+  padding: var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.opinar__titulo {
+  margin: 0 0 var(--s3);
+  font-size: 1.125rem;
+}
+.opinar__media {
+  margin: 0 0 var(--s3);
+}
+.opinar__notas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s2);
+}
+.opinar__nota {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: var(--s2) 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+.opinar__nota b {
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+.opinar__nota:hover {
+  background: var(--brand-tint);
+}
+.opinar__nota:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.opinar__form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2);
+}
+.opinar__form textarea {
+  width: 100%;
+  padding: var(--s3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.opinar__aviso {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}

@@ -172,7 +172,7 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
     ],
     coords: [-27.3665, -55.8943],
     fuentes: ['https://es.wikipedia.org/wiki/San_Ignacio_Miní', 'https://es.wikipedia.org/wiki/San_Ignacio_(Misiones)', 'https://es.wikipedia.org/wiki/Posadas_(Argentina)', VUELOS_AEROLINEAS],
-    verified: '2026-12-11',
+    verified: '2026-12-28',
   },
   {
     slug: 'merlo',

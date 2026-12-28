@@ -3,7 +3,7 @@
   "publishAt": "18:30",
   "pillar": "Historia y datos",
   "molde": "ciudad-numeros",
-  "estilo": "naranja",
+  "estilo": "papel",
   "music": "ninguna",
   "youtube": {
     "title": "Basílica del Pilar, en Recoleta, en números: 294 años #Shorts",
@@ -17,7 +17,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-naranja"
+    "variante": "tipo-papel"
   },
   "link": "https://www.chehagamos.com/barrios/recoleta",
   "piezaDelDueno": {
@@ -76,6 +76,6 @@
   },
   "revision": {
     "por": "robot",
-    "fecha": "2026-12-26"
+    "fecha": "2026-12-27"
   }
 }

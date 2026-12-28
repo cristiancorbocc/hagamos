@@ -1322,6 +1322,34 @@ details.juego-anfitrion .juego-lista {
   background: var(--sun);
   color: var(--on-sun);
 }
+.juegos-caja--pasaporche {
+  background: #16336b;
+  color: #fff;
+}
+.juegos-caja--pasaporche .juegos-caja-titulo {
+  color: #f2c65a;
+}
+/* El patrocinio en la grilla: mismo alto y aire que las otras tres. */
+.juegos-lista .juegos-caja--patrocinio {
+  height: 100%;
+  margin: 0;
+  gap: var(--s2);
+  padding: var(--s4);
+}
+.juegos-lista .juegos-patro-titulo {
+  font-size: clamp(1.625rem, 7.5vw, 2.25rem);
+}
+.juegos-lista .juegos-patro-pie {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2);
+}
+.juegos-lista .juegos-caja--patrocinio .juegos-caja-texto {
+  font-size: 1rem;
+}
+.juegos-lista .juegos-caja--patrocinio .juegos-caja-cta {
+  align-self: flex-start;
+}
 .juegos-caja-arriba {
   display: flex;
   align-items: center;

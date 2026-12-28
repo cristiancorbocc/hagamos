@@ -25,6 +25,9 @@ export function looksEnglish(line) {
   return en >= 3 && en / words.length >= 0.3 && es <= en / 4;
 }
 
+/** Cuántas palabras inglesas tiene: con menos de 3, looksEnglish nunca da positivo (y sacar nombres solo las baja). */
+const inglesas = (line) => (line.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-zñ']+/g) ?? []).filter((w) => EN_WORDS.has(w)).length;
+
 /** Texto visible de una página (sin scripts, estilos ni etiquetas). */
 export const visibleLines = (html) =>
   (html.split(/<body[^>]*>/)[1] ?? '')
@@ -61,6 +64,13 @@ if (process.argv[1]?.endsWith('check-idioma.mjs')) {
   const titles = englishGuideTitles();
   const names = properNames().sort((a, b) => b.length - a.length);
   const problems = [];
+  // Cada línea se mira una sola vez (27/12/2026: miles se repiten entre páginas y el control tardaba más de 7 minutos), y
+  // los nombres propios se sacan solo de las que tienen palabras inglesas suficientes para dar positivo.
+  const vistas = new Map();
+  const enIngles = (line) => {
+    if (!vistas.has(line)) vistas.set(line, !/^Música:/.test(line) && inglesas(line) >= 3 && looksEnglish(names.reduce((l, n) => l.split(n).join(' '), line)));
+    return vistas.get(line);
+  };
   let pages = 0;
   for (const f of walk('dist')) {
     const html = readFileSync(f, 'utf8');
@@ -69,7 +79,7 @@ if (process.argv[1]?.endsWith('check-idioma.mjs')) {
     const page = f.split(sep).slice(1).join('/');
     for (const t of titles) if (html.includes(t.replace(/&/g, '&amp;')) || html.includes(t)) problems.push(`${page}: lista la guía en inglés "${t}"`);
     // Créditos de música ("Música: «tema», autor, licencia"): el nombre del tema va como se llama, aunque sea en inglés.
-    for (const line of visibleLines(html)) if (!/^Música:/.test(line.trim()) && looksEnglish(names.reduce((l, n) => l.split(n).join(' '), line))) problems.push(`${page}: texto en inglés: "${line.slice(0, 100)}"`);
+    for (const line of visibleLines(html)) if (enIngles(line)) problems.push(`${page}: texto en inglés: "${line.slice(0, 100)}"`);
   }
   if (problems.length) {
     console.error(`Idioma: ${problems.length} problema(s) en páginas en español:\n- ${[...new Set(problems)].slice(0, 40).join('\n- ')}`);

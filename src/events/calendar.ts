@@ -73,12 +73,12 @@ export function googleCalendarUrl(e: AgendaEvent, siteUrl: string, now: Date = n
   return `https://calendar.google.com/calendar/render?${q.toString()}`;
 }
 
-export function buildIcs(e: AgendaEvent, now: Date = new Date()): string {
+function eventosIcs(e: AgendaEvent, now: Date): string[] {
   const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const slots = calendarSlots(e, todayInBuenosAires(now));
   const location = [e.venue, e.address, 'Ciudad de Buenos Aires'].filter(Boolean).join(', ');
   const description = `${e.schedule}\nConfirmá horarios en la fuente: ${e.sourceUrl}`;
-  const events = slots.flatMap(({ start, end, timed }, i) => [
+  return slots.flatMap(({ start, end, timed }, i) => [
     'BEGIN:VEVENT',
     `UID:${e.id}-${i}@che-hagamos`,
     `DTSTAMP:${stamp}`,
@@ -95,6 +95,11 @@ export function buildIcs(e: AgendaEvent, now: Date = new Date()): string {
     'END:VALARM',
     'END:VEVENT',
   ]);
+}
+
+/** Una actividad o varias ("Agendar mi lista"): un solo archivo, cada una con su aviso. */
+export function buildIcs(e: AgendaEvent | readonly AgendaEvent[], now: Date = new Date()): string {
+  const events = [e].flat().flatMap((x: AgendaEvent) => eventosIcs(x, now));
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${SITE_NAME}//Agenda//ES`, 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR', ''].join('\r\n');
 }
 
@@ -106,12 +111,12 @@ export function icsDataUrl(e: AgendaEvent, now?: Date): string {
  * Descarga el .ics con un Blob (más compatible que navegar a un link data:, que algunos navegadores bloquean).
  * Devuelve false si el navegador no lo permite, para dejar actuar al link de respaldo.
  */
-export function downloadIcs(e: AgendaEvent): boolean {
+export function downloadIcs(e: AgendaEvent | readonly AgendaEvent[]): boolean {
   if (typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') return false;
   const url = URL.createObjectURL(new Blob([buildIcs(e)], { type: 'text/calendar;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = icsFileName(e);
+  a.download = 'id' in e ? icsFileName(e) : 'mi-lista-che-hagamos.ics';
   document.body.appendChild(a);
   a.click();
   a.remove();

@@ -35,6 +35,8 @@ export function otherLanguagePath(path: string): string {
   const clean = path.replace(/\/+$/, '') || '/';
   if (clean === '/en') return '/de-visita';
   if (clean === '/de-visita') return '/en';
+  if (clean === '/mis-dias') return '/en/my-days';
+  if (clean === '/en/my-days') return '/mis-dias';
   if (clean === '/en/places') return '/lugares';
   if (clean === '/lugares') return '/en/places';
   if (clean === '/en/guides') return '/blog';

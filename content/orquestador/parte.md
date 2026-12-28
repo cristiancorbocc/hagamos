@@ -1,18 +1,21 @@
-# Parte del orquestador · 2026-12-26 23:38 (Buenos Aires)
+# Parte del orquestador · 2026-12-27 23:37 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
 
-**Estado general: 🟡**
+**Estado general: 🔴**
 
 ## Redes (relojito)
 
-- 🟢 Turnos de hoy ya vencidos: 6, todos salieron en las 5 redes del robot (TikTok, a la bandeja).
-- 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
-- 🟡 Puntualidad de la semana: 19/12 al 25/12: 86 % en hora (179 de 207; Instagram 94 %, Facebook 91 %, TikTok (bandeja) 88 %, YouTube 91 %, Threads 70 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟢 Pinterest (5 pines por día): hoy 5/5 (tocaban 5 a las 23:38), último pin 2026-12-26 19:33.
-- Seguidores (la meta de las redes): Instagram 11 (sin 7 días) · Facebook 3 (+2 en 7 días) · YouTube 27 (+13 en 7 días) · Threads 1 (0 en 7 días) · TikTok 40 (+16 en 7 días)
-- 🟢 TikTok (lo publica el dueño desde la bandeja): 18 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 19 enviados. Se publican desde la notificación de TikTok.
+- 🔴 Turnos de hoy ya vencidos: 6.
+  - 18:30 (`publicado/2026-12-27-7.json`): salió 88 min tarde (facebook, tiktok, youtube)
+  - 20:30 (`publicado/2026-12-27-8.json`): salió 82 min tarde (threads)
+  - 22:00 (`publicado/2026-12-27-4.json`): falta en threads
+- 🟡 Fallos de ayer y hoy (`content/social/turnos/`): 1 fallo(s) sin recuperar entre ayer y hoy: threads ×1 (2026-12-27-4: Error validating access token: The session has been invalidated because the user changed t)
+- 🟡 Puntualidad de la semana: 20/12 al 26/12: 86 % en hora (173 de 201; Instagram 92 %, Facebook 91 %, TikTok (bandeja) 88 %, YouTube 91 %, Threads 70 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 1. Detalle: `node scripts/social/puntualidad.mjs`.
+- 🟢 Pinterest (5 pines por día): hoy 5/5 (tocaban 5 a las 23:37), último pin 2026-12-27 19:27.
+- Seguidores (la meta de las redes): Instagram 11 (sin 7 días) · Facebook 3 (+2 en 7 días) · YouTube 27 (+10 en 7 días) · Threads 1 (0 en 7 días) · TikTok 44 (+19 en 7 días)
+- 🟢 TikTok (lo publica el dueño desde la bandeja): 19 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 20 enviados. Se publican desde la notificación de TikTok.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
 
 ## Robots y agentes
@@ -47,21 +50,21 @@
 | 🟢 | Resumen semanal (lunes) | cron cambiado después de la última hora programada: se mide desde la próxima |
 | 🟡 | Agenda desde la PC (Teatrina) | no se pudo medir: la copia del repo es corta (git fetch --unshallow y repetí) |
 
-- Actions: 27029 min en 2026-12 en 3706 corridas (top 3: CI 9602 min, Subida a Cloudflare 6212 min, Redes 3577 min)
+- Actions: 28476 min en 2026-12 en 3853 corridas (top 3: CI 10012 min, Subida a Cloudflare 6646 min, Redes 3786 min)
 
 ## Páginas clave en Google
 
-- 🟢 30 páginas clave aparecen bien
+- 🟡 1 de 30 páginas clave para mirar: 🟡 `/agenda/finde-30-y-31-de-enero`: Google no la relee desde el 16/12. Qué hacer: docs/SEO_GEO.md § Alarma de indexación
 
 ## Experimentos (registro único)
 
-- 26 experimentos para leer esta semana, 13 sin datos (19 con la fecha ya vencida; detalle en content/experimentos.md)
+- 28 experimentos para leer esta semana, 15 sin datos (21 con la fecha ya vencida; detalle en content/experimentos.md)
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 317 ms) · 1862 planes en la guía (piso 1000)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 378 ms) · 2017 planes en la guía (piso 1000)
 - 🟢 Recorrido del robot guardián: 2000 páginas sin problemas
-- 🟢 Cobertura de la agenda: 1058 planes vigentes · próximos 14 días: 92 % con hora (meta 90) y 57 % con costo confirmado (meta 80) · Firecrawl: quedan 957 de 1000 hasta el 06/01 (88 por día) · gasto del período por quién: curador 42, import-events 2, navegador 0 · lecturas gratis por el navegador propio: 53
+- 🟢 Cobertura de la agenda: 1211 planes vigentes · próximos 14 días: 93 % con hora (meta 90) y 58 % con costo confirmado (meta 80) · Firecrawl: quedan 516 de 1000 hasta el 06/01 (52 por día) · gasto del período por quién: curador 44, import-events 4, navegador 0 · lecturas gratis por el navegador propio: 54
 
 ## Números (medición)
 
@@ -69,20 +72,22 @@
 
 | Indicador | Valor |
 |---|---|
-| Sesiones (7 días) | 442 (▲ 165 %) |
-| Sesiones con interacción (7 días) | 345 (▲ 205 %) |
-| Tasa de interacción (1 − rebote) | 78 % |
-| Permanencia promedio | 132 s (▼ 42 %) |
-| Meta del mes | 898 de 2000 (44.9 %) · ritmo 7 d 63/día · hace falta 184/día |
-| ↳ Google | 195 sesiones (▲ 76 %) · 61 s · rebote 17 % |
-| ↳ Bing | 6 sesiones (▲ 100 %) · 7 s · rebote 67 % |
-| ↳ Otros buscadores | 4 sesiones · 51 s · rebote 25 % |
-| ↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude) | 128 sesiones · 63 s · rebote 20 % |
-| ↳ Redes sociales | 12 sesiones (▼ 56 %) · 170 s · rebote 25 % |
-| ↳ Directo | 96 sesiones (▲ 269 %) · 62 s · rebote 29 % |
+| Sesiones (7 días) | 596 (▲ 217 %) |
+| Sesiones con interacción (7 días) | 449 (▲ 245 %) |
+| Tasa de interacción (1 − rebote) | 75 % |
+| Permanencia promedio | 133 s (▼ 37 %) |
+| Meta del mes | 1089 de 2000 (54.5 %) · ritmo 7 d 85/día · hace falta 183/día |
+| ↳ Google | 237 sesiones (▲ 90 %) · 67 s · rebote 17 % |
+| ↳ Bing | 6 sesiones (▲ 20 %) · 10 s · rebote 67 % |
+| ↳ Otros buscadores | 3 sesiones (▲ 200 %) · 66 s · rebote 0 % |
+| ↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude) | 220 sesiones · 56 s · rebote 27 % |
+| ↳ Redes sociales | 15 sesiones (▼ 44 %) · 122 s · rebote 33 % |
+| ↳ Directo | 114 sesiones (▲ 280 %) · 62 s · rebote 33 % |
+| ↳ Las IAs mandan a | /agenda/este-finde (35) · /agenda/hoy (31) · /agenda/navidad (25) · /agenda/fin-de-ano (12) · /agenda/nochebuena (11) · 60 % a páginas de fecha |
+| ↳ Qué hace esa gente | 34 fueron a entradas o a la fuente · 2 compartieron · 3 guardaron |
 
-- 🟡 Meta del mes fuera de ritmo: proyección 1276 contra 2000.
-- 🟡 Redes sociales cayó 56 % contra la semana anterior.
+- 🟡 Meta del mes fuera de ritmo: proyección 1514 contra 2000.
+- 🟡 Redes sociales cayó 44 % contra la semana anterior.
 - 🟡 Posible robot en Analytics: pantalla 432x984, Spanish, Argentina (San Nicolas de los Arroyos): 3 sesiones, 0 % con interacción, 0 s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md).
 
 ## Mediciones de hoy y vencidas
@@ -92,11 +97,12 @@
 ## Vencimientos y orden
 
 - 🟢 Vencimiento de tokens: 2 al día.
-- 🟢 ESTADO.md: 130 líneas, dentro de la regla.
+- 🟡 ESTADO.md: 134 líneas (la regla es ~120): condensar ESTADO.md.
 
 ## 👤 Para charlar con el dueño
 
-- Nada pendiente que dependa del dueño.
+- 👤 Para el dueño: bajar las fotos de Salto y Suipacha desde otra red (comando en la bitácora del 26/12) para que entren las dos. _(content/escapadas/bitacora.md)_
+- 👤 Para el dueño: si el 10/01 siguen sin fuente de 2026, conviene que una sesión con red mire a mano Doda, V_ONCE y La Ópera antes del tope del 16/01. _(content/guardian/bitacora.md)_
 
 ## Avisos del parte
 

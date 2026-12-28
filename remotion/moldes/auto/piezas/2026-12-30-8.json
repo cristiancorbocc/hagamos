@@ -1,0 +1,475 @@
+{
+  "stem": "2026-12-30-8",
+  "molde": "mito-o-verdad",
+  "tipo": "segmentos",
+  "componente": "mito",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Move Forward",
+    "credito": "Música: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-%C3%B3pera (oficial; verificada por la curaduría el 11/12/2026, ficha teatro-opera de src/places/details.ts: raíces en 1872, cuando fue el primer teatro porteño con luz de gas; el edificio actual es de 1936, con fachada art decó inspirada en el Rex de París; desde fines de los noventa recibe grandes musicales y conciertos; sobre la avenida Corrientes, San Nicolás)"
+  ],
+  "fotos": {
+    "pa": {
+      "file": "Buenos Aires - Avenida Corrientes - Teatro Opera.jpg"
+    },
+    "pb": {
+      "file": "Teatro Citi Opera.JPG"
+    },
+    "pc": {
+      "pexels": 37919823
+    }
+  },
+  "segmentos": [
+    {
+      "k": "intro",
+      "at": 0.05,
+      "pad": 0.05,
+      "gap": 0.3,
+      "texto": "¿Cuánto sabés del Teatro Ópera, en la avenida Corrientes? Van tres frases. Contá cuántas acertás."
+    },
+    {
+      "k": "c1",
+      "gap": 1.5,
+      "minBeats": 3,
+      "texto": "¿El edificio de hoy es de 1872?"
+    },
+    {
+      "k": "v1",
+      "pad": 0.12,
+      "gap": 0.35,
+      "minBeats": 5,
+      "texto": "Mito. Sus raíces son de 1872, pero el edificio actual es de 1936."
+    },
+    {
+      "k": "c2",
+      "gap": 1.5,
+      "minBeats": 3,
+      "texto": "¿Fue el primer teatro porteño con luz de gas?"
+    },
+    {
+      "k": "v2",
+      "pad": 0.12,
+      "gap": 0.35,
+      "minBeats": 5,
+      "texto": "Verdad. En 1872 fue el primer teatro de Buenos Aires con luz de gas."
+    },
+    {
+      "k": "c3",
+      "gap": 1.5,
+      "minBeats": 3,
+      "texto": "¿Su fachada art decó se inspiró en el Colón?"
+    },
+    {
+      "k": "v3",
+      "pad": 0.12,
+      "gap": 0.35,
+      "minBeats": 5,
+      "texto": "Mito. Se inspiró en el Rex de París."
+    },
+    {
+      "k": "fin",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 5,
+      "texto": "Guardalo y contanos cuántas acertaste."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más lugares así, en un toque. chehagamos punto com"
+    }
+  ],
+  "drop": "@v1",
+  "corte": {
+    "loop": 8,
+    "albus": "salta",
+    "intro": {
+      "lineas": [
+        "TEATRO ÓPERA",
+        "3 DATOS",
+        "¿CUÁNTAS ACERTÁS?"
+      ],
+      "tiempos": [
+        0,
+        0.6,
+        "@intro:Contá"
+      ]
+    },
+    "items": [
+      {
+        "titular": [
+          "EL EDIFICIO",
+          "ES DE",
+          "1872"
+        ],
+        "veredicto": "MITO",
+        "prueba": "filas",
+        "filas": [
+          [
+            "1872",
+            "SUS RAÍCES"
+          ],
+          [
+            "1936",
+            "EDIFICIO ACTUAL"
+          ]
+        ],
+        "sello": "ES DE 1936",
+        "planos": [
+          {
+            "src": "@foto:pa",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.5
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.46,
+              "w": 0.41
+            },
+            "credito": "@credito:pa"
+          },
+          {
+            "src": "@foto:pb",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.45
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.46,
+              "w": 0.37
+            },
+            "credito": "@credito:pb"
+          },
+          {
+            "src": "@foto:pc",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.45
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.46,
+              "w": 0.37
+            },
+            "credito": "@credito:pc"
+          },
+          {
+            "src": "@foto:pa",
+            "a": {
+              "x": 0.4,
+              "y": 0.45,
+              "w": 0.35
+            },
+            "b": {
+              "x": 0.4,
+              "y": 0.41,
+              "w": 0.29
+            },
+            "credito": "@credito:pa"
+          }
+        ],
+        "tClaim": "@c1",
+        "tCount": "@v1:Mito-1.95",
+        "tVer": "@v1",
+        "tClave": "@v1:1936",
+        "tFin": "@c2"
+      },
+      {
+        "titular": [
+          "PRIMER TEATRO",
+          "CON LUZ",
+          "DE GAS"
+        ],
+        "veredicto": "VERDAD",
+        "prueba": "filas",
+        "filas": [
+          [
+            "1872",
+            "LUZ DE GAS"
+          ],
+          [
+            "PRIMERO",
+            "DE BUENOS AIRES"
+          ]
+        ],
+        "sello": "LUZ DE GAS",
+        "planos": [
+          {
+            "src": "@foto:pb",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.5
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.46,
+              "w": 0.41
+            },
+            "credito": "@credito:pb"
+          },
+          {
+            "src": "@foto:pa",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.45
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.46,
+              "w": 0.37
+            },
+            "credito": "@credito:pa"
+          },
+          {
+            "src": "@foto:pc",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.45
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.46,
+              "w": 0.37
+            },
+            "credito": "@credito:pc"
+          },
+          {
+            "src": "@foto:pb",
+            "a": {
+              "x": 0.4,
+              "y": 0.45,
+              "w": 0.35
+            },
+            "b": {
+              "x": 0.4,
+              "y": 0.41,
+              "w": 0.29
+            },
+            "credito": "@credito:pb"
+          }
+        ],
+        "tClaim": "@c2",
+        "tCount": "@v2:Verdad-1.95",
+        "tVer": "@v2",
+        "tClave": "@v2:1872",
+        "tFin": "@c3"
+      },
+      {
+        "titular": [
+          "FACHADA",
+          "COMO EL",
+          "COLÓN"
+        ],
+        "veredicto": "MITO",
+        "prueba": "filas",
+        "filas": [
+          [
+            "ART DECÓ",
+            "1936"
+          ],
+          [
+            "INSPIRADA",
+            "EN EL REX"
+          ]
+        ],
+        "sello": "EL REX DE PARÍS",
+        "planos": [
+          {
+            "src": "@foto:pc",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.5
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.46,
+              "w": 0.41
+            },
+            "credito": "@credito:pc"
+          },
+          {
+            "src": "@foto:pb",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.45
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.46,
+              "w": 0.37
+            },
+            "credito": "@credito:pb"
+          },
+          {
+            "src": "@foto:pa",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.45
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.46,
+              "w": 0.37
+            },
+            "credito": "@credito:pa"
+          },
+          {
+            "src": "@foto:pc",
+            "a": {
+              "x": 0.4,
+              "y": 0.45,
+              "w": 0.35
+            },
+            "b": {
+              "x": 0.4,
+              "y": 0.41,
+              "w": 0.29
+            },
+            "credito": "@credito:pc"
+          }
+        ],
+        "tClaim": "@c3",
+        "tCount": "@v3:Mito-1.95",
+        "tVer": "@v3",
+        "tClave": "@v3:Rex",
+        "tFin": "@fin"
+      }
+    ],
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "GUARDALO Y",
+        "COMENTÁ"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más lugares así,",
+        "en un toque"
+      ],
+      "marca": "@marca"
+    }
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+18%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Cuánto sabés del Teatro Ópera, en la avenida Corrientes? Van tres, contá cuántas acertás."
+        },
+        {
+          "k": "c1",
+          "minBeats": 3,
+          "gap": 1.6,
+          "texto": "¿El edificio de hoy es de 1872?"
+        },
+        {
+          "k": "v1",
+          "texto": "Mito. Sus raíces son de 1872, pero el edificio actual es de 1936."
+        },
+        {
+          "k": "c2",
+          "minBeats": 3,
+          "gap": 1.6,
+          "texto": "¿Fue el primer teatro porteño con luz de gas?"
+        },
+        {
+          "k": "v2",
+          "texto": "Verdad. En 1872 fue el primer teatro de Buenos Aires con luz de gas."
+        },
+        {
+          "k": "c3",
+          "minBeats": 3,
+          "gap": 1.6,
+          "texto": "¿Su fachada art decó se inspiró en el Colón?"
+        },
+        {
+          "k": "v3",
+          "texto": "Mito. Se inspiró en el Rex de París."
+        },
+        {
+          "k": "fin",
+          "minBeats": 3,
+          "texto": "¿Cuántas acertaste? Dejalo en los comentarios."
+        },
+        {
+          "k": "cierre",
+          "texto": "¿Te lo imaginabas? chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Conocés la historia del Teatro Ópera, sobre la avenida Corrientes, en San Nicolás? Van tres frases. Contá cuántas acertás."
+        },
+        {
+          "k": "c1",
+          "gap": 1.5,
+          "minBeats": 3,
+          "texto": "¿El edificio de hoy es de 1872?"
+        },
+        {
+          "k": "v1",
+          "minBeats": 3,
+          "texto": "Mito. Sus raíces son de 1872, pero el edificio actual es de 1936."
+        },
+        {
+          "k": "c2",
+          "gap": 1.5,
+          "minBeats": 3,
+          "texto": "¿Fue el primer teatro porteño con luz de gas?"
+        },
+        {
+          "k": "v2",
+          "minBeats": 3,
+          "texto": "Verdad. En 1872 fue el primer teatro de Buenos Aires con luz de gas."
+        },
+        {
+          "k": "c3",
+          "gap": 1.5,
+          "minBeats": 3,
+          "texto": "¿Su fachada art decó se inspiró en el Colón?"
+        },
+        {
+          "k": "v3",
+          "minBeats": 3,
+          "texto": "Mito. Se inspiró en el Rex de París."
+        },
+        {
+          "k": "fin",
+          "minBeats": 2,
+          "texto": "Contá cuántas acertaste y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Tenés más lugares así en chehagamos punto com"
+        }
+      ]
+    }
+  },
+  "nombre": "Teatro Ópera"
+}

@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Museos, centros culturales, mercados y planes en casa para cuando llueve en Buenos Aires, con chicos, en pareja o con amigos.',
   published: '2026-11-30',
+  updated: '2026-12-27',
   verified: '2026-12-25',
   sources: [
     { name: 'Turismo Buenos Aires: museos y qué hacer en la Ciudad', url: 'https://turismo.buenosaires.gob.ar/es' },

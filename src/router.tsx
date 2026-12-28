@@ -228,7 +228,7 @@ export type Route =
   | { name: 'month'; ym: string }
   | { name: 'map' }
   | { name: 'quiz' }
-  | { name: 'juegos'; juego?: 'famoso-por-barrio' | 'desafio' }
+  | { name: 'juegos'; juego?: 'famoso-por-barrio' | 'desafio' | 'pasaporche' }
   | { name: 'recorridos'; slug?: string }
   | { name: 'escapadas'; slug?: string; avion?: boolean }
   | { name: 'planes'; slug?: string }
@@ -246,6 +246,7 @@ export type Route =
   | { name: 'en-day-trips' }
   | { name: 'legal'; page: string }
   | { name: 'publica-evento' }
+  | { name: 'planificar'; page: string }
   | { name: 'not-found' };
 
 export function matchRoute(path: string): Route {
@@ -267,6 +268,7 @@ export function matchRoute(path: string): Route {
   // /agenda/findes-largos (GEO, 11/12/2026) comparte el trozo de /de-visita; va antes que la página de una actividad.
   if (clean === '/de-visita' || clean === '/agenda/findes-largos') return { name: 'visit' };
   if (clean === '/arma-tu-salida') return { name: 'salida' };
+  if (clean === '/nos-queda-bien' || clean === '/mis-dias' || clean === '/en/my-days') return { name: 'planificar', page: clean };
   if (clean === '/votar') return { name: 'votar' };
   if (clean === '/salida-armada') return { name: 'salida-armada' };
   const hoy = /^\/hoy\/([a-z0-9-]+)$/.exec(clean);
@@ -279,6 +281,7 @@ export function matchRoute(path: string): Route {
   if (clean === '/juegos') return { name: 'juegos' };
   if (clean === '/juegos/famoso-por-barrio') return { name: 'juegos', juego: 'famoso-por-barrio' };
   if (clean === '/juegos/desafio') return { name: 'juegos', juego: 'desafio' };
+  if (clean === '/juegos/pasaporche') return { name: 'juegos', juego: 'pasaporche' };
   if (clean === '/recorridos') return { name: 'recorridos' };
   const recorrido = /^\/recorridos\/([a-z0-9-]+)$/.exec(clean);
   if (recorrido?.[1]) return { name: 'recorridos', slug: recorrido[1] };

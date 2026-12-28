@@ -1,0 +1,358 @@
+{
+ "stem": "2026-12-30-4",
+ "molde": "ciudad-numeros",
+ "tipo": "segmentos",
+ "componente": "numeros",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Deadly Roulette",
+  "credito": "Música: «Deadly Roulette», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-liceo (oficial, verificada por la curaduría el 14/12/2026, leída 28/12/2026 en el repo: se inauguró en 1872 con el nombre de El Dorado; es la sala teatral más antigua de la ciudad que se mantiene en pie; una restauración de 2006 recuperó su estructura y sus materiales originales; en 1986 fue reconocido como testimonio vivo de la memoria porteña; se va a ver las obras en cartel; barrio San Nicolás según la ficha de la curaduría)"
+ ],
+ "fotos": {
+  "n1": {
+   "file": "Teatro Liceo - Buenos Aires.JPG"
+  },
+  "n2": {
+   "pexels": 1049746
+  },
+  "n3": {
+   "pexels": 4722571
+  },
+  "n4": {
+   "pexels": 5070057
+  },
+  "n5": {
+   "pexels": 7991321
+  },
+  "n6": {
+   "pexels": 10729285
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.25,
+   "texto": "¿Cuántos años tiene el Teatro Liceo, en San Nicolás? ¡Más de ciento cincuenta! Y abrió en 1872."
+  },
+  {
+   "k": "desg",
+   "gap": 0.3,
+   "texto": "Tres fechas lo cuentan: 1872, cuando abrió; 1986, cuando lo reconocieron como testimonio vivo de la memoria porteña; y 2006, cuando una restauración recuperó su estructura y sus materiales originales."
+  },
+  {
+   "k": "dato",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Y cómo se llamaba al abrir? El Dorado. Hoy es la sala teatral más antigua de la ciudad que sigue en pie."
+  },
+  {
+   "k": "otras",
+   "gap": 0.3,
+   "texto": "Dos detalles más: en el Teatro Liceo se ven obras en cartel, y queda en San Nicolás."
+  },
+  {
+   "k": "fin",
+   "pad": 0.1,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Ya fuiste al Teatro Liceo? Contanos."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dato",
+ "corte": {
+  "fuente": "Ciudad de Buenos Aires",
+  "pieFoto": "Fotos: ",
+  "gancho": {
+   "numero": 150,
+   "arriba": "TEATRO LICEO",
+   "tFin": "@intro:cincuenta",
+   "abajo": {
+    "t": "AÑOS Y SIGUE EN PIE",
+    "en": "@intro:años"
+   },
+   "chip": {
+    "t": "¡DESDE 1872!",
+    "en": "@intro:1872"
+   },
+   "planos": [
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.74
+     },
+     "b": {
+      "x": 0.52,
+      "y": 0.5,
+      "w": 0.68
+     },
+     "credito": "@credito:n1"
+    },
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n1"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n2"
+    }
+   ],
+   "mas": true
+  },
+  "desg": {
+   "t": "@desg",
+   "total": 3,
+   "titulo": "CADA FECHA: UN DATO",
+   "col": 4,
+   "p": 92,
+   "g": 18,
+   "partes": [
+    {
+     "n": 3,
+     "label": "TRES FECHAS",
+     "en": "@desg:Tres",
+     "color": "#ffc21a",
+     "nombres": [
+      {
+       "t": "1872: ABRE EL TEATRO",
+       "en": "@desg:1872"
+      },
+      {
+       "t": "1986: MEMORIA PORTEÑA",
+       "en": "@desg:1986"
+      },
+      {
+       "t": "2006: RESTAURACIÓN",
+       "en": "@desg:2006"
+      }
+     ]
+    }
+   ]
+  },
+  "dato": {
+   "t": "@dato",
+   "lineas": [
+    {
+     "t": "NOMBRE AL ABRIR",
+     "en": "@dato:llamaba"
+    },
+    {
+     "t": "SIGUE EN PIE",
+     "en": "@dato:pie"
+    }
+   ],
+   "sello": {
+    "t": "EL DORADO",
+    "en": "@dato:Dorado"
+   },
+   "nombre": {
+    "t": "LA MÁS ANTIGUA",
+    "en": "@dato:antigua"
+   },
+   "planos": [
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.42,
+      "y": 0.5,
+      "w": 0.37
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.33
+     },
+     "credito": "@credito:n3"
+    },
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.66,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.63,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:n1"
+    }
+   ]
+  },
+  "lista": {
+   "t": "@otras",
+   "titulo": "DOS DETALLES",
+   "nombres": [
+    {
+     "t": "OBRAS EN CARTEL",
+     "en": "@otras:obras"
+    },
+    {
+     "t": "SAN NICOLÁS",
+     "en": "@otras:Nicolás"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:n4",
+     "a": {
+      "x": 0.66,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.63,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:n4"
+    },
+    {
+     "src": "@foto:n5",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n5"
+    },
+    {
+     "src": "@foto:n6",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.43,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n6"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "¿YA FUISTE",
+    "AL TEATRO",
+    "LICEO?"
+   ],
+   "chip": null
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  },
+  "icono": "estrella"
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuántos años tiene el Teatro Liceo, en San Nicolás? ¡Más de ciento cincuenta! Y abrió en 1872."
+    },
+    {
+     "k": "desg",
+     "texto": "Tres fechas lo cuentan: 1872, cuando abrió; 1986, cuando lo reconocieron como testimonio vivo de la memoria porteña; y 2006, cuando una restauración recuperó su estructura y sus materiales originales."
+    },
+    {
+     "k": "dato",
+     "texto": "¿Y cómo se llamaba al abrir? El Dorado. Hoy es la sala teatral más antigua de la ciudad que sigue en pie."
+    },
+    {
+     "k": "otras",
+     "texto": "Dos detalles más: en el Teatro Liceo se ven obras en cartel, y queda en San Nicolás."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Ya fuiste al Teatro Liceo? Contame.",
+     "minBeats": 4
+    },
+    {
+     "k": "cierre",
+     "texto": "Hay más teatros así en chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuántos años tiene el Teatro Liceo, en San Nicolás? ¡Más de ciento cincuenta! Y abrió en 1872."
+    },
+    {
+     "k": "desg",
+     "texto": "Tres fechas lo cuentan: 1872, cuando abrió; 1986, cuando lo reconocieron como testimonio vivo de la memoria porteña; y 2006, cuando una restauración recuperó su estructura y sus materiales originales."
+    },
+    {
+     "k": "dato",
+     "texto": "¿Y cómo se llamaba al abrir? El Dorado. Hoy es la sala teatral más antigua de la ciudad que sigue en pie."
+    },
+    {
+     "k": "otras",
+     "texto": "Dos detalles más: en el Teatro Liceo se ven obras en cartel, y queda en San Nicolás."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Ya fuiste al Teatro Liceo? Contalo en los comentarios y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más lugares así en chehagamos punto com"
+    }
+   ]
+  }
+ },
+ "nombre": "Teatro Liceo"
+}

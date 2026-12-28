@@ -1,10 +1,64 @@
 {
-  "fetchedAt": "2026-12-27T11:14:49.635Z",
+  "fetchedAt": "2026-12-28T11:14:29.434Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114660229566504",
+      "createdAt": "2026-12-28T11:00:38+0000",
+      "url": "https://www.facebook.com/reel/1930945868323929/",
+      "text": "¿Lunes y ya necesitás aire?\nEl Parque de los Niños, en Núñez, sobre el Río de la Plata, tiene paseo junto al agua, bicisendas, mesas para picnic y una pasarela ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122114531391566504",
+      "createdAt": "2026-12-28T00:52:06+0000",
+      "url": "https://www.facebook.com/reel/2832648003799344/",
+      "text": "Tres planes gratis para la semana:\nÁrbol, las fotos de Ángela Copello en la Casa de la Cultura (lunes 28), Estado de Asamblea, de Gabriela Golder, en ArtHaus (m",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122114518983566504",
+      "createdAt": "2026-12-27T23:30:38+0000",
+      "url": "https://www.facebook.com/reel/1171775615260445/",
+      "text": "¿Domingo a la noche y mañana se labura?\nLa Plaza Lavalle, en San Nicolás, frente al Palacio de Tribunales, tiene cancha de fútbol tenis, mesas de teqball, calis",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122114515449566504",
+      "createdAt": "2026-12-27T22:58:14+0000",
+      "url": "https://www.facebook.com/reel/1750372426684374/",
+      "text": "¿Borges laburó en la Biblioteca Miguel Cané? Sí.\nQueda en Boedo (Carlos Calvo 4319) y es la primera biblioteca municipal de la Ciudad. Entre 1937 y 1946 trabajó",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122114465481566504",
+      "createdAt": "2026-12-27T18:31:00+0000",
+      "url": "https://www.facebook.com/reel/2397059047714209/",
+      "text": "Tres planes gratis que se terminan en diciembre:\nLe Wazzou polygame en el Museo del Cine (domingo 27, 18 h), la Milonga de Campeones en la Casa de la Cultura (l",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122114424753566504",
+      "createdAt": "2026-12-27T15:30:41+0000",
+      "url": "https://www.facebook.com/reel/1232067339519639/",
+      "text": "¿En qué barrio está el Gran Rex? En San Nicolás. ¿Y el Parque de Innovación? En Núñez. ¿Y la Bombonera? En La Boca.\nÚltimo domingo del finde largo: mandáselo a ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114348895566504",
       "createdAt": "2026-12-27T11:00:38+0000",
@@ -127,60 +181,6 @@
       "createdAt": "2026-12-25T01:00:32+0000",
       "url": "https://www.facebook.com/reel/1064223180056740/",
       "text": "¿Finde largo sin plan?\nLa Torre Monumental, en Retiro, tiene un mirador con vista al barrio y al puerto, y su reloj toca la misma melodía que el Big Ben. El vie",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113604217566504",
-      "createdAt": "2026-12-24T23:30:58+0000",
-      "url": "https://www.facebook.com/reel/1489100776644028/",
-      "text": "¡Desde 1580 en su sitio! El Cabildo guarda el Estandarte Real y el Arca de Caudales; el museo abrió en 1939.\n¿Lo conocías por dentro? https://www.chehagamos.com",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113583493566504",
-      "createdAt": "2026-12-24T21:30:36+0000",
-      "url": "https://www.facebook.com/reel/1774389320795757/",
-      "text": "¿Mito o verdad? El MARQ, en Retiro, es enorme (mito:\ntiene 280 m² en cuatro pisos), funciona en un viejo tanque de agua (verdad: edificio de 1915) y lo creó la ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113548447566504",
-      "createdAt": "2026-12-24T18:30:40+0000",
-      "url": "https://www.facebook.com/reel/1063368033449168/",
-      "text": "Tres planes gratis que se terminan:\nSabe la Tierra en Plaza Irlanda (domingo 27), el taller de collage del Museo Moderno (domingo 27) y el último día del mercad",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113508757566504",
-      "createdAt": "2026-12-24T15:44:55+0000",
-      "url": "https://www.facebook.com/reel/1727055878811644/",
-      "text": "Tres paseos gratis en Buenos Aires para los días libres:\nel Parque Los Andes en Chacarita (viernes 25), la Plaza Armenia en Palermo (sábado 26) y la Feria de Sa",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113434015566504",
-      "createdAt": "2026-12-24T11:12:43+0000",
-      "url": "https://www.facebook.com/reel/1493469862138982/",
-      "text": "¿Esto es un pasillo? No: es la Casa Mínima, la más angosta de la ciudad, en el Pasaje San Lorenzo 380 de San Telmo.\nPara recorrer en el finde largo, siguiendo p",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113316787566504",
-      "createdAt": "2026-12-24T03:00:17+0000",
-      "url": "https://www.facebook.com/reel/2052298209061647/",
-      "text": "¿Salís después del brindis?\nPara la madrugada del 25 hay Hiedrah Navidad en Niceto Club, Santa Christmas en Moscu y Creta, Fiesta Obligado en Club Social 911 y ",
       "reactions": 0,
       "comments": 0,
       "shares": 0

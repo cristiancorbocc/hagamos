@@ -4,6 +4,7 @@ import { costoFrase } from '../events/costoFrase';
 import { ssrComponents } from '../ssrComponents';
 import { EventActions } from '../components/EventActions';
 import { AvisarDato } from '../components/AvisarDato';
+import { Opinar } from '../opinion/Opinar';
 import { QuickActions } from '../components/QuickActions';
 import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
@@ -145,6 +146,13 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
       {/* Las acciones apenas después de los datos clave: en el celular quedan a mano sin scrollear el texto. */}
       <div ref={actionsRef}>
         <EventActions event={e} />
+        {coords && (
+          <p className="ficha-armar">
+            <a href="#alrededor" data-ev="explore" data-ev-id="arma-la-noche" data-ev-label="ficha">
+              ¿Qué hacemos antes o después?
+            </a>
+          </p>
+        )}
       </div>
       {coords && (
         <MiniMapa lat={coords[0]} lng={coords[1]} nombre={e.venue ?? displayTitle(e.title)} comoLlegar={mapsUrl(e)} mapaHref={mapaZonaHref(zone)} evType="event" evId={e.id} />
@@ -163,8 +171,9 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
         <Sala event={e} />
       </Suspense>
 
+      <div id="alrededor" />
       <Suspense fallback={null}>
-        <Nearby event={e} />
+        <Nearby event={e} today={today} />
       </Suspense>
 
       <Suspense fallback={null}>
@@ -188,6 +197,8 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
         Fuente: <a href={e.sourceUrl}>{e.sourceName}</a> ({e.sourceLicense}). Antes de ir, confirmá días, horarios y
         precios en la fuente.
       </p>
+      {/* Solo si ya empezó: antes de la primera función nadie pudo haber ido. */}
+      {e.start < today && <Opinar tipo="event" id={e.id} nombre={displayTitle(e.title)} />}
       <AvisarDato tipo="event" id={e.id} nombre={displayTitle(e.title)} />
       </div>
       </div>

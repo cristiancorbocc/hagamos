@@ -3,6 +3,16 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+
+## 2026-12-27 — curador gastronómico
+
+- **Sumados (1):** El Sanjuanino (Recoleta, bodegón, sin sello: trayectoria desde 1960). Fuentes abiertas hoy: Info Gastronómica (19/01/2025, réplica de La Nación: fundado en 1960 por Enrique Baudonnet, en Posadas a metros de Callao), Time Out (08/04/2026, Posadas 1515) y Tablejourney (revisado el 10/11/2026, Posadas 1515); OSM lo ubica en Recoleta. Con foto de referencia (`photo: false`). Total: 855 lugares. Mejor 1 perfecto que 10 dudosos: el resto de los candidatos sigue sin segunda fuente.
+- **Re-verificados (2):** El Cuartito (Turismo BA, abierto desde 1934, e iProfesional 06/11/2026: "continúa en Talcahuano 937") y El Globito (Canal26 24/11/2025 y Time Out: Av. Caseros 3159, bodegón del Club Huracán, abierto al público). Cuervo Café queda con su fecha: La Nación (22/09/2026) lo ubica 44 en South America's 100 Best Coffee Shops 2026 (El Salvador 4580), pero la otra nota abierta (Cronista) es de 2023 y no confirma que siga abierto.
+- **Salió:** nadie.
+- **Corregido:** los 6 candidatos "Recomendado Michelin" de Palermo (Buri Omakase, Mercado de Liniers, Sacro, Fogón Asado, Raggio Osteria y Sál) venían de argentina.travel (15/05/2025), que habla de la edición 2025; Cronista (31/07/2026) no los nombra. Quedan sin sello hasta confirmar la edición 2026.
+- **Fuentes que fallaron:** Infogastronómica da verificación anti-robot con WebFetch (anduvo con `firecrawl-scrape.mjs`, lector propio, 0 créditos); Nominatim no ubica Gardiner (6311). Sin segunda fuente abierta todavía: El Parrillón de Versalles, Acacia Negra (Versalles), La Barra del Parque y De Flores Café (Parque Avellaneda), Parrilla Los Martínez (Mataderos): solo Time Out. Di Berni y La Miralla: falta el año de apertura.
+- **Candidatos para mañana (19):** Gardiner (Icónico, falta solo la coordenada), Kobito (Recomendado Michelin 2026 según iProfesional; falta dirección y segunda fuente), los de Versalles y Parque Avellaneda, y buscar el año de apertura de Di Berni y La Miralla. Barrios sin nada: Agronomía, Vélez Sarsfield, Villa Lugano, Villa Real, Villa Riachuelo y Villa Soldati.
+
 ## 2026-12-26 — curador gastronómico (corrida diaria)
 
 - **Sumados (0):** ninguno. Gardiner (Núñez, restaurante, Restaurante Icónico) quedó listo en fuentes pero sin coordenada: Nominatim y Overpass no ubican Av. Rafael Obligado 6311 (devuelve Villa Adelina) ni el local, y no se inventa. Kobito (Michelin 2026) sigue sin dirección ni segunda fuente (iProfesional del 28/07/2026 solo lo nombra).

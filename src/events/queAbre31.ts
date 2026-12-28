@@ -16,6 +16,20 @@ const DATOS: Record<string, readonly DatoDelDia[]> = {
     { que: 'Teatro Colón', dato: 'sin visitas guiadas el 31 de diciembre ni el 1 de enero.', fuente: 'Teatro Colón', url: 'https://www.teatrocolon.org.ar/visitas-guiadas' },
     { que: 'Oficinas públicas nacionales', dato: 'cerradas por asueto administrativo, salvo los servicios esenciales. No es feriado nacional.', fuente: 'Boletín Oficial', url: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/352083/20261221' },
   ],
+  // El 1/1 (M-2712): cada fuente, leída el 27/12/2026.
+  '2027-01-01': [
+    { que: 'Subte', dato: 'de 8 a 22 h (el Premetro, hasta las 21 h).', fuente: 'Gobierno de la Ciudad', url: 'https://buenosaires.gob.ar/noticias/asi-funcionara-el-subte-durante-navidad-y-ano-nuevo' },
+    { que: 'MALBA', dato: 'cerrado el 1 de enero.', fuente: 'MALBA', url: 'https://malba.org.ar/visitar' },
+    { que: 'Museo Nacional de Bellas Artes', dato: 'cerrado el 1 de enero.', fuente: 'Bellas Artes', url: 'https://www.bellasartes.gob.ar/paginas/planea-tu-visita/' },
+    { que: 'Teatro Colón', dato: 'sin visitas guiadas el 1 de enero.', fuente: 'Teatro Colón', url: 'https://www.teatrocolon.org.ar/visitas-guiadas' },
+  ],
+};
+
+/**
+ * Nombres de los accesos de arriba cuando la fecha no es la noche del 31 (M-2712, 27/12/2026). `planes` baja a la lista.
+ */
+export const ACCESOS_DEL_DIA: Readonly<Record<string, { abre: string; planes: string }>> = {
+  '2027-01-01': { abre: 'Qué abre el 1 de enero', planes: 'Planes del 1 de enero' },
 };
 
 /** Los datos verificados de ese día o una lista vacía. */
