@@ -8,9 +8,9 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 |---|---|---|---|
 | Instagram | al día | 2026-12-28 18:30 | 28 piezas de @chehagamos.ba, solo lectura, los lunes; 4 sin reconocer |
 | TikTok | al día | 2026-12-28 23:30 | hace 0 h |
-| YouTube | al día | 2026-12-28 23:31 | hace 0 h |
-| Facebook | al día | 2026-12-28 23:31 | hace 0 h |
-| Threads | al día | 2026-12-28 23:32 | hace 0 h; solo comentarios, la red no baja vistas |
+| YouTube | al día | 2026-12-28 23:34 | hace 0 h |
+| Facebook | al día | 2026-12-28 23:34 | hace 0 h |
+| Threads | al día | 2026-12-28 23:35 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
