@@ -3,7 +3,7 @@
   "publishAt": "12:00",
   "horarioDelDueno": true,
   "pillar": "Barrios",
-  "estilo": "naranja",
+  "estilo": "noche",
   "link": "https://www.chehagamos.com/barrios/la-boca",
   "music": "ninguna",
   "piezaDelDueno": {
@@ -38,7 +38,14 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 9,
+    "rol": "sigue"
   }
 }

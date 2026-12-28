@@ -3,7 +3,7 @@
   "publishAt": "15:30",
   "pillar": "Barrios",
   "molde": "barrio-que-no",
-  "estilo": "noche",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "¿La Casa Viacava está en Milán? No, está en Almagro #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "familia": "B",
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/barrios/almagro",
   "piezaDelDueno": {
@@ -56,8 +56,8 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 4,
-    "total": 7,
+    "posicion": 6,
+    "total": 9,
     "rol": "sigue"
   },
   "contexto": {
