@@ -532,3 +532,11 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **No hecho hoy:** barrido de ticketeras y salas, 12 búsquedas de descubrimiento, pistas de redes y radar (corrida corta, cupo). 40/40/20 no medida. Quedan 16 fichas con `fetchedAt` de 10+ días (Four Seasons, Hyatt, Alvear, Movistar Arena, Palacio Libertad) por re-verificar.
 - **Pendiente:** el 29/12 releer el cronograma oficial de Año Nuevo; los elegidos del finde (jueves a sábado) y del mes (20 al 28): hoy dejé sin cambios `elegidos.json`.
 - **Idea:** darle prioridad de re-verificación a las fichas con "confirmá en la fuente" antes del 31/12.
+
+## 2026-12-28 — corrida diaria de la nube
+- **Sumadas: 0. Re-verificadas: 3. Sacadas: 22** (terminaron el 27/12: Bebop, Candlelight de Xirgu, Estelares en Trastienda, Feria de Mataderos, Paseo La Plaza, Sabe la Tierra, Kiyome, Chacra de los Remedios, entre otras).
+- **Re-verificadas** con su página oficial abierta hoy: Hairspray (teatrocoliseo.org.ar, estreno 18/3, jueves a sábado 20 h y domingos 18 h), Gibran Alcocer (Coliseo, 7/4 21 h, entradas a la venta) y Club 69 de Año Nuevo (nicetoclub.com/agenda, 31/12 23.59 h).
+- **No abrieron:** fourseasons.com (403), movistararena.com.ar (error de conexión), Ticketek (ficha vacía), Coliseo de Víctor Wooten (503), turismo.buenosaires.gob.ar/es/article/agenda-de-la-semana (404: cambió la URL). Siguen con "confirmá en la fuente" unas 20 fichas de Opera, Coliseo, Ticketek, hoteles, Palacio Libertad y Movistar Arena.
+- **Sumadas 0:** la agenda de Niceto (enero) ya estaba cargada por el importador; la búsqueda de Año Nuevo y verano 2027 solo trajo notas de 2026, sin fuente oficial de este año. No se publicó nada sin ficha abierta.
+- **No hecho hoy:** barrido completo de ticketeras y salas, radar de fuentes, pistas de redes, elegidos del mes de enero (pendiente, hay que escribirlos antes del 28) y los del finde (Año Nuevo). Corrida corta por cupo.
+- **Pendiente:** el 29/12 releer el cronograma oficial de Año Nuevo; elegidos del finde y de enero.
