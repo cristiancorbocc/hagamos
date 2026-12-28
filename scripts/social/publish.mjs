@@ -438,6 +438,22 @@ export async function ttEstado(publishId, token, { intentos = 12, espera = 10_00
 }
 
 /**
+ * Envíos a la bandeja que quedaron sin estado final (dueño, 28/12/2026: "No veo el contenido en la bandeja de entrada de
+ * TikTok"): TikTok puede seguir procesando después de los 2 min de ttEstado. Cada corrida los vuelve a mirar por 24 h.
+ * @param {{ stem: string, pub: any }[]} registros
+ * @param {number} ahora
+ * @returns {{ stem: string, pub: any }[]}
+ */
+export function ttSinConfirmar(registros, ahora) {
+  return registros.filter(({ pub }) => {
+    const t = pub?.tiktok;
+    if (t?.mode !== 'bandeja' || !t.publish_id) return false;
+    const edad = ahora - Date.parse(t.at);
+    return edad >= 0 && edad <= 24 * 3_600_000 && (t.estado === 'SIN_DATO' || String(t.estado ?? '').startsWith('PROCESSING'));
+  });
+}
+
+/**
  * @param {Post} post
  * @param {any} images
  * @param {string} token
@@ -1721,6 +1737,29 @@ export async function main() {
   }
 
   await Promise.all(estadosTT);
+  // Los que TikTok seguía procesando en una corrida anterior: una consulta por envío. No reenvía nada (saldría repetido).
+  if (!DRY && ttReady()) {
+    const dirPub = 'content/social/publicado';
+    const registros = readdirSync(dirPub).filter((/** @type {string} */ f) => f.endsWith('.json')).map((/** @type {string} */ f) => ({ stem: f.slice(0, -5), pub: readJson(`${dirPub}/${f}`, {}) }));
+    for (const { stem, pub } of ttSinConfirmar(registros, Date.now())) {
+      try {
+        /** @type {any} */ const e = await ttEstado(pub.tiktok.publish_id, (ttTok ??= await ttTokenGuardado()).access_token, { intentos: 1 });
+        if (e.status === 'SIN_DATO') {
+          avisos.push(`TikTok (${stem}): no se pudo consultar si llegó a la bandeja`);
+          continue;
+        }
+        if (e.status !== pub.tiktok.estado) {
+          pub.tiktok = { ...pub.tiktok, estado: e.status, ...(e.fail_reason ? { fail_reason: e.fail_reason } : {}) };
+          writeJson(`${dirPub}/${stem}.json`, pub);
+        }
+        if (e.status === 'FAILED') failures.push(`TikTok (${stem}): no llegó a la bandeja (${e.fail_reason ?? 'sin motivo'})`);
+        else if (e.status.startsWith('PROCESSING')) avisos.push(`TikTok (${stem}): sigue procesando, todavía no llegó a la bandeja`);
+        else report.push(`TikTok (${stem}): estado de la bandeja ${e.status}`);
+      } catch (/** @type {any} */ e) {
+        avisos.push(`TikTok (${stem}): estado sin revisar (${String(e.message).slice(0, 120)})`);
+      }
+    }
+  }
   if (!DRY) writeJson(statePath, state);
   log(report.join('\n'));
   if (avisos.length) log(`Avisos:\n- ${avisos.join('\n- ')}`);
