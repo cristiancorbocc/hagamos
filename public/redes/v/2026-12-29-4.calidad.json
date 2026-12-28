@@ -1,0 +1,25 @@
+{
+  "guion": "78f090b7be4299de",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2504024,
+  "seconds": 43.8,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-27",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Failing Defense», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-28T14:30:19.663Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "80dd4812982afa2b4199c2dd6a63d5c8560690188e7f149af469521989e5b963"
+}

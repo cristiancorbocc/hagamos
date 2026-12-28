@@ -3,7 +3,7 @@
   "publishAt": "20:30",
   "pillar": "Historia y datos",
   "molde": "mito-o-verdad",
-  "estilo": "papel",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "¿Mito o verdad? 3 datos del Teatro Ópera, en Corrientes #Shorts",
@@ -17,7 +17,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-papel"
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/lugares/teatro-opera",
   "piezaDelDueno": {
@@ -68,5 +68,12 @@
     "clima_caba": null,
     "mood_calendario": "semana",
     "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 7,
+    "rol": "sigue"
   }
 }
