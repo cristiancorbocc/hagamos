@@ -91,7 +91,7 @@
   - Cambiar: moldes marca (0.59, n=5) · se-termina (0.74, n=6) · gratis-y-bueno (0.78, n=8); temas Marca (0.65, n=3) · Presentación (0.71, n=3) · San Telmo (0.72, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=154
   - Rinde: moldes barrio-que-no (1.97, n=6) · sin-sufrir (1.41, n=13) · ciudad-numeros (1.37, n=16); temas Comer (2, n=2) · Salir (1.63, n=2) · Barrios (1.6, n=5); turnos tarde (1.05, n=51); gancho brecha de curiosidad (~145).
-  - Cambiar: moldes marca (0.42, n=8) · se-termina (0.44, n=7) · gratis-y-bueno (0.54, n=9); temas Agenda (0.4, n=7) · Marca (0.42, n=7) · Palermo (0.64, n=6); molde × tema a evitar marca × Marca (0.42, n=7).
+  - Cambiar: moldes marca (0.42, n=8) · se-termina (0.43, n=7) · gratis-y-bueno (0.54, n=9); temas Agenda (0.4, n=7) · Marca (0.42, n=7) · Palermo (0.64, n=6); molde × tema a evitar marca × Marca (0.42, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
 ## Ajustes de la semana por red (los lunes la rutina los aplica al guion de cada corte; máx. 1 por red)
@@ -106,5 +106,5 @@
 - 88 piezas con 24 h o más, por alcance, envíos, guardados y vistas. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
 - Moldes (peso para elegir el próximo): sin-sufrir 21 % ↑ · barrio-que-no 21 % ↑ · ciudad-numeros 19 % ↑ · a-o-b 19 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · escapada-sin-auto 2 % · marca 2 %.
 - Temas que más rinden: Paseos (índice 1.62, n=16) · Barrios (índice 1.41, n=4) · Historia y datos (índice 1.05, n=24).
-- Turnos que más rinden: tarde (índice 1.1, n=28) · noche (índice 1.03, n=42) · mañana (índice 0.79, n=18).
+- Turnos que más rinden: tarde (índice 1.09, n=28) · noche (índice 1.03, n=42) · mañana (índice 0.79, n=18).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).

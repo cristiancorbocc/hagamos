@@ -5,7 +5,7 @@
 - Muestra: 12 Shorts; promedio de la cuenta **30 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (55 vistas, n=5); menos **26 a 40 s** (16, n=5).
+- Duración: más **más de 40 s** (54 vistas, n=5); menos **26 a 40 s** (16, n=5).
 - Cómo arranca el título: más **pregunta** (59 vistas, n=4); menos **número + categoría ("3 mercados…")** (10, n=4).
 
 ## Los 5 Shorts con más vistas
@@ -25,7 +25,7 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| más de 40 s | 5 | 55 | 1.4 |
+| más de 40 s | 5 | 54 | 1.4 |
 | 26 a 40 s | 5 | 16 | 0 |
 | sin dato | 2 (poco) | 6 | 0.5 |
 
