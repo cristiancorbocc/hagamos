@@ -75,7 +75,7 @@
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
     "posicion": 3,
-    "total": 6,
+    "total": 7,
     "rol": "sigue"
   }
 }
