@@ -11,14 +11,12 @@
   },
   "n2": {
    "medida": [
-    1590,
-    2400
+    2400,
+    1816
    ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-1049746",
-   "fuente": "Pexels",
-   "lugar": null
+   "autor": "Matias Profeta",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Teatro Liceo CABA.jpg"
   },
   "n3": {
    "medida": [
@@ -33,14 +31,12 @@
   },
   "n4": {
    "medida": [
-    1600,
+    1347,
     2400
    ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-5070057",
-   "fuente": "Pexels",
-   "lugar": null
+   "autor": "Musicajamasoida",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Teatro Liceo 3.JPG"
   },
   "n5": {
    "medida": [
@@ -55,14 +51,12 @@
   },
   "n6": {
    "medida": [
-    1800,
-    2400
+    3647,
+    2047
    ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-10729285",
-   "fuente": "Pexels",
-   "lugar": null
+   "autor": "Musicajamasoida",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Teatro Liceo 1.JPG"
   }
  },
  "musica": {
