@@ -826,5 +826,17 @@
     "url": "https://www.pinterest.com/pin/222787512814028625/",
     "sandbox": true,
     "at": "2026-12-28T20:30:19.665Z"
+  },
+  {
+    "clave": "/escapadas/san-vicente#a",
+    "path": "/escapadas/san-vicente",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512814029584",
+    "url": "https://www.pinterest.com/pin/222787512814029584/",
+    "sandbox": true,
+    "at": "2026-12-28T22:20:18.645Z"
   }
 ]
