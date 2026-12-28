@@ -29,6 +29,7 @@
 - **Pensado para crecer:** reglas (`motor.ts`), lugares y guardado separados de las pantallas (`src/juegos/pasaporche/`), para usarlas en el servidor o en otra versión.
 - **Dónde viven los datos: Hostinger** (dueño, 28/12: «quiero hacerlo vía Hostinger»; reemplaza a Cloudflare, decidido el 27/12). Cuentas, sellos y programa
   del juego van ahí, separados de la guía; el sitio sigue donde está. Hoy en Hostinger solo está pago el dominio: el hosting lo contrata el dueño.
+  **En pausa** (dueño, 28/12: le parece caro para una prueba; «Primero camino Palermo»): cuentas y hosting se deciden con los resultados del 03/01.
 - **Dos puertas de entrada** (dueño, 28/12): Google, o mail y contraseña. Con mail hay que confirmarlo, poder recuperar la contraseña y guardar la
   dirección: cambian los textos legales, que decían que no se guardaba.
 - **Fotos:** sirven para viralizar (dueño). El uso en guías, redes y comercial va en los términos que se aceptan al entrar con Google, en el primer
