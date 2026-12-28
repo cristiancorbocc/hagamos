@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-28",
-  "actualizado": "17:44",
+  "actualizado": "18:30",
   "piezas": {
     "2026-12-28": {
       "instagram": {
@@ -45,9 +45,8 @@
         "hora": "08:00"
       },
       "threads": {
-        "estado": "omitido",
-        "motivo": "tarde: llegó más de 60 min después de su hora (08:00); lo retoma el reintento",
-        "hora": "09:03"
+        "estado": "publicado",
+        "hora": "18:32"
       }
     },
     "2026-12-28-4": {
@@ -89,16 +88,25 @@
     },
     "2026-12-28-7": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "18:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "publicado",
+        "hora": "18:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "bandeja",
+        "hora": "18:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "18:30"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "18:31"
       }
     },
     "2026-12-28-8": {

@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-28T20:44:20.822Z",
+  "fetchedAt": "2026-12-28T21:32:40.476Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114804625566504",
+      "createdAt": "2026-12-28T21:31:23+0000",
+      "url": "https://www.facebook.com/reel/1222732613421250/",
+      "text": "¿Cuántos años tiene la Basílica de Nuestra Señora del Pilar, en Recoleta? ¡Doscientos noventa y cuatro!\nSe inauguró en 1732 y en 1942 la declararon Monumento Hi",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114767071566504",
       "createdAt": "2026-12-28T18:30:53+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-25T21:30:31+0000",
       "url": "https://www.facebook.com/reel/2420780108458712/",
       "text": "¿En qué barrio está el Luna Park? En San Nicolás. ¿La Facultad de Derecho de la UBA? En Recoleta.\n¿Y La Redonda, la iglesia de la Inmaculada Concepción? En Belg",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113848219566504",
-      "createdAt": "2026-12-25T18:30:42+0000",
-      "url": "https://www.facebook.com/reel/2492941374776232/",
-      "text": "Tres planes gratis en Buenos Aires para el feriado:\nla Fuente de las Nereidas, de Lola Mora, en la Costanera Sur (viernes 25), El hombre mosca en el Museo del C",
       "reactions": 0,
       "comments": 0,
       "shares": 0

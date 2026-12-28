@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-28",
  "metrica": "rendimiento por pieza",
- "observaciones": 87,
+ "observaciones": 88,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -47,25 +47,25 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.185,
+   "peso": 0.187,
    "n": 11,
    "indice": 1.28,
    "estado": "explotar"
   },
   "barrio-que-no": {
-   "peso": 0.213,
-   "n": 5,
-   "indice": 1.5,
+   "peso": 0.207,
+   "n": 6,
+   "indice": 1.44,
    "estado": "explotar"
   },
   "sin-sufrir": {
-   "peso": 0.208,
+   "peso": 0.21,
    "n": 13,
    "indice": 1.46,
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.187,
+   "peso": 0.189,
    "n": 16,
    "indice": 1.3,
    "estado": "explotar"
@@ -100,9 +100,9 @@
    "indice": 1.18
   },
   "Barrios": {
-   "n": 3,
-   "seguidores": 5.7,
-   "indice": 1.49
+   "n": 4,
+   "seguidores": 6.6,
+   "indice": 1.41
   },
   "Paseos": {
    "n": 16,
@@ -152,14 +152,14 @@
  },
  "turnos": {
   "noche": {
-   "n": 41,
-   "seguidores": 41.1,
+   "n": 42,
+   "seguidores": 42,
    "indice": 1.03
   },
   "tarde": {
    "n": 28,
    "seguidores": 29.9,
-   "indice": 1.09
+   "indice": 1.1
   },
   "mañana": {
    "n": 18,
