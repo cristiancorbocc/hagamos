@@ -144,6 +144,19 @@ Al terminar, respondé en 5 líneas: tema, datos clave con su fuente, fotos eleg
 - **Fuente:** la web oficial del lugar vale como oficial. **Fotos:** las del lugar en su propia web van como `"prensa"`; el ambiente (barra, tragos, fuego, luces), de Pexels con «Fotos ilustrativas».
 - **La noche:** para mayores de 18 y sin invitar a tomar de más; los bares escondidos se nombran, no se arruina la sorpresa de cómo se entra si el lugar la cuida.
 
+## Armá tu salida (`"componente": "salida"`, modelo `reserva-salida-villa-crespo.json`; conectado el 28/12/2026)
+Una noche entera en un barrio: previa, cena y cierre, a pie. Va solo en turnos de noche y siempre con `"mundo": "noche"`.
+- **Paradas:** `"salida": { "paradas": ["<id>", "<id>", "<id>"] }`, ids de `src/places/places.ts` con coordenadas, en el orden en que se camina y los
+  tres del barrio de `corte.gancho.barrio`. Bar o coctelería, lugar para comer, y música en vivo, boliche o stand-up; tres tipos distintos.
+  Ninguno en los últimos 30 días (`sin-repetir.mjs <fecha>`). El robot frena si uno queda en otro barrio, es un museo o no se llega a pie.
+- **Mapa:** el robot dibuja las calles y el recorrido real, y pone los kilómetros y los minutos. La voz no los dice. Probalo antes con
+  `node remotion/moldes/herramientas/mapa-salida.mjs <pieza>`: guarda el mapa en `auto/mapas/`; subilo con la pieza.
+- **Cuándo:** los tres tienen que abrir la noche que decís («¿Viernes…?»), con fuente. Si no se confirma, el gancho no nombra el día.
+  Un cierre con agenda (recital, big band) se cuenta como lo que suele haber, salvo que la fuente traiga la fecha.
+- **Los tres guiones dicen las palabras que usan las marcas** (`@p2:cenar`, `@p3:bailá`): si un corte cambia una, el robot frena.
+- **Cola:** `link` a `https://www.chehagamos.com/arma-tu-salida`, y una placa por parada: `{ "kind": "item", "lugar": "<id>", "title": "<nombre>" }`,
+  para que ningún lugar se repita en el mes. Se paga y se dice en el texto, sin precios.
+
 ## Ajustes de la semana
 Los reescribe la rutina de redes los lunes a las 06:00 a partir de `content/social/datos/LEARNINGS.md` (dueño,
 19/12/2026). Aplicalos en cada pieza de la semana, sin romper nada de lo de arriba.

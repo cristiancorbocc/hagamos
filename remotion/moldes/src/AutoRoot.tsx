@@ -20,6 +20,7 @@ import { Mito, FOTOS_M } from './Mito';
 import { EscapadaSinAuto } from './Escapada';
 import { Barrio } from './Barrio';
 import { RinconNo } from './Rincon';
+import { Salida } from './Salida';
 import { FOTOS16 } from './fotos16';
 import mapa2 from '../datos/mapa2.json';
 import pieza from '../public/auto/corte.json';
@@ -30,6 +31,7 @@ Object.assign(FOTOS16, (pieza as any).medidas);
 const COMPONENTES: Record<string, React.ComponentType<any>> = {
   senior: conPotencia(Senior as any), gratis: conPotencia(Gratis as any), duelo: conPotencia(DueloAB as any), guia: conPotencia(GuiaSinSufrir as any),
   numeros: conPotencia(CiudadNumeros as any), mito: conPotencia(Mito as any), escapada: conPotencia(EscapadaSinAuto as any),
+  salida: conPotencia(Salida as any), // 28/12/2026, dueño: «Dale, conectalo»
   barrio: conPotencia(Barrio as any), rincon: conPotencia(RinconNo as any), // 21/12/2026, dueño: «Dale»
 };
 
@@ -45,7 +47,7 @@ const ConDrop: React.FC<{ p: any }> = ({ p }) => {
   return (
     <AbsoluteFill style={{ background: '#121212' }}>
       <AbsoluteFill style={{ transform: `translate(${Math.sin(f * 2.7) * sac}px, ${Math.cos(f * 3.1) * sac}px) scale(${1 + sac / 400})` }}>
-        <M c={p.c} mapa={mapa2} />
+        <M c={p.c} mapa={mapa2} m={p.c.mapa} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: '#fff', opacity: flash, pointerEvents: 'none' }} />
       <Audio src={staticFile(cortinaDe(musica))} startFrom={Math.round(musicaDesde * fps)} loop

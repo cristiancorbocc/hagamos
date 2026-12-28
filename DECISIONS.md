@@ -15,6 +15,9 @@
 - Causa: el plan diario elegía el molde y no el tema. Ahora 2 de 4 turnos (3 de 6) llevan un mundo que rota: adrenalina, noche, comer,
   distinto. El control frena si la pieza habla de un museo. Lo gratis y lo cultural sigue en la otra mitad. También en guías y en el curador.
 - Se mide: el análisis de los lunes compara cada mundo contra lo libre; la proporción se revisa con 12 piezas medidas de entretenimiento.
+- **«Armá tu salida» al robot** (dueño: «Dale, conectalo… para los turnos de noche»): tres paradas a pie en un barrio, con mapa y recorrido reales. Desde el
+  02/01/2027 (lo ya planeado no cambia; el 31/12 y el 1/1 muchos lugares cierran), después de las 20:00 y con 3 días entre una y otra: usa tres lugares
+  por video y ninguno se repite en 30 días.
 
 ## @chehagamos.ba lee las 91 cuentas de planes; se sube a mano (28/12/2026)
 

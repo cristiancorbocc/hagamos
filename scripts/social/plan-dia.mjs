@@ -12,13 +12,19 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { SLOT_STEM, slotsFor } from './validate.mjs';
-import { lugaresDelSitio } from './anti-turista.mjs';
+import { TIPOS_CULTURALES, lugaresDelSitio } from './anti-turista.mjs';
 
 export const PLAN = 'content/social/plan.json';
 export const PLAN_MD = 'content/social/plan.md';
 export const PRUEBAS = 'content/social/pruebas.json';
 /** Los moldes que el robot sabe armar solo (docs/REDES_MOLDES.md, «Conectados al robot»). Al conectar otro, sumarlo acá. */
-export const MOLDES_ROBOT = ['gratis-y-bueno', 'se-termina', 'sin-sufrir', 'ciudad-numeros', 'escapada-sin-auto', 'mito-o-verdad', 'a-o-b', 'de-que-barrio', 'barrio-que-no'];
+export const MOLDES_ROBOT = ['gratis-y-bueno', 'se-termina', 'sin-sufrir', 'ciudad-numeros', 'escapada-sin-auto', 'mito-o-verdad', 'a-o-b', 'de-que-barrio', 'barrio-que-no', 'arma-tu-salida'];
+/**
+ * Moldes que solo van en algunos turnos (dueño, 28/12/2026, «Armá tu salida»: «al plan diario para los turnos de noche»).
+ * `desde`: primer día en que entran; lo que ya estaba planeado no cambia (y el 31/12 y el 1/1 muchos lugares cierran).
+ * `descanso`: días entre una y otra. Usa tres lugares por video y ninguno se repite en 30 días: todas las noches no alcanza.
+ */
+export const SOLO_EN = { 'arma-tu-salida': { turnoDesde: '20:00', desde: '2027-01-02', descanso: 3, mundo: 'noche' } };
 /**
  * Mundos de entretenimiento (dueño, 28/12/2026: «nos estamos yendo muy para el lado cultural… nuestra propuesta de valor
  * debe ser un poquito más total»). El plan elegía el molde pero no el tema, y sin eso todo caía en museos, parques y
@@ -39,9 +45,8 @@ export const MUNDOS_POR_MOLDE = {
   'ciudad-numeros': ['adrenalina', 'noche', 'comer'],
   'mito-o-verdad': ['noche', 'comer'],
   'se-termina': ['noche', 'distinto'],
+  'arma-tu-salida': ['noche'],
 };
-/** Tipos de lugar que no cuentan como entretenimiento aunque la pieza diga un mundo. */
-const TIPOS_CULTURALES = new Set(['Museo', 'Cultura', 'Teatro', 'Parque', 'Paseo', 'Mirador']);
 /** La noche no va a la mañana ni al mediodía. */
 const NOCHE_DESDE = '15:30';
 export const cupoMundos = (turnos) => Math.ceil(turnos / 2);
@@ -56,7 +61,9 @@ export const sumarDias = (d, n) => new Date(Date.parse(`${d}T12:00:00Z`) + n * 8
 const stemDe = (fecha, hora) => `${fecha}${SLOT_STEM[hora] ?? ''}`;
 
 /** Arma el plan de un día (puro). `historia`: [{ stem, fecha, hora, molde, prueba }] de la cola, sin ese día. */
-export function armarPlan({ fecha, turnos = slotsFor(fecha), pesos = {}, historia = [], pruebas = [], moldes = MOLDES_ROBOT }) {
+export function armarPlan({ fecha, turnos = slotsFor(fecha), pesos = {}, historia = [], pruebas = [], moldes: todos = MOLDES_ROBOT }) {
+  const entra = (m, hora) => !SOLO_EN[m] || hora >= SOLO_EN[m].turnoDesde;
+  const moldes = todos.filter((m) => !SOLO_EN[m] || (fecha >= SOLO_EN[m].desde && !historia.some((h) => h.molde === m && h.fecha > sumarDias(fecha, -SOLO_EN[m].descanso) && h.fecha < fecha) && turnos.some((h) => entra(m, h))));
   const deMolde = (m) => pesos.moldes?.[m] ?? {};
   const indice = (m) => deMolde(m).indice ?? 1;
   const medidas = (m) => deMolde(m).n ?? 0;
@@ -84,17 +91,18 @@ export function armarPlan({ fecha, turnos = slotsFor(fecha), pesos = {}, histori
   // Si los elegidos no alcanzan para la mitad de entretenimiento, el molde libre que menos rinde le deja el lugar a uno que sí sirve.
   const sirve = (e) => !e.prueba && MUNDOS_POR_MOLDE[e.molde];
   while (elegidos.filter(sirve).length < cupoMundos(total)) {
-    const entra = porRendir.find((m) => MUNDOS_POR_MOLDE[m] && !usado(m));
+    const suma = porRendir.find((m) => MUNDOS_POR_MOLDE[m] && !usado(m));
     const sale = elegidos.findLastIndex((e) => e.rol === 'rinde' && !MUNDOS_POR_MOLDE[e.molde]);
-    if (!entra || sale < 0) break;
-    elegidos[sale] = { molde: entra, rol: 'rinde', motivo: `entra por la mitad de entretenimiento (rinde ${indice(entra)}; ${medidas(entra)} piezas)` };
+    if (!suma || sale < 0) break;
+    elegidos[sale] = { molde: suma, rol: 'rinde', motivo: `entra por la mitad de entretenimiento (rinde ${indice(suma)}; ${medidas(suma)} piezas)` };
   }
 
   const libres = [...turnos];
   const veces = (m, hora) => historia.filter((h) => h.molde === m && h.hora === hora).length;
   const ultima = (m, hora) => historia.filter((h) => h.molde === m && h.hora === hora).map((h) => h.fecha).sort().at(-1) ?? '';
-  const filas = elegidos.map((e) => {
-    libres.sort((a, b) => veces(e.molde, a) - veces(e.molde, b) || ultima(e.molde, a).localeCompare(ultima(e.molde, b)) || a.localeCompare(b));
+  // Primero elige horario el molde que solo va de noche: si no, otro le saca el turno.
+  const filas = [...elegidos].sort((a, b) => (SOLO_EN[a.molde] ? 0 : 1) - (SOLO_EN[b.molde] ? 0 : 1)).map((e) => {
+    libres.sort((a, b) => Number(entra(e.molde, b)) - Number(entra(e.molde, a)) || veces(e.molde, a) - veces(e.molde, b) || ultima(e.molde, a).localeCompare(ultima(e.molde, b)) || a.localeCompare(b));
     const hora = libres.shift();
     return { hora, stem: stemDe(fecha, hora), ...e };
   });
@@ -111,9 +119,11 @@ export function repartirMundos(filas, historia = []) {
   const ultima = (m) => historia.filter((h) => h.mundo === m).map((h) => h.fecha).sort().at(-1) ?? '';
   const orden = Object.keys(MUNDOS).sort((a, b) => veces(a) - veces(b) || ultima(a).localeCompare(ultima(b)));
   const entran = (t, m) => !t.prueba && MUNDOS_POR_MOLDE[t.molde]?.includes(m) && (m !== 'noche' || t.hora >= NOCHE_DESDE);
-  const puesto = new Map();
+  // Un molde de un solo mundo (la salida de noche) lo lleva siempre: sin él la pieza quedaría como libre.
+  const puesto = new Map(filas.filter((t) => SOLO_EN[t.molde] && !t.prueba).map((t) => [t.stem, SOLO_EN[t.molde].mundo]));
   for (const m of orden) {
     if (puesto.size >= cupo) break;
+    if ([...puesto.values()].includes(m)) continue;
     const t = filas.filter((x) => !puesto.has(x.stem) && entran(x, m)).sort((a, b) => MUNDOS_POR_MOLDE[a.molde].length - MUNDOS_POR_MOLDE[b.molde].length || b.hora.localeCompare(a.hora))[0];
     if (t) puesto.set(t.stem, m);
   }

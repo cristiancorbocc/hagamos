@@ -166,7 +166,7 @@ frena si no); con lugares de siempre, «3 paseos gratis». Abre con foto y títu
 - Cierre para mandar (dueño, 15/12/2026): «Mandáselo a quien va a errar en todas»; nunca «¿Cuántas sacaste?» ni «Mandáselo al que se cree más porteño». Vale para la voz, la pantalla y los textos de las 5 redes.
 
 **7. Armá tu salida** (aprobado por el dueño el 13/12/2026, primera pieza: un viernes en Villa Crespo)
-- Las 3 paradas abren el día de la salida (verificado en la fuente) y quedan a pie (recorrido real con `herramientas/mapa5.mjs`: calles de OpenStreetMap y ruta de routing.openstreetmap.de).
+- Las 3 paradas abren el día de la salida (verificado en la fuente) y quedan a pie (recorrido real con `herramientas/mapa-salida.mjs`, por el id de cada lugar: calles de OpenStreetMap y ruta de routing.openstreetmap.de).
 - Crédito del mapa en pantalla: «© colaboradores de OpenStreetMap (ODbL)».
 - Métrica: clics a /arma-tu-salida.
 
@@ -293,8 +293,7 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
   poquito más total»): `plan-dia.mjs` le pone un mundo (`adrenalina`, `noche`, `comer`, `distinto`) a 2 de 4 turnos (3 de 6),
   rotando; `--control` frena si la pieza no lo lleva o habla de un museo. La otra mitad sigue libre: gratis, cultura, escapadas.
   El análisis de los lunes compara cada mundo contra lo libre. Al conectar un molde, sumarlo también a `MUNDOS_POR_MOLDE`.
-- **Al conectar un molde nuevo al robot,** sumarlo a `MOLDES_ROBOT` en `plan-dia.mjs`. Desde el 21/12/2026 hay 9 conectados para
-  6 turnos.
+- **Al conectar un molde nuevo al robot,** sumarlo a `MOLDES_ROBOT` en `plan-dia.mjs`. Desde el 28/12/2026 hay 10 conectados.
 - **Los lunes:** ajustar los moldes que flojean (gancho, ritmo, duración, cierre) y proponer o armar moldes nuevos a
   partir de lo que funcionó. Cada cambio y cada molde nuevo, con su porqué y sus números, en `LEARNINGS.md`.
 - **Sonido en sync y letra pareja (dueño 20/12):** cada efecto suena en el cuadro en que aparece lo que acompaña (el tic
@@ -305,7 +304,9 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
   largas al arranque (el ticket de Gratis se imprime en ~1 s), escenas cortas.
 - Conectados al robot: Sin sufrir (`guia`), Ciudad en números (`numeros`), Gratis y bueno y Se termina (`gratis`, con
   `etiqueta`, `total` y `remate`), Escapada sin auto (`escapada`), ¿Mito o verdad? (`mito`), A o B (`duelo`) y, desde el 21/12/2026
-  (dueño: «Dale»), ¿De qué barrio es? (`barrio`) y El barrio que no te contaron (`rincon`). Falta conectar: La historia detrás, Plan según el cielo y Armá tu salida.
+  (dueño: «Dale»), ¿De qué barrio es? (`barrio`) y El barrio que no te contaron (`rincon`). Desde el 28/12/2026 (dueño: «Dale,
+  conectalo»), Armá tu salida (`salida`): solo en turnos de noche, desde el 02/01/2027 y con 3 días entre una y otra, porque usa tres lugares
+  que no se repiten en 30 días (`SOLO_EN` en `plan-dia.mjs`). Falta conectar: La historia detrás y Plan según el cielo.
 - Las piezas que salen de la grilla no se borran: quedan en `remotion/moldes/auto/guardadas/`.
 - **Cada red, su versión (dueño 19/12: «que no todo el contenido sea lo mismo para todas las redes… una forma diferente
   de armar el mismo contenido para TikTok, para Instagram y para YouTube»).** Ese día Instagram rondaba 80 seguidores y

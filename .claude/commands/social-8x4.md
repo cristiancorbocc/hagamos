@@ -35,6 +35,7 @@ el 04/12/2026.
 >    montón»):** si el turno trae mundo en `plan.md` (`adrenalina`, `noche`, `comer`, `distinto`), la pieza es de ese mundo:
 >    copiá `"mundo": "<mundo>"` en la cola y elegí un lugar o evento **aunque se pague**. Se puede cambiar por otro de los
 >    cuatro, nunca por un museo, parque, teatro o edificio, ni con `cambioDePlan`. Cómo se cuenta: `BRIEF_AGENTE.md`, «Los cuatro mundos».
+>    Si pide `arma-tu-salida`, seguí «Armá tu salida» del mismo brief; sin tres lugares confirmados a pie, va otro molde de noche.
 >    **Antes de cada push:** `node scripts/social/plan-dia.mjs --control <fecha>`; en rojo no se sube.
 >    **Pruebas:** si `plan.md` dice que no hay ninguna abierta, abrí una en `content/social/pruebas.json` (copiá la forma de
 >    las que están): una hipótesis sacada de `LEARNINGS.md`, un solo cambio (gancho, largo, tema o cierre), meta en número,
