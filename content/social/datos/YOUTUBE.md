@@ -2,11 +2,11 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 12 Shorts; promedio de la cuenta **30 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 13 Shorts; promedio de la cuenta **30 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (55 vistas, n=5); menos **26 a 40 s** (16, n=5).
-- Cómo arranca el título: más **pregunta** (59 vistas, n=4); menos **número + categoría ("3 mercados…")** (10, n=4).
+- Duración: más **más de 40 s** (55 vistas, n=5); menos **26 a 40 s** (17, n=6).
+- Cómo arranca el título: más **pregunta** (50 vistas, n=5); menos **número + categoría ("3 mercados…")** (10, n=3).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
@@ -15,33 +15,33 @@
 | 36 | 0 | placas | más de 40 s | Puente Transbordador de La Boca en números: 112 años #Shorts |
 | 22 | 0 | placas | más de 40 s | Parque Rivadavia, Caballito: feria de libros y paseo gratis #Shorts |
 | 21 | 0 | placas | 26 a 40 s | Monumento de los Españoles, en Palermo, en números: 24 metros #Shorts |
-| 19 | 0 | placas | 26 a 40 s | ¿De qué barrio es la Casa Rosada? 3 lugares que casi todos erran #Shorts |
+| 19 | 0 | placas | 26 a 40 s | Plaza Lavalle, San Nicolás: fútbol tenis, teqball y calistenia #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 12 | 30 | 0.7 |
+| placas | 13 | 30 | 0.6 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | más de 40 s | 5 | 55 | 1.4 |
-| 26 a 40 s | 5 | 16 | 0 |
+| 26 a 40 s | 6 | 17 | 0 |
 | sin dato | 2 (poco) | 6 | 0.5 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| pregunta | 4 | 59 | 1.5 |
-| otro | 4 | 22 | 0.3 |
-| número + categoría ("3 mercados…") | 4 | 10 | 0.3 |
+| pregunta | 5 | 50 | 1.2 |
+| otro | 5 | 21 | 0.2 |
+| número + categoría ("3 mercados…") | 3 | 10 | 0.3 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 12 | 30 | 0.7 |
+| sin momento | 13 | 30 | 0.6 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 12 | 30 | 0.7 |
+| sin voz | 13 | 30 | 0.6 |

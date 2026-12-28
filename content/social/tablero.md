@@ -7,27 +7,28 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | al día | 2026-12-28 18:30 | 28 piezas de @chehagamos.ba, solo lectura, los lunes; 4 sin reconocer |
-| TikTok | al día | 2026-12-28 21:30 | hace 1 h |
-| YouTube | al día | 2026-12-28 22:35 | hace 0 h |
-| Facebook | al día | 2026-12-28 22:35 | hace 0 h |
-| Threads | al día | 2026-12-28 22:35 | hace 0 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2026-12-28 23:30 | hace 0 h |
+| YouTube | al día | 2026-12-28 23:31 | hace 0 h |
+| Facebook | al día | 2026-12-28 23:31 | hace 0 h |
+| Threads | al día | 2026-12-28 23:32 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-28 19:33 |  | – | – | – | – | 125 | 2 / 0 / 0 | 1.6 % |
+| 2026-12-28 20:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
+| 2026-12-28 19:33 |  | – | – | – | – | 153 | 3 / 0 / 0 | 2.0 % |
 | 2026-12-28 19:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 18:30 | La Basílica del Pilar en números | – | – | – | – | – | – | – |
-| 2026-12-28 15:30 | ¿La Casa Viacava está en Milán? | – | – | – | – | 59 | 1 / 0 / 0 | 1.7 % |
+| 2026-12-28 15:30 | ¿La Casa Viacava está en Milán? | – | – | – | – | 106 | 1 / 0 / 0 | 0.9 % |
 | 2026-12-28 12:30 | 3 planes gratis esta semana | – | – | – | – | 70 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-28 11:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 08:00 | Parque de los Niños sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-27 22:00 | 3 planes gratis para la semana | – | – | – | – | – | – | – |
 | 2026-12-27 20:30 | Plaza Lavalle sin sufrir | – | – | – | – | – | – | – |
-| 2026-12-27 18:30 | ¿Borges laburó en la Biblioteca Miguel Cané? | – | – | – | – | 359 | 8 / 1 / 0 | 2.5 % |
+| 2026-12-27 18:30 | ¿Borges laburó en la Biblioteca Miguel Cané? | – | – | – | – | 377 | 8 / 1 / 0 | 2.4 % |
 | 2026-12-27 15:30 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
 | 2026-12-27 12:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-27 08:00 | El Puente Transbordador en números | – | – | – | – | – | – | – |
-| 2026-12-26 22:00 | ¿Esto es una catedral europea? | – | – | – | – | 525 | 32 / 3 / 0 | 6.7 % |
+| 2026-12-26 22:00 | ¿Esto es una catedral europea? | – | – | – | – | 526 | 32 / 3 / 0 | 6.7 % |
 | 2026-12-26 20:30 | El Monumento de los Españoles en números | – | – | – | – | 356 | 7 / 0 / 1 | 2.2 % |
 | 2026-12-26 18:30 | 3 muestras gratis para cerrar el año | – | – | – | – | – | – | – |
 | 2026-12-26 15:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |

@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-28T22:35:45.335Z",
+  "fetchedAt": "2026-12-28T23:31:49.371Z",
   "account": {
     "viewCount": "17364",
     "subscriberCount": "27",
     "hiddenSubscriberCount": false,
-    "videoCount": "163"
+    "videoCount": "164"
   },
   "videos": [
+    {
+      "id": "HdVCS5oTyPo",
+      "title": "¿De qué barrio es el Movistar Arena? 3 lugares que casi todos erran #Shorts",
+      "publishedAt": "2026-12-28T23:31:09Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "qNMjooofMAM",
       "title": "Basílica del Pilar, en Recoleta, en números: 294 años #Shorts",
@@ -23,7 +34,7 @@
       "title": "¿La Casa Viacava está en Milán? No, está en Almagro #Shorts",
       "publishedAt": "2026-12-28T18:30:51Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "8",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -45,7 +56,7 @@
       "title": "La Boca: la historia del barrio y 5 planes para hacer",
       "publishedAt": "2026-12-28T14:31:16Z",
       "privacy": "public",
-      "viewCount": "6",
+      "viewCount": "8",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -211,17 +222,6 @@
       "publishedAt": "2026-12-26T11:00:48Z",
       "privacy": "public",
       "viewCount": "10",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "tqygF7A0WgY",
-      "title": "3 planes gratis que se terminan el 30 de diciembre #Shorts",
-      "publishedAt": "2026-12-26T01:00:47Z",
-      "privacy": "public",
-      "viewCount": "11",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",

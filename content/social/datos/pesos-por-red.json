@@ -355,9 +355,9 @@
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.226,
+     "peso": 0.227,
      "n": 6,
-     "indice": 1.37,
+     "indice": 1.38,
      "estado": "explotar"
     },
     "sin-sufrir": {
@@ -574,7 +574,7 @@
     "Caballito": {
      "n": 2,
      "seguidores": 577,
-     "indice": 1.19
+     "indice": 1.18
     },
     "Villa Devoto": {
      "n": 1,
@@ -608,8 +608,8 @@
     },
     "Barrios": {
      "n": 4,
-     "seguidores": 1462,
-     "indice": 1.49
+     "seguidores": 1481,
+     "indice": 1.5
     },
     "Agenda": {
      "n": 6,
@@ -620,7 +620,7 @@
    "turnos": {
     "noche": {
      "n": 78,
-     "seguidores": 14768,
+     "seguidores": 14787,
      "indice": 0.96
     },
     "tarde": {
@@ -912,8 +912,8 @@
     },
     "barrio-que-no × Barrios": {
      "n": 4,
-     "seguidores": 1462,
-     "indice": 1.49
+     "seguidores": 1481,
+     "indice": 1.5
     },
     "a-o-b × Paseos": {
      "n": 5,
@@ -944,7 +944,7 @@
   },
   "youtube": {
    "metrica": "vistas",
-   "observaciones": 154,
+   "observaciones": 155,
    "moldes": {
     "se-termina": {
      "peso": 0.023,
@@ -955,7 +955,7 @@
     "gratis-y-bueno": {
      "peso": 0.023,
      "n": 9,
-     "indice": 0.54,
+     "indice": 0.55,
      "estado": "explorar (rinde menos)"
     },
     "historia-detras": {
@@ -989,27 +989,27 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.178,
+     "peso": 0.179,
      "n": 11,
-     "indice": 1.35,
+     "indice": 1.36,
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.249,
+     "peso": 0.252,
      "n": 6,
-     "indice": 1.97,
+     "indice": 1.99,
      "estado": "explotar"
     },
     "sin-sufrir": {
-     "peso": 0.185,
-     "n": 13,
-     "indice": 1.41,
+     "peso": 0.178,
+     "n": 14,
+     "indice": 1.35,
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.18,
+     "peso": 0.183,
      "n": 16,
-     "indice": 1.37,
+     "indice": 1.39,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
@@ -1044,12 +1044,12 @@
     "Lugar con historia": {
      "n": 1,
      "seguidores": 328,
-     "indice": 1.53
+     "indice": 1.54
     },
     "¿Esto o esto?": {
      "n": 1,
      "seguidores": 140,
-     "indice": 1.08
+     "indice": 1.09
     },
     "Noche": {
      "n": 2,
@@ -1059,7 +1059,7 @@
     "Gratis": {
      "n": 14,
      "seguidores": 1646,
-     "indice": 1.1
+     "indice": 1.11
     },
     "¿Adiviná dónde es?": {
      "n": 2,
@@ -1069,12 +1069,12 @@
     "Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 2
+     "indice": 2.01
     },
     "Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.16
+     "indice": 3.17
     },
     "Hoy": {
      "n": 1,
@@ -1184,7 +1184,7 @@
     "Núñez": {
      "n": 1,
      "seguidores": 319,
-     "indice": 1.51
+     "indice": 1.52
     },
     "Puerto Madero": {
      "n": 1,
@@ -1194,7 +1194,7 @@
     "San Cristóbal": {
      "n": 1,
      "seguidores": 98,
-     "indice": 0.98
+     "indice": 0.99
     },
     "Presentación": {
      "n": 1,
@@ -1214,7 +1214,7 @@
     "Barracas": {
      "n": 1,
      "seguidores": 48,
-     "indice": 0.86
+     "indice": 0.87
     },
     "Villa Devoto": {
      "n": 1,
@@ -1234,7 +1234,7 @@
     "Comer y beber": {
      "n": 4,
      "seguidores": 260,
-     "indice": 0.78
+     "indice": 0.79
     },
     "Historia y datos": {
      "n": 24,
@@ -1242,9 +1242,9 @@
      "indice": 0.93
     },
     "Paseos": {
-     "n": 16,
-     "seguidores": 2664,
-     "indice": 1.5
+     "n": 17,
+     "seguidores": 2683,
+     "indice": 1.44
     },
     "Barrios": {
      "n": 5,
@@ -1259,9 +1259,9 @@
    },
    "turnos": {
     "noche": {
-     "n": 70,
-     "seguidores": 7063,
-     "indice": 0.97
+     "n": 71,
+     "seguidores": 7082,
+     "indice": 0.96
     },
     "tarde": {
      "n": 51,
@@ -1271,7 +1271,7 @@
     "mañana": {
      "n": 33,
      "seguidores": 3462,
-     "indice": 1
+     "indice": 1.01
     }
    },
    "moldeTema": {
@@ -1293,12 +1293,12 @@
     "sin-molde × Lugar con historia": {
      "n": 1,
      "seguidores": 328,
-     "indice": 1.53
+     "indice": 1.54
     },
     "sin-molde × ¿Esto o esto?": {
      "n": 1,
      "seguidores": 140,
-     "indice": 1.08
+     "indice": 1.09
     },
     "sin-molde × Noche": {
      "n": 2,
@@ -1308,7 +1308,7 @@
     "sin-molde × Gratis": {
      "n": 4,
      "seguidores": 1312,
-     "indice": 2.22
+     "indice": 2.23
     },
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
@@ -1318,12 +1318,12 @@
     "sin-molde × Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 2
+     "indice": 2.01
     },
     "sin-molde × Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.16
+     "indice": 3.17
     },
     "sin-molde × Hoy": {
      "n": 1,
@@ -1433,7 +1433,7 @@
     "sin-molde × Núñez": {
      "n": 1,
      "seguidores": 319,
-     "indice": 1.51
+     "indice": 1.52
     },
     "sin-molde × Puerto Madero": {
      "n": 1,
@@ -1443,7 +1443,7 @@
     "sin-molde × San Cristóbal": {
      "n": 1,
      "seguidores": 98,
-     "indice": 0.98
+     "indice": 0.99
     },
     "sin-molde × Presentación": {
      "n": 1,
@@ -1463,7 +1463,7 @@
     "sin-molde × Barracas": {
      "n": 1,
      "seguidores": 48,
-     "indice": 0.86
+     "indice": 0.87
     },
     "sin-molde × Villa Devoto": {
      "n": 1,
@@ -1518,7 +1518,7 @@
     "a-o-b × Comer y beber": {
      "n": 4,
      "seguidores": 260,
-     "indice": 0.78
+     "indice": 0.79
     },
     "gratis-y-bueno × Gratis": {
      "n": 9,
@@ -1543,12 +1543,12 @@
     "ciudad-numeros × Historia y datos": {
      "n": 15,
      "seguidores": 2006,
-     "indice": 1.23
+     "indice": 1.24
     },
     "sin-sufrir × Paseos": {
-     "n": 11,
-     "seguidores": 1562,
-     "indice": 1.28
+     "n": 12,
+     "seguidores": 1581,
+     "indice": 1.21
     },
     "barrio-que-no × Barrios": {
      "n": 4,
@@ -1558,7 +1558,7 @@
     "a-o-b × Paseos": {
      "n": 5,
      "seguidores": 1102,
-     "indice": 1.69
+     "indice": 1.7
     },
     "se-termina × Agenda": {
      "n": 6,
