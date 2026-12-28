@@ -29,6 +29,12 @@
     "huella": "chehagamos-2026-12-28-8",
     "texto_final": "¿De qué barrio son el Abasto Shopping, las Galerías Pacífico y el Movistar Arena? Tres rondas para ver cuánto conocés Buenos Aires. https://www.chehagamos.com/juegos\n\nMúsica: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video).\n\n#buenosaires #barriosporteños #porteños",
     "link_final": "https://www.chehagamos.com/juegos",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-25-7 (2026-12-25)",
+    "at": "2026-12-28T23:30:56.571Z"
   }
 }
