@@ -6,6 +6,7 @@
   ubicación (`item_id`); sale en el reporte diario, también cuando da cero. A Civitatis la misma ubicación le llega como campaña (`cmp`).
 - Civitatis va en español (fichas, escapadas y `/de-visita`) y GetYourGuide sigue en inglés: no compiten en la misma página.
 - Analytics cuenta clics; las reservas y la comisión se ven solo en el panel de cada partner.
+- Dueño, 28/12: «La semana que viene podemos sumar los otros partners sugeridos» (Viator, Booking.com y Mercado Libre). Las altas las hace el dueño.
 
 ## La mitad del contenido nuevo es entretenimiento, aunque se pague (28/12/2026)
 
