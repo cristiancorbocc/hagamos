@@ -10,8 +10,8 @@ abre otra cuenta y **el primer y el segundo mes se sube a mano**; después se ev
   manera manual»). La cuenta se conecta (`IG_TOKEN`; el número lo encuentra el robot por la página de Facebook) para dos lecturas, las menos posibles: las 91 cuentas de planes (`scripts/redes-pistas.mjs`, 13 por
   noche: cada una, una vez por semana) y los números de los reels propios (`publish.mjs`, los lunes antes del análisis; dueño: «sí quiero la API para bajar información»). `content/social/PAUSA-instagram` queda puesto hasta que el dueño lo diga: con ese archivo, `frenoEscrituraIg` corta
   publicar, responder y borrar. Ninguna herramienta de terceros.
-- **Misma frecuencia que las otras redes desde el 25/12/2026** (dueño, 24/12). Dos tareas de la PC le mandan al dueño, en cada turno,
-  «el video, la imagen de portada, el texto y nada más» (`che-hagamos-reel-instagram-en-punto` y `-y-media`; bajan con
+- **Misma frecuencia que las otras redes desde el 25/12/2026** (dueño, 24/12). Una tarea de la PC por horario (dueño, 28/12: «Sí, separalas»; con una sola, charlar en su conversación frenaba las siguientes) le manda al dueño, en cada turno,
+  «el video, la imagen de portada, el texto y nada más» (`che-hagamos-reel-0800`, `-1230`, `-1530`, `-1830`, `-2030` y `che-hagamos-reel-instagram-en-punto` a las 22:00; 12:30 y 20:30 solo en diciembre; bajan con
   `C:\Users\ACER\HAGAMOS_reels-a-mano\bajar.mjs`). Necesitan la PC prendida y Claude abierto. Claude había sugerido uno por día.
 - **Texto corto siempre** (dueño, 24/12/2026: «Mandame breve descripción y hashtag siempre»): una o dos frases, 4 hashtags y una
   línea de créditos de música y fotos (la pide la licencia).
