@@ -1,55 +1,53 @@
 # Post-mortem de redes
 
-Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2026-12-27. 10 publicaciones con 48 h o más; promedio en TikTok: 215 vistas y 3.4 interacciones (likes + comentarios + compartidos).
+Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2026-12-28. 9 publicaciones con 48 h o más; promedio en TikTok: 174 vistas y 2.7 interacciones (likes + comentarios + compartidos).
 
 ## Formato creativo (F01–F20)
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| – | 10 | 215 | 3.4 | +0 % | empata |
+| – | 9 | 174 | 2.7 | +0 % | empata |
 
 ## Formato
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| placas | 10 | 215 | 3.4 | +0 % | empata |
+| placas | 9 | 174 | 2.7 | +0 % | empata |
 
 ## Horario
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| 08:00 | 1 | 443 | 12.0 | +106 % | pista (pocas publicaciones) |
-| 22:00 | 2 | 314 | 5.0 | +46 % | pista (pocas publicaciones) |
-| 23:00 | 1 | 240 | 1.0 | +12 % | pista (pocas publicaciones) |
-| 18:30 | 2 | 203 | 2.5 | -5 % | pista (pocas publicaciones) |
-| 20:30 | 2 | 166 | 2.5 | -23 % | pista (pocas publicaciones) |
-| 15:30 | 1 | 78 | 0.0 | -64 % | pista (pocas publicaciones) |
-| 12:30 | 1 | 22 | 1.0 | -90 % | pista (pocas publicaciones) |
+| 22:00 | 2 | 259 | 4.5 | +49 % | pista (pocas publicaciones) |
+| 18:30 | 2 | 191 | 1.5 | +10 % | pista (pocas publicaciones) |
+| 08:00 | 1 | 149 | 1.0 | -14 % | pista (pocas publicaciones) |
+| 15:30 | 1 | 146 | 2.0 | -16 % | pista (pocas publicaciones) |
+| 12:30 | 1 | 146 | 2.0 | -16 % | pista (pocas publicaciones) |
+| 20:30 | 2 | 113 | 3.5 | -35 % | pista (pocas publicaciones) |
 
 ## Pilar
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| Barrios | 1 | 443 | 12.0 | +106 % | pista (pocas publicaciones) |
-| Paseos | 1 | 387 | 9.0 | +80 % | pista (pocas publicaciones) |
-| Escapadas | 1 | 328 | 5.0 | +53 % | pista (pocas publicaciones) |
-| Historia y datos | 4 | 162 | 1.5 | -24 % | pierde: probar otra cosa |
-| Agenda | 2 | 159 | 0.5 | -26 % | pista (pocas publicaciones) |
-| Gratis | 1 | 22 | 1.0 | -90 % | pista (pocas publicaciones) |
+| Paseos | 2 | 307 | 8.0 | +76 % | pista (pocas publicaciones) |
+| Cultura | 1 | 149 | 1.0 | -14 % | pista (pocas publicaciones) |
+| Gratis | 1 | 146 | 2.0 | -16 % | pista (pocas publicaciones) |
+| Historia y datos | 4 | 133 | 1.3 | -23 % | pierde: probar otra cosa |
+| Agenda | 1 | 125 | 0.0 | -28 % | pista (pocas publicaciones) |
 
 ## Estilo
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| noche | 3 | 289 | 3.7 | +35 % | gana: repetir y escalar |
-| papel | 4 | 232 | 4.3 | +8 % | empata |
-| naranja | 3 | 118 | 2.0 | -45 % | pierde: probar otra cosa |
+| noche | 3 | 246 | 5.3 | +41 % | gana: repetir y escalar |
+| papel | 2 | 191 | 2.0 | +9 % | pista (pocas publicaciones) |
+| naranja | 4 | 112 | 1.0 | -36 % | pierde: probar otra cosa |
 
 ## Música
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| ninguna | 10 | 215 | 3.4 | +0 % | empata |
+| ninguna | 9 | 174 | 2.7 | +0 % | empata |
 
 ## Tablero diario por red
 
@@ -70,48 +68,48 @@ Cada publicación contra el promedio de su red (desde 24 h; "parcial" hasta las 
 
 Mejor: 2026-12-22-3 (+275 %). Peor: 2026-12-23-7 (-56 %).
 
-### TikTok · promedio 188 vistas (17 publicaciones)
+### TikTok · promedio 245 vistas (17 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-25-9 (parcial) · 2026-12-25-9 | placas | 145 | 2 | -23 % |
-| 2026-12-25-8 (parcial) · Costanera Norte sin sufrir | placas | 200 | 7 | +6 % |
-| 2026-12-25-7 (parcial) · ¿De qué barrio es? | placas | 149 | 0 | -21 % |
-| 2026-12-25-6 (parcial) · 3 planes gratis, uno por día | placas | 145 | 2 | -23 % |
-| 2026-12-25-4 (parcial) · 3 planes gratis que se terminan | placas | 120 | 0 | -36 % |
-| 2026-12-25-3 (parcial) · ¿London City o Café Roma? | placas | 148 | 1 | -21 % |
-| 2026-12-25 (parcial) · La Catedral en números | placas | 145 | 2 | -23 % |
-| 2026-12-24-8 · El Cabildo en números | placas | 3 | 0 | -98 % |
+| 2026-12-26-9 (parcial) · 2026-12-26-9 | placas | 234 | 3 | -4 % |
+| 2026-12-26-8 (parcial) · El Monumento de los Españoles en números | placas | 311 | 8 | +27 % |
+| 2026-12-26-7 (parcial) · 3 muestras gratis para cerrar el año | placas | 135 | 1 | -45 % |
+| 2026-12-26-6 (parcial) · ¿De qué barrio es? | placas | 452 | 7 | +85 % |
+| 2026-12-26-4 (parcial) · ¿Esto es una catedral europea? | placas | 507 | 32 | +107 % |
+| 2026-12-26-3 (parcial) · 3 planes gratis que se terminan | placas | 234 | 3 | -4 % |
+| 2026-12-26 (parcial) · Parque Rivadavia sin sufrir | placas | 574 | 4 | +135 % |
+| 2026-12-25-9 · 2026-12-25-9 | placas | 146 | 2 | -40 % |
 
-Mejor: 2026-12-24-3 (+135 %). Peor: 2026-12-24-8 (-98 %).
+Mejor: 2026-12-26 (+135 %). Peor: 2026-12-24-8 (-98 %).
 
-### YouTube · promedio 60 vistas (13 publicaciones)
-
-| Publicación | Formato | Vistas | Interacciones | Contra el promedio |
-|---|---|---|---|---|
-| 2026-12-25-9 (parcial) · 2026-12-25-9 | placas | 43 | 2 | -28 % |
-| 2026-12-25-8 (parcial) · Costanera Norte sin sufrir | placas | 52 | 1 | -13 % |
-| 2026-12-25-7 (parcial) · ¿De qué barrio es? | placas | 56 | 1 | -6 % |
-| 2026-12-25-6 (parcial) · 3 planes gratis, uno por día | placas | 43 | 2 | -28 % |
-| 2026-12-25-4 (parcial) · 3 planes gratis que se terminan | placas | 9 | 1 | -85 % |
-| 2026-12-25-3 (parcial) · ¿London City o Café Roma? | placas | 28 | 4 | -53 % |
-| 2026-12-25 (parcial) · La Catedral en números | placas | 29 | 1 | -51 % |
-| 2026-12-24-8 · El Cabildo en números | placas | 23 | 2 | -62 % |
-
-Mejor: 2026-12-24-3 (+544 %). Peor: 2026-12-25-4 (-85 %).
-
-### Facebook · promedio 0 interacciones (16 publicaciones)
+### YouTube · promedio 41 vistas (13 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-25-9 (parcial) · 2026-12-25-9 | placas | — | 0 | +0 % |
-| 2026-12-25-8 (parcial) · Costanera Norte sin sufrir | placas | — | 0 | +0 % |
-| 2026-12-25-7 (parcial) · ¿De qué barrio es? | placas | — | 0 | +0 % |
-| 2026-12-25-6 (parcial) · 3 planes gratis, uno por día | placas | — | 0 | +0 % |
-| 2026-12-25-4 (parcial) · 3 planes gratis que se terminan | placas | — | 0 | +0 % |
-| 2026-12-25-3 (parcial) · ¿London City o Café Roma? | placas | — | 0 | +0 % |
-| 2026-12-25 (parcial) · La Catedral en números | placas | — | 0 | +0 % |
-| 2026-12-24-8 · El Cabildo en números | placas | — | 0 | +0 % |
+| 2026-12-26-9 (parcial) · 2026-12-26-9 | placas | 10 | 0 | -76 % |
+| 2026-12-26-8 (parcial) · El Monumento de los Españoles en números | placas | 21 | 0 | -49 % |
+| 2026-12-26-7 (parcial) · 3 muestras gratis para cerrar el año | placas | 8 | 0 | -80 % |
+| 2026-12-26-6 (parcial) · ¿De qué barrio es? | placas | 18 | 0 | -56 % |
+| 2026-12-26-4 (parcial) · ¿Esto es una catedral europea? | placas | 200 | 6 | +388 % |
+| 2026-12-26-3 (parcial) · 3 planes gratis que se terminan | placas | 10 | 0 | -76 % |
+| 2026-12-26 (parcial) · Parque Rivadavia sin sufrir | placas | 20 | 0 | -51 % |
+| 2026-12-25-9 · 2026-12-25-9 | placas | 44 | 2 | +7 % |
 
-Mejor: 2026-12-25-9 (+0 %). Peor: 2026-12-25-9 (+0 %).
+Mejor: 2026-12-26-4 (+388 %). Peor: 2026-12-26-7 (-80 %).
+
+### Facebook · promedio 0 interacciones (17 publicaciones)
+
+| Publicación | Formato | Vistas | Interacciones | Contra el promedio |
+|---|---|---|---|---|
+| 2026-12-26-9 (parcial) · 2026-12-26-9 | placas | — | 0 | +0 % |
+| 2026-12-26-8 (parcial) · El Monumento de los Españoles en números | placas | — | 0 | +0 % |
+| 2026-12-26-7 (parcial) · 3 muestras gratis para cerrar el año | placas | — | 0 | +0 % |
+| 2026-12-26-6 (parcial) · ¿De qué barrio es? | placas | — | 0 | +0 % |
+| 2026-12-26-4 (parcial) · ¿Esto es una catedral europea? | placas | — | 0 | +0 % |
+| 2026-12-26-3 (parcial) · 3 planes gratis que se terminan | placas | — | 0 | +0 % |
+| 2026-12-26 (parcial) · Parque Rivadavia sin sufrir | placas | — | 0 | +0 % |
+| 2026-12-25-9 · 2026-12-25-9 | placas | — | 0 | +0 % |
+
+Mejor: 2026-12-26-9 (+0 %). Peor: 2026-12-26-9 (+0 %).
 
