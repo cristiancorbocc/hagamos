@@ -4,10 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PasaporchePage } from '../../pages/PasaporchePage';
 import { RouterProvider, matchRoute } from '../../router';
 import { headTags, seoPages, sitemapXml } from '../../seo/meta';
+import { hoyBA } from '../desafio';
 import { TUVO_CUENTA, conectar } from './cuenta';
 import { PASAPORCHE_KEY, guardar, leer, leerTexto } from './guardado';
 import { LUGARES, lugar } from './lugares';
-import { ESTADO_VACIO, distancia, informe, sellar, sumarDias, sumarFoto, ubicar, vista, type Estado } from './motor';
+import { ESTADO_VACIO, distancia, informe, proximo, sellar, sumarDias, sumarFoto, ubicar, vista, type Estado } from './motor';
 
 const completar = (e: Estado, tanda: 1 | 2, hoy: string, fotos = 0) =>
   LUGARES.filter((l) => l.tanda === tanda).reduce((s, l) => {
@@ -145,6 +146,34 @@ describe('recorrido', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ver mi pasaporte' }));
     act(() => guardar(sellar(leer(), LUGARES.find((l) => l.nombre === uno)!.id, '2027-01-09')));
     expect(await cercano()).not.toBe(uno);
+  });
+
+  it('próximo lugar: el más cercano sin sellar; con todo sellado, ninguno', () => {
+    const rosedal = lugar('rosedal')!;
+    const desde = rosedal.contorno[0]!;
+    const primero = proximo(desde, LUGARES, { rosedal: { fecha: '2027-01-09', fotos: 0 } })!;
+    expect(primero.lugar.id).not.toBe('rosedal');
+    for (const l of LUGARES) if (l.id !== 'rosedal') expect(distancia(desde, l.contorno)).toBeGreaterThanOrEqual(primero.metros - 1);
+    expect(proximo(desde, LUGARES, Object.fromEntries(LUGARES.map((l) => [l.id, { fecha: '2027-01-09', fotos: 0 }])))).toBeNull();
+  });
+  it('recién sellado muestra el próximo; al volver a abrir el sello, no', async () => {
+    const [lat, lng] = lugar('rosedal')!.contorno[0]!;
+    gps(lat, lng);
+    abrir();
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
+    await act(async () => fireEvent.click(await screen.findByRole('button', { name: 'Sellar Rosedal' })));
+    expect(await screen.findByText(/^Te queda cerca:|^También estás en:/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver mi pasaporte' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Rosedal.*Plateado/ }));
+    expect(screen.queryByText(/^Te queda cerca:|^También estás en:/)).toBeNull();
+  });
+  it('la licencia se comparte solo mientras está vigente', () => {
+    const diez = (fecha: string) => LUGARES.slice(0, 10).reduce((e, l) => sellar(e, l.id, fecha), ESTADO_VACIO);
+    guardar(diez(hoyBA()));
+    abrir();
+    expect(screen.getByRole('button', { name: 'Compartir mi licencia' })).toBeInTheDocument();
+    act(() => guardar(diez(sumarDias(hoyBA(), -400))));
+    expect(screen.queryByRole('button', { name: 'Compartir mi licencia' })).toBeNull();
   });
 
   describe('con el servidor prendido', () => {

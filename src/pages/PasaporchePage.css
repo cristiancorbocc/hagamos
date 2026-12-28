@@ -4,6 +4,10 @@
   margin: 0 auto;
   padding-bottom: var(--s7);
 }
+/* El golpe del sello arranca más grande que la pantalla: sin esto, el celular se aleja (375 px pasaban a 541). */
+.main:has(.pas) {
+  overflow-x: clip;
+}
 .pas h1 {
   margin: var(--s2) 0;
   font-size: 2rem;
@@ -111,6 +115,20 @@
   background: var(--sun);
   color: var(--on-sun);
   font-weight: 800;
+}
+.pas-proximo {
+  margin-bottom: var(--s4);
+  padding: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-dialog);
+}
+.pas-proximo p {
+  margin: 0 0 var(--s2);
+}
+.pas-proximo .btn {
+  width: 100%;
+  min-height: 3rem;
+  justify-content: center;
 }
 .pas-lista {
   margin: 0;

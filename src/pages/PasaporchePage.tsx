@@ -27,7 +27,7 @@ import {
 } from '../juegos/pasaporche/cuenta';
 import { FiltroTinta, LicenciaPalermo, Mira, Pagina, SelloSuelto } from '../juegos/pasaporche/dibujos';
 import { guardar, leer, suscribir } from '../juegos/pasaporche/guardado';
-import { LUGARES, lugar as buscar, type Lugar } from '../juegos/pasaporche/lugares';
+import { LUGARES, lugar as buscar, type Lugar, type Punto } from '../juegos/pasaporche/lugares';
 import { CLAVE_MAX, CLAVE_MIN, FOTOS_POR_LUGAR } from '../juegos/pasaporche/reglasCuenta';
 import {
   ESTADO_VACIO,
@@ -36,6 +36,7 @@ import {
   esDorado,
   fechaCorta,
   informe,
+  proximo,
   sellar,
   sumarDias,
   sumarFoto,
@@ -43,6 +44,7 @@ import {
   ubicar,
   vista as armarVista,
   type Lectura,
+  type Licencia,
   type Resultado,
 } from '../juegos/pasaporche/motor';
 
@@ -56,7 +58,7 @@ type Pantalla =
   | { tipo: 'cuenta' }
   | { tipo: 'resultado'; r: Resultado; lectura: Lectura }
   | { tipo: 'lugar'; id: string }
-  | { tipo: 'sello'; id: string; nuevo: boolean };
+  | { tipo: 'sello'; id: string; nuevo: boolean; /** Dónde estaba al sellar: solo en la memoria de esta página, para mostrar el próximo lugar. */ desde?: Punto };
 
 const ALTA: Pantalla = { tipo: 'entrar' };
 const ESPERA_MS = 10_000;
@@ -143,6 +145,8 @@ export function PasaporchePage() {
   /** La foto que no llegó al servidor, para reintentar sin sacarla de nuevo. */
   const [pendiente, setPendiente] = useState<File | null>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
+  const marco = useRef<HTMLDivElement>(null);
+  const [copiado, setCopiado] = useState('');
   const primera = useRef(true);
   const cancelar = useRef<() => void>(() => {});
   const hoy = sumarDias(hoyBA(), estado.adelanto);
@@ -201,7 +205,7 @@ export function PasaporchePage() {
     if (cuenta && lectura) await sellarEnCuenta(l.id, lectura);
     else guardar(sellar(leer(), l.id, hoy));
     if (lectura) medir('checkin');
-    ir({ tipo: 'sello', id: l.id, nuevo: true });
+    ir({ tipo: 'sello', id: l.id, nuevo: true, desde: lectura ? [lectura.lat, lectura.lng] : l.contorno[0]! });
   };
   const subir = (l: Lugar, archivo: File) => {
     setPendiente(archivo);
@@ -232,24 +236,15 @@ export function PasaporchePage() {
       setP({ tipo: 'error', texto: e instanceof Error ? e.message : 'No pudimos ver dónde estás.' });
     }
   };
-  const compartir = async (l: Lugar, id?: string) => {
-    const s = estado.sellos[l.id];
-    if (!s) return;
+  /** Arma la imagen en el celular y abre el menú para compartir; donde no existe, la guarda. */
+  const mandar = async (nombre: string, texto: string, label: string, armar: (dibujar: typeof import('../juegos/pasaporche/imagen')) => Promise<Blob>) => {
     setAviso('Preparando la imagen…');
-    const compartido = () => trackEvent('share', { content_type: 'juego', item_id: 'pasaporche', label: id || ultima?.lugar === l.id ? 'pasaporche_foto' : 'pasaporche_sello' });
+    const compartido = () => trackEvent('share', { content_type: 'juego', item_id: 'pasaporche', label });
     try {
-      const { imagenSello } = await import('../juegos/pasaporche/imagen');
-      let foto = !id && ultima?.lugar === l.id ? ultima.foto : undefined;
-      if (id) {
-        const r = await fetch(rutaFoto(id));
-        if (!r.ok) throw new Error('Sin foto');
-        foto = await r.blob();
-      }
-      const blob = await imagenSello(l, s, `Palermo: ${v.hechos} de ${v.activos.length}`, foto);
-      const text = `Sumé ${l.nombre} a mi Pasaporche: ${v.hechos} de ${v.activos.length} lugares de Palermo. https://www.chehagamos.com/juegos/pasaporche`;
-      const archivo = new File([blob], `pasaporche-${l.id}.${blob.type === 'image/jpeg' ? 'jpg' : 'png'}`, { type: blob.type });
+      const blob = await armar(await import('../juegos/pasaporche/imagen'));
+      const archivo = new File([blob], `pasaporche-${nombre}.${blob.type === 'image/jpeg' ? 'jpg' : 'png'}`, { type: blob.type });
       if (navigator.canShare?.({ files: [archivo] })) {
-        await navigator.share({ files: [archivo], text });
+        await navigator.share({ files: [archivo], text: `${texto} https://www.chehagamos.com/juegos/pasaporche` });
         compartido();
         setAviso('');
         return;
@@ -265,6 +260,28 @@ export function PasaporchePage() {
     } catch (e) {
       setAviso(e instanceof DOMException && e.name === 'AbortError' ? '' : 'No se pudo armar la imagen. Probá de nuevo.');
     }
+  };
+  const compartir = async (l: Lugar, id?: string) => {
+    const s = estado.sellos[l.id];
+    if (!s) return;
+    const propia = ultima?.lugar === l.id;
+    const avance = `${v.hechos} de ${v.activos.length}`;
+    await mandar(l.id, `Sumé ${l.nombre} a mi Pasaporche: ${avance} lugares de Palermo.`, id || propia ? 'pasaporche_foto' : 'pasaporche_sello', async ({ imagenSello }) => {
+      let foto = !id && propia ? ultima.foto : undefined;
+      if (id) {
+        const r = await fetch(rutaFoto(id));
+        if (!r.ok) throw new Error('Sin foto');
+        foto = await r.blob();
+      }
+      return imagenSello(l, s, `Palermo: ${avance}`, foto);
+    });
+  };
+  const compartirLicencia = async ({ clase, sellos }: Licencia) => {
+    const dibujo = marco.current?.querySelector('svg');
+    if (!dibujo) return;
+    await mandar('licencia-palermo', `Gané la Licencia Palermo clase ${clase} en el Pasaporche: sellé ${sellos} lugares del barrio.`, 'pasaporche_licencia', ({ imagenLicencia }) =>
+      imagenLicencia(dibujo, [`Licencia Palermo clase ${clase}`, `Sellé ${sellos} lugares de Palermo`]),
+    );
   };
   const h1 = (t: string) => (
     <h1 ref={titulo} tabIndex={-1}>
@@ -595,6 +612,7 @@ export function PasaporchePage() {
     const conFoto = ultima?.lugar === l.id;
     const gano = p.nuevo && v.licencia?.desde === hoy && v.hechos === v.licencia.sellos ? v.licencia : null;
     const subiendo = ocupado && !!pendiente;
+    const sigue = p.nuevo && p.desde ? proximo(p.desde, v.activos, estado.sellos) : null;
     const sacar = (
       <label className={`btn ${oro || gano || (pendiente && !ocupado) ? 'btn--secondary' : 'btn--primary'} pas-foto`}>
         {subiendo ? 'Subiendo…' : oro ? 'Sacar otra foto de recuerdo' : s.fotos ? 'Sacar la segunda foto' : 'Sacar una foto'}
@@ -654,6 +672,24 @@ export function PasaporchePage() {
           {oro && suben && s.fotos < FOTOS_POR_LUGAR ? sacar : null}
           {gano ? null : volver}
         </div>
+        {sigue ? (
+          <div className="pas-proximo">
+            <p>
+              {sigue.metros <= RADIO_METROS ? 'También estás en: ' : 'Te queda cerca: '}
+              <strong>{sigue.lugar.nombre}</strong>
+              {sigue.metros <= RADIO_METROS ? '.' : `, a ${textoDistancia(sigue.metros < 1000 ? Math.round(sigue.metros / 10) * 10 : sigue.metros)} en línea recta.`}
+            </p>
+            {sigue.metros <= RADIO_METROS ? (
+              <button type="button" className="btn btn--secondary" onClick={() => void checkIn()}>
+                Hacer check-in
+              </button>
+            ) : (
+              <a className="btn btn--secondary" href={comoLlegar(sigue.lugar)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="juego" data-ev-id="pasaporche">
+                Cómo llegar
+              </a>
+            )}
+          </div>
+        ) : null}
         {mias.length ? (
           <ul className="pas-fotos" aria-label="Tus fotos">
             {mias.map((f, i) => (
@@ -732,7 +768,17 @@ export function PasaporchePage() {
         {sinEntrar && sesion.tipo === 'afuera' ? <p role="status">No se completó la entrada con Google. Probá de nuevo.</p> : null}
         {v.licencia ? (
           <>
-            <LicenciaPalermo licencia={v.licencia} titular={cuenta?.usuario} />
+            <div ref={marco}>
+              <LicenciaPalermo licencia={v.licencia} titular={cuenta?.usuario} />
+            </div>
+            {v.licencia.vigente ? (
+              <div className="pas-botones">
+                <button type="button" className={`btn ${v.hechos < v.activos.length ? 'btn--secondary' : 'btn--primary'}`} onClick={() => void compartirLicencia(v.licencia!)}>
+                  Compartir mi licencia
+                </button>
+              </div>
+            ) : null}
+            <p role="status">{aviso}</p>
             {v.licencia.clase === 'A' && v.segunda === 'abierta' ? (
               <p>
                 <strong>Sumá los 5 nuevos y pasás a clase B, por 120 días.</strong>
@@ -781,7 +827,7 @@ export function PasaporchePage() {
             <button
               type="button"
               className="btn btn--secondary"
-              onClick={() => void navigator.clipboard.writeText(informe(leer())).then(() => setAviso('Resultados copiados. Pegalos en el chat.'), () => setAviso('No se pudieron copiar.'))}
+              onClick={() => void navigator.clipboard.writeText(informe(leer())).then(() => setCopiado('Resultados copiados. Pegalos en el chat.'), () => setCopiado('No se pudieron copiar.'))}
             >
               Copiar resultados
             </button>
@@ -799,7 +845,7 @@ export function PasaporchePage() {
               </>
             )}
           </div>
-          <p role="status">{aviso}</p>
+          <p role="status">{copiado}</p>
         </details>) : null}
       </>
     );

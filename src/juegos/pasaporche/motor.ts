@@ -117,6 +117,14 @@ export function ubicar(l: Lectura, activos: readonly Lugar[]): Resultado {
   return { tipo: 'lejos', ...orden[0]! };
 }
 
+/** El lugar sin sellar que queda más cerca de un punto, en línea recta. */
+export function proximo(desde: Punto, activos: readonly Lugar[], sellos: Estado['sellos']): { lugar: Lugar; metros: number } | null {
+  const faltan = activos.filter((l) => !sellos[l.id]);
+  if (!faltan.length) return null;
+  const r = ubicar({ lat: desde[0], lng: desde[1], precision: 0 }, faltan);
+  return r.tipo === 'aca' ? r.opciones[0]! : r.tipo === 'lejos' ? r : null;
+}
+
 /** Un lugar se sella una sola vez: volver a hacerlo no cambia la fecha. */
 export const sellar = (e: Estado, id: string, hoy: string): Estado =>
   e.sellos[id] ? e : { ...e, sellos: { ...e.sellos, [id]: { fecha: hoy, fotos: 0 } } };
