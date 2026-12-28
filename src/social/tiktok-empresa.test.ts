@@ -22,7 +22,7 @@ import {
   // @ts-expect-error módulo .mjs sin tipos
 } from '../../scripts/social/tiktok-empresa.mjs';
 // @ts-expect-error módulo .mjs sin tipos
-import { engagementOf, ttEstado, ttMotivo } from '../../scripts/social/publish.mjs';
+import { engagementOf, ttEstado, ttMotivo, ttSinConfirmar } from '../../scripts/social/publish.mjs';
 // @ts-expect-error módulo .mjs sin tipos
 import { findSecrets } from '../../scripts/security/gate.mjs';
 
@@ -294,5 +294,19 @@ describe('TikTok bandeja: estado del envío (dueño 11/12: "no tengo el video")'
   it('no se cuelga si la consulta falla', async () => {
     const e = await ttEstado('id', 't', { intentos: 2, espera: 0, pedir: async () => { throw new Error('caído'); } });
     expect(e.status).toBe('SIN_DATO');
+  });
+  it('vuelve a mirar solo los envíos de las últimas 24 h sin estado final (dueño 28/12)', () => {
+    const ahora = Date.parse('2026-12-28T18:30:00Z');
+    const caso = (stem: string, estado: string, at = '2026-12-28T15:30:04Z') => ({ stem, pub: { tiktok: { publish_id: 'p', mode: 'bandeja', at, estado } } });
+    const lista = [
+      caso('procesando', 'PROCESSING_DOWNLOAD'),
+      caso('sin-dato', 'SIN_DATO'),
+      caso('llego', 'SEND_TO_USER_INBOX'),
+      caso('fallo', 'FAILED'),
+      caso('a-mano', 'PUBLICADO_A_MANO'),
+      caso('viejo', 'PROCESSING_DOWNLOAD', '2026-12-17T15:30:16Z'),
+      { stem: 'sin-tiktok', pub: { facebook: { id: 'f' } } },
+    ];
+    expect(ttSinConfirmar(lista, ahora).map((r: { stem: string }) => r.stem)).toEqual(['procesando', 'sin-dato']);
   });
 });
