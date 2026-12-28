@@ -1,0 +1,381 @@
+{
+ "historial": [
+  {
+   "semana": "2026-12-28",
+   "fecha": "2026-12-28",
+   "total": {
+    "bien": 3,
+    "error": 0,
+    "incompleta": 0,
+    "a mano": 27
+   },
+   "porFuente": {
+    "Bebop Club": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 2
+    },
+    "Biblioteca Nacional": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 2
+    },
+    "Ciudad Cultural Konex": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 1
+    },
+    "El Querandí": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 1
+    },
+    "Escapadas": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 3
+    },
+    "Flashpass": {
+     "bien": 1,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 0
+    },
+    "Gobierno de la Ciudad de Buenos Aires (Linda)": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 2
+    },
+    "Gobierno de la Ciudad de Buenos Aires - Deportes": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 1
+    },
+    "Lugares": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 5
+    },
+    "Madero Tango": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 1
+    },
+    "Mapa Milonguero 2026, Gobierno de la Ciudad de Buenos Aires": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 1
+    },
+    "Teatrina": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 6
+    },
+    "Ticketek (ficha de venta oficial)": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 1
+    },
+    "Turismo Buenos Aires": {
+     "bien": 0,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 1
+    },
+    "Venti": {
+     "bien": 2,
+     "error": 0,
+     "incompleta": 0,
+     "a mano": 0
+    }
+   }
+  }
+ ],
+ "ultimo": {
+  "fecha": "2026-12-28",
+  "filas": [
+   {
+    "tipo": "agenda",
+    "id": "teatrina-lucila-f-day-quinteto-the-night-of-blues-smeonl",
+    "fuente": "Teatrina",
+    "url": "https://teatrina.com/obras/lucila-f-day-quinteto-the-night-of-blues",
+    "resultado": "a mano",
+    "motivo": "la fuente respondió 403 al robot",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "cur-milonga-la-previa-de-los-jueves",
+    "fuente": "Mapa Milonguero 2026, Gobierno de la Ciudad de Buenos Aires",
+    "url": "https://buenosaires.gob.ar/sites/default/files/2026-11/Mapa%20Milonguero%202026.pdf",
+    "resultado": "a mano",
+    "motivo": "la fuente responde pero no publica datos estructurados",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "teatrina-dos-pa-dos-1h935zp",
+    "fuente": "Teatrina",
+    "url": "https://teatrina.com/obras/dos-pa-dos",
+    "resultado": "a mano",
+    "motivo": "la fuente respondió 403 al robot",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "cur-ccr-teorias-peluche",
+    "fuente": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "url": "https://linda.buenosaires.gob.ar/eventos/teorias-peluche",
+    "resultado": "a mano",
+    "motivo": "la fuente responde pero no publica datos estructurados",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "teatrina-palacio-tango-show-de-tango-22ubxy",
+    "fuente": "Teatrina",
+    "url": "https://teatrina.com/obras/palacio-tango-show-de-tango",
+    "resultado": "a mano",
+    "motivo": "la fuente respondió 403 al robot",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "teatrina-pioxi5",
+    "fuente": "Teatrina",
+    "url": "https://teatrina.com/obras/mala-praxis-o-show-de-stand-up",
+    "resultado": "a mano",
+    "motivo": "la fuente respondió 403 al robot",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "cur-ccr-si-no-llega-la-muerte-o-algo-parecido",
+    "fuente": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "url": "https://linda.buenosaires.gob.ar/eventos/si-no-llega-la-muerte-o-algo-parecido",
+    "resultado": "a mano",
+    "motivo": "la fuente responde pero no publica datos estructurados",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "teatrina-km8h1w",
+    "fuente": "Teatrina",
+    "url": "https://teatrina.com/obras/after-apps",
+    "resultado": "a mano",
+    "motivo": "la fuente respondió 403 al robot",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "cur-circuito-gastronomico-villa-urquiza",
+    "fuente": "Turismo Buenos Aires",
+    "url": "https://turismo.buenosaires.gob.ar/es/24-48-72/sinpausa",
+    "resultado": "a mano",
+    "motivo": "la fuente responde pero no publica datos estructurados",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "cur-gala-fin-de-ano-el-querandi-2026",
+    "fuente": "El Querandí",
+    "url": "https://querandi.com.ar/",
+    "resultado": "a mano",
+    "motivo": "la fuente responde pero no publica datos estructurados",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "bn-1d5tue1",
+    "fuente": "Biblioteca Nacional",
+    "url": "https://www.bn.gov.ar/agenda-cultural/el-milagro-de-las-tintas-coleccion-de-historieta-y-humor-grafico-de-la-biblioteca-nacional-1",
+    "resultado": "a mano",
+    "motivo": "la fuente responde pero no publica datos estructurados",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "teatrina-one-piece-music-symphony-zt2fpf",
+    "fuente": "Teatrina",
+    "url": "https://teatrina.com/obras/one-piece-music-symphony",
+    "resultado": "a mano",
+    "motivo": "la fuente respondió 403 al robot",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "bn-tpwycd",
+    "fuente": "Biblioteca Nacional",
+    "url": "https://www.bn.gov.ar/agenda-cultural/vidas-de-hernandez-un-itinerario-argentino-1",
+    "resultado": "a mano",
+    "motivo": "la fuente responde pero no publica datos estructurados",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "cur-fin-de-ano-madero-tango-2026",
+    "fuente": "Madero Tango",
+    "url": "https://www.maderotango.com/festividades/",
+    "resultado": "a mano",
+    "motivo": "la fuente responde pero no publica datos estructurados",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "cur-colonia-verano-2027-polideportivo-chacabuco",
+    "fuente": "Gobierno de la Ciudad de Buenos Aires - Deportes",
+    "url": "https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/polideportivo-chacabuco",
+    "resultado": "a mano",
+    "motivo": "la fuente responde pero no publica datos estructurados",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "venti-fn63i",
+    "fuente": "Venti",
+    "url": "https://venti.live/evento/festival-crudo-verano-2027-en-niceto-club-18-a-os",
+    "resultado": "bien",
+    "motivo": "coinciden fecha y hora",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "konex-1o9v1mf",
+    "fuente": "Ciudad Cultural Konex",
+    "url": "https://entradas.cckonex.org/event/benjamin-amadeo",
+    "resultado": "a mano",
+    "motivo": "la fuente respondió 403 al robot",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "bebop-club-1r64815",
+    "fuente": "Bebop Club",
+    "url": "https://ticketera.bebopclub.com.ar/evento/505afab5-038d-4480-a772-820204de937d",
+    "resultado": "a mano",
+    "motivo": "la fuente responde pero no publica datos estructurados",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "cur-portena-jazz-band-60-bebop-2027-01-22",
+    "fuente": "Bebop Club",
+    "url": "https://ticketera.bebopclub.com.ar/evento/77bc6ecf-819b-4924-94a6-d16b4b67352f",
+    "resultado": "a mano",
+    "motivo": "la fuente responde pero no publica datos estructurados",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "flashpass-solace-m7fiqw",
+    "fuente": "Flashpass",
+    "url": "https://events.flashpass.com.ar/eventos/solace-4102",
+    "resultado": "bien",
+    "motivo": "coinciden fecha y hora",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "cur-jack-savoretti-opera-2027",
+    "fuente": "Ticketek (ficha de venta oficial)",
+    "url": "https://www.ticketek.com.ar/jack-savoretti/teatro-opera",
+    "resultado": "a mano",
+    "motivo": "la fuente responde pero no publica datos estructurados",
+    "aMano": ""
+   },
+   {
+    "tipo": "agenda",
+    "id": "venti-1lbj0zp",
+    "fuente": "Venti",
+    "url": "https://venti.live/evento/big-youth-jm-25-aniversario-de-afro-studios-en-humboldt-niceto-club-18-a-os",
+    "resultado": "bien",
+    "motivo": "coincide la fecha (la fuente no da la hora)",
+    "aMano": ""
+   },
+   {
+    "tipo": "lugar",
+    "id": "mundo-gea-vuelo-del-condor",
+    "fuente": "Lugares",
+    "url": "https://www.mundogea.com.ar/",
+    "resultado": "a mano",
+    "motivo": "la fuente responde: falta comparar los datos",
+    "aMano": ""
+   },
+   {
+    "tipo": "lugar",
+    "id": "el-aleman-devoto",
+    "fuente": "Lugares",
+    "url": "https://www.canal26.com/general/2025/11/02/el-bodegon-de-villa-devoto-que-mantiene-viva-la-gastronomia-alemana-con-recetas-autenticas-y-porciones-abundantes/",
+    "resultado": "a mano",
+    "motivo": "la fuente responde: falta comparar los datos",
+    "aMano": ""
+   },
+   {
+    "tipo": "lugar",
+    "id": "teatro-picadero",
+    "fuente": "Lugares",
+    "url": "https://www.teatropicadero.com.ar/",
+    "resultado": "a mano",
+    "motivo": "la fuente responde: falta comparar los datos",
+    "aMano": ""
+   },
+   {
+    "tipo": "lugar",
+    "id": "milion",
+    "fuente": "Lugares",
+    "url": "https://www.timeout.com/es/buenos-aires/bares/mejores-bares",
+    "resultado": "a mano",
+    "motivo": "la fuente responde: falta comparar los datos",
+    "aMano": ""
+   },
+   {
+    "tipo": "lugar",
+    "id": "malcriada",
+    "fuente": "Lugares",
+    "url": "https://www.timeout.com/es/buenos-aires/mejores-cafeterias-de-especialidad",
+    "resultado": "a mano",
+    "motivo": "la fuente responde: falta comparar los datos",
+    "aMano": ""
+   },
+   {
+    "tipo": "escapada",
+    "id": "campanopolis",
+    "fuente": "Escapadas",
+    "url": "https://campanopolis.com.ar/",
+    "resultado": "a mano",
+    "motivo": "la fuente responde: falta comparar los datos",
+    "aMano": ""
+   },
+   {
+    "tipo": "escapada",
+    "id": "villa-ruiz",
+    "fuente": "Escapadas",
+    "url": "https://www.canal26.com/historia/2026/10/13/nacio-con-un-tren-tirado-por-caballos-quedo-al-borde-del-olvido-en-los-anos-90-y-hoy-es-un-pueblo-turistico-que-conserva-intacta-su-historia/",
+    "resultado": "a mano",
+    "motivo": "la fuente responde: falta comparar los datos",
+    "aMano": ""
+   },
+   {
+    "tipo": "escapada",
+    "id": "monte",
+    "fuente": "Escapadas",
+    "url": "https://monte.gob.ar/turismo/portfolio/laguna-de-monte/",
+    "resultado": "a mano",
+    "motivo": "la fuente responde: falta comparar los datos",
+    "aMano": ""
+   }
+  ]
+ }
+}
