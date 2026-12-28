@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-28T18:30:20.485Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1155560863910345",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-28-6",
     "texto_final": "La Casa Viacava (avenida Rivadavia 3667, Almagro) es una obra de 1917 del arquitecto italiano Virginio Colombo, con fachada art nouveau. Hoy es patrimonio de la Ciudad y en 2022 terminó su restauración. https://www.chehagamos.com/barrios/almagro\n\nMúsica: «Industrial Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors.\n\n#buenosaires #almagro #artnouveau",
     "link_final": "https://www.chehagamos.com/barrios/almagro",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
