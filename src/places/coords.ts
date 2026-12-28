@@ -352,6 +352,8 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'uni-omakase': [-34.57858, -58.43429],
   'jose-el-carnicero': [-34.58278, -58.42385],
   'osaka-buenos-aires': [-34.57846, -58.44174],
+  'fogon-asado': [-34.58850, -58.43362],
+  'sacro': [-34.57902, -58.43939],
   'el-gato-negro': [-34.60415, -58.39035],
   'los-maestros': [-34.59281, -58.39736],
   'olivera-parque-avellaneda': [-34.64844, -58.48418],

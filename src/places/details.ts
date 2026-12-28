@@ -1881,6 +1881,16 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Conviene reservar y pedir la terraza si el clima acompaña; confirmá días, horarios y la carta vigente en la fuente antes de ir.',
     source: 'https://www.argentina.travel/en/news/michelin-recommended-restaurants-in-the-palermo-neighborhood',
   },
+  'fogon-asado': {
+    about: 'Es una parrilla de Palermo Soho que convierte el asado argentino en un menú de pasos, con un sommelier que acompaña cada tiempo con maridaje. La Guía Michelin la incluyó entre los restaurantes recomendados de la edición 2026 de Buenos Aires.',
+    tip: 'Es un menú de pasos: conviene reservar y avisar restricciones; confirmá días, horarios y la carta vigente en la fuente antes de ir.',
+    source: 'https://www.mozoba.com/es/michelin',
+  },
+  sacro: {
+    about: 'Es un restaurante cien por ciento vegetal de Palermo Hollywood, con platos coloridos, un salón llamativo y una buena carta de cócteles. La Guía Michelin lo incluyó entre los restaurantes recomendados de la edición 2026 de Buenos Aires.',
+    tip: 'Es una buena opción si vas con gente que no come carne; confirmá días, horarios y la carta vigente en la fuente antes de ir.',
+    source: 'https://www.mozoba.com/es/michelin',
+  },
   'el-gato-negro': {
     about: 'Es una casa de especias, cafés y tés de la avenida Corrientes que abrió en 1927 y conserva mostradores y estantes de roble de principios del siglo XX. Además de vender especias de todo el mundo, tiene un sector con mesas y sillas Thonet donde se toma café o té.',
     tip: 'Es un buen alto en el Microcentro para llevarte especias y tomar algo; confirmá días y horarios en la fuente antes de ir.',
