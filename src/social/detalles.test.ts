@@ -23,6 +23,11 @@ describe('Detalles antes de publicar (dueño, 22/12/2026)', () => {
     expect(problemasDeRespuesta(mito('VERDAD'))).toEqual([]);
     expect(problemasDeRespuesta(mito('MITO'))).toHaveLength(1);
   });
+  it('el «+» de la pantalla solo va si la voz dice «más de»', () => {
+    const n = (texto: string) => ({ segmentos: [{ k: 'intro', texto }], corte: { gancho: { numero: 294, mas: true } } });
+    expect(problemasDeRespuesta(n('¿Cuántos años tiene? ¡Doscientos noventa y cuatro!'))).toHaveLength(1);
+    expect(problemasDeRespuesta(n('¿Cuánto mide? ¡Más de veinticuatro metros!'))).toEqual([]);
+  });
   it('una persona va con nombre y apellido', () => {
     expect(problemasDeTexto(['Las regaló un exrector de la UBA.'])).toHaveLength(1);
     expect(problemasDeTexto(['La dibujó un arquitecto ruso.'])).toHaveLength(1);

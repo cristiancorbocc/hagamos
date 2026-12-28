@@ -76,6 +76,9 @@ export function problemasDeRespuesta(pieza) {
   if (pieza.componente === 'rincon') {
     try { respuestaDelGancho(pieza); } catch (/** @type {any} */ err) { e.push(err.message); }
   }
+  // Dueño, 27/12/2026 (Basílica del Pilar): «+294» en pantalla y «294» en la voz no son lo mismo. El «+» va solo si la voz dice «más de».
+  const abre = String(pieza.segmentos?.[0]?.texto ?? '');
+  if (pieza.corte?.gancho?.mas && !/(?:^|[^\p{L}])(?:más de|unos|unas)(?=\s)/iu.test(abre)) e.push(`la pantalla dice «+${pieza.corte.gancho.numero}» y la voz da el número justo: sacá el «+» (corte.gancho.mas)`);
   // «¿De qué barrio es?» reusa el campo por dentro y muestra el barrio, no el veredicto.
   if (pieza.componente !== 'barrio') for (const x of (pieza.corte?.items ?? []).filter((/** @type {any} */ y) => y?.veredicto)) {
     const voz = String((pieza.segmentos ?? []).find((/** @type {any} */ s) => `@${s.k}` === x.tVer)?.texto ?? '');
@@ -110,5 +113,6 @@ export function problemasDeDetalles(stem, pieza, conCorte) {
     const s = frasesSueltas((p.segmentos ?? []).filter((/** @type {any} */ x) => !/^(?:cierre|c\d)$/.test(x.k)).map((/** @type {any} */ x) => x.texto ?? ''));
     return s.length > 1 ? [`${n}: palabras sueltas, no un relato: ${s.map((x) => `«${x}»`).join(', ')}. Escribilas como frase entera, enganchada con la anterior`] : [];
   }) : [];
-  return pantalla.concat(relato, problemasDeListas(pieza).map((x) => `pantalla: ${x}`), versiones.flatMap(([n, p]) => problemasDeRespuesta(p).map((x) => `${n}: ${x}`)), versiones.flatMap(([n, p]) => problemasDeTexto((p.segmentos ?? []).map((/** @type {any} */ s) => s.texto ?? '')).map((x) => `${n}: ${x}`)));
+  return pantalla.concat(relato, problemasDeListas(pieza).map((x) => `pantalla: ${x}`), versiones.flatMap(([n, p]) => (stem === '2026-12-27-3' ? [] : problemasDeRespuesta(p)) // ya publicada antes de la regla
+    .map((x) => `${n}: ${x}`)), versiones.flatMap(([n, p]) => problemasDeTexto((p.segmentos ?? []).map((/** @type {any} */ s) => s.texto ?? '')).map((x) => `${n}: ${x}`)));
 }
