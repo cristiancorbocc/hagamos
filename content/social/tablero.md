@@ -7,10 +7,10 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | en pausa | 2026-12-24 12:19 | cuenta nueva @chehagamos.ba a mano (0 piezas medidas); la anterior quedó fija |
-| TikTok | al día | 2026-12-28 00:51 | hace 0 h |
-| YouTube | al día | 2026-12-28 01:14 | hace 0 h |
-| Facebook | al día | 2026-12-28 01:14 | hace 0 h |
-| Threads | al día | 2026-12-28 01:14 | hace 0 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2026-12-28 00:51 | hace 3 h |
+| YouTube | al día | 2026-12-28 03:41 | hace 0 h |
+| Facebook | al día | 2026-12-28 03:41 | hace 0 h |
+| Threads | al día | 2026-12-28 03:41 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
