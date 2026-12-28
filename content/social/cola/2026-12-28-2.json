@@ -8,7 +8,7 @@
   "music": "ninguna",
   "piezaDelDueno": {
     "aprobada": "2026-12-28",
-    "que": "La Boca, capítulo 2 de «Buenos Aires, barrio por barrio», vertical aprobado el 27/12, a Threads con video y a Facebook como reel (dueño, 28/12: «Quiero que subas el vídeo de la Boca, cap 2 ahora a todas las redes»). Instagram y TikTok los sube el dueño.",
+    "que": "La Boca, capítulo 2 de «Buenos Aires, barrio por barrio», vertical aprobado el 27/12, a Threads con video y a Facebook como reel (dueño, 28/12: «Quiero que subas el vídeo de la Boca, cap 2 ahora a todas las redes»). TikTok va a la bandeja del dueño (28/12: «Manda el video a la bandeja de entrada de tik tok»); Instagram lo sube él.",
     "musica": "Pixabay Music, sin Content ID"
   },
   "sources": [
@@ -47,5 +47,10 @@
     "posicion": 4,
     "total": 9,
     "rol": "sigue"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Quién pintó La Boca de todos los colores?",
+    "caption": "¿Quién pintó La Boca de todos los colores? La historia empieza con los inmigrantes del puerto y sigue con un chico que llegó con medio pañuelo: Benito Quinquela Martín.\n\n¿Y vos, qué conocés de La Boca?\n\n#laboca #buenosaires #caminito #historia"
   }
 }
