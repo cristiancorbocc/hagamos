@@ -1,6 +1,8 @@
 # Baja o reposición ya (dueño, 27/12/2026: «No voy a esperar una hora con el contenido publicado. Bajalo ya»).
 # Cuando alguien sube un pedido de baja (content/social/borrar.json) o reabre una pieza corregida
 # (content/social/publicado/), larga la corrida de Redes en el momento, sin esperar al próximo turno.
+# También para adelantar una pieza (28/12/2026, «publicalo ya»): se le cambia la hora en la cola ("horarioDelDueno": true) y
+# se anota en content/social/salir-ya.json.
 # Lo que sube el robot usa el token de Actions y no dispara este flujo, así que no se llama a sí mismo.
 name: Redes, baja ya
 
@@ -10,6 +12,7 @@ on:
     paths:
       - 'content/social/borrar.json'
       - 'content/social/publicado/*.json'
+      - 'content/social/salir-ya.json'
       - '.github/workflows/redes-baja.yml'
 
 permissions: {}
