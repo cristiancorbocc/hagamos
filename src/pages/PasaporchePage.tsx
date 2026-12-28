@@ -15,6 +15,7 @@ import {
   pedirCodigo,
   quitarFoto,
   rutaFoto,
+  rutaRecuerdo,
   salirDeCuenta,
   sellarEnCuenta,
   servicios,
@@ -128,6 +129,8 @@ export function PasaporchePage() {
   const [p, setP] = useState<Pantalla>({ tipo: 'pasaporte' });
   const [aviso, setAviso] = useState('');
   const [fotos, setFotos] = useState<FotoGuardada[]>([]);
+  /** La última foto sacada, solo en la memoria de esta página: sirve para compartirla, con o sin cuenta. */
+  const [ultima, setUltima] = useState<{ lugar: string; foto: Blob } | null>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
   const primera = useRef(true);
   const cancelar = useRef<() => void>(() => {});
@@ -203,14 +206,20 @@ export function PasaporchePage() {
       setP({ tipo: 'error', texto: e instanceof Error ? e.message : 'No pudimos ver dónde estás.' });
     }
   };
-  const compartir = async (l: Lugar) => {
+  const compartir = async (l: Lugar, id?: string) => {
     const s = estado.sellos[l.id];
     if (!s) return;
     setAviso('Preparando la imagen…');
     try {
       const { imagenSello } = await import('../juegos/pasaporche/imagen');
-      const blob = await imagenSello(l, s, `Palermo: ${v.hechos} de ${v.activos.length}`);
-      const archivo = new File([blob], `pasaporche-${l.id}.png`, { type: 'image/png' });
+      let foto = !id && ultima?.lugar === l.id ? ultima.foto : undefined;
+      if (id) {
+        const r = await fetch(rutaFoto(id));
+        if (!r.ok) throw new Error('Sin foto');
+        foto = await r.blob();
+      }
+      const blob = await imagenSello(l, s, `Palermo: ${v.hechos} de ${v.activos.length}`, foto);
+      const archivo = new File([blob], `pasaporche-${l.id}.${blob.type === 'image/jpeg' ? 'jpg' : 'png'}`, { type: blob.type });
       if (navigator.canShare?.({ files: [archivo] })) {
         await navigator.share({ files: [archivo] });
         setAviso('');
@@ -337,7 +346,7 @@ export function PasaporchePage() {
           {servicios().fotos ? (
             <p>
               <strong>Las fotos que subas también se guardan, y Che, hagamos puede usarlas en sus guías, redes y publicidad.</strong> Nunca publicamos caras
-              reconocibles.
+              reconocibles. En tu pasaporte queda una por lugar, en tamaño chico; las demás se pueden borrar después de revisarlas.
             </p>
           ) : null}
           <label className="pas-casilla">
@@ -534,6 +543,7 @@ export function PasaporchePage() {
     const oro = esDorado(s);
     const suben = !!cuenta && servicios().fotos;
     const mias = suben ? fotos.filter((f) => f.lugar === l.id).slice(0, s.fotos) : [];
+    const conFoto = ultima?.lugar === l.id;
     const gano = p.nuevo && v.licencia?.desde === hoy && v.hechos === v.licencia.sellos ? v.licencia : null;
     cuerpo = (
       <>
@@ -546,7 +556,7 @@ export function PasaporchePage() {
           <strong>
             {v.hechos} de {v.activos.length}.
           </strong>{' '}
-          {oro ? 'Ya está en tu página de Palermo.' : s.fotos ? 'Una foto más y es dorado.' : 'Con 2 fotos del lugar pasa a dorado.'}
+          {oro ? 'Ya está en tu página de Palermo.' : s.fotos ? 'Una foto más y es dorado.' : suben ? 'Con 2 fotos pasa a dorado: una te queda de recuerdo y la otra puede salir en la guía.' : 'Con 2 fotos del lugar pasa a dorado.'}
         </p>
         {gano ? (
           <p className="pas-logro">
@@ -569,6 +579,7 @@ export function PasaporchePage() {
                 onChange={(e) => {
                   const archivo = e.target.files?.[0];
                   if (!archivo) return;
+                  setUltima({ lugar: l.id, foto: archivo });
                   if (cuenta) void guardando(() => fotoEnCuenta(l.id, archivo));
                   else guardar(sumarFoto(leer(), l.id));
                   e.target.value = '';
@@ -576,8 +587,8 @@ export function PasaporchePage() {
               />
             </label>
           )}
-          <button type="button" className="btn btn--secondary" onClick={() => void compartir(l)}>
-            Compartir
+          <button type="button" className={`btn ${oro && !gano ? 'btn--primary' : 'btn--secondary'}`} onClick={() => void compartir(l, conFoto ? undefined : mias[0]?.id)}>
+            {conFoto || mias.length ? 'Compartir mi foto' : 'Compartir mi sello'}
           </button>
           {gano ? null : volver}
         </div>
@@ -588,13 +599,18 @@ export function PasaporchePage() {
           <ul className="pas-fotos" aria-label="Tus fotos">
             {mias.map((f, i) => (
               <li key={f.id}>
-                <img src={rutaFoto(f.id)} alt={`Tu foto ${i + 1} de ${l.nombre}`} width="160" height="160" loading="lazy" />
+                <img src={rutaRecuerdo(f.id)} alt={`Tu foto ${i + 1} de ${l.nombre}`} width="160" height="160" loading="lazy" />
+                {mias.length > 1 ? (
+                  <button type="button" className="btn btn--secondary" aria-label={`Compartir la foto ${i + 1}`} onClick={() => void compartir(l, f.id)}>
+                    Compartir
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   className="btn btn--secondary"
                   aria-label={`Borrar la foto ${i + 1}`}
                   disabled={ocupado}
-                  onClick={() => window.confirm('¿Borrar esta foto? Si te quedan menos de 2, el sello vuelve a plateado.') && void guardando(() => quitarFoto(f.id))}
+                  onClick={() => window.confirm('¿Borrar esta foto? Si te quedan menos de 2, el sello vuelve a plateado.') && void guardando(() => quitarFoto(f.id).then(() => setUltima(null)))}
                 >
                   Borrar
                 </button>
@@ -604,8 +620,8 @@ export function PasaporchePage() {
         ) : null}
         <p className="pas-chico">
           {suben
-            ? 'Tus fotos quedan en tu cuenta y las podés borrar. Sin caras reconocibles.'
-            : 'En esta Beta las fotos se cuentan, pero no se guardan ni se mandan. Sin caras reconocibles.'}
+            ? 'Tu recuerdo queda en el pasaporte, en tamaño chico. Las demás fotos las revisamos: pueden pasar a la guía o borrarse. Sin caras reconocibles.'
+            : 'Acá tus fotos no se guardan: si querés compartirlas, hacelo antes de salir de esta página.'}
         </p>
       </>
     );

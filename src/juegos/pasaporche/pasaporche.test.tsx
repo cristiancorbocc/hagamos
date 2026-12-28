@@ -105,6 +105,7 @@ describe('recorrido', () => {
     for (const n of ['Sacar una foto', 'Sacar la segunda foto']) fireEvent.change(screen.getByLabelText(n), { target: { files: [new File(['x'], 'a.jpg')] } });
     expect(screen.getByRole('heading', { name: '¡Sello dorado!' })).toBeInTheDocument();
     expect(leer().sellos.rosedal?.fotos).toBe(2);
+    expect(screen.getByRole('button', { name: 'Compartir mi foto' })).toBeInTheDocument();
     expect(window.localStorage.getItem(PASAPORCHE_KEY)).not.toMatch(/34\.5|58\.4/);
     expect(informe(leer())).toContain('Rosedal | a 0 m | precisión 8 m | valió');
   });

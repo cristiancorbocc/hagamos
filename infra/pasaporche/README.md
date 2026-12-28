@@ -12,8 +12,9 @@ Usa las mismas reglas que la página (`src/juegos/pasaporche/motor.ts`). Es apar
 versión del texto aceptado, sellos (día, hora, distancia, cantidad de fotos), ficha de cada foto y la huella de cada sesión.
 **Nunca** el nombre, la contraseña ni el punto exacto. Mismo mail con Google y con contraseña = una sola cuenta.
 
-**Fotos:** el celular las achica (1.600 px, JPEG) y las manda en binario; `jpeg.ts` les saca los datos escondidos (GPS, fecha). El
-archivo va a R2 (`pasaporche-fotos`) y en la base queda solo la ficha: los 5 GB de D1 no se gastan en fotos. Hasta 3 por lugar.
+**Fotos:** el celular las achica (1.600 px, JPEG) y las manda en binario; `jpeg.ts` les saca los datos escondidos (GPS, fecha).
+Con cada una viaja una copia chica de recuerdo (640 px), que queda en el pasaporte aunque el original se borre después de la revisión.
+Los dos archivos van a R2 (`pasaporche-fotos`) y en la base queda solo la ficha: los 5 GB de D1 no se gastan en fotos. Hasta 3 por lugar.
 
 **Dónde:** bases D1 en la Unión Europea (Cloudflare no ofrece Argentina): `pasaporche-cuentas` y una por barrio
 (`pasaporche-palermo`); R2 también en la Unión Europea. La región no se puede cambiar después de crearlas.

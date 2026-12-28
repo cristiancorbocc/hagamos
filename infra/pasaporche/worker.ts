@@ -6,7 +6,7 @@ import { Buffer } from 'node:buffer';
 import { createHmac, randomBytes, randomInt, scrypt, timingSafeEqual } from 'node:crypto';
 import { LUGARES } from '../../src/juegos/pasaporche/lugares';
 import { ESTADO_VACIO, sellar, ubicar, vista, type Estado } from '../../src/juegos/pasaporche/motor';
-import { CLAVE_MAX, CLAVE_MIN, FOTO_BYTES, FOTOS_POR_LUGAR, MAIL, TERMINOS, USUARIO } from '../../src/juegos/pasaporche/reglasCuenta';
+import { CLAVE_MAX, CLAVE_MIN, FOTO_BYTES, FOTOS_POR_LUGAR, MAIL, RECUERDO_BYTES, TERMINOS, USUARIO } from '../../src/juegos/pasaporche/reglasCuenta';
 import { limpiarJpeg } from './jpeg';
 import * as T from './topes';
 
@@ -347,6 +347,7 @@ async function ponerSello(env: Env, cuenta: string, d: Record<string, unknown>):
 }
 
 const archivo = (cuenta: string, id: string) => `palermo/${cuenta}/${id}.jpg`;
+const recuerdo = (cuenta: string, id: string) => `palermo/${cuenta}/${id}-recuerdo.jpg`;
 const ID_FOTO = /^[0-9a-f-]{36}$/;
 
 /** Sin lugar donde guardar fotos (plan gratis sin R2), solo se cuentan. */
@@ -355,16 +356,22 @@ async function contarFoto(env: Env, cuenta: string, lugar: string): Promise<Resp
   return json({ sellos: await sellosDe(env, cuenta) });
 }
 
-/** La foto llega en binario, ya achicada. Se le sacan los datos escondidos y se guarda aparte; en la base queda solo la ficha. */
+/** Llegan pegadas la copia chica de recuerdo y la foto, en binario y ya achicadas. Se les sacan los datos
+ *  escondidos y se guardan aparte; en la base queda solo la ficha. */
 async function subirFoto(r: Request, env: Env, fotos: Fotos, cuenta: string): Promise<Response> {
-  const lugar = new URL(r.url).searchParams.get('lugar') ?? '';
+  const { searchParams } = new URL(r.url);
+  const lugar = searchParams.get('lugar') ?? '';
+  const corte = Number(searchParams.get('recuerdo') ?? 0);
   const peso = Number(r.headers.get('Content-Length') ?? 0);
   if (!LUGARES.some((l) => l.id === lugar)) return error('datos', 400);
   if (!(peso > 0)) return error('datos', 411);
-  if (peso > FOTO_BYTES) return error('foto-grande', 413);
+  if (!Number.isInteger(corte) || corte < 1 || corte > RECUERDO_BYTES) return error('datos', 400);
+  if (peso > FOTO_BYTES + corte) return error('foto-grande', 413);
   if (!(await permitir(env, `foto:${cuenta}`, T.TOPE_FOTOS_DIA, DIA))) return error('tope-fotos', 429);
-  const limpia = limpiarJpeg(new Uint8Array(await r.arrayBuffer()));
-  if (!limpia || limpia.length > FOTO_BYTES) return error('foto', 400);
+  const todo = new Uint8Array(await r.arrayBuffer());
+  const chica = limpiarJpeg(todo.subarray(0, corte));
+  const limpia = limpiarJpeg(todo.subarray(corte));
+  if (!chica || !limpia || limpia.length > FOTO_BYTES) return error('foto', 400);
   const id = crypto.randomUUID();
   const ahora = enBA();
   // Primero la ficha, con el sello y el máximo por lugar controlados en la misma orden; si el archivo no se guarda, se deshace.
@@ -372,18 +379,21 @@ async function subirFoto(r: Request, env: Env, fotos: Fotos, cuenta: string): Pr
     `INSERT INTO fotos (id, cuenta, lugar, fecha, hora, bytes) SELECT ?, ?, ?, ?, ?, ?
       WHERE EXISTS (SELECT 1 FROM sellos WHERE cuenta = ? AND lugar = ?) AND (SELECT COUNT(*) FROM fotos WHERE cuenta = ? AND lugar = ?) < ?`,
   )
-    .bind(id, cuenta, lugar, ahora.slice(0, 10), ahora.slice(11, 16), limpia.length, cuenta, lugar, cuenta, lugar, FOTOS_POR_LUGAR)
+    .bind(id, cuenta, lugar, ahora.slice(0, 10), ahora.slice(11, 16), limpia.length + chica.length, cuenta, lugar, cuenta, lugar, FOTOS_POR_LUGAR)
     .run();
   if (!meta.changes) return error('fotos-llenas', 409);
   try {
-    await fotos.put(archivo(cuenta, id), limpia, { httpMetadata: { contentType: 'image/jpeg' } });
+    const tipo = { httpMetadata: { contentType: 'image/jpeg' } };
+    await fotos.put(recuerdo(cuenta, id), chica, tipo);
+    await fotos.put(archivo(cuenta, id), limpia, tipo);
   } catch (e) {
     await env.PALERMO.prepare('DELETE FROM fotos WHERE id = ?').bind(id).run();
+    await fotos.delete([recuerdo(cuenta, id)]);
     throw e;
   }
   // Si en el medio se borró la foto o la cuenta, la ficha ya no está: el archivo tampoco queda.
   if (!(await env.PALERMO.prepare('SELECT 1 AS si FROM fotos WHERE id = ?').bind(id).first())) {
-    await fotos.delete([archivo(cuenta, id)]);
+    await fotos.delete([archivo(cuenta, id), recuerdo(cuenta, id)]);
     return error('entrada', 401);
   }
   return contarFoto(env, cuenta, lugar);
@@ -394,9 +404,12 @@ async function misFotos(env: Env, cuenta: string): Promise<Response> {
   return json({ fotos: results });
 }
 
-/** Cada persona ve solo sus fotos: la ruta del archivo se arma con su cuenta, no con lo que pide. */
-async function verFoto(fotos: Fotos, cuenta: string, id: string): Promise<Response> {
-  const f = ID_FOTO.test(id) ? await fotos.get(archivo(cuenta, id)) : null;
+/** Cada persona ve solo sus fotos: la ruta del archivo se arma con su cuenta, no con lo que pide. Si falta el original (o la copia chica), va la otra. */
+async function verFoto(fotos: Fotos, cuenta: string, pedido: string): Promise<Response> {
+  const id = pedido.replace(/[/]recuerdo$/, '');
+  const claves = [archivo(cuenta, id), recuerdo(cuenta, id)];
+  if (id !== pedido) claves.reverse();
+  const f = ID_FOTO.test(id) ? ((await fotos.get(claves[0]!)) ?? (await fotos.get(claves[1]!))) : null;
   return f ? responder(f.body, 200, [], { 'Content-Type': 'image/jpeg', 'Content-Security-Policy': "default-src 'none'" }) : error('ruta', 404);
 }
 
@@ -404,7 +417,7 @@ async function quitarFoto(env: Env, fotos: Fotos, cuenta: string, d: Record<stri
   if (typeof d.id !== 'string' || !ID_FOTO.test(d.id)) return error('datos', 400);
   const f = await env.PALERMO.prepare('SELECT lugar FROM fotos WHERE id = ? AND cuenta = ?').bind(d.id, cuenta).first<{ lugar: string }>();
   if (!f) return error('ruta', 404);
-  await fotos.delete([archivo(cuenta, d.id)]);
+  await fotos.delete([archivo(cuenta, d.id), recuerdo(cuenta, d.id)]);
   const { meta } = await env.PALERMO.prepare('DELETE FROM fotos WHERE id = ? AND cuenta = ?').bind(d.id, cuenta).run();
   if (meta.changes) await env.PALERMO.prepare('UPDATE sellos SET fotos = MAX(0, fotos - 1) WHERE cuenta = ? AND lugar = ?').bind(cuenta, f.lugar).run();
   return json({ sellos: await sellosDe(env, cuenta) });
@@ -421,7 +434,7 @@ async function vaciar(env: Env, cuenta: string): Promise<void> {
   if (!env.FOTOS && (await env.PALERMO.prepare('SELECT 1 AS si FROM fotos WHERE cuenta = ?').bind(cuenta).first())) throw new Error('hay fotos y falta FOTOS');
   await env.PALERMO.prepare('DELETE FROM sellos WHERE cuenta = ?').bind(cuenta).run();
   await env.PALERMO.prepare('DELETE FROM fotos WHERE cuenta = ?').bind(cuenta).run();
-  // Son como mucho 45 (15 lugares por 3): entran en una sola lista.
+  // Son como mucho 90 (15 lugares por 3, con su copia chica): entran en una sola lista.
   const claves = (await env.FOTOS?.list({ prefix: archivo(cuenta, '').replace('.jpg', '') }))?.objects.map((o) => o.key) ?? [];
   if (claves.length) await env.FOTOS!.delete(claves);
 }

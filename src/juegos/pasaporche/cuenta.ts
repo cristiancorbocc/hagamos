@@ -96,10 +96,13 @@ export const sellarEnCuenta = (lugar: string, l: Lectura) => actualizar('sello',
 export async function fotoEnCuenta(lugar: string, archivo: File): Promise<void> {
   if (!hay.fotos) return actualizar('foto', { lugar });
   const { achicar } = await import('./foto');
-  return actualizar(`foto?lugar=${encodeURIComponent(lugar)}`, await achicar(archivo));
+  const { foto, recuerdo } = await achicar(archivo);
+  // Viajan juntas: primero la chica, y en la dirección cuánto ocupa.
+  return actualizar(`foto?lugar=${encodeURIComponent(lugar)}&recuerdo=${recuerdo.size}`, new Blob([recuerdo, foto], { type: 'image/jpeg' }));
 }
 export type FotoGuardada = { id: string; lugar: string };
 export const rutaFoto = (id: string) => `${API}foto/${id}`;
+export const rutaRecuerdo = (id: string) => `${API}foto/${id}/recuerdo`;
 export async function misFotos(): Promise<FotoGuardada[]> {
   try {
     const r = await fetch(`${API}fotos`);

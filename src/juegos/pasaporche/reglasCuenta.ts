@@ -14,3 +14,6 @@ export const CLAVE_MAX = 100;
 export const FOTO_LADO = 1600;
 export const FOTO_BYTES = 1_500_000;
 export const FOTOS_POR_LUGAR = 3;
+/** La copia chica que queda de recuerdo en el pasaporte (dueño, 28/12/2026): el original se puede borrar después de la revisión. */
+export const RECUERDO_LADO = 640;
+export const RECUERDO_BYTES = 200_000;

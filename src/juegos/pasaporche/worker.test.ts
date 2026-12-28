@@ -6,7 +6,7 @@ import { limpiarJpeg } from '../../../infra/pasaporche/jpeg';
 import { TOPE_CLAVES, TOPE_CLAVES_MAIL, TOPE_CUENTAS, TOPE_INTENTOS, TOPE_MAILS, TOPE_MAILS_CONEXION, TOPE_MAILS_DIRECCION } from '../../../infra/pasaporche/topes';
 import * as programa from '../../../infra/pasaporche/worker';
 import type { Env } from '../../../infra/pasaporche/worker';
-import { FOTO_BYTES, FOTOS_POR_LUGAR, TERMINOS } from './reglasCuenta';
+import { FOTO_BYTES, FOTOS_POR_LUGAR, RECUERDO_BYTES, TERMINOS } from './reglasCuenta';
 
 // Servidor del Pasaporche contra una base SQLite real (la misma que usa Cloudflare D1), con Google, el correo y las fotos simulados.
 const { DatabaseSync: Sqlite } = createRequire(import.meta.url)('node:sqlite') as { DatabaseSync: typeof DatabaseSync };
@@ -385,8 +385,11 @@ describe('fotos', () => {
       list: async ({ prefix }) => ({ objects: [...guardadas.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) }),
     };
   });
-  const subir = (p: Persona, foto = jpeg(), cab: Record<string, string> = {}, lugar = 'museo-evita') =>
-    p.ir(`foto?lugar=${lugar}`, foto, { 'Content-Type': 'image/jpeg', 'Content-Length': String(foto.length), ...cab });
+  const CHICA = jpeg(50);
+  const subir = (p: Persona, foto = jpeg(), cab: Record<string, string> = {}, lugar = 'museo-evita', corte = CHICA.length) => {
+    const todo = Buffer.concat([CHICA, foto]);
+    return p.ir(`foto?lugar=${lugar}&recuerdo=${corte}`, todo, { 'Content-Type': 'image/jpeg', 'Content-Length': String(todo.length), ...cab });
+  };
   it('le saca los datos escondidos a la foto y rechaza lo que no es un JPEG', () => {
     const limpia = Buffer.from(limpiarJpeg(jpeg())!).toString('latin1');
     expect(limpia).not.toMatch(/Exif|GPS|comentario|pegado/);
@@ -402,10 +405,11 @@ describe('fotos', () => {
     await p.ir('sello', EVITA);
     await subir(p);
     expect(await (await subir(p)).json()).toMatchObject({ sellos: { 'museo-evita': { fotos: 2 } } });
-    expect([...guardadas.keys()][0]).toMatch(/^palermo\/[0-9a-f-]{36}\/[0-9a-f-]{36}[.]jpg$/);
+    expect([...guardadas.keys()][0]).toMatch(/^palermo\/[0-9a-f-]{36}\/[0-9a-f-]{36}-recuerdo[.]jpg$/);
+    expect([...guardadas.keys()][1]).toMatch(/^palermo\/[0-9a-f-]{36}\/[0-9a-f-]{36}[.]jpg$/);
     await subir(p);
     expect((await subir(p)).status).toBe(409);
-    expect(guardadas.size).toBe(FOTOS_POR_LUGAR);
+    expect(guardadas.size).toBe(FOTOS_POR_LUGAR * 2);
   });
   it('cada persona ve y borra solo sus fotos', async () => {
     const a = await nueva('111', 'cris');
@@ -420,19 +424,27 @@ describe('fotos', () => {
     expect((await persona().ir(`foto/${id}`)).status).toBe(401);
     expect((await a.ir('foto/../x')).status).toBe(404);
     expect((await b.ir('quitar-foto', { id })).status).toBe(404);
-    expect(guardadas.size).toBe(1);
+    expect(guardadas.size).toBe(2);
+    const pesa = async (ruta: string) => (await (await a.ir(ruta)).arrayBuffer()).byteLength;
+    const [grande, chica] = [await pesa(`foto/${id}`), await pesa(`foto/${id}/recuerdo`)];
+    expect(chica).toBeLessThan(grande);
+    expect((await b.ir(`foto/${id}/recuerdo`)).status).toBe(404);
+    // Sin el original (se borra después de la revisión), el recuerdo sigue estando.
+    guardadas.delete([...guardadas.keys()].find((k) => !k.includes('recuerdo'))!);
+    expect(await pesa(`foto/${id}`)).toBe(chica);
     expect(await (await a.ir('quitar-foto', { id })).json()).toMatchObject({ sellos: { 'museo-evita': { fotos: 0 } } });
     expect(guardadas.size).toBe(0);
   });
   it('rechaza fotos pesadas, de otro tipo, de otro sitio o sin cuenta', async () => {
     const p = await nueva('111', 'cris');
     await p.ir('sello', EVITA);
-    expect((await subir(p, jpeg(), { 'Content-Length': String(FOTO_BYTES + 1) })).status).toBe(413);
+    expect((await subir(p, jpeg(), { 'Content-Length': String(FOTO_BYTES + CHICA.length + 1) })).status).toBe(413);
     expect((await subir(p, jpeg(FOTO_BYTES))).status).toBe(413);
     expect((await subir(p, jpeg(FOTO_BYTES), { 'Content-Length': '10' })).status).toBe(400);
     expect((await subir(p, jpeg(), { 'Content-Type': 'image/svg+xml' })).status).toBe(415);
     expect((await subir(p, jpeg(), { Origin: 'https://malo.com' })).status).toBe(403);
     expect((await subir(p, jpeg(), {}, 'otro')).status).toBe(400);
+    for (const corte of [0, -1, 1.5, 9, RECUERDO_BYTES + 1, Number.NaN]) expect((await subir(p, jpeg(), {}, 'museo-evita', corte)).status).toBe(400);
     expect((await subir(persona())).status).toBe(401);
     expect(guardadas.size).toBe(0);
   });
@@ -447,8 +459,9 @@ describe('fotos', () => {
     expect((await subir(a)).status).toBe(500);
     expect(palermo.db.prepare('SELECT * FROM fotos').all()).toHaveLength(2);
     env.FOTOS!.put = put;
+    expect(guardadas.size).toBe(4);
     await a.ir('borrar', {});
-    expect(guardadas.size).toBe(1);
+    expect(guardadas.size).toBe(2);
     expect(palermo.db.prepare('SELECT * FROM fotos').all()).toHaveLength(1);
   });
   it('si se borra la cuenta mientras sube una foto o entra un sello, no queda nada suelto', async () => {
