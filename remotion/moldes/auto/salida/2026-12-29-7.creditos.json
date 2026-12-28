@@ -1,0 +1,90 @@
+{
+ "fotos": {
+  "r1": {
+   "medida": [
+    2400,
+    1940
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Museo Carlos Gardel, Buenos Aires.jpg"
+  },
+  "r2": {
+   "medida": [
+    2144,
+    1394
+   ],
+   "autor": "Carlos Zito",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "ID 337 Casa-Museo de Carlos Gardel Interior 5321.jpg"
+  },
+  "r3": {
+   "medida": [
+    2400,
+    1798
+   ],
+   "autor": "Solana Malacco",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Museo Casa Carlos Gardel.jpg"
+  },
+  "t1": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Gobonobo",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Museo Monte De Piedad.jpg"
+  },
+  "t2": {
+   "medida": [
+    2400,
+    1799
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Banco Ciudad de Buenos Aires, Museo Monte De Piedad.jpg 04.jpg"
+  },
+  "t3": {
+   "medida": [
+    2400,
+    1595
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Banco Ciudad de Buenos Aires, Museo Monte De Piedad.jpg 02.jpg"
+  },
+  "c1": {
+   "medida": [
+    2400,
+    1796
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Museo del Automovil, Villa Real, Buenos Aires.jpg"
+  },
+  "c2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Sergio Moises Panei Pitrau",
+   "lic": "CC BY 4.0",
+   "archivo": "Museo del Automóvil, (Villa Real) 01.jpg"
+  },
+  "c3": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Sergio Moises Panei Pitrau",
+   "lic": "CC BY 4.0",
+   "archivo": "Museo del Automóvil, (Villa Real) 07.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Danger Storm",
+  "credito": "Música: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
