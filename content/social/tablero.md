@@ -7,13 +7,14 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | en pausa | 2026-12-24 12:19 | cuenta nueva @chehagamos.ba a mano (0 piezas medidas); la anterior quedó fija |
-| TikTok | al día | 2026-12-28 11:00 | hace 3 h |
-| YouTube | al día | 2026-12-28 13:44 | hace 0 h |
-| Facebook | al día | 2026-12-28 13:44 | hace 0 h |
-| Threads | al día | 2026-12-28 13:44 | hace 0 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2026-12-28 11:00 | hace 4 h |
+| YouTube | al día | 2026-12-28 14:30 | hace 0 h |
+| Facebook | al día | 2026-12-28 14:30 | hace 0 h |
+| Threads | al día | 2026-12-28 14:30 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-28 11:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 08:00 | Parque de los Niños sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-27 22:00 | 3 planes gratis para la semana | – | – | – | – | – | – | – |
 | 2026-12-27 20:30 | Plaza Lavalle sin sufrir | – | – | – | – | – | – | – |
