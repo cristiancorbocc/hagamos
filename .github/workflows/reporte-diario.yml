@@ -24,6 +24,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # Uno por día: si el pedido a horario (scripts/pedir-a-horario.mjs) ya lo publicó, el programado de GitHub, que llega
+      # horas tarde, no manda otro mail.
+      - name: ¿Ya salió hoy?
+        id: ya
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            n="$(gh issue list --repo "$GITHUB_REPOSITORY" --label reporte --state all --limit 5 --json createdAt --jq "[.[] | select(.createdAt >= \"$(date -u +%F)T09\")] | length")"
+            [ "${n:-0}" -gt 0 ] && echo "salio=true" >> "$GITHUB_OUTPUT"
+          fi
+          exit 0
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
@@ -41,6 +53,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: Armar el reporte
+        if: steps.ya.outputs.salio != 'true'
         env:
           GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
           GA_SA_KEY: ${{ secrets.GA_SA_KEY }}

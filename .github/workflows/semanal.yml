@@ -63,6 +63,8 @@ jobs:
         run: |
           node scripts/social/tablero.mjs
           node scripts/semanal.mjs
+          # Análisis de contenido y pruebas de la semana (dueño, 28/12/2026). Lo manda por mail reporte-semanal.yml.
+          node scripts/social/analisis-semanal.mjs --abrir || echo "::warning::El análisis de contenido falló."
       - name: Evolucionar formatos de redes (después de analyze-learnings, que corre dentro de semanal.mjs)
         if: steps.ya.outputs.salio != 'true'
         run: node scripts/social/evolve-formats.mjs
@@ -92,6 +94,7 @@ jobs:
         run: |
           git config user.name "hagamos-semanal-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d content/social/semanal ] && git add content/social/semanal
           git add content/semanal context/tablero.md content/analytics/tablero.json content/social/tablero.md content/social/datos/LEARNINGS.md content/social/formatos_activos.json content/social/voz_registro.json
           # Lo demás que reescribe semanal.mjs (ciclo semanal, learnings-log y la regla que se queda): sin esto el pull --rebase
           # de git-token.mjs frenaba con "unstaged changes" y el resumen no se guardaba (orquestador, 14/12/2026).

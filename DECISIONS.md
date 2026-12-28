@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Lo prometido al dueño sale, llega y se controla (28/12/2026; auditoría de procesos)
+
+- **Análisis de contenido, todos los lunes** (dueño): la semana pasada y toda la historia, «para comenzar a evaluar y armar diferentes tipos de
+  pruebas a lo largo de la semana». Cada red se compara contra su propia mediana. Dos pruebas abiertas como mucho; las completa el robot.
+- **Links de la guía** (dueño): van a páginas informativas, nunca a una pasarela de pago. Para un acuerdo comercial, programa de afiliados o
+  publicidad con el media kit. Esas consultas las contesta la tarea de las 09:00 (modelo D); precios y negociación, solo el dueño.
+- **Todo mail de una persona se contesta o se le avisa al dueño.** Ninguno queda solo anotado.
+- **Los reportes los pide el turno de redes de las 08:00**, no el programado de GitHub, que queda de respaldo.
+
 
 ## Pasaporte por barrios: definiciones del juego (27/12/2026; en diseño, nada aprobado para construir)
 

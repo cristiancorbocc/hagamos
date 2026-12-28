@@ -59,7 +59,7 @@ export function franjaDuracion(seg) {
 
 const formatoDe = (p) => p.formatoEditorial ?? p.formatoCreativo ?? `render: ${p.remotion ? `remotion-${p.remotion.plantilla ?? 'lista'}` : (p.formato ?? 'placas')}`;
 const barrioDe = (p) => p.barrio ?? p.remotion?.paradas?.[0]?.barrio ?? '(sin barrio)';
-const ganchoDe = (p) => p.slides?.find((s) => s.kind === 'cover')?.title ?? (p.remotion?.gancho?.lineas ?? []).join(' ') ?? '';
+export const ganchoDe = (p) => p.slides?.find((s) => s.kind === 'cover')?.title ?? (p.remotion?.gancho?.lineas ?? []).join(' ') ?? '';
 /** Retención (0 a 1) de una red, si da el tiempo medio visto. */
 function retencionDe(fuentes, seg) {
   for (const f of fuentes) {

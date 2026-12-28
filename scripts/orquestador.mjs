@@ -18,6 +18,7 @@ import { gastoPorQuien, lecturasDe, leerLibro } from './lib/firecrawl-gasto.mjs'
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
 import { costoDe } from '../src/events/costo.ts';
 import { sinHora } from '../src/events/horario.ts';
+import { revisar } from './compromisos.mjs';
 import { ROBOTS_RELOJ, corridaAMedir, crones, evaluarAgendaPc, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
@@ -117,6 +118,13 @@ try {
   relojes.push(evaluarAgendaPc({ ahoraMs: now, ultimaMs: ultima ? Number(ultima) * 1000 : null, copiaCorta }));
 } catch (e) {
   relojes.push({ id: 'agenda-pc', nombre: 'Agenda desde la PC (Teatrina)', estado: AMARILLO, atrasoMin: null, nota: `no se pudo medir (${e.message.slice(0, 80)})` });
+}
+
+// 1d) Lo prometido al dueño (28/12/2026): que el reporte diario y los de los lunes hayan salido de verdad, no solo el robot.
+if (hora >= '09:00') {
+  for (const c of await revisar(hoy)) {
+    relojes.push({ id: `prometido-${c.nombre}`, nombre: `Prometido: ${c.nombre}`, estado: { salió: VERDE, falta: ROJO }[c.estado] ?? AMARILLO, atrasoMin: null, nota: c.detalle });
+  }
 }
 
 // 2) Redes: lo que ya tenía que salir hoy y la cola de las próximas 24 h

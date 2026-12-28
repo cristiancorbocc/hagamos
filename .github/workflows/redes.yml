@@ -384,6 +384,32 @@ jobs:
           else
             echo "No toca ($ahora)."
           fi
+  # Reportes prometidos al dueño, a horario (28/12/2026): el diario todos los días y los semanales los lunes. Necesita el
+  # turno terminado: el semanal lee las métricas que el turno acaba de guardar. Lógica: scripts/pedir-a-horario.mjs.
+  reportes-a-horario:
+    needs: turno
+    if: ${{ always() && github.event_name != 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/pedir-a-horario.mjs
+            .nvmrc
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      - name: Pedir los que falten
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/pedir-a-horario.mjs
   producir:
     needs: turno
     if: ${{ always() && github.event_name != 'push' }}
