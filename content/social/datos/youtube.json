@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T23:45:00.825Z",
+  "fetchedAt": "2026-12-28T00:51:59.509Z",
   "account": {
     "viewCount": "16879",
     "subscriberCount": "27",
@@ -7,6 +7,17 @@
     "videoCount": "157"
   },
   "videos": [
+    {
+      "id": "_aYH6krqVnA",
+      "title": "3 planes gratis en Buenos Aires para arrancar la semana #Shorts",
+      "publishedAt": "2026-12-28T00:51:47Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "Ja_sxNgKnEc",
       "title": "Plaza Lavalle, San Nicolás: fútbol tenis, teqball y calistenia #Shorts",
@@ -45,7 +56,7 @@
       "title": "Planes gratis del 27 al 29 de diciembre en Buenos Aires #Shorts",
       "publishedAt": "2026-12-27T18:30:44Z",
       "privacy": "public",
-      "viewCount": "2",
+      "viewCount": "4",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,7 +78,7 @@
       "title": "Puente Transbordador de La Boca en números: 112 años #Shorts",
       "publishedAt": "2026-12-27T11:00:38Z",
       "privacy": "public",
-      "viewCount": "10",
+      "viewCount": "19",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -78,7 +89,7 @@
       "title": "¿Esto es Europa? No, es Almagro: la Basílica de María Auxiliadora #Shorts",
       "publishedAt": "2026-12-27T01:00:39Z",
       "privacy": "public",
-      "viewCount": "142",
+      "viewCount": "146",
       "likeCount": "6",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -89,7 +100,7 @@
       "title": "Monumento de los Españoles, en Palermo, en números: 24 metros #Shorts",
       "publishedAt": "2026-12-26T23:31:00Z",
       "privacy": "public",
-      "viewCount": "14",
+      "viewCount": "19",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -166,7 +177,7 @@
       "title": "Costanera Norte en Navidad: la única avenida que da al río #Shorts",
       "publishedAt": "2026-12-25T23:31:19Z",
       "privacy": "public",
-      "viewCount": "55",
+      "viewCount": "56",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -215,25 +226,6 @@
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
-    },
-    {
-      "id": "UBwLQa3UCvE",
-      "title": "¿London City o Café Roma? Dos bares notables de Buenos Aires #Shorts",
-      "publishedAt": "2026-12-25T11:00:40Z",
-      "privacy": "public",
-      "viewCount": "28",
-      "likeCount": "3",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "1",
-      "commentList": [
-        {
-          "id": "UgzTV1LLR4WYFLwJIop4AaABAg",
-          "text": "B",
-          "at": "2026-12-26T00:16:32Z",
-          "answered": false
-        }
-      ]
     }
   ]
 }

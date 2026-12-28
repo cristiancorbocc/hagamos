@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27",
+ "generado": "2026-12-28",
  "metrica": "rendimiento por pieza",
  "observaciones": 83,
  "directas": 0,
@@ -7,11 +7,11 @@
   "se-termina": {
    "peso": 0.023,
    "n": 6,
-   "indice": 0.62,
+   "indice": 0.61,
    "estado": "explorar (rinde menos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.187,
+   "peso": 0.186,
    "n": 9,
    "indice": 1.42,
    "estado": "explotar"
@@ -65,9 +65,9 @@
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.15,
+   "peso": 0.151,
    "n": 15,
-   "indice": 1.1,
+   "indice": 1.11,
    "estado": "explotar"
   },
   "escapada-sin-auto": {
@@ -121,7 +121,7 @@
   },
   "Historia y datos": {
    "n": 22,
-   "seguidores": 18.7,
+   "seguidores": 18.8,
    "indice": 0.93
   },
   "Paseos": {
@@ -158,12 +158,12 @@
   },
   "tarde": {
    "n": 26,
-   "seguidores": 21.4,
+   "seguidores": 21.3,
    "indice": 0.9
   },
   "noche": {
    "n": 40,
-   "seguidores": 41,
+   "seguidores": 41.1,
    "indice": 1.1
   }
  }
