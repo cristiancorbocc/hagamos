@@ -1,6 +1,6 @@
 {
   "origin": "https://www.chehagamos.com",
-  "fecha": "2026-12-27T16:00:42.626Z",
+  "fecha": "2026-12-28T09:59:29.384Z",
   "pages": [
     "/",
     "/agenda",
@@ -11,6 +11,9 @@
     "/barrios/palermo",
     "/mapa",
     "/recorridos",
+    "/nos-queda-bien?barrios=belgrano,san-telmo",
+    "/mis-dias",
+    "/en/my-days",
     "/escapadas",
     "/escapadas/chascomus",
     "/arma-tu-salida",
