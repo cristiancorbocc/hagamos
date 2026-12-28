@@ -100,7 +100,7 @@ export function lineasDePlanes(post) {
 /**
  * Copy del post con video (dueño, 28/12/2026: «En el copy no quiero citas de ningún tipo… subas todo vídeo. Ya no más texto»):
  * el texto de Facebook de la pieza, sin música, fotos, fuentes ni «según…», y el link corto en su renglón.
- * @param {Post} post @param {string} link @returns {string | null}
+ * @param {any} post @param {string} link @returns {string | null}
  */
 export function copyDeVideo(post, link) {
   const fb = post.piezaDelDueno && post.facebook?.text;
@@ -116,7 +116,7 @@ export function copyDeVideo(post, link) {
   return texto.length <= MAX_CHARS ? texto : null;
 }
 
-/** Lo que piden las licencias (música CC BY) va en una respuesta al propio post, nunca en el copy. @param {Post} post */
+/** Lo que piden las licencias (música CC BY) va en una respuesta al propio post, nunca en el copy. @param {any} post */
 export function creditosDeVideo(post) {
   const textos = [post.facebook?.text, post.instagram?.caption, post.tiktok?.caption, post.youtube?.description].filter(Boolean).join('\n');
   const musica = textos.match(/^Música: .*CC BY.*$/m)?.[0]?.trim();
