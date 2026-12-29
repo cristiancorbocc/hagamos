@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        stem: [2026-12-31-8, 2026-12-31-8.tiktok, 2026-12-31-8.youtube]
+        stem: [2026-12-31-8]
     steps:
       # Sin el token en .git/config: npm ci, pip y la bajada de fotos y música no lo ven.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -91,8 +91,8 @@ jobs:
           GIT_PUSH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p prueba-hojas "$RUNNER_TEMP/h"
-          gh run download "${{ github.run_id }}" -R "${{ github.repository }}" -D "$RUNNER_TEMP/h"
-          cp "$RUNNER_TEMP"/h/*/*.jpg prueba-hojas/
+          for r in 52514772119 "${{ github.run_id }}"; do gh run download "$r" -R "${{ github.repository }}" -D "$RUNNER_TEMP/h/$r"; done
+          cp "$RUNNER_TEMP"/h/*/*/*.jpg prueba-hojas/
           git config user.name "prueba"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --sparse prueba-hojas; git commit -q -m "Prueba: hojas de cuadros"
           node scripts/lib/git-token.mjs push origin HEAD:redes/prueba-31
