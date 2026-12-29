@@ -5,7 +5,7 @@
 import { Buffer } from 'node:buffer';
 import { createHmac, randomBytes, randomInt, scrypt, timingSafeEqual } from 'node:crypto';
 import { LUGARES } from '../../src/juegos/pasaporche/lugares';
-import { ESTADO_VACIO, sellar, ubicar, vista, type Estado } from '../../src/juegos/pasaporche/motor';
+import { ESTADO_VACIO, sellar, ubicar, activosHoy, type Estado } from '../../src/juegos/pasaporche/motor';
 import { esAnimal, CLAVE_MAX, CLAVE_MIN, FOTO_BYTES, FOTOS_POR_LUGAR, MAIL, RECUERDO_BYTES, TERMINOS, USUARIO } from '../../src/juegos/pasaporche/reglasCuenta';
 import { limpiarJpeg } from './jpeg';
 import * as T from './topes';
@@ -332,7 +332,7 @@ const numero = (x: unknown, min: number, max: number): x is number => typeof x =
 /** Si la persona borró la cuenta mientras se guardaba algo suyo, eso también se borra. */
 const sigueLaCuenta = (env: Env, cuenta: string) => env.CUENTAS.prepare('SELECT 1 AS si FROM cuentas WHERE id = ?').bind(cuenta).first();
 
-/** La foto del pasaporte se cambia cuando la persona quiera (dueño, 27/12/2026). */
+/** El avatar del pasaporte se cambia cuando la persona quiera (dueño, 27/12/2026). */
 async function cambiarAnimal(env: Env, cuenta: string, d: Record<string, unknown>): Promise<Response> {
   if (!esAnimal(d.animal)) return error('datos', 400);
   await env.CUENTAS.prepare('UPDATE cuentas SET animal = ? WHERE id = ?').bind(d.animal, cuenta).run();
@@ -350,7 +350,7 @@ async function ponerSello(env: Env, cuenta: string, d: Record<string, unknown>):
     .run();
   if (!meta.changes) return error('tope', 429);
   const estado: Estado = { ...ESTADO_VACIO, sellos: await sellosDe(env, cuenta) };
-  const r = ubicar({ lat: d.lat, lng: d.lng, precision: d.precision }, vista(estado, hoy).activos);
+  const r = ubicar({ lat: d.lat, lng: d.lng, precision: d.precision }, activosHoy(estado, hoy));
   const aca = r.tipo === 'aca' ? r.opciones.find((o) => o.lugar.id === d.lugar) : undefined;
   if (!aca) return error('lejos', 409);
   await env.PALERMO.prepare('INSERT OR IGNORE INTO sellos (cuenta, lugar, fecha, hora, metros) VALUES (?, ?, ?, ?, ?)')
@@ -363,6 +363,7 @@ async function ponerSello(env: Env, cuenta: string, d: Record<string, unknown>):
   return json({ sellos: sellar(estado, aca.lugar.id, hoy).sellos });
 }
 
+// La carpeta y la base dicen «palermo» porque fue el primer barrio: ahí van los sellos de todos (ver README).
 const archivo = (cuenta: string, id: string) => `palermo/${cuenta}/${id}.jpg`;
 const recuerdo = (cuenta: string, id: string) => `palermo/${cuenta}/${id}-recuerdo.jpg`;
 const ID_FOTO = /^[0-9a-f-]{36}$/;
@@ -464,7 +465,7 @@ async function vaciar(env: Env, cuenta: string): Promise<void> {
   if (!env.FOTOS && (await env.PALERMO.prepare('SELECT 1 AS si FROM fotos WHERE cuenta = ?').bind(cuenta).first())) throw new Error('hay fotos y falta FOTOS');
   await env.PALERMO.prepare('DELETE FROM sellos WHERE cuenta = ?').bind(cuenta).run();
   await env.PALERMO.prepare('DELETE FROM fotos WHERE cuenta = ?').bind(cuenta).run();
-  // Son como mucho 90 (15 lugares por 3, con su copia chica): entran en una sola lista.
+  // Son como mucho 210 (35 lugares por 3, con su copia chica): entran en una sola lista.
   const claves = (await env.FOTOS?.list({ prefix: archivo(cuenta, '').replace('.jpg', '') }))?.objects.map((o) => o.key) ?? [];
   if (claves.length) await env.FOTOS!.delete(claves);
 }

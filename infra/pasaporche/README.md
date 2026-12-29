@@ -8,7 +8,7 @@ Usa las mismas reglas que la página (`src/juegos/pasaporche/motor.ts`). Es apar
   cambiar la contraseña. `POST crear`, `sello`, `foto`, `recuerdo` (elige cuál queda en el pasaporte), `quitar-foto`, `salir`, `borrar`: solo desde el propio sitio.
 - `GET fotos` y `foto/<id>`: cada persona ve solo las suyas (solo si está `FOTOS`).
 
-**Qué guarda:** mail, usuario, animal de la foto del pasaporte, código de la cuenta de Google (si la usa), resultado de scrypt de la contraseña (no se puede leer),
+**Qué guarda:** mail, usuario, avatar del pasaporte (un animal dibujado), código de la cuenta de Google (si la usa), resultado de scrypt de la contraseña (no se puede leer),
 versión del texto aceptado, sellos (día, hora, distancia, cantidad de fotos), ficha de cada foto y la huella de cada sesión.
 **Nunca** el nombre, la contraseña ni el punto exacto. Mismo mail con Google y con contraseña = una sola cuenta.
 
@@ -16,8 +16,8 @@ versión del texto aceptado, sellos (día, hora, distancia, cantidad de fotos), 
 Con cada una viaja una copia chica de recuerdo (640 px), que queda en el pasaporte aunque el original se borre después de la revisión.
 Los dos archivos van a R2 (`pasaporche-fotos`) y en la base queda solo la ficha: los 5 GB de D1 no se gastan en fotos. Hasta 3 por lugar.
 
-**Dónde:** bases D1 en la Unión Europea (Cloudflare no ofrece Argentina): `pasaporche-cuentas` y una por barrio
-(`pasaporche-palermo`); R2 también en la Unión Europea. La región no se puede cambiar después de crearlas.
+**Dónde:** bases D1 en la Unión Europea (Cloudflare no ofrece Argentina): `pasaporche-cuentas` y la de los sellos
+(`pasaporche-palermo`, que desde el 29/12/2026 guarda los de todos los barrios); R2 también en la Unión Europea. La región no se puede cambiar después de crearlas.
 
 **Limpieza:** lo vencido (códigos, altas sin terminar, sesiones, frenos) se borra con las consultas a `yo`, como mucho una vez por hora; el robot guardián consulta todos los días, aunque no entre nadie. Sin cron: el plan gratis permite 5 por cuenta y los usa el reloj de redes (28/12/2026). Una vez que haya fotos, no apagar
 `PASAPORCHE_FOTOS`: sin ese acceso, quien tenga fotos no puede borrar su cuenta. Nada se sube si fallan las pruebas del servidor.
@@ -43,4 +43,4 @@ Secrets and variables → Actions → pestaña Variables (no Secrets), `PASAPORC
 **Mail y contraseña (cuando se decida):** plan Workers Paid (US$5 por mes); Email Service → Email Sending → Onboard Domain
 con chehagamos.com; variable `PASAPORCHE_CORREO` = `si`; volver a correr. El servicio de Cloudflare está en Beta y arranca con un tope diario que no publica.
 
-Barrio nuevo: una base más en `wrangler.toml`, su carpeta en `migraciones/`, y sumarla a `borrar` en `worker.ts`.
+Barrio nuevo: nada acá; se carga en `lugares.ts` y los sellos van a la misma base.

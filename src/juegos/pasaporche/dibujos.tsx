@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
 import { Animal } from './Animal';
-import { FORMAS, LUGARES, type Lugar } from './lugares';
+import { FORMAS, lugaresDe, nombreDe, type BarrioId, type Lugar } from './lugares';
 import { esDorado, fechaCorta, type Licencia, type Sello, type Titular, type Vista } from './motor';
 import { nivel } from './niveles';
 
@@ -43,7 +43,7 @@ export function FiltroTinta() {
 
 const estadoSello = (s?: Sello) => (!s ? 'te falta' : esDorado(s) ? 'sello dorado' : 'sello plateado');
 
-const letra = (n: string) => (n.length > 13 ? 19.5 : n.length > 11 ? 22 : 25);
+const letra = (n: string) => (n.length > 12 ? 19.5 : n.length > 11 ? 22 : 25);
 
 /** Sello en un cuadro de 200 × 200: punteado si falta, plateado solo de línea y dorado relleno. */
 export function Sello({ lugar, sello, tapado }: { lugar: Lugar; sello?: Sello | undefined; tapado?: boolean }) {
@@ -60,8 +60,8 @@ export function Sello({ lugar, sello, tapado }: { lugar: Lugar; sello?: Sello | 
             <path d={lugar.linea} />
           </g>
         )}
-        <text x="100" y={tapado ? 122 : 152} textAnchor="middle" fontSize={tapado ? 64 : letra(lugar.nombre)} fontWeight="800" fill={GRIS}>
-          {tapado ? '?' : lugar.nombre}
+        <text x="100" y={tapado ? 122 : 152} textAnchor="middle" fontSize={tapado ? 64 : letra(lugar.sello ?? lugar.nombre)} fontWeight="800" fill={GRIS}>
+          {tapado ? '?' : lugar.sello ?? lugar.nombre}
         </text>
       </g>
     );
@@ -90,8 +90,8 @@ export function Sello({ lugar, sello, tapado }: { lugar: Lugar; sello?: Sello | 
           {oro ? <rect y="127" width="200" height={alto} fill={c} /> : <path d={`M0 128H200M0 ${127 + alto}H200`} stroke={c} strokeWidth="3" />}
         </g>
       </g>
-      <text x="100" y="149" textAnchor="middle" fontSize={letra(lugar.nombre)} fontWeight="900" fill={oro ? '#fffbe9' : c}>
-        {lugar.nombre}
+      <text x="100" y="149" textAnchor="middle" fontSize={letra(lugar.sello ?? lugar.nombre)} fontWeight="900" fill={oro ? '#fffbe9' : c}>
+        {lugar.sello ?? lugar.nombre}
       </text>
       <text x="100" y="167" textAnchor="middle" fontSize="14" fontWeight="700" fill={oro ? '#fffbe9' : c}>
         {fechaCorta(sello.fecha)}
@@ -113,9 +113,10 @@ export function SelloSuelto({ lugar, sello }: { lugar: Lugar; sello?: Sello | un
 const POS_1 = [[112, 178, -9], [300, 190, 5], [488, 176, -4], [198, 350, 7], [404, 356, -8], [112, 520, 4], [300, 518, -5], [488, 524, 8], [198, 692, -7], [404, 696, 4]] as const;
 const POS_2 = [[112, 182, -6], [300, 192, 5], [488, 180, -4], [206, 356, 6], [396, 360, -5]] as const;
 
-/** Página de Palermo. La segunda aparece con la licencia A: tapada hasta el día 91 y con nombres desde ese día. */
-export function Pagina({ sellos, tanda, vista, alTocar }: { sellos: Record<string, Sello>; tanda: 1 | 2; vista: Vista; /** Sin esto, la página se mira y no se toca (en el librito). */ alTocar?: (id: string) => void }) {
-  const lista = LUGARES.filter((l) => l.tanda === tanda);
+/** Página de un barrio. La segunda aparece con la licencia A: tapada hasta el día 91 y con nombres desde ese día. */
+export function Pagina({ barrio, sellos, tanda, vista, alTocar }: { barrio: BarrioId; sellos: Record<string, Sello>; tanda: 1 | 2; vista: Vista; /** Sin esto, la página se mira y no se toca (en el librito). */ alTocar?: (id: string) => void }) {
+  const lista = lugaresDe(barrio).filter((l) => l.tanda === tanda);
+  const nombre = nombreDe(barrio);
   const pos = tanda === 1 ? POS_1 : POS_2;
   const alto = tanda === 1 ? 820 : 480;
   const tapado = tanda === 2 && vista.segunda !== 'abierta';
@@ -123,7 +124,7 @@ export function Pagina({ sellos, tanda, vista, alTocar }: { sellos: Record<strin
   const marco = `M22 0H578Q600 0 600 22V${alto - 22}Q600 ${alto} 578 ${alto}H22Q0 ${alto} 0 ${alto - 22}V22Q0 0 22 0Z`;
   const derecha = tapado && vista.abre ? `Se abre el ${fechaCorta(vista.abre)}` : `${n} de ${lista.length}`;
   return (
-    <svg className={`pas-pagina${tanda === 2 && !tapado ? ' pas-pagina--nueva' : ''}`} viewBox={`-4 -4 608 ${alto + 8}`} role={tapado || !alTocar ? 'img' : 'group'} aria-label={`Sellos de Palermo${tanda === 2 ? ', página 2' : ''}: ${derecha}`}>
+    <svg className={`pas-pagina${tanda === 2 && !tapado ? ' pas-pagina--nueva' : ''}`} viewBox={`-4 -4 608 ${alto + 8}`} role={tapado || !alTocar ? 'img' : 'group'} aria-label={`Sellos de ${nombre}${tanda === 2 ? ', página 2' : ''}: ${derecha}`}>
       <clipPath id={`pas-hoja-${tanda}`}>
         <path d={marco} />
       </clipPath>
@@ -132,7 +133,7 @@ export function Pagina({ sellos, tanda, vista, alTocar }: { sellos: Record<strin
         <path d={ONDAS} fill="none" stroke="#a9cfe0" strokeWidth="1.1" opacity=".75" />
         <path d={ROSETA} fill="none" stroke="#f0b9a4" strokeWidth="1" opacity=".6" transform={tanda === 2 ? 'translate(60 -90) scale(.8)' : undefined} />
         <text x="44" y="62" fontSize="34" fontWeight="900" fill={TINTA}>
-          {tanda === 1 ? 'Palermo' : 'Palermo, página 2'}
+          {tanda === 1 ? nombre : `${nombre}, página 2`}
         </text>
         <text x="556" y="60" fontSize="24" fontWeight="700" fill={TINTA} textAnchor="end">
           {derecha}
@@ -180,10 +181,11 @@ const Dato = ({ x, y, titulo, valor }: { x: number; y: number; titulo: string; v
 const paraMrz = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '<');
 
 /** La licencia del barrio. Sin ganarla todavía, se ve en gris y «En trámite»: es la meta, y se entiende qué falta. */
-export function LicenciaPalermo({ licencia: l, titular, hechos, total }: { licencia: Licencia | null; titular: Titular; hechos: number; total: number }) {
+export function LicenciaBarrio({ barrio, licencia: l, titular, hechos, total }: { /** Su nombre: «Palermo» */ barrio: string; licencia: Licencia | null; titular: Titular; hechos: number; total: number }) {
   const [c0, c1, papel, trama] = l?.dorada ? ['#fff0b8', '#e3a92e', '#fbe6ab', '#c98f1f'] : l ? ['#f7f9fb', '#a9b4c0', '#e6ebf0', '#8b97a5'] : ['#dcebd2', '#bcd9ad', '#f3f6ee', '#a9cfe0'];
   const metal = !l ? '' : l.dorada ? 'Dorada' : 'Plateada';
-  const id = l ? 'pas-metal' : 'pas-metal-0';
+  // Pueden verse varias a la vez en el pasaporte: cada metal, su degradé.
+  const id = `pas-metal-${l ? metal.toLowerCase() : '0'}`;
   const cinta = !l ? 'En trámite' : l.vigente ? null : 'Renovala';
   const tono = l ? '#a31d05' : '#16336b';
   return (
@@ -191,7 +193,7 @@ export function LicenciaPalermo({ licencia: l, titular, hechos, total }: { licen
       className={`pas-licencia${l && !l.vigente ? ' pas-licencia--vencida' : ''}`}
       viewBox="-4 -4 656 446"
       role="img"
-      aria-label={l ? `Licencia Palermo ${metal.toLowerCase()}, clase ${l.clase}. ${l.vigente ? 'Vence' : 'Venció'} el ${fechaCorta(l.vence)}` : `Licencia Palermo en trámite: ${hechos} de ${total} sellos`}
+      aria-label={l ? `Licencia ${barrio} ${metal.toLowerCase()}, clase ${l.clase}. ${l.vigente ? 'Vence' : 'Venció'} el ${fechaCorta(l.vence)}` : `Licencia ${barrio} en trámite: ${hechos} de ${total} sellos`}
     >
       <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stopColor={c0} />
@@ -208,7 +210,7 @@ export function LicenciaPalermo({ licencia: l, titular, hechos, total }: { licen
         <path d={roseta(548, 226, 104)} fill="none" stroke={trama} strokeWidth="1.1" opacity=".75" />
         <rect width="640" height="76" fill={`url(#${id})`} />
         <path d="M0 76H640M0 346H640" stroke={TINTA} strokeWidth="4" />
-        <text x="24" y="53" fontSize="39" fontWeight="900">Licencia Palermo</text>
+        <text x="24" y="53" fontSize="39" fontWeight="900">{`Licencia ${barrio}`}</text>
         {metal ? <text x="616" y="51" fontSize="25" fontWeight="800" textAnchor="end">{metal}</text> : null}
         <g clipPath="url(#pas-foto)">
           <rect x="24" y="96" width="194" height="232" fill="#8fd0c4" />
@@ -223,7 +225,7 @@ export function LicenciaPalermo({ licencia: l, titular, hechos, total }: { licen
         <text x="578" y={l ? 141 : 135} fontSize="42" fontWeight="900" textAnchor="middle">{l?.clase ?? 'A'}</text>
         <rect y="348" width="640" height="82" fill="#fff" />
         <g className="pas-mono" fontSize="24" fontWeight="500">
-          <text x="24" y="381" textLength="592">{mrz(`LIC<PALERMO<<${paraMrz(titular.usuario)}`)}</text>
+          <text x="24" y="381" textLength="592">{mrz(`LIC<${paraMrz(barrio)}<<${paraMrz(titular.usuario)}`)}</text>
           <text x="24" y="412" textLength="592">{mrz(l ? `${l.clase}<<${l.sellos}<SELLOS<<${metal.toUpperCase()}<<${l.vence.replaceAll('-', '')}` : `EN<TRAMITE<<${hechos}<DE<${total}<SELLOS`)}</text>
         </g>
       </g>

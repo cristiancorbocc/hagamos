@@ -8,17 +8,17 @@ import { hoyBA } from '../desafio';
 import { TUVO_CUENTA, conectar } from './cuenta';
 import { PASAPORCHE_KEY, guardar, leer, leerTexto } from './guardado';
 import { FICHAS } from './fichas';
-import { LUGARES, lugar } from './lugares';
+import { BARRIOS, LUGARES, lugar, lugaresDe } from './lugares';
 import { festejo, nivel, nivelSiguiente } from './niveles';
 import { USUARIO, ANIMALES } from './reglasCuenta';
 import { sugerir } from './Alta';
 import { PLACES } from '../../places/places';
-import { ESTADO_VACIO, distancia, informe, proximo, sellar, sumarDias, sumarFoto, ubicar, vista, type Estado } from './motor';
+import { ESTADO_VACIO, activosHoy, distancia, informe, licencias, proximo, sellar, sumarDias, sumarFoto, ubicar, vista, type Estado } from './motor';
 
 const TITULAR = { usuario: 'cris', animal: 'albus', desde: '2026-12-28' } as const;
 const CON_PASAPORTE: Estado = { ...ESTADO_VACIO, titular: TITULAR };
 const completar = (e: Estado, tanda: 1 | 2, hoy: string, fotos = 0) =>
-  LUGARES.filter((l) => l.tanda === tanda).reduce((s, l) => {
+  lugaresDe('palermo').filter((l) => l.tanda === tanda).reduce((s, l) => {
     let x = sellar(s, l.id, hoy);
     for (let i = 0; i < fotos; i++) x = sumarFoto(x, l.id);
     return x;
@@ -33,15 +33,23 @@ describe('ubicación', () => {
     expect(distancia([-34.58075 + 50 / 111_320, -58.41474], lugar('museo-evita')!.contorno)).toBeCloseTo(50, 0);
     expect(distancia([-34.58733, -58.430975], lugar('pasaje-santa-rosa')!.contorno)).toBeLessThan(3);
   });
-  it('todos los contornos están en Palermo y son consecutivos', () => {
+  it('todos los contornos están en su barrio', () => {
+    const caja = { palermo: [-34.592, -34.56, -58.437, -58.399], recoleta: [-34.598, -34.58, -58.409, -58.384], 'san-telmo': [-34.63, -34.614, -58.376, -58.366] } as const;
     for (const l of LUGARES) {
-      for (const [lat, lng] of l.contorno) {
-        expect(lat).toBeGreaterThan(-34.592);
-        expect(lat).toBeLessThan(-34.56);
-        expect(lng).toBeGreaterThan(-58.437);
-        expect(lng).toBeLessThan(-58.399);
-      }
+      const [sur, norte, oeste, este] = caja[l.barrio];
+      for (const [lat, lng] of l.contorno) expect(lat > sur && lat < norte && lng > oeste && lng < este, l.id).toBe(true);
     }
+  });
+  it('cada barrio tiene 10 lugares para empezar, con ids que no se repiten y nombres que entran en el sello', () => {
+    for (const b of BARRIOS) expect(lugaresDe(b.id).filter((l) => l.tanda === 1), b.id).toHaveLength(10);
+    expect(new Set(LUGARES.map((l) => l.id)).size).toBe(LUGARES.length);
+    for (const l of LUGARES) expect((l.sello ?? l.nombre).length, l.id).toBeLessThanOrEqual(17);
+  });
+  it('la plaza y la feria de al lado valen las dos para Plaza Francia, y lo que está en el medio de otro lado no', () => {
+    const { contorno } = lugar('plaza-francia')!;
+    expect(distancia([-34.58669, -58.39168], contorno)).toBeLessThan(5);
+    expect(distancia([-34.58486, -58.39325], contorno)).toBeLessThan(5);
+    expect(distancia([-34.58393, -58.39288], contorno)).toBeGreaterThan(0);
   });
   it('vale hasta 50 metros, no vale a 51 y con mala señal pide probar de nuevo', () => {
     const evita = [lugar('museo-evita')!];
@@ -57,23 +65,41 @@ describe('licencias y los 5 lugares que siguen', () => {
   it('con 9 no hay licencia; con 10, clase A por 90 días y segunda página cerrada', () => {
     const diez = completar(ESTADO_VACIO, 1, dia);
     const nueve = Object.fromEntries(Object.entries(diez.sellos).slice(0, 9));
-    expect(vista({ ...diez, sellos: nueve }, dia)).toMatchObject({ licencia: null, segunda: 'oculta' });
-    expect(vista(diez, dia)).toMatchObject({ licencia: { clase: 'A', vence: '2027-04-09', vigente: true, dorada: false }, segunda: 'cerrada', faltanDias: 90, hechos: 10 });
+    expect(vista({ ...diez, sellos: nueve }, dia, 'palermo')).toMatchObject({ licencia: null, segunda: 'oculta' });
+    expect(vista(diez, dia, 'palermo')).toMatchObject({ licencia: { clase: 'A', vence: '2027-04-09', vigente: true, dorada: false }, segunda: 'cerrada', faltanDias: 90, hechos: 10 });
   });
   it('el día 90 sigue cerrada y el 91 se abren los 5, sin perder los 10', () => {
     const diez = completar(ESTADO_VACIO, 1, dia, 2);
-    expect(vista(diez, sumarDias(dia, 89))).toMatchObject({ segunda: 'cerrada', faltanDias: 1 });
-    const v = vista(diez, sumarDias(dia, 90));
+    expect(vista(diez, sumarDias(dia, 89), 'palermo')).toMatchObject({ segunda: 'cerrada', faltanDias: 1 });
+    const v = vista(diez, sumarDias(dia, 90), 'palermo');
     expect(v).toMatchObject({ segunda: 'abierta', hechos: 10, licencia: { clase: 'A', vigente: false, dorada: true } });
     expect(v.activos).toHaveLength(15);
   });
   it('con los 15, clase B por 120 días', () => {
     const e = completar(completar(ESTADO_VACIO, 1, dia, 2), 2, '2027-04-20', 2);
-    expect(vista(e, '2027-04-20').licencia).toMatchObject({ clase: 'B', vence: '2027-08-18', dorada: true, vigente: true });
+    expect(vista(e, '2027-04-20', 'palermo').licencia).toMatchObject({ clase: 'B', vence: '2027-08-18', dorada: true, vigente: true });
   });
   it('sellar dos veces no cambia la fecha', () => {
     const e = sellar(ESTADO_VACIO, 'malba', dia);
     expect(sellar(e, 'malba', '2027-02-01')).toBe(e);
+  });
+});
+
+describe('varios barrios', () => {
+  const dia = '2027-01-09';
+  const recoleta = lugaresDe('recoleta').reduce((e, l) => sellar(e, l.id, dia), ESTADO_VACIO);
+  it('cada barrio lleva su licencia, sin mezclar sellos', () => {
+    expect(vista(recoleta, dia, 'recoleta')).toMatchObject({ licencia: { clase: 'A', vigente: true }, hechos: 10 });
+    expect(vista(recoleta, dia, 'palermo')).toMatchObject({ licencia: null, hechos: 0 });
+    expect(licencias(recoleta, dia)).toBe(1);
+  });
+  it('sin cinco lugares más cargados, no promete que se abren', () => {
+    expect(vista(recoleta, dia, 'recoleta')).toMatchObject({ segunda: 'oculta', abre: null, faltanDias: 0 });
+    expect(vista(recoleta, sumarDias(dia, 90), 'recoleta')).toMatchObject({ segunda: 'oculta', licencia: { vigente: false } });
+  });
+  it('el check-in mira los tres barrios a la vez', () => {
+    expect(activosHoy(ESTADO_VACIO, dia)).toHaveLength(30);
+    expect(ubicar({ lat: -34.61596, lng: -58.37169, precision: 8 }, activosHoy(ESTADO_VACIO, dia))).toMatchObject({ tipo: 'aca', opciones: [{ lugar: { id: 'mafalda' } }] });
   });
 });
 
@@ -88,14 +114,14 @@ describe('guardado', () => {
 
 describe('niveles, fichas y usuarios', () => {
   it('al sellar siempre dice cuánto falta para la licencia', () => {
-    expect(festejo(1, 10)).toBe('Te quedan 9 lugares para completar la Licencia Palermo.');
-    expect(festejo(5, 10)).toContain('¡Vas por la mitad!');
-    expect(festejo(9, 10)).toContain('Te queda 1 lugar');
-    expect(festejo(10, 10)).toBe('Completaste todos los lugares.');
+    expect(festejo(1, 10, 'Palermo')).toBe('Te quedan 9 lugares para completar la Licencia Palermo.');
+    expect(festejo(5, 10, 'San Telmo')).toContain('¡Vas por la mitad!');
+    expect(festejo(9, 10, 'Recoleta')).toContain('Te queda 1 lugar');
+    expect(festejo(10, 10, 'Palermo')).toBe('Completaste todos los lugares.');
   });
   it('el nivel sale de los sellos', () => {
     expect([0, 1, 2, 3, 6, 10, 15].map((n) => nivel(n).sellos)).toEqual([0, 1, 1, 3, 6, 10, 10]);
-    expect(nivelSiguiente(10)).toBeNull();
+    expect(nivelSiguiente(30)).toBeNull();
   });
   it('cada lugar del juego tiene su ficha en la guía', () => {
     const ids = new Set(PLACES.map((p) => p.id));
@@ -195,6 +221,19 @@ describe('recorrido', () => {
     expect(window.localStorage.getItem(PASAPORCHE_KEY)).not.toMatch(/34\.5|58\.4/);
     expect(informe(leer())).toContain('Rosedal | a 0 m | precisión 8 m | valió');
   });
+  it('Recoleta y San Telmo se juegan: hoja propia, check-in, festejo con su nombre y vuelta a su hoja', async () => {
+    gps(-34.61596, -58.37169);
+    abrir();
+    expect(screen.getByRole('button', { name: 'Empezar Recoleta' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Empezar San Telmo' }));
+    expect(screen.getByRole('heading', { name: 'Licencia San Telmo' })).toBeInTheDocument();
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
+    await act(async () => fireEvent.click(await screen.findByRole('button', { name: 'Sellar Mafalda' })));
+    expect(screen.getByText('Te quedan 9 lugares para completar la Licencia San Telmo.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Seguir' }));
+    expect(screen.getByRole('button', { name: 'Mafalda: sello plateado' })).toBeInTheDocument();
+    expect(Object.keys(leer().sellos)).toEqual(['mafalda']);
+  });
   it('lejos: dice cuánto falta y no sella', async () => {
     gps(-34.6037, -58.3816);
     abrirPalermo();
@@ -227,7 +266,7 @@ describe('recorrido', () => {
       return (await screen.findByRole('heading', { name: /^El más cercano: / })).textContent!.replace('El más cercano: ', '');
     };
     const uno = await cercano();
-    fireEvent.click(screen.getByRole('button', { name: /^(Volver a Palermo|Seguir)$/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^(Volver a .+|Seguir)$/ }));
     act(() => guardar(sellar(leer(), LUGARES.find((l) => l.nombre === uno)!.id, '2027-01-09')));
     expect(await cercano()).not.toBe(uno);
   });
@@ -249,7 +288,7 @@ describe('recorrido', () => {
     expect(await screen.findByText(/^Te queda cerca:|^También estás en:/)).toBeInTheDocument();
     // La agenda no entra en el juego: solo un botón al Mapa.
     expect(screen.getByRole('link', { name: 'Ver planes cerca, en el mapa' })).toHaveAttribute('href', '/mapa#cerca');
-    fireEvent.click(screen.getByRole('button', { name: /^(Volver a Palermo|Seguir)$/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^(Volver a .+|Seguir)$/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Rosedal: sello plateado' }));
     expect(screen.queryByText(/^Te queda cerca:|^También estás en:/)).toBeNull();
   });
@@ -273,6 +312,17 @@ describe('recorrido', () => {
       await act(() => conectar());
       vi.unstubAllGlobals();
       window.history.replaceState(null, '', '/');
+    });
+    it('al volver de Google, la firma va directo a la entrega: el pasaporte no se ve antes', async () => {
+      guardar(ESTADO_VACIO);
+      window.sessionStorage.setItem('hagamos.pasaporche.alta', JSON.stringify({ usuario: 'cris', animal: 'perro' }));
+      servidor({ yo: () => json({ cuenta: null, alta: true, hay: { correo: false, fotos: true } }), crear: () => json({ ok: true }) });
+      await act(async () => void abrir());
+      fireEvent.click(await screen.findByRole('checkbox'));
+      await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Emitir mi pasaporte' })));
+      expect(screen.queryByRole('heading', { name: 'Tu pasaporte' })).toBeNull();
+      expect(screen.getByRole('heading', { name: 'Firmá y es tuyo' })).toBeInTheDocument();
+      expect(await screen.findByRole('heading', { name: 'Acá está tu pasaporte' }, { timeout: 3000 })).toBeInTheDocument();
     });
     it('vuelve de Google sin terminar: sigue el alta con lo que ya había elegido, y puede dejarla para después', async () => {
       window.sessionStorage.setItem('hagamos.pasaporche.alta', JSON.stringify({ usuario: 'cris', animal: 'perro' }));

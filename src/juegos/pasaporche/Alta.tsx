@@ -27,11 +27,11 @@ export function guardarBorrador(b: Borrador | null): void {
   }
 }
 
-/** Seis para elegir: sirve al crear el pasaporte y para cambiar la foto después. */
+/** Seis para elegir: sirve al crear el pasaporte y para cambiar el avatar después. */
 export function ElegirAnimal({ valor, alElegir, disabled }: { valor: AnimalId; alElegir: (a: AnimalId) => void; disabled?: boolean }) {
   return (
     <fieldset className="pas-animales" disabled={disabled}>
-      <legend className="visually-hidden">Foto del pasaporte</legend>
+      <legend className="visually-hidden">Avatar del pasaporte</legend>
       {ANIMALES.map((a) => (
         <label key={a.id}>
           <input type="radio" name="animal" value={a.id} checked={valor === a.id} onChange={() => alElegir(a.id)} />
@@ -91,7 +91,7 @@ export function BotonFirma({ firmando, alEmpezar, alSoltar }: { firmando: boolea
   );
 }
 
-const PASOS = ['Tu foto', 'Tu usuario', 'Tu firma'] as const;
+const PASOS = ['Tu avatar', 'Tu usuario', 'Tu firma'] as const;
 
 /**
  * Sacar el pasaporte es la primera jugada (dueño, 28/12/2026: «haces el registro medio gaming»): la hoja de datos se va
@@ -116,7 +116,7 @@ export function Alta({ paso, borrador, hoy, titulo, firmando, alCambiar, alPaso,
         </ol>
       </div>
       <h1 ref={titulo} tabIndex={-1}>
-        {paso === 1 ? '¿Quién sale en la foto?' : paso === 2 ? '¿Qué nombre va?' : 'Firmá y es tuyo'}
+        {paso === 1 ? 'Elegí tu avatar' : paso === 2 ? '¿Qué nombre va?' : 'Firmá y es tuyo'}
       </h1>
       <div className="pas-ficha">
         <HojaDatos titular={titular} sellos={0} licencias={0} emitido={false} firmando={firmando} />

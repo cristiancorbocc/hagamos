@@ -1,11 +1,11 @@
 import { useState, type RefObject } from 'react';
-import { LicenciaPalermo, Mira, SelloSuelto, Tramos } from './dibujos';
+import { LicenciaBarrio, Mira, SelloSuelto, Tramos } from './dibujos';
 import type { Lugar } from './lugares';
 import { sumarDias, type Titular } from './motor';
 
 /** Lugar de mentira para aprender jugando: nunca entra en el pasaporte ni en la lista. */
 const PRACTICA: Lugar = {
-  id: 'practica', nombre: 'Práctica', tanda: 1, forma: 'circulo', contorno: [],
+  id: 'practica', barrio: 'palermo', nombre: 'Práctica', tanda: 1, forma: 'circulo', contorno: [],
   piezas: ['M90 122V48L100 26L110 48V122Z', 'M74 122V110H126V122Z'],
   linea: 'M44 122H156M56 62v10M51 67h10M142 52v10M137 57h10M97 60h6',
 };
@@ -42,7 +42,7 @@ export function Practica({ paso, titular, hoy, titulo, alPaso, alTerminar }: { p
           </button>
         ) : paso === 3 ? (
           <div className="pas-golpe">
-            <LicenciaPalermo licencia={{ clase: 'A', sellos: 10, desde: hoy, vence: sumarDias(hoy, 90), vigente: true, dorada: true }} titular={titular} hechos={10} total={10} />
+            <LicenciaBarrio barrio="Palermo" licencia={{ clase: 'A', sellos: 10, desde: hoy, vence: sumarDias(hoy, 90), vigente: true, dorada: true }} titular={titular} hechos={10} total={10} />
           </div>
         ) : (
           <div className="pas-golpe">

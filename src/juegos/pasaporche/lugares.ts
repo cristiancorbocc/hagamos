@@ -1,11 +1,23 @@
-// Lugares de Palermo del Pasaporche (dueño, 27/12/2026). El contorno sale de OpenStreetMap (© colaboradores, ODbL): los
+// Lugares del Pasaporche: Palermo (dueño, 27/12/2026), Recoleta y San Telmo (dueño, 29/12/2026). El contorno sale de OpenStreetMap (© colaboradores, ODbL): los
 // 50 metros se miden desde el borde, no desde el centro, porque el Botánico o el Ecoparque son enormes.
 
 export type Punto = readonly [lat: number, lng: number];
 
+/** El orden es el de las hojas del pasaporte. Un barrio nuevo: sumarlo acá, su lista abajo y sus fichas en fichas.ts. */
+export const BARRIOS = [
+  { id: 'palermo', nombre: 'Palermo' },
+  { id: 'recoleta', nombre: 'Recoleta' },
+  { id: 'san-telmo', nombre: 'San Telmo' },
+] as const;
+export type BarrioId = (typeof BARRIOS)[number]['id'];
+export const nombreDe = (id: BarrioId) => BARRIOS.find((b) => b.id === id)!.nombre;
+
 export type Lugar = {
   id: string;
+  barrio: BarrioId;
   nombre: string;
+  /** Cómo se escribe en el sello, si el nombre completo no entra. */
+  sello?: string;
   /** 1 = los diez primeros; 2 = los cinco que se abren el día 91. */
   tanda: 1 | 2;
   /** Un punto, una línea (pasaje) o un polígono cerrado (el último punto repite el primero). */
@@ -36,7 +48,9 @@ export const FORMAS = {
   flor: `${flor}Z`,
 } as const;
 
-export const LUGARES: readonly Lugar[] = [
+type SinBarrio = Omit<Lugar, 'barrio'>;
+
+const PALERMO: readonly SinBarrio[] = [
   {
     id: 'rosedal', nombre: 'Rosedal', tanda: 1, forma: 'flor',
     contorno: [[-34.57137, -58.41876], [-34.57175, -58.41813], [-34.57209, -58.41774], [-34.5716, -58.41742], [-34.57106, -58.41622], [-34.57061, -58.41647], [-34.57013, -58.41687], [-34.57002, -58.41742], [-34.56983, -58.41778], [-34.57004, -58.41794], [-34.57068, -58.41801], [-34.57097, -58.4182], [-34.57088, -58.41855], [-34.57137, -58.41876]],
@@ -129,4 +143,135 @@ export const LUGARES: readonly Lugar[] = [
   },
 ];
 
+const RECOLETA: readonly SinBarrio[] = [
+  {
+    id: 'cementerio', nombre: 'Cementerio de la Recoleta', sello: 'Cementerio', tanda: 1, forma: 'arco',
+    contorno: [[-34.5878, -58.39514], [-34.58787, -58.39512], [-34.58834, -58.39444], [-34.5891, -58.393], [-34.58904, -58.39291], [-34.5881, -58.39238], [-34.58698, -58.39187], [-34.58681, -58.3926], [-34.58662, -58.39251], [-34.58655, -58.39276], [-34.5865, -58.39274], [-34.58621, -58.39378], [-34.5878, -58.39514]],
+    piezas: ['M48 122V72H152V122Z', 'M62 72Q64 38 100 36T138 72Z', 'M86 122V96Q100 80 114 96V122Z'],
+    linea: 'M100 36V16M91 23H109M62 122V82M74 122V82M126 122V82M138 122V82M38 122H162',
+  },
+  {
+    id: 'cc-recoleta', nombre: 'Centro Cultural Recoleta', sello: 'C. C. Recoleta', tanda: 1, forma: 'cuadrado',
+    contorno: [[-34.58674, -58.39176], [-34.58598, -58.39141], [-34.58572, -58.39335], [-34.58622, -58.39373], [-34.58653, -58.39261], [-34.58643, -58.39256], [-34.58637, -58.39242], [-34.58642, -58.39227], [-34.58661, -58.39235], [-34.58665, -58.39222], [-34.58649, -58.39215], [-34.58657, -58.39187], [-34.5867, -58.39193], [-34.58674, -58.39176]],
+    piezas: ['M34 122V74H166V122Z', 'M64 74Q74 64 78 48Q100 22 122 48Q126 64 136 74Z'],
+    linea: 'M48 122V102Q58 86 68 102V122M90 122V100Q100 84 110 100V122M132 122V102Q142 86 152 102V122M93 54a7 7 0 1 0 14 0a7 7 0 1 0 -14 0',
+  },
+  {
+    id: 'la-biela', nombre: 'La Biela', tanda: 1, forma: 'octogono',
+    contorno: [[-34.58787, -58.39083]],
+    piezas: [circulo(60, 82, 30), circulo(148, 56, 19), 'M88 70L130 56L132 68L90 88Z'],
+    linea: 'M46 82a14 14 0 1 0 28 0a14 14 0 1 0 -28 0M140 56a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M44 56l-8-8M76 108l8 8',
+  },
+  {
+    id: 'plaza-francia', nombre: 'Plaza Francia', tanda: 1, forma: 'hexagono',
+    contorno: [[-34.5865, -58.39158], [-34.58605, -58.39138], [-34.58593, -58.39146], [-34.58595, -58.39131], [-34.58579, -58.3913], [-34.5857, -58.39205], [-34.58562, -58.39213], [-34.58568, -58.39224], [-34.5856, -58.39296], [-34.5855, -58.39295], [-34.58489, -58.39172], [-34.58518, -58.39082], [-34.58554, -58.39047], [-34.58578, -58.39041], [-34.58643, -58.39062], [-34.58679, -58.39085], [-34.58678, -58.39101], [-34.58705, -58.39087], [-34.58772, -58.39084], [-34.5885, -58.39177], [-34.58819, -58.39222], [-34.588, -58.39215], [-34.58794, -58.39223], [-34.5865, -58.39158], [-34.58471, -58.39422], [-34.58424, -58.39395], [-34.5842, -58.39383], [-34.58467, -58.39237], [-34.5848, -58.39228], [-34.58495, -58.39235], [-34.58552, -58.3935], [-34.58471, -58.39422], [-34.5865, -58.39158]],
+    piezas: ['M40 58L54 30H146L160 58Z', 'M46 96H154V104H46Z', circulo(100, 85, 11)],
+    linea: 'M40 58q10 14 20 0q10 14 20 0q10 14 20 0q10 14 20 0q10 14 20 0q10 14 20 0M80 58L84 30M120 58L116 30M52 66V122M148 66V122M104 75L114 64',
+  },
+  {
+    id: 'bellas-artes', nombre: 'Bellas Artes', tanda: 1, forma: 'cuadrado',
+    contorno: [[-34.58394, -58.39244], [-34.58417, -58.39262], [-34.58394, -58.39333], [-34.58368, -58.39324], [-34.58394, -58.39244]],
+    piezas: ['M98 28C146 26 170 54 164 82C158 102 138 90 126 95C112 102 126 119 104 121C60 123 36 100 38 72C40 46 64 29 98 28Z', circulo(66, 66, 8), circulo(92, 48, 8), circulo(124, 54, 8), circulo(66, 94, 8)],
+    linea: 'M96 98L148 34M96 98l-6 10l11-5M142 40l8 7',
+  },
+  {
+    id: 'floralis', nombre: 'Floralis', tanda: 1, forma: 'circulo',
+    contorno: [[-34.58166, -58.39409], [-34.58163, -58.39394], [-34.58174, -58.39392], [-34.58176, -58.39406], [-34.58166, -58.39409]],
+    piezas: ['M100 102Q56 92 40 38Q86 46 100 102Z', 'M100 102Q144 92 160 38Q114 46 100 102Z', 'M100 102Q72 60 100 20Q128 60 100 102Z', 'M98 104Q58 118 26 84Q70 72 98 104Z', 'M102 104Q142 118 174 84Q130 72 102 104Z'],
+    linea: 'M100 104V122M74 122H126M100 92V56M80 80L66 60M120 80L134 60',
+  },
+  {
+    id: 'parque-thays', nombre: 'Parque Thays', tanda: 1, forma: 'arco',
+    contorno: [[-34.58605, -58.3854], [-34.58552, -58.38564], [-34.58421, -58.38678], [-34.5841, -58.38665], [-34.58359, -58.38728], [-34.58344, -58.38794], [-34.58377, -58.38808], [-34.58363, -58.38869], [-34.584, -58.38894], [-34.58461, -58.38836], [-34.58483, -58.3886], [-34.58627, -58.38586], [-34.58628, -58.38565], [-34.58605, -58.3854]],
+    piezas: ['M72 34Q100 22 128 34L144 64L126 72Q122 86 130 104H70Q78 86 74 72L56 64Z', 'M58 110H142V122H58Z'],
+    linea: 'M100 42V82M80 56q10 10 20 0q10 10 20 0M94 74h12M84 104V96M116 104V96',
+  },
+  {
+    id: 'biblioteca-nacional', nombre: 'Biblioteca Nacional', sello: 'Biblioteca', tanda: 1, forma: 'cuadrado',
+    contorno: [[-34.58448, -58.3984], [-34.58475, -58.39809], [-34.58431, -58.39753], [-34.58404, -58.39784], [-34.58448, -58.3984]],
+    piezas: ['M28 26H172V54H28Z', 'M42 54H158V78H42Z', 'M62 78H84V122H62Z', 'M116 78H138V122H116Z'],
+    linea: 'M44 40H156M60 30V50M80 30V50M100 30V50M120 30V50M140 30V50M56 66H144M36 122H164',
+  },
+  {
+    id: 'ateneo', nombre: 'El Ateneo Grand Splendid', sello: 'El Ateneo', tanda: 1, forma: 'octogono',
+    contorno: [[-34.59598, -58.39426]],
+    piezas: ['M34 28H166V42H34Z', 'M36 42H74Q70 84 42 102H36Z', 'M164 42H126Q130 84 158 102H164Z', 'M100 84Q82 72 62 78V112Q82 106 100 118Z', 'M100 84Q118 72 138 78V112Q118 106 100 118Z'],
+    linea: 'M74 42Q100 62 126 42M72 88q10-2 18 3M72 99q10-2 18 3M128 88q-10-2-18 3M128 99q-10-2-18 3',
+  },
+  {
+    id: 'xul-solar', nombre: 'Museo Xul Solar', sello: 'Xul Solar', tanda: 1, forma: 'flor',
+    contorno: [[-34.59473, -58.40789]],
+    piezas: [circulo(100, 70, 27), 'M132.2 62.8L151.0 70.0L132.2 77.2ZM127.9 87.7L136.1 106.1L117.7 97.9ZM107.2 102.2L100.0 121.0L92.8 102.2ZM82.3 97.9L63.9 106.1L72.1 87.7ZM67.8 77.2L49.0 70.0L67.8 62.8ZM72.1 52.3L63.9 33.9L82.3 42.1ZM92.8 37.8L100.0 19.0L107.2 37.8ZM117.7 42.1L136.1 33.9L127.9 52.3Z'],
+    linea: 'M89 64h7M104 64h7M100 64V76M90 82q10 7 20 0M58 122H76V112H94V122',
+  },
+];
+
+const SAN_TELMO: readonly SinBarrio[] = [
+  {
+    id: 'plaza-dorrego', nombre: 'Plaza Dorrego', tanda: 1, forma: 'octogono',
+    contorno: [[-34.62035, -58.37208], [-34.62029, -58.37203], [-34.62029, -58.37154], [-34.62033, -58.3715], [-34.62063, -58.37148], [-34.62066, -58.37206], [-34.62035, -58.37208]],
+    piezas: ['M78 42H122L113 86H87Z', 'M70 42L100 20L130 42Z', 'M90 86H110V94H90Z'],
+    linea: 'M100 42V86M100 94V122M76 122H124M40 122V84M30 84H56M52 122V98H40M160 122V84M170 84H144M148 122V98H160',
+  },
+  {
+    id: 'mercado-san-telmo', nombre: 'Mercado de San Telmo', sello: 'El Mercado', tanda: 1, forma: 'cuadrado',
+    contorno: [[-34.61953, -58.37233], [-34.61956, -58.37278], [-34.61952, -58.37284], [-34.61913, -58.37288], [-34.6191, -58.37261], [-34.61857, -58.37265], [-34.61856, -58.37244], [-34.61907, -58.37241], [-34.61907, -58.37231], [-34.61913, -58.3723], [-34.61909, -58.3716], [-34.61923, -58.37159], [-34.61927, -58.37232], [-34.61953, -58.37233]],
+    piezas: ['M28 62L100 22L172 62Z', 'M36 62H164V74H36Z'],
+    linea: 'M44 74V122M156 74V122M36 122H164M70 122V98Q100 70 130 98V122M100 84V122M70 104H130M100 22V62M64 42V62M136 42V62',
+  },
+  {
+    id: 'mafalda', nombre: 'Mafalda', tanda: 1, forma: 'circulo',
+    contorno: [[-34.61596, -58.37169]],
+    piezas: ['M44 80H156V88H44Z', 'M44 96H156V106H44Z', 'M74 26H126Q138 26 138 38V50Q138 62 126 62H98L86 74V62H74Q62 62 62 50V38Q62 26 74 26Z'],
+    linea: 'M54 106V122M146 106V122M54 80V72M146 80V72M78 40H122M78 50H106',
+  },
+  {
+    id: 'parque-lezama', nombre: 'Parque Lezama', tanda: 1, forma: 'hexagono',
+    contorno: [[-34.6254, -58.37098], [-34.62665, -58.37092], [-34.6266, -58.37039], [-34.62731, -58.37026], [-34.62735, -58.37082], [-34.6289, -58.37059], [-34.62901, -58.37043], [-34.627, -58.36816], [-34.62529, -58.36813], [-34.6254, -58.37098]],
+    piezas: ['M56 54Q100 14 144 54Z', 'M48 54H152V63H48Z', 'M44 113H156V122H44Z'],
+    linea: 'M60 63V113M70 63V113M95 63V113M105 63V113M130 63V113M140 63V113M100 34V24',
+  },
+  {
+    id: 'historico-nacional', nombre: 'Museo Histórico Nacional', sello: 'Histórico', tanda: 1, forma: 'arco',
+    contorno: [[-34.62665, -58.37089], [-34.62661, -58.37045], [-34.62687, -58.37046], [-34.62686, -58.37035], [-34.62715, -58.37029], [-34.62722, -58.37067], [-34.6273, -58.37066], [-34.62732, -58.3708], [-34.62665, -58.37089]],
+    piezas: ['M34 122V76H166V122Z', 'M80 76V40H120V76Z', 'M74 40L100 20L126 40Z'],
+    linea: 'M46 122V100Q54 88 62 100V122M74 122V100Q82 88 90 100V122M110 122V100Q118 88 126 100V122M138 122V100Q146 88 154 100V122M93 64V54Q100 46 107 54V64',
+  },
+  {
+    id: 'moderno', nombre: 'El Moderno', tanda: 1, forma: 'cuadrado',
+    contorno: [[-34.62219, -58.37027], [-34.62223, -58.37121], [-34.62203, -58.37122], [-34.62196, -58.37116], [-34.62192, -58.37028], [-34.62219, -58.37027]],
+    piezas: ['M34 122V60L64 38V60L94 38V60L124 38V60H166V122Z', 'M142 60V24H156V60Z'],
+    linea: 'M48 104V78H74V104ZM88 104V78H114V104ZM128 122V78H152V122M48 91H74M88 91H114M61 78V104M101 78V104',
+  },
+  {
+    id: 'el-federal', nombre: 'Bar El Federal', sello: 'El Federal', tanda: 1, forma: 'octogono',
+    contorno: [[-34.61959, -58.37416]],
+    piezas: ['M72 122V68Q74 52 90 48H110Q126 52 128 68V122Z', 'M88 48V32H112V48Z'],
+    linea: 'M112 38H128Q140 38 140 50V58M88 34L74 22H100V32M72 82H128M72 106H128M86 66V74',
+  },
+  {
+    id: 'britanico', nombre: 'Bar Británico', sello: 'Británico', tanda: 1, forma: 'circulo',
+    contorno: [[-34.62526, -58.37097]],
+    piezas: ['M58 68H138Q148 120 98 122Q50 120 58 68Z', 'M72 68Q98 42 124 68Z', circulo(98, 46, 7)],
+    linea: 'M57 90Q42 86 36 62L30 66M140 76Q170 70 160 96Q154 110 134 108M76 122H120',
+  },
+  {
+    id: 'la-poesia', nombre: 'La Poesía', tanda: 1, forma: 'flor',
+    contorno: [[-34.61613, -58.37322]],
+    piezas: ['M152 24Q92 34 76 96L86 102Q144 86 152 24Z', 'M44 122V100H70V122Z'],
+    linea: 'M68 116L140 38M104 76l26-2M118 60l20-4M96 84V64M110 68V48M50 100V92H64V100M78 122q12-8 22 0q12-8 22 0q12-8 22 0',
+  },
+  {
+    id: 'viejo-almacen', nombre: 'El Viejo Almacén', sello: 'V. Almacén', tanda: 1, forma: 'hexagono',
+    contorno: [[-34.61705, -58.37004]],
+    piezas: ['M32 44H56V110H32Z', 'M144 44H168V110H144Z', 'M56 52L67 44L78 52L89 44L100 52L111 44L122 52L133 44L144 52V104L133 110L122 104L111 110L100 104L89 110L78 104L67 110L56 104Z'],
+    linea: 'M67 44V110M78 52V104M89 44V110M100 52V104M111 44V110M122 52V104M133 44V110M42 60v4M42 75v4M42 90v4M158 60v4M158 75v4M158 90v4',
+  },
+];
+
+const de = (barrio: BarrioId, lista: readonly SinBarrio[]): Lugar[] => lista.map((l) => ({ ...l, barrio }));
+export const LUGARES: readonly Lugar[] = [...de('palermo', PALERMO), ...de('recoleta', RECOLETA), ...de('san-telmo', SAN_TELMO)];
+
+const POR_BARRIO = Object.fromEntries<readonly Lugar[]>(BARRIOS.map((b) => [b.id, LUGARES.filter((l) => l.barrio === b.id)])) as Record<BarrioId, readonly Lugar[]>;
+export const lugaresDe = (barrio: BarrioId) => POR_BARRIO[barrio];
 export const lugar = (id: string): Lugar | undefined => LUGARES.find((l) => l.id === id);

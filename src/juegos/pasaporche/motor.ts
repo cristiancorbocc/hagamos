@@ -1,6 +1,6 @@
 // Reglas del Pasaporche, sin pantallas ni navegador: las usa hoy la página y las puede usar mañana el servidor u otra
 // versión del juego. Definiciones del dueño (27/12/2026) en DECISIONS.md.
-import { LUGARES, type Lugar, type Punto } from './lugares';
+import { BARRIOS, lugaresDe, type BarrioId, type Lugar, type Punto } from './lugares';
 import type { AnimalId } from './reglasCuenta';
 
 export const RADIO_METROS = 50;
@@ -73,9 +73,9 @@ export const esDorado = (s: Sello) => s.fotos >= FOTOS_PARA_DORADO;
 export type Licencia = { clase: 'A' | 'B'; sellos: number; desde: string; vence: string; vigente: boolean; dorada: boolean };
 
 /** La licencia sale de los sellos: se entrega el día del último que faltaba. */
-function licenciaDe(e: Estado, hoy: string, { clase, sellos, dias }: (typeof CLASES)[number]): Licencia | null {
-  const pide = LUGARES.slice(0, sellos).map((l) => e.sellos[l.id]);
-  if (!pide.every((s): s is Sello => !!s)) return null;
+function licenciaDe(e: Estado, hoy: string, barrio: BarrioId, { clase, sellos, dias }: (typeof CLASES)[number]): Licencia | null {
+  const pide = lugaresDe(barrio).slice(0, sellos).map((l) => e.sellos[l.id]);
+  if (pide.length < sellos || !pide.every((s): s is Sello => !!s)) return null;
   const desde = pide.map((s) => s.fecha).sort().at(-1)!;
   const vence = sumarDias(desde, dias);
   return { clase, sellos, desde, vence, vigente: hoy < vence, dorada: pide.every(esDorado) };
@@ -83,7 +83,8 @@ function licenciaDe(e: Estado, hoy: string, { clase, sellos, dias }: (typeof CLA
 
 export type Vista = {
   licencia: Licencia | null;
-  /** Segunda página: no existe hasta tener la licencia A; después muestra cuándo abre, y desde el día 91, los cinco. */
+  /** Segunda página: no existe hasta tener la licencia A, ni en los barrios que todavía no tienen cinco lugares más;
+   *  después muestra cuándo abre, y desde el día 91, los cinco. */
   segunda: 'oculta' | 'cerrada' | 'abierta';
   abre: string | null;
   faltanDias: number;
@@ -91,19 +92,26 @@ export type Vista = {
   hechos: number;
 };
 
-export function vista(e: Estado, hoy: string): Vista {
-  const a = licenciaDe(e, hoy, CLASES[0]);
-  const abierta = !!a && hoy >= a.vence;
-  const activos = LUGARES.filter((l) => l.tanda === 1 || abierta);
+/** Cómo va un barrio. */
+export function vista(e: Estado, hoy: string, barrio: BarrioId): Vista {
+  const a = licenciaDe(e, hoy, barrio, CLASES[0]);
+  const lugares = lugaresDe(barrio);
+  const hayMas = lugares.some((l) => l.tanda === 2);
+  const abierta = hayMas && !!a && hoy >= a.vence;
+  const activos = abierta ? lugares : lugares.filter((l) => l.tanda === 1);
   return {
-    licencia: licenciaDe(e, hoy, CLASES[1]) ?? a,
-    segunda: !a ? 'oculta' : abierta ? 'abierta' : 'cerrada',
-    abre: a?.vence ?? null,
-    faltanDias: a && !abierta ? diasEntre(hoy, a.vence) : 0,
+    licencia: licenciaDe(e, hoy, barrio, CLASES[1]) ?? a,
+    segunda: !a || !hayMas ? 'oculta' : abierta ? 'abierta' : 'cerrada',
+    abre: hayMas && a ? a.vence : null,
+    faltanDias: hayMas && a && !abierta ? diasEntre(hoy, a.vence) : 0,
     activos,
     hechos: activos.filter((l) => e.sellos[l.id]).length,
   };
 }
+
+/** Todo lo que se puede sellar hoy, en cualquier barrio: el check-in no pregunta en cuál está la persona. */
+export const activosHoy = (e: Estado, hoy: string): Lugar[] => BARRIOS.flatMap((b) => vista(e, hoy, b.id).activos);
+export const licencias = (e: Estado, hoy: string) => BARRIOS.filter((b) => vista(e, hoy, b.id).licencia).length;
 
 export type Lectura = { lat: number; lng: number; precision: number };
 export type Resultado =

@@ -233,7 +233,7 @@ function Privacy() {
           guardan ni se mandan.
         </li>
         <li>
-          <strong>Cuentas del Pasaporche (prueba cerrada)</strong>: si creás una cuenta, guardamos tu mail, tu usuario, el animal de tu pasaporte y tus sellos,
+          <strong>Cuentas del Pasaporche (prueba cerrada)</strong>: si creás una cuenta, guardamos tu mail, tu usuario, tu avatar (un animal dibujado) y tus sellos,
           con día, hora, distancia al lugar y cantidad de fotos, además de cuándo creaste la cuenta, qué versión de los términos
           aceptaste y cuántos check-ins probaste en el día. Si entrás con Google, guardamos además el código que identifica
           esa cuenta. Si entrás con mail, la contraseña se guarda cifrada de una forma que ni nosotros podemos leer; el mail se usa

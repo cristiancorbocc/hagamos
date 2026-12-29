@@ -156,6 +156,12 @@ describe('sellos', () => {
     expect(palermo.db.prepare('SELECT * FROM sellos').all()).toHaveLength(1);
     expect(todo()).not.toMatch(/34\.58|58\.41/);
   });
+  it('sella también en Recoleta y San Telmo', async () => {
+    const p = await nueva('111', 'cris');
+    const r = (await (await p.ir('sello', { lugar: 'mafalda', lat: -34.61596, lng: -58.37169, precision: 8 })).json()) as { sellos: object };
+    expect(Object.keys(r.sellos)).toEqual(['mafalda']);
+    expect((await p.ir('sello', { lugar: 'floralis', lat: -34.5817, lng: -58.394, precision: 8 })).status).toBe(200);
+  });
   it('no sella de lejos, con mala señal, otro lugar, uno de los 5 cerrados ni con datos rotos', async () => {
     const p = await nueva('111', 'cris');
     const codigo = async (d: object) => (await p.ir('sello', { ...EVITA, ...d })).status;
