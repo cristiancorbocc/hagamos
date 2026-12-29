@@ -17,8 +17,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/agenda/fin-de-ano",
   "piezaDelDueno": {
@@ -56,11 +56,11 @@
     "caption": "Hasta el miércoles 6 de enero: 3 planes de Navidad que se terminan. Guardalo. Planes del 31: link en el perfil. #buenosaires #navidad #agenda\n\nMúsica: «Reformat», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas."
   },
   "hilo": {
-    "serie": "sin-auto",
-    "nombre": "Sin Auto",
-    "posicion": 1,
-    "total": 1,
-    "rol": "abre"
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 4,
+    "rol": "sigue"
   },
   "contexto": {
     "dia_semana": "jueves",

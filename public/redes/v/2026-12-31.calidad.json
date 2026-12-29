@@ -1,0 +1,25 @@
+{
+  "guion": "25b88f6140f10f82",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4570930,
+  "seconds": 39,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-29",
+    "molde": "se-termina",
+    "musica": "Música: «Reformat», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-29T15:00:00.593Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "e02cbd5ce0863c24f454cd0565be000d12aefce3eb964470d64419832c0699b8"
+}
