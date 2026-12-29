@@ -10,6 +10,7 @@ const post: Post = {
   description:
     'Qué hacer en Buenos Aires en enero 2027: qué abre, cómo esquivar el calor, piletas, museos con aire, escapadas y tres días armados con lugares reales.',
   published: '2026-12-20',
+  updated: '2026-12-29',
   verified: '2026-12-20',
   alternate: 'things-to-do-in-buenos-aires-in-january',
   sources: [
@@ -135,6 +136,7 @@ const post: Post = {
     { type: 'cta', to: '/blog/que-hacer-en-buenos-aires-con-lluvia', label: 'Ver qué hacer si llueve' },
     { type: 'cta', to: '/blog/que-hacer-gratis-en-buenos-aires', label: 'Ver planes gratis' },
     { type: 'cta', to: '/blog/que-hacer-en-verano-en-buenos-aires', label: 'Más planes para el verano' },
+    { type: 'cta', to: '/blog/que-hacer-en-buenos-aires-en-febrero', label: 'Qué hacer en febrero 2027' },
     {
       type: 'faq',
       items: [
