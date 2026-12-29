@@ -1253,6 +1253,11 @@ Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min 
 - **Civitatis primero:** el dueño se da de alta y pasa solo el código de afiliado; Claude pone los links marcados, actualiza la privacidad y mide `affiliate_click`. Si un programa no da un clic en 60 días, sale.
 - **INPI antes de cobrar:** buscar "Che, hagamos" y "Hagamos" en el buscador de marcas y presentar en clases 41 y 35 (a confirmar). Documento: https://claude.ai/artifact/XQbjCuEFMjYkfhV8mAH2f1 (privado).
   - **Revisión de antecedentes (12/12/2026, Claude, a confirmar por el dueño):** en el buscador público, CHE HAGAMOS sin registros; HAGAMOS da 66 marcas, todas compuestas (10 vigentes o en trámite en 41/35; la más cercana, HAGAMOS OTRO PLAN, clase 35, vence 18/12/2034). Recomendación: presentar CHE, HAGAMOS mixta en 41 (información sobre actividades culturales, recreativas y juegos en línea) y 35 (publicidad en línea), una solicitud por clase; HAGAMOS sola no (verbo común, protección débil). 42 o 9 recién si hay app o licencia. Aranceles del INPI al 12/12: 100 UMAPI por clase hasta 20 rubros (1 UMAPI = $ 429,68, se actualiza por IPC): $ 85.936 las dos. No es opinión legal; manda la búsqueda fonética. Detalle y paso a paso: https://claude.ai/artifact/RBjQ7znFC23iLLhe9cPQjA (privado).
+  - **Actualización (29/12/2026):** el dueño decidió presentar CHE, HAGAMOS sin esperar la búsqueda fonética. Sigue libre en 41 y 35 en el
+    buscador público. Cambia la recomendación del 12/12 (Claude, a confirmar por el dueño): **denominativa** (solo el nombre) en lugar de
+    mixta, porque cubre el nombre con cualquier diseño y el logo todavía figura como provisional (`brand/MARCA_CHE_HAGAMOS.md`). Los
+    servicios se marcan con los nombres de TMclass aceptados por INPI-AR; escribir términos propios alarga el trámite. Presentar, firmar
+    y pagar es del dueño. No es opinión legal.
 
 ## CI de main en rojo por qa:flujos: arreglo en la portada (11/12/2026)
 - Desde las 17:48 UTC del 11/12 el control de main fallaba en `npm run qa:flujos` (lint, tests, build y peso pasaban):
