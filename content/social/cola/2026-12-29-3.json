@@ -1,13 +1,13 @@
 {
   "date": "2026-12-29",
   "publishAt": "08:00",
-  "pillar": "Cultura",
+  "pillar": "Entretenimiento",
   "molde": "a-o-b",
   "estilo": "papel",
   "music": "ninguna",
   "youtube": {
-    "title": "¿Boliche de Roberto o Bar Imperio? Dos bares de Buenos Aires #Shorts",
-    "description": "Dos bares de Buenos Aires: el Boliche de Roberto, en Almagro (almacén desde fines del siglo XIX), contra el Bar Imperio del Hotel Savoy, cerca del Congreso (desde 1910). ¿A o B? https://www.chehagamos.com/lugares/el-boliche-de-roberto\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #baresnotables"
+    "title": "¿Pista de hielo o simulador de carreras? 2 planes en Buenos Aires #Shorts",
+    "description": "Dos planes bajo techo para un día de calor en Buenos Aires: patinar sobre hielo en Fantasy Skate, en Villa Devoto (sin reserva y con los patines incluidos en la entrada), o correr en los simuladores de IronDriver, en Palermo (con turno). Los dos son con entrada paga. ¿A o B? https://www.chehagamos.com/lugares/fantasy-skate\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de Fantasy Skate y de IronDriver\n\n#buenosaires #planes #quehacer"
   },
   "pinterest": {
     "skip": true
@@ -19,21 +19,31 @@
     "familia": "B",
     "variante": "tipo-papel"
   },
-  "link": "https://www.chehagamos.com/lugares/el-boliche-de-roberto",
+  "link": "https://www.chehagamos.com/lugares/fantasy-skate",
   "piezaDelDueno": {
     "aprobada": "2026-12-23",
-    "que": "Molde «A o B» (duelo): Boliche de Roberto contra Bar Imperio del Hotel Savoy.",
+    "que": "Molde «A o B» (duelo): patinar sobre hielo en Fantasy Skate contra correr en simulador en IronDriver.",
     "musica": "Música: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
   "sources": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/el-boliche-de-roberto",
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/lobby-bar-imperio"
+    "https://fantasyskate.com.ar/recreativo/",
+    "https://experience.irondriver.com.ar/"
   ],
   "slides": [
     {
       "kind": "cover",
-      "title": "¿Boliche de Roberto o Bar Imperio?",
-      "subtitle": "Dos bares de Buenos Aires"
+      "title": "¿Hielo o volante?",
+      "subtitle": "Fantasy Skate o IronDriver"
+    },
+    {
+      "kind": "item",
+      "lugar": "fantasy-skate",
+      "title": "Fantasy Skate"
+    },
+    {
+      "kind": "item",
+      "lugar": "irondriver-palermo",
+      "title": "IronDriver Palermo"
     },
     {
       "kind": "closing",
@@ -43,15 +53,15 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "¿Boliche de Roberto o Bar Imperio? Dos bares de Buenos Aires, cero tibios.\n\nA: el Boliche de Roberto, en Almagro, almacén desde fines del siglo XIX, con barra de madera y un mural de Gardel.\nB: el Bar Imperio, en el Hotel Savoy, cerca del Congreso, punto de encuentro desde 1910.\n\nComentá A o B. Y bancate los comentarios.\n\nMás bares en la guía: link en el perfil. Guardalo o mandáselo a quien siempre dice «no sé dónde tomar algo».\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #baresnotables #quehacer"
+    "caption": "¿Hielo en pleno verano, en Fantasy Skate, o volante de carrera, en IronDriver? Cero tibios.\n\nA: Fantasy Skate, en Villa Devoto. Patinás sobre hielo de verdad en una pista techada, sin reserva y con los patines incluidos en la entrada.\nB: IronDriver, en Palermo. Te subís a un simulador y elegís entre más de 200 autos y 200 circuitos, con turno.\n\nComentá A o B. Y bancate los comentarios.\n\nLos dos son con entrada paga: confirmá días y turnos en la fuente. Más planes: link en el perfil. Guardalo o mandáselo a quien siempre dice que hace demasiado calor para salir.\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de Fantasy Skate y de IronDriver\n\n#buenosaires #planes #quehacer"
   },
   "facebook": {
-    "text": "¿Boliche de Roberto o Bar Imperio? Uno en Almagro (almacén desde fines del siglo XIX), el otro en el Hotel Savoy (desde 1910). Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/el-boliche-de-roberto\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+    "text": "¿Hielo en pleno verano o volante de carrera? Fantasy Skate, en Villa Devoto, tiene pista techada y los patines van con la entrada. IronDriver, en Palermo, tiene simuladores con más de 200 autos y 200 circuitos. Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/fantasy-skate\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de Fantasy Skate y de IronDriver"
   },
   "tiktok": {
     "format": "video",
-    "title": "¿Boliche de Roberto o Bar Imperio?",
-    "caption": "Dos bares, un solo bando. ¿A o B? Comentá.\nMás bares en la guía: link en el perfil. #buenosaires #baresnotables #quehacer"
+    "title": "¿Hielo o volante?",
+    "caption": "Fantasy Skate o IronDriver: dos planes con adrenalina, un solo bando. ¿A o B? Comentá.\nMás planes en la guía: link en el perfil. #buenosaires #planes #quehacer\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de Fantasy Skate y de IronDriver"
   },
   "revision": {
     "por": "robot",
@@ -77,5 +87,7 @@
     "posicion": 1,
     "total": 6,
     "rol": "abre"
-  }
+  },
+  "mundo": "adrenalina",
+  "cambioDePlan": "Dueño, 28/12/2026: «No me gustó el contenido del boliche de Roberto y Bar Imperio. Cambialo por otro». Va un duelo de adrenalina."
 }

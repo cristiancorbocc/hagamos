@@ -88,11 +88,11 @@
    "tema": "PARQUE SARMIENTO",
    "lineas": [
     {
-     "t": "MARTES",
+     "t": "¿MARTES Y YA",
      "en": 0
     },
     {
-     "t": "QUERÉS MOVERTE",
+     "t": "QUERÉS MOVERTE?",
      "en": "@intro:moverte"
     }
    ],

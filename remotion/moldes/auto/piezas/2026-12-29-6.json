@@ -12,7 +12,7 @@
  "fuentes": [
   "https://turismo.buenosaires.gob.ar/es/24-48-72/bienestar (oficial, verificada por la curaduría el 21/12/2026 y leída en la página el 27/12/2026: Turismo Buenos Aires propone empezar la recorrida por Villa Devoto en la esquina Diego Armando Maradona, en Segurola y Habana, y la recomienda para la mañana; todos los días, gratuito)",
   "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/calle-lanin (oficial, leída 27/12/2026: el Pasaje Lanín, en Barracas, entre Brandsen 2100 y avenida Suárez 2001; frentes de casas intervenidos por el artista Marino Santa María, que vive en esa calle, con figuras abstractas, mosaicos venecianos y azulejos, a lo largo de tres cuadras; es una calle, se recorre gratis todos los días)",
-  "https://turismo.buenosaires.gob.ar/es/24-48-72/sinpausa (oficial, verificada por la curaduría el 21/12/2026 y leída en la página el 27/12/2026: circuito de arte callejero por Coghlan y Villa Urquiza, en las fachadas de casas de vecinos; Turismo Buenos Aires sugiere salir de Crisólogo Larralde y Rómulo Naón y pasar por el Pasaje Valderrama y por Estomba; todos los días, gratuito)"
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/plaza-clemente (oficial, leída 28/12/2026: Plaza Clemente, en Dorrego y Conde, Colegiales; lleva el nombre del personaje de historieta creado por Caloi; era un terreno baldío y se hizo plaza tras años de reclamos vecinales; anfiteatro, mesas, observatorio de mariposas, juegos inclusivos y sendero de vegetación; espacio público, gratis)"
  ],
  "cierre": "Para que no falte plan. chehagamos punto com",
  "gancho": {
@@ -62,11 +62,26 @@
   "la2": {
    "file": "Calle Lanín, Buenos Aires 03.jpg"
   },
-  "vu1": {
-   "file": "Residencia en calle estomba vurquiza.jpg"
+  "cl1": {
+   "prensa": {
+    "url": "https://static.buenosaires.gob.ar/sites/default/files/media/image/2019/12/04/5aaa919b35314c61d78b72d4b8f03b27bad6eb25.jpg",
+    "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/fotogaleria-de-plaza-clemente-un-espacio-publico-co-creado-con-los-vecinos",
+    "de": "la Ciudad de Buenos Aires"
+   }
   },
-  "vu2": {
-   "file": "Díaz Colodrero 2495 01.jpg"
+  "cl2": {
+   "prensa": {
+    "url": "https://static.buenosaires.gob.ar/sites/default/files/media/image/2019/07/01/7462661a393fe9af855d0d14afb6dbcdf0aa3272.jpg",
+    "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-inauguro-la-plaza-clemente-en-colegiales-que-suma-7280-metros",
+    "de": "la Ciudad de Buenos Aires"
+   }
+  },
+  "cl3": {
+   "prensa": {
+    "url": "https://static.buenosaires.gob.ar/sites/default/files/media/image/2019/12/04/9d8f3d4a4a714e002bb1e5392dca90eab329b493.jpg",
+    "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/fotogaleria-de-plaza-clemente-un-espacio-publico-co-creado-con-los-vecinos",
+    "de": "la Ciudad de Buenos Aires"
+   }
   }
  },
  "dias": [
@@ -189,56 +204,55 @@
    "dia": "DOMINGO",
    "corto": "DOM",
    "num": "3",
-   "lugar": "Villa Urquiza / y Coghlan",
-   "barrio": "Villa Urquiza",
-   "que": "Circuito a pie",
+   "lugar": "Plaza / Clemente",
+   "barrio": "Colegiales",
+   "que": "Plaza de historieta",
    "punto": [
-    -34.5715,
-    -58.488
+    -34.58073,
+    -58.44557
    ],
    "claves": [
-    "fachadas",
-    "Estomba"
+    "Clemente",
+    "mariposas"
    ],
-   "evento": "cur-arte-urbano-villa-urquiza",
    "planos": [
     {
-     "foto": "vu1",
+     "foto": "cl2",
      "a": {
       "x": 0.5,
-      "y": 0.4,
-      "w": 0.85
+      "y": 0.45,
+      "w": 0.5
      },
      "b": {
       "x": 0.5,
       "y": 0.45,
-      "w": 0.66
+      "w": 0.425
      }
     },
     {
-     "foto": "vu2",
+     "foto": "cl1",
      "a": {
-      "x": 0.5,
-      "y": 0.4,
-      "w": 0.85
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.45,
-      "w": 0.66
-     }
-    },
-    {
-     "foto": "vu1",
-     "a": {
-      "x": 0.55,
-      "y": 0.45,
-      "w": 0.75
-     },
-     "b": {
-      "x": 0.55,
-      "y": 0.42,
+      "x": 0.36,
+      "y": 0.5,
       "w": 0.62
+     },
+     "b": {
+      "x": 0.36,
+      "y": 0.5,
+      "w": 0.527
+     }
+    },
+    {
+     "foto": "cl3",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.425
      }
     }
    ]
@@ -259,7 +273,7 @@
   },
   {
    "k": "dom",
-   "texto": "Y el domingo, en Villa Urquiza, recorré a pie un circuito de fachadas pintadas, con parada por el Pasaje Valderrama y por Estomba."
+   "texto": "Y el domingo cerrá en Colegiales, en la Plaza Clemente, que lleva el nombre del personaje de Caloi y tiene anfiteatro, juegos y un observatorio de mariposas."
   },
   {
    "k": "tres",
@@ -288,7 +302,7 @@
     },
     {
      "k": "dom",
-     "texto": "Y el domingo, en Villa Urquiza, recorré a pie un circuito de fachadas pintadas, y pasá por el Pasaje Valderrama y por Estomba."
+     "texto": "Y el domingo andá a Colegiales, a la Plaza Clemente, que se llama como el personaje de Caloi y tiene un observatorio de mariposas."
     },
     {
      "k": "tres",
@@ -317,7 +331,7 @@
     },
     {
      "k": "dom",
-     "texto": "Y el domingo, en Villa Urquiza y Coghlan, recorré a pie un circuito de fachadas pintadas, con parada por el Pasaje Valderrama y por Estomba."
+     "texto": "Y el domingo, en Colegiales, conocé la Plaza Clemente. Era un baldío, los vecinos la reclamaron durante años y hoy tiene anfiteatro, juegos y un observatorio de mariposas."
     },
     {
      "k": "tres",
@@ -331,5 +345,5 @@
   }
  },
  "remate": "LOS 3, GRATIS",
- "cambioDePlan": "El plan pedía «gratis este finde» con un evento gratis por día, pero la agenda no tiene eventos gratis de corta duración (menos de 31 días) para el 1, 2 y 3 de enero: solo Estado de Asamblea (ya usado el 27/12) y El San Martín en los '80 (ya usado el 28/12). Salen tres paseos gratis de siempre, con gancho «3 paseos gratis» y sin «este finde», como pide el robot. Cambio del 27/12: el sábado era el homenaje a Renata Schussheim, que ya salió el 26/12; va el Pasaje Lanín, en Barracas."
+ "cambioDePlan": "El plan pedía «gratis este finde» con un evento gratis por día, pero la agenda no tiene eventos gratis de corta duración (menos de 31 días) para el 1, 2 y 3 de enero: solo Estado de Asamblea (ya usado el 27/12) y El San Martín en los '80 (ya usado el 28/12). Salen tres paseos gratis de siempre, con gancho «3 paseos gratis» y sin «este finde», como pide el robot. Cambio del 27/12: el sábado era el homenaje a Renata Schussheim, que ya salió el 26/12; va el Pasaje Lanín, en Barracas. Cambio del 28/12 (dueño: «Hacé las correcciones propuestas»): el domingo era el arte urbano de Villa Urquiza, sin fotos de los murales; va la Plaza Clemente, en Colegiales, con fotos del lugar."
 }

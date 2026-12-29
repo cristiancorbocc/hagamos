@@ -25,7 +25,7 @@ export type CorteN = {
   segs: { src: string; at: number }[]; palabras: { t: number; d: number; w: string }[];
   fuente: string; icono?: 'estrella' | 'entrada' | 'flor'; pieFoto?: string;
   gancho: { numero: number; mas?: boolean; arriba: string; tFin: number; abajo: { t: string; en: number }; chip: { t: string; en: number }; planos: Plano[] };
-  desg: { t: number; total: number; titulo?: string; col?: number; p?: number; g?: number; partes: Parte[] };
+  desg: { t: number; total: number; titulo?: string; col?: number; p?: number; g?: number; partes: Parte[]; /** Fotos de fondo: sin ellas quedaban 9 s de solo texto (dueño, 28/12/2026). */ planos?: Plano[] };
   dato: { t: number; lineas: { t: string; en: number }[]; sello: { t: string; en: number }; nombre: { t: string; en: number }; planos: Plano[] };
   lista: { t: number; titulo: string; nombres: { t: string; en: number; chip?: { t: string; en: number } }[]; planos: Plano[] };
   fin: { t: number; lineas: string[]; chip: { t: string; en: number } | null };
@@ -94,7 +94,7 @@ const Gancho: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
 };
 
 /* ---------- Desglose: un punto por unidad, pintado por grupo ---------- */
-const Desglose: React.FC<{ c: CorteN; dur: number }> = ({ c }) => {
+const Desglose: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
   const f = useCurrentFrame();
   // Grilla configurable: con 300 y pico de puntos (uno por sala oficial) va más chica y las etiquetas bajan solas.
   const d = c.desg; const COL = d.col ?? 10, P = d.p ?? 70, G = d.g ?? 18;
@@ -105,6 +105,7 @@ const Desglose: React.FC<{ c: CorteN; dur: number }> = ({ c }) => {
   const ancho = COL * P + (COL - 1) * G;
   return (
     <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 30%, #2a1d12 0%, #0f1115 70%)' }}>
+      {d.planos && <Golpes planos={d.planos} dur={dur} paso={c.beat * FPS} oscuro={0.5} />}
       <div style={{ position: 'absolute', top: 190, left: M, fontFamily: F, fontWeight: 900, fontSize: 64, color: '#fff', opacity: 0.85, whiteSpace: 'nowrap' }}>{d.titulo ?? 'DE LOS ' + d.total + ':'}</div>
       <div style={{ position: 'absolute', top: 300, left: (1080 - ancho) / 2, width: ancho, display: 'flex', flexWrap: 'wrap', gap: G }}>
         {color.map((col, i) => {
@@ -132,7 +133,7 @@ const Desglose: React.FC<{ c: CorteN; dur: number }> = ({ c }) => {
           </div>;
         })}
       </div>
-      <Pie c={c} />
+      <Pie c={c} planos={d.planos} />
     </AbsoluteFill>
   );
 };
