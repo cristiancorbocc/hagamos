@@ -1,4 +1,4 @@
-/* Pasaporche (prueba escondida, 27/12/2026). Una columna de celular también en la compu. */
+/* Pasaporche (rehecho el 28/12/2026: un pasaporte con hojas adentro). Una columna de celular también en la compu. */
 .pas {
   max-width: 26rem;
   margin: 0 auto;
@@ -8,10 +8,12 @@
 .main:has(.pas) {
   overflow-x: clip;
 }
+.pas {
+  scroll-margin-top: var(--s2);
+}
 .pas h1 {
   margin: var(--s2) 0;
   font-size: 2rem;
-  scroll-margin-top: var(--s4);
 }
 .pas h1:focus {
   outline: none;
@@ -31,7 +33,7 @@
   font-family: var(--font-display);
 }
 .pas .pas-sello {
-  width: 78%;
+  width: 64%;
   margin-inline: auto;
   padding: var(--s3);
   border-radius: var(--r-dialog);
@@ -130,33 +132,9 @@
   min-height: 3rem;
   justify-content: center;
 }
-.pas-lista {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pas-lista button {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--s3);
-  width: 100%;
-  min-height: 3rem;
-  padding: var(--s2) 0;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.pas-lista button:focus-visible,
 .pas-prueba summary:focus-visible {
   outline: none;
   box-shadow: var(--focus);
-}
-.pas-lista span:first-child {
-  font-weight: 700;
 }
 .pas-prueba {
   margin: var(--s5) 0;
@@ -293,4 +271,645 @@
   flex: none;
   width: 1.5rem;
   height: 1.5rem;
+}
+
+/* El escenario: el juego tiene su propio fondo, para que se note que uno entró a otra cosa. */
+body:has(.pas) {
+  background: #dceff6;
+}
+/* Botones con cuerpo, que se hunden al tocarlos. */
+.pas .btn--primary,
+.pas .btn--secondary {
+  border: 2px solid #121212;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #121212;
+  font-weight: 800;
+  transition: transform 90ms, box-shadow 90ms;
+}
+.pas .btn--primary:active,
+.pas .btn--secondary:active,
+.pas-firmar--va {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #121212;
+}
+.pas .btn--primary:focus-visible,
+.pas .btn--secondary:focus-visible {
+  box-shadow: var(--focus);
+}
+.pas-botones {
+  gap: var(--s3);
+}
+.pas-botones--dos {
+  grid-template-columns: 1fr 1fr;
+}
+.pas-atras {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pas-atras:focus-visible,
+.pas-solapas button:focus-visible,
+.pas-caminar:focus-visible,
+.pas-entrega:focus-visible,
+.pas-vistas button:focus-visible {
+  outline: none;
+  border-radius: 10px;
+  box-shadow: var(--focus);
+}
+/* Avance del alta */
+.pas-pasos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+.pas-pasos ol {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pas-pasos li,
+.pas-tramos span {
+  flex: 1;
+  height: 0.75rem;
+  border: 2px solid #121212;
+  border-radius: 999px;
+  background: #fff;
+}
+.pas-pasos li.pas-hecho {
+  background: var(--brand);
+}
+.pas-tramos {
+  display: flex;
+  gap: 4px;
+  margin: var(--s3) 0;
+}
+.pas-tramos span {
+  height: 0.875rem;
+}
+.pas-tramos .pas-lleno {
+  background: var(--sun);
+}
+.pas-tramos .pas-nuevo {
+  animation: pas-llena 500ms 350ms both;
+}
+@keyframes pas-llena {
+  from {
+    background: #fff;
+    transform: scaleY(2);
+  }
+}
+.pas-ficha,
+.pas-escena {
+  margin: 0 auto;
+}
+.pas .pas-datos {
+  margin: var(--s3) 0;
+  filter: drop-shadow(0 5px 0 rgb(18 18 18 / 22%));
+}
+/* Tapa e invitación */
+.pas-portada {
+  text-align: center;
+}
+.pas svg.pas-tapa {
+  width: 44%;
+  max-width: 12rem;
+  margin: 0 auto var(--s3);
+  transform: rotate(-4deg);
+}
+.pas-reglas {
+  display: grid;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: regla;
+}
+.pas-reglas li {
+  position: relative;
+  min-height: 2.5rem;
+  padding-left: 3.25rem;
+  counter-increment: regla;
+}
+.pas-reglas li::before {
+  content: counter(regla);
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid #121212;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--on-sun);
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+/* Elegir la foto */
+.pas-animales {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s3);
+  margin: var(--s3) 0;
+  padding: 0;
+  border: 0;
+}
+.pas-animales label {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #121212;
+  border-radius: 14px;
+  background: #fff;
+  color: #121212;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+.pas-animales input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pas .pas-animales svg {
+  margin: 0;
+}
+.pas-animales span {
+  display: block;
+  padding: 5px 0;
+}
+.pas-animales label:has(:checked) {
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand);
+}
+.pas-animales label:has(:focus-visible) {
+  box-shadow: var(--focus);
+}
+.pas-mal {
+  color: var(--error-text);
+  font-weight: 700;
+}
+/* La entrega: cae cerrado, se toca y se abre. */
+.pas-entrega {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  animation: pas-cae 700ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.pas .pas-entrega svg.pas-tapa {
+  width: 70%;
+  max-width: 17rem;
+}
+@keyframes pas-cae {
+  from {
+    transform: translateY(-60vh) rotate(-22deg);
+  }
+}
+.pas-estreno {
+  position: relative;
+  perspective: 900px;
+}
+.pas-estreno .pas-datos {
+  transform-origin: 50% 0;
+  animation: pas-abre 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes pas-abre {
+  from {
+    transform: rotateX(-88deg);
+    opacity: 0;
+  }
+}
+.pas-emitido {
+  position: absolute;
+  top: 33%;
+  right: 3%;
+  padding: 0 10px;
+  border: 4px solid #a31d05;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 80%);
+  color: #a31d05;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 900;
+  transform: rotate(-8deg);
+  animation: pas-sella 420ms 700ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@keyframes pas-sella {
+  from {
+    transform: scale(3) rotate(8deg);
+    opacity: 0;
+  }
+}
+.pas-golpe {
+  position: relative;
+}
+.pas-papelitos i {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--brand);
+  opacity: 0;
+  animation: pas-vuela 1100ms 250ms ease-out;
+}
+.pas-papelitos i:nth-child(3n) {
+  background: var(--sun);
+}
+.pas-papelitos i:nth-child(3n + 1) {
+  background: #1c3f82;
+}
+.pas-papelitos i:nth-child(1) {
+  --x: 130px;
+  --y: 0px;
+}
+.pas-papelitos i:nth-child(2) {
+  --x: 140px;
+  --y: 61px;
+}
+.pas-papelitos i:nth-child(3) {
+  --x: 112px;
+  --y: 125px;
+}
+.pas-papelitos i:nth-child(4) {
+  --x: 29px;
+  --y: 175px;
+}
+.pas-papelitos i:nth-child(5) {
+  --x: -34px;
+  --y: 117px;
+}
+.pas-papelitos i:nth-child(6) {
+  --x: -112px;
+  --y: 109px;
+}
+.pas-papelitos i:nth-child(7) {
+  --x: -117px;
+  --y: 69px;
+}
+.pas-papelitos i:nth-child(8) {
+  --x: -155px;
+  --y: 0px;
+}
+.pas-papelitos i:nth-child(9) {
+  --x: -162px;
+  --y: -52px;
+}
+.pas-papelitos i:nth-child(10) {
+  --x: -81px;
+  --y: -109px;
+}
+.pas-papelitos i:nth-child(11) {
+  --x: -34px;
+  --y: -156px;
+}
+.pas-papelitos i:nth-child(12) {
+  --x: 40px;
+  --y: -175px;
+}
+.pas-papelitos i:nth-child(13) {
+  --x: 81px;
+  --y: -94px;
+}
+.pas-papelitos i:nth-child(14) {
+  --x: 140px;
+  --y: -61px;
+}
+@keyframes pas-vuela {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(300deg);
+  }
+}
+/* El librito: la hoja que sigue asoma, para que se entienda que se pasa. */
+.pas-librito {
+  margin: 0 calc(-1 * var(--s4));
+}
+.pas-solapas {
+  display: flex;
+  gap: 4px;
+  padding: 4px var(--s4) 0;
+}
+.pas-solapas button {
+  flex: 1 1 auto;
+  min-height: 2.75rem;
+  padding: 0 var(--s2);
+  border: 2px solid #121212;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: #b9d3e4;
+  color: #121212;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pas-solapas [aria-pressed='true'] {
+  background: #1c3f82;
+  color: #fff;
+}
+.pas-hojas {
+  display: flex;
+  margin: 0;
+  padding: 0 var(--s4) var(--s3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: var(--s4);
+  scrollbar-width: none;
+  list-style: none;
+}
+.pas-hoja {
+  display: flex;
+  flex: 0 0 95%;
+  flex-direction: column;
+  padding: var(--s3);
+  border: 2px solid #121212;
+  border-left: 12px solid #1c3f82;
+  border-radius: 0 0 16px 4px;
+  background: #fbfcf8;
+  color: #121212;
+  scroll-snap-align: start;
+}
+.pas .pas-hoja svg {
+  margin: 0 0 var(--s3);
+}
+.pas-hoja .btn {
+  justify-content: center;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: auto;
+}
+.pas-blanco {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s2);
+  border: 3px dashed #9aa5b0;
+  border-radius: 12px;
+}
+.pas-blanco strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+.pas-centro,
+.pas-nivel,
+.pas-faltan {
+  text-align: center;
+}
+/* Firmar: el botón se llena mientras se mantiene apretado. */
+.pas .pas-firmar {
+  position: relative;
+  overflow: hidden;
+  min-height: 3.5rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.pas-firmar span {
+  position: relative;
+}
+.pas-firmar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--sun);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+.pas-firmar--va::before {
+  transform: none;
+  transition: transform 1200ms linear;
+}
+/* Práctica: la persona se acerca al lugar. */
+.pas-caminar {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pas-yo {
+  animation: pas-late 900ms ease-in-out infinite alternate;
+}
+.pas-caminar--cerca .pas-yo {
+  animation: pas-camina 700ms ease-in-out;
+}
+@keyframes pas-late {
+  from {
+    opacity: 0.55;
+  }
+}
+@keyframes pas-camina {
+  from {
+    transform: translate(290px, 200px);
+  }
+}
+.pas-encabezado {
+  display: grid;
+  grid-template-columns: 1fr 6.5rem;
+  gap: var(--s3);
+  align-items: center;
+}
+.pas .pas-encabezado .pas-sello {
+  width: 100%;
+  margin: 0;
+  padding: var(--s1);
+}
+.pas-punto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 4.5rem;
+}
+.pas-punto strong {
+  display: block;
+}
+.pas-vistas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: var(--s4) 0 var(--s3);
+  overflow: hidden;
+  border: 2px solid #121212;
+  border-radius: 14px;
+}
+.pas-vistas button {
+  min-height: 2.75rem;
+  border: 0;
+  background: #fff;
+  color: #121212;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pas-vistas [aria-pressed='true'] {
+  background: #1c3f82;
+  color: #fff;
+}
+.pas-toque:focus-visible {
+  outline: 6px solid #c42b0e;
+  outline-offset: 2px;
+}
+.pas-mapa {
+  z-index: 0;
+  height: 24rem;
+  border: 2px solid #121212;
+  border-radius: 14px;
+}
+.pas-mapa--uno {
+  height: 15rem;
+}
+.pas-pin {
+  display: grid;
+  place-items: center;
+}
+.pas .pas-pin svg {
+  width: 40px;
+  margin: 0;
+  filter: drop-shadow(0 2px 0 rgb(18 18 18 / 45%));
+}
+.pas-pin path {
+  fill: none;
+  stroke: #121212;
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+.pas-pin .pas-pin-borde {
+  fill: #ff8a66;
+  stroke-width: 12;
+}
+.pas-pin--plata .pas-pin-borde {
+  fill: #dfe5ea;
+}
+.pas-pin--oro .pas-pin-borde {
+  fill: #f2c65a;
+}
+.pas-faltan {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+.pas-donde {
+  color: var(--ink-muted);
+}
+/* El check-in siempre a mano, arriba de las pestañas del sitio. */
+.pas-fija {
+  position: sticky;
+  z-index: 2;
+  bottom: var(--s4);
+  margin: var(--s4) 0;
+}
+.pas-fija .btn {
+  width: 100%;
+  min-height: 3.25rem;
+  justify-content: center;
+}
+@media (max-width: 767px) {
+  .pas-fija {
+    bottom: calc(64px + env(safe-area-inset-bottom) + var(--s3));
+  }
+}
+@media (prefers-color-scheme: dark) {
+  body:has(.pas) {
+    background: #0e1f3b;
+  }
+  .pas .btn--secondary:not(.pas-google) {
+    border-color: #c8d6e8;
+    box-shadow: 0 4px 0 #5d7394;
+  }
+  .pas .btn--secondary:focus-visible {
+    box-shadow: var(--focus);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pas-entrega,
+  .pas-estreno .pas-datos,
+  .pas-emitido,
+  .pas-papelitos i,
+  .pas-tramos .pas-nuevo,
+  .pas-yo,
+  .pas-caminar--cerca .pas-yo,
+  .pas-trazo {
+    animation: none;
+  }
+}
+.pas-trazo {
+  stroke-dasharray: 1;
+  animation: pas-firma 1000ms ease-in-out both;
+}
+@keyframes pas-firma {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.pas--flujo .pas-beta,
+body:has(.pas--flujo) .site-footer {
+  display: none;
+}
+@media (max-width: 767px) {
+  body:has(.pas--flujo) .site-header {
+    display: none;
+  }
+  .pas--flujo .pas-fija {
+    bottom: var(--s3);
+  }
+}
+.pas-tramos .pas-nuevo:nth-child(2):not(:only-of-type) {
+  animation-delay: 350ms;
+}
+.pas-tramos .pas-nuevo:nth-child(3):not(:only-of-type) {
+  animation-delay: 440ms;
+}
+.pas-tramos .pas-nuevo:nth-child(4):not(:only-of-type) {
+  animation-delay: 530ms;
+}
+.pas-tramos .pas-nuevo:nth-child(5):not(:only-of-type) {
+  animation-delay: 620ms;
+}
+.pas-tramos .pas-nuevo:nth-child(6):not(:only-of-type) {
+  animation-delay: 710ms;
+}
+.pas-tramos .pas-nuevo:nth-child(7):not(:only-of-type) {
+  animation-delay: 800ms;
+}
+.pas-tramos .pas-nuevo:nth-child(8):not(:only-of-type) {
+  animation-delay: 890ms;
+}
+.pas-tramos .pas-nuevo:nth-child(9):not(:only-of-type) {
+  animation-delay: 980ms;
+}
+.pas-tramos .pas-nuevo:nth-child(10):not(:only-of-type) {
+  animation-delay: 1070ms;
+}
+.pas .btn:disabled {
+  background: #c9d2da;
+  color: #4a5560;
+  box-shadow: none;
+  opacity: 1;
 }

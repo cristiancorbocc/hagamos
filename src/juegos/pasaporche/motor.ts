@@ -1,6 +1,7 @@
 // Reglas del Pasaporche, sin pantallas ni navegador: las usa hoy la página y las puede usar mañana el servidor u otra
 // versión del juego. Definiciones del dueño (27/12/2026) en DECISIONS.md.
 import { LUGARES, type Lugar, type Punto } from './lugares';
+import type { AnimalId } from './reglasCuenta';
 
 export const RADIO_METROS = 50;
 /** Con peor precisión que esta, el celular no sabe bien dónde está: se pide probar de nuevo. */
@@ -14,8 +15,12 @@ export const CLASES = [
 
 export type Sello = { fecha: string; fotos: number };
 export type Intento = { lugar: string; metros: number; precision: number; hora: string; valio: boolean };
+/** A nombre de quién está el pasaporte: lo que la persona elige al crearlo. */
+export type Titular = { usuario: string; animal: AnimalId; desde: string };
 export type Estado = {
   v: 1;
+  /** Sin titular todavía no hay pasaporte. Con cuenta, el titular es el de la cuenta. */
+  titular?: Titular;
   sellos: Record<string, Sello>;
   /** Mediciones de la prueba en la calle: lugar más cercano, distancia y precisión. Nunca el punto exacto. */
   intentos: Intento[];

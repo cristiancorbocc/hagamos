@@ -55,14 +55,17 @@ function pie(c: CanvasRenderingContext2D, renglones: readonly string[]) {
 const exportar = (lienzo: HTMLCanvasElement, tipo: string) =>
   new Promise<Blob>((ok, mal) => lienzo.toBlob((b) => (b ? ok(b) : mal(new Error('Sin imagen'))), tipo, 0.9));
 
-/** La licencia, copiada del dibujo que está en pantalla. Los textos se escriben aparte: un SVG suelto no puede usar la letra del sitio. */
-export async function imagenLicencia(dibujo: SVGSVGElement, renglones: readonly string[]): Promise<Blob> {
+/** El pasaporte, la página de sellos o la licencia, copiados del dibujo que está en pantalla. Los textos se escriben aparte: un SVG suelto no puede usar la letra del sitio. */
+export async function imagenDibujo(dibujo: SVGSVGElement, renglones: readonly string[]): Promise<Blob> {
   const [lienzo, c, pinta] = await abrirLienzo();
   const { x, y, width, height } = dibujo.viewBox.baseVal;
   const copia = dibujo.cloneNode(true) as SVGSVGElement;
   copia.querySelectorAll('text').forEach((t) => t.remove());
+  // La textura de tinta vive en otro dibujo de la página: acá no existe.
+  copia.querySelectorAll('[filter]').forEach((g) => g.removeAttribute('filter'));
+  const aDibujo = dibujo.getScreenCTM()!.inverse();
   copia.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-  const escala = 980 / width;
+  const escala = Math.min(980 / width, 1080 / height);
   copia.setAttribute('width', String(width * escala));
   copia.setAttribute('height', String(height * escala));
   const img = new Image();
@@ -70,12 +73,11 @@ export async function imagenLicencia(dibujo: SVGSVGElement, renglones: readonly 
   await img.decode();
   paisaje(pinta);
   c.save();
-  c.translate(540, 760);
+  c.translate(540, 680);
   c.rotate((-4 * Math.PI) / 180);
   c.scale(escala, escala);
   c.translate(-x - width / 2, -y - height / 2);
   c.drawImage(img, x, y, width, height);
-  c.fillStyle = '#121212';
   for (const t of dibujo.querySelectorAll('text')) {
     const n = (a: string) => Number(t.getAttribute(a) ?? 0);
     const estilo = getComputedStyle(t);
@@ -83,6 +85,10 @@ export async function imagenLicencia(dibujo: SVGSVGElement, renglones: readonly 
     c.textAlign = t.getAttribute('text-anchor') === 'middle' ? 'center' : t.getAttribute('text-anchor') === 'end' ? 'right' : 'left';
     const texto = t.textContent ?? '';
     c.save();
+    // Cada texto lleva los giros y escalas de donde está dibujado (los sellos van torcidos).
+    const { a, b, c: k, d, e, f } = aDibujo.multiply(t.getScreenCTM()!);
+    c.transform(a, b, k, d, e, f);
+    c.fillStyle = estilo.fill;
     c.translate(n('x'), n('y'));
     if (n('textLength')) c.scale(n('textLength') / c.measureText(texto).width, 1);
     c.fillText(texto, 0, 0);

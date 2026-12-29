@@ -1,13 +1,14 @@
 // La cuenta del Pasaporche en el navegador: habla con infra/pasaporche/worker.ts. La sesión va en una cookie que este
 // código no puede leer, y la contraseña no se guarda acá. Si el servidor no está, el juego sigue andando sin cuenta.
-import { leerTexto } from './guardado';
+import { hoyBA } from '../desafio';
+import { esFecha, leerTexto } from './guardado';
 import type { Lectura, Sello } from './motor';
-import { CLAVE_MIN, FOTOS_POR_LUGAR, TERMINOS } from './reglasCuenta';
+import { esAnimal, type AnimalId, CLAVE_MIN, FOTOS_POR_LUGAR, TERMINOS } from './reglasCuenta';
 
 const API = '/api/pasaporche/';
 export const ENTRAR = `${API}entrar`;
 
-export type Cuenta = { usuario: string; sellos: Record<string, Sello> };
+export type Cuenta = { usuario: string; animal: AnimalId; /** Día en que se emitió el pasaporte. */ desde: string; sellos: Record<string, Sello> };
 /** «caida»: este celular ya tenía cuenta y el servidor no contesta. No se muestra un pasaporte vacío ni se sella por afuera. */
 export type Sesion = { tipo: 'apagada' } | { tipo: 'cargando' } | { tipo: 'caida' } | { tipo: 'afuera' } | { tipo: 'alta' } | { tipo: 'adentro'; cuenta: Cuenta };
 export const APAGADA: Sesion = { tipo: 'apagada' };
@@ -67,6 +68,7 @@ const SIN_RED = 'No pudimos guardar. Revisá tu conexión y probá de nuevo.';
 
 /** Los sellos del servidor pasan por el mismo control que los guardados en el navegador. */
 const limpios = (sellos: unknown) => leerTexto(JSON.stringify({ v: 1, sellos })).sellos;
+const datosDe = (c: { animal?: unknown; desde?: unknown }) => ({ animal: esAnimal(c.animal) ? c.animal : ('carpincho' as const), desde: esFecha(c.desde) ? c.desde : hoyBA() });
 
 async function pedir(ruta: string, datos: unknown = {}): Promise<Record<string, unknown>> {
   const foto = datos instanceof Blob;
@@ -90,19 +92,23 @@ export async function conectar(): Promise<void> {
   try {
     const r = await fetch(`${API}yo`);
     if (!r.ok) throw new Error(String(r.status));
-    const j = (await r.json()) as { cuenta?: { usuario?: unknown; sellos?: unknown } | null; alta?: unknown; hay?: { correo?: unknown; fotos?: unknown } };
+    const j = (await r.json()) as { cuenta?: { usuario?: unknown; animal?: unknown; desde?: unknown; sellos?: unknown } | null; alta?: unknown; hay?: { correo?: unknown; fotos?: unknown } };
     hay = { correo: j.hay?.correo === true, fotos: j.hay?.fotos === true };
-    if (j.cuenta && typeof j.cuenta.usuario === 'string') poner({ tipo: 'adentro', cuenta: { usuario: j.cuenta.usuario, sellos: limpios(j.cuenta.sellos) } });
+    if (j.cuenta && typeof j.cuenta.usuario === 'string') poner({ tipo: 'adentro', cuenta: { usuario: j.cuenta.usuario, ...datosDe(j.cuenta), sellos: limpios(j.cuenta.sellos) } });
     else poner({ tipo: j.alta === true ? 'alta' : 'afuera' });
   } catch {
     if (tenia && actual.tipo !== 'adentro') poner({ tipo: 'caida' });
   }
 }
 
-export async function crearCuenta(usuario: string): Promise<void> {
+export async function crearCuenta(usuario: string, animal: AnimalId): Promise<void> {
   const u = usuario.trim().toLowerCase();
-  await pedir('crear', { usuario: u, mayor: true, terminos: TERMINOS });
-  poner({ tipo: 'adentro', cuenta: { usuario: u, sellos: {} } });
+  await pedir('crear', { usuario: u, animal, mayor: true, terminos: TERMINOS });
+  poner({ tipo: 'adentro', cuenta: { usuario: u, animal, desde: hoyBA(), sellos: {} } });
+}
+export async function cambiarAnimal(animal: AnimalId): Promise<void> {
+  await pedir('animal', { animal });
+  if (actual.tipo === 'adentro') poner({ tipo: 'adentro', cuenta: { ...actual.cuenta, animal } });
 }
 
 async function actualizar(ruta: string, datos: unknown): Promise<void> {

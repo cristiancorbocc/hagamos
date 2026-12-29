@@ -6,7 +6,7 @@ import { Buffer } from 'node:buffer';
 import { createHmac, randomBytes, randomInt, scrypt, timingSafeEqual } from 'node:crypto';
 import { LUGARES } from '../../src/juegos/pasaporche/lugares';
 import { ESTADO_VACIO, sellar, ubicar, vista, type Estado } from '../../src/juegos/pasaporche/motor';
-import { CLAVE_MAX, CLAVE_MIN, FOTO_BYTES, FOTOS_POR_LUGAR, MAIL, RECUERDO_BYTES, TERMINOS, USUARIO } from '../../src/juegos/pasaporche/reglasCuenta';
+import { esAnimal, CLAVE_MAX, CLAVE_MIN, FOTO_BYTES, FOTOS_POR_LUGAR, MAIL, RECUERDO_BYTES, TERMINOS, USUARIO } from '../../src/juegos/pasaporche/reglasCuenta';
 import { limpiarJpeg } from './jpeg';
 import * as T from './topes';
 
@@ -109,12 +109,13 @@ const json = (cuerpo: unknown, estado = 200, galletas: string[] = []) => respond
 const error = (codigo: string, estado: number) => json({ error: codigo }, estado);
 const llevar = (a: string, galletas: string[] = []) => responder(null, 302, galletas, { Location: a });
 
-async function cuentaDe(r: Request, env: Env): Promise<{ id: string; usuario: string } | null> {
+type Quien = { id: string; usuario: string; animal: string; creada: string };
+async function cuentaDe(r: Request, env: Env): Promise<Quien | null> {
   const codigo = leerGalleta(r, COOKIE_SESION);
   if (!codigo) return null;
-  return env.CUENTAS.prepare('SELECT c.id, c.usuario FROM sesiones s JOIN cuentas c ON c.id = s.cuenta WHERE s.huella = ? AND s.vence > ?')
+  return env.CUENTAS.prepare('SELECT c.id, c.usuario, c.animal, c.creada FROM sesiones s JOIN cuentas c ON c.id = s.cuenta WHERE s.huella = ? AND s.vence > ?')
     .bind(await huella(codigo), segundos())
-    .first<{ id: string; usuario: string }>();
+    .first<Quien>();
 }
 
 type Alta = { huella: string; google: string | null; mail: string | null; clave: string | null };
@@ -297,7 +298,7 @@ async function yo(r: Request, env: Env): Promise<Response> {
   }
   const c = await cuentaDe(r, env);
   const hay = { correo: !!env.CORREO, fotos: !!env.FOTOS };
-  if (c) return json({ cuenta: { usuario: c.usuario, sellos: await sellosDe(env, c.id) }, alta: false, hay });
+  if (c) return json({ cuenta: { usuario: c.usuario, animal: c.animal, desde: c.creada.slice(0, 10), sellos: await sellosDe(env, c.id) }, alta: false, hay });
   return json({ cuenta: null, alta: !!(await altaDe(r, env)), hay });
 }
 
@@ -307,12 +308,14 @@ async function crear(r: Request, env: Env, d: Record<string, unknown>): Promise<
   const usuario = typeof d.usuario === 'string' ? d.usuario.trim().toLowerCase() : '';
   if (!USUARIO.test(usuario) || RESERVADOS.test(usuario)) return error('usuario', 400);
   if (d.mayor !== true || d.terminos !== TERMINOS) return error('acepto', 400);
+  const animal = esAnimal(d.animal) ? d.animal : 'carpincho';
+  const creada = enBA().slice(0, 19);
   const id = crypto.randomUUID();
   // El tope y los repetidos se resuelven dentro de la misma orden: dos altas a la vez no se pisan.
   const { meta } = await env.CUENTAS.prepare(
-    'INSERT OR IGNORE INTO cuentas (id, google, mail, clave, usuario, terminos, creada) SELECT ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM cuentas) < ?',
+    'INSERT OR IGNORE INTO cuentas (id, google, mail, clave, usuario, terminos, creada, animal) SELECT ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM cuentas) < ?',
   )
-    .bind(id, alta.google, alta.mail, alta.clave, usuario, TERMINOS, enBA().slice(0, 19), T.TOPE_CUENTAS)
+    .bind(id, alta.google, alta.mail, alta.clave, usuario, TERMINOS, creada, animal, T.TOPE_CUENTAS)
     .run();
   if (!meta.changes) {
     const otro = await env.CUENTAS.prepare('SELECT 1 AS si FROM cuentas WHERE usuario = ?').bind(usuario).first();
@@ -321,13 +324,20 @@ async function crear(r: Request, env: Env, d: Record<string, unknown>): Promise<
     return repetida ? error('entrada', 401) : error('completo', 409);
   }
   await env.CUENTAS.prepare('DELETE FROM altas WHERE huella = ?').bind(alta.huella).run();
-  return json({ cuenta: { usuario, sellos: {} } }, 200, [await abrirSesion(env, id), galleta(COOKIE_ALTA, '', 0)]);
+  return json({ cuenta: { usuario, animal, desde: creada.slice(0, 10), sellos: {} } }, 200, [await abrirSesion(env, id), galleta(COOKIE_ALTA, '', 0)]);
 }
 
 const numero = (x: unknown, min: number, max: number): x is number => typeof x === 'number' && Number.isFinite(x) && x >= min && x <= max;
 
 /** Si la persona borró la cuenta mientras se guardaba algo suyo, eso también se borra. */
 const sigueLaCuenta = (env: Env, cuenta: string) => env.CUENTAS.prepare('SELECT 1 AS si FROM cuentas WHERE id = ?').bind(cuenta).first();
+
+/** La foto del pasaporte se cambia cuando la persona quiera (dueño, 27/12/2026). */
+async function cambiarAnimal(env: Env, cuenta: string, d: Record<string, unknown>): Promise<Response> {
+  if (!esAnimal(d.animal)) return error('datos', 400);
+  await env.CUENTAS.prepare('UPDATE cuentas SET animal = ? WHERE id = ?').bind(d.animal, cuenta).run();
+  return json({ animal: d.animal });
+}
 
 async function ponerSello(env: Env, cuenta: string, d: Record<string, unknown>): Promise<Response> {
   if (!numero(d.lat, -90, 90) || !numero(d.lng, -180, 180) || !numero(d.precision, 0, 1e7) || typeof d.lugar !== 'string') return error('datos', 400);
@@ -517,6 +527,7 @@ async function atender(r: Request, env: Env): Promise<Response> {
   if (ruta === 'foto') return LUGARES.some((l) => l.id === datos.lugar) ? contarFoto(env, c.id, String(datos.lugar)) : error('datos', 400);
   if (ruta === 'quitar-foto' && env.FOTOS) return quitarFoto(env, env.FOTOS, c.id, datos);
   if (ruta === 'recuerdo' && env.FOTOS) return elegirRecuerdo(env, c.id, datos);
+  if (ruta === 'animal') return cambiarAnimal(env, c.id, datos);
   if (ruta === 'borrar') return borrar(env, c.id);
   return error('ruta', 404);
 }

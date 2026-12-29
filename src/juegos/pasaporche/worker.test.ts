@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import type { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -12,7 +12,8 @@ import { FOTO_BYTES, FOTOS_POR_LUGAR, RECUERDO_BYTES, TERMINOS } from './reglasC
 const { DatabaseSync: Sqlite } = createRequire(import.meta.url)('node:sqlite') as { DatabaseSync: typeof DatabaseSync };
 const abrir = (nombre: string) => {
   const db = new Sqlite(':memory:');
-  db.exec(readFileSync(`infra/pasaporche/migraciones/${nombre}/0001_inicio.sql`, 'utf8'));
+  const carpeta = `infra/pasaporche/migraciones/${nombre}`;
+  for (const f of readdirSync(carpeta).sort()) db.exec(readFileSync(`${carpeta}/${f}`, 'utf8'));
   const prepare = (sql: string) => {
     let v: (string | number | null)[] = [];
     const q = {
@@ -169,6 +170,17 @@ describe('sellos', () => {
     const p = await nueva('111', 'cris');
     for (let i = 0; i < TOPE_INTENTOS; i++) await p.ir('sello', { ...EVITA, lat: -34.5 });
     expect((await p.ir('sello', EVITA)).status).toBe(429);
+  });
+  it('el animal de la foto: se elige al crear, se cambia después y nada fuera de la lista entra', async () => {
+    const p = persona();
+    await conGoogle(p, 'g-animal');
+    expect(await (await p.ir('crear', { usuario: 'ana', animal: 'cotorra', mayor: true, terminos: TERMINOS })).json()).toMatchObject({ cuenta: { animal: 'cotorra', desde: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) } });
+    expect((await p.ir('animal', { animal: '<b>' })).status).toBe(400);
+    expect((await p.ir('animal', { animal: 'tortuga' })).status).toBe(200);
+    expect(await (await p.ir('yo')).json()).toMatchObject({ cuenta: { animal: 'tortuga' } });
+    const q = await nueva('g-otra', 'beto');
+    expect(await (await q.ir('yo')).json()).toMatchObject({ cuenta: { animal: 'carpincho' } });
+    expect((await persona().ir('animal', { animal: 'perro' })).status).toBe(401);
   });
   it('cada persona ve y cambia solo lo suyo', async () => {
     const a = await nueva('111', 'cris');
