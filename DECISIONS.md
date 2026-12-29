@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## La foto de la guía de bowling (29/12/2026)
+
+- **Qué pasó:** la guía nueva de bowling entró a main con la foto de la ficha de Jobs Núñez y sin pasar por el banco de fotos. Los tests la frenaron y, con
+  ella, toda la subida del sitio desde las 12:37.
+- **Arreglo (dueño: «Sí […] tienen que ser las mejores»):** foto propia, `BowlingAlleys.jpg` de Commons (CC BY-SA 4.0), con las pistas y los pinos a la vista. Banco
+  `blog-bowling-en-buenos-aires` en `scripts/photo-pool.json`. La nube no llega a Commons: se bajó con una corrida temporal de Actions, ya borrada.
+- **De paso:** serigrafía, serigrafista, figurines y bioparque (en inglés, como nombre del lugar) están bien escritas y van al diccionario.
+- **Para la rutina de contenido:** antes de sumar una guía, correr `npm run check`; su foto entra por `photo-pool.json`, nunca copiada de una ficha.
+
 ## Reyes: la página del 6 de enero también nombra las vísperas (29/12/2026)
 
 - **Pedido:** de las prioridades de la semana, el dueño dijo «Armalos» a los elegidos del finde y los planes de Reyes.

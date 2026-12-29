@@ -2556,11 +2556,11 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "page": "https://commons.wikimedia.org/wiki/File:Ticket_to_Ride_at_JunaCon_V.jpg"
  },
  "blog-bowling-en-buenos-aires-01": {
-  "file": "20251013 Cosmic bowling.jpg",
-  "author": "RCraig09",
+  "file": "BowlingAlleys.jpg",
+  "author": "ImplyGroup",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:20251013_Cosmic_bowling.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:BowlingAlleys.jpg"
  },
  "blog-planes-distintos-en-buenos-aires-01": {
   "file": "Severnaya Stena Bouldering Gym SpB.jpg",
