@@ -1,0 +1,80 @@
+{
+ "fotos": {
+  "ob1": {
+   "medida": [
+    1752,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-22690612",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "ob2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-33476541",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "ob3": {
+   "medida": [
+    1491,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-22690642",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "ju1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Gobierno de la Ciudad de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Calle Florida, Buenos Aires.jpg"
+  },
+  "ju2": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Leandro Kibisz",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - San Nicolás - Galerías Pacífico - árbol navideño -.JPG"
+  },
+  "ro1": {
+   "medida": [
+    2160,
+    3840
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexelsv-15125897-3.6",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "ro2": {
+   "medida": [
+    2400,
+    1568
+   ],
+   "autor": "Ezarate",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "CasaPROA-LaBoca.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Reformat",
+  "credito": "Música: «Reformat», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
