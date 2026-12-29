@@ -41,7 +41,9 @@
 - **Los reportes los pide el turno de redes de las 08:00**, no el programado de GitHub, que queda de respaldo.
 
 
-## Pasaporte por barrios: definiciones del juego (27/12/2026; en diseño, nada aprobado para construir)
+## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
+
+- **Para retomar el proyecto, empezar por `docs/PASAPORCHE.md`** (dueño, 28/12). Acá quedan las decisiones con sus palabras.
 
 - **Nombre:** elegido por el dueño; se anota acá cuando se haga público.
 - **Objetivo** (dueño): interacción y que la gente vuelva. Para quienes viven en Buenos Aires y alrededores o vienen seguido; no para turistas.

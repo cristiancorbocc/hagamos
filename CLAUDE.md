@@ -190,6 +190,7 @@ Cada parte del trabajo va al modelo más barato que la hace bien, sin preguntar.
 | Propuestas que llegan por mail (difusión) | `docs/PROPUESTAS_DIFUSION.md` (manual de trabajo) |
 | Albus, la mascota (no habla; uso en sitio y videos) | `docs/ALBUS_PERSONAJE.md` |
 | Juegos (`/juegos`) | skill `hagamos-juegos`, `context/juegos-reglas.md` |
+| **Pasaporche** (juego de check-ins por barrio): leer primero, antes de tocar o preguntar nada | `docs/PASAPORCHE.md` |
 | Motor de crecimiento | skill `daily-product-growth-engine` (`/mejora-diaria`), `context/product-roadmap-log.md` |
 | Decisiones con fecha | `DECISIONS.md` (lo último arriba de cada tema) |
 | Arquitectura y costos | `DIAGNOSTICO_ARQUITECTURA.md` |
