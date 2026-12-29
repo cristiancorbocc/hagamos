@@ -9,6 +9,7 @@
 import React from 'react';
 import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from 'remotion';
+import { Efectos, ev } from './Efectos';
 import { NAR, TIN, SOL, F, clamp } from './Comercial2';
 import { Linea, Subs, Web } from './Ritmo';
 import { type Plano } from './Cielo';
@@ -226,7 +227,7 @@ export const DueloAB: React.FC<{ c: CorteD }> = ({ c }) => {
   ];
   const hablando = (x: number) => c.palabras.some((p) => x >= p.t - 0.12 && x <= p.t + p.d + 0.12);
   const ft = fr(c.gancho.tTibios);
-  const golpes = [0, fr(c.gancho.enB), ft, ...c.duelo.filas.flatMap((r) => [fr(r.enA), fr(r.enB)]), fr(c.porteno.enA), fr(c.porteno.enB), ...c.lados.flatMap((l) => l.chips.map((ch) => fr(ch.en)))];
+  const acentos = [fr(c.gancho.enB), ...c.duelo.filas.flatMap((r) => [fr(r.enA), fr(r.enB)]), fr(c.porteno.enA), fr(c.porteno.enB), ...c.lados.flatMap((l) => l.chips.map((ch) => fr(ch.en)))];
   return (
     <AbsoluteFill style={{ background: '#000' }}>
       {escenas.map(([a, b, el], i) => <Sequence key={i} from={fr(a)} durationInFrames={Math.max(1, fr(b) - fr(a)) + (i < escenas.length - 1 ? 10 : 0)}>{el}</Sequence>)}
@@ -238,9 +239,11 @@ export const DueloAB: React.FC<{ c: CorteD }> = ({ c }) => {
         const fin = tt > c.fin2 - 1 ? Math.max(0, c.fin2 - tt) : 1;
         return base * fin;
       }} />
-      {golpes.map((x, i) => <Sequence key={'g' + i} from={x}><Audio src={staticFile('golpe.wav')} volume={x === ft ? 1 : 0.4} /></Sequence>)}
-      {[A.t, Bl.t, c.duelo.t, c.porteno.t, c.fin.t].map((t, i) => <Sequence key={'w' + i} from={fr(t)}><Audio src={staticFile('whoosh.wav')} volume={0.45} /></Sequence>)}
-      <Sequence from={fr(c.web.marca)}><Audio src={staticFile('golpe.wav')} volume={0.6} /></Sequence>
+      <Efectos lista={[
+        ...ev('apertura', [0]), ...ev('clave', [ft]), ...ev('acento', acentos),
+        ...ev('pase', [A.t, Bl.t, c.duelo.t, c.porteno.t, c.fin.t].map(fr)),
+        ...ev('cierre', [fr(c.web.marca)]),
+      ]} />
     </AbsoluteFill>
   );
 };

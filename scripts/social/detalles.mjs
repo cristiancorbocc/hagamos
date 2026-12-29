@@ -6,6 +6,8 @@
 //   4. Relato, no palabras sueltas (dueño, 22/12/2026: «palabras sueltas en la locución sin una narrativa marcada»): cada
 //      frase tiene su verbo. «Calles adoquinadas.» no; «está entre calles adoquinadas» sí. Rige desde el 24/12.
 // La pronunciación («guardálo») la resuelve remotion/moldes/herramientas/voz.py.
+import { problemasDeCriterio } from './fotos-criterio.mjs';
+
 export const DETALLES_DESDE = '2026-12-23';
 export const RELATO_DESDE = '2026-12-24';
 /** Desde qué día rige la variedad de fotos (dueño, 28/12/2026). */
@@ -125,7 +127,7 @@ export function problemasDeDetalles(stem, pieza, conCorte) {
   // La pantalla también: «GUARDALO Y MANDÁSELO» solo deja la misma pregunta sin responder aunque la voz lo diga.
   const cartel = (pieza.corte?.fin?.lineas ?? []).join(' ');
   const pantalla = ENVIAR.test(cartel) ? [`pantalla: «${cartel}» no dice a quién mandárselo (corte.fin.lineas)`] : [];
-  const fotos = /^\d{4}/.test(stem) && stem.slice(0, 10) >= FOTOS_DESDE ? problemasDeFotos(pieza).map((x) => `fotos: ${x}`) : [];
+  const fotos = /^\d{4}/.test(stem) && stem.slice(0, 10) >= FOTOS_DESDE ? [...problemasDeFotos(pieza), ...problemasDeCriterio(stem, pieza)].map((x) => `fotos: ${x}`) : [];
   // Una sola frase sin verbo por versión se permite (un golpe: «Sin tibios.»); con dos ya es una lista y no un relato.
   const relato = !/^\d{4}/.test(stem) || stem.slice(0, 10) >= RELATO_DESDE ? versiones.flatMap(([n, p]) => {
     const s = frasesSueltas((p.segmentos ?? []).filter((/** @type {any} */ x) => !/^(?:cierre|c\d)$/.test(x.k)).map((/** @type {any} */ x) => x.texto ?? ''));

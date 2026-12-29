@@ -19,7 +19,8 @@ pieza que se arme, cada molde tiene que pasar esta lista antes de ir a la cola:
 2. **Todo al golpe:** pulso medido de la música; cada corte, palabra en pantalla y entrada cae en un golpe (helpers
    `T`, `ent`, `slam`, `temblor`, `rgb` de `Marca.tsx`). Nada flota fuera del tiempo.
 3. **Drop:** hacia el 35–45 % la música se corta medio golpe y vuelve con el momento fuerte (el plan, el dato, la foto
-   principal) con sacudón y destello.
+   principal) con un recurso visual que **rota entre cinco** (destello con sacudón, barrida naranja, zoom, foco, marco amarillo; `Drops.tsx`),
+   uno distinto por pieza (dueño, 29/12/2026: «una rotación de recursos para llamar la atención»).
 4. **Tipografía cinética:** titulares gráficos de 1 a 3 palabras que golpean (escala desde grande, separación RGB,
    temblor corto), nunca un texto que solo aparece con fundido.
 5. **Látigos entre escenas:** las dos tomas en pantalla a la vez (sale una mientras entra la otra), nunca un fundido a
@@ -299,6 +300,11 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
 - **Al conectar un molde nuevo al robot,** sumarlo a `MOLDES_ROBOT` en `plan-dia.mjs`. Desde el 28/12/2026 están los 12 conectados.
 - **Los lunes:** ajustar los moldes que flojean (gancho, ritmo, duración, cierre) y proponer o armar moldes nuevos a
   partir de lo que funcionó. Cada cambio y cada molde nuevo, con su porqué y sus números, en `LEARNINGS.md`.
+- **Bombo con medida y sonidos que rotan (dueño, 29/12/2026: «hay que controlar el abuso [de] ese sonido como un bombo, ¡pam!»):** se midieron
+  29 videos y había 12,7 bombos por video, uno cada 3 s. Ahora los moldes solo cuentan qué pasa y cuándo (`<Efectos lista={…}>`), y
+  `remotion/moldes/src/directorEfectos.ts` decide qué suena: **tres bombos como mucho**, separados 4 s; lo que aparece en pantalla usa tres timbres suaves de
+  una paleta de ocho (madera, campanita, papel, burbuja, obturador, cuerda, chasquido, escobilla), tres veces cada uno, y el resto entra callado.
+  Dos piezas seguidas no comparten timbres ni golpe visual. Los sonidos son propios (`herramientas/timbres.mjs`). Prueba: `src/social/efectos-moldes.test.ts`.
 - **Sonido en sync y letra pareja (dueño 20/12):** cada efecto suena en el cuadro en que aparece lo que acompaña (el tic
   con cada fila del ticket) y las filas de una misma lista van con el mismo tamaño de letra.
 - **Lo que dice la voz, lo muestra la pantalla (dueño 20/12: «nombrás sábado, domingo y feriados pero en la imagen
@@ -352,7 +358,7 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
    lado). Nombre popular sí, pero el lugar se nombra con su nombre oficial.
 5. Fotos **reales** del lugar en la toma que lo nombra (banco de Commons, Pexels o las ya verificadas del sitio en
    `src/places/photos.ts` y `gallery.ts`). Las tomas de ambiente pueden ser ilustrativas (21/12: ya no se cambia el tema
-   por eso). Movidas o pixeladas, nunca.
+   por eso). Movidas o pixeladas, nunca. **Miradas una por una (29/12):** abiertas y en uso, nunca en obra ni con la persiana baja (`fotos-criterio.mjs`; criterio en `BRIEF_AGENTE.md`, 4c).
 6. Créditos limpios: nombre del autor, sin fechas, sin «I'm the author of this work» ni «(photo)…».
 
 **Tono**

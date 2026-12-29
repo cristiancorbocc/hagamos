@@ -1,16 +1,28 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-## Redes: las fotos del miércoles 30/12 se cambian antes de salir (29/12/2026, dueño: «doble chequea las fotos… tienen que ser las mejores»)
+## Redes: fotos miradas, bombo con medida y recursos que rotan (29/12/2026, dueño: «tienen que ser las mejores», «controlar el abuso»)
 
-- **Qué vio el dueño:** el video del 28/12 a las 12:30 (tres planes gratis) mostró la sala Casacuberta del Teatro San Martín en obra:
-  butacas envueltas y obreros con casco. La foto es de Commons, del ministerio de obras de la Ciudad, y ni el nombre ni la ficha lo decían.
-  El robot controla licencia, autor y tamaño; nadie miró la imagen.
-- **Teatro Liceo (30/12, 22:00):** salen la foto con la cartelera en blanco y las persianas bajas y la de la cartelera tapada; entran dos con
-  el teatro abierto y en cartel (Everton Zanella Alvarenga, CC BY-SA 2.0; Musicajamasoida, CC BY-SA 3.0). Las fechas ya no van sobre fondo liso.
-- **Parque Carlos Thays (30/12, 18:30):** la foto principal medía 490×367 y se estiraba casi cuatro veces. Ahora abre con los autitos del
-  Italpark, y cuando la voz habla de esculturas se ve una escultura (antes, una palmera). La voz ya no nombra a Minujín, Botero y
-  Basterretxea, porque no hay fotos libres de esas obras; los nombres siguen en el texto.
-- **Teatro Regio o Avenida (30/12, 15:30):** abre con las dos cúpulas; sale la entrada del Avenida con la persiana baja.
+- **Pedido:** mejores fotos y con contexto (había salido un teatro en obra), menos «¡pam!» cuando aparece algo en pantalla, y rotar los recursos
+  que llaman la atención.
+- **Lo que se midió:** 187 de las 206 fotos de Commons usadas desde el 25/12 no las había mirado nadie. En 29 videos del 27 al 31/12 había 12,7 bombos
+  por video, uno cada 3 s, y 21 arrancaban con uno; casi todo lo demás era el mismo barrido.
+- **Fotos:** `scripts/social/fotos-criterio.mjs` frena lo que está en obra, cerrado o descartado (desde el 30/12) y, desde las piezas del 2/1, las de Commons
+  que nadie miró y las estiradas a más del doble. Se miraron unas 440 del banco: 98 con ✓ y 85 descartadas (43 en obra o cerradas, 28 de un parque de San Pablo que se
+  llama Buenos Aires, 14 retratos u otras). Las de las reservas y piezas guardadas quedaron miradas en `content/social/banco/miradas.json`.
+- **Sonido:** un solo lugar decide qué suena (`remotion/moldes/src/directorEfectos.ts`). Tres bombos como mucho por video y nunca dos a menos de 4 s.
+  Lo demás usa nueve sonidos nuevos, propios y más suaves, que cambian de pieza en pieza; muchos carteles entran callados.
+- **Imagen:** el golpe visual del medio del video era siempre el mismo destello blanco; ahora rota entre cinco. Cambia lo decidido el 13/12 (drop
+  «con sacudón y destello»).
+- **No cambia:** los videos ya armados quedan como están; rige para lo que se arme desde que esto se suma. La música y la voz, igual.
+
+## La foto de la guía de bowling (29/12/2026)
+
+- **Qué pasó:** la guía nueva de bowling entró a main con la foto de la ficha de Jobs Núñez y sin pasar por el banco de fotos. Los tests la frenaron y, con
+  ella, toda la subida del sitio desde las 12:37.
+- **Arreglo (dueño: «Sí […] tienen que ser las mejores»):** foto propia, `BowlingAlleys.jpg` de Commons (CC BY-SA 4.0), con las pistas y los pinos a la vista. Banco
+  `blog-bowling-en-buenos-aires` en `scripts/photo-pool.json`. La nube no llega a Commons: se bajó con una corrida temporal de Actions, ya borrada.
+- **De paso:** serigrafía, serigrafista, figurines y bioparque (en inglés, como nombre del lugar) están bien escritas y van al diccionario.
+- **Para la rutina de contenido:** antes de sumar una guía, correr `npm run check`; su foto entra por `photo-pool.json`, nunca copiada de una ficha.
 
 ## Reyes: la página del 6 de enero también nombra las vísperas (29/12/2026)
 

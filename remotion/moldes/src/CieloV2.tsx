@@ -7,6 +7,7 @@
 import React from 'react';
 import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, Easing, random } from 'remotion';
+import { Efectos, ev } from './Efectos';
 import { NAR, TIN, SOL, F, clamp } from './Comercial2';
 import { espaciar } from './ritmoFotos';
 import { Linea, Subs, Web } from './Ritmo';
@@ -231,16 +232,12 @@ export const CieloV2: React.FC<{ c: CorteS2 }> = ({ c }) => {
         const fin = tt > c.fin2 - 1 ? Math.max(0, c.fin2 - tt) : 1;
         return base * fin;
       }} />
-      <Sequence from={0}><Audio src={staticFile('golpe.wav')} volume={0.8} /></Sequence>
-      <Sequence from={fr(c.tLlueve)}><Audio src={staticFile('golpe.wav')} volume={0.5} /></Sequence>
-      <Sequence from={fm - 3}><Audio src={staticFile('barrido.wav')} volume={0.6} /></Sequence>
-      <Sequence from={fm}><Audio src={staticFile('golpe.wav')} volume={0.9} /></Sequence>
-      <Sequence from={fm + Math.round(BF * 2)}><Audio src={staticFile('whoosh.wav')} volume={0.5} /></Sequence>
-      {bordes.slice(1, pl.length + 2).map((t, i) => <Sequence key={'w' + i} from={fr(t)}><Audio src={staticFile('whoosh.wav')} volume={0.5} /></Sequence>)}
-      {pl.map((p, i) => <Sequence key={'g' + i} from={fr(p.tVerbo)}><Audio src={staticFile('golpe.wav')} volume={0.8} /></Sequence>)}
-      {pl.map((p, i) => <Sequence key={'s' + i} from={fr(p.tVerbo) + Math.round(BF * 2)}><Audio src={staticFile('subida.wav')} volume={0.35} /></Sequence>)}
-      <Sequence from={fr(c.fin.t) + 32}><Audio src={staticFile('whoosh.wav')} volume={0.35} /></Sequence>
-      <Sequence from={fr(c.web.marca)}><Audio src={staticFile('golpe.wav')} volume={0.6} /></Sequence>
+      <Efectos lista={[
+        ...ev('apertura', [0]), ...ev('clave', [fm]),
+        ...ev('acento', [fr(c.tLlueve), ...pl.map((p) => fr(p.tVerbo))]),
+        ...ev('pase', [fm + Math.round(BF * 2), ...bordes.slice(1, pl.length + 2).map(fr), fr(c.fin.t) + 32]),
+        ...ev('cierre', [fr(c.web.marca)]),
+      ]} />
     </AbsoluteFill>
   );
 };

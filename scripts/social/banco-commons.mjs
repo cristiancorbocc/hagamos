@@ -14,6 +14,7 @@
 //   node scripts/social/banco-commons.mjs buscar "<texto>" [--lugar <id>] [--vertical] [--n 15]   (sin internet)
 //   node scripts/social/banco-commons.mjs resumen | limpiar   (limpiar: vuelve a pasar los filtros sobre lo guardado)
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { EN_OBRA } from './fotos-criterio.mjs';
 
 export const BANCO_COMMONS = 'content/social/banco/commons.json';
 const API = 'https://commons.wikimedia.org/w/api.php';
@@ -35,7 +36,7 @@ const POLITICA =
 /** Lo que un agente o el dueño ya miró se respeta; lo demás pasa por los filtros de texto. */
 export function sirve(f) {
   const txt = `${f.file} ${(f.cats ?? []).join(' ')}`;
-  return !NO_SIRVE.test(txt) && !OTRO_LUGAR.test(txt) && !SIN_FOCO.test(txt) && !POLITICA.test(f.file);
+  return !NO_SIRVE.test(txt) && !OTRO_LUGAR.test(txt) && !SIN_FOCO.test(txt) && !EN_OBRA.test(txt) && !POLITICA.test(f.file);
 }
 
 /** Avenidas, autopistas y calles: cruzan varios barrios. Commons las cuelga de todos y la foto puede ser de cualquier tramo. */
@@ -79,7 +80,7 @@ export function entradaDe(p, extra = {}) {
   if (!LICENCIA_OK.test(lic) || /\bNC\b|\bND\b|non-?commercial/i.test(lic)) return null;
   if (!/^(CC0|Public domain|PD)/i.test(lic) && (!autor || /unknown|desconocido/i.test(autor))) return null;
   if (corto < 1080 || largo < 1600) return null;
-  if (NO_SIRVE.test(file) || NO_SIRVE.test(cats) || OTRO_LUGAR.test(`${file} ${cats}`) || SIN_FOCO.test(`${file} ${cats}`) || POLITICA.test(file)) return null;
+  if (NO_SIRVE.test(file) || NO_SIRVE.test(cats) || OTRO_LUGAR.test(`${file} ${cats}`) || SIN_FOCO.test(`${file} ${cats}`) || EN_OBRA.test(`${file} ${cats}`) || POLITICA.test(file)) return null;
   if (PERSONAS.test(cats) || PERSONAS.test(sinHtml(md.Restrictions?.value))) return null;
   return {
     file,

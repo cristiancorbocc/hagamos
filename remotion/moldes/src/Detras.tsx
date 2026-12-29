@@ -6,6 +6,7 @@
  */
 import React from 'react';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from 'remotion';
+import { Efectos, ev } from './Efectos';
 import { NAR, TIN, SOL, F, clamp } from './Comercial2';
 import { Linea, Etiqueta, Cortina, Subs, Web } from './Ritmo';
 import { Foto, type Plano } from './Cielo';
@@ -148,12 +149,14 @@ export const Detras: React.FC<{ c: CorteD }> = ({ c }) => {
       {b.slice(1, n + 3).map((t, i) => <Sequence key={'k' + i} from={fr(t) - 5} durationInFrames={10}><Cortina color={i % 2 ? TIN : NAR} /></Sequence>)}
       <Subs c={c as any} naranja={[0, 0]} />
       {c.segs.map((s, i) => <Sequence key={'v' + i} from={fr(s.at)}><Audio src={staticFile(s.src)} /></Sequence>)}
-      <Sequence from={0}><Audio src={staticFile('golpe.wav')} volume={0.6} /></Sequence>
-      <Sequence from={fr(c.gancho.tSello)}><Audio src={staticFile('sello.wav')} volume={0.6} /></Sequence>
-      {b.slice(1, n + 3).map((t, i) => <Sequence key={'w' + i} from={Math.max(0, fr(t) - 6)}><Audio src={staticFile('whoosh.wav')} volume={0.32} /></Sequence>)}
-      {c.tiempos.filter((t) => t.dato).map((t, i) => <Sequence key={'d' + i} from={fr(t.dato!.en)}><Audio src={staticFile('golpe.wav')} volume={0.5} /></Sequence>)}
-      {c.tiempos.filter((t) => t.tipo === 'cuenta').map((t, i) => <Sequence key={'s' + i} from={Math.max(0, fr(t.enCuenta!) - 4)}><Audio src={staticFile('subida.wav')} volume={0.25} /></Sequence>)}
-      <Sequence from={fr(c.web.marca)}><Audio src={staticFile('golpe.wav')} volume={0.55} /></Sequence>
+      <Efectos lista={[
+        ...ev('apertura', [0]),
+        ...ev('fijo', [fr(c.gancho.tSello)], 'sello', 0.6),
+        ...ev('pase', b.slice(1, n + 3).map((t) => Math.max(0, fr(t) - 6))),
+        ...ev('acento', c.tiempos.filter((t) => t.dato).map((t) => fr(t.dato!.en))),
+        ...ev('fijo', c.tiempos.filter((t) => t.tipo === 'cuenta').map((t) => Math.max(0, fr(t.enCuenta!) - 4)), 'subida', 0.25),
+        ...ev('cierre', [fr(c.web.marca)]),
+      ]} />
     </AbsoluteFill>
   );
 };
