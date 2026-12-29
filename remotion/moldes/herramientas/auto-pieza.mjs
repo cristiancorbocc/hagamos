@@ -217,6 +217,8 @@ export const dominioBase = (u) => {
   const n = /^(com|org|gob|gov|net|edu|tur|mus|int)$/.test(h.at(-2) ?? '') && (h.at(-1) ?? '').length === 2 ? 3 : 2;
   return h.slice(-n).join('.');
 };
+/** ¿La página nombra la foto, tal cual o codificada? Una página puede traer un «%» suelto: decodificarla entera frenaba la pieza (28/12/2026). */
+export const paginaNombra = (html, nombre) => html.includes(nombre) || html.includes(encodeURIComponent(nombre)) || html.includes(encodeURI(nombre));
 /**
  * Foto de prensa del organizador (dueño 21/12/2026: «Sí, sumalas»). Solo en la pieza que promociona ese plan:
  * la página donde el organizador la publica tiene que ser del mismo sitio que una de las "fuentes" de la pieza,
@@ -232,7 +234,7 @@ export async function fotoPrensa(p, fuentes, destino) {
     return res.text();
   });
   const nombre = decodeURIComponent(new URL(p.url).pathname.split('/').pop() ?? '');
-  if (!nombre || !(html.includes(p.url) || decodeURIComponent(html).includes(nombre))) throw new Error(`prensa de ${p.de}: la foto no aparece en ${p.pagina}`);
+  if (!nombre || !(html.includes(p.url) || paginaNombra(html, nombre))) throw new Error(`prensa de ${p.de}: la foto no aparece en ${p.pagina}`);
   const host = new URL(p.url).hostname.toLowerCase();
   const { buf } = await conReintentos(`prensa ${p.de}`, () => safeDownload(p.url, { headers: UA, hosts: [host] }));
   writeFileSync(destino, buf);
