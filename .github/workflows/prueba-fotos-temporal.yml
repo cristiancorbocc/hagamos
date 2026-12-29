@@ -1,0 +1,23 @@
+# TEMPORAL (29/12/2026): baja fotos para dibujar opciones de portada. No sube nada a main.
+name: Prueba fotos temporal
+on:
+  push:
+    branches: [pruebas/redes-29-12]
+    paths: ['.github/prueba/fotos.mjs']
+permissions:
+  contents: read
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - run: node .github/prueba/fotos.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: fotos
+          path: sale
+          retention-days: 3
