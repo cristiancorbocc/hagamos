@@ -1,5 +1,17 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: las fotos del miércoles 30/12 se cambian antes de salir (29/12/2026, dueño: «doble chequea las fotos… tienen que ser las mejores»)
+
+- **Qué vio el dueño:** el video del 28/12 a las 12:30 (tres planes gratis) mostró la sala Casacuberta del Teatro San Martín en obra:
+  butacas envueltas y obreros con casco. La foto es de Commons, del ministerio de obras de la Ciudad, y ni el nombre ni la ficha lo decían.
+  El robot controla licencia, autor y tamaño; nadie miró la imagen.
+- **Teatro Liceo (30/12, 22:00):** salen la foto con la cartelera en blanco y las persianas bajas y la de la cartelera tapada; entran dos con
+  el teatro abierto y en cartel (Everton Zanella Alvarenga, CC BY-SA 2.0; Musicajamasoida, CC BY-SA 3.0). Las fechas ya no van sobre fondo liso.
+- **Parque Carlos Thays (30/12, 18:30):** la foto principal medía 490×367 y se estiraba casi cuatro veces. Ahora abre con los autitos del
+  Italpark, y cuando la voz habla de esculturas se ve una escultura (antes, una palmera). La voz ya no nombra a Minujín, Botero y
+  Basterretxea, porque no hay fotos libres de esas obras; los nombres siguen en el texto.
+- **Teatro Regio o Avenida (30/12, 15:30):** abre con las dos cúpulas; sale la entrada del Avenida con la persiana baja.
+
 ## Reyes: la página del 6 de enero también nombra las vísperas (29/12/2026)
 
 - **Pedido:** de las prioridades de la semana, el dueño dijo «Armalos» a los elegidos del finde y los planes de Reyes.

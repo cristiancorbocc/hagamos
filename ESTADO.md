@@ -44,6 +44,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (el detalle está en `DECISIONS.md`)
 
+- **29/12 (redes, dueño: «doble chequea las fotos»):** cambiadas las fotos de tres videos del miércoles 30/12 (Teatro Liceo, Parque Thays, Regio o Avenida); se rearman solos al sumar el cambio. Detalle en `DECISIONS.md`.
 - **29/12 (prioridades de la semana, dueño: «Armalos»):** elegidos del finde del 2 y 3/1 escritos y Reyes con planes propios (buzones rojos y noche de jugueterías del 5/1). Reporte del 21 al 27/12: 748 sesiones contra 194, y ChatGPT aportó 312 de las 554 de más. Diciembre no llega a 2.000: 1.396 al 28/12, cierre probable de 1.760 a 1.970. **Sigue:** corregir `cur-secreto-tango-society` (hay entradas hasta el 31/01, la ficha dice 06/01); 👤 pegar el texto al publicar en TikTok (31 de 43 salieron sin texto); el 02/01, cierre de diciembre y meta de enero (+20 %: 2.100 a 2.360).
 - 29/12/2026 · UX M-2912: `/agenda/este-finde` avisa bajo el título el feriado pegado al finde y enlaza su página.
 - **29/12 (lugares, tarea del dueño: revisar dos fichas dudosas):** El Gato Negro estaba dos veces (también como «Don Victoriano», mismo local de Corrientes 1669): queda una sola ficha, con la foto y el sello de Bar Notable, y la dirección vieja lleva a ella. Osaka sigue abierto en Colegiales: su reserva oficial ofrece mesas en «Concepción»; la ficha aclara que hay otro local en Puerto Madero. Quedan 861 lugares. Próximo paso: ninguno.
