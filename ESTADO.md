@@ -114,6 +114,6 @@ Aprobado y publicado (11–12/12). Material y qué es cada archivo: `content/soc
 
 ## Próximos pasos
 
-1. 28/12: resumen semanal de hoy (cierra la alarma #63) y el primer examen de 30 fichas (60 % bien; el control de los lunes se hace sobre `content/producto/examen.md`). Dueño, 28/12, sobre Mala Praxis (30/12): «Sacala» (su página en Teatrina da 404 y no hay otra confirmación). Faltan de ese examen: las fechas de Dos pa dos (22/1) y Palacio Tango (1/2), que corrige el lector nuevo de Teatrina, y la hora de Benjamín Amadeo en el Konex. 02-03/01: leer los experimentos de fiestas (fin-de-ano, ano-nuevo, Threads, `/agenda/hoy`).
+1. 28/12: resumen semanal de hoy (cierra la alarma #63) y el primer examen de 30 fichas (60 % bien; el control de los lunes se hace sobre `content/producto/examen.md`). Dueño, 28/12, sobre Mala Praxis (30/12): «Sacala» (su página en Teatrina da 404 y no hay otra confirmación); los links de fichas quitadas ya no muestran copias viejas de Cloudflare («Corregilo»; `functions/_middleware.ts`). Faltan de ese examen: las fechas de Dos pa dos (22/1) y Palacio Tango (1/2), que corrige el lector nuevo de Teatrina, y la hora de Benjamín Amadeo en el Konex. 02-03/01: leer los experimentos de fiestas (fin-de-ano, ano-nuevo, Threads, `/agenda/hoy`).
 2. 31/12: controlar con `nav` (GA4) si Lugares se usa en el menú y si el Mapa no cayó (UX-13), y cuántos siguen de "¿Con quién salís?" a una ficha o a Cómo llegar (PRO-01, PRO-02).
 3. Seguir sumando lugares por día (meta 10x = 750 ya superada: 752) y planes por barrio sin planes (CON-05).
