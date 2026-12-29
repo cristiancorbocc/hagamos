@@ -21,7 +21,7 @@ import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { ANUNCIANTES, anunciantePorId } from '../../src/monetizacion/anunciantes.ts';
 import { VISTAS_DESDE, armarOnePager, inicioMedicion, problemasDeMedicion, problemasDeSegundaLectura, problemasDelHtml } from '../../src/monetizacion/controlReporte.ts';
 import {
-  asuntoReporte, completarDias, diasEntre, esFecha, logoSvg, periodoPorDefecto, renderHtml, renderOnePager, rutasARegex, sumarDias,
+  asuntoReporte, completarDias, diasEntre, esFecha, logoSvg, mtdDesde, periodoPorDefecto, renderHtml, renderOnePager, rutasARegex, semanasHasta, sumarDias,
 } from '../../src/monetizacion/reporteAnunciante.ts';
 
 const args = process.argv.slice(2);
@@ -191,14 +191,19 @@ async function traerMedicion() {
  * `--plan` dice qué consultar con el conector de Analytics; `--datos <archivo.json>` trae lo que volvió:
  * { "ubicaciones": { "<id>": { "vistas": n, "clics": n } } }. Es la SEGUNDA LECTURA de la semana: se compara con la
  * medición y, si no da igual, el reporte se frena. No se usa para escribir ningún número (el mes y las semanas salen de
- * la medición: si el archivo los trae, se ignoran).
+ * la medición: si el archivo los trae, se ignoran). `periodo.vistas`, `mtd` y `semanas` siguen en el plan porque la tarea de
+ * los lunes de la compu del dueño (`che-hagamos-reporte-boardbuster`) los lee con esos nombres.
  */
 function planConsultas() {
+  const semanas = semanasHasta(medidoDesde, hasta);
   return {
-    periodo: { desde, hasta },
+    periodo: { desde, hasta, vistas: `evento anuncio_visible, item_id = ${anunciante.marca}, contado por customEvent:label` },
     vistas: { evento: 'anuncio_visible', filtro: filtroVistas(anunciante), metrica: 'eventCount', porDimension: 'customEvent:label (id de la ubicación)' },
     clics: { evento: anunciante.clic.evento, filtro: filtroClics(anunciante), metrica: 'eventCount', porDimension: 'customEvent:label (id de la ubicación)' },
-    ubicaciones: (anunciante.ubicaciones ?? []).map((u, i) => ({ id: u.id, nombre: u.nombre, clicsSinLabelCuentanAca: i === 0 })),
+    ubicaciones: (anunciante.ubicaciones ?? []).map((u, i) => ({ id: u.id, nombre: u.nombre, regexRutas: rutasARegex(u.rutas), clicsSinLabelCuentanAca: i === 0 })),
+    mtd: { desde: mtdDesde(medidoDesde, hasta), hasta, vistas: 'anuncio_visible (item_id = marca); se ignora: sale de la medición', regexRutas: rutasARegex(anunciante.rutas) },
+    semanas: semanas.map((w) => ({ ...w, vistas: 'se ignora: sale de la medición' })),
+    filtroSoloPersonas: SOLO_PERSONAS,
     formato: { ubicaciones: Object.fromEntries((anunciante.ubicaciones ?? []).map((u) => [u.id, { vistas: 'número, 0 si no hay filas', clics: 'número, 0 si no hay filas' }])) },
     nota: `Contar solo vistas de la tarjeta (anuncio_visible), nunca visitas a las páginas. Hay dato desde el ${VISTAS_DESDE}.`,
   };

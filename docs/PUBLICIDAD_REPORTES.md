@@ -80,4 +80,8 @@ Material de venta y modelos: Drive, carpeta Comercial
   `<base>-FRENADO.txt` con el motivo y sale con código 3. Qué hacer: correr «Analytics diario», armar una vez más y, si se
   frena de nuevo, avisar al dueño. Nunca armarlo a mano. El reporte diario de las 08:00 trae el resultado del control: los
   lunes siempre, otros días solo si falla.
+- **La tarea de los lunes** (`che-hagamos-reporte-boardbuster`, en la compu del dueño) trae main sola antes de armar. Antes de
+  mandar busca en el HTML «Tus espacios hoy», «En lo que va de» y «Visitas semanales», y lee `periodo`, `ubicaciones`,
+  `clics`, `mtd`, `semanas` y `filtroSoloPersonas` de `--plan`: si se cambia uno de esos nombres, hay que cambiar también la
+  tarea o el reporte no sale. Un test cuida los textos.
 - Analytics termina de contar hasta 2 días después. Si una semana ya enviada cambia, el reporte siguiente lo dice.
