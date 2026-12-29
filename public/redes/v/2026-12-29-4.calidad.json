@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2504024,
+  "bitrate": 3337733,
   "seconds": 43.8,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "ciudad-numeros",
     "musica": "Música: «Failing Defense», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-28T14:30:19.663Z",
+  "at": "2026-12-29T02:04:15.534Z",
   "ok": true,
   "problems": [],
-  "sha256": "80dd4812982afa2b4199c2dd6a63d5c8560690188e7f149af469521989e5b963"
+  "sha256": "3191c39bacc0ba86c8b94c36d0f77106a2210cc12e14fb2d210a1d1a9c729d45"
 }
