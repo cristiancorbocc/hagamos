@@ -1,6 +1,7 @@
 // Dueño, 29/12/2026: «doble chequea las fotos que utilizamos para el contenido, porque tienen que ser las mejores».
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+// @ts-expect-error módulo JS de scripts sin tipos
 import { EN_OBRA, estirada, problemasDeCriterio, problemasDeEstirada } from '../../scripts/social/fotos-criterio.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { sirve } from '../../scripts/social/banco-commons.mjs';
@@ -44,7 +45,7 @@ describe('criterio de las fotos de redes', () => {
   it('las reservas y las piezas guardadas tienen todas sus fotos miradas', () => {
     const dir = 'remotion/moldes/auto';
     const malas = ['piezas', 'guardadas'].flatMap((d) => readdirSync(`${dir}/${d}`).filter((f) => f.endsWith('.json') && (d === 'guardadas' || f.startsWith('reserva-')))
-      .flatMap((f) => problemasDeCriterio('2027-01-02', JSON.parse(readFileSync(`${dir}/${d}/${f}`, 'utf8'))).map((x) => `${f}: ${x}`)));
+      .flatMap((f) => problemasDeCriterio('2027-01-02', JSON.parse(readFileSync(`${dir}/${d}/${f}`, 'utf8'))).map((x: string) => `${f}: ${x}`)));
     expect(malas).toEqual([]);
   });
 });
