@@ -14,8 +14,8 @@
 | 201 | 7 | placas | más de 40 s | ¿Esto es Europa? No, es Almagro: la Basílica de María Auxiliadora #Shorts |
 | 36 | 0 | placas | más de 40 s | Puente Transbordador de La Boca en números: 112 años #Shorts |
 | 26 | 0 | placas | 26 a 40 s | Parque de los Niños, Núñez: paseo, bicisendas y picnic #Shorts |
+| 21 | 0 | placas | sin dato | La Boca: la historia del barrio y 5 planes para hacer |
 | 21 | 0 | placas | 26 a 40 s | Monumento de los Españoles, en Palermo, en números: 24 metros #Shorts |
-| 20 | 0 | placas | 26 a 40 s | Plaza Lavalle, San Nicolás: fútbol tenis, teqball y calistenia #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
@@ -27,7 +27,7 @@
 |---|---|---|---|
 | más de 40 s | 4 | 64 | 2 |
 | 26 a 40 s | 8 | 18 | 0.1 |
-| sin dato | 2 (poco) | 9 | 0 |
+| sin dato | 2 (poco) | 11 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
