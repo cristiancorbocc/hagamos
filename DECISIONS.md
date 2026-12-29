@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Reyes: la página del 6 de enero también nombra las vísperas (29/12/2026)
+
+- **Pedido:** de las prioridades de la semana, el dueño dijo «Armalos» a los elegidos del finde y los planes de Reyes.
+- **Qué pasaba:** `/agenda/dia-de-reyes` muestra solo el 6/1, y lo propio de Reyes en la Ciudad es antes: los buzones rojos y la noche del martes 5.
+- **Decisión:** dos planes nuevos en la agenda, y el texto, la descripción y dos preguntas de esa página los nombran hasta el 5/1 (`src/events/reyes.ts`).
+  Va por fecha: en 2028 no aparece nada hasta releer las fuentes. No se tocan los accesos de fin de año, que son de otra página.
+- **Lo que la fuente no dice, se dice:** la Ciudad no publicó hasta qué día se reciben las cartas ni si es gratis; la ficha lo aclara y no pone «gratis».
+
 ## Páginas duplicadas en Google: las tres eran planes que pasaron o cambiaron de dirección (29/12/2026)
 
 - **Aviso:** Search Console dio por fallida (26/12) la corrección pedida el 11/12. Leída la lista por dentro: son **3 páginas**, todas de la agenda. El

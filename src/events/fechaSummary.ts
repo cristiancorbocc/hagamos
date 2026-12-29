@@ -8,6 +8,7 @@ import { FERIADOS_FUENTE, conDia, diaLargo, enFecha, fechaChip, fechaConDia, fec
 import type { Landing } from './landings';
 import { preguntasDelDia, queAbre, queAbreTexto } from './queAbre31';
 import { join, label, plural, specific, type LandingSummary } from './landingSummary';
+import { visperasDeReyes } from './reyes';
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -163,6 +164,13 @@ export function fechaSummary(landing: Landing, events: readonly AgendaEvent[], t
       q: `¿Qué hacer ${en} en Buenos Aires?`,
       a: `${plural(list.length, 'actividad', 'actividades')} con fecha ese día en la agenda verificada${cats ? `: ${cats}` : ''}. Algunas: ${join(list.slice(0, 4).map(label))}.`,
     });
+    // Lo propio de Reyes es antes del 6 (29/12/2026): la página lo dice mientras todavía se llega.
+    const visperas = f.slug === 'dia-de-reyes' ? visperasDeReyes(day, today) : null;
+    if (visperas) {
+      text = `${text} ${visperas.texto}`;
+      description = `${cuandoCorto} en Buenos Aires: ${plural(list.length, 'actividad', 'actividades')}, dónde dejar la carta a los Reyes y qué hay para chicos en la víspera.`;
+      faq.push(...visperas.faq);
+    }
   }
   if (free.length > 0)
     faq.push({ q: `¿Qué hay gratis ${en} en Buenos Aires?`, a: gratisTexto(free) });
