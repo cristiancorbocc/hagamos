@@ -388,6 +388,19 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
     puede entenderse mal, reescribirla (o sumarla a `PORTENO` en `voz.py`); si se equivocó el transcriptor, seguir. Si el
     transcriptor no anda, el video sale igual, con aviso. La entonación y el gusto los juzga el dueño.
 17. A o B: dos cosas para **hacer** esta semana, no dos bares por su historia (28/12: no gustó Roberto o Imperio).
+**Toda corrección del dueño queda escrita** (dueño, 29/12: «Documenta siempre todas las correcciones que te hago para que no se
+vuelvan a repetir»): el mismo día, en esta lista y en el brief, y vale para **todos** los moldes, no solo para el que la motivó. Si
+se puede medir, además lleva un freno en el robot con su test. Antes de mandarle un video al dueño se repasa contra esta lista.
+
+18. **El nombre nunca contesta la pregunta, en ningún molde** (dueño, 27/12 y 29/12: «Si vos preguntás por el barrio y el nombre
+    lleva el barrio, no hace sentido»). «¿La Basílica de San José de Flores está en Roma? No. Está en Flores» no va. Si el molde
+    revela el barrio, el lugar no lo lleva en el nombre. Lo frena `scripts/social/nombre-barrio.mjs` en voz, pantalla y textos.
+19. **Tres planes son tres cosas distintas** (dueño, 29/12, Patio de los Lecheros: asado y pastas eran dos veces «comer»; «si
+    hacés 1, la 2 se invalida»). Prueba: ¿se pueden hacer los tres el mismo día? Comer cuenta una sola vez.
+20. **Se dice qué es el lugar, muy rapidito** (dueño, 29/12, La Ventana): si el nombre no lo cuenta, una frase al principio
+    («es una casa de tango: cenás y ves un show en vivo»), en la voz y en la pantalla.
+21. **Si se comparan dos lugares, la pantalla dice dónde queda cada uno** (dueño, 29/12): `lados[].donde`, «BARRIO · CALLE 123».
+22. **Un listado se lee entero antes de taparlo** (dueño, 29/12): en «Gratis y bueno», el sello espera a los tres planes.
 
 **Salida**
 13. Peso del video menor a 25 MiB (el robot recomprime solo).

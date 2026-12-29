@@ -14,6 +14,13 @@
 - **Falta:** pegar en la rutina del reel de las 12:30 y 20:30 el texto corregido de `docs/RUTINAS_NUBE.md` (hoy, si falta la pieza, se calla).
 - **Publicado** el 29/12 con el sí del dueño: «Publicalo» (PR 107).
 
+## Toda corrección de un video queda escrita y vale para todos los moldes (dueño, 29/12/2026)
+
+«Documenta siempre todas las correciones que te hago para que no se vuelvan a repetir.» El error del nombre que contesta la
+pregunta ya se había corregido el 27/12, pero el freno quedó solo en «¿De qué barrio es?» y volvió con la Basílica de San José de
+Flores. Desde hoy cada corrección se escribe el mismo día en `docs/REDES_MOLDES.md` y en el brief de los moldes, rige para todos, y
+si se puede medir lleva un control que frena la pieza. Las cinco de hoy son las reglas 18 a 22.
+
 ## La foto de la guía de bowling (29/12/2026)
 
 - **Qué pasó:** la guía nueva de bowling entró a main con la foto de la ficha de Jobs Núñez y sin pasar por el banco de fotos. Los tests la frenaron y, con

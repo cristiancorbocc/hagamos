@@ -28,6 +28,7 @@ import { calendarioProblems } from './contexto-temporal.mjs';
 import { FEED_DESDE, guardiaArmonia, hiloProblems, portadaProblems } from './feed-armonia.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { avisoComercialHorizontal, problemasDeCortes } from './video-por-red.mjs';
+import { problemasDeTextosConBarrio } from './nombre-barrio.mjs';
 import { motivoDiaProblems, motivoPiezaProblems } from './motivo-fecha.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
@@ -544,7 +545,7 @@ if (process.argv[1]?.endsWith('validate.mjs')) {
       }
       post = g.post;
     }
-    const e = esFormatoViejo(post) ? [FORMATO_VIEJO] : [...validatePost(post, { stem }), ...problemasDeVideo(stem, post), ...problemasDeArchivo(stem), ...cortesProblems(stem), ...tituloYoutubeRepetido(post, stem, publicados)];
+    const e = esFormatoViejo(post) ? [FORMATO_VIEJO] : [...validatePost(post, { stem }), ...problemasDeVideo(stem, post), ...problemasDeArchivo(stem), ...cortesProblems(stem), ...problemasDeTextosConBarrio(post), ...tituloYoutubeRepetido(post, stem, publicados)];
     if (e.length) mal++;
     console.log(e.length ? [`✗ ${stem}`, ...e.map((x) => `  - ${x}`)].join('\n') : `✓ ${stem}`);
     // Buenas prácticas de cada red (08/12/2026): avisos para corregir al producir; no frenan la publicación.

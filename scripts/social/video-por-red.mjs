@@ -5,6 +5,7 @@
 //   - avisoComercialHorizontal(stem, post): aviso si una pieza comercial nueva no trae su 16:9 de YouTube.
 import { problemasDeDetalles } from './detalles.mjs';
 import { problemasDeSalida } from './salida.mjs';
+import { problemasDeBarrioEnNombre } from './nombre-barrio.mjs';
 import { problemasDeCielo } from './pronostico.mjs';
 import { lugaresDelSitio } from './anti-turista.mjs';
 import { readFileSync } from 'node:fs';
@@ -105,6 +106,8 @@ export function problemasDeCortes(stem, pieza, conCorte) {
       e.push(`cortes.${c}: ${err.message}`);
     }
   }
+  // Se avisa primero: si el lugar no sirve, no tiene sentido corregir lo demás.
+  if (!e.length) e.push(...problemasDeBarrioEnNombre(pieza, NOMBRES_CORTE.filter((c) => pieza.cortes?.[c]), conCorte));
   if (e.length) return e;
   const salida = pieza.componente === 'salida' ? ['principal', ...NOMBRES_CORTE.filter((c) => pieza.cortes?.[c])].flatMap((c) => problemasDeSalida(c === 'principal' ? pieza : conCorte(pieza, c)).map((x) => `${c}: ${x}`)) : [];
   const cielo = pieza.componente === 'cielo' ? ['principal', ...NOMBRES_CORTE.filter((c) => pieza.cortes?.[c])].flatMap((c) => problemasDeCielo(c === 'principal' ? pieza : conCorte(pieza, c), lugaresDelSitio()).map((x) => `${c}: ${x}`)) : [];

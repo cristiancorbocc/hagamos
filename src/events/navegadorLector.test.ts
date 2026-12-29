@@ -48,11 +48,12 @@ describe('Chromium de la nube (29/12/2026: el lector gratis no arrancaba nunca a
   const falta = new Error("browserType.launch: Executable doesn't exist at /pw/chromium_headless_shell-1255/chrome");
   it('encuentra el Chromium instalado más nuevo aunque no sea la versión que pide Playwright', () => {
     const hay = new Set(['/pw/chromium-1243/chrome-linux64/chrome', '/pw/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', '/pw/chromium-1100/chrome-linux/chrome']);
-    const existe = (r: string) => hay.has(r);
-    expect(chromiumInstalado({ env, listar: () => ['ffmpeg-1011', 'firefox-1500', 'chromium-1100', 'chromium-1243', 'chromium_headless_shell-1243'], existe })).toBe('/pw/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell');
-    expect(chromiumInstalado({ env, listar: () => ['chromium-1243', 'chromium-1100'], existe })).toBe('/pw/chromium-1243/chrome-linux64/chrome');
-    expect(chromiumInstalado({ env, listar: () => ['firefox-1500'], existe })).toBe('');
-    expect(chromiumInstalado({ env, listar: () => { throw new Error('ENOENT'); }, existe })).toBe('');
+    const unix = (r: string) => r.replaceAll('\\', '/'); // en Windows las rutas salen con la otra barra
+    const existe = (r: string) => hay.has(unix(r));
+    expect(unix(chromiumInstalado({ env, listar: () => ['ffmpeg-1011', 'firefox-1500', 'chromium-1100', 'chromium-1243', 'chromium_headless_shell-1243'], existe }))).toBe('/pw/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell');
+    expect(unix(chromiumInstalado({ env, listar: () => ['chromium-1243', 'chromium-1100'], existe }))).toBe('/pw/chromium-1243/chrome-linux64/chrome');
+    expect(unix(chromiumInstalado({ env, listar: () => ['firefox-1500'], existe }))).toBe('');
+    expect(unix(chromiumInstalado({ env, listar: () => { throw new Error('ENOENT'); }, existe }))).toBe('');
   });
   it('si falta la versión exacta, abre la instalada; cualquier otro error sigue como error', async () => {
     const pedidos: Array<Record<string, unknown>> = [];
