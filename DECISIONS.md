@@ -1,10 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-## Reporte de Boardbuster: el gráfico semanal es una línea de tiempo (29/12/2026, dueño)
+## Reporte de Boardbuster: el gráfico semanal es una línea desde que salió la tarjeta (29/12/2026, dueño)
 
-- **Dueño:** «Me gustaría que el gráfico semanal sea una timeline. El resto ok». Reemplaza las barras.
-- **Cómo queda:** un punto por semana sobre una línea, con el número arriba y las fechas abajo; el punto crece con las vistas. Hasta juntar cuatro
-  semanas, las próximas van en gris, con su fecha y sin número. Los números salen de la misma medición y pasan por el mismo control.
+- **Dueño:** «Me gustaría que el gráfico semanal sea una timeline. El resto ok» y, al ver la primera versión (puntos sobre una raya): «debería ser
+  literalmente una línea semana a semana y que no arranque desde hoy, que arranque desde el primer momento».
+- **Cómo queda:** una línea que sube y baja, con el número de cada semana, desde el 16/12 hasta la última semana cerrada. Sin semanas futuras.
+- **Del 16 al 20/12 no hay vistas medidas:** la medición de la tarjeta en pantalla se sumó al sitio el 20/12 a la tarde, y Analytics no tiene ninguna antes
+  del 22/12. Ese tramo va punteado y «sin medir»: ni un cero ni las visitas a páginas de los primeros reportes. El total dice desde cuándo cuenta.
+- **Mail y PDF:** Gmail no admite SVG, así que en el mail la línea se arma con una tabla y bordes. El control revisa los números de las dos versiones.
 - **Sin mail aclaratorio:** el dueño prefiere mandar el reporte corregido el lunes 04/01, sin un mail aparte.
 
 ## Cuatro planes con foto que muestra el plan (29/12/2026, dueño: «Cambiarlas»)

@@ -254,7 +254,8 @@ if (onepager) {
     if (p.length) frenar(p);
   }
   if (!flag('demo')) datos.ajuste = ajusteDeLaAnterior(datos);
-  const p = problemasDelHtml(renderOnePager(datos, anunciante, { logoSrc: 'cid:logo', generado: hoy }), medicion, datos);
+  // El mail (cid:) y el PDF dibujan el gráfico distinto: se controlan los dos.
+  const p = ['cid:logo', 'data:'].flatMap((logoSrc) => problemasDelHtml(renderOnePager(datos, anunciante, { logoSrc, generado: hoy }), medicion, datos));
   if (p.length) frenar(p);
   rmSync(`${base}-FRENADO.txt`, { force: true });
 } else datos = flag('demo') ? datosDemo() : await datosGA();
