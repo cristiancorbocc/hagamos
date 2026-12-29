@@ -10,7 +10,6 @@ export const NIVELES = [
 ] as const;
 
 export const nivel = (sellos: number) => NIVELES.filter((n) => sellos >= n.sellos).at(-1)!;
-export const nivelSiguiente = (sellos: number) => NIVELES.find((n) => n.sellos > sellos) ?? null;
 
 /** «te queda 1 lugar», «te quedan 7 lugares». */
 export const teQuedan = (n: number) => (n === 1 ? 'Te queda 1 lugar' : `Te quedan ${n} lugares`);

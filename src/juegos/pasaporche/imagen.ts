@@ -158,8 +158,9 @@ export async function imagenSello(lugar: Lugar, sello: Sello, avance: string, fo
   c.restore();
   c.textAlign = 'center';
   c.fillStyle = oro ? '#fffbe9' : color;
-  c.font = `900 ${lugar.nombre.length > 13 ? 17 : 20}px ${FUENTE}`;
-  c.fillText(lugar.nombre, 100, 149);
+  const corto = lugar.sello ?? lugar.nombre;
+  c.font = `900 ${corto.length > 13 ? 17 : 20}px ${FUENTE}`;
+  c.fillText(corto, 100, 149);
   c.font = `700 14px ${FUENTE}`;
   c.fillText(fechaCorta(sello.fecha), 100, 167);
   c.restore();

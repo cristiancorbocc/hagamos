@@ -67,6 +67,9 @@
 
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
+- **Feedback del onboarding** (dueño, 29/12): «no hablemos de firma, hablemos de registro»; «pasaporte porteño»; Google solamente y después Facebook, «no vamos a
+  agregar mails con contraseña»; avisos cortos; la hoja se mueve al abrir y los datos tienen «forma de hoja»; el pasaporte se puede editar; se empieza por cualquier barrio y
+  se hacen varias licencias a la vez; los 10 primeros lugares, gratis y no comerciales, porque «la idea futura» es vender sellos a los comercios.
 - **Para retomar el proyecto, empezar por `docs/PASAPORCHE.md`** (dueño, 28/12). Acá quedan las decisiones con sus palabras.
 - **Tres barrios y avatar** (dueño, 29/12: «Cambia el concepto de foto por avatar porque sino parece que le exigimos al usuario una foto de él», «sumar 10 lugares
   para Recoleta y 10 lugares para San Telmo»): hecho el mismo día. Una licencia por barrio, un solo check-in para los tres y una sola base de sellos.
