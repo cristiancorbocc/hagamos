@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-29T16:10:39.357Z",
+ "fetchedAt": "2026-12-29T16:30:21.190Z",
  "dias": {
   "2026-12-24": {
    "generado": "2026-12-22",
@@ -348,6 +348,14 @@
      "mundo": "adrenalina"
     },
     {
+     "hora": "12:30",
+     "stem": "2027-01-01",
+     "molde": "a-o-b",
+     "rol": "rinde",
+     "motivo": "entra por la mitad de entretenimiento (rinde 1.32; 11 piezas)",
+     "mundo": "comer"
+    },
+    {
      "hora": "15:30",
      "stem": "2027-01-01-6",
      "molde": "famoso-por-barrio",
@@ -361,6 +369,14 @@
      "rol": "rinde",
      "motivo": "rinde 1.36 (1 = promedio; 15 piezas)",
      "mundo": "noche"
+    },
+    {
+     "hora": "20:30",
+     "stem": "2027-01-01-8",
+     "molde": "se-termina",
+     "rol": "prueba",
+     "prueba": "se-termina-fecha",
+     "motivo": "El gancho de «se termina» dice el día («Hasta el domingo: 3 planes gratis»). Todo lo demás igual."
     },
     {
      "hora": "22:00",

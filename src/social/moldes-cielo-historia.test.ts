@@ -40,7 +40,7 @@ describe('en el plan', () => {
     const h = semanas('calor'), xs = dias(h, 'plan-segun-el-cielo');
     expect(xs.length).toBeGreaterThanOrEqual(5);
     expect(separados(xs, 3)).toBe(true);
-    for (const t of h.filter((x) => x.molde === 'plan-segun-el-cielo')) expect([t.hora, t.cielo]).toEqual(['08:00', 'calor']);
+    for (const t of h.filter((x) => x.molde === 'plan-segun-el-cielo')) expect([t.hora <= '12:30', t.cielo]).toEqual([true, 'calor']);
   });
   it('la historia va una vez por semana como mucho y nunca en la mitad de entretenimiento, aunque sea lo que más rinde', () => {
     const h = semanas(null), xs = dias(h, 'historia-detras');
@@ -48,7 +48,7 @@ describe('en el plan', () => {
     expect(separados(xs, 7)).toBe(true);
     expect(MUNDOS_POR_MOLDE['historia-detras']).toBeUndefined();
     expect(esHistoria({ molde: 'historia-detras' })).toBe(true); // cuenta para el tope de 2 por semana
-    for (const f of new Set(h.map((t) => t.fecha))) expect(h.filter((t) => t.fecha === f && t.mundo).length).toBe(2);
+    for (const f of new Set(h.map((t) => t.fecha))) expect(h.filter((t) => t.fecha === f && t.mundo).length).toBe(3); // 6 turnos por día en enero
   });
   it('no cambia lo ya planeado: antes del 02/01/2027 ninguno entra', () => {
     for (const fecha of ['2026-12-31', '2027-01-01']) expect((armarPlan({ fecha, pesos, cielo: 'calor' }) as Turno[]).some((t) => t.molde in pesos.moldes)).toBe(false);

@@ -147,8 +147,8 @@ Mientras los moldes se arman afuera del robot, sale un solo corte para todas las
 ### Detalles de cada molde
 
 **Famoso por barrio, una por día (dueño, 29/12/2026: «que meta 1 vez por día contenido… que diga que el juego es totalmente
-gratuito para jugar en familia y con amigos… que la placa final sea chehagamos.com/juegos»).** Va dentro de los 4 turnos (15:30 y
-18:30, alternando), no suma uno. La arma `scripts/social/famoso-del-dia.mjs <fecha>` con los datos verificados del juego
+gratuito para jugar en familia y con amigos… que la placa final sea chehagamos.com/juegos»).** Va dentro de los turnos del día,
+no suma uno: en enero rota entre 12:30, 15:30, 18:30 y 20:30; desde el 01/02/2027, 15:30 y 18:30. La arma `scripts/social/famoso-del-dia.mjs <fecha>` con los datos verificados del juego
 (`src/juegos/famosos.ts`, `hitos.ts`): el robot no inventa ni busca datos. Sin fotos de los famosos: tarjetas, mapa y captura
 del juego (`remotion/moldes/base/famoso-juego.png`; si cambia la pantalla del juego, sacarla de nuevo). Nadie vuelve antes de 25
 días (`src/social/famoso-del-dia.test.ts`). Molde: `remotion/moldes/src/Famoso.tsx`.
@@ -256,10 +256,10 @@ Vale todo lo de arriba, con estos cambios:
 - **Lista propia:** `youtube.lista: "barrio-por-barrio"`. Link a la guía del barrio o a `/barrios/<barrio>`.
 - **Sin repetir** fotos de otros largos. Cada video sale solo con el sí del dueño al archivo exacto (huella).
 
-## Cadencia (dueño, 13/12/2026)
+## Cadencia (dueño, 13/12/2026 y 29/12/2026)
 
-- **Del 14/12 al 31/12/2026:** 6 por día (08:00, 12:30, 15:30, 18:30, 20:30, 22:00).
-- **Desde el 01/01/2027:** 4 por día (08:00, 15:30, 18:30, 22:00), los turnos con más alcance.
+- **Del 14/12/2026 al 31/01/2027:** 6 por día (08:00, 12:30, 15:30, 18:30, 20:30, 22:00). Dueño, 29/12: «vamos a mantener las 6 hasta febrero».
+- **Desde el 01/02/2027:** 4 por día (08:00, 15:30, 18:30, 22:00), los turnos con más alcance.
 - La grilla vive en `CADENCIA` (`scripts/social/validate.mjs`).
 - Los moldes entran en esos turnos en lugar de las piezas del robot a medida que están listos. Mientras el robot no los arme
   solo, los turnos que no tienen molde los sigue cubriendo el robot.
@@ -343,7 +343,7 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
 **Tiempos**
 0. **Rotación (dueño 19/12):** 6 moldes distintos por día, explorando primero los que tienen menos datos («Aprender y rotar»).
 1. Contenido listo y revisado **48 h antes** de publicarse, en los horarios pactados (08:00, 12:30, 15:30, 18:30, 20:30 y
-   22:00 hasta el 31/12; desde el 01/01/2027 08:00, 15:30, 18:30 y 22:00). Ningún turno vacío.
+   22:00 hasta el 31/01/2027; desde el 01/02/2027 08:00, 15:30, 18:30 y 22:00). Ningún turno vacío.
 2. Proceso automático: no depende de la compu del dueño ni de que él haga algo a mano.
 
 **Contenido**

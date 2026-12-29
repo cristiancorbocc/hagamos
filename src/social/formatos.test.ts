@@ -128,7 +128,7 @@ describe('ocho turnos por día y YouTube Shorts', () => {
     }
   });
 
-  it('cadencia del dueño: 8 por día hasta el 09/12, 6 desde el 10/12 (dueño 09/12) y 4 desde el 30/01', () => {
+  it('cadencia del dueño: 8 por día hasta el 09/12, 6 desde el 10/12 (dueño 09/12) y 4 desde el 01/02/2027 (dueño 29/12)', () => {
     expect(slotsFor('2026-12-05')).toHaveLength(8);
     expect(slotsFor('2026-12-09')).toHaveLength(8);
     expect(slotsFor('2026-12-10')).toHaveLength(6);
@@ -136,14 +136,14 @@ describe('ocho turnos por día y YouTube Shorts', () => {
     expect(slotsFor('2026-12-10')).not.toContain('17:30');
     // Dueño, 13/12/2026: "4 por día ya" (estaba previsto para el 30/01/2027); el 13/12 quedan 5 (sale la de las 20:30).
     expect(slotsFor('2026-12-13')).toEqual(['08:00', '12:30', '15:30', '18:30', '22:00']);
-    // Dueño, 13/12/2026 (tarde): 6 por día del 14/12 al 31/12 con los moldes nuevos; 4 desde el 01/01/2027.
+    // Dueño, 13/12/2026 (tarde): 6 por día desde el 14/12 con los moldes nuevos.
     expect(slotsFor('2026-12-14')).toEqual(['08:00', '12:30', '15:30', '18:30', '20:30', '22:00']);
     expect(slotsFor('2026-12-31')).toHaveLength(6);
-    expect(slotsFor('2027-01-01')).toEqual(['08:00', '15:30', '18:30', '22:00']);
-    expect(slotsFor('2027-01-02')).toHaveLength(4);
-    expect(slotsFor('2027-01-30')).toHaveLength(4);
+    // Dueño, 29/12/2026: «vamos a mantener las 6 hasta febrero». Enero entero con 6; 4 desde el 01/02/2027.
+    for (const d of ['2027-01-01', '2027-01-15', '2027-01-31']) expect(slotsFor(d)).toEqual(['08:00', '12:30', '15:30', '18:30', '20:30', '22:00']);
+    expect(slotsFor('2027-02-01')).toEqual(['08:00', '15:30', '18:30', '22:00']);
     expect(slotsFor('2027-08-15')).toHaveLength(4);
-    for (const d of ['2027-01-10', '2027-03-01']) for (const t of slotsFor(d)) expect(SLOTS).toContain(t);
+    for (const d of ['2027-01-10', '2027-02-10', '2027-03-01']) for (const t of slotsFor(d)) expect(SLOTS).toContain(t);
   });
 
   it('cada video trae título (con #Shorts, hasta 100) y descripción con link medible y crédito de la música', () => {

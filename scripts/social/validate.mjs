@@ -57,6 +57,8 @@ export const soloReels = (post) =>
  * Dueño, 13/12/2026 (tarde, con los 6 moldes nuevos aprobados): "volvamos a los 6 videos por día … de acá a fin de año. Y a
  * partir de enero podemos bajar a 4". Del 14/12 al 31/12 vuelven los 6 turnos (08:00, 12:30, 15:30, 18:30, 20:30, 22:00);
  * desde el 01/01/2027, los 4 de mejor alcance.
+ * Dueño, 29/12/2026: «en enero ibamos a empezar por 4 publicaciones por día en redes sociales pero vamos a mantener las 6
+ * hasta febrero». Los 6 turnos siguen hasta el 31/01/2027 inclusive; los 4 arrancan el 01/02/2027.
  */
 export const CADENCIA = [
   { desde: '2026-12-04', turnos: SLOTS },
@@ -64,7 +66,7 @@ export const CADENCIA = [
   // El 13/12 ya habían salido las de las 08:00 y las 12:30: ese día quedan 5 (sale la de las 20:30).
   { desde: '2026-12-13', turnos: ['08:00', '12:30', '15:30', '18:30', '22:00'] },
   { desde: '2026-12-14', turnos: ['08:00', '12:30', '15:30', '18:30', '20:30', '22:00'] },
-  { desde: '2027-01-01', turnos: ['08:00', '15:30', '18:30', '22:00'] },
+  { desde: '2027-02-01', turnos: ['08:00', '15:30', '18:30', '22:00'] },
 ];
 /**
  * @param {any} [date]

@@ -30,20 +30,23 @@ describe('plan del día', () => {
     expect(p.map((t) => t.hora)).toEqual(seis);
     expect(p[0]?.stem).toBe('2026-12-29-3');
   });
-  it('con 4 turnos (desde enero) uno es de Famoso por barrio y el resto son 2 y 1', () => {
-    const p = armarPlan({ fecha: '2027-01-02', pesos }) as Turno[];
+  it('con 4 turnos (desde febrero) uno es de Famoso por barrio y el resto son 2 y 1', () => {
+    const p = armarPlan({ fecha: '2027-02-02', pesos }) as Turno[];
     expect(p.map((t) => t.rol).sort()).toEqual(['fijo', 'probar', 'rinde', 'rinde']);
   });
   it('Famoso por barrio va una vez por día, rota entre los turnos del medio y no se cambia por otro (dueño, 29/12/2026)', () => {
-    const historia: (Turno & { fecha: string })[] = [];
-    for (const d of ['01', '02', '03', '04']) {
-      const fecha = `2027-01-${d}`;
-      const p = armarPlan({ fecha, pesos, historia }) as Turno[];
-      expect(p).toHaveLength(4);
-      expect(p.filter((t) => t.molde === 'famoso-por-barrio')).toHaveLength(1);
-      historia.push(...p.map((t) => ({ ...t, fecha })));
+    // Enero, 6 turnos: cuatro del medio. Desde febrero, 4 turnos: dos del medio.
+    for (const [mes, cuantos, horas] of [['2027-01', 6, ['12:30', '15:30', '18:30', '20:30']], ['2027-02', 4, ['15:30', '18:30', '15:30', '18:30']]] as const) {
+      const historia: (Turno & { fecha: string })[] = [];
+      for (const d of ['01', '02', '03', '04']) {
+        const fecha = `${mes}-${d}`;
+        const p = armarPlan({ fecha, pesos, historia }) as Turno[];
+        expect(p).toHaveLength(cuantos);
+        expect(p.filter((t) => t.molde === 'famoso-por-barrio')).toHaveLength(1);
+        historia.push(...p.map((t) => ({ ...t, fecha })));
+      }
+      expect(historia.filter((t) => t.molde === 'famoso-por-barrio').map((t) => t.hora)).toEqual(horas);
     }
-    expect(historia.filter((t) => t.molde === 'famoso-por-barrio').map((t) => t.hora)).toEqual(['15:30', '18:30', '15:30', '18:30']);
     const otro = { turnos: [{ hora: '15:30', stem: 'a', molde: 'famoso-por-barrio' }] };
     expect(controlar(otro, { a: { molde: 'a-o-b', cambioDePlan: 'Hoy preferimos otro tema para el turno.' } })).toHaveLength(1);
     expect(plan().some((t) => t.molde === 'famoso-por-barrio')).toBe(false);
@@ -76,7 +79,7 @@ describe('plan del día', () => {
 describe('mitad de entretenimiento (dueño, 28/12/2026)', () => {
   const mundos = (p: Turno[]) => p.filter((t) => t.mundo).map((t) => t.mundo);
   it('3 de 6 turnos y 2 de 4 llevan un mundo, distinto y que entra en su molde', () => {
-    for (const [p, n] of [[plan(), 3], [armarPlan({ fecha: '2027-01-02', pesos }) as Turno[], 2]] as const) {
+    for (const [p, n] of [[plan(), 3], [armarPlan({ fecha: '2027-02-02', pesos }) as Turno[], 2]] as const) {
       expect(mundos(p)).toHaveLength(n);
       expect(new Set(mundos(p)).size).toBe(n);
       for (const t of p.filter((x) => x.mundo)) expect(MUNDOS_POR_MOLDE[t.molde]).toContain(t.mundo);
@@ -84,7 +87,7 @@ describe('mitad de entretenimiento (dueño, 28/12/2026)', () => {
   });
   it('se cumple aunque lo que más rinde sea todo gratis y cultural, y nunca en el turno de una prueba', () => {
     const cultural = { moldes: { 'gratis-y-bueno': { indice: 3, n: 9 }, 'barrio-que-no': { indice: 2.5, n: 9 }, 'escapada-sin-auto': { indice: 2, n: 1 } } };
-    expect(mundos(armarPlan({ fecha: '2027-01-02', pesos: cultural }) as Turno[])).toHaveLength(2);
+    expect(mundos(armarPlan({ fecha: '2027-02-02', pesos: cultural }) as Turno[])).toHaveLength(2);
     const conPrueba = plan({ pruebas: [{ ...prueba, aplica: { molde: 'a-o-b' } }] });
     expect(conPrueba.find((t) => t.prueba)?.mundo).toBeUndefined();
     expect(mundos(conPrueba)).toHaveLength(3);

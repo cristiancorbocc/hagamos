@@ -1,5 +1,19 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: siguen las 6 por día en enero; 4 desde el 01/02/2027 (29/12/2026, dueño)
+
+- **Dueño:** «en enero ibamos a empezar por 4 publicaciones por día en redes sociales pero vamos a mantener las 6 hasta febrero». Reemplaza la baja
+  a 4 prevista para el 01/01/2027 (decisión del 13/12).
+- **Cómo queda:** hasta el 31/01/2027 inclusive, 08:00, 12:30, 15:30, 18:30, 20:30 y 22:00; desde el 01/02/2027, 08:00, 15:30, 18:30 y 22:00.
+- **Dónde:** una fecha en `CADENCIA` (`scripts/social/validate.mjs`); de ahí la toman el plan, la cobertura, las reservas y el parte. El reloj de
+  Cloudflare y `redes.yml` no cambian: ya disparan en todos los horarios.
+- **Textos:** agentes, skills y documentos decían cuatro fechas distintas (14/12, 01/01, 29/01 y 30/01). Ahora todos dicen lo mismo.
+- **El plan del 1/1** estaba armado con 4 turnos y ya tenía una pieza escrita (Famoso por barrio, 15:30), así que no se rehace solo: se le sumaron
+  las 12:30 y las 20:30 y lo demás quedó igual. Desde el 2/1 sale con 6 de entrada.
+- **Famoso por barrio** sigue siendo una por día, dentro de los turnos: en enero rota entre 12:30, 15:30, 18:30 y 20:30; desde febrero, 15:30 y 18:30.
+- **Falta:** pegar en la rutina del reel de las 12:30 y 20:30 el texto corregido de `docs/RUTINAS_NUBE.md` (hoy, si falta la pieza, se calla).
+- **Publicado** el 29/12 con el sí del dueño: «Publicalo» (PR 107).
+
 ## La foto de la guía de bowling (29/12/2026)
 
 - **Qué pasó:** la guía nueva de bowling entró a main con la foto de la ficha de Jobs Núñez y sin pasar por el banco de fotos. Los tests la frenaron y, con

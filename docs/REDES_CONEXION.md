@@ -6,7 +6,7 @@ Decisión del dueño (02/12/2026): el agente trabaja con autonomía, o sea que p
 1. **Todos los días a las 7:00** (rutina en la nube) el agente mira datos y tendencias, arma la publicación del día (`content/social/cola/<fecha>.json`): carrusel de imágenes o video vertical. Dibuja las placas, las revisa, redacta respuestas a comentarios y sube todo al repo. Los tests bloquean links rotos, datos sin fuente y la palabra "app".
 2. **Turnos cada día**, a cargo de GitHub Actions (`.github/workflows/redes.yml`):
    - si toca video, lo arma antes del turno y lo sube al sitio;
-   - publica a las 08:00, 12:30, 15:30, 18:30, 20:30 y 22:00 (6 turnos por día desde el 10/12/2026; 4 desde el 30/01/2027);
+   - publica a las 08:00, 12:30, 15:30, 18:30, 20:30 y 22:00 (6 turnos por día desde el 10/12/2026; 4 desde el 01/02/2027: 08:00, 15:30, 18:30 y 22:00);
    - manda las respuestas a comentarios;
    - baja métricas y comentarios nuevos a `content/social/datos/`, sin nombres de usuario.
 3. Al otro día el agente lee esos datos y ajusta temas, formatos y horarios.

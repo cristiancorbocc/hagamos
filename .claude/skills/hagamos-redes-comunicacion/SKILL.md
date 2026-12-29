@@ -70,7 +70,7 @@ contenido, no el molde. Un molde nuevo entra a `MOLDES` de `scripts/social/pieza
 3. Armador en `Root.tsx` → render de los 3 cortes (instagram, tiktok, youtube) → hoja de cuadros → medir la mezcla.
 4. Al dueño solo lo que pide aprobación (formato nuevo o cambio de molde). Pieza en la cola con `molde` y
    `piezaDelDueno` → `node scripts/social/pieza-molde.mjs <stem> <video>` → `node scripts/social/validate.mjs <fecha>`.
-5. Cadencia: 6 por día del 14/12 al 31/12/2026, 4 por día desde el 01/01/2027; cada pieza lista 24 h antes.
+5. Cadencia: 6 por día hasta el 31/01/2027 inclusive, 4 por día desde el 01/02/2027 (dueño, 29/12/2026); cada pieza lista 24 h antes.
 6. Retención de Shorts (dueño 14/12/2026): cuando el dueño pasa el CSV de retención de YouTube Studio de un Short,
    `python -I C:\Users\ACER\.claude\skills\yt-retention\retention.py <csv> --duration <s> --transcript <voz>.srt`;
    la caída más grande y un solo cambio van a `content/learnings-log.md` y a la fila del formato en el playbook.
