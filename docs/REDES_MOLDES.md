@@ -374,6 +374,8 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
 16. **El audio se controla solo** (dueño, 29/12: «Agrega el control del audio al robot»): `moldes-auto.yml` escribe lo que
     se oye en cada versión (`oir.py`), lo compara con su guion (`control-audio.mjs`) y deja `salida/<stem>.audio.json`.
     «grave» (falta un tramo, no hay voz, 3 s mudos, saturado): se rearma una vez y, si sigue mal, no pasa a la cola. Su turno lo cubre una reserva.
+    El transcriptor confunde nombres que están bien dichos («Liceo» → «Oriseo», «Anglicana» → «Anguicana»; el dueño los
+    escuchó y aprobó el 29/12): un nombre propio en «revisar» no alcanza para rehacer un video.
     «revisar»: palabras que oyó distinto; no frena. Mirarlas al revisar la hoja: si es un nombre propio o una frase que
     puede entenderse mal, reescribirla (o sumarla a `PORTENO` en `voz.py`); si se equivocó el transcriptor, seguir. Si el
     transcriptor no anda, el video sale igual, con aviso. La entonación y el gusto los juzga el dueño.
