@@ -138,6 +138,17 @@ const SEO_TITULO_ESTRICTA: Record<string, (year: string) => string> = {
   'ano-nuevo': (y) => `Qué hacer el 1 de enero de ${y} en Buenos Aires: Año Nuevo`,
 };
 
+/**
+ * Carnaval son dos feriados seguidos (lunes y martes): el título de buscador dice los dos días ("feriados 8 y 9 de
+ * febrero"), que es como se busca (29/12/2026). Solo desde el primer día: el martes la página ya es del 9.
+ */
+function tituloDosDias(f: FechaEspecial, date: string, year: string): string | null {
+  if (f.slug !== 'carnaval' || !f.dates.includes(sumarDias(date, 1)) || f.dates.includes(sumarDias(date, -1))) return null;
+  const segundo = sumarDias(date, 1);
+  const mes = diaLargo(segundo).split(' de ')[1];
+  return `Qué hacer en Carnaval ${year} en Buenos Aires: feriados ${Number(date.slice(8))} y ${Number(segundo.slice(8))} de ${mes}`;
+}
+
 /** Página de agenda de una fecha especial: la de su próxima fecha o, si ya pasó y la próxima está lejos, la de "ya pasó". */
 export function fechaLanding(f: FechaEspecial, today: string): Landing | null {
   const date = proximaFecha(f, today);
@@ -168,7 +179,7 @@ export function fechaLanding(f: FechaEspecial, today: string): Landing | null {
     path,
     file,
     title: `Qué hacer ${enFecha(f)} en Buenos Aires${exacta}`,
-    seoTitle: SEO_TITULO_ESTRICTA[f.slug]?.(year) ?? `Qué hacer ${f.name.startsWith('el ') ? '' : 'en '}${para} en Buenos Aires${exacta}`,
+    seoTitle: SEO_TITULO_ESTRICTA[f.slug]?.(year) ?? tituloDosDias(f, date, year) ?? `Qué hacer ${f.name.startsWith('el ') ? '' : 'en '}${para} en Buenos Aires${exacta}`,
     description: f.estricta
       ? `Qué hacer ${f.name.startsWith('el ') ? '' : 'en '}${para} en la Ciudad de Buenos Aires${f.feriado ? ' (feriado nacional)' : ''}: solo planes con función confirmada ese día por su fuente oficial, con horario y lugar.`
       : `Actividades para ${para} en la Ciudad de Buenos Aires${f.feriado ? ' (feriado nacional)' : ''}: teatro, música, muestras y paseos, con horario y fuente oficial.`,

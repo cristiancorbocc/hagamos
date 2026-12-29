@@ -26,6 +26,20 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
    ferias de comida. Mismo control de siempre: demanda real, 6 lugares o más con fuente, y nada que repita
    `planes-distintos-en-buenos-aires` ni `bares-tematicos-y-ocultos-en-buenos-aires` (esas se mejoran, no se duplican).
 
+## 2026-12-29 (martes): ronda diaria
+
+**Meta:** 1.409 sesiones en diciembre al 28/12 (646 orgánicas de Google/Bing, 378 de asistentes de IA, 302 directas, 60 de redes, 23 sin asignar). Ritmo de 7 días: 122 por día (sube desde 110); proyección 1.775 contra la meta de 2.000; faltan unas 197 por día y quedan 3 días: no llega, cerca del 89 %. Las IAs ya son 27 % del mes (378). Search Console (hasta el 27/12), clics / impr. / pos.: feriado-8-de-diciembre 70 / 1.249 / 8,5; `/agenda/este-finde` 52 / 897 / 8,6 (se mide el 10/01); fin-de-ano 40 / 599 / 5,0 (CTR 6,7 %); piletas 23 / 986 / 8,8 (07/01); gratis 20 / 510 / 10,3 (08/01); enero-2027 14 / 249 / 6,0; diciembre-2026 13 / 641 / 2,0 % (06/01); `/agenda/finde-2-y-3-de-enero` 12 / 92 / 13 % (pos. 4,8). **Bing:** `bing.json` generado hoy (29/12), al día; volumen mínimo.
+
+**Auditoría técnica:** 0 errores y 0 avisos (2.686 indexables, 2.645 en el sitemap); nada que cerrar.
+
+**GEO (WebSearch, 29/12):** para "qué hacer en Carnaval 2027 en Buenos Aires feriado 8 y 9 de febrero" salen La Gaceta, La Nación, carnavalargentina.com.ar, guiadefiestas.com.ar y buenosairesnoduerme.com.ar; todas titulan con **"8 y 9 de febrero"** y ninguna trae el programa porteño 2027 (todavía no está publicado). chehagamos.com no aparece. Nuestra `/agenda/carnaval` decía solo "lunes 8 de febrero" en el título.
+
+**Cerré hoy:** técnica: nada (auditoría limpia). Datos (SA-15): título de `/agenda/carnaval` con los dos feriados: "Qué hacer en Carnaval 2027 en Buenos Aires: feriados 8 y 9 de febrero" (`tituloDosDias` en `src/events/fechas.ts`, con test; el martes vuelve al título de siempre). Se mide el 12/01 (hoy 1 impr.: línea base casi vacía; el blog de Carnaval tiene 114 impr., pos. 5,8, CTR 1,8 %, creado el 21/12, se mide el 04/01). No se tocó ningún otro título: todos los de fechas están dentro de los 14 días.
+
+**Próximas 3:** (1) 03/01 y 04/01: medir `/agenda/ano-nuevo`, fin-de-ano y el blog de Carnaval; 06/01 diciembre-2026 (2 %); 07/01 piletas; (2) 08/01 `/agenda/gratis` con "esta semana" en el título; (3) calendario de fechas: Reyes (5/01, ya con 124 planes y 32 impr. en pos. 3,7), San Valentín y un hub de entretenimiento pago y noche (tarea fija 7) con demanda verificada.
+
+**Bitácora:** `/agenda/fin-de-ano` pasó de 26 a 40 clics en un día con pos. 5,0 (la víspera concentra la búsqueda) y el ritmo de 7 días ya es 122 contra 88 de hace dos días. Las páginas de fecha con el día exacto rinden mejor: `/agenda/finde-2-y-3-de-enero` 13 % de CTR contra 2 % de las genéricas (diciembre-2026 y piletas). Las de CTR más bajo (open-park-land, memphis, margal) son fichas que se buscan por su nombre: no se tocan.
+
 ## 2026-12-28 (lunes): ronda diaria
 
 **Meta:** 1.290 sesiones en diciembre al 27/12 (596 orgánicas de Google/Bing, 315 de asistentes de IA, 290 directas, 58 de redes, 31 sin asignar). Ritmo de 7 días: 110 por día (sube desde 88; 177 a 201 diarias del 25 al 27/12); proyección 1.730 contra la meta de 2.000; faltan unas 178 por día. No está en camino, pero se acerca. Search Console (28/11 a 26/12), clics / impr. / pos.: feriado-8-de-diciembre 70 / 1.247 / 8,4; `/agenda/este-finde` 50 / 816 / 8,7 (se mide el 10/01); fin-de-ano 26 / 429 / 5,2; piletas 23 / 972 / 8,8 (se mide el 07/01); gratis 18 / 445 / 10,5 (se mide el 08/01); navidad 13 / 336 / 8,3; enero-2027 12 / 224 / 5,9; `/agenda/finde-2-y-3-de-enero` 8 / 61 / 13 % (pos. 5,3). **Bing:** `bing.json` generado hoy (28/12), al día; volumen mínimo.

@@ -245,6 +245,12 @@ describe('fábrica de findes', () => {
     expect(copiaVisible(`https://www.chehagamos.com${ruta}`, { 'finde-2-y-3-de-enero': 'este-finde' })).toBe('https://www.chehagamos.com/agenda/este-finde');
   });
 
+  it('Carnaval: el título de buscador dice los dos feriados (8 y 9) y el martes vuelve al de siempre', () => {
+    const lunes = landingFromPath('/agenda/carnaval', '2027-01-20');
+    expect(lunes?.seoTitle).toBe('Qué hacer en Carnaval 2027 en Buenos Aires: feriados 8 y 9 de febrero');
+    expect(landingFromPath('/agenda/carnaval', '2027-02-09')?.seoTitle).not.toContain('8 y 9');
+  });
+
   it('las fechas anuales nunca se quedan sin próxima: ninguna da 404 al día siguiente', () => {
     for (const f of FECHAS.filter((x) => !x.finde)) expect(landingFromPath(`/agenda/${f.slug}`, '2027-12-01'), f.slug).not.toBeNull();
     expect(landingFromPath('/agenda/carnaval', '2027-02-09')?.title).toContain('martes 9 de febrero');
