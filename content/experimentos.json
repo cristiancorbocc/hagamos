@@ -1190,6 +1190,29 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (28/12/2026)"
+    },
+    {
+      "id": "M-2912-este-finde-feriado",
+      "area": "producto",
+      "titulo": "Feriado que toca el finde, a la vista arriba de /agenda/este-finde",
+      "hipotesis": "Si quien llega a /agenda/este-finde ve arriba que el viernes 1/1 es feriado y un acceso a /agenda/ano-nuevo, encuentra el finde largo completo y rebota menos.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "content/analytics/latest.json → landings /agenda/este-finde (bounceRate, sessions) y /agenda/ano-nuevo (vistas)"
+      },
+      "fuente": "GA4",
+      "linea_base": {
+        "valor": 0.17,
+        "nota": "al 29/12: rebote 17 % con 122 sesiones (landing); el feriado solo en la FAQ del pie"
+      },
+      "umbral": {
+        "texto": "rebote ≤ 15 % con ≥ 80 sesiones del 30/12 al 03/01"
+      },
+      "inicio": "2026-12-29",
+      "lectura": "2027-01-04",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (29/12/2026)"
     }
   ]
 }
