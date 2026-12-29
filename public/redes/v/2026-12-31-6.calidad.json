@@ -1,0 +1,25 @@
+{
+  "guion": "ad298e5d17197f7d",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3178456,
+  "seconds": 42.7,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-29",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Dirt Rhodes», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-29T20:17:55.337Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "f7d6a6770eaa9b220daa77fee4c4a411345702a23ef5dc875fa9e0363998c6ad"
+}
