@@ -1258,6 +1258,10 @@ Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min 
     mixta, porque cubre el nombre con cualquier diseño y el logo todavía figura como provisional (`brand/MARCA_CHE_HAGAMOS.md`). Los
     servicios se marcan con los nombres de TMclass aceptados por INPI-AR; escribir términos propios alarga el trámite. Presentar, firmar
     y pagar es del dueño. No es opinión legal.
+  - **Servicios (29/12/2026):** 11 en la clase 41: información sobre entretenimiento, recreación, cultura, entradas, música, cartelera de
+    cine y deporte; publicaciones y videos en línea; juegos en línea; y puntajes de usuarios. 4 en la 35: publicidad en línea, alquiler de
+    espacios publicitarios en línea, difusión de anuncios y colocación de anuncios para terceros. Quedan para más adelante, cada una como
+    otra solicitud: 43 (información de restaurantes) y 39 (información sobre viajes, por las escapadas).
 
 ## CI de main en rojo por qa:flujos: arreglo en la portada (11/12/2026)
 - Desde las 17:48 UTC del 11/12 el control de main fallaba en `npm run qa:flujos` (lint, tests, build y peso pasaban):
