@@ -23,6 +23,10 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://centroanafrank.com.ar/": {
+  "costo": null,
+  "leida": "2026-12-29"
+ },
  "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/": {
   "costo": null,
   "leida": "2026-12-26"
@@ -79,6 +83,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://entradasba.buenosaires.gob.ar/evento/b07a12e5-4e35-4a2d-b358-5b5e67690d53": {
+  "costo": null,
+  "leida": "2026-12-29"
+ },
  "https://feverup.com/m/456236": {
   "costo": "entrada",
   "leida": "2026-12-28"
@@ -114,6 +122,18 @@
  "https://malba.org.ar/evento/belkis-ayon-mito-y-desobediencia/": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://malba.org.ar/evento/viva-frida/": {
+  "costo": null,
+  "leida": "2026-12-29"
+ },
+ "https://museomoderno.org/exposiciones/bosques-umbral/": {
+  "costo": null,
+  "leida": "2026-12-29"
+ },
+ "https://museomoderno.org/exposiciones/luis-camnitzer-todo-por-aprender/": {
+  "costo": null,
+  "leida": "2026-12-29"
  },
  "https://nicetoclub.com/agenda/": {
   "costo": null,
@@ -182,6 +202,10 @@
  "https://sansilvestrebuenosaires.com/2026/": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://sturlaviajes.tur.ar/es/exp/PostalesdeBuenosAires": {
+  "costo": null,
+  "leida": "2026-12-29"
  },
  "https://teatrina.com/obras/a-ciegas-gourmet-el-bar-de-don-martinez": {
   "costo": null,
@@ -592,10 +616,6 @@
   "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/chapeaux-en-vivo": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/chaplin-by-nevani-cine-mudo-con-musica-en-vivo": {
   "costo": "entrada",
   "leida": "2026-12-26"
  },
@@ -1307,10 +1327,6 @@
   "costo": "entrada",
   "leida": "2026-12-28"
  },
- "https://teatrina.com/obras/la-kermesse": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/la-marshall-milonga-queer": {
   "costo": null,
   "leida": "2026-12-26"
@@ -1511,10 +1527,6 @@
   "costo": null,
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/lunes-de-jazz-angel-sucheras-trio": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/maliclub": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -1579,20 +1591,12 @@
   "costo": "entrada",
   "leida": "2026-12-28"
  },
- "https://teatrina.com/obras/maza-jacinto-piazzolla-nuevas-musicas": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/menos-lunes-stand-up": {
   "costo": "gorra",
   "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/mercedes-morano-a-chance-on-love-new-album-release-jazz-series": {
   "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/mestiza-portena": {
-  "costo": null,
   "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/mi-amiga-la-oscuridad": {
@@ -2095,10 +2099,6 @@
   "costo": null,
   "leida": "2026-12-27"
  },
- "https://teatrina.com/obras/stanley-jordan": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/suavecita": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -2419,6 +2419,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://ticketera.bebopclub.com.ar/evento/3587037a-0423-4f70-a974-d1ad1a922759": {
+  "costo": "entrada",
+  "leida": "2026-12-29"
+ },
  "https://ticketera.bebopclub.com.ar/evento/3d236340-7c2a-4954-a1ea-3389146746cb": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -2434,6 +2438,10 @@
  "https://ticketera.bebopclub.com.ar/evento/5403c985-3a40-4cdf-b26f-e6ceba828898": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://ticketera.bebopclub.com.ar/evento/565ff0bf-c330-4f5f-9170-0394d199b918": {
+  "costo": "entrada",
+  "leida": "2026-12-29"
  },
  "https://ticketera.bebopclub.com.ar/evento/5a8712c0-d9da-458a-8331-68d65764bc87": {
   "costo": "entrada",
@@ -2495,10 +2503,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://ticketera.bebopclub.com.ar/evento/e13a831d-67fa-4b0a-b870-b444d9dd785f": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://ticketera.bebopclub.com.ar/evento/fba9900e-d8d7-4b10-adb6-bbc49c0521ba": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -2510,6 +2514,22 @@
  "https://turismo.buenosaires.gob.ar/es/24-48-72/sinpausa": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://turismo.buenosaires.gob.ar/es/article/candlelight?QHS2026": {
+  "costo": null,
+  "leida": "2026-12-29"
+ },
+ "https://turismo.buenosaires.gob.ar/es/article/descubr%C3%AD-buenos-aires-desde-el-bus-tur%C3%ADstico?dsd=QHS?QHS2026": {
+  "costo": null,
+  "leida": "2026-12-29"
+ },
+ "https://turismo.buenosaires.gob.ar/es/article/mafalda-inmersiva?QHS2026": {
+  "costo": null,
+  "leida": "2026-12-29"
+ },
+ "https://turismo.buenosaires.gob.ar/es/article/mirador-obelisco?QHS2026": {
+  "costo": null,
+  "leida": "2026-12-29"
  },
  "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad": {
   "costo": null,
@@ -2547,6 +2567,18 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/miju-museo-de-la-imaginaci%C3%B3n-y-el-juego?QHS2026": {
+  "costo": null,
+  "leida": "2026-12-29"
+ },
+ "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-participativo-de-ciencias?QHS2026": {
+  "costo": null,
+  "leida": "2026-12-29"
+ },
+ "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-colon?QHS2026": {
+  "costo": null,
+  "leida": "2026-12-29"
+ },
  "https://venti.live/evento/a-o-nuevo-con-ustedes": {
   "costo": null,
   "leida": "2026-12-26"
@@ -2554,6 +2586,10 @@
  "https://venti.live/evento/alarico-7-horas": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://venti.live/evento/andando-descalzo-ntimo-cumbiero-en-niceto-club": {
+  "costo": "entrada",
+  "leida": "2026-12-29"
  },
  "https://venti.live/evento/anjunadeep-buenos-aires-archi-open-air-by-2gthr-20-02": {
   "costo": "entrada",
@@ -2619,6 +2655,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://venti.live/evento/desorden-2-ene-niceto-bar": {
+  "costo": null,
+  "leida": "2026-12-29"
+ },
  "https://venti.live/evento/desorden-niceto-bar": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -2651,6 +2691,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://venti.live/evento/kilombo-jueves-31-12-a-o-nuevo-en-casa-en-niceto-bar": {
+  "costo": "entrada",
+  "leida": "2026-12-29"
+ },
  "https://venti.live/evento/la-mono-y-baltasar-comotto-en-niceto-club-18-a-os": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -2662,6 +2706,10 @@
  "https://venti.live/evento/midnight-rap-por-ciclo-acapulco-en-niceto-bar": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://venti.live/evento/milviernes-lady-ant-yami-carlomagno-en-niceto-bar": {
+  "costo": null,
+  "leida": "2026-12-29"
  },
  "https://venti.live/evento/missa-fa-got-en-niceto-club-18-a-os": {
   "costo": "entrada",
@@ -2827,10 +2875,6 @@
   "costo": "gratis",
   "leida": "2026-12-26"
  },
- "https://www.cckonex.org/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://www.crizia.com.ar/crizia/": {
   "costo": null,
   "leida": "2026-12-26"
@@ -2854,5 +2898,9 @@
  "https://www.latrastienda.com": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://www.microteatro.com.ar/": {
+  "costo": null,
+  "leida": "2026-12-29"
  }
 }

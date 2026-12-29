@@ -2,6 +2,12 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-29
+
+- Agenda `cur-bebop-big-band-lunes-diciembre` (Bebop Big Band: lunes de diciembre): [fecha] ya terminó
+- Agenda `cur-la-bomba-de-tiempo-konex-2026` (La Bomba de Tiempo: los lunes en el Konex): [fecha] ya terminó
+- Agenda `cur-milonga-de-campeones-casa-de-la-cultura-28-dic-2026` (Milonga de Campeones en la Casa de la Cultura): [fecha] ya terminó
+
 ## 2026-12-23
 
 - Agenda `cur-un-sueno-navideno-colon-2026` (Un sueño navideño (Colón para niños)): [fecha] ya terminó

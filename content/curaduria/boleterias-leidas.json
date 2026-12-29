@@ -551,6 +551,10 @@
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/coral-studio-01-01-1021": {
+    "leida": "2026-12-29",
+    "resultado": "sin fecha de inicio"
+  },
   "https://events.flashpass.com.ar/eventos/coral-studio-09-01-760": {
     "leida": "2026-12-24",
     "resultado": "ok"
@@ -707,6 +711,10 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/jueves-3112-bronx-nye-351": {
+    "leida": "2026-12-29",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/juli-giuliani-en-argentina-6335": {
     "leida": "2026-12-22",
     "resultado": "sin localidad"
@@ -825,6 +833,10 @@
   },
   "https://events.flashpass.com.ar/eventos/martes-2601-bqe-beach-2027-5789": {
     "leida": "2026-12-21",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/mati-astroza-nye-27-8462": {
+    "leida": "2026-12-29",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/merry-christmas-by-honey-8131": {
@@ -1356,8 +1368,8 @@
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/universitaria-new-year-27-moscu-creta-buenos-aires-jueves-31-diciembre-copia-7703": {
-    "leida": "2026-12-22",
-    "resultado": "ok"
+    "leida": "2026-12-29",
+    "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/universitaria-santa-christmas-moscu-creta-buenos-aires-jueves-24-diciembre-7985": {
     "leida": "2026-12-22",
@@ -1475,6 +1487,10 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://livepass.com.ar/events/cover-kai-en-cafe-berlin-2027-03-06-23-00-00-0300": {
+    "leida": "2026-12-29",
+    "resultado": "ok"
+  },
   "https://livepass.com.ar/events/ctm-en-san-miguel": {
     "leida": "2026-12-28",
     "resultado": "fuera de CABA (coordenadas)"
@@ -1536,7 +1552,7 @@
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://livepass.com.ar/events/fernanda-vega-en-cafe-berlin-2027-03-07-20-30-00-0300": {
-    "leida": "2026-12-22",
+    "leida": "2026-12-29",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/fernando-sanjiao-en-cafe-berlin-2027-01-15-20-45-00-0300": {
