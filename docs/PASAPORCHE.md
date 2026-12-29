@@ -41,6 +41,8 @@ El botón Atrás del celular vuelve de pantalla en pantalla. Durante el alta y l
 
 - **Check-in:** la persona toca «Hacer check-in» y el celular da la ubicación. Vale a 50 metros o menos del **borde** del lugar
   (contorno de OpenStreetMap). Si la señal tiene un error de más de 60 metros, se pide probar de nuevo. Un sello por lugar, sin repetir.
+- **Sin permiso de ubicación** (dueño, 29/12): pantalla «Falta tu permiso» con 3 pasos para iPhone o Android, según el celular; si no se reconoce,
+  los dos. Los nombres de los menús salen de la ayuda de Apple y Google: si cambian, se corrigen en `PASOS_PERMISO`.
 - **Sello:** plateado con el check-in; **dorado con 2 fotos** (hasta 3 por lugar). La foto nunca es obligatoria.
 - **Licencia:** con los 10 lugares sale la clase A, por 90 días. El día 91 se abren 5 lugares más; con los 15 sale la B, por 120 días.
   Cada barrio tiene su licencia. Recoleta y San Telmo solo tienen los 10 primeros: ahí no se promete ni se abre nada más hasta cargar otros 5.
@@ -60,7 +62,7 @@ El botón Atrás del celular vuelve de pantalla en pantalla. Durante el alta y l
 - **Fotos:** con cuenta, una queda de recuerdo en el Pasaporche, en tamaño chico, y se cambia cuando la persona quiera. Sin cuenta, las
   fotos no se guardan: solo cuentan para el dorado y sirven para compartir en el momento.
 - **Compartir:** todo se vuelve una imagen para historias (1080 × 1920), que se arma en el celular.
-- **Al sellar:** se muestra el próximo lugar sin sellar más cercano y un enlace al Mapa del sitio (`/mapa#cerca`).
+- **Al sellar:** se muestra el próximo lugar sin sellar más cercano («Te queda cerca» solo hasta 1 km; más lejos, «El próximo»; dueño, 29/12) y un enlace al Mapa del sitio (`/mapa#cerca`).
 
 ## Estado al 29/12/2026
 

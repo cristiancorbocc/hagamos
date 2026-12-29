@@ -4,6 +4,8 @@ import { BARRIOS, lugaresDe, type BarrioId, type Lugar, type Punto } from './lug
 import type { AnimalId } from './reglasCuenta';
 
 export const RADIO_METROS = 50;
+/** Hasta acá se dice «Te queda cerca» (dueño, 29/12/2026); más lejos es «El próximo». */
+export const CERCA_METROS = 1000;
 /** Con peor precisión que esta, el celular no sabe bien dónde está: se pide probar de nuevo. */
 export const PRECISION_MAXIMA = 60;
 export const FOTOS_PARA_DORADO = 2;

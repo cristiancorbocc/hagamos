@@ -124,6 +124,25 @@
   border: 1px solid var(--border);
   border-radius: var(--r-dialog);
 }
+.pas-permiso {
+  margin-bottom: var(--s4);
+  padding: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-dialog);
+}
+.pas-permiso h2 {
+  margin: 0 0 var(--s2);
+  font-size: 1.125rem;
+}
+.pas-permiso ol {
+  display: grid;
+  gap: var(--s2);
+  margin: 0;
+  padding-left: 1.5rem;
+}
+.pas-permiso li::marker {
+  font-weight: 800;
+}
 .pas-proximo p {
   margin: 0 0 var(--s2);
 }

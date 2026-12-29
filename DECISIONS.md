@@ -136,6 +136,8 @@ si se puede medir lleva un control que frena la pieza. Las cinco de hoy son las 
 
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
+- **Pasaporche, check-in en la calle** (dueño, 29/12, sobre el video: «Hacé las dos»): sin permiso de ubicación se explican los pasos para iPhone y
+  Android; «Te queda cerca» se dice solo hasta 1 km.
 - **Pasaporche, librito y menos vueltas** (dueño, 29/12, sobre el video): «no quiero ver más la palabra pasaporte, tiene que ser pasaporche»; los colores del sello
   «hay que explicarlo después»; «hacés 1, 2 y 3, estás participando»; lo que no se guarda «va en términos y condiciones»; nada de pestañas («un coso de
   Excel»): «cada hoja debería moverse como si fuera un librito». Hecho el mismo día. Reemplaza a «pasaporte porteño».

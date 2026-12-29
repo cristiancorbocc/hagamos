@@ -341,6 +341,32 @@ describe('recorrido', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Rosedal: sello plateado' }));
     expect(screen.queryByText(/^Te queda cerca:|^También estás en:/)).toBeNull();
   });
+  it('el próximo dice «Te queda cerca» solo hasta 1 km', async () => {
+    const rosedal = lugar('rosedal')!;
+    const [lat, lng] = rosedal.contorno[0]!;
+    const lejos = LUGARES.filter((l) => l.id !== 'rosedal' && distancia([lat, lng], l.contorno) <= 1000);
+    guardar(lejos.reduce((e, l) => sellar(e, l.id, '2027-01-08'), CON_PASAPORTE));
+    gps(lat, lng);
+    abrirPalermo();
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
+    await act(async () => fireEvent.click(await screen.findByRole('button', { name: 'Sellar Rosedal' })));
+    expect(await screen.findByText(/^El próximo:/)).toBeInTheDocument();
+    expect(screen.queryByText(/^Te queda cerca:/)).toBeNull();
+  });
+  it.each([
+    ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', ['En iPhone']],
+    ['Mozilla/5.0 (Linux; Android 15; Pixel 9)', ['En Android']],
+    ['Mozilla/5.0 (Windows NT 10.0)', ['En iPhone', 'En Android']],
+  ])('sin permiso de ubicación: explica cómo darlo en %s', async (ua, titulos) => {
+    const espia = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(ua);
+    Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { clearWatch: vi.fn(), watchPosition: (_: PositionCallback, mal: PositionErrorCallback) => (setTimeout(() => mal({ code: 1, PERMISSION_DENIED: 1 } as GeolocationPositionError), 0), 1) } });
+    abrirPalermo();
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
+    expect(await screen.findByRole('heading', { name: 'Falta tu permiso' })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { name: /^En (iPhone|Android)$/ }).map((h) => h.textContent)).toEqual(titulos);
+    expect(screen.getByRole('button', { name: 'Probar de nuevo' })).toBeInTheDocument();
+    espia.mockRestore();
+  });
   it('la licencia se comparte solo mientras está vigente', () => {
     const diez = (fecha: string) => LUGARES.slice(0, 10).reduce((e, l) => sellar(e, l.id, fecha), CON_PASAPORTE);
     guardar(diez(hoyBA()));

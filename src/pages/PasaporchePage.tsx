@@ -47,6 +47,7 @@ import {
   sumarDias,
   sumarFoto,
   textoDistancia,
+  CERCA_METROS,
   ubicar,
   activosHoy,
   licencias,
@@ -65,6 +66,7 @@ type Pantalla =
   | { tipo: 'barrio'; id: BarrioId }
   | { tipo: 'buscando' }
   | { tipo: 'error'; texto: string }
+  | { tipo: 'permiso' }
   | { tipo: 'entrar' }
   | { tipo: 'cuenta' }
   | { tipo: 'resultado'; r: Resultado; lectura: Lectura }
@@ -79,6 +81,34 @@ const enHistorial = () => (window.history.state as { pas?: Guardada } | null)?.p
 const leerHistorial = () => enHistorial()?.p ?? null;
 const ESPERA_MS = 10_000;
 const PRECISION_BUENA = 20;
+
+/** Los nombres de cada menú salen de la ayuda de Apple y de Google (29/12/2026). */
+const PASOS_PERMISO = [
+  {
+    celular: 'iPhone',
+    es: /iPhone|iPad|iPod/,
+    pasos: [
+      <>En tu iPhone, abrí <strong>Configuración</strong>, <strong>Privacidad y seguridad</strong>, <strong>Localización</strong>.</>,
+      <>Prendela, tocá <strong>Sitios web de Safari</strong> y elegí cualquiera menos <strong>Nunca</strong>. Si usás Chrome, buscá Chrome en esa lista.</>,
+      <>Volvé acá, recargá la página y probá otra vez. Cuando te pregunte, tocá <strong>Permitir</strong>.</>,
+    ],
+  },
+  {
+    celular: 'Android',
+    es: /Android/,
+    pasos: [
+      <>En Chrome, tocá los <strong>tres puntitos</strong> de arriba y después <strong>Controles del sitio</strong>.</>,
+      <>Entrá en <strong>Permisos</strong>, tocá <strong>Ubicación</strong> y elegí <strong>Permitir</strong>.</>,
+      <>Fijate que la ubicación del celular esté prendida, volvé acá y probá de nuevo.</>,
+    ],
+  },
+];
+/** Los pasos del celular de cada uno; si no se reconoce, se muestran los dos. */
+const pasosPermiso = () => {
+  const suyo = PASOS_PERMISO.filter((x) => x.es.test(navigator.userAgent));
+  return suyo.length === 1 ? suyo : PASOS_PERMISO;
+};
+class SinPermiso extends Error {}
 
 /** Escucha el GPS hasta 10 segundos y se queda con la lectura más precisa: la primera suele venir de las antenas. */
 function leerUbicacion(): { promesa: Promise<Lectura>; cancelar: () => void } {
@@ -107,7 +137,7 @@ function leerUbicacion(): { promesa: Promise<Lectura>; cancelar: () => void } {
       (e) => {
         if (e.code !== e.PERMISSION_DENIED) return; // sin señal todavía: se espera hasta el final
         cerrar();
-        mal(new Error('Falta el permiso de ubicación. Activalo para este sitio en el navegador y probá de nuevo.'));
+        mal(new SinPermiso());
       },
       { enableHighAccuracy: true, maximumAge: 0, timeout: ESPERA_MS },
     );
@@ -331,7 +361,7 @@ export function PasaporchePage() {
       if (primero) guardar(anotar(leer(), { lugar: primero.lugar.nombre, metros: primero.metros, precision: Math.round(l.precision), hora: ahora(), valio: r.tipo === 'aca' }));
       setP({ tipo: 'resultado', r, lectura: l });
     } catch (e) {
-      setP({ tipo: 'error', texto: e instanceof Error ? e.message : 'No pudimos ver dónde estás.' });
+      setP(e instanceof SinPermiso ? { tipo: 'permiso' } : { tipo: 'error', texto: e instanceof Error ? e.message : 'No pudimos ver dónde estás.' });
     }
   };
   /** Arma la imagen en el celular y abre el menú para compartir; donde no existe, la guarda. */
@@ -440,6 +470,29 @@ export function PasaporchePage() {
           <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'barrio', id: barrio })}>
             Cancelar
           </button>
+        </div>
+      </>
+    );
+  } else if (p.tipo === 'permiso') {
+    cuerpo = (
+      <>
+        {h1('Falta tu permiso')}
+        <p>Para sellar, el juego tiene que ver que estás en el lugar. Se arregla así:</p>
+        {pasosPermiso().map(({ celular, pasos }) => (
+          <section key={celular} className="pas-permiso">
+            <h2>En {celular}</h2>
+            <ol>
+              {pasos.map((x, i) => (
+                <li key={i}>{x}</li>
+              ))}
+            </ol>
+          </section>
+        ))}
+        <div className="pas-botones">
+          <button type="button" className="btn btn--primary" onClick={() => void checkIn()}>
+            Probar de nuevo
+          </button>
+          {volver}
         </div>
       </>
     );
@@ -775,7 +828,7 @@ export function PasaporchePage() {
         {sigue ? (
           <div className="pas-proximo">
             <p>
-              {sigue.metros <= RADIO_METROS ? 'También estás en: ' : 'Te queda cerca: '}
+              {sigue.metros <= RADIO_METROS ? 'También estás en: ' : sigue.metros <= CERCA_METROS ? 'Te queda cerca: ' : 'El próximo: '}
               <strong>{sigue.lugar.nombre}</strong>
               {sigue.metros <= RADIO_METROS ? '.' : `, a ${textoDistancia(sigue.metros < 1000 ? Math.round(sigue.metros / 10) * 10 : sigue.metros)} en línea recta.`}
             </p>
