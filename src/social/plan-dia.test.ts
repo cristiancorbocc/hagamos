@@ -30,8 +30,8 @@ describe('plan del día', () => {
     expect(p.map((t) => t.hora)).toEqual(seis);
     expect(p[0]?.stem).toBe('2026-12-29-3');
   });
-  it('con 4 turnos (desde enero) son 3 y 1', () => {
-    const p = armarPlan({ fecha: '2027-01-02', pesos }) as Turno[];
+  it('con 4 turnos (desde febrero) son 3 y 1', () => {
+    const p = armarPlan({ fecha: '2027-02-02', pesos }) as Turno[];
     expect(p.map((t) => t.rol).sort()).toEqual(['probar', 'rinde', 'rinde', 'rinde']);
   });
   it('la prueba abierta tiene su turno mientras le falten piezas y dentro de sus fechas', () => {
@@ -62,7 +62,7 @@ describe('plan del día', () => {
 describe('mitad de entretenimiento (dueño, 28/12/2026)', () => {
   const mundos = (p: Turno[]) => p.filter((t) => t.mundo).map((t) => t.mundo);
   it('3 de 6 turnos y 2 de 4 llevan un mundo, distinto y que entra en su molde', () => {
-    for (const [p, n] of [[plan(), 3], [armarPlan({ fecha: '2027-01-02', pesos }) as Turno[], 2]] as const) {
+    for (const [p, n] of [[plan(), 3], [armarPlan({ fecha: '2027-02-02', pesos }) as Turno[], 2]] as const) {
       expect(mundos(p)).toHaveLength(n);
       expect(new Set(mundos(p)).size).toBe(n);
       for (const t of p.filter((x) => x.mundo)) expect(MUNDOS_POR_MOLDE[t.molde]).toContain(t.mundo);
@@ -70,7 +70,7 @@ describe('mitad de entretenimiento (dueño, 28/12/2026)', () => {
   });
   it('se cumple aunque lo que más rinde sea todo gratis y cultural, y nunca en el turno de una prueba', () => {
     const cultural = { moldes: { 'gratis-y-bueno': { indice: 3, n: 9 }, 'barrio-que-no': { indice: 2.5, n: 9 }, 'escapada-sin-auto': { indice: 2, n: 1 } } };
-    expect(mundos(armarPlan({ fecha: '2027-01-02', pesos: cultural }) as Turno[])).toHaveLength(2);
+    expect(mundos(armarPlan({ fecha: '2027-02-02', pesos: cultural }) as Turno[])).toHaveLength(2);
     const conPrueba = plan({ pruebas: [{ ...prueba, aplica: { molde: 'a-o-b' } }] });
     expect(conPrueba.find((t) => t.prueba)?.mundo).toBeUndefined();
     expect(mundos(conPrueba)).toHaveLength(3);

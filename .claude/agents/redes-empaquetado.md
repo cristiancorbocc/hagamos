@@ -47,7 +47,7 @@ inventado); `validate.mjs` revisa los cinco copys, Threads incluido aunque lo ar
 - El video llega a la bandeja **sin texto** y se mira sin sonido: tiene que entenderse solo.
 - `tiktok.title` (hasta 90 caracteres) con la búsqueda adelante; `tiktok.caption`: una línea, la pregunta y 3 o 4
   hashtags (#BuenosAires, #QueHacerEnBuenosAires y uno del tema). El dueño lo copia de `public/redes/p/textos.html`.
-- Turnos: los de `slotsFor(<fecha>)` (6 por día desde el 10/12/2026: 08:00, 12:30, 15:30, 18:30, 20:30, 22:00; 4 desde el 30/01/2027). Lista de lo derogado: `docs/PRINCIPIOS.md`.
+- Turnos: los de `slotsFor(<fecha>)` (6 por día desde el 10/12/2026: 08:00, 12:30, 15:30, 18:30, 20:30, 22:00; 4 desde el 01/02/2027: 08:00, 15:30, 18:30, 22:00). Lista de lo derogado: `docs/PRINCIPIOS.md`.
 - Número a mirar: **vistas** (`datos/tiktok.json`). Si hay publicaciones de días anteriores que no salieron (el dueño
   no tocó Publicar), avisá al SMM para `para-el-dueno.md`. Sin audios en tendencia ni respuestas por API.
 
