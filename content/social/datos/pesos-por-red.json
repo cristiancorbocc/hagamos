@@ -989,15 +989,15 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.18,
+     "peso": 0.179,
      "n": 11,
      "indice": 1.37,
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.251,
+     "peso": 0.252,
      "n": 6,
-     "indice": 2,
+     "indice": 2.01,
      "estado": "explotar"
     },
     "sin-sufrir": {
@@ -1058,7 +1058,7 @@
     },
     "Gratis": {
      "n": 15,
-     "seguidores": 1657,
+     "seguidores": 1658,
      "indice": 1.06
     },
     "¿Adiviná dónde es?": {
@@ -1238,17 +1238,17 @@
     },
     "Historia y datos": {
      "n": 24,
-     "seguidores": 2305,
+     "seguidores": 2306,
      "indice": 0.94
     },
     "Paseos": {
      "n": 17,
-     "seguidores": 2683,
+     "seguidores": 2684,
      "indice": 1.45
     },
     "Barrios": {
      "n": 5,
-     "seguidores": 1023,
+     "seguidores": 1026,
      "indice": 1.61
     },
     "Agenda": {
@@ -1260,12 +1260,12 @@
    "turnos": {
     "noche": {
      "n": 72,
-     "seguidores": 7093,
+     "seguidores": 7098,
      "indice": 0.95
     },
     "tarde": {
      "n": 51,
-     "seguidores": 5600,
+     "seguidores": 5601,
      "indice": 1.06
     },
     "mañana": {
@@ -1522,7 +1522,7 @@
     },
     "gratis-y-bueno × Gratis": {
      "n": 10,
-     "seguidores": 323,
+     "seguidores": 324,
      "indice": 0.47
     },
     "mito-o-verdad × Historia y datos": {
@@ -1532,7 +1532,7 @@
     },
     "de-que-barrio × Historia y datos": {
      "n": 4,
-     "seguidores": 97,
+     "seguidores": 98,
      "indice": 0.56
     },
     "sin-sufrir × Gratis": {
@@ -1547,18 +1547,18 @@
     },
     "sin-sufrir × Paseos": {
      "n": 12,
-     "seguidores": 1581,
+     "seguidores": 1582,
      "indice": 1.22
     },
     "barrio-que-no × Barrios": {
      "n": 4,
-     "seguidores": 893,
+     "seguidores": 896,
      "indice": 1.66
     },
     "a-o-b × Paseos": {
      "n": 5,
      "seguidores": 1102,
-     "indice": 1.71
+     "indice": 1.7
     },
     "se-termina × Agenda": {
      "n": 6,
@@ -1578,7 +1578,7 @@
     "barrio-que-no × San Telmo": {
      "n": 1,
      "seguidores": 375,
-     "indice": 1.66
+     "indice": 1.65
     },
     "sin-molde × Barrios": {
      "n": 1,
