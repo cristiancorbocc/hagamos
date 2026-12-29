@@ -135,6 +135,7 @@ export const CURRENT_EVENTS = AGENDA_EVENTS.filter((e) => vigente(e, todayInBuen
 export const AGENDA_REDIRECCIONES = agendaConPagina(AGENDA_CRUDA.raw, AGENDA_CRUDA.curated, todayInBuenosAires(), aliasAgenda).redirecciones;
 export { AGENDA_REDIRECCIONES_PATH };
 export { findesPasados } from './events/fechas';
+export { direccionDeHoy } from './events/idsLegibles';
 
 /** Calendarios para suscribirse del próximo finde: gratis, elegidos, chicos y música (ruta → contenido .ics). */
 export function weekendFeedFiles(): Record<string, string> {
