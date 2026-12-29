@@ -8,7 +8,7 @@ Usa las mismas reglas que la página (`src/juegos/pasaporche/motor.ts`). Es apar
   cambiar la contraseña. `POST crear`, `sello`, `foto`, `recuerdo` (elige cuál queda en el pasaporte), `quitar-foto`, `salir`, `borrar`: solo desde el propio sitio.
 - `GET fotos` y `foto/<id>`: cada persona ve solo las suyas (solo si está `FOTOS`).
 
-**Qué guarda:** mail, usuario, código de la cuenta de Google (si la usa), resultado de scrypt de la contraseña (no se puede leer),
+**Qué guarda:** mail, usuario, animal de la foto del pasaporte, código de la cuenta de Google (si la usa), resultado de scrypt de la contraseña (no se puede leer),
 versión del texto aceptado, sellos (día, hora, distancia, cantidad de fotos), ficha de cada foto y la huella de cada sesión.
 **Nunca** el nombre, la contraseña ni el punto exacto. Mismo mail con Google y con contraseña = una sola cuenta.
 
