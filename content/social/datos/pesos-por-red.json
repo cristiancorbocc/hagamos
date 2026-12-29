@@ -944,7 +944,7 @@
   },
   "youtube": {
    "metrica": "vistas",
-   "observaciones": 157,
+   "observaciones": 158,
    "moldes": {
     "se-termina": {
      "peso": 0.023,
@@ -1029,7 +1029,7 @@
     "Calor en la ciudad": {
      "n": 1,
      "seguidores": 138,
-     "indice": 1.08
+     "indice": 1.09
     },
     "Barrio en 1 minuto": {
      "n": 1,
@@ -1059,7 +1059,7 @@
     "Gratis": {
      "n": 15,
      "seguidores": 1659,
-     "indice": 1.06
+     "indice": 1.07
     },
     "¿Adiviná dónde es?": {
      "n": 2,
@@ -1069,12 +1069,12 @@
     "Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 2.02
+     "indice": 2.03
     },
     "Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.19
+     "indice": 3.21
     },
     "Hoy": {
      "n": 1,
@@ -1084,7 +1084,7 @@
     "Salir": {
      "n": 2,
      "seguidores": 537,
-     "indice": 1.64
+     "indice": 1.65
     },
     "Cultura": {
      "n": 3,
@@ -1094,7 +1094,7 @@
     "Escapadas": {
      "n": 7,
      "seguidores": 457,
-     "indice": 0.74
+     "indice": 0.75
     },
     "Plan para hoy": {
      "n": 8,
@@ -1104,12 +1104,12 @@
     "Plan para mañana": {
      "n": 1,
      "seguidores": 134,
-     "indice": 1.07
+     "indice": 1.08
     },
     "Parque Chas": {
      "n": 1,
      "seguidores": 68,
-     "indice": 0.91
+     "indice": 0.92
     },
     "San Isidro": {
      "n": 1,
@@ -1184,7 +1184,7 @@
     "Núñez": {
      "n": 1,
      "seguidores": 319,
-     "indice": 1.52
+     "indice": 1.53
     },
     "Puerto Madero": {
      "n": 1,
@@ -1224,7 +1224,7 @@
     "Historia": {
      "n": 1,
      "seguidores": 39,
-     "indice": 0.84
+     "indice": 0.85
     },
     "Marca": {
      "n": 7,
@@ -1243,13 +1243,13 @@
     },
     "Paseos": {
      "n": 18,
-     "seguidores": 2711,
-     "indice": 1.39
+     "seguidores": 2710,
+     "indice": 1.4
     },
     "Barrios": {
-     "n": 5,
-     "seguidores": 1027,
-     "indice": 1.62
+     "n": 6,
+     "seguidores": 1045,
+     "indice": 1.47
     },
     "Agenda": {
      "n": 7,
@@ -1266,19 +1266,19 @@
     "tarde": {
      "n": 51,
      "seguidores": 5603,
-     "indice": 1.06
+     "indice": 1.07
     },
     "mañana": {
-     "n": 34,
-     "seguidores": 3490,
-     "indice": 1
+     "n": 35,
+     "seguidores": 3507,
+     "indice": 0.98
     }
    },
    "moldeTema": {
     "sin-molde × Calor en la ciudad": {
      "n": 1,
      "seguidores": 138,
-     "indice": 1.08
+     "indice": 1.09
     },
     "sin-molde × Barrio en 1 minuto": {
      "n": 1,
@@ -1308,7 +1308,7 @@
     "sin-molde × Gratis": {
      "n": 4,
      "seguidores": 1313,
-     "indice": 2.25
+     "indice": 2.26
     },
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
@@ -1318,12 +1318,12 @@
     "sin-molde × Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 2.02
+     "indice": 2.03
     },
     "sin-molde × Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.19
+     "indice": 3.21
     },
     "sin-molde × Hoy": {
      "n": 1,
@@ -1333,7 +1333,7 @@
     "sin-molde × Salir": {
      "n": 2,
      "seguidores": 537,
-     "indice": 1.64
+     "indice": 1.65
     },
     "sin-molde × Cultura": {
      "n": 1,
@@ -1343,22 +1343,22 @@
     "sin-molde × Escapadas": {
      "n": 2,
      "seguidores": 255,
-     "indice": 1.09
+     "indice": 1.1
     },
     "sin-molde × Plan para hoy": {
      "n": 3,
      "seguidores": 256,
-     "indice": 0.91
+     "indice": 0.92
     },
     "sin-molde × Plan para mañana": {
      "n": 1,
      "seguidores": 134,
-     "indice": 1.07
+     "indice": 1.08
     },
     "sin-molde × Parque Chas": {
      "n": 1,
      "seguidores": 68,
-     "indice": 0.91
+     "indice": 0.92
     },
     "sin-molde × San Isidro": {
      "n": 1,
@@ -1433,7 +1433,7 @@
     "sin-molde × Núñez": {
      "n": 1,
      "seguidores": 319,
-     "indice": 1.52
+     "indice": 1.53
     },
     "sin-molde × Puerto Madero": {
      "n": 1,
@@ -1488,7 +1488,7 @@
     "historia-detras × Historia": {
      "n": 1,
      "seguidores": 39,
-     "indice": 0.84
+     "indice": 0.85
     },
     "marca × Plan para hoy": {
      "n": 1,
@@ -1513,7 +1513,7 @@
     "barrio-que-no × Caballito": {
      "n": 1,
      "seguidores": 39,
-     "indice": 0.84
+     "indice": 0.85
     },
     "a-o-b × Comer y beber": {
      "n": 4,
@@ -1547,23 +1547,23 @@
     },
     "sin-sufrir × Paseos": {
      "n": 13,
-     "seguidores": 1609,
-     "indice": 1.16
+     "seguidores": 1608,
+     "indice": 1.17
     },
     "barrio-que-no × Barrios": {
      "n": 4,
      "seguidores": 897,
-     "indice": 1.67
+     "indice": 1.68
     },
     "a-o-b × Paseos": {
      "n": 5,
      "seguidores": 1102,
-     "indice": 1.71
+     "indice": 1.72
     },
     "se-termina × Agenda": {
      "n": 6,
      "seguidores": 94,
-     "indice": 0.43
+     "indice": 0.44
     },
     "a-o-b × Cultura": {
      "n": 2,
@@ -1581,9 +1581,9 @@
      "indice": 1.66
     },
     "sin-molde × Barrios": {
-     "n": 1,
-     "seguidores": 130,
-     "indice": 1.07
+     "n": 2,
+     "seguidores": 148,
+     "indice": 0.89
     }
    }
   },
