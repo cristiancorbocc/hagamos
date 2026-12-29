@@ -35,6 +35,12 @@ export const SOLO_EN = {
   [MOLDE_CIELO]: { turnoHasta: '12:30', desde: '2027-01-02', descanso: 3 },
 };
 /**
+ * Una pieza por día de Famoso por barrio (dueño, 29/12/2026: «que meta 1 vez por día contenido»). Va dentro de los turnos del día,
+ * no suma uno (la regla de 4 h y los 4 por día siguen). La arma sola famoso-del-dia.mjs. Rota entre los turnos del medio: el
+ * primero queda para el cielo y el último para la noche. El resto del día se reparte como siempre.
+ */
+export const JUEGO_DIARIO = { molde: 'famoso-por-barrio', desde: '2027-01-01' };
+/**
  * Mundos de entretenimiento (dueño, 28/12/2026: «nos estamos yendo muy para el lado cultural… nuestra propuesta de valor
  * debe ser un poquito más total»). El plan elegía el molde pero no el tema, y sin eso todo caía en museos, parques y
  * datos históricos. La mitad de los turnos de cada día lleva un mundo de estos; la otra mitad sigue libre (gratis,
@@ -72,6 +78,13 @@ const stemDe = (fecha, hora) => `${fecha}${SLOT_STEM[hora] ?? ''}`;
 
 /** Arma el plan de un día (puro). `historia`: [{ stem, fecha, hora, molde, prueba }] de la cola, sin ese día. */
 export function armarPlan({ fecha, turnos = slotsFor(fecha), pesos = {}, historia = [], pruebas = [], moldes: todos = MOLDES_ROBOT, cielo = null }) {
+  if (fecha >= JUEGO_DIARIO.desde && turnos.length > 3 && !turnos.juegoPuesto) {
+    const m = JUEGO_DIARIO.molde, deJuego = (h) => historia.filter((x) => x.molde === m && x.hora === h);
+    const hora = turnos.slice(1, -1).sort((a, b) => deJuego(a).length - deJuego(b).length || a.localeCompare(b))[0];
+    const resto = Object.assign(turnos.filter((h) => h !== hora), { juegoPuesto: true });
+    return [...armarPlan({ fecha, turnos: resto, pesos, historia, pruebas, moldes: todos, cielo }), { hora, stem: stemDe(fecha, hora), molde: m, rol: 'fijo', motivo: 'una por día (dueño, 29/12/2026): la arma `famoso-del-dia.mjs`' }]
+      .sort((a, b) => a.hora.localeCompare(b.hora));
+  }
   const entra = (m, hora) => !SOLO_EN[m] || (hora >= (SOLO_EN[m].turnoDesde ?? '') && hora <= (SOLO_EN[m].turnoHasta ?? '24:00'));
   const moldes = todos.filter((m) => (m !== MOLDE_CIELO || cielo) && (!SOLO_EN[m] || (fecha >= SOLO_EN[m].desde && !historia.some((h) => h.molde === m && h.fecha > sumarDias(fecha, -SOLO_EN[m].descanso) && h.fecha < fecha) && turnos.some((h) => entra(m, h)))));
   const deMolde = (m) => pesos.moldes?.[m] ?? {};
@@ -208,6 +221,7 @@ export function controlar(plan, piezas = {}, tipoDe = () => undefined) {
   for (const t of plan?.turnos ?? []) {
     const p = piezas[t.stem];
     if (!p || p.borrado) continue; // el turno sin pieza lo reclama cobertura.mjs
+    if (t.molde === JUEGO_DIARIO.molde && p.molde !== t.molde) { out.push(`${t.stem} (${t.hora}): es el turno diario de Famoso por barrio y no se cambia: node scripts/social/famoso-del-dia.mjs`); continue; }
     // El mundo no se negocia con "cambioDePlan": se puede cambiar por otro de entretenimiento, no por un museo.
     if (t.mundo) {
       const tipo = tipoDe(/\/lugares\/([\w-]+)\/?$/.exec(p.link ?? '')?.[1]);

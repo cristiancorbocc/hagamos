@@ -17,6 +17,16 @@
   Va por fecha: en 2028 no aparece nada hasta releer las fuentes. No se tocan los accesos de fin de año, que son de otra página.
 - **Lo que la fuente no dice, se dice:** la Ciudad no publicó hasta qué día se reciben las cartas ni si es gratis; la ficha lo aclara y no pone «gratis».
 
+## Famoso por barrio sale de Beta, pide opinión y tiene una pieza por día en redes (dueño, 29/12/2026)
+
+- **Pedido:** «Saca a "Famosos por Barrio" de Beta, y habla con el robot de contenido para que meta 1 vez por día contenido… que diga que el juego
+  es totalmente gratuito para jugar en familia y con amigos… Suma un botón de feedback… que la placa final sea chehagamos.com/juegos».
+- **Sitio:** la tarjeta dice «Gratis» en vez de «Beta». «Contanos cómo mejorarlo» está en el inicio y al terminar: nota de 1 a 5 y comentario
+  opcional, sin pedir datos. Usa el mismo camino que «¿Valió la pena?» (evento `opinion_1` a `opinion_5` y mail).
+- **Redes, desde el 01/01/2027:** una por día dentro de los 4 turnos, 15:30 y 18:30 alternando; el 30 y el 31/12 ya estaban escritos. No se
+  suma un quinto turno: la regla de 4 h entre piezas no da. La arma un comando con los datos ya verificados del juego, así no puede inventar.
+- **Sin fotos de los famosos:** se usan las tarjetas del juego, el mapa real y una captura (regla: nada con personas reconocibles).
+
 ## Páginas duplicadas en Google: las tres eran planes que pasaron o cambiaron de dirección (29/12/2026)
 
 - **Aviso:** Search Console dio por fallida (26/12) la corrección pedida el 11/12. Leída la lista por dentro: son **3 páginas**, todas de la agenda. El

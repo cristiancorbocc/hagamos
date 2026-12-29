@@ -30,9 +30,23 @@ describe('plan del día', () => {
     expect(p.map((t) => t.hora)).toEqual(seis);
     expect(p[0]?.stem).toBe('2026-12-29-3');
   });
-  it('con 4 turnos (desde enero) son 3 y 1', () => {
+  it('con 4 turnos (desde enero) uno es de Famoso por barrio y el resto son 2 y 1', () => {
     const p = armarPlan({ fecha: '2027-01-02', pesos }) as Turno[];
-    expect(p.map((t) => t.rol).sort()).toEqual(['probar', 'rinde', 'rinde', 'rinde']);
+    expect(p.map((t) => t.rol).sort()).toEqual(['fijo', 'probar', 'rinde', 'rinde']);
+  });
+  it('Famoso por barrio va una vez por día, rota entre los turnos del medio y no se cambia por otro (dueño, 29/12/2026)', () => {
+    const historia: (Turno & { fecha: string })[] = [];
+    for (const d of ['01', '02', '03', '04']) {
+      const fecha = `2027-01-${d}`;
+      const p = armarPlan({ fecha, pesos, historia }) as Turno[];
+      expect(p).toHaveLength(4);
+      expect(p.filter((t) => t.molde === 'famoso-por-barrio')).toHaveLength(1);
+      historia.push(...p.map((t) => ({ ...t, fecha })));
+    }
+    expect(historia.filter((t) => t.molde === 'famoso-por-barrio').map((t) => t.hora)).toEqual(['15:30', '18:30', '15:30', '18:30']);
+    const otro = { turnos: [{ hora: '15:30', stem: 'a', molde: 'famoso-por-barrio' }] };
+    expect(controlar(otro, { a: { molde: 'a-o-b', cambioDePlan: 'Hoy preferimos otro tema para el turno.' } })).toHaveLength(1);
+    expect(plan().some((t) => t.molde === 'famoso-por-barrio')).toBe(false);
   });
   it('la prueba abierta tiene su turno mientras le falten piezas y dentro de sus fechas', () => {
     expect(plan({ pruebas: [prueba] }).find((t) => t.prueba === 'p1')?.molde).toBe('escapada-sin-auto');
@@ -75,15 +89,15 @@ describe('mitad de entretenimiento (dueño, 28/12/2026)', () => {
     expect(conPrueba.find((t) => t.prueba)?.mundo).toBeUndefined();
     expect(mundos(conPrueba)).toHaveLength(3);
   });
-  it('la noche va de tarde o de noche, y en 8 días salen los cuatro mundos parejos', () => {
+  it('la noche va de tarde o de noche, y en 8 días salen los cuatro mundos (con el juego diario quedan 3 turnos libres)', () => {
     const historia: (Turno & { fecha: string })[] = [];
     for (let i = 2; i < 10; i++) {
       const fecha = `2027-01-0${i}`;
-      const p = armarPlan({ fecha, pesos, historia }) as Turno[];
+      const p = armarPlan({ fecha, pesos: { moldes: { ...pesos.moldes, 'a-o-b': { indice: 1.3, n: 11 } } }, historia }) as Turno[];
       for (const t of p) if (t.mundo === 'noche') expect(t.hora >= '15:30').toBe(true);
       historia.push(...p.map((t) => ({ ...t, fecha })));
     }
-    for (const m of Object.keys(MUNDOS)) expect(historia.filter((t) => t.mundo === m).length).toBeGreaterThanOrEqual(3);
+    for (const m of Object.keys(MUNDOS)) expect(historia.filter((t) => t.mundo === m).length).toBeGreaterThanOrEqual(2);
   });
   it('el control frena un turno sin mundo o con un museo, aunque haya cambio de plan', () => {
     const p = { turnos: [{ hora: '18:30', stem: 'a', molde: 'a-o-b', mundo: 'noche' }] };

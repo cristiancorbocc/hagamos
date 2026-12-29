@@ -26,7 +26,7 @@ export type Ronda = {
 export type CorteB = Omit<CorteM, 'items'> & { items: Ronda[] };
 
 /* ---------- Mapa de barrios con cámara que entra ---------- */
-const MapaBarrio: React.FC<{ geo: string; f: number; nombre: string; VH: number }> = ({ geo, f, nombre, VH }) => {
+export const MapaBarrio: React.FC<{ geo: string; f: number; nombre: string; VH: number }> = ({ geo, f, nombre, VH }) => {
   const b = MAPA.barrios[geo];
   const VW = 900; // ventana (el alto lo da la zona segura de cada red)
   const entra = interpolate(f, [0, 22], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });

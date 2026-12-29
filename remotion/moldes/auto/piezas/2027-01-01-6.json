@@ -1,0 +1,187 @@
+{
+ "stem": "2027-01-01-6",
+ "molde": "famoso-por-barrio",
+ "tipo": "segmentos",
+ "componente": "famoso",
+ "variante": "barrio",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Marty Gots a Plan",
+  "credito": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.6,
+ "fuentes": [
+  "https://es.wikipedia.org/wiki/Carlos_Bianchi (Carlos Bianchi: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Tita_Merello (Tita Merello: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Pepe_Soriano (Pepe Soriano: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)"
+ ],
+ "fotos": {},
+ "segmentos": [
+  {
+   "k": "c1",
+   "at": 0.05,
+   "gap": 1.9,
+   "minBeats": 4,
+   "texto": "¿En qué barrio se crió Carlos Bianchi?"
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Se crió en Villa Real."
+  },
+  {
+   "k": "c2",
+   "gap": 1.9,
+   "minBeats": 4,
+   "texto": "¿Y en qué barrio nació Tita Merello?"
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Nació en San Telmo, en 1904."
+  },
+  {
+   "k": "c3",
+   "gap": 1.9,
+   "minBeats": 4,
+   "texto": "La última: ¿en qué barrio nació Pepe Soriano?"
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Nació en Colegiales, en 1929."
+  },
+  {
+   "k": "gratis",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Así se juega a Famoso por barrio. Es totalmente gratis y se juega en familia o con amigos."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Juntá a los tuyos y jugalo en chehagamos punto com barra juegos"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "albus": "gana",
+  "items": [
+   {
+    "pregunta": "¿EN QUÉ BARRIO SE CRIÓ?",
+    "nombre": "Carlos Bianchi",
+    "sub": "futbolista y DT",
+    "opciones": [
+     "Balvanera",
+     "Villa Real",
+     "Mataderos"
+    ],
+    "correcta": 1,
+    "geo": "Villa Real",
+    "etiqueta": "SE CRIÓ EN",
+    "dato": "CARLOS BIANCHI",
+    "tClaim": "@c1",
+    "tCount": "@v1-1.8",
+    "tVer": "@v1",
+    "tFin": "@c2"
+   },
+   {
+    "pregunta": "¿EN QUÉ BARRIO NACIÓ?",
+    "nombre": "Tita Merello",
+    "sub": "actriz y cantante",
+    "opciones": [
+     "Belgrano",
+     "San Telmo",
+     "Villa Ortúzar"
+    ],
+    "correcta": 1,
+    "geo": "San Telmo",
+    "etiqueta": "NACIÓ EN",
+    "dato": "EN 1904",
+    "tClaim": "@c2",
+    "tCount": "@v2-1.8",
+    "tVer": "@v2",
+    "tFin": "@c3"
+   },
+   {
+    "pregunta": "¿EN QUÉ BARRIO NACIÓ?",
+    "nombre": "Pepe Soriano",
+    "sub": "actor",
+    "opciones": [
+     "Colegiales",
+     "San Telmo",
+     "Parque Chas"
+    ],
+    "correcta": 0,
+    "geo": "Colegiales",
+    "etiqueta": "NACIÓ EN",
+    "dato": "EN 1929",
+    "tClaim": "@c3",
+    "tCount": "@v3-1.8",
+    "tVer": "@v3",
+    "tFin": "@gratis"
+   }
+  ],
+  "gratis": {
+   "t": "@gratis",
+   "chips": [
+    "¡GRATIS!",
+    "EN FAMILIA",
+    "CON AMIGOS"
+   ],
+   "tChips": [
+    "@gratis:gratis",
+    "@gratis:familia",
+    "@gratis:amigos"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Famoso por barrio",
+    "Gratis, en familia y con amigos"
+   ],
+   "marca": "@marca",
+   "url": "chehagamos.com/juegos"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gratis",
+     "texto": "El juego se llama Famoso por barrio y es totalmente gratis, para jugar en familia o con amigos."
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Qué tanta cultura porteña tenés? Probate en chehagamos punto com barra juegos"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gratis",
+     "texto": "Es una ronda de Famoso por barrio, un juego totalmente gratis para jugar en familia o con amigos. Son de dos a cuatro equipos, con una sola pantalla y sin registrarse."
+    },
+    {
+     "k": "cierre",
+     "texto": "Suscribite y jugalo en chehagamos punto com barra juegos"
+    }
+   ]
+  }
+ }
+}
