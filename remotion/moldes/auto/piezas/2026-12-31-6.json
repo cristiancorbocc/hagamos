@@ -1,362 +1,187 @@
 {
-  "stem": "2026-12-31-6",
-  "molde": "a-o-b",
-  "tipo": "segmentos",
-  "componente": "duelo",
-  "musica": {
-    "fuente": "incompetech",
-    "titulo": "Quirky Dog",
-    "credito": "Música: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ "stem": "2026-12-31-6",
+ "molde": "famoso-por-barrio",
+ "tipo": "segmentos",
+ "componente": "famoso",
+ "variante": "barrio",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Marty Gots a Plan",
+  "credito": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.6,
+ "fuentes": [
+  "https://es.wikipedia.org/wiki/Carlos_Bianchi (Carlos Bianchi: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Tita_Merello (Tita Merello: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Pepe_Soriano (Pepe Soriano: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)"
+ ],
+ "fotos": {},
+ "segmentos": [
+  {
+   "k": "c1",
+   "at": 0.05,
+   "gap": 1.9,
+   "minBeats": 4,
+   "texto": "¿En qué barrio se crió Carlos Bianchi?"
   },
-  "rate": "+18%",
-  "zonaAbajo": 420,
-  "cola": 1.3,
-  "fuentes": [
-    "https://theargentineexperience.com/es/cena-menu-interactivo-maridaje-vinos-buenos-aires/ (oficial, leída 29/12/2026: menú interactivo con maridaje de vinos; armás tu propia empanada con el pliegue del repulgue y preparás chimichurri; cinco vinos argentinos; mesa comunitaria con otros viajeros; se reserva en la web)",
-    "https://theargentineexperience.com/blog/christmas-new-years-buenos-aires/ (oficial, leída 29/12/2026: es un supper club interactivo en Palermo y abre el 24, 25 y 31 de diciembre y el 1 de enero, con horarios especiales)",
-    "https://barmagico.com.ar/preguntasfrecuentes (oficial, leída 29/12/2026: Bar Mágico está en Carlos Calvo 1631, barrio de San Cristóbal; abre al público los viernes y sábados por la noche; dos shows por noche, cada uno con su entrada, que se paga por anticipado o en el momento según disponibilidad)",
-    "https://barmagico.com.ar/que-somos/ (oficial, leída 29/12/2026: magia de cerca en una sala adaptada, para 30 personas; barra de tragos en el intervalo; show de escenario en la sala principal, para 60 personas)"
-  ],
-  "fotos": {
-    "e1": {
-      "prensa": {
-        "url": "https://theargentineexperience.com/wp-content/uploads/2025/06/AN7A3659-min.webp",
-        "pagina": "https://theargentineexperience.com/es/cena-menu-interactivo-maridaje-vinos-buenos-aires/",
-        "de": "The Argentine Experience"
-      }
-    },
-    "e2": {
-      "prensa": {
-        "url": "https://theargentineexperience.com/wp-content/uploads/2025/06/picada.webp",
-        "pagina": "https://theargentineexperience.com/es/cena-menu-interactivo-maridaje-vinos-buenos-aires/",
-        "de": "The Argentine Experience"
-      }
-    },
-    "m1": {
-      "prensa": {
-        "url": "https://barmagico.com.ar/wp-content/uploads/2025/04/butacas-70-scaled.jpg",
-        "pagina": "https://barmagico.com.ar/",
-        "de": "Bar Mágico"
-      }
-    },
-    "m2": {
-      "pexels": 4722571
-    }
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Se crió en Villa Real."
   },
-  "segmentos": [
-    {
-      "k": "intro",
-      "at": 0,
-      "pad": 0.05,
-      "gap": 0.3,
-      "texto": "¿Empanadas en The Argentine Experience, en Palermo, o magia en Bar Mágico, en San Cristóbal? Sin tibios."
-    },
-    {
-      "k": "a",
-      "gap": 0.3,
-      "minBeats": 8,
-      "texto": "A: en The Argentine Experience, en Palermo, armás tu empanada con repulgue y cenás en una mesa compartida, con vinos argentinos."
-    },
-    {
-      "k": "b",
-      "gap": 0.3,
-      "minBeats": 8,
-      "texto": "B: en Bar Mágico, en San Cristóbal, los viernes y sábados ves magia de cerca, en una sala para treinta personas, y te tomás un trago entre show y show."
-    },
-    {
-      "k": "duelo",
-      "gap": 0.5,
-      "minBeats": 6,
-      "texto": "Los dos son pagos. A se reserva y se cena. B va con una entrada por show y te asombrás sin entender cómo lo hacen."
-    },
-    {
-      "k": "porteno",
-      "gap": 0.35,
-      "minBeats": 6,
-      "texto": "¿Qué porteño sos? Si te gusta meter las manos en la masa, sos A. Si te gusta quedarte con la boca abierta, sos B."
-    },
-    {
-      "k": "fin",
-      "pad": 0.15,
-      "gap": 0.35,
-      "minBeats": 5,
-      "texto": "Comentá A o B."
-    },
-    {
-      "k": "cierre",
-      "cierre": true,
-      "pad": 0,
-      "texto": "Más planes distintos. chehagamos punto com"
-    }
-  ],
-  "drop": "@b",
-  "corte": {
-    "gancho": {
-      "a": [
-        "¿EMPANADAS EN",
-        "THE ARGENTINE EXPERIENCE"
-      ],
-      "b": [
-        "¿O MAGIA EN",
-        "BAR MÁGICO?"
-      ],
-      "enB": "@intro:magia",
-      "tTibios": "@intro:Sin",
-      "sello": "SIN TIBIOS"
-    },
-    "lados": [
-      {
-        "letra": "A",
-        "nombre": [
-          "ARGENTINE",
-          "EXPERIENCE"
-        ],
-        "tNombre": "@a:Argentine",
-        "ilustrativa": false,
-        "t": "@a",
-        "fin": "@b",
-        "chips": [
-          {
-            "t": "EMPANADA PROPIA",
-            "en": "@a:empanada"
-          },
-          {
-            "t": "MESA COMPARTIDA",
-            "en": "@a:mesa"
-          },
-          {
-            "t": "VINOS ARGENTINOS",
-            "en": "@a:vinos"
-          }
-        ],
-        "planos": [
-          {
-            "src": "@foto:e2",
-            "a": {
-              "x": 0.55,
-              "y": 0.5,
-              "w": 0.42
-            },
-            "b": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.38
-            },
-            "credito": "@credito:e2"
-          },
-          {
-            "src": "@foto:e1",
-            "a": {
-              "x": 0.6,
-              "y": 0.5,
-              "w": 0.42
-            },
-            "b": {
-              "x": 0.6,
-              "y": 0.5,
-              "w": 0.38
-            },
-            "credito": "@credito:e1"
-          },
-          {
-            "src": "@foto:e2",
-            "a": {
-              "x": 0.42,
-              "y": 0.5,
-              "w": 0.4
-            },
-            "b": {
-              "x": 0.48,
-              "y": 0.5,
-              "w": 0.36
-            },
-            "credito": "@credito:e2"
-          }
-        ]
-      },
-      {
-        "letra": "B",
-        "nombre": [
-          "BAR",
-          "MÁGICO"
-        ],
-        "tNombre": "@b:Bar",
-        "ilustrativa": true,
-        "t": "@b",
-        "fin": "@duelo",
-        "chips": [
-          {
-            "t": "MAGIA DE CERCA",
-            "en": "@b:magia"
-          },
-          {
-            "t": "30 PERSONAS",
-            "en": "@b:treinta"
-          },
-          {
-            "t": "UN TRAGO",
-            "en": "@b:trago"
-          }
-        ],
-        "planos": [
-          {
-            "src": "@foto:m1",
-            "a": {
-              "x": 0.55,
-              "y": 0.5,
-              "w": 0.42
-            },
-            "b": {
-              "x": 0.55,
-              "y": 0.5,
-              "w": 0.38
-            },
-            "credito": "@credito:m1"
-          },
-          {
-            "src": "@foto:m2",
-            "a": {
-              "x": 0.35,
-              "y": 0.5,
-              "w": 0.32
-            },
-            "b": {
-              "x": 0.35,
-              "y": 0.5,
-              "w": 0.28
-            },
-            "credito": "@credito:m2"
-          },
-          {
-            "src": "@foto:m1",
-            "a": {
-              "x": 0.4,
-              "y": 0.5,
-              "w": 0.4
-            },
-            "b": {
-              "x": 0.48,
-              "y": 0.5,
-              "w": 0.36
-            },
-            "credito": "@credito:m1"
-          }
-        ]
-      }
-    ],
-    "duelo": {
-      "t": "@duelo",
-      "filas": [
-        {
-          "a": "SE RESERVA",
-          "b": "CON ENTRADA",
-          "enA": "@duelo:reserva",
-          "enB": "@duelo:entrada"
-        },
-        {
-          "a": "SE CENA",
-          "b": "TE ASOMBRÁS",
-          "enA": "@duelo:cena",
-          "enB": "@duelo:asombrás"
-        }
-      ]
-    },
-    "porteno": {
-      "t": "@porteno",
-      "a": [
-        "MANOS EN",
-        "LA MASA"
-      ],
-      "b": [
-        "BOCA",
-        "ABIERTA"
-      ],
-      "enA": "@porteno:masa",
-      "enB": "@porteno:boca"
-    },
-    "fin": {
-      "t": "@fin",
-      "lineas": [
-        "COMENTÁ",
-        "A O B"
-      ]
-    },
-    "web": {
-      "voz": "",
-      "desde": "@desde",
-      "lineas": [
-        "Más planes",
-        "distintos"
-      ],
-      "marca": "@marca"
-    }
+  {
+   "k": "c2",
+   "gap": 1.9,
+   "minBeats": 4,
+   "texto": "¿Y en qué barrio nació Tita Merello?"
   },
-  "cortes": {
-    "tiktok": {
-      "rate": "+20%",
-      "segmentos": [
-        {
-          "k": "intro",
-          "texto": "¿Empanadas en The Argentine Experience, en Palermo, o magia en Bar Mágico, en San Cristóbal? Sin tibios, elegí uno."
-        },
-        {
-          "k": "a",
-          "texto": "Si vas por la A, en The Argentine Experience, armás tu propia empanada con repulgue y cenás en una mesa compartida, con vinos argentinos."
-        },
-        {
-          "k": "b",
-          "texto": "Si vas por la B, en Bar Mágico, los viernes y sábados ves magia de cerca, en una sala para treinta personas, y te tomás un trago entre show y show."
-        },
-        {
-          "k": "duelo",
-          "texto": "Los dos son pagos. A se reserva y se cena. B va con una entrada por show y te asombrás sin entender cómo lo hacen."
-        },
-        {
-          "k": "porteno",
-          "texto": "¿Qué porteño sos? Si te gusta meter las manos en la masa, sos A. Si te gusta quedarte con la boca abierta, sos B."
-        },
-        {
-          "k": "fin",
-          "texto": "Comentá A o B y defendelo."
-        },
-        {
-          "k": "cierre",
-          "texto": "¿Masa o magia? chehagamos punto com"
-        }
-      ]
-    },
-    "youtube": {
-      "rate": "+14%",
-      "segmentos": [
-        {
-          "k": "intro",
-          "texto": "¿Querés un plan distinto en Buenos Aires? ¿Empanadas, en The Argentine Experience, o magia, en Bar Mágico? Sin tibios."
-        },
-        {
-          "k": "a",
-          "texto": "A: The Argentine Experience es una cena interactiva en Palermo. Armás tu propia empanada con repulgue, compartís la mesa con otros viajeros, tomás vinos argentinos, y abre el treinta y uno de diciembre y el primero de enero."
-        },
-        {
-          "k": "b",
-          "texto": "B: Bar Mágico está en Carlos Calvo 1631, en San Cristóbal, y abre los viernes y sábados. Ves magia de cerca en una sala para treinta personas y, entre show y show, te tomás un trago."
-        },
-        {
-          "k": "duelo",
-          "texto": "Los dos son pagos. A se reserva y se cena. B va con una entrada por show y te asombrás sin entender cómo lo hacen."
-        },
-        {
-          "k": "porteno",
-          "texto": "¿Qué porteño sos? Si te gusta meter las manos en la masa, sos A. Si te gusta quedarte con la boca abierta, sos B."
-        },
-        {
-          "k": "fin",
-          "texto": "Comentá A o B y suscribite."
-        },
-        {
-          "k": "cierre",
-          "texto": "Más planes distintos en chehagamos punto com"
-        }
-      ]
-    }
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Nació en San Telmo, en 1904."
+  },
+  {
+   "k": "c3",
+   "gap": 1.9,
+   "minBeats": 4,
+   "texto": "La última: ¿en qué barrio nació Pepe Soriano?"
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Nació en Colegiales, en 1929."
+  },
+  {
+   "k": "gratis",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Así se juega a Famoso por barrio. Es totalmente gratis y se juega en familia o con amigos."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Con la familia reunida, jugalo en chehagamos punto com barra juegos"
   }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "albus": "gana",
+  "items": [
+   {
+    "pregunta": "¿EN QUÉ BARRIO SE CRIÓ?",
+    "nombre": "Carlos Bianchi",
+    "sub": "futbolista y DT",
+    "opciones": [
+     "Balvanera",
+     "Villa Real",
+     "Mataderos"
+    ],
+    "correcta": 1,
+    "geo": "Villa Real",
+    "etiqueta": "SE CRIÓ EN",
+    "dato": "CARLOS BIANCHI",
+    "tClaim": "@c1",
+    "tCount": "@v1-1.8",
+    "tVer": "@v1",
+    "tFin": "@c2"
+   },
+   {
+    "pregunta": "¿EN QUÉ BARRIO NACIÓ?",
+    "nombre": "Tita Merello",
+    "sub": "actriz y cantante",
+    "opciones": [
+     "Belgrano",
+     "San Telmo",
+     "Villa Ortúzar"
+    ],
+    "correcta": 1,
+    "geo": "San Telmo",
+    "etiqueta": "NACIÓ EN",
+    "dato": "EN 1904",
+    "tClaim": "@c2",
+    "tCount": "@v2-1.8",
+    "tVer": "@v2",
+    "tFin": "@c3"
+   },
+   {
+    "pregunta": "¿EN QUÉ BARRIO NACIÓ?",
+    "nombre": "Pepe Soriano",
+    "sub": "actor",
+    "opciones": [
+     "Colegiales",
+     "San Telmo",
+     "Parque Chas"
+    ],
+    "correcta": 0,
+    "geo": "Colegiales",
+    "etiqueta": "NACIÓ EN",
+    "dato": "EN 1929",
+    "tClaim": "@c3",
+    "tCount": "@v3-1.8",
+    "tVer": "@v3",
+    "tFin": "@gratis"
+   }
+  ],
+  "gratis": {
+   "t": "@gratis",
+   "chips": [
+    "¡GRATIS!",
+    "EN FAMILIA",
+    "CON AMIGOS"
+   ],
+   "tChips": [
+    "@gratis:gratis",
+    "@gratis:familia",
+    "@gratis:amigos"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Famoso por barrio",
+    "Gratis, en familia y con amigos"
+   ],
+   "marca": "@marca",
+   "url": "chehagamos.com/juegos"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gratis",
+     "texto": "El juego se llama Famoso por barrio y es totalmente gratis, para jugar en familia o con amigos."
+    },
+    {
+     "k": "cierre",
+     "texto": "Hoy, con la familia reunida, jugalo en chehagamos punto com barra juegos"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gratis",
+     "texto": "Es una ronda de Famoso por barrio, un juego totalmente gratis para jugar en familia o con amigos. Son de dos a cuatro equipos, con una sola pantalla y sin registrarse."
+    },
+    {
+     "k": "cierre",
+     "texto": "Con la familia reunida, jugalo en chehagamos punto com barra juegos"
+    }
+   ]
+  }
+ }
 }

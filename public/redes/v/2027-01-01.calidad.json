@@ -1,0 +1,25 @@
+{
+  "guion": "5c7df0e3e2cd5b3b",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 1381116,
+  "seconds": 44.5,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-29",
+    "molde": "famoso-por-barrio",
+    "musica": "Música: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-29T17:45:43.170Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "dc52fe5e1832b24008547459dd1134c427f5cf7dd31eb69ae91518e9c37183e5"
+}

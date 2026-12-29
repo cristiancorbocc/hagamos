@@ -3,6 +3,7 @@ import { useMusica } from '../juegos/musica';
 import { AvisarAlbus, Cartel, Confeti, PuntosVivos, Racha, SonidoEncendido, rachas } from '../juegos/festejo';
 import { AlbusJuego, type ReaccionAlbus } from '../juegos/AlbusJuego';
 import { ShareMenu } from '../components/ShareMenu';
+import { Opinar } from '../opinion/Opinar';
 import { SITE_URL } from '../config/site';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { PageHeading } from '../components/PageHeading';
@@ -406,6 +407,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
             ))}
           </ol>
         </details>
+        <BotonOpinar />
       </div>
     );
 
@@ -1402,6 +1404,19 @@ function textoResultado(p: Partida): string {
     : '¡Jugamos Famoso por barrio y terminó en empate! ¿Se animan a una partida?';
 }
 
+/** Botón de opinión (dueño, 29/12/2026: «sumá un botón de feedback en el juego para mejorarlo»): puntaje y comentario opcional. */
+function BotonOpinar() {
+  const [ver, setVer] = useState(false);
+  if (ver) return <Opinar tipo="juego" id="famoso-por-barrio" nombre="Famoso por barrio" />;
+  return (
+    <p className="juego-opinar">
+      <button type="button" className="btn btn--secondary" onClick={() => setVer(true)}>
+        Contanos cómo mejorarlo
+      </button>
+    </p>
+  );
+}
+
 function Final({ p, onOtra, onNueva }: { p: Partida; onOtra: () => void; onNueva: () => void }) {
   const t = puntajes(p);
   const orden = p.config.equipos.map((_, k) => k).sort((a, b) => t[b]! - t[a]!);
@@ -1459,6 +1474,7 @@ function Final({ p, onOtra, onNueva }: { p: Partida; onOtra: () => void; onNueva
         </button>
       </div>
       {ver && <Historial p={p} />}
+      <BotonOpinar />
     </div>
   );
 }

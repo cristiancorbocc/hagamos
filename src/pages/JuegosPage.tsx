@@ -29,13 +29,13 @@ export function JuegosPage() {
         <ul className="juegos-lista">
           <li>
             <Link to={FAMOSO_PATH} className="juegos-caja juegos-caja--famoso">
-              {/* Beta (dueño, 08/12/2026: "poné en la tarjeta que el juego está en Beta"). */}
+              {/* Sin Beta desde el 29/12/2026 (dueño: «sacá a Famoso por barrio de Beta»). */}
               <span className="juegos-caja-arriba">
                 <span className="juegos-caja-tipo">En grupo · {FAMOSOS.length} famosos</span>
-                <span className="juegos-pronto juegos-beta">Beta</span>
+                <span className="juegos-pronto">Gratis</span>
               </span>
               <span className="juegos-caja-titulo">Famoso por barrio</span>
-              <span className="juegos-caja-texto">¿De qué barrio es? ¿Cuándo nació? ¿Quién es por las pistas?</span>
+              <span className="juegos-caja-texto">Gratis, para jugar en familia y con amigos: ¿de qué barrio es? ¿Cuándo nació? ¿Quién es por las pistas?</span>
               <span className="juegos-caja-datos">
                 <span>2 a 4 equipos</span>
                 <span>6 rondas</span>

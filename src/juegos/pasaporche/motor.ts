@@ -4,6 +4,8 @@ import { BARRIOS, lugaresDe, type BarrioId, type Lugar, type Punto } from './lug
 import type { AnimalId } from './reglasCuenta';
 
 export const RADIO_METROS = 50;
+/** Hasta acá se dice «Te queda cerca» (dueño, 29/12/2026); más lejos es «El próximo». */
+export const CERCA_METROS = 1000;
 /** Con peor precisión que esta, el celular no sabe bien dónde está: se pide probar de nuevo. */
 export const PRECISION_MAXIMA = 60;
 export const FOTOS_PARA_DORADO = 2;
@@ -15,11 +17,11 @@ export const CLASES = [
 
 export type Sello = { fecha: string; fotos: number };
 export type Intento = { lugar: string; metros: number; precision: number; hora: string; valio: boolean };
-/** A nombre de quién está el pasaporte: lo que la persona elige al crearlo. */
+/** A nombre de quién está el Pasaporche: lo que la persona elige al crearlo. */
 export type Titular = { usuario: string; animal: AnimalId; desde: string };
 export type Estado = {
   v: 1;
-  /** Sin titular todavía no hay pasaporte. Con cuenta, el titular es el de la cuenta. */
+  /** Sin titular todavía no hay Pasaporche. Con cuenta, el titular es el de la cuenta. */
   titular?: Titular;
   sellos: Record<string, Sello>;
   /** Mediciones de la prueba en la calle: lugar más cercano, distancia y precisión. Nunca el punto exacto. */

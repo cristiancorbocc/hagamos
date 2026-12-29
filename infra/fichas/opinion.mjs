@@ -5,7 +5,7 @@ import { SITIO, base64, cabecera, linea, parrafo, utf8 } from './pedido.mjs';
 export const MAX_OPINION_BYTES = 8 * 1024;
 export const MAX_COMENTARIO = 500;
 const MIN_MS = 2000;
-const RUTA = /^\/(agenda|lugares)\/[a-z0-9][a-z0-9-]{0,159}$/;
+const RUTA = /^\/(agenda|lugares|juegos)\/[a-z0-9][a-z0-9-]{0,159}$/;
 
 /** { robot: true }, { error } o { opinion }. */
 export function validarOpinion(campos) {

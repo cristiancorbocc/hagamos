@@ -258,7 +258,8 @@ function cierre(cv, desde) {
   const out = []; let marca;
   for (let i = 0; i < cv.length; i++) {
     const w = cv[i];
-    if (w.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const e = cv[i + 2]; marca = w.t + desde; out.push({ w: 'chehagamos.com', t: w.t + desde, d: e.t + e.d - w.t }); i += 2; }
+    if (w.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const juegos = limpia(cv[i + 3]?.w ?? '') === 'barra' && limpia(cv[i + 4]?.w ?? '') === 'juegos'; // «… punto com barra juegos» (Famoso por barrio, 29/12/2026)
+      const n = juegos ? 4 : 2, e = cv[i + n]; marca = w.t + desde; out.push({ w: juegos ? 'chehagamos.com/juegos' : 'chehagamos.com', t: w.t + desde, d: e.t + e.d - w.t }); i += n; }
     else out.push({ ...w, t: w.t + desde });
   }
   if (marca == null) throw new Error('el cierre tiene que decir «chehagamos punto com»');
@@ -341,6 +342,8 @@ function armarDias(s, m, fotos) {
   const tres = buscar(v, s.anclas.tres, dias[2]).t - 0.1;
   const gratis = buscar(v, s.anclas.gratis, tres).t;
   const guarda = buscar(v, s.anclas.guarda, gratis).t - 0.1;
+  // El sello no tapa el listado antes de que se lean los tres planes (dueño 29/12/2026); siempre se ve casi un segundo.
+  const tSello = Math.max(buscar(v, g.enSello).t, Math.min(4.2, dias[0] - 0.9));
   const DIAS = s.dias.map((d, i) => ({
     ...d,
     claves: d.claves.map((w) => buscar(v, w, dias[i]).w), // el molde las busca tal cual
@@ -350,7 +353,7 @@ function armarDias(s, m, fotos) {
   const c = {
     red: s.stem, voz: 'auto/voz.mp3', palabras: pal, musica: 'silencio.mp3', musicaDesde: 0, zonaAbajo: Math.max(s.zonaAbajo ?? 0, ZONA_ABAJO),
     web: { voz: 'auto/cierre.mp3', desde, lineas: s.web.lineas, marca: cv.marca },
-    gancho: { lineas: g.lineas, tiempos: g.en.map((w) => buscar(v, w).t), sello: g.sello, tSello: buscar(v, g.enSello).t, fecha: g.fecha },
+    gancho: { lineas: g.lineas, tiempos: g.en.map((w) => buscar(v, w).t), sello: g.sello, tSello, fecha: g.fecha },
     a: { dias, tres, gratis, guarda, fin },
     guarda: s.guarda, icono: s.icono ?? 'guardar', dias: DIAS, etiqueta: s.etiqueta, total: s.total, remate: s.remate,
   };

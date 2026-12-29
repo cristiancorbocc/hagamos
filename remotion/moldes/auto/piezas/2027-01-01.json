@@ -1,0 +1,190 @@
+{
+ "stem": "2027-01-01",
+ "molde": "famoso-por-barrio",
+ "tipo": "segmentos",
+ "componente": "famoso",
+ "variante": "primero",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Quirky Dog",
+  "credito": "Música: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.6,
+ "fuentes": [
+  "https://es.wikipedia.org/wiki/Florencia_Bertotti (Florencia Bertotti: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Juana_Viale (Juana Viale: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Manuel_Belgrano (Manuel Belgrano: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Mariano_Moreno (Mariano Moreno: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Carla_Rebecchi (Carla Rebecchi: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Juan_Pablo_Sorín (Juan Pablo Sorín: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)"
+ ],
+ "fotos": {},
+ "segmentos": [
+  {
+   "k": "c1",
+   "at": 0.05,
+   "gap": 1.9,
+   "minBeats": 4,
+   "texto": "¿Quién nació primero, Florencia Bertotti o Juana Viale?"
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Juana Viale nació en 1982, y Florencia Bertotti, en 1983."
+  },
+  {
+   "k": "c2",
+   "gap": 1.9,
+   "minBeats": 4,
+   "texto": "¿Y quién nació antes, Manuel Belgrano o Mariano Moreno?"
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Ganó Manuel Belgrano, que es de 1770; Mariano Moreno es de 1778."
+  },
+  {
+   "k": "c3",
+   "gap": 1.9,
+   "minBeats": 4,
+   "texto": "La última: ¿Carla Rebecchi o Juan Pablo Sorín?"
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Fue Juan Pablo Sorín, en 1976, y Carla Rebecchi llegó en 1984."
+  },
+  {
+   "k": "gratis",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Así se juega a Famoso por barrio. Es totalmente gratis y se juega en familia o con amigos."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Juntá a los tuyos y jugalo en chehagamos punto com barra juegos"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "albus": "gana",
+  "items": [
+   {
+    "pregunta": "¿QUIÉN NACIÓ PRIMERO?",
+    "opciones": [
+     "Florencia Bertotti",
+     "Juana Viale"
+    ],
+    "subs": [
+     "marzo de 1983",
+     "abril de 1982"
+    ],
+    "correcta": 1,
+    "etiqueta": "NACIÓ PRIMERO",
+    "dato": "",
+    "tClaim": "@c1",
+    "tCount": "@v1-1.8",
+    "tVer": "@v1",
+    "tFin": "@c2"
+   },
+   {
+    "pregunta": "¿QUIÉN NACIÓ PRIMERO?",
+    "opciones": [
+     "Manuel Belgrano",
+     "Mariano Moreno"
+    ],
+    "subs": [
+     "junio de 1770",
+     "septiembre de 1778"
+    ],
+    "correcta": 0,
+    "etiqueta": "NACIÓ PRIMERO",
+    "dato": "",
+    "tClaim": "@c2",
+    "tCount": "@v2-1.8",
+    "tVer": "@v2",
+    "tFin": "@c3"
+   },
+   {
+    "pregunta": "¿QUIÉN NACIÓ PRIMERO?",
+    "opciones": [
+     "Carla Rebecchi",
+     "Juan Pablo Sorín"
+    ],
+    "subs": [
+     "septiembre de 1984",
+     "mayo de 1976"
+    ],
+    "correcta": 1,
+    "etiqueta": "NACIÓ PRIMERO",
+    "dato": "",
+    "tClaim": "@c3",
+    "tCount": "@v3-1.8",
+    "tVer": "@v3",
+    "tFin": "@gratis"
+   }
+  ],
+  "gratis": {
+   "t": "@gratis",
+   "chips": [
+    "¡GRATIS!",
+    "EN FAMILIA",
+    "CON AMIGOS"
+   ],
+   "tChips": [
+    "@gratis:gratis",
+    "@gratis:familia",
+    "@gratis:amigos"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Famoso por barrio",
+    "Gratis, en familia y con amigos"
+   ],
+   "marca": "@marca",
+   "url": "chehagamos.com/juegos"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gratis",
+     "texto": "El juego se llama Famoso por barrio y es totalmente gratis, para jugar en familia o con amigos."
+    },
+    {
+     "k": "cierre",
+     "texto": "Probate en chehagamos punto com barra juegos"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gratis",
+     "texto": "Es una ronda de Famoso por barrio, un juego totalmente gratis para jugar en familia o con amigos. Son de dos a cuatro equipos, con una sola pantalla y sin registrarse."
+    },
+    {
+     "k": "cierre",
+     "texto": "Suscribite y jugalo en chehagamos punto com barra juegos"
+    }
+   ]
+  }
+ }
+}

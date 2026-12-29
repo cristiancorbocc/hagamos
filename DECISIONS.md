@@ -12,6 +12,27 @@
   Basterretxea, porque no hay fotos libres de esas obras; los nombres siguen en el texto.
 - **Teatro Regio o Avenida (30/12, 15:30):** abre con las dos cúpulas; sale la entrada del Avenida con la persiana baja.
 
+## Redes: siguen las 6 por día en enero; 4 desde el 01/02/2027 (29/12/2026, dueño)
+
+- **Dueño:** «en enero ibamos a empezar por 4 publicaciones por día en redes sociales pero vamos a mantener las 6 hasta febrero». Reemplaza la baja
+  a 4 prevista para el 01/01/2027 (decisión del 13/12).
+- **Cómo queda:** hasta el 31/01/2027 inclusive, 08:00, 12:30, 15:30, 18:30, 20:30 y 22:00; desde el 01/02/2027, 08:00, 15:30, 18:30 y 22:00.
+- **Dónde:** una fecha en `CADENCIA` (`scripts/social/validate.mjs`); de ahí la toman el plan, la cobertura, las reservas y el parte. El reloj de
+  Cloudflare y `redes.yml` no cambian: ya disparan en todos los horarios.
+- **Textos:** agentes, skills y documentos decían cuatro fechas distintas (14/12, 01/01, 29/01 y 30/01). Ahora todos dicen lo mismo.
+- **El plan del 1/1** estaba armado con 4 turnos y ya tenía una pieza escrita (Famoso por barrio, 15:30), así que no se rehace solo: se le sumaron
+  las 12:30 y las 20:30 y lo demás quedó igual. Desde el 2/1 sale con 6 de entrada.
+- **Famoso por barrio** sigue siendo una por día, dentro de los turnos: en enero rota entre 12:30, 15:30, 18:30 y 20:30; desde febrero, 15:30 y 18:30.
+- **Falta:** pegar en la rutina del reel de las 12:30 y 20:30 el texto corregido de `docs/RUTINAS_NUBE.md` (hoy, si falta la pieza, se calla).
+- **Publicado** el 29/12 con el sí del dueño: «Publicalo» (PR 107).
+
+## Toda corrección de un video queda escrita y vale para todos los moldes (dueño, 29/12/2026)
+
+«Documenta siempre todas las correciones que te hago para que no se vuelvan a repetir.» El error del nombre que contesta la
+pregunta ya se había corregido el 27/12, pero el freno quedó solo en «¿De qué barrio es?» y volvió con la Basílica de San José de
+Flores. Desde hoy cada corrección se escribe el mismo día en `docs/REDES_MOLDES.md` y en el brief de los moldes, rige para todos, y
+si se puede medir lleva un control que frena la pieza. Las cinco de hoy son las reglas 18 a 22.
+
 ## La foto de la guía de bowling (29/12/2026)
 
 - **Qué pasó:** la guía nueva de bowling entró a main con la foto de la ficha de Jobs Núñez y sin pasar por el banco de fotos. Los tests la frenaron y, con
@@ -28,6 +49,16 @@
 - **Decisión:** dos planes nuevos en la agenda, y el texto, la descripción y dos preguntas de esa página los nombran hasta el 5/1 (`src/events/reyes.ts`).
   Va por fecha: en 2028 no aparece nada hasta releer las fuentes. No se tocan los accesos de fin de año, que son de otra página.
 - **Lo que la fuente no dice, se dice:** la Ciudad no publicó hasta qué día se reciben las cartas ni si es gratis; la ficha lo aclara y no pone «gratis».
+
+## Famoso por barrio sale de Beta, pide opinión y tiene una pieza por día en redes (dueño, 29/12/2026)
+
+- **Pedido:** «Saca a "Famosos por Barrio" de Beta, y habla con el robot de contenido para que meta 1 vez por día contenido… que diga que el juego
+  es totalmente gratuito para jugar en familia y con amigos… Suma un botón de feedback… que la placa final sea chehagamos.com/juegos».
+- **Sitio:** la tarjeta dice «Gratis» en vez de «Beta». «Contanos cómo mejorarlo» está en el inicio y al terminar: nota de 1 a 5 y comentario
+  opcional, sin pedir datos. Usa el mismo camino que «¿Valió la pena?» (evento `opinion_1` a `opinion_5` y mail).
+- **Redes, desde el 31/12:** una por día dentro de los turnos del día, sin sumar uno; rota entre los del medio. El video de muestra gustó («Perfecto el
+  contenido») y el dueño lo adelantó al 31/12, con la familia reunida: reemplaza a «¿Empanadas o magia?», que se pasaba de largo. La arma un comando con los datos ya verificados del juego, así no puede inventar.
+- **Sin fotos de los famosos:** se usan las tarjetas del juego, el mapa real y una captura (regla: nada con personas reconocibles).
 
 ## Páginas duplicadas en Google: las tres eran planes que pasaron o cambiaron de dirección (29/12/2026)
 
@@ -117,6 +148,11 @@
 
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
+- **Pasaporche, check-in en la calle** (dueño, 29/12, sobre el video: «Hacé las dos»): sin permiso de ubicación se explican los pasos para iPhone y
+  Android; «Te queda cerca» se dice solo hasta 1 km.
+- **Pasaporche, librito y menos vueltas** (dueño, 29/12, sobre el video): «no quiero ver más la palabra pasaporte, tiene que ser pasaporche»; los colores del sello
+  «hay que explicarlo después»; «hacés 1, 2 y 3, estás participando»; lo que no se guarda «va en términos y condiciones»; nada de pestañas («un coso de
+  Excel»): «cada hoja debería moverse como si fuera un librito». Hecho el mismo día. Reemplaza a «pasaporte porteño».
 - **Feedback del onboarding** (dueño, 29/12): «no hablemos de firma, hablemos de registro»; «pasaporte porteño»; Google solamente y después Facebook, «no vamos a
   agregar mails con contraseña»; avisos cortos; la hoja se mueve al abrir y los datos tienen «forma de hoja»; el pasaporte se puede editar; se empieza por cualquier barrio y
   se hacen varias licencias a la vez; los 10 primeros lugares, gratis y no comerciales, porque «la idea futura» es vender sellos a los comercios.

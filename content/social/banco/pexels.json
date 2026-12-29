@@ -12350,6 +12350,39 @@
       "licencia": "Pexels (sin atribución, uso comercial)",
       "apto": true,
       "revisado": "2026-12-21"
+    },
+    {
+      "id": "pexels-9621275",
+      "pexels": 9621275,
+      "page": "https://www.pexels.com/photo/9621275/",
+      "tema": "Ilustrativa: tarros de leche antiguos",
+      "lugar": null,
+      "vertical": false,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-29"
+    },
+    {
+      "id": "pexels-33397990",
+      "pexels": 33397990,
+      "page": "https://www.pexels.com/photo/33397990/",
+      "tema": "Ilustrativa: tarros de leche antiguos en un carro",
+      "lugar": null,
+      "vertical": false,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-29"
+    },
+    {
+      "id": "pexels-31545665",
+      "pexels": 31545665,
+      "page": "https://www.pexels.com/photo/31545665/",
+      "tema": "Vías y carro ferroviario antiguo, Villa Lía (Buenos Aires)",
+      "lugar": null,
+      "vertical": true,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2026-12-29"
     }
   ]
 }

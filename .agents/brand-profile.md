@@ -101,8 +101,8 @@ Actualizado: 06/12/2026 (voz editorial adulta y motor de formatos evolutivo 70/2
 
 ## Channels
 - Instagram, TikTok, YouTube Shorts y Facebook, más Threads (texto con link) y Pinterest (pines propios con link a la
-  web, `docs/PINTEREST_ESTRATEGIA.md`). 8 publicaciones por día hasta el 01/01/2027 (08:00, 10:30, 12:30, 15:30,
-  17:30, 18:30, 20:30, 22:00), después 6 y desde el 29/01 4.
+  web, `docs/PINTEREST_ESTRATEGIA.md`). 6 publicaciones por día hasta el 31/01/2027 (08:00, 12:30, 15:30,
+  18:30, 20:30, 22:00) y 4 desde el 01/02/2027 (08:00, 15:30, 18:30, 22:00).
 
 ## Operational defaults
 - Cola: `content/social/cola/<fecha>.json`. Publica `.github/workflows/redes.yml` con las API oficiales.

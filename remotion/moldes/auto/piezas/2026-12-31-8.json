@@ -1,435 +1,366 @@
 {
- "stem": "2026-12-31-8",
- "molde": "ciudad-numeros",
- "tipo": "segmentos",
- "componente": "numeros",
- "musica": {
-  "fuente": "incompetech",
-  "titulo": "Dirt Rhodes",
-  "credito": "Música: «Dirt Rhodes», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "rate": "+18%",
- "zonaAbajo": 420,
- "cola": 1.3,
- "fuentes": [
-  "https://laventanaweb.com/es (oficial, leída 29/12/2026: «Show de Tango & Folclore con 32 artistas en escena»; «Cena gourmet de 3 pasos»; «Especial Año Nuevo, 31 de diciembre de 2026» con reserva; antes de la cena se puede contratar una clase de tango o una degustación de vinos en la cava; dirección Balcarce 431, San Telmo)"
- ],
- "fotos": {
-  "n1": {
-   "prensa": {
-    "url": "https://laventanaweb.com/images/salon.jpg",
-    "pagina": "https://laventanaweb.com/es",
-    "de": "La Ventana"
-   }
+  "stem": "2026-12-31-8",
+  "molde": "a-o-b",
+  "tipo": "segmentos",
+  "componente": "duelo",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Quirky Dog",
+    "credito": "Música: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "n2": {
-   "pexels": 33731287
-  },
-  "n3": {
-   "pexels": 33731188
-  },
-  "n4": {
-   "pexels": 2188012
-  },
-  "n5": {
-   "pexels": 33731252
-  },
-  "n6": {
-   "pexels": 1709920
-  },
-  "m1": {
-   "pexels": 374877
-  },
-  "m2": {
-   "pexels": 33731252
-  },
-  "m3": {
-   "pexels": 4110415
-  },
-  "m4": {
-   "pexels": 1709920
-  }
- },
- "segmentos": [
-  {
-   "k": "intro",
-   "at": 0,
-   "pad": 0.02,
-   "gap": 0.25,
-   "texto": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? ¡Treinta y dos! Y esta noche tienen un especial de Año Nuevo."
-  },
-  {
-   "k": "desg",
-   "gap": 0.3,
-   "texto": "Tres datos lo cuentan: el show reúne 32 artistas en escena, mezcla tango y folclore, y sirve una cena de tres pasos."
-  },
-  {
-   "k": "dato",
-   "gap": 0.35,
-   "minBeats": 6,
-   "texto": "¿Y para despedir el año? El treinta y uno de diciembre hay un Especial de Año Nuevo, con cena y show, y se reserva."
-  },
-  {
-   "k": "otras",
-   "gap": 0.3,
-   "texto": "Tres detalles más: antes de la cena podés sumar una clase de tango, hay una degustación de vinos en la cava, y todo se reserva."
-  },
-  {
-   "k": "fin",
-   "pad": 0.1,
-   "gap": 0.35,
-   "minBeats": 6,
-   "texto": "¿Vas a despedir el año en La Ventana? Contanos."
-  },
-  {
-   "k": "cierre",
-   "cierre": true,
-   "pad": 0,
-   "texto": "Más planes así, en un toque. chehagamos punto com"
-  }
- ],
- "drop": "@dato",
- "corte": {
-  "fuente": "Ciudad de Buenos Aires",
-  "pieFoto": "Fotos: ",
-  "gancho": {
-   "numero": 32,
-   "arriba": "LA VENTANA · SAN TELMO",
-   "tFin": "@intro:Treinta",
-   "abajo": {
-    "t": "ARTISTAS EN ESCENA",
-    "en": "@intro:artistas"
-   },
-   "chip": {
-    "t": "ESPECIAL AÑO NUEVO",
-    "en": "@intro:Año"
-   },
-   "planos": [
-    {
-     "src": "@foto:n1",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.74
-     },
-     "b": {
-      "x": 0.52,
-      "y": 0.5,
-      "w": 0.68
-     },
-     "credito": "@credito:n1"
-    },
-    {
-     "src": "@foto:n3",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.39
-     },
-     "credito": "@credito:n3"
-    },
-    {
-     "src": "@foto:n2",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.45
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.39
-     },
-     "credito": "@credito:n2"
-    }
-   ],
-   "mas": false
-  },
-  "desg": {
-   "t": "@desg",
-   "total": 3,
-   "titulo": "CADA PUNTO: UN DATO",
-   "col": 4,
-   "p": 92,
-   "g": 18,
-   "partes": [
-    {
-     "n": 3,
-     "label": "TRES DATOS",
-     "en": "@desg:Tres",
-     "color": "#ffc21a",
-     "nombres": [
-      {
-       "t": "32 ARTISTAS EN ESCENA",
-       "en": "@desg:32"
-      },
-      {
-       "t": "TANGO Y FOLCLORE",
-       "en": "@desg:tango"
-      },
-      {
-       "t": "CENA DE TRES PASOS",
-       "en": "@desg:pasos"
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://theargentineexperience.com/es/cena-menu-interactivo-maridaje-vinos-buenos-aires/ (oficial, leída 29/12/2026: menú interactivo con maridaje de vinos; armás tu propia empanada con el pliegue del repulgue y preparás chimichurri; cinco vinos argentinos; mesa comunitaria con otros viajeros; se reserva en la web)",
+    "https://theargentineexperience.com/blog/christmas-new-years-buenos-aires/ (oficial, leída 29/12/2026: en Palermo; cena a las 21:00 el 24 y el 31 de diciembre y a las 20:00 el 25 de diciembre y el 1 de enero)",
+    "https://barmagico.com.ar/preguntasfrecuentes (oficial, leída 29/12/2026: Carlos Calvo 1631; abre viernes y sábados a la noche; dos shows por noche, cada uno con su entrada. Su página dice San Cristóbal, pero la dirección cae en Constitución en el mapa oficial de barrios y en nuestra ficha)",
+    "https://barmagico.com.ar/que-somos/ (oficial, leída 29/12/2026: magia de cerca en una sala adaptada, para 30 personas; barra de tragos en el intervalo; show de escenario en la sala principal, para 60 personas)",
+    "https://barmagico.com.ar/product/entrada-sabado-cerca/ y https://barmagico.com.ar/product/entrada-viernes-cerca/ (oficial, leídas 29/12/2026: el sábado 2/1 tiene entradas a la venta; los viernes arrancan el 8/1, así que el viernes 1/1 no hay función)"
+  ],
+  "fotos": {
+    "e1": {
+      "prensa": {
+        "url": "https://theargentineexperience.com/wp-content/uploads/2025/06/AN7A3659-min.webp",
+        "pagina": "https://theargentineexperience.com/es/cena-menu-interactivo-maridaje-vinos-buenos-aires/",
+        "de": "The Argentine Experience"
       }
-     ]
+    },
+    "e2": {
+      "prensa": {
+        "url": "https://theargentineexperience.com/wp-content/uploads/2025/06/picada.webp",
+        "pagina": "https://theargentineexperience.com/es/cena-menu-interactivo-maridaje-vinos-buenos-aires/",
+        "de": "The Argentine Experience"
+      }
+    },
+    "m1": {
+      "prensa": {
+        "url": "https://barmagico.com.ar/wp-content/uploads/2025/04/butacas-70-scaled.jpg",
+        "pagina": "https://barmagico.com.ar/",
+        "de": "Bar Mágico"
+      }
+    },
+    "m2": {
+      "pexels": 5858038
     }
-   ],
-   "planos": [
-    {
-     "src": "@foto:m1",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.95
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.82
-     },
-     "credito": "@credito:m1"
-    },
-    {
-     "src": "@foto:m4",
-     "a": {
-      "x": 0.72,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.72,
-      "y": 0.5,
-      "w": 0.38
-     },
-     "credito": "@credito:m4"
-    },
-    {
-     "src": "@foto:m2",
-     "a": {
-      "x": 0.3,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.34,
-      "y": 0.5,
-      "w": 0.38
-     },
-     "credito": "@credito:m2"
-    },
-    {
-     "src": "@foto:m3",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.95
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.82
-     },
-     "credito": "@credito:m3"
-    }
-   ]
   },
-  "dato": {
-   "t": "@dato",
-   "lineas": [
+  "segmentos": [
     {
-     "t": "CENA Y SHOW",
-     "en": "@dato:cena"
+      "k": "intro",
+      "at": 0,
+      "pad": 0.05,
+      "gap": 0.3,
+      "texto": "¿Empanadas en The Argentine Experience, en Palermo, o magia en Bar Mágico, en Constitución? Sin tibios."
     },
     {
-     "t": "SE RESERVA",
-     "en": "@dato:reserva"
-    }
-   ],
-   "sello": {
-    "t": "31 DE DICIEMBRE",
-    "en": "@dato:diciembre"
-   },
-   "nombre": {
-    "t": "ESPECIAL AÑO NUEVO",
-    "en": "@dato:Especial"
-   },
-   "planos": [
-    {
-     "src": "@foto:n4",
-     "a": {
-      "x": 0.42,
-      "y": 0.5,
-      "w": 0.37
-     },
-     "b": {
-      "x": 0.45,
-      "y": 0.5,
-      "w": 0.33
-     },
-     "credito": "@credito:n4"
+      "k": "a",
+      "gap": 0.3,
+      "minBeats": 8,
+      "texto": "A: en The Argentine Experience armás tu empanada con repulgue y cenás en una mesa compartida, con vinos argentinos."
     },
     {
-     "src": "@foto:n3",
-     "a": {
-      "x": 0.66,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.63,
-      "y": 0.5,
-      "w": 0.38
-     },
-     "credito": "@credito:n3"
+      "k": "b",
+      "gap": 0.3,
+      "minBeats": 8,
+      "texto": "B: en Bar Mágico ves magia de cerca, en una sala para treinta personas, con un trago entre show y show. El sábado hay función."
+    },
+    {
+      "k": "duelo",
+      "gap": 0.5,
+      "minBeats": 6,
+      "texto": "Los dos son pagos. A se reserva y se cena. B va con entrada y te asombrás."
+    },
+    {
+      "k": "porteno",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "¿Qué porteño sos? Si te gusta meter las manos en la masa, sos A. Si te gusta quedarte con la boca abierta, sos B."
+    },
+    {
+      "k": "fin",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 4,
+      "texto": "Comentá A o B."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más planes distintos. chehagamos punto com"
     }
-   ]
+  ],
+  "drop": "@b",
+  "corte": {
+    "gancho": {
+      "a": [
+        "¿EMPANADAS EN",
+        "THE ARGENTINE",
+        "EXPERIENCE"
+      ],
+      "b": [
+        "¿O MAGIA EN",
+        "BAR MÁGICO?"
+      ],
+      "enB": "@intro:magia",
+      "tTibios": "@intro:Sin",
+      "sello": "SIN TIBIOS"
+    },
+    "lados": [
+      {
+        "letra": "A",
+        "nombre": [
+          "ARGENTINE",
+          "EXPERIENCE"
+        ],
+        "tNombre": "@a:Argentine",
+        "ilustrativa": false,
+        "t": "@a",
+        "fin": "@b",
+        "chips": [
+          {
+            "t": "EMPANADA PROPIA",
+            "en": "@a:empanada"
+          },
+          {
+            "t": "MESA COMPARTIDA",
+            "en": "@a:mesa"
+          },
+          {
+            "t": "VINOS ARGENTINOS",
+            "en": "@a:vinos"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:e2",
+            "a": {
+              "x": 0.55,
+              "y": 0.5,
+              "w": 0.42
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.38
+            },
+            "credito": "@credito:e2"
+          },
+          {
+            "src": "@foto:e1",
+            "a": {
+              "x": 0.6,
+              "y": 0.5,
+              "w": 0.42
+            },
+            "b": {
+              "x": 0.6,
+              "y": 0.5,
+              "w": 0.38
+            },
+            "credito": "@credito:e1"
+          },
+          {
+            "src": "@foto:e2",
+            "a": {
+              "x": 0.42,
+              "y": 0.5,
+              "w": 0.4
+            },
+            "b": {
+              "x": 0.48,
+              "y": 0.5,
+              "w": 0.36
+            },
+            "credito": "@credito:e2"
+          }
+        ],
+        "donde": "PALERMO · FITZ ROY 2110"
+      },
+      {
+        "letra": "B",
+        "nombre": [
+          "BAR",
+          "MÁGICO"
+        ],
+        "tNombre": "@b:Bar",
+        "ilustrativa": true,
+        "t": "@b",
+        "fin": "@duelo",
+        "chips": [
+          {
+            "t": "MAGIA DE CERCA",
+            "en": "@b:magia"
+          },
+          {
+            "t": "30 PERSONAS",
+            "en": "@b:treinta"
+          },
+          {
+            "t": "UN TRAGO",
+            "en": "@b:trago"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:m1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.84
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.76
+            },
+            "credito": "@credito:m1"
+          },
+          {
+            "src": "@foto:m2",
+            "a": {
+              "x": 0.42,
+              "y": 0.5,
+              "w": 0.37
+            },
+            "b": {
+              "x": 0.42,
+              "y": 0.5,
+              "w": 0.32
+            },
+            "credito": "@credito:m2"
+          },
+          {
+            "src": "@foto:m1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.84
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.76
+            },
+            "credito": "@credito:m1"
+          }
+        ],
+        "donde": "CONSTITUCIÓN · CARLOS CALVO 1631"
+      }
+    ],
+    "duelo": {
+      "t": "@duelo",
+      "filas": [
+        {
+          "a": "SE RESERVA",
+          "b": "CON ENTRADA",
+          "enA": "@duelo:reserva",
+          "enB": "@duelo:entrada"
+        },
+        {
+          "a": "SE CENA",
+          "b": "TE ASOMBRÁS",
+          "enA": "@duelo:cena",
+          "enB": "@duelo:asombrás"
+        }
+      ]
+    },
+    "porteno": {
+      "t": "@porteno",
+      "a": [
+        "MANOS EN",
+        "LA MASA"
+      ],
+      "b": [
+        "BOCA",
+        "ABIERTA"
+      ],
+      "enA": "@porteno:masa",
+      "enB": "@porteno:boca"
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "COMENTÁ",
+        "A O B"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más planes",
+        "distintos"
+      ],
+      "marca": "@marca"
+    }
   },
-  "lista": {
-   "t": "@otras",
-   "titulo": "TRES DETALLES",
-   "nombres": [
-    {
-     "t": "CLASE DE TANGO",
-     "en": "@otras:clase"
+  "cortes": {
+    "tiktok": {
+      "rate": "+20%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Empanadas en The Argentine Experience, en Palermo, o magia en Bar Mágico, en Constitución? Sin tibios."
+        },
+        {
+          "k": "a",
+          "texto": "Si vas por la A, en The Argentine Experience, armás tu empanada con repulgue y cenás en una mesa compartida, con vinos argentinos."
+        },
+        {
+          "k": "b",
+          "texto": "Si vas por la B, en Bar Mágico, ves magia de cerca, en una sala para treinta personas, con un trago entre show y show. El sábado hay función."
+        },
+        {
+          "k": "duelo",
+          "texto": "Los dos son pagos. A se reserva y se cena. B va con entrada y te asombrás."
+        },
+        {
+          "k": "porteno",
+          "texto": "¿Qué porteño sos? Si te gusta meter las manos en la masa, sos A. Si te gusta quedarte con la boca abierta, sos B."
+        },
+        {
+          "k": "fin",
+          "texto": "Comentá A o B y defendelo."
+        },
+        {
+          "k": "cierre",
+          "texto": "¿Masa o magia? chehagamos punto com"
+        }
+      ]
     },
-    {
-     "t": "VINOS EN LA CAVA",
-     "en": "@otras:degustación"
-    },
-    {
-     "t": "TODO SE RESERVA",
-     "en": "@otras:reserva"
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Querés un plan distinto en Buenos Aires? ¿Empanadas, en The Argentine Experience, o magia, en Bar Mágico? Sin tibios."
+        },
+        {
+          "k": "a",
+          "texto": "A: The Argentine Experience es una cena interactiva en Palermo. Armás tu empanada con repulgue, compartís la mesa con otros viajeros y tomás vinos argentinos. Abre también el primero de enero."
+        },
+        {
+          "k": "b",
+          "texto": "B: en Bar Mágico, en Constitución, ves magia de cerca en una sala para treinta personas, con un trago entre show y show. El sábado dos hay función."
+        },
+        {
+          "k": "duelo",
+          "texto": "Los dos son pagos. A se reserva y se cena. B va con entrada y te asombrás."
+        },
+        {
+          "k": "porteno",
+          "texto": "¿Qué porteño sos? Si te gusta meter las manos en la masa, sos A. Si te gusta quedarte con la boca abierta, sos B."
+        },
+        {
+          "k": "fin",
+          "texto": "Comentá A o B y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Más planes distintos en chehagamos punto com"
+        }
+      ]
     }
-   ],
-   "planos": [
-    {
-     "src": "@foto:n5",
-     "a": {
-      "x": 0.66,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.63,
-      "y": 0.5,
-      "w": 0.38
-     },
-     "credito": "@credito:n5"
-    },
-    {
-     "src": "@foto:m3",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.45
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.39
-     },
-     "credito": "@credito:m3"
-    },
-    {
-     "src": "@foto:n1",
-     "a": {
-      "x": 0.4,
-      "y": 0.5,
-      "w": 0.4
-     },
-     "b": {
-      "x": 0.43,
-      "y": 0.5,
-      "w": 0.34
-     },
-     "credito": "@credito:n1"
-    }
-   ]
-  },
-  "fin": {
-   "t": "@fin",
-   "lineas": [
-    "¿DESPEDÍS EL AÑO",
-    "EN LA VENTANA?"
-   ],
-   "chip": null
-  },
-  "web": {
-   "voz": "",
-   "desde": "@desde",
-   "lineas": [
-    "Más planes así,",
-    "en un toque"
-   ],
-   "marca": "@marca"
-  },
-  "icono": "estrella"
- },
- "cortes": {
-  "tiktok": {
-   "rate": "+18%",
-   "segmentos": [
-    {
-     "k": "intro",
-     "texto": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? ¡Treinta y dos, en un solo show de tango y folclore! Y esta noche tienen un especial de Año Nuevo."
-    },
-    {
-     "k": "desg",
-     "texto": "Tres datos lo cuentan: el show reúne 32 artistas en escena, mezcla tango y folclore, y sirve una cena de tres pasos."
-    },
-    {
-     "k": "dato",
-     "texto": "¿Y para despedir el año? El treinta y uno de diciembre hay un Especial de Año Nuevo, con cena y show, y se reserva."
-    },
-    {
-     "k": "otras",
-     "texto": "Tres detalles más: antes de la cena podés sumar una clase de tango, hay una degustación de vinos en la cava, y todo se reserva."
-    },
-    {
-     "k": "fin",
-     "texto": "¿Despedís el año en La Ventana? Contame.",
-     "minBeats": 4
-    },
-    {
-     "k": "cierre",
-     "texto": "Más planes así en chehagamos punto com"
-    }
-   ]
-  },
-  "youtube": {
-   "rate": "+14%",
-   "segmentos": [
-    {
-     "k": "intro",
-     "texto": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? ¡Treinta y dos! Y esta noche tienen un especial de Año Nuevo, para despedir el año con tango."
-    },
-    {
-     "k": "desg",
-     "texto": "Tres datos lo cuentan: el show reúne 32 artistas en escena, mezcla tango y folclore, y sirve una cena de tres pasos."
-    },
-    {
-     "k": "dato",
-     "texto": "¿Y para despedir el año? El treinta y uno de diciembre hay un Especial de Año Nuevo, con cena y show, y se reserva."
-    },
-    {
-     "k": "otras",
-     "texto": "Tres detalles más: antes de la cena podés sumar una clase de tango, hay una degustación de vinos en la cava, y todo se reserva."
-    },
-    {
-     "k": "fin",
-     "texto": "¿Vas a despedir el año en La Ventana? Contalo en los comentarios y suscribite."
-    },
-    {
-     "k": "cierre",
-     "texto": "Tenés más planes así en chehagamos punto com"
-    }
-   ]
   }
- },
- "nombre": "La Ventana"
 }

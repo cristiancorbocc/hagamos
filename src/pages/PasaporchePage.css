@@ -1,4 +1,4 @@
-/* Pasaporche (rehecho el 28/12/2026: un pasaporte con hojas adentro). Una columna de celular también en la compu. */
+/* Pasaporche (rehecho el 28/12/2026: un Pasaporche con hojas adentro). Una columna de celular también en la compu. */
 .pas {
   max-width: 26rem;
   margin: 0 auto;
@@ -123,6 +123,25 @@
   padding: var(--s3);
   border: 1px solid var(--border);
   border-radius: var(--r-dialog);
+}
+.pas-permiso {
+  margin-bottom: var(--s4);
+  padding: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-dialog);
+}
+.pas-permiso h2 {
+  margin: 0 0 var(--s2);
+  font-size: 1.125rem;
+}
+.pas-permiso ol {
+  display: grid;
+  gap: var(--s2);
+  margin: 0;
+  padding-left: 1.5rem;
+}
+.pas-permiso li::marker {
+  font-weight: 800;
 }
 .pas-proximo p {
   margin: 0 0 var(--s2);
@@ -312,10 +331,9 @@ body:has(.pas) {
   cursor: pointer;
 }
 .pas-atras:focus-visible,
-.pas-solapas button:focus-visible,
+.pas-pasar button:focus-visible,
 .pas-caminar:focus-visible,
-.pas-entrega:focus-visible,
-.pas-vistas button:focus-visible {
+.pas-entrega:focus-visible {
   outline: none;
   border-radius: 10px;
   box-shadow: var(--focus);
@@ -374,7 +392,7 @@ body:has(.pas) {
   width: 54%;
   margin: var(--s3) auto;
 }
-/* La página del pasaporte: el botón Volver a la guía es un link. */
+/* La página del Pasaporche: el botón Volver a la guía es un link. */
 .pas-botones a.btn {
   text-align: center;
 }
@@ -402,6 +420,10 @@ body:has(.pas) {
 }
 .pas-reglas li {
   position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 1.125rem;
+  font-weight: 700;
   min-height: 2.5rem;
   padding-left: 3.25rem;
   counter-increment: regla;
@@ -643,85 +665,111 @@ body:has(.pas) {
     transform: translate(var(--x), var(--y)) rotate(300deg);
   }
 }
-/* En la entrega esperan a que el pasaporte termine de abrirse. */
+/* En la entrega esperan a que el Pasaporche termine de abrirse. */
 .pas-estreno .pas-papelitos i {
   animation-delay: 1700ms;
 }
-/* El librito: la hoja que sigue asoma, para que se entienda que se pasa. */
+/* El librito: tapa y hojas cosidas a la izquierda. Las que ya pasaron quedan acostadas de ese lado y asoman. */
 .pas-librito {
-  margin: 0 calc(-1 * var(--s4));
-}
-.pas-solapas {
-  display: flex;
-  gap: 4px;
-  padding: 4px var(--s4) 0;
-}
-.pas-solapas button {
-  flex: 1 1 auto;
-  min-height: 2.75rem;
-  padding: 0 var(--s2);
-  border: 2px solid #121212;
-  border-bottom: 0;
-  border-radius: 12px 12px 0 0;
-  background: #b9d3e4;
-  color: #121212;
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.pas-solapas small {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-.pas-solapas [aria-pressed='true'] {
-  background: #1c3f82;
-  color: #fff;
-}
-.pas-hojas {
-  display: flex;
-  margin: 0;
-  padding: 0 var(--s4) var(--s3);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding: var(--s4);
-  scrollbar-width: none;
+  position: relative;
+  z-index: 0;
+  display: grid;
+  margin: var(--s3) 10px var(--s4) 6px;
+  padding: 0;
   list-style: none;
+  perspective: 1400px;
+  touch-action: pan-y;
+  user-select: none;
+}
+/* La contratapa, abajo de todo. */
+.pas-librito::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0 -7px -7px 0;
+  border: 2px solid #121212;
+  border-radius: 0 18px 18px 0;
+  background: #1c3f82;
 }
 .pas-hoja {
-  display: flex;
-  flex: 0 0 95%;
-  flex-direction: column;
-  padding: var(--s3);
-  border: 2px solid #121212;
-  border-left: 12px solid #1c3f82;
-  border-radius: 0 0 16px 4px;
-  background: #fbfcf8;
-  color: #121212;
-  scroll-snap-align: start;
-}
-/* Al abrir el pasaporte, la primera hoja se da vuelta. */
-.pas-hojas {
-  perspective: 1100px;
-}
-.pas-hoja:first-child {
+  position: relative;
+  grid-area: 1 / 1;
   transform-origin: 0 50%;
-  animation: pas-hoja 620ms cubic-bezier(0.3, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  /* El orden cambia a mitad de la vuelta, cuando la hoja está de canto. */
+  transition: transform 700ms cubic-bezier(0.45, 0, 0.25, 1), z-index 0s 330ms;
 }
-@keyframes pas-hoja {
-  from {
-    transform: rotateY(82deg);
-  }
+.pas-hoja--dedo {
+  transition: none;
 }
-.pas .pas-hoja svg {
-  margin: 0 0 var(--s3);
+.pas-cara,
+.pas-dorso {
+  height: 100%;
+  backface-visibility: hidden;
 }
-.pas-hoja .btn {
-  justify-content: center;
+.pas-dorso {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #121212;
+  border-radius: 18px 0 0 18px;
+  background: repeating-linear-gradient(#f3f6ee 0 14px, #d3e5ea 14px 15px);
+  transform: rotateY(180deg);
+}
+.pas-hoja--tapa .pas-dorso {
+  background: #122c5f;
+}
+.pas .pas-cara svg {
+  margin: 0;
+  filter: none;
+}
+.pas .pas-cara svg.pas-tapa {
   width: 100%;
-  min-height: 3rem;
-  margin-top: auto;
+  max-width: none;
+  height: 100%;
+  transform: none;
+}
+.pas-pegada {
+  display: grid;
+  height: 100%;
+  padding: var(--s3);
+  align-items: center;
+  border: 2px solid #121212;
+  border-radius: 0 16px 16px 0;
+  background: repeating-linear-gradient(#f3f6ee 0 14px, #d3e5ea 14px 15px);
+}
+.pas .pas-pegada svg {
+  transform: rotate(-2deg);
+}
+.pas-pasar {
+  display: grid;
+  grid-template-columns: 3rem 1fr 3rem;
+  align-items: center;
+  gap: var(--s2);
+  text-align: center;
+}
+.pas .pas-pasar p {
+  margin: 0;
+}
+.pas-pasar strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+.pas-pasar button {
+  height: 3rem;
+  padding: 0 0 4px;
+  border: 2px solid #121212;
+  border-radius: 50%;
+  background: #fff;
+  color: #121212;
+  font: inherit;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.pas-pasar button:disabled {
+  visibility: hidden;
 }
 .pas-centro,
 .pas-nivel,
@@ -773,27 +821,6 @@ body:has(.pas) {
 }
 .pas-punto strong {
   display: block;
-}
-.pas-vistas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: var(--s4) 0 var(--s3);
-  overflow: hidden;
-  border: 2px solid #121212;
-  border-radius: 14px;
-}
-.pas-vistas button {
-  min-height: 2.75rem;
-  border: 0;
-  background: #fff;
-  color: #121212;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-.pas-vistas [aria-pressed='true'] {
-  background: #1c3f82;
-  color: #fff;
 }
 .pas-toque:focus-visible {
   outline: 6px solid #c42b0e;
@@ -873,7 +900,6 @@ body:has(.pas) {
 @media (prefers-reduced-motion: reduce) {
   .pas-entrega,
   .pas-vuelta,
-  .pas-hoja:first-child,
   .pas-emitido,
   .pas-papelitos i,
   .pas-tramos .pas-nuevo,
@@ -926,4 +952,15 @@ body:has(.pas--flujo) .site-footer {
   color: #4a5560;
   box-shadow: none;
   opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pas-hoja {
+    transition: none;
+  }
+}
+/* En la compu el librito se ve abierto de par en par: que entre entera la hoja de la izquierda. */
+@media (min-width: 900px) {
+  .pas-librito {
+    margin-left: 4.5rem;
+  }
 }

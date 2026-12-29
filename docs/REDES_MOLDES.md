@@ -142,8 +142,16 @@ Mientras los moldes se arman afuera del robot, sale un solo corte para todas las
 | 10 | Cómo hacer X sin sufrir (`sin-sufrir`) | Una guía de 3 pasos + yapa para ir a un lugar o evento sin errores | Gancho literal con dato que sorprende desde el cuadro 0 («UNA FERIA QUE ABRE» → sello «1 DÍA POR SEMANA») → paso 1, 2 y 3 con número gigante, título y chips con datos de la fuente oficial, barra de progreso → «DE YAPA» → lista que se tilda al compás → cierre «MANDÁSELO A TU AMIGO QUE HACE TODO AL REVÉS» | despertador (lo apaga de un manotazo) | reggaetón de Pixabay 97 (sin Content ID), también en TikTok |
 | 11 | La ciudad en números (`ciudad-numeros`) | Un número con fuente hecho imagen | Gancho desde el cuadro 0: número gigante que cuenta hasta el dato con la voz («BUENOS AIRES 58 RESTAURANTES EN LA GUÍA MICHELIN») → grilla de puntos (uno por unidad) pintada por grupo cuando la voz nombra cada parte → el dato que sorprende con sello (★★ ARAMBURU) → lista de nombres con su estrella → cierre «¿Y VOS, CUÁNTOS PROBASTE?»; fuente en pantalla | atrapa estrellas que caen | clásica de Pixabay 113 («Elegant Music», sin Content ID) para temas de alto estándar, también en TikTok |
 | 12 | Escapada sin auto alquilado (`escapada-sin-auto`) | Un pueblo a ≤4 h que se alcanza en tren o micro (dato del transporte verificado en la fuente oficial) | Gancho desde el cuadro 0: «DESDE RETIRO / SALE UN TREN» y un boleto que se sella con el dato del pueblo («PUEBLO DE 1615») → reveal con el recorrido Retiro → destino (trencito que avanza) y los km → tres paradas con el recorrido arriba que se enciende parada por parada, foto real de cada una y datos que entran con la voz → consejo «MIRÁ EL HORARIO DE LA VUELTA» con boleto de vuelta (nunca horarios) → cierre «GUARDALO PARA EL PRÓXIMO FINDE» con la lista; fuente en pantalla | viaja en la ventanilla de un vagón y saluda | acústica de viaje de Pixabay 120 («Acoustic Road Adventure», sin Content ID), también en TikTok |
+| — | Famoso por barrio (`famoso-por-barrio`) | El juego del sitio, una pieza **por día** desde el 01/01/2027 (dueño, 29/12/2026) | Una ronda real: rota «¿En qué barrio nació?» (mapa real), «¿Quién nació primero?» (duelos) y «¿Quién soy?» (cuatro pistas) → captura del juego con ¡GRATIS!, EN FAMILIA y CON AMIGOS → placa final `chehagamos.com/juegos` | gana | Incompetech, la que hace más que no suena |
 
 ### Detalles de cada molde
+
+**Famoso por barrio, una por día (dueño, 29/12/2026: «que meta 1 vez por día contenido… que diga que el juego es totalmente
+gratuito para jugar en familia y con amigos… que la placa final sea chehagamos.com/juegos»).** Va dentro de los turnos del día,
+no suma uno: en enero rota entre 12:30, 15:30, 18:30 y 20:30; desde el 01/02/2027, 15:30 y 18:30. La arma `scripts/social/famoso-del-dia.mjs <fecha>` con los datos verificados del juego
+(`src/juegos/famosos.ts`, `hitos.ts`): el robot no inventa ni busca datos. Sin fotos de los famosos: tarjetas, mapa y captura
+del juego (`remotion/moldes/base/famoso-juego.png`; si cambia la pantalla del juego, sacarla de nuevo). Nadie vuelve antes de 25
+días (`src/social/famoso-del-dia.test.ts`). Molde: `remotion/moldes/src/Famoso.tsx`.
 
 **1. Se termina:** solo planes con fecha de fin verificada.
 
@@ -248,10 +256,10 @@ Vale todo lo de arriba, con estos cambios:
 - **Lista propia:** `youtube.lista: "barrio-por-barrio"`. Link a la guía del barrio o a `/barrios/<barrio>`.
 - **Sin repetir** fotos de otros largos. Cada video sale solo con el sí del dueño al archivo exacto (huella).
 
-## Cadencia (dueño, 13/12/2026)
+## Cadencia (dueño, 13/12/2026 y 29/12/2026)
 
-- **Del 14/12 al 31/12/2026:** 6 por día (08:00, 12:30, 15:30, 18:30, 20:30, 22:00).
-- **Desde el 01/01/2027:** 4 por día (08:00, 15:30, 18:30, 22:00), los turnos con más alcance.
+- **Del 14/12/2026 al 31/01/2027:** 6 por día (08:00, 12:30, 15:30, 18:30, 20:30, 22:00). Dueño, 29/12: «vamos a mantener las 6 hasta febrero».
+- **Desde el 01/02/2027:** 4 por día (08:00, 15:30, 18:30, 22:00), los turnos con más alcance.
 - La grilla vive en `CADENCIA` (`scripts/social/validate.mjs`).
 - Los moldes entran en esos turnos en lugar de las piezas del robot a medida que están listos. Mientras el robot no los arme
   solo, los turnos que no tienen molde los sigue cubriendo el robot.
@@ -335,7 +343,7 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
 **Tiempos**
 0. **Rotación (dueño 19/12):** 6 moldes distintos por día, explorando primero los que tienen menos datos («Aprender y rotar»).
 1. Contenido listo y revisado **48 h antes** de publicarse, en los horarios pactados (08:00, 12:30, 15:30, 18:30, 20:30 y
-   22:00 hasta el 31/12; desde el 01/01/2027 08:00, 15:30, 18:30 y 22:00). Ningún turno vacío.
+   22:00 hasta el 31/01/2027; desde el 01/02/2027 08:00, 15:30, 18:30 y 22:00). Ningún turno vacío.
 2. Proceso automático: no depende de la compu del dueño ni de que él haga algo a mano.
 
 **Contenido**
@@ -380,6 +388,19 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
     puede entenderse mal, reescribirla (o sumarla a `PORTENO` en `voz.py`); si se equivocó el transcriptor, seguir. Si el
     transcriptor no anda, el video sale igual, con aviso. La entonación y el gusto los juzga el dueño.
 17. A o B: dos cosas para **hacer** esta semana, no dos bares por su historia (28/12: no gustó Roberto o Imperio).
+**Toda corrección del dueño queda escrita** (dueño, 29/12: «Documenta siempre todas las correcciones que te hago para que no se
+vuelvan a repetir»): el mismo día, en esta lista y en el brief, y vale para **todos** los moldes, no solo para el que la motivó. Si
+se puede medir, además lleva un freno en el robot con su test. Antes de mandarle un video al dueño se repasa contra esta lista.
+
+18. **El nombre nunca contesta la pregunta, en ningún molde** (dueño, 27/12 y 29/12: «Si vos preguntás por el barrio y el nombre
+    lleva el barrio, no hace sentido»). «¿La Basílica de San José de Flores está en Roma? No. Está en Flores» no va. Si el molde
+    revela el barrio, el lugar no lo lleva en el nombre. Lo frena `scripts/social/nombre-barrio.mjs` en voz, pantalla y textos.
+19. **Tres planes son tres cosas distintas** (dueño, 29/12, Patio de los Lecheros: asado y pastas eran dos veces «comer»; «si
+    hacés 1, la 2 se invalida»). Prueba: ¿se pueden hacer los tres el mismo día? Comer cuenta una sola vez.
+20. **Se dice qué es el lugar, muy rapidito** (dueño, 29/12, La Ventana): si el nombre no lo cuenta, una frase al principio
+    («es una casa de tango: cenás y ves un show en vivo»), en la voz y en la pantalla.
+21. **Si se comparan dos lugares, la pantalla dice dónde queda cada uno** (dueño, 29/12): `lados[].donde`, «BARRIO · CALLE 123».
+22. **Un listado se lee entero antes de taparlo** (dueño, 29/12): en «Gratis y bueno», el sello espera a los tres planes.
 
 **Salida**
 13. Peso del video menor a 25 MiB (el robot recomprime solo).

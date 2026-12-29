@@ -1,4 +1,4 @@
-// Dónde vive el pasaporte. En la prueba, solo en este navegador; cuando haya cuentas, se cambia este archivo y nada más.
+// Dónde vive el Pasaporche. En la prueba, solo en este navegador; cuando haya cuentas, se cambia este archivo y nada más.
 import { LUGARES } from './lugares';
 import { ESTADO_VACIO, type Estado, type Intento, type Sello, type Titular } from './motor';
 import { USUARIO, esAnimal } from './reglasCuenta';
@@ -61,7 +61,7 @@ export function guardar(e: Estado): void {
   try {
     window.localStorage.setItem(PASAPORCHE_KEY, JSON.stringify(e));
   } catch {
-    /* sin almacenamiento: el pasaporte dura lo que dura la página */
+    /* sin almacenamiento: el Pasaporche dura lo que dura la página */
   }
   oyentes.forEach((f) => f());
 }

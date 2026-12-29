@@ -1,6 +1,6 @@
 {
   "origin": "https://www.chehagamos.com",
-  "fecha": "2026-12-29T10:01:06.467Z",
+  "fecha": "2026-12-29T17:12:12.232Z",
   "results": [
     {
       "id": "primera-pantalla",
@@ -15,6 +15,11 @@
     {
       "id": "volver-con-filtros",
       "nombre": "Volver de una ficha trae los filtros y el lugar de la lista",
+      "ok": true
+    },
+    {
+      "id": "categoria-conserva-gratis",
+      "nombre": "Agenda: cambiar de categoría con \"Solo gratis\" puesto no saca el filtro",
       "ok": true
     },
     {

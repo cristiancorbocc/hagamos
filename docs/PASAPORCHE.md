@@ -8,7 +8,7 @@ mails de jugadores, claves ni links privados.
 ## En dos líneas
 
 Un juego dentro de chehagamos.com: la persona va a un lugar del barrio, hace check-in con la ubicación del celular y junta sellos en
-su pasaporte. Con los 10 lugares del barrio gana su licencia («Licencia Palermo»). Hoy es una Beta con tres
+su Pasaporche. Con los 10 lugares del barrio gana su licencia («Licencia Palermo»). Hoy es una Beta con tres
 barrios: Palermo, Recoleta y San Telmo.
 
 ## Para qué existe (dueño, 28/12: «es clave»)
@@ -22,17 +22,18 @@ para turistas. Es un MVP de hasta 500 personas: simple como Duolingo y con cuida
 
 ## El recorrido (rehecho el 29/12/2026: el dueño dijo que la UX era «muy floja»)
 
-1. **Tapa** y tres renglones de cómo se juega. Botón «Sacar mi pasaporte».
-2. **Crear el pasaporte es registrarse, jugando:** avatar (seis animales; el dueño pidió no decir «foto», para que nadie crea que se le exige una suya, 29/12) → usuario («Tirame uno» sugiere) → **registro**
-   con Google (nunca se dice «firma»: podría parecer una firma real). Con el link de prueba, sin registrarse no hay pasaporte; por el link común,
-   mientras Google no esté abierto a todos, el pasaporte se emite sin cuenta y queda en ese celular. El aviso es corto: datos básicos y lo demás en Términos y Privacidad.
-3. **Entrega** del pasaporte cerrado: se levanta la tapa, pasa una hoja y queda la de los datos (una hoja, no una tarjeta como la licencia), con el sello «Emitido». Está en blanco: las licencias se ganan.
-4. **Práctica** de cuatro pantallas (acercarse, sello plateado, dorado, licencia). Se puede saltar y no suma ningún sello.
-5. **El pasaporte es un librito con solapas:** Datos y una hoja por barrio, con su avance («3 de 10»). Se empieza por cualquiera y se
-   juega en varios a la vez. En Datos, «Editar mi pasaporte» cambia el usuario y el avatar.
+1. **Tapa** y tres pasos cortos: creá tu Pasaporche, andá a un lugar, hacé check-in. Botón «Sacar mi Pasaporche».
+2. **Crear el Pasaporche es registrarse, jugando:** avatar (seis animales; el dueño pidió no decir «foto», para que nadie crea que se le exige una suya, 29/12) → usuario («Tirame uno» sugiere) → **registro**
+   con Google (nunca se dice «firma»: podría parecer una firma real). Con el link de prueba, sin registrarse no hay Pasaporche; por el link común,
+   mientras Google no esté abierto a todos, el Pasaporche se emite sin cuenta y queda en ese celular. El aviso es corto: datos básicos y lo demás en Términos y Privacidad.
+3. **Entrega** del Pasaporche cerrado: se levanta la tapa, pasa una hoja y queda la de los datos (una hoja, no una tarjeta como la licencia), con el sello «Emitido». Está en blanco: las licencias se ganan.
+4. **Práctica** de tres pantallas (acercarse, sello, licencia). Se puede saltar y no suma ningún sello.
+5. **El Pasaporche es un librito:** llega cerrado y se abre solo. Las hojas giran desde la costura, con el dedo o con las flechas: datos, una
+   por barrio y, si se ganó, otra con la licencia pegada. Al volver de un barrio queda en su hoja. Se juega en varios barrios a la vez.
+   En la hoja de datos, «Editar mi Pasaporche» cambia el usuario y el avatar.
 6. **Cada barrio:** los 10 sellos, o el mapa con cada lugar. Al tocar uno: dónde queda, «Cómo llegar» y su ficha en la guía.
 7. **Al sellar:** felicitación, cuántos lugares faltan para la licencia y nivel nuevo. Los niveles salen de los sellos (`niveles.ts`).
-8. **Se comparte** el pasaporte, la hoja con los sellos, la licencia, cada sello y la foto.
+8. **Se comparte** el Pasaporche, la hoja con los sellos, la licencia, cada sello y la foto.
 
 El botón Atrás del celular vuelve de pantalla en pantalla. Durante el alta y la práctica no se ven los menús del sitio.
 
@@ -40,6 +41,8 @@ El botón Atrás del celular vuelve de pantalla en pantalla. Durante el alta y l
 
 - **Check-in:** la persona toca «Hacer check-in» y el celular da la ubicación. Vale a 50 metros o menos del **borde** del lugar
   (contorno de OpenStreetMap). Si la señal tiene un error de más de 60 metros, se pide probar de nuevo. Un sello por lugar, sin repetir.
+- **Sin permiso de ubicación** (dueño, 29/12): pantalla «Falta tu permiso» con 3 pasos para iPhone o Android, según el celular; si no se reconoce,
+  los dos. Los nombres de los menús salen de la ayuda de Apple y Google: si cambian, se corrigen en `PASOS_PERMISO`.
 - **Sello:** plateado con el check-in; **dorado con 2 fotos** (hasta 3 por lugar). La foto nunca es obligatoria.
 - **Licencia:** con los 10 lugares sale la clase A, por 90 días. El día 91 se abren 5 lugares más; con los 15 sale la B, por 120 días.
   Cada barrio tiene su licencia. Recoleta y San Telmo solo tienen los 10 primeros: ahí no se promete ni se abre nada más hasta cargar otros 5.
@@ -56,10 +59,10 @@ El botón Atrás del celular vuelve de pantalla en pantalla. Durante el alta y l
 - **La ficha en la guía es opcional:** varios lugares nuevos todavía no la tienen y ahí no aparece el botón.
 - **El avatar** es un animal porteño, nunca la cara de la persona. Se elige entre
   carpincho, paloma, cotorra, perro, tortuga y Albus, y se cambia cuando la persona quiera.
-- **Fotos:** con cuenta, una queda de recuerdo en el pasaporte, en tamaño chico, y se cambia cuando la persona quiera. Sin cuenta, las
+- **Fotos:** con cuenta, una queda de recuerdo en el Pasaporche, en tamaño chico, y se cambia cuando la persona quiera. Sin cuenta, las
   fotos no se guardan: solo cuentan para el dorado y sirven para compartir en el momento.
 - **Compartir:** todo se vuelve una imagen para historias (1080 × 1920), que se arma en el celular.
-- **Al sellar:** se muestra el próximo lugar sin sellar más cercano y un enlace al Mapa del sitio (`/mapa#cerca`).
+- **Al sellar:** se muestra el próximo lugar sin sellar más cercano («Te queda cerca» solo hasta 1 km; más lejos, «El próximo»; dueño, 29/12) y un enlace al Mapa del sitio (`/mapa#cerca`).
 
 ## Estado al 29/12/2026
 
@@ -83,14 +86,14 @@ compartir se miraron a mano: no tienen prueba automática.
 ## Qué sigue, en orden
 
 1. 👤 **El dueño crea su cuenta** en su casa, con el link de `?prueba=1`, desde Chrome o Safari (no desde WhatsApp ni Instagram: ahí Google
-   no deja entrar). Sale bien si vuelve al pasaporte con su usuario arriba.
+   no deja entrar). Sale bien si vuelve al Pasaporche con su usuario arriba.
 2. 👤 **Camina Palermo** del 31/12 al 03/01 con 2 o 3 amigos. Cada uno abre el link con `?prueba=1` en su celular y al final toca «Copiar
    resultados» y lo manda. No agregar funciones antes de esos resultados (ver «Cuando lleguen los resultados»).
 3. **Pantalla privada de revisión semanal de fotos** (después de la caminata), con tres botones: *Elegir* (pasa a la guía), *Está
    bien* y *No corresponde* (deja de contar para el dorado; el check-in no se pierde). Con 20 o 30 fotos buenas por lugar alcanza.
 4. **Antes de pasar de 10 cuentas:** frenar las fotos en 9 GB para que el servicio se corte y no cobre, y rehacer la cuenta de costos.
 5. 👤 **Textos aprobados por la abogada** y, recién ahí, abrirlo a todos (abajo, «Interruptores»).
-6. **Los demás usos del pasaporte, de a uno** (dueño, 28/12: primero el onboarding).
+6. **Los demás usos del Pasaporche, de a uno** (dueño, 28/12: primero el onboarding).
 7. Más adelante: lugar de la semana, beneficios y versión para tiendas. Marca y dominios propios esperan.
 
 Decidido y sin fecha: las letras de la C en adelante.
@@ -112,7 +115,11 @@ Cada renglón es un intento, hasta los últimos 100: `hora | lugar | a N m | pre
 - **Sin listado de lugares:** la hoja de sellos y el mapa ya lo dicen (dueño, 28/12: «es redundante»).
 - **Los datos viven en Cloudflare**, en la Unión Europea porque no ofrece Argentina. Hostinger se evaluó y se descartó.
 - **Plan gratis y registro solo con Google; después, Facebook. Nunca mail con contraseña** (dueño, 29/12).
-- **«Registro», nunca «firma»; «pasaporte porteño»** para que se entienda que es un juego, sin aclararlo (dueño, 29/12).
+- **«Registro», nunca «firma». Siempre «Pasaporche», nunca «pasaporte»** (dueño, 29/12: «Todo es pasaporche en todo el juego»; reemplaza a
+  «pasaporte porteño»). Una prueba lo frena.
+- **Es un librito, sin pestañas** (dueño, 29/12: «parecería un coso de Excel»): todo va a favor de que sea un documento con hojas.
+- **Explicar poco: 1, 2 y 3** (dueño, 29/12). Plateado y dorado no van en la tapa ni en la práctica: se cuentan con el primer sello de verdad.
+- **Datos: solo «usamos tus datos básicos»** (dueño, 29/12). Qué se guarda y qué no va en Términos y Privacidad.
 - **Cualquier barrio y varias licencias a la vez:** la gente tiene que moverse por la ciudad, no repetir barrio (dueño, 29/12).
 - **Sin comercios entre los 10:** más adelante se les venden sellos (idea en `docs/MONETIZAR_DESDE_100.md`).
 - **Sin frase de «te falta un sello para tal nivel»:** no se entendía (dueño, 29/12).

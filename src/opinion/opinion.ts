@@ -4,7 +4,8 @@
 import OPINIONES from '../../content/producto/opiniones.json';
 import { store } from '../salida/miSalida';
 
-export type TipoOpinado = 'event' | 'place';
+/** 'juego': el botón de opinión de Famoso por barrio (dueño, 29/12/2026: «sumá un botón de feedback en el juego»). */
+export type TipoOpinado = 'event' | 'place' | 'juego';
 export const OPINION_API = '/api/opinion';
 export const MAX_COMENTARIO = 500;
 /** Con menos opiniones, un promedio no dice nada: no se muestra. */
@@ -18,7 +19,7 @@ export const NOTAS = [
 ] as const;
 export type Nota = (typeof NOTAS)[number][0];
 
-export const rutaOpinada = (tipo: TipoOpinado, id: string) => (tipo === 'event' ? `/agenda/${id}` : `/lugares/${id}`);
+export const rutaOpinada = (tipo: TipoOpinado, id: string) => `/${{ event: 'agenda', place: 'lugares', juego: 'juegos' }[tipo]}/${id}`;
 
 /** Promedio y cantidad de una ficha, o null si todavía no llega al mínimo. */
 export function promedioDe(tipo: TipoOpinado, id: string, datos: Readonly<Record<string, readonly number[]>> = OPINIONES.fichas): { promedio: string; total: number } | null {

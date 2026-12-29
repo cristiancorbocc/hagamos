@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error módulo .mjs sin tipos
+import { MUSICA, VARIANTES, armarFamoso } from '../../scripts/social/famoso-del-dia.mjs';
+// @ts-expect-error módulo .mjs sin tipos
+import { problemasDeDetalles } from '../../scripts/social/detalles.mjs';
+// @ts-expect-error módulo .mjs sin tipos
+import { conCorte } from '../../remotion/moldes/herramientas/cortes.mjs';
+// @ts-expect-error módulo .mjs sin tipos
+import { frasesVedadas } from '../../scripts/social/validate.mjs';
+import { EXCLUIDOS, FAMOSOS } from '../juegos/famosos';
+
+/** 90 días seguidos, como los va a armar el robot. */
+const dias = () => {
+  const usados: Record<string, string> = {};
+  return Array.from({ length: 90 }, (_, i) => {
+    const fecha = new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10);
+    const antes = { ...usados };
+    const r = armarFamoso({ fecha, hora: '15:30', stem: `${fecha}-6`, usados: antes, musicaUsada: {}, variante: VARIANTES[i % 3] });
+    for (const id of r.cola.famosos) usados[id] = fecha;
+    return { fecha, antes, ...r };
+  });
+};
+
+describe('Famoso por barrio, una pieza por día (dueño, 29/12/2026)', () => {
+  const todos = dias();
+  it('siempre dice que es gratis, en familia y con amigos, y cierra en chehagamos.com/juegos', () => {
+    for (const { pieza, cola } of todos) {
+      for (const p of [pieza, conCorte(pieza, 'tiktok'), conCorte(pieza, 'youtube')]) {
+        const voz = p.segmentos.map((s: { texto: string }) => s.texto).join(' ');
+        expect(frasesVedadas(voz)).toEqual([]);
+        expect(voz).toMatch(/totalmente gratis/);
+        expect(voz).toMatch(/familia/);
+        expect(voz).toMatch(/amigos/);
+        expect(voz).toMatch(/chehagamos punto com barra juegos$/);
+      }
+      expect(pieza.corte.web.url).toBe('chehagamos.com/juegos');
+      expect(cola.link).toBe('https://www.chehagamos.com/juegos');
+      expect(frasesVedadas(JSON.stringify(cola))).toEqual([]);
+      expect(JSON.stringify(cola)).not.toMatch(/\bapp\b/i);
+      expect(cola.slides[0].title.length).toBeLessThanOrEqual(70);
+      expect(cola.youtube.title.length).toBeLessThanOrEqual(100);
+    }
+  });
+  it('ningún famoso vuelve antes de 25 días ni aparece uno excluido', () => {
+    for (const { fecha, antes, cola } of todos) for (const id of cola.famosos) {
+      expect(EXCLUIDOS).not.toContain(id);
+      if (antes[id]) expect((Date.parse(fecha) - Date.parse(antes[id])) / 864e5).toBeGreaterThanOrEqual(25);
+    }
+  });
+  it('las respuestas salen de los datos del juego', () => {
+    for (const { pieza, cola } of todos) for (const r of pieza.corte.items) {
+      const f = FAMOSOS.find((x) => x.nombre === (r.nombre ?? r.opciones[r.correcta]))!;
+      expect(cola.famosos).toContain(f.id);
+      if (pieza.variante === 'barrio') { expect(r.opciones[r.correcta]).toBe(f.barrio); expect(f.fuentesBarrio).toBe(2); expect(new Set(r.opciones).size).toBe(3); }
+      if (pieza.variante === 'primero') { const otro = FAMOSOS.find((x) => x.nombre === r.opciones[1 - r.correcta])!; expect(f.nacio < otro.nacio).toBe(true); }
+    }
+  });
+  it('pasa los controles de relato y elige la música que hace más que no suena', () => {
+    for (const { fecha, pieza } of todos) expect(problemasDeDetalles(`${fecha}-6`, pieza, conCorte)).toEqual([]);
+    const musicaUsada = Object.fromEntries(MUSICA.map((m: string, i: number) => [m, i === 4 ? '2026-12-01' : '2026-12-29']));
+    expect(armarFamoso({ fecha: '2027-01-01', hora: '15:30', stem: 'x', musicaUsada }).pieza.musica.titulo).toBe(MUSICA[4]);
+  });
+});

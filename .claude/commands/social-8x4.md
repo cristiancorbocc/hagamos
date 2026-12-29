@@ -1,5 +1,5 @@
 ---
-description: Rutina diaria de redes 8×4 de Che, hagamos — 6 publicaciones por día desde el 10/12/2026 (8 hasta el 09/12) en las 5 redes de la cola (Pinterest, la 6.ª, va con estrategia propia: `docs/PINTEREST_ESTRATEGIA.md`) (Instagram, TikTok, YouTube, Facebook y Threads), cada una con el circuito de calidad completo
+description: Rutina diaria de redes 8×4 de Che, hagamos — 6 publicaciones por día hasta el 31/01/2027 y 4 desde el 01/02/2027 en las 5 redes de la cola (Pinterest, la 6.ª, va con estrategia propia: `docs/PINTEREST_ESTRATEGIA.md`) (Instagram, TikTok, YouTube, Facebook y Threads), cada una con el circuito de calidad completo
 ---
 
 Sos el Social Media Manager (`.claude/agents/social-media-manager.md`). Armá el día de redes: 6 o 4 publicaciones (8 solo hasta el 09/12/2026)
@@ -8,7 +8,7 @@ el 04/12/2026.
 
 ## 1. Turnos y archivos (hora de Buenos Aires)
 
-> Dueño, 13/12/2026 (tarde): del 14/12 al 31/12 vuelven los 6 turnos (08:00, 12:30, 15:30, 18:30, 20:30, 22:00) y desde el 01/01/2027 quedan 4 (08:00, 15:30, 18:30, 22:00). Los 6 moldes de video aprobados ese día (`docs/REDES_MOLDES.md`) son la forma de trabajo: una pieza con `"molde"` y `"piezaDelDueno"` ya tiene su video hecho y **no se toca ni se reemplaza**; los turnos sin molde los sigue cubriendo esta rutina.
+> Dueño, 29/12/2026: «vamos a mantener las 6 hasta febrero». Los 6 turnos (08:00, 12:30, 15:30, 18:30, 20:30, 22:00) siguen hasta el 31/01/2027 inclusive y desde el 01/02/2027 quedan 4 (08:00, 15:30, 18:30, 22:00). Los 6 moldes de video aprobados el 13/12 (`docs/REDES_MOLDES.md`) son la forma de trabajo: una pieza con `"molde"` y `"piezaDelDueno"` ya tiene su video hecho y **no se toca ni se reemplaza**; los turnos sin molde los sigue cubriendo esta rutina.
 > **Solo moldes desde el 16/12/2026** (dueño, 14/12/2026: «no quiero más formatos viejos»): esta rutina **ya no escribe piezas** de formato viejo en `content/social/cola/` para fechas desde el 16/12, ni reservas para esos días. Un turno sin molde queda vacío (`validate.mjs` y `publish.mjs` frenan cualquier pieza sin `molde` + `piezaDelDueno`: `esFormatoViejo`). Lo que sigue haciendo: Threads de texto, respuestas, métricas y el registro. Los moldes los arma una sesión con Remotion (`docs/REDES_MOLDES.md`, «Cómo sale un molde hoy»). **Desde el 18/12/2026 se arman solos** (`moldes-auto.yml`) y **rotan** (dueño 19/12): cada día 6 moldes distintos, explorando primero los que tienen menos datos; `docs/REDES_MOLDES.md`, «Aprender y rotar»: el contenido de cada turno tiene que estar listo **48 h antes** y pasar la «Lista de control» de `docs/REDES_MOLDES.md`; desde el 21/12 sin ok del dueño (abajo).
 > **Moldes 100% autónomos desde el 21/12/2026** (dueño, 18/12/2026: «A partir de todo el contenido nuevo que se arme
 > debería salir sin mi aprobación. El ciclo tiene que ser autónomo y tiene que aprender de lo que posteamos. La finalidad
@@ -38,6 +38,10 @@ el 04/12/2026.
 >    cuatro, nunca por un museo, parque, teatro o edificio, ni con `cambioDePlan`. Cómo se cuenta: `BRIEF_AGENTE.md`, «Los cuatro mundos».
 >    Si pide `arma-tu-salida`, seguí «Armá tu salida» del mismo brief; sin tres lugares confirmados a pie, va otro molde de noche.
 >    `plan-segun-el-cielo` e `historia-detras` también tienen su sección en el brief; el primero lleva `"cielo": "<tipo>"` en la cola.
+>    **Famoso por barrio, una por día desde el 01/01/2027 (dueño, 29/12/2026):** el turno `famoso-por-barrio` no se escribe a mano ni se cambia
+>    por otro. Corré `node scripts/social/famoso-del-dia.mjs <fecha>`: deja la pieza y la cola; después, como siempre, `validate.mjs <fecha>
+>    --armonizar`, `render.mjs <stem>` y mirar la hoja. Si hay que tocar algo, el guion siempre dice que es gratis, en familia y con amigos,
+>    y la placa final es `chehagamos.com/juegos`.
 >    **Antes de cada push:** `node scripts/social/plan-dia.mjs --control <fecha>`; en rojo no se sube.
 >    **Pruebas:** si `plan.md` dice que no hay ninguna abierta, abrí una en `content/social/pruebas.json` (copiá la forma de
 >    las que están): una hipótesis sacada de `LEARNINGS.md`, un solo cambio (gancho, largo, tema o cierre), meta en número,
@@ -87,8 +91,8 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
 | 05/12/2026 al 09/12/2026 | 8 | los 8 de la tabla |
 | 10/12/2026 (dueño, 09/12: "Podemos bajar a 6 piezas por día a partir de mañana") | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
 | 13/12/2026 (ya habían salido 08:00 y 12:30) | 5 | 08:00, 12:30, 15:30, 18:30, 22:00 |
-| 14/12/2026 al 31/12/2026 (dueño, 13/12 tarde: "volvamos a los 6 videos por día … de acá a fin de año") | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
-| 01/01/2027 en adelante (dueño, 13/12: "a partir de enero podemos bajar a 4"; los 4 de mejor alcance en IG) | 4 | 08:00, 15:30, 18:30, 22:00 |
+| 14/12/2026 al 31/01/2027 (dueño, 13/12 tarde: "volvamos a los 6 videos por día"; 29/12: "vamos a mantener las 6 hasta febrero") | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
+| 01/02/2027 en adelante (los 4 de mejor alcance en IG) | 4 | 08:00, 15:30, 18:30, 22:00 |
 
 Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads como texto con link, automático desde la misma pieza). Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.
 

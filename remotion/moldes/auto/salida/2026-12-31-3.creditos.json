@@ -2,39 +2,48 @@
  "fotos": {
   "i1": {
    "medida": [
-    1800,
-    2400
+    2400,
+    1599
    ],
-   "autor": "Frodar",
+   "autor": "HalloweenHJB",
    "lic": "CC BY-SA 4.0",
-   "archivo": "Basílica de Flores.jpg"
+   "archivo": "Edificio Otto Wulff-estatuas-TM.jpg"
   },
   "i2": {
    "medida": [
-    1800,
+    1920,
     2400
    ],
-   "autor": "Vi238",
-   "lic": "CC BY-SA 3.0",
-   "archivo": "Basílica de San José de Flores vista desde la plaza.JPG"
+   "autor": "Deensel",
+   "lic": "CC BY 2.0",
+   "archivo": "Edificio Otto Wulff (41376258912).jpg"
   },
   "i3": {
    "medida": [
-    1800,
+    1796,
     2400
    ],
-   "autor": "Vi238",
-   "lic": "CC BY-SA 3.0",
-   "archivo": "Basílica de San José de Flores vista desde la plaza 3.JPG"
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Edificio Otto Wulff, 01.jpg"
   },
   "i4": {
    "medida": [
-    2400,
-    1600
+    1796,
+    2400
    ],
-   "autor": "Hernán Piñera from Marbella",
-   "lic": "CC BY-SA 2.0",
-   "archivo": "San José de Flores (39690414084).jpg"
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Edificio Otto Wulff, 02.jpg"
+  },
+  "i5": {
+   "medida": [
+    2400,
+    1802
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Cariátides Edificio Otto Wulff 01.jpg"
   }
  },
  "musica": {

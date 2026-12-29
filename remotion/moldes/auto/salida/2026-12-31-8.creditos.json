@@ -1,119 +1,53 @@
 {
  "fotos": {
-  "n1": {
+  "e1": {
    "medida": [
-    1920,
-    1150
+    1600,
+    2400
    ],
-   "autor": "prensa de La Ventana",
+   "autor": "prensa de The Argentine Experience",
    "lic": "foto de prensa",
-   "archivo": "https://laventanaweb.com/images/salon.jpg",
+   "archivo": "https://theargentineexperience.com/wp-content/uploads/2025/06/AN7A3659-min.webp",
    "fuente": "prensa",
-   "pagina": "https://laventanaweb.com/es"
+   "pagina": "https://theargentineexperience.com/es/cena-menu-interactivo-maridaje-vinos-buenos-aires/"
   },
-  "n2": {
+  "e2": {
    "medida": [
     1600,
     2400
    ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-33731287",
-   "fuente": "Pexels",
-   "lugar": null
-  },
-  "n3": {
-   "medida": [
-    2400,
-    1600
-   ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-33731188",
-   "fuente": "Pexels",
-   "lugar": null
-  },
-  "n4": {
-   "medida": [
-    2400,
-    1600
-   ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-2188012",
-   "fuente": "Pexels",
-   "lugar": null
-  },
-  "n5": {
-   "medida": [
-    1600,
-    2400
-   ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-33731252",
-   "fuente": "Pexels",
-   "lugar": null
-  },
-  "n6": {
-   "medida": [
-    1800,
-    2400
-   ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-1709920",
-   "fuente": "Pexels",
-   "lugar": null
+   "autor": "prensa de The Argentine Experience",
+   "lic": "foto de prensa",
+   "archivo": "https://theargentineexperience.com/wp-content/uploads/2025/06/picada.webp",
+   "fuente": "prensa",
+   "pagina": "https://theargentineexperience.com/es/cena-menu-interactivo-maridaje-vinos-buenos-aires/"
   },
   "m1": {
    "medida": [
-    2400,
-    1600
+    1708,
+    2560
    ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-374877",
-   "fuente": "Pexels",
-   "lugar": null
+   "autor": "prensa de Bar Mágico",
+   "lic": "foto de prensa",
+   "archivo": "https://barmagico.com.ar/wp-content/uploads/2025/04/butacas-70-scaled.jpg",
+   "fuente": "prensa",
+   "pagina": "https://barmagico.com.ar/"
   },
   "m2": {
    "medida": [
-    1600,
-    2400
+    2400,
+    1602
    ],
    "autor": "Pexels",
    "lic": "licencia Pexels",
-   "archivo": "pexels-33731252",
-   "fuente": "Pexels",
-   "lugar": null
-  },
-  "m3": {
-   "medida": [
-    1600,
-    2400
-   ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-4110415",
-   "fuente": "Pexels",
-   "lugar": null
-  },
-  "m4": {
-   "medida": [
-    1800,
-    2400
-   ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-1709920",
+   "archivo": "pexels-5858038",
    "fuente": "Pexels",
    "lugar": null
   }
  },
  "musica": {
   "fuente": "incompetech",
-  "titulo": "Dirt Rhodes",
-  "credito": "Música: «Dirt Rhodes», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  "titulo": "Quirky Dog",
+  "credito": "Música: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0"
  }
 }
