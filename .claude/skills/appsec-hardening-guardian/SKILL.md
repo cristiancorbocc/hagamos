@@ -51,6 +51,7 @@ Reglas:
   destino sale de la lista cerrada que escribe el build (`/api/agenda-redirecciones.json`), nunca de la URL; los dos ids
   pasan un patrón (minúsculas, números y guiones) y el destino siempre es `/agenda/<id>` del mismo host. Si la lista
   falta o está rota, queda el 404. Tests: `src/seo/redirect.test.ts` (incluye destinos maliciosos).
+- Lugar con dos fichas que se unen → 301 de `/lugares/<id viejo>` a la que queda (`LUGARES_UNIDOS`, 29/12/2026).
 - Una redirección nueva sigue la misma vara: lista cerrada, destino interno validado y test con casos de ataque.
 
 ## Secretos

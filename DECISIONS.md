@@ -1,5 +1,10 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Un lugar, una ficha: El Gato Negro y Osaka (29/12/2026)
+- **El Gato Negro:** `don-victoriano` y `el-gato-negro` eran el mismo local (Corrientes 1669). Turismo de la Ciudad lo llama «El Gato Negro (Don Victoriano)» y el catálogo de Bares Notables 2026 (Resolución 1225/2026) lista «El Gato Negro»: queda ese nombre. Conserva la foto, el sello y los datos de las dos; los buscadores y links viejos van con 301.
+- **Criterio nuevo:** cuando dos fichas de lugar son el mismo local, se unen en la del nombre oficial y la vieja entra en `LUGARES_UNIDOS` (`functions/_middleware.ts`). Antes de sumar un lugar, buscar también por dirección.
+- **Osaka:** sigue abierto en Concepción Arenal 2913. Leído el 29/12 en la página oficial de reservas (mesas para «Concepción» desde hoy), en la Guía Michelin (misma dirección) y en opiniones de noviembre y diciembre de 2026. La portada de Buenos Aires de su web solo da la dirección de Puerto Madero, que es otro local: de ahí la duda. Fuente de la ficha: la página oficial.
+
 ## Mejora diaria (29/12/2026)
 
 - **Revisión rotativa (10 ítems):** 7 guías y 3 lugares con fecha de hoy. "De noche" y "December" perdieron lo vencido (Milonga de campeones, Fuerza Bruta, Die Walküre, telescopio del Planetario); "Rain": túneles de la Manzana de las Luces cerrados por restauración; Bebop Club corregido ("casi todos los días"). Sin poder verificar (bloqueos): Parque Norte, Bomba de Tiempo, Microteatro, Teatro Ciego, Palacio Libertad, Palacio Barolo, Bellas Artes (quedaron como estaban; ver `learnings-log.md`).

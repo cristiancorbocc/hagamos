@@ -125,6 +125,31 @@ export function guiaFusionada(href: string): string | null {
   return destino ? new URL(destino, url.origin).toString() : null;
 }
 
+/**
+ * Lugares que tenían dos fichas y se unieron en una (29/12/2026): id viejo → id que queda, con 301. Seguridad (skill
+ * appsec-hardening-guardian): lista cerrada; el destino sale de acá, nunca de la URL, y va siempre a /lugares/<id> del
+ * mismo sitio (sin redirección abierta). Se mira antes de buscar la página, así una copia vieja guardada en Cloudflare
+ * no sigue mostrando la ficha que ya no está. src/seo/redirect.test.ts controla que el viejo no exista y el nuevo sí.
+ */
+export const LUGARES_UNIDOS: Readonly<Record<string, string>> = {
+  // Don Victoriano es el otro nombre de El Gato Negro: mismo local, Corrientes 1669.
+  'don-victoriano': 'el-gato-negro',
+};
+/** Ficha de un lugar: /lugares/<id>, con o sin barra final. */
+const RUTA_LUGAR = /^\/lugares\/([a-z0-9][a-z0-9-]{0,159})\/?$/;
+
+/** Adónde va la ficha de un lugar que se unió con otra, con los mismos parámetros; null si no es una de la lista. */
+export function lugarUnido(href: string, unidos: Readonly<Record<string, unknown>> = LUGARES_UNIDOS): string | null {
+  const url = new URL(href);
+  const id = RUTA_LUGAR.exec(url.pathname)?.[1];
+  if (!id || !Object.hasOwn(unidos, id)) return null;
+  const destino = unidos[id];
+  if (typeof destino !== 'string' || !ID_FICHA.test(destino) || destino === id) return null;
+  url.pathname = `/lugares/${destino}`;
+  url.hash = '';
+  return url.toString();
+}
+
 /** Adónde redirigir (o null si la dirección ya es la buena o es una vista previa). */
 export function canonicalRedirect(href: string): string | null {
   const url = new URL(href);
@@ -213,6 +238,8 @@ export const onRequest = async (context: ContextoPages): Promise<Response> => {
   // un cambio de UTM no queda guardado en el navegador.
   const corto = method === 'GET' || method === 'HEAD' ? (linkDeBio(url) ?? linkDePost(url)) : null;
   if (corto) return new Response(null, { status: 302, headers: { Location: corto, 'Cache-Control': 'no-store' } });
+  const unido = method === 'GET' || method === 'HEAD' ? lugarUnido(url) : null;
+  if (unido) return new Response(null, { status: 301, headers: { Location: unido, 'Cache-Control': CACHE_REDIRECCION } });
   const res = await context.next();
   if (res.status === 404 && (method === 'GET' || method === 'HEAD')) {
     const fusionada = guiaFusionada(url);
