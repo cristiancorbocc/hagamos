@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-28",
-  "actualizado": "20:44",
+  "actualizado": "22:00",
   "piezas": {
     "2026-12-28": {
       "instagram": {
@@ -50,16 +50,25 @@
     },
     "2026-12-28-4": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "22:00"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "publicado",
+        "hora": "22:00"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "bandeja",
+        "hora": "22:00"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "22:00"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "22:01"
       }
     },
     "2026-12-28-6": {
@@ -169,9 +178,8 @@
         "hora": "20:30"
       },
       "threads": {
-        "estado": "fallo",
-        "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
-        "hora": "12:30"
+        "estado": "publicado",
+        "hora": "22:02"
       }
     },
     "2026-12-28-2": {

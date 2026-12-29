@@ -1,4 +1,4 @@
-# YOUTUBE — qué funciona en Shorts (2026-12-28)
+# YOUTUBE — qué funciona en Shorts (2026-12-29)
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 

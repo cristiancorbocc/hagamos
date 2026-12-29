@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28",
+ "generado": "2026-12-29",
  "nota": "Pesos por red (dueño 20/12/2026). Métrica por red en \"metrica\"; índice 1 = promedio de ESA red; sin datos = reparto parejo. El molde y el tema del día los fija el principal: el corte de cada red adapta gancho, largo y cierre con estos pesos.",
  "redes": {
   "instagram": {
@@ -604,12 +604,12 @@
     "Paseos": {
      "n": 16,
      "seguidores": 3963,
-     "indice": 1.22
+     "indice": 1.21
     },
     "Barrios": {
      "n": 4,
-     "seguidores": 1481,
-     "indice": 1.5
+     "seguidores": 1487,
+     "indice": 1.51
     },
     "Agenda": {
      "n": 6,
@@ -620,7 +620,7 @@
    "turnos": {
     "noche": {
      "n": 78,
-     "seguidores": 14787,
+     "seguidores": 14793,
      "indice": 0.96
     },
     "tarde": {
@@ -912,8 +912,8 @@
     },
     "barrio-que-no × Barrios": {
      "n": 4,
-     "seguidores": 1481,
-     "indice": 1.5
+     "seguidores": 1487,
+     "indice": 1.51
     },
     "a-o-b × Paseos": {
      "n": 5,
@@ -944,7 +944,7 @@
   },
   "youtube": {
    "metrica": "vistas",
-   "observaciones": 155,
+   "observaciones": 156,
    "moldes": {
     "se-termina": {
      "peso": 0.023,
@@ -954,8 +954,8 @@
     },
     "gratis-y-bueno": {
      "peso": 0.023,
-     "n": 9,
-     "indice": 0.55,
+     "n": 10,
+     "indice": 0.52,
      "estado": "explorar (rinde menos)"
     },
     "historia-detras": {
@@ -967,7 +967,7 @@
     "mito-o-verdad": {
      "peso": 0.023,
      "n": 5,
-     "indice": 0.66,
+     "indice": 0.67,
      "estado": "explorar (rinde menos)"
     },
     "de-que-barrio": {
@@ -979,7 +979,7 @@
     "plan-segun-el-cielo": {
      "peso": 0.023,
      "n": 1,
-     "indice": 0.96,
+     "indice": 0.97,
      "estado": "explorar (pocos datos)"
     },
     "arma-tu-salida": {
@@ -989,39 +989,39 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.179,
+     "peso": 0.18,
      "n": 11,
-     "indice": 1.36,
+     "indice": 1.37,
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.252,
+     "peso": 0.251,
      "n": 6,
-     "indice": 1.99,
+     "indice": 2,
      "estado": "explotar"
     },
     "sin-sufrir": {
      "peso": 0.178,
      "n": 14,
-     "indice": 1.35,
+     "indice": 1.36,
      "estado": "explotar"
     },
     "ciudad-numeros": {
      "peso": 0.183,
      "n": 16,
-     "indice": 1.39,
+     "indice": 1.4,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
      "peso": 0.023,
      "n": 5,
-     "indice": 0.66,
+     "indice": 0.67,
      "estado": "explorar (rinde menos)"
     },
     "marca": {
      "peso": 0.023,
      "n": 8,
-     "indice": 0.42,
+     "indice": 0.43,
      "estado": "explorar (rinde menos)"
     }
    },
@@ -1057,9 +1057,9 @@
      "indice": 1.43
     },
     "Gratis": {
-     "n": 14,
-     "seguidores": 1646,
-     "indice": 1.11
+     "n": 15,
+     "seguidores": 1657,
+     "indice": 1.06
     },
     "¿Adiviná dónde es?": {
      "n": 2,
@@ -1069,27 +1069,27 @@
     "Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 2.01
+     "indice": 2.02
     },
     "Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.17
+     "indice": 3.18
     },
     "Hoy": {
      "n": 1,
      "seguidores": 110,
-     "indice": 1.01
+     "indice": 1.02
     },
     "Salir": {
      "n": 2,
      "seguidores": 537,
-     "indice": 1.63
+     "indice": 1.64
     },
     "Cultura": {
      "n": 3,
      "seguidores": 277,
-     "indice": 0.94
+     "indice": 0.95
     },
     "Escapadas": {
      "n": 7,
@@ -1134,7 +1134,7 @@
     "San Telmo": {
      "n": 6,
      "seguidores": 582,
-     "indice": 0.95
+     "indice": 0.96
     },
     "Palermo": {
      "n": 6,
@@ -1164,7 +1164,7 @@
     "La Boca": {
      "n": 2,
      "seguidores": 148,
-     "indice": 0.88
+     "indice": 0.89
     },
     "Chacarita": {
      "n": 2,
@@ -1239,17 +1239,17 @@
     "Historia y datos": {
      "n": 24,
      "seguidores": 2305,
-     "indice": 0.93
+     "indice": 0.94
     },
     "Paseos": {
      "n": 17,
      "seguidores": 2683,
-     "indice": 1.44
+     "indice": 1.45
     },
     "Barrios": {
      "n": 5,
      "seguidores": 1023,
-     "indice": 1.6
+     "indice": 1.61
     },
     "Agenda": {
      "n": 7,
@@ -1259,14 +1259,14 @@
    },
    "turnos": {
     "noche": {
-     "n": 71,
-     "seguidores": 7082,
-     "indice": 0.96
+     "n": 72,
+     "seguidores": 7093,
+     "indice": 0.95
     },
     "tarde": {
      "n": 51,
      "seguidores": 5600,
-     "indice": 1.05
+     "indice": 1.06
     },
     "mañana": {
      "n": 33,
@@ -1308,7 +1308,7 @@
     "sin-molde × Gratis": {
      "n": 4,
      "seguidores": 1312,
-     "indice": 2.23
+     "indice": 2.24
     },
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
@@ -1318,22 +1318,22 @@
     "sin-molde × Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 2.01
+     "indice": 2.02
     },
     "sin-molde × Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.17
+     "indice": 3.18
     },
     "sin-molde × Hoy": {
      "n": 1,
      "seguidores": 110,
-     "indice": 1.01
+     "indice": 1.02
     },
     "sin-molde × Salir": {
      "n": 2,
      "seguidores": 537,
-     "indice": 1.63
+     "indice": 1.64
     },
     "sin-molde × Cultura": {
      "n": 1,
@@ -1413,7 +1413,7 @@
     "sin-molde × La Boca": {
      "n": 2,
      "seguidores": 148,
-     "indice": 0.88
+     "indice": 0.89
     },
     "sin-molde × Chacarita": {
      "n": 2,
@@ -1521,9 +1521,9 @@
      "indice": 0.79
     },
     "gratis-y-bueno × Gratis": {
-     "n": 9,
-     "seguidores": 312,
-     "indice": 0.5
+     "n": 10,
+     "seguidores": 323,
+     "indice": 0.47
     },
     "mito-o-verdad × Historia y datos": {
      "n": 5,
@@ -1548,17 +1548,17 @@
     "sin-sufrir × Paseos": {
      "n": 12,
      "seguidores": 1581,
-     "indice": 1.21
+     "indice": 1.22
     },
     "barrio-que-no × Barrios": {
      "n": 4,
      "seguidores": 893,
-     "indice": 1.65
+     "indice": 1.66
     },
     "a-o-b × Paseos": {
      "n": 5,
      "seguidores": 1102,
-     "indice": 1.7
+     "indice": 1.71
     },
     "se-termina × Agenda": {
      "n": 6,
@@ -1578,7 +1578,7 @@
     "barrio-que-no × San Telmo": {
      "n": 1,
      "seguidores": 375,
-     "indice": 1.65
+     "indice": 1.66
     },
     "sin-molde × Barrios": {
      "n": 1,

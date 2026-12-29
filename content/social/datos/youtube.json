@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-28T23:44:32.896Z",
+  "fetchedAt": "2026-12-29T01:02:12.984Z",
   "account": {
     "viewCount": "17364",
     "subscriberCount": "27",
     "hiddenSubscriberCount": false,
-    "videoCount": "164"
+    "videoCount": "165"
   },
   "videos": [
+    {
+      "id": "AQp50aLW1dA",
+      "title": "3 planes que se terminan: última función, soul y arte inflable #Shorts",
+      "publishedAt": "2026-12-29T01:00:47Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "HdVCS5oTyPo",
       "title": "¿De qué barrio es el Movistar Arena? 3 lugares que casi todos erran #Shorts",
@@ -23,7 +34,7 @@
       "title": "Basílica del Pilar, en Recoleta, en números: 294 años #Shorts",
       "publishedAt": "2026-12-28T21:31:30Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "1",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -34,7 +45,7 @@
       "title": "¿La Casa Viacava está en Milán? No, está en Almagro #Shorts",
       "publishedAt": "2026-12-28T18:30:51Z",
       "privacy": "public",
-      "viewCount": "8",
+      "viewCount": "14",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "12",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "NqAXVXEua1Q",
-      "title": "3 planes gratis que se terminan en diciembre en Buenos Aires #Shorts",
-      "publishedAt": "2026-12-26T11:00:48Z",
-      "privacy": "public",
-      "viewCount": "10",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

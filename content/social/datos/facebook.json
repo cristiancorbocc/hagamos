@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-28T23:44:32.259Z",
+  "fetchedAt": "2026-12-29T01:02:12.606Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114832615566504",
+      "createdAt": "2026-12-29T01:00:38+0000",
+      "url": "https://www.facebook.com/reel/1351593670485496/",
+      "text": "Tres planes que se terminan esta semana:\nla última función de El cascanueces en el Teatro Colón (martes 29, 20 h), el cierre del ciclo de soul de diciembre en B",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114821983566504",
       "createdAt": "2026-12-28T23:31:02+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-26T01:00:36+0000",
       "url": "https://www.facebook.com/reel/2090703251511372/",
       "text": "Tres planes gratis que se terminan:\nGénesis en la Casa de la Cultura (sábado 26), el mercado navideño del Parque de los Patricios (domingo 27) y el último día d",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113900095566504",
-      "createdAt": "2026-12-25T23:31:03+0000",
-      "url": "https://www.facebook.com/reel/1210763968562252/",
-      "text": "¿Noche de Navidad sin plan?\nLa Costanera Norte, entre Recoleta y Ciudad Universitaria, es la única avenida de la Ciudad que da al río: carritos con choripanes y",
       "reactions": 0,
       "comments": 0,
       "shares": 0
