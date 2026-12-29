@@ -924,7 +924,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-29T17:47:29.349Z"
+   "at": "2026-12-29T18:30:00.255Z"
   },
   {
    "stem": "2026-12-29",
@@ -938,7 +938,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-29T17:47:29.338Z"
+   "at": "2026-12-29T18:30:00.247Z"
   },
   {
    "stem": "2026-12-29-6",
@@ -951,8 +951,8 @@
    "encuadre": "dividido",
    "barrio": null,
    "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-28T03:40:45.359Z"
+   "estado": "publicada",
+   "at": "2026-12-29T18:31:11.579Z"
   },
   {
    "stem": "2026-12-29-7",
