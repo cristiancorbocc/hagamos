@@ -104,7 +104,7 @@
 ## Qué moldes rinden más (2026-12-29)
 
 - 92 piezas con 24 h o más, por alcance, envíos, guardados y vistas. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
-- Moldes (peso para elegir el próximo): barrio-que-no 21 % ↑ · sin-sufrir 20 % ↑ · ciudad-numeros 19 % ↑ · a-o-b 19 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · escapada-sin-auto 2 % · marca 2 %.
+- Moldes (peso para elegir el próximo): barrio-que-no 21 % ↑ · sin-sufrir 20 % ↑ · ciudad-numeros 19 % ↑ · a-o-b 19 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · escapada-sin-auto 2 % · famoso-por-barrio 2 % · marca 2 %.
 - Temas que más rinden: Paseos (índice 1.54, n=18) · Barrios (índice 1.46, n=4) · Historia y datos (índice 1.08, n=24).
 - Turnos que más rinden: tarde (índice 1.1, n=29) · noche (índice 1.03, n=44) · mañana (índice 0.79, n=19).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).

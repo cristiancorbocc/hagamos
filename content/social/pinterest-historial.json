@@ -850,5 +850,17 @@
     "url": "https://www.pinterest.com/pin/222787512814037242/",
     "sandbox": true,
     "at": "2026-12-29T14:16:09.011Z"
+  },
+  {
+    "clave": "/barrios/villa-urquiza#a",
+    "path": "/barrios/villa-urquiza",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512814039521",
+    "url": "https://www.pinterest.com/pin/222787512814039521/",
+    "sandbox": true,
+    "at": "2026-12-29T17:11:06.952Z"
   }
 ]
