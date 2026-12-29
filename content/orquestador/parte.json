@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-28T14:45:10.476Z",
+  "generadoEn": "2026-12-29T02:38:21.320Z",
   "fecha": "2026-12-28",
-  "hora": "11:45",
+  "hora": "23:38",
   "general": "🔴",
   "senales": [
     {
@@ -119,14 +119,21 @@
   ],
   "turnos": {
     "estado": "🔴",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": [
       {
         "fecha": "2026-12-28",
         "hora": "08:00",
         "stem": "2026-12-28-3",
         "grave": true,
-        "falta": "salió 64 min tarde (threads)"
+        "falta": "salió 632 min tarde (threads)"
+      },
+      {
+        "fecha": "2026-12-28",
+        "hora": "12:30",
+        "stem": "2026-12-28",
+        "grave": true,
+        "falta": "salió 482 min tarde (threads)"
       }
     ]
   },
@@ -145,7 +152,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 460 ms) · 2121 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 382 ms) · 2122 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -156,23 +163,23 @@
       ],
       [
         "Sesiones con interacción (7 días)",
-        "564 (▲ 315 %)"
+        "569 (▲ 318 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "75 %"
+        "76 %"
       ],
       [
         "Permanencia promedio",
-        "130 s (▼ 38 %)"
+        "137 s (▼ 35 %)"
       ],
       [
         "Meta del mes",
-        "1290 de 2000 (64.5 %) · ritmo 7 d 110/día · hace falta 178/día"
+        "1269 de 2000 (63.5 %) · ritmo 7 d 107/día · hace falta 183/día"
       ],
       [
         "↳ Google",
-        "278 sesiones (▲ 124 %) · 69 s · rebote 17 %"
+        "279 sesiones (▲ 125 %) · 71 s · rebote 16 %"
       ],
       [
         "↳ Bing",
@@ -184,7 +191,7 @@
       ],
       [
         "↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude)",
-        "317 sesiones (▲ 31600 %) · 54 s · rebote 27 %"
+        "316 sesiones (▲ 31500 %) · 55 s · rebote 26 %"
       ],
       [
         "↳ Redes sociales",
@@ -192,7 +199,7 @@
       ],
       [
         "↳ Directo",
-        "148 sesiones (▲ 323 %) · 61 s · rebote 43 %"
+        "126 sesiones (▲ 260 %) · 64 s · rebote 33 %"
       ],
       [
         "↳ Las IAs mandan a",
@@ -204,23 +211,23 @@
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 1730 contra 2000.",
+      "Meta del mes fuera de ritmo: proyección 1697 contra 2000.",
       "Redes sociales cayó 44 % contra la semana anterior.",
       "Posible robot en Analytics: pantalla 432x984, Spanish, Argentina (San Nicolas de los Arroyos): 3 sesiones, 0 % con interacción, 0 s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md)."
     ]
   },
   "agenda": {
     "estado": "🟢",
-    "nota": "1305 planes vigentes · próximos 14 días: 91 % con hora (meta 90) y 59 % con costo confirmado (meta 80) · Firecrawl: quedan 515 de 1000 hasta el 06/01 (55 por día) · gasto del período por quién: curador 44, import-events 5, navegador 0 · lecturas gratis por el navegador propio: 55",
+    "nota": "1304 planes vigentes · próximos 14 días: 93 % con hora (meta 90) y 60 % con costo confirmado (meta 80) · Firecrawl: quedan 512 de 1000 hasta el 06/01 (58 por día) · gasto del período por quién: curador 48, import-events 5, navegador 0 · lecturas gratis por el navegador propio: 56",
     "cuenta": {
-      "total": 1305,
-      "stand-up": 37,
-      "Exposición": 74,
-      "Cine": 12,
-      "Música": 775,
-      "Teatro": 294,
+      "total": 1304,
+      "stand-up": 36,
+      "Exposición": 75,
+      "Cine": 13,
+      "Música": 772,
+      "Teatro": 293,
       "Paseo": 23,
-      "Otros": 15,
+      "Otros": 16,
       "Danza": 10,
       "Fiesta": 65,
       "Infantil": 11,
@@ -231,73 +238,113 @@
   },
   "pedidos": [
     "👤 Para el dueño: Commons bloquea la nube con 429 hace días; bajar las fotos desde otra red para que entren escapadas nuevas. _(content/escapadas/bitacora.md)_",
-    "👤 Para el dueño: igual que ayer, antes del 16/01 conviene que alguien con red mire a mano La Ópera y V_ONCE. _(content/guardian/bitacora.md)_",
-    "👤 Para el dueño: sigue pendiente la propuesta de sumar un botón \"+\" de Mi lista en cada tarjeta de la agenda. _(content/ux/bitacora.md)_"
+    "👤 Para el dueño: igual que ayer, antes del 16/01 conviene que alguien con red mire a mano La Ópera y V_ONCE. _(content/guardian/bitacora.md)_"
   ],
-  "avisos": [],
+  "avisos": [
+    "🟡 El repo es una copia corta (shallow): las edades pueden salir falsas. Corré `git fetch --unshallow` y repetí."
+  ],
   "relojes": [
     {
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
       "estado": "🟢",
-      "atrasoMin": 18,
-      "nota": "tocaba 12-28 03:30 ART; guardó 12-28 03:59, atraso 18 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
       "estado": "🟢",
-      "atrasoMin": 15,
-      "nota": "tocaba 12-28 04:30 ART; guardó 12-28 04:48, atraso 15 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟢",
-      "atrasoMin": 50,
-      "nota": "tocaba 12-28 06:00 ART; guardó 12-28 07:02, atraso 50 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🟢",
-      "atrasoMin": 26,
-      "nota": "tocaba 12-28 00:20 ART; guardó 12-28 00:46, atraso 26 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "semanal",
       "nombre": "Resumen semanal (lunes)",
+      "estado": "🟢",
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
+    },
+    {
+      "id": "pistas-lectura",
+      "nombre": "Pistas de Instagram: lectura real",
       "estado": "🔴",
-      "atrasoMin": 174,
-      "nota": "tocaba 12-28 08:47 ART y no llegó (van 174 min); lo último fue 12-21 11:54"
+      "atrasoMin": null,
+      "nota": "no leyó ninguna (2026-12-28): Meta 100: Unsupported get request. Object with ID '17841440453287173' does not exist, cannot be loaded due to "
+    },
+    {
+      "id": "instagram-metricas",
+      "nombre": "Métricas de @chehagamos.ba",
+      "estado": "🟢",
+      "atrasoMin": null,
+      "nota": "28 piezas; 4 reels sin reconocer"
     },
     {
       "id": "agenda-pc",
       "nombre": "Agenda desde la PC (Teatrina)",
+      "estado": "🟡",
+      "atrasoMin": null,
+      "nota": "no se pudo medir: la copia del repo es corta (git fetch --unshallow y repetí)"
+    },
+    {
+      "id": "prometido-Reporte diario (08:00)",
+      "nombre": "Prometido: Reporte diario (08:00)",
+      "estado": "🟡",
+      "atrasoMin": null,
+      "nota": "GitHub no contestó"
+    },
+    {
+      "id": "prometido-Reporte semanal de visitas (lunes 08:15)",
+      "nombre": "Prometido: Reporte semanal de visitas (lunes 08:15)",
+      "estado": "🟡",
+      "atrasoMin": null,
+      "nota": "GitHub no contestó"
+    },
+    {
+      "id": "prometido-Análisis semanal de contenido (lunes 08:15)",
+      "nombre": "Prometido: Análisis semanal de contenido (lunes 08:15)",
+      "estado": "🟡",
+      "atrasoMin": null,
+      "nota": "GitHub no contestó"
+    },
+    {
+      "id": "prometido-Resumen de los lunes",
+      "nombre": "Prometido: Resumen de los lunes",
       "estado": "🟢",
       "atrasoMin": null,
-      "nota": "subió hace 1 h"
+      "nota": "content/semanal/2026-12-28.md"
     }
   ],
   "fallosRedes": {
     "estado": "🟡",
-    "nota": "2 fallo(s) sin recuperar entre ayer y hoy: threads ×1 (2026-12-27-4: Error validating access token: The session has been invalidated because the user changed t); general ×1 (2026-12-27-8: falta el video public/redes/v/2026-12-27-8.mp4)"
+    "nota": "1 fallo(s) sin recuperar entre ayer y hoy: threads ×1 (2026-12-27-4: Error validating access token: The session has been invalidated because the user changed t)"
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 2/5 (tocaban 1 a las 11:45), último pin 2026-12-28 11:31.",
-    "hoy": 2,
-    "esperados": 1,
-    "ultimo": "2026-12-28 11:31",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:38), último pin 2026-12-28 19:20.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-28 19:20",
     "errorsSeguidos": 0
   },
   "mediciones": {
-    "estado": "🟡",
-    "nota": "2 para mirar hoy o vencidas.",
-    "filas": [
-      "🟡 `citas-ias-lunes` (28/12, es hoy): Citas de IAs del lunes (se salteó el 14/12) → content/seo/citas-ias.md",
-      "🟡 `evento-filtro-embudo` (28/12, es hoy): Evento `filtro` y embudo de GA4 → Google Analytics 4 (Eventos y Exploración de embudo)"
-    ]
+    "estado": "🟢",
+    "nota": "ninguna para hoy ni vencida.",
+    "filas": []
   },
   "vencimientos": {
     "estado": "🟢",
@@ -305,12 +352,12 @@
     "filas": []
   },
   "estadoMd": {
-    "estado": "🟡",
-    "lineas": 136,
-    "nota": "136 líneas (la regla es ~120): condensar ESTADO.md."
+    "estado": "🟢",
+    "lineas": 121,
+    "nota": "121 líneas, dentro de la regla."
   },
   "indexacion": {
-    "estado": "🟡",
-    "nota": "1 de 30 páginas clave para mirar: 🟡 `/agenda/finde-30-y-31-de-enero`: Google no la relee desde el 16/12. Qué hacer: docs/SEO_GEO.md § Alarma de indexación"
+    "estado": "🟢",
+    "nota": "30 páginas clave aparecen bien"
   }
 }
