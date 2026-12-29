@@ -273,8 +273,8 @@
         "NO TE GUSTA",
         "PERDER NUNCA"
       ],
-      "enA": "@porteno:A",
-      "enB": "@porteno:B"
+      "enA": "@porteno:reís",
+      "enB": "@porteno:perder"
     },
     "fin": {
       "t": "@fin",
