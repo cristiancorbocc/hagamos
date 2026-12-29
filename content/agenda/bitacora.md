@@ -553,3 +553,9 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Año Nuevo:** no hay cronograma oficial de la Ciudad con fuegos para el 31/12/2026 en fuentes abiertas; la nota de Time Out solo trae cenas de restaurantes sin web oficial confirmable. No se publicó nada.
 - **No hecho hoy:** barrido de ticketeras y salas, 12 búsquedas, pistas de redes, radar, elegidos de enero y del finde (corrida corta; sin fuentes que abran). Siguen unas 20 fichas con "confirmá en la fuente".
 - 👤 Para el dueño: permitir cck.gob.ar y los dominios que no resuelven en la red del entorno de la nube (docs/AGENTES.md).
+
+## 2026-12-29 — elegidos del finde y Reyes (tarea del dueño: «Armalos»)
+- **elegidos: 5 para el finde 2027-01-02** (El Zanjón, Karayekov Big Band, PatinDay de Blanco, Muy Domingo, Blow Up Reloaded), con la página de cada uno abierta el 28 o el 29/12. No hace falta reescribirlos el jueves, salvo que uno se caiga. Salió el finde del 26/12, que ya pasó.
+- **Sumadas: 2, propias de Reyes.** Buzones rojos (buenosaires.gob.ar, noticia del 28/12; no dice hasta qué día ni si es gratis: queda hasta el 5/1 y sin «gratis») y la noche de las jugueterías del martes 5/1 (Linda). Muy Domingo pasa de 2 a 5 fechas de enero, según Plateanet.
+- **Ojo:** Karayekov está dos veces y se ve la copia de Teatrina (dura más): el elegido usa ese id.
+- **Afuera, sin fuente de este año:** calesitas gratis y llegada de los Reyes a la plaza (eran de enero de 2026), rosca gigante y shoppings.
