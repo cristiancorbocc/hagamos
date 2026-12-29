@@ -3,6 +3,7 @@ name: Prueba redes temporal
 on:
   push:
     branches: [pruebas/redes-29-12]
+    paths: ['.github/prueba-stems.json']
 permissions:
   contents: read
 jobs:
