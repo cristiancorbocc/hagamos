@@ -38,6 +38,11 @@ describe('El 31 de diciembre, por hora', () => {
     expect(queAbre('2027-12-31')).toEqual([]);
     const faq = fechaSummary(landingFromPath('/agenda/fin-de-ano', HOY)!, evs, HOY)!.faq;
     expect(faq.find((x) => x.q.startsWith('¿Qué abre y qué cierra'))?.a).toContain('Subte: de 6 a 21:30 h');
+    // 29/12/2026: lo que publicaron la Ciudad y el Banco Central, y los trenes solo en «Cómo volver», con quién lo dice.
+    const que = queAbre(DIA).map((d) => d.que).join(' | ');
+    expect(que).toMatch(/Museos de la Ciudad.*Ecoparque.*Bancos/);
+    expect(que).not.toMatch(/tren|colectivo/i);
+    expect(preguntasDelDia(DIA).find((p) => p.id === 'como-volver')?.a).toMatch(/según Trenes Argentinos.*Roca.*feriado.*confirmalo/);
   });
 
   it('si el horario trae la fecha exacta, vale esa hora y no la de todos los jueves', () => {
