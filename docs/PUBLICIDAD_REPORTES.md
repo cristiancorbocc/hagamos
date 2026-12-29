@@ -59,8 +59,9 @@ script con reglas simples (`armarAnalisis`): es un borrador, editalo en el `-cor
 
 `node scripts/anunciantes/reporte.mjs <id> --onepager` (o `"formato": "onepager"` en el `anunciantes.json` privado): una
 página con los espacios que ocupa (vistas, clics y CTR de cada uno, y "Nuevo: desde…" si se sumó en la semana), los tres
-números de la semana, el acumulado del mes (desde el 1 o el inicio de la medición) y un gráfico de vistas de la tarjeta
-por semana (hasta 8 semanas) con su total. Sin análisis, sin estrategia y **sin SEO/GEO** (con Boardbuster compite con la suya); no invita a
+números de la semana, el acumulado del mes (desde el 1 o el inicio de la medición) y un gráfico de línea con las
+vistas de la tarjeta semana a semana, desde que salió, con su total. Las semanas de antes de medir llevan una marca «sin medir» y no se unen a
+la línea (nunca un cero ni visitas a páginas); no hay semanas futuras. En el PDF la línea es un SVG; en el mail se arma con una tabla, porque Gmail no admite SVG. Sin análisis, sin estrategia y **sin SEO/GEO** (con Boardbuster compite con la suya); no invita a
 pedir otros períodos. Período por defecto: los 7 días que terminan ayer (para mandarlo el lunes), nunca antes del 21/12/2026.
 Material de venta y modelos: Drive, carpeta Comercial
 (01 Para vender, 02 Reportes a anunciantes, 03 Anunciantes) y la "Guía comercial (INTERNA)".

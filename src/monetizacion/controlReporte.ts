@@ -7,7 +7,7 @@
  * nada se comprueba que esas filas cierren contra Analytics y que lo escrito en el HTML sea lo mismo. Funciones PURAS.
  */
 import type { Anunciante } from './anunciantes.ts';
-import { ctr, esFecha, fechaCorta, fmtNum, fmtPct, mtdDesde, semanasHasta, type DatosReporte } from './reporteAnunciante.ts';
+import { ctr, esFecha, fechaCorta, fmtNum, fmtPct, llevaNumero, mtdDesde, semanasHasta, sumarDias, type DatosReporte } from './reporteAnunciante.ts';
 
 /** Primer día completo con vistas reales de la tarjeta. Antes solo había visitas a las páginas: otra medida, no se suma. */
 export const VISTAS_DESDE = '2026-12-21';
@@ -95,7 +95,9 @@ export function armarOnePager(m: Medicion, a: Anunciante, desde: string, hasta: 
       .filter((u) => !u.desde || u.desde <= hasta)
       .map((u) => ({ nombre: u.nombre, ruta: (u.rutas[0] ?? '').replace('/*', ''), desde: u.desde, ...sumar(m.filas.filter((f) => f.ubicacion === u.id), desde, hasta) })),
     mtd: { desde: mes, hasta, ...sumar(m.filas, mes, hasta) },
-    semanas: semanasHasta(inicio, hasta).map((w) => ({ ...w, vistas: sumar(m.filas, w.desde, w.hasta).vistas })),
+    // Desde que salió la tarjeta, sin tope de semanas (dueño, 29/12/2026).
+    sinMedir: a.inicio < inicio ? semanasHasta(a.inicio, sumarDias(inicio, -1), Infinity) : [],
+    semanas: semanasHasta(inicio, hasta, Infinity).map((w) => ({ ...w, vistas: sumar(m.filas, w.desde, w.hasta).vistas })),
   };
 }
 
@@ -143,7 +145,8 @@ export function problemasDelHtml(html: string, m: Medicion, d: DatosReporte): st
   bloque('tabla', 'total de la tabla de espacios', semana);
   if (d.mtd) bloque('mes', 'acumulado del mes', sumar(m.porDia, d.mtd.desde, d.mtd.hasta));
   const semanas = d.semanas ?? [];
-  semanas.forEach((w, i) => debe(`barra-${i}`, `gráfico, semana ${rango(w.desde, w.hasta)}`, fmtNum(sumar(m.porDia, w.desde, w.hasta).vistas)));
+  const antes = d.sinMedir?.length ?? 0;
+  semanas.forEach((w, i) => llevaNumero(i + antes, semanas.length + antes) && debe(`barra-${i}`, `gráfico, semana ${rango(w.desde, w.hasta)}`, fmtNum(sumar(m.porDia, w.desde, w.hasta).vistas)));
   const primera = semanas[0];
   if (!primera) p.push('el gráfico no tiene ninguna semana');
   else debe('barras-total', 'total del gráfico', fmtNum(sumar(m.porDia, primera.desde, d.hasta).vistas));
