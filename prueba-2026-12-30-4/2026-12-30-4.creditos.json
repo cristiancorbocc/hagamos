@@ -1,0 +1,67 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Everton Zanella Alvarenga",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Teatro Liceo DSC02940.jpg"
+  },
+  "n2": {
+   "medida": [
+    3647,
+    2047
+   ],
+   "autor": "Musicajamasoida",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Teatro Liceo 2.JPG"
+  },
+  "n3": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-4722571",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n4": {
+   "medida": [
+    1347,
+    2400
+   ],
+   "autor": "Musicajamasoida",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Teatro Liceo 3.JPG"
+  },
+  "n5": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-7991321",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n6": {
+   "medida": [
+    3647,
+    2047
+   ],
+   "autor": "Musicajamasoida",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Teatro Liceo 1.JPG"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Deadly Roulette",
+  "credito": "Música: «Deadly Roulette», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
