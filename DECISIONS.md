@@ -37,8 +37,8 @@
   es totalmente gratuito para jugar en familia y con amigos… Suma un botón de feedback… que la placa final sea chehagamos.com/juegos».
 - **Sitio:** la tarjeta dice «Gratis» en vez de «Beta». «Contanos cómo mejorarlo» está en el inicio y al terminar: nota de 1 a 5 y comentario
   opcional, sin pedir datos. Usa el mismo camino que «¿Valió la pena?» (evento `opinion_1` a `opinion_5` y mail).
-- **Redes, desde el 01/01/2027:** una por día dentro de los 4 turnos, 15:30 y 18:30 alternando; el 30 y el 31/12 ya estaban escritos. No se
-  suma un quinto turno: la regla de 4 h entre piezas no da. La arma un comando con los datos ya verificados del juego, así no puede inventar.
+- **Redes, desde el 31/12:** una por día dentro de los turnos del día, sin sumar uno; rota entre los del medio. El video de muestra gustó («Perfecto el
+  contenido») y el dueño lo adelantó al 31/12, con la familia reunida: reemplaza a «¿Empanadas o magia?», que se pasaba de largo. La arma un comando con los datos ya verificados del juego, así no puede inventar.
 - **Sin fotos de los famosos:** se usan las tarjetas del juego, el mapa real y una captura (regla: nada con personas reconocibles).
 
 ## Páginas duplicadas en Google: las tres eran planes que pasaron o cambiaron de dirección (29/12/2026)

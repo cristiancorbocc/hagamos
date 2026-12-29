@@ -1,21 +1,24 @@
 {
- "stem": "2027-01-01-6",
+ "stem": "2027-01-01",
  "molde": "famoso-por-barrio",
  "tipo": "segmentos",
  "componente": "famoso",
- "variante": "barrio",
+ "variante": "primero",
  "musica": {
   "fuente": "incompetech",
-  "titulo": "Marty Gots a Plan",
-  "credito": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  "titulo": "Quirky Dog",
+  "credito": "Música: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0"
  },
  "rate": "+18%",
  "zonaAbajo": 420,
  "cola": 1.6,
  "fuentes": [
-  "https://es.wikipedia.org/wiki/Carlos_Bianchi (Carlos Bianchi: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
-  "https://es.wikipedia.org/wiki/Tita_Merello (Tita Merello: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
-  "https://es.wikipedia.org/wiki/Pepe_Soriano (Pepe Soriano: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)"
+  "https://es.wikipedia.org/wiki/Florencia_Bertotti (Florencia Bertotti: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Juana_Viale (Juana Viale: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Manuel_Belgrano (Manuel Belgrano: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Mariano_Moreno (Mariano Moreno: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Carla_Rebecchi (Carla Rebecchi: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Juan_Pablo_Sorín (Juan Pablo Sorín: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)"
  ],
  "fotos": {},
  "segmentos": [
@@ -24,40 +27,40 @@
    "at": 0.05,
    "gap": 1.9,
    "minBeats": 4,
-   "texto": "¿En qué barrio se crió Carlos Bianchi?"
+   "texto": "¿Quién nació primero, Florencia Bertotti o Juana Viale?"
   },
   {
    "k": "v1",
    "pad": 0.12,
    "gap": 0.4,
    "minBeats": 5,
-   "texto": "Se crió en Villa Real."
+   "texto": "Juana Viale nació en 1982, y Florencia Bertotti, en 1983."
   },
   {
    "k": "c2",
    "gap": 1.9,
    "minBeats": 4,
-   "texto": "¿Y en qué barrio nació Tita Merello?"
+   "texto": "¿Y quién nació antes, Manuel Belgrano o Mariano Moreno?"
   },
   {
    "k": "v2",
    "pad": 0.12,
    "gap": 0.4,
    "minBeats": 5,
-   "texto": "Nació en San Telmo, en 1904."
+   "texto": "Ganó Manuel Belgrano, que es de 1770; Mariano Moreno es de 1778."
   },
   {
    "k": "c3",
    "gap": 1.9,
    "minBeats": 4,
-   "texto": "La última: ¿en qué barrio nació Pepe Soriano?"
+   "texto": "La última: ¿Carla Rebecchi o Juan Pablo Sorín?"
   },
   {
    "k": "v3",
    "pad": 0.12,
    "gap": 0.4,
    "minBeats": 5,
-   "texto": "Nació en Colegiales, en 1929."
+   "texto": "Fue Juan Pablo Sorín, en 1976, y Carla Rebecchi llegó en 1984."
   },
   {
    "k": "gratis",
@@ -78,54 +81,54 @@
   "albus": "gana",
   "items": [
    {
-    "pregunta": "¿EN QUÉ BARRIO SE CRIÓ?",
-    "nombre": "Carlos Bianchi",
-    "sub": "futbolista y DT",
+    "pregunta": "¿QUIÉN NACIÓ PRIMERO?",
     "opciones": [
-     "Balvanera",
-     "Villa Real",
-     "Mataderos"
+     "Florencia Bertotti",
+     "Juana Viale"
+    ],
+    "subs": [
+     "marzo de 1983",
+     "abril de 1982"
     ],
     "correcta": 1,
-    "geo": "Villa Real",
-    "etiqueta": "SE CRIÓ EN",
-    "dato": "CARLOS BIANCHI",
+    "etiqueta": "NACIÓ PRIMERO",
+    "dato": "",
     "tClaim": "@c1",
     "tCount": "@v1-1.8",
     "tVer": "@v1",
     "tFin": "@c2"
    },
    {
-    "pregunta": "¿EN QUÉ BARRIO NACIÓ?",
-    "nombre": "Tita Merello",
-    "sub": "actriz y cantante",
+    "pregunta": "¿QUIÉN NACIÓ PRIMERO?",
     "opciones": [
-     "Belgrano",
-     "San Telmo",
-     "Villa Ortúzar"
+     "Manuel Belgrano",
+     "Mariano Moreno"
     ],
-    "correcta": 1,
-    "geo": "San Telmo",
-    "etiqueta": "NACIÓ EN",
-    "dato": "EN 1904",
+    "subs": [
+     "junio de 1770",
+     "septiembre de 1778"
+    ],
+    "correcta": 0,
+    "etiqueta": "NACIÓ PRIMERO",
+    "dato": "",
     "tClaim": "@c2",
     "tCount": "@v2-1.8",
     "tVer": "@v2",
     "tFin": "@c3"
    },
    {
-    "pregunta": "¿EN QUÉ BARRIO NACIÓ?",
-    "nombre": "Pepe Soriano",
-    "sub": "actor",
+    "pregunta": "¿QUIÉN NACIÓ PRIMERO?",
     "opciones": [
-     "Colegiales",
-     "San Telmo",
-     "Parque Chas"
+     "Carla Rebecchi",
+     "Juan Pablo Sorín"
     ],
-    "correcta": 0,
-    "geo": "Colegiales",
-    "etiqueta": "NACIÓ EN",
-    "dato": "EN 1929",
+    "subs": [
+     "septiembre de 1984",
+     "mayo de 1976"
+    ],
+    "correcta": 1,
+    "etiqueta": "NACIÓ PRIMERO",
+    "dato": "",
     "tClaim": "@c3",
     "tCount": "@v3-1.8",
     "tVer": "@v3",
