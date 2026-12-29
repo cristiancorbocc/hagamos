@@ -1,0 +1,35 @@
+# Temporal: hojas de contacto de Commons para elegir fotos (la nube no llega a Commons). Esta rama no se suma: se borra.
+name: Buscar fotos (temporal)
+on:
+  push:
+    branches: [tmp/busca-fotos]
+permissions:
+  contents: write
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/remotion/moldes/auto/salida/*.mp4
+            !/public/redes/v/*.mp4
+            !/content/youtube/*.mp4
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: mkdir -p tmp-busca && node scripts/tmp-busca.mjs
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git add -A -- tmp-busca
+          git config user.name "hagamos-fotos-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Hojas de contacto"
+          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:tmp/busca-fotos
