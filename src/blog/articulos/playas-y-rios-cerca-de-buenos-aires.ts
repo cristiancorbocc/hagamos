@@ -12,7 +12,7 @@ const post: Post = {
     'Playas cerca de Buenos Aires: 8 opciones de río y laguna, del Delta (25 minutos) a Colón (4 horas). Cuáles sirven para el día y dónde no se puede nadar.',
   published: '2026-12-11',
   updated: '2026-12-25',
-  verified: '2026-12-11',
+  verified: '2026-12-29',
   sources: [
     { name: 'Meteored: por qué está prohibido bañarse en el Río de la Plata', url: 'https://www.meteored.com.ar/noticias/ciencia/por-que-esta-prohibido-banarse-rio-de-la-plata-costa-buenos-aires-san-isidro-quilmes-tigre-vicente-lopez.html' },
     { name: 'La Nación: veda de baño en el vial costero', url: 'https://www.lanacion.com.ar/seguridad/tragedia-en-el-vial-costero-rige-hace-50-anos-la-prohibicion-de-banarse-en-las-aguas-de-la-orilla-nid22122024/' },
@@ -46,6 +46,33 @@ const post: Post = {
       type: 'p',
       text: 'Un criterio práctico para todo lo que sigue: una playa de río no es un balneario habilitado por el solo hecho de tener arena. Antes de ir, confirmá en la fuente del municipio si hay guardavidas y si se puede entrar al agua ese día, y fijate si hay avisos por algas tóxicas (cianobacterias) en el semáforo de la Provincia.',
     },
+    { type: 'h2', text: '¿Cuánto se tarda en llegar a cada playa o río?' },
+    {
+      type: 'p',
+      text: 'Desde la Ciudad, Tigre queda a unos 26 minutos en auto, Magdalena a poco más de una hora y Chascomús a una hora y media. Punta Indio y San Pedro rondan las dos horas, y Laguna de Gómez, Concepción del Uruguay y Colón superan las tres. Los tiempos son estimados en auto, sin tránsito de salida del finde.',
+    },
+    {
+      type: 'table',
+      caption: 'Distancia y tiempo estimado en auto desde la Ciudad (según cada ficha de Escapadas)',
+      head: ['Destino', 'Agua', 'Distancia', 'Tiempo estimado', 'Plan'],
+      rows: [
+        ['Tigre y el Delta', 'Río', '32 km', 'unos 26 min', 'Día'],
+        ['Magdalena', 'Río', '104 km', 'unos 85 min', 'Día o finde'],
+        ['Chascomús', 'Laguna', '126 km', 'unos 91 min', 'Día o finde'],
+        ['Punta Indio', 'Río', '143 km', 'unos 118 min', 'Día o finde'],
+        ['San Pedro', 'Río', '172 km', 'unos 118 min', 'Día o finde'],
+        ['Villa Paranacito', 'Río (Delta entrerriano)', '174 km', 'unos 133 min', 'Finde'],
+        ['Laguna de Gómez, Junín', 'Laguna', '290 km', 'unos 208 min', 'Finde'],
+        ['Concepción del Uruguay', 'Río Uruguay', '294 km', 'unos 206 min', 'Finde'],
+        ['Colón', 'Río Uruguay', '324 km', 'unos 227 min', 'Finde'],
+      ],
+    },
+    {
+      type: 'p',
+      text: 'Con feriado largo, como Carnaval el 8 y 9 de febrero de 2027, las rutas se llenan: salí temprano y confirmá alojamiento antes. Si el calor es lo que te apura, la guía de un día de calor suma planes sin viajar.',
+    },
+    { type: 'cta', to: '/blog/que-hacer-un-dia-de-calor-en-buenos-aires', label: 'Qué hacer un día de calor en Buenos Aires' },
+    { type: 'cta', to: '/blog/que-hacer-en-carnaval-en-buenos-aires', label: 'Qué hacer en Carnaval en Buenos Aires' },
     { type: 'h2', text: '¿Dónde hay playas de río a una o dos horas de la Ciudad?' },
     {
       type: 'p',

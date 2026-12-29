@@ -66,6 +66,7 @@ const post: Post = {
       text: 'Pinbar10, en La Paternal, tiene más de veinte flippers clásicos. El Destello, en Palermo, es un bar de fichines de los 80 y 90. Doda reúne más de dos mil juegos de mesa y Jobs Núñez junta bowling, minigolf y una pista de Scalextric. Para algo más raro, Teatro Ciego propone cenas y obras en oscuridad total.',
     },
     { type: 'places', ids: ['pinbar10', 'el-destello', 'doda', 'jobs-nunez', 'teatro-ciego'] },
+    { type: 'cta', to: '/blog/bowling-en-buenos-aires', label: 'Bowling en Buenos Aires: dónde jugar' },
     {
       type: 'list',
       items: [
