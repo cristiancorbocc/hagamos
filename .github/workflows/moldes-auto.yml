@@ -5,74 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  armar:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      max-parallel: 6
-      matrix:
-        stem: [2026-12-31-8]
-    steps:
-      # Sin el token en .git/config: npm ci, pip y la bajada de fotos y música no lo ven.
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          persist-credentials: false
-          # Sin los videos ya hechos (dueño, 26/12/2026): este paso arma uno nuevo y no mira los otros.
-          sparse-checkout: |
-            /*
-            !/remotion/moldes/auto/salida/*.mp4
-            !/public/redes/v/*.mp4
-            !/content/youtube/*.mp4
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            remotion/package-lock.json
-      - name: Instalar
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          npm ci --no-audit --no-fund
-          npm ci --prefix remotion --no-audit --no-fund
-          npm install --prefix remotion --no-save --no-audit --no-fund @remotion/motion-blur@4.0.549
-          pip install -q --require-hashes -r scripts/social/requirements-tts.txt
-      - name: Armar y renderizar
-        env:
-          STEM: ${{ matrix.stem }}
-        run: |
-          # STEM puede ser "<pieza>" o "<pieza>.tiktok" / "<pieza>.youtube" (un corte de video por red, dueño 19/12/2026):
-          # misma composición, otra voz (auto-pieza.mjs aplica "cortes.<red>" de la pieza).
-          BASE="${STEM%%.*}"; CORTE=""
-          [ "$BASE" != "$STEM" ] && CORTE="${STEM#*.}"
-          case "$CORTE" in ''|tiktok|youtube) ;; *) echo "corte inválido"; exit 1;; esac
-          case "$BASE" in reserva-*) case "${BASE#reserva-}" in ''|*[!a-z0-9-]*) echo "nombre inválido"; exit 1;; esac;; *[!0-9-]*|'') echo "nombre inválido"; exit 1;; esac
-          node remotion/moldes/herramientas/auto-pieza.mjs "remotion/moldes/auto/piezas/$BASE.json" $CORTE
-          (cd remotion && npx remotion render moldes/src/auto.ts auto "../remotion/moldes/auto/salida/$STEM.mp4" --public-dir moldes/public --concurrency 2 --log warn)
-          # Créditos y hoja de cuadros: solo del video principal (los cortes usan las mismas fotos y música).
-          if [ -z "$CORTE" ]; then
-            cp remotion/moldes/public/auto/creditos.json "remotion/moldes/auto/salida/$STEM.creditos.json"
-            # Hoja de cuadros: 12 cuadros a lo largo del video, para mirarlo antes de pasarlo a la cola.
-            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "remotion/moldes/auto/salida/$STEM.mp4")
-            ffmpeg -v error -y -i "remotion/moldes/auto/salida/$STEM.mp4" -vf "fps=12/$dur,scale=270:-1,tile=6x2" -frames:v 1 "remotion/moldes/auto/salida/$STEM.hoja.jpg"
-          fi
-      # La hoja de cuadros también de los cortes: es para mirarlos.
-      - name: Hoja de cuadros
-        env:
-          STEM: ${{ matrix.stem }}
-        run: |
-          f="remotion/moldes/auto/salida/$STEM.mp4"; dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); echo "DURACION $STEM $dur"
-          ffmpeg -v error -y -i "$f" -vf "fps=18/$dur,scale=300:-1,tile=6x3" -frames:v 1 "remotion/moldes/auto/salida/$STEM.hoja.jpg"
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: hoja-${{ matrix.stem }}
-          path: remotion/moldes/auto/salida/${{ matrix.stem }}.hoja.jpg
-          retention-days: 3
-
   hojas:
-    needs: armar
     if: ${{ !cancelled() && github.ref == 'refs/heads/redes/prueba-31' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -91,8 +24,8 @@ jobs:
           GIT_PUSH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p prueba-hojas "$RUNNER_TEMP/h"
-          for r in 52514772119 "${{ github.run_id }}"; do gh run download "$r" -R "${{ github.repository }}" -D "$RUNNER_TEMP/h/$r"; done
-          cp "$RUNNER_TEMP"/h/*/*/*.jpg prueba-hojas/
+          for r in 52514772119 52517431718; do gh run download "$r" -R "${{ github.repository }}" -D "$RUNNER_TEMP/h/$r"; done
+          find "$RUNNER_TEMP/h" -type f | sort; find "$RUNNER_TEMP/h" -name "*.jpg" -exec cp {} prueba-hojas/ \;
           git config user.name "prueba"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --sparse prueba-hojas; git commit -q -m "Prueba: hojas de cuadros"
           node scripts/lib/git-token.mjs push origin HEAD:redes/prueba-31
