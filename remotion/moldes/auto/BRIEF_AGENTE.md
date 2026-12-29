@@ -191,6 +191,9 @@ Un lugar y el dato que nadie cuenta. Una por semana como mucho (el dueño pidió
 - **Fuente oficial**; personas con nombre y apellido. Mejor si termina en algo para hacer que en una fecha.
 - **Cola:** una placa con el `lugar`; el molde ya cuenta solo para el tope de 2 historias por semana.
 
+## Famoso por barrio (`"componente": "famoso"`; dueño, 29/12/2026)
+Una por día. La arma sola `node scripts/social/famoso-del-dia.mjs <fecha>` con los datos del juego: no la escribas a mano.
+
 ## Ajustes de la semana
 Los reescribe la rutina de redes los lunes a las 06:00 a partir de `content/social/datos/LEARNINGS.md` (dueño,
 19/12/2026). Aplicalos en cada pieza de la semana, sin romper nada de lo de arriba.

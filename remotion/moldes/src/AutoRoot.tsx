@@ -25,6 +25,7 @@ import { Detras } from './Detras';
 import { DirectorEfectos } from './Efectos';
 import { dropDe, semillaDe } from './directorEfectos';
 import { DropVisual, movimientoDelDrop } from './Drops';
+import { Famoso } from './Famoso';
 import { CieloV2 } from './CieloV2';
 import { FOTOS16 } from './fotos16';
 import mapa2 from '../datos/mapa2.json';
@@ -38,6 +39,7 @@ const COMPONENTES: Record<string, React.ComponentType<any>> = {
   numeros: conPotencia(CiudadNumeros as any), mito: conPotencia(Mito as any), escapada: conPotencia(EscapadaSinAuto as any),
   salida: conPotencia(Salida as any), // 28/12/2026, dueño: «Dale, conectalo»
   historia: conPotencia(Detras as any), cielo: conPotencia(CieloV2 as any), // 28/12/2026, dueño: «conectá también los dos moldes que faltan»
+  famoso: conPotencia(Famoso as any), // 29/12/2026, dueño: una pieza por día de Famoso por barrio
   barrio: conPotencia(Barrio as any), rincon: conPotencia(RinconNo as any), // 21/12/2026, dueño: «Dale»
 };
 

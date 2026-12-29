@@ -7,7 +7,7 @@ import { ANIMALES, USUARIO, esAnimal, type AnimalId } from './reglasCuenta';
 export type Borrador = { usuario: string; animal: AnimalId };
 export type Paso = 1 | 2 | 3;
 
-// Lo elegido tiene que sobrevivir la ida y vuelta a Google: queda en esta pestaña y se borra al emitir el pasaporte.
+// Lo elegido tiene que sobrevivir la ida y vuelta a Google: queda en esta pestaña y se borra al emitir el Pasaporche.
 const BORRADOR = 'hagamos.pasaporche.alta';
 export function leerBorrador(): Borrador {
   try {
@@ -27,11 +27,11 @@ export function guardarBorrador(b: Borrador | null): void {
   }
 }
 
-/** Seis para elegir: sirve al crear el pasaporte y para cambiar el avatar después. */
+/** Seis para elegir: sirve al crear el Pasaporche y para cambiar el avatar después. */
 export function ElegirAnimal({ valor, alElegir, disabled }: { valor: AnimalId; alElegir: (a: AnimalId) => void; disabled?: boolean }) {
   return (
     <fieldset className="pas-animales" disabled={disabled}>
-      <legend className="visually-hidden">Avatar del pasaporte</legend>
+      <legend className="visually-hidden">Avatar del Pasaporche</legend>
       {ANIMALES.map((a) => (
         <label key={a.id}>
           <input type="radio" name="animal" value={a.id} checked={valor === a.id} onChange={() => alElegir(a.id)} />
@@ -54,7 +54,7 @@ export function sugerir(animal: AnimalId, azar = Math.random): string {
   return `${base.slice(0, 18).replace(/_$/, '')}${10 + Math.floor(azar() * 90)}`;
 }
 
-/** El mismo campo al crear el pasaporte y al editarlo. */
+/** El mismo campo al crear el Pasaporche y al editarlo. */
 export function CampoUsuario({ valor, mal, alCambiar }: { valor: string; mal: boolean; alCambiar: (usuario: string) => void }) {
   return (
     <>
@@ -80,7 +80,7 @@ export function CampoUsuario({ valor, mal, alCambiar }: { valor: string; mal: bo
 const PASOS = ['Tu avatar', 'Tu usuario', 'Tu registro'] as const;
 
 /**
- * Sacar el pasaporte es la primera jugada (dueño, 28/12/2026: «haces el registro medio gaming»): la hoja de datos se va
+ * Sacar el Pasaporche es la primera jugada (dueño, 28/12/2026: «haces el registro medio gaming»): la hoja de datos se va
  * llenando arriba mientras se elige. El último paso, el registro, lo pone la página según haya cuentas o no.
  */
 export function Alta({ paso, borrador, hoy, titulo, alCambiar, alPaso, alSalir, registro }: { paso: Paso; borrador: Borrador; hoy: string; titulo: RefObject<HTMLHeadingElement | null>; alCambiar: (b: Borrador) => void; alPaso: (p: Paso) => void; alSalir: () => void; registro: ReactNode }) {

@@ -38,6 +38,10 @@ el 04/12/2026.
 >    cuatro, nunca por un museo, parque, teatro o edificio, ni con `cambioDePlan`. Cómo se cuenta: `BRIEF_AGENTE.md`, «Los cuatro mundos».
 >    Si pide `arma-tu-salida`, seguí «Armá tu salida» del mismo brief; sin tres lugares confirmados a pie, va otro molde de noche.
 >    `plan-segun-el-cielo` e `historia-detras` también tienen su sección en el brief; el primero lleva `"cielo": "<tipo>"` en la cola.
+>    **Famoso por barrio, una por día desde el 01/01/2027 (dueño, 29/12/2026):** el turno `famoso-por-barrio` no se escribe a mano ni se cambia
+>    por otro. Corré `node scripts/social/famoso-del-dia.mjs <fecha>`: deja la pieza y la cola; después, como siempre, `validate.mjs <fecha>
+>    --armonizar`, `render.mjs <stem>` y mirar la hoja. Si hay que tocar algo, el guion siempre dice que es gratis, en familia y con amigos,
+>    y la placa final es `chehagamos.com/juegos`.
 >    **Antes de cada push:** `node scripts/social/plan-dia.mjs --control <fecha>`; en rojo no se sube.
 >    **Pruebas:** si `plan.md` dice que no hay ninguna abierta, abrí una en `content/social/pruebas.json` (copiá la forma de
 >    las que están): una hipótesis sacada de `LEARNINGS.md`, un solo cambio (gancho, largo, tema o cierre), meta en número,

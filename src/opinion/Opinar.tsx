@@ -11,6 +11,7 @@ const ahora = () => Date.now();
  */
 export function Opinar({ tipo, id, nombre, corto = false }: { tipo: TipoOpinado; id: string; nombre: string; corto?: boolean }) {
   const uid = useId();
+  const juego = tipo === 'juego'; // cada partida se puede opinar otra vez, y sin promedio a la vista
   const [nota, setNota] = useState<Nota | null>(null);
   const [comentario, setComentario] = useState('');
   const [envio, setEnvio] = useState<'no' | 'enviando' | 'listo' | 'error'>('no');
@@ -20,9 +21,9 @@ export function Opinar({ tipo, id, nombre, corto = false }: { tipo: TipoOpinado;
   useEffect(() => {
     desde.current = ahora();
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setAntes(yaOpino(tipo, id));
+    setAntes(tipo !== 'juego' && yaOpino(tipo, id));
   }, [tipo, id]);
-  const media = corto ? null : promedioDe(tipo, id);
+  const media = corto || juego ? null : promedioDe(tipo, id);
 
   const mandar = async (n: Nota, texto: string) => {
     const cuerpo = new FormData();
@@ -56,7 +57,7 @@ export function Opinar({ tipo, id, nombre, corto = false }: { tipo: TipoOpinado;
   return (
     <section className="opinar" aria-labelledby={`${uid}-t`}>
       <h2 id={`${uid}-t`} className="opinar__titulo">
-        {corto ? `¿Qué tal estuvo ${nombre}?` : '¿Fuiste? ¿Valió la pena?'}
+        {juego ? '¿Qué te pareció el juego?' : corto ? `¿Qué tal estuvo ${nombre}?` : '¿Fuiste? ¿Valió la pena?'}
       </h2>
       {media && (
         <p className="opinar__media">
@@ -83,10 +84,10 @@ export function Opinar({ tipo, id, nombre, corto = false }: { tipo: TipoOpinado;
             <p role="status">Recibimos tu comentario. Lo leemos nosotros; no se publica solo.</p>
           ) : (
             <form className="opinar__form" onSubmit={(ev) => void comentar(ev)}>
-              <label htmlFor={`${uid}-c`}>¿Querés contarnos por qué? (opcional)</label>
+              <label htmlFor={`${uid}-c`}>{juego ? '¿Qué le cambiarías o qué le sumarías? (opcional)' : '¿Querés contarnos por qué? (opcional)'}</label>
               <textarea id={`${uid}-c`} rows={3} maxLength={MAX_COMENTARIO} value={comentario} onChange={(ev) => setComentario(ev.target.value)} aria-describedby={`${uid}-a`} />
               <p id={`${uid}-a`} className="opinar__aviso">
-                Sin nombres, teléfonos ni mails. Lo leemos nosotros para mejorar la guía.
+                Sin nombres, teléfonos ni mails. Lo leemos nosotros para mejorar {juego ? 'el juego' : 'la guía'}.
               </p>
               {envio === 'error' && <p role="alert">No se pudo mandar el comentario. Probá de nuevo en un rato.</p>}
               <button type="submit" className="btn btn--secondary" disabled={!comentario.trim() || envio === 'enviando'}>

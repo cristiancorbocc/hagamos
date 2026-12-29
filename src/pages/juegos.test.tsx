@@ -62,9 +62,17 @@ describe('Juegos', () => {
     const juegos = screen.getAllByRole('link').map((a) => a.getAttribute('href')).filter((h) => h?.startsWith('/juegos/'));
     expect(juegos).toEqual(['/juegos/famoso-por-barrio', '/juegos/desafio', '/juegos/pasaporche']);
     expect(screen.getByText('Patrocinado').closest('.juegos-lista')).toBeTruthy();
-    // La tarjeta del juego dice que está en Beta.
-    expect(screen.getAllByText('Beta').map((b) => b.closest('a')?.getAttribute('href'))).toEqual(['/juegos/famoso-por-barrio', '/juegos/pasaporche']);
+    // Famoso por barrio salió de Beta (dueño, 29/12/2026); el Pasaporche sigue.
+    expect(screen.getAllByText('Beta').map((b) => b.closest('a')?.getAttribute('href'))).toEqual(['/juegos/pasaporche']);
     expect(screen.getByText('Preguntas frecuentes')).toBeTruthy();
+  });
+
+  it('tiene un botón para opinar del juego: puntaje y comentario (dueño, 29/12/2026)', () => {
+    pagina();
+    fireEvent.click(screen.getByRole('button', { name: 'Contanos cómo mejorarlo' }));
+    fireEvent.click(screen.getByRole('button', { name: /Un golazo/ }));
+    expect(screen.getByText(/Le pusiste 5 de 5/)).toBeTruthy();
+    expect(screen.getByLabelText(/Qué le cambiarías/)).toBeTruthy();
   });
 
   it('el inicio es corto: tapa, botón para armar, consejo y video; el armado viene después', () => {

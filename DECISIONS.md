@@ -32,6 +32,16 @@
   Va por fecha: en 2028 no aparece nada hasta releer las fuentes. No se tocan los accesos de fin de año, que son de otra página.
 - **Lo que la fuente no dice, se dice:** la Ciudad no publicó hasta qué día se reciben las cartas ni si es gratis; la ficha lo aclara y no pone «gratis».
 
+## Famoso por barrio sale de Beta, pide opinión y tiene una pieza por día en redes (dueño, 29/12/2026)
+
+- **Pedido:** «Saca a "Famosos por Barrio" de Beta, y habla con el robot de contenido para que meta 1 vez por día contenido… que diga que el juego
+  es totalmente gratuito para jugar en familia y con amigos… Suma un botón de feedback… que la placa final sea chehagamos.com/juegos».
+- **Sitio:** la tarjeta dice «Gratis» en vez de «Beta». «Contanos cómo mejorarlo» está en el inicio y al terminar: nota de 1 a 5 y comentario
+  opcional, sin pedir datos. Usa el mismo camino que «¿Valió la pena?» (evento `opinion_1` a `opinion_5` y mail).
+- **Redes, desde el 01/01/2027:** una por día dentro de los 4 turnos, 15:30 y 18:30 alternando; el 30 y el 31/12 ya estaban escritos. No se
+  suma un quinto turno: la regla de 4 h entre piezas no da. La arma un comando con los datos ya verificados del juego, así no puede inventar.
+- **Sin fotos de los famosos:** se usan las tarjetas del juego, el mapa real y una captura (regla: nada con personas reconocibles).
+
 ## Páginas duplicadas en Google: las tres eran planes que pasaron o cambiaron de dirección (29/12/2026)
 
 - **Aviso:** Search Console dio por fallida (26/12) la corrección pedida el 11/12. Leída la lista por dentro: son **3 páginas**, todas de la agenda. El
@@ -120,6 +130,9 @@
 
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
+- **Pasaporche, librito y menos vueltas** (dueño, 29/12, sobre el video): «no quiero ver más la palabra pasaporte, tiene que ser pasaporche»; los colores del sello
+  «hay que explicarlo después»; «hacés 1, 2 y 3, estás participando»; lo que no se guarda «va en términos y condiciones»; nada de pestañas («un coso de
+  Excel»): «cada hoja debería moverse como si fuera un librito». Hecho el mismo día. Reemplaza a «pasaporte porteño».
 - **Feedback del onboarding** (dueño, 29/12): «no hablemos de firma, hablemos de registro»; «pasaporte porteño»; Google solamente y después Facebook, «no vamos a
   agregar mails con contraseña»; avisos cortos; la hoja se mueve al abrir y los datos tienen «forma de hoja»; el pasaporte se puede editar; se empieza por cualquier barrio y
   se hacen varias licencias a la vez; los 10 primeros lugares, gratis y no comerciales, porque «la idea futura» es vender sellos a los comercios.
@@ -903,7 +916,7 @@ Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min 
 
 ## Redes: la estrategia de moldes queda fija hasta nuevo aviso (14/12/2026, dueño)
 
-- Dueño: «De ahora en más vamos a mantener esta estrategia hasta nuevo aviso». Todo video sale de los 12 moldes aprobados (skill `hagamos-redes-comunicacion`) más 1 comercial de marca por día (formato 14, skill `hagamos-video-comercial`), con 6 por día hasta el 31/12 y 4 por día desde el 01/01/2027.
+- Dueño: «De ahora en más vamos a mantener esta estrategia hasta nuevo aviso». Todo video sale de los 13 moldes aprobados (skill `hagamos-redes-comunicacion`) más 1 comercial de marca por día (formato 14, skill `hagamos-video-comercial`), con 6 por día hasta el 31/12 y 4 por día desde el 01/01/2027.
 - «El 100% de los contenidos de hoy tienen que salir con la estrategia de este chat» (dueño, 14/12): los turnos de 08:00, 15:30 y 18:30 del 14/12 pasaron a piezas piloto aprobadas el 13/12 que no habían salido: La ciudad en números (Guía Michelin), Cómo hacer X sin sufrir (Feria de San Telmo) y Escapada sin auto (Baradero). Las viejas quedan en `content/social/retiradas/`. El 14/12 sale 100% en moldes.
 - Al 14/12, 4 de los turnos del 14 y 15/12 todavía eran formatos viejos del robot (mapa-barrio, ranking), porque el robot aún no arma los moldes solo. Eso es lo que falta.
 
@@ -938,7 +951,7 @@ Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min 
 ## Formato 14 (comercial de marca): el manifiesto sale el 14/12 a las 22:00 y dos skills nuevas (14/12/2026, dueño)
 
 - Pedido: «Este último vídeo quiero que salga mañana» → pieza 2026-12-14-4 (22:00, molde `marca`); el paseo de Balvanera que tenía ese turno quedó en `content/social/retiradas/`.
-- Skills: `hagamos-video-comercial` (formato 14) y `hagamos-redes-comunicacion` (los 12 formatos).
+- Skills: `hagamos-video-comercial` (formato 14) y `hagamos-redes-comunicacion` (los 13 formatos).
 - Locución del manifiesto: una sola línea discursiva que nombra a Buenos Aires (dueño: «la locución se rompe»).
 - «Absolutamente todo quiero que quede documentado» (dueño, 14/12): ficha por pieza en `remotion/moldes/piezas/`, respaldo de las fuentes fuera de git en `C:\Users\ACER\HAGAMOS_fuentes\video-comercial\` y créditos de fotos en el texto de la publicación.
 - Arreglo: un turno de molde corta la racha de «mismo formato editorial seguido» (`rotacionProblems`).
@@ -1597,7 +1610,7 @@ Las redes traían 10 personas por semana contra una meta de 565. Hallazgo: los c
 
 - El dueño pidió no usar siempre el modelo más potente sino el que convenga, sin que tenga que elegirlo él.
 - Regla en `CLAUDE.md` ("Modelo justo para cada tarea"): Haiku para buscar, leer y resumir; Sonnet para ejecutar
-  (los 12 agentes de `.claude/agents/` ya tenían `model: sonnet`); Opus solo para decidir y revisar (orquestador y
+  (los 13 agentes de `.claude/agents/` ya tenían `model: sonnet`); Opus solo para decidir y revisar (orquestador y
   conversación principal, que delega lo mecánico en subagentes más baratos).
 - Mismo día, el dueño: el ahorro de tokens vale **siempre**, con cualquier modelo o esfuerzo elegido en el chat
   (leer solo lo necesario, salidas cortas, skills solo si hacen falta, avisar si un pedido pide más esfuerzo).
@@ -3432,7 +3445,7 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
   no sumar CSS sin sacar otro. Medir en Search Console el 25/12.
 
 - **11/12 — Scorecard de producto** (`context/scorecard.md`): 12 aspectos de 1 a 10 con qué es un 10, promedio 4,5.
-  La Mejora diaria lo actualiza con datos y propone para la nota más baja + dos por rotación (los 12 en 6 días).
+  La Mejora diaria lo actualiza con datos y propone para la nota más baja + dos por rotación (los 13 en 6 días).
   De las 18 propuestas pendientes, 5 ya estaban resueltas por otra vía y la #12 se unió a la #21: quedan 12 para el dueño.
 - **11/12 — Herramientas de Claude**: inventario de skills y conectores; ya instalado alcanza para diseño y redes;
   descartados los de terceros pagos o que leen DMs (detalle y criterio en `DECISIONS.md`).
@@ -3576,7 +3589,7 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
   no sumar CSS sin sacar otro. Medir en Search Console el 25/12.
 
 - **11/12 — Scorecard de producto** (`context/scorecard.md`): 12 aspectos de 1 a 10 con qué es un 10, promedio 4,5.
-  La Mejora diaria lo actualiza con datos y propone para la nota más baja + dos por rotación (los 12 en 6 días).
+  La Mejora diaria lo actualiza con datos y propone para la nota más baja + dos por rotación (los 13 en 6 días).
   De las 18 propuestas pendientes, 5 ya estaban resueltas por otra vía y la #12 se unió a la #21: quedan 12 para el dueño.
 - **11/12 — Herramientas de Claude**: inventario de skills y conectores; ya instalado alcanza para diseño y redes;
   descartados los de terceros pagos o que leen DMs (detalle y criterio en `DECISIONS.md`).
