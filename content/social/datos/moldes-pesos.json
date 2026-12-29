@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-29",
  "metrica": "rendimiento por pieza",
- "observaciones": 94,
+ "observaciones": 95,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -30,8 +30,8 @@
   },
   "de-que-barrio": {
    "peso": 0.021,
-   "n": 4,
-   "indice": 0.67,
+   "n": 5,
+   "indice": 0.61,
    "estado": "explorar (rinde menos)"
   },
   "plan-segun-el-cielo": {
@@ -47,7 +47,7 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.192,
+   "peso": 0.19,
    "n": 11,
    "indice": 1.33,
    "estado": "explotar"
@@ -55,25 +55,25 @@
   "barrio-que-no": {
    "peso": 0.21,
    "n": 7,
-   "indice": 1.47,
+   "indice": 1.49,
    "estado": "explotar"
   },
   "sin-sufrir": {
-   "peso": 0.197,
+   "peso": 0.196,
    "n": 15,
-   "indice": 1.37,
+   "indice": 1.38,
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.188,
+   "peso": 0.189,
    "n": 17,
-   "indice": 1.3,
+   "indice": 1.32,
    "estado": "explotar"
   },
   "escapada-sin-auto": {
    "peso": 0.021,
    "n": 5,
-   "indice": 0.84,
+   "indice": 0.85,
    "estado": "explorar (rinde menos)"
   },
   "famoso-por-barrio": {
@@ -91,9 +91,9 @@
  },
  "temas": {
   "Historia y datos": {
-   "n": 25,
-   "seguidores": 25.5,
-   "indice": 1.06
+   "n": 26,
+   "seguidores": 25.9,
+   "indice": 1.05
   },
   "Agenda": {
    "n": 7,
@@ -102,18 +102,18 @@
   },
   "San Telmo": {
    "n": 1,
-   "seguidores": 1.7,
+   "seguidores": 1.8,
    "indice": 1.21
   },
   "Barrios": {
    "n": 5,
-   "seguidores": 8.1,
-   "indice": 1.43
+   "seguidores": 8.2,
+   "indice": 1.45
   },
   "Paseos": {
    "n": 18,
    "seguidores": 28.1,
-   "indice": 1.55
+   "indice": 1.56
   },
   "Cultura": {
    "n": 2,
@@ -133,7 +133,7 @@
   "Escapadas": {
    "n": 5,
    "seguidores": 3.6,
-   "indice": 0.84
+   "indice": 0.85
   },
   "Historia": {
    "n": 1,
@@ -158,13 +158,13 @@
  },
  "turnos": {
   "noche": {
-   "n": 45,
-   "seguidores": 43.9,
+   "n": 46,
+   "seguidores": 44.5,
    "indice": 1.02
   },
   "tarde": {
    "n": 30,
-   "seguidores": 31.8,
+   "seguidores": 31.9,
    "indice": 1.11
   },
   "mañana": {

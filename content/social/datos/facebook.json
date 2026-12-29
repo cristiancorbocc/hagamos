@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-29T21:44:02.378Z",
+  "fetchedAt": "2026-12-29T23:31:13.343Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122115114639566504",
+      "createdAt": "2026-12-29T23:30:32+0000",
+      "url": "https://www.facebook.com/reel/1525907296162313/",
+      "text": "¿La Casa de los Lirios está en Barcelona? No: está en Balvanera (avenida Rivadavia 2031).\nTiene una fachada ondulada cubierta de flores de lirio que recuerda a ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122115082743566504",
       "createdAt": "2026-12-29T21:30:32+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-26T23:30:45+0000",
       "url": "https://www.facebook.com/reel/1178153328135210/",
       "text": "¿Cuánto mide el Monumento de los Españoles, en Palermo? ¡Más de veinticuatro metros!\nLo regaló la colectividad española en 1910, la República de arriba es de má",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122114207889566504",
-      "createdAt": "2026-12-26T21:30:32+0000",
-      "url": "https://www.facebook.com/reel/2077186332996402/",
-      "text": "Tres muestras gratis para cerrar el año:\nel homenaje a Renata Schussheim en el Centro Cultural Recoleta (domingo 27), Vivir la muerte en el Centro Cultural de l",
       "reactions": 0,
       "comments": 0,
       "shares": 0
