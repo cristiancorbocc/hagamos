@@ -1,13 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-## Redes: criterio de portadas y piezas propias (29/12/2026; estilo pendiente del dueño)
+## Redes: portadas con caricaturas propias desde el 01/01/2027 (29/12/2026; dibujos pendientes de aprobación)
 
-- **Dueño:** «la portada también es la cara de la tienda»; «me gustaría es que vos tuvieras criterio, aesthetic», aprendido de las cuentas que
-  pasó; y si no hay foto, «podemos armar algo nosotros. En vez de una foto, podría ser algo que represente eso».
-- **Criterio:** `docs/REDES_PORTADAS.md`, sacado de unas 80 portadas de 9 cuentas. Una foto va si tiene un solo protagonista, linda luz y nada que
-  estorbe; si no, va una pieza propia: dibujo, número o mapa real. Está como función con test en `scripts/social/portada-criterio.mjs`.
-- **Lo que las une:** el globo del logo, siempre en el mismo lugar, como si hablara el lugar.
-- **Falta:** que el dueño apruebe la muestra. Hasta entonces el robot dibuja las portadas de siempre.
+- **Dueño:** «hay que desarrollar algo medio caricaturesco, por lo menos para las portadas […] llévamelo a un nivel senior […] que pueda expresar y
+  comunicar la personalidad de la marca. No una templetización como veo en todos lados». Y: «Primero lo apruebo yo y después la idea es
+  comenzar con una nueva gráfica de portadas a partir del 1 de enero».
+- **Descartado el mismo día:** mezclar fotos con dibujos («tenés una mezcla de fotos reales con caricaturas») y la ilustración plana y geométrica.
+- **Propuesta:** humor gráfico porteño. Cada portada es un chiste del lugar, con personajes de manos y nariz enormes, tinta de pincel y remate en una
+  franja negra. Reglas en `docs/REDES_PORTADAS.md`. Albus no va: su manual no permite otro estilo de dibujo.
+- **Regla:** ninguna portada nueva se publica sin que el dueño la apruebe. Hasta entonces el robot dibuja las de siempre.
 
 ## Redes: las fotos del miércoles 30/12 se cambian antes de salir (29/12/2026, dueño: «doble chequea las fotos… tienen que ser las mejores»)
 
