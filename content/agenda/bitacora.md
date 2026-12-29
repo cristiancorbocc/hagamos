@@ -545,3 +545,11 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Sumadas 0:** la agenda de Niceto (enero) ya estaba cargada por el importador; la búsqueda de Año Nuevo y verano 2027 solo trajo notas de 2026, sin fuente oficial de este año. No se publicó nada sin ficha abierta.
 - **No hecho hoy:** barrido completo de ticketeras y salas, radar de fuentes, pistas de redes, elegidos del mes de enero (pendiente, hay que escribirlos antes del 28) y los del finde (Año Nuevo). Corrida corta por cupo.
 - **Pendiente:** el 29/12 releer el cronograma oficial de Año Nuevo; elegidos del finde y de enero.
+
+## 2026-12-29 — corrida diaria de la nube
+- **Sumadas: 0. Re-verificadas: 1. Sacadas: 0** (nada terminó antes de hoy).
+- **Re-verificada** con la ficha abierta hoy: Victor Wooten & The Wooten Brothers (teatrocoliseo.org.ar, 30/3/2027 21 h, entradas a la venta). Barrio: Recoleta.
+- **No abrieron:** palaciolibertad.gob.ar (403), nicetoclub.com (anti-robot), cck.gob.ar (dominio sin resolver desde la nube: habría que permitirlo en la red del entorno), bsas.gob.ar (503). El calendario del Colón solo muestra El Cascanueces hoy (29/12), coherente con la ficha.
+- **Año Nuevo:** no hay cronograma oficial de la Ciudad con fuegos para el 31/12/2026 en fuentes abiertas; la nota de Time Out solo trae cenas de restaurantes sin web oficial confirmable. No se publicó nada.
+- **No hecho hoy:** barrido de ticketeras y salas, 12 búsquedas, pistas de redes, radar, elegidos de enero y del finde (corrida corta; sin fuentes que abran). Siguen unas 20 fichas con "confirmá en la fuente".
+- 👤 Para el dueño: permitir cck.gob.ar y los dominios que no resuelven en la red del entorno de la nube (docs/AGENTES.md).
