@@ -277,7 +277,10 @@ if (chromium) {
     writeFileSync(`${base}.html`, html(dataUri));
     await pg.setViewportSize({ width: 800, height: 1000 });
     await pg.setContent(html(dataUri), { waitUntil: 'load' });
-    await pg.pdf({ path: `${base}.pdf`, format: 'A4', printBackground: true, scale: 0.9, margin: { top: '10mm', bottom: '10mm', left: '8mm', right: '8mm' } });
+    // El one-pager entra en una hoja A4 (1.045 px útiles de alto): se achica lo justo para no cortar una tabla al medio.
+    const altoHoja = await pg.evaluate(() => document.body.scrollHeight);
+    const escala = onepager ? Math.max(0.7, Math.min(0.9, Math.floor((1040 / altoHoja) * 1000) / 1000)) : 0.9;
+    await pg.pdf({ path: `${base}.pdf`, format: 'A4', printBackground: true, scale: escala, margin: { top: '10mm', bottom: '10mm', left: '8mm', right: '8mm' } });
     pdfOk = true;
     await nav.close();
   } catch (e) {

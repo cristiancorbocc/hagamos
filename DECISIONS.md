@@ -8,6 +8,7 @@
 - **Del 16 al 20/12 no hay vistas medidas:** la medición de la tarjeta en pantalla se sumó al sitio el 20/12 a la tarde, y Analytics no tiene ninguna antes
   del 22/12. Ese tramo va punteado y «sin medir»: ni un cero ni las visitas a páginas de los primeros reportes. El total dice desde cuándo cuenta.
 - **Mail y PDF:** Gmail no admite SVG, así que en el mail la línea se arma con una tabla y bordes. El control revisa los números de las dos versiones.
+  El PDF se achica lo justo para entrar en una hoja.
 - **Sin mail aclaratorio:** el dueño prefiere mandar el reporte corregido el lunes 04/01, sin un mail aparte.
 
 ## Cuatro planes con foto que muestra el plan (29/12/2026, dueño: «Cambiarlas»)
