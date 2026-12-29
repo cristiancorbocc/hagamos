@@ -35,6 +35,12 @@
 - **Falta:** pegar en la rutina del reel de las 12:30 y 20:30 el texto corregido de `docs/RUTINAS_NUBE.md` (hoy, si falta la pieza, se calla).
 - **Publicado** el 29/12 con el sí del dueño: «Publicalo» (PR 107).
 
+## Cambio de horarios del 31/12 y el 1/1 en redes (dueño, 29/12/2026)
+
+«Hacé el cambio.» La Ventana sale el jueves a las 15:30, para que se pueda reservar antes de su cena de las 20:00; Famoso por barrio,
+el jueves a las 20:30, con la familia reunida; y «A o B», el viernes 1 a las 15:30, un día antes de la función del sábado en Bar Mágico.
+Los videos ya armados se movieron tal cual; solo se arma La Ventana.
+
 ## Toda corrección de un video queda escrita y vale para todos los moldes (dueño, 29/12/2026)
 
 «Documenta siempre todas las correciones que te hago para que no se vuelvan a repetir.» El error del nombre que contesta la

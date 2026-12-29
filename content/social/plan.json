@@ -305,9 +305,10 @@
     {
      "hora": "15:30",
      "stem": "2026-12-31-6",
-     "molde": "famoso-por-barrio",
-     "rol": "fijo",
-     "motivo": "el dueño lo pidió para el 31/12, con la familia reunida (29/12/2026)"
+     "molde": "ciudad-numeros",
+     "rol": "rinde",
+     "motivo": "rinde 1.32 (1 = promedio; 16 piezas)",
+     "mundo": "noche"
     },
     {
      "hora": "18:30",
@@ -320,10 +321,9 @@
     {
      "hora": "20:30",
      "stem": "2026-12-31-8",
-     "molde": "ciudad-numeros",
-     "rol": "rinde",
-     "motivo": "rinde 1.32 (1 = promedio; 16 piezas)",
-     "mundo": "noche"
+     "molde": "famoso-por-barrio",
+     "rol": "fijo",
+     "motivo": "el dueño lo pidió para el 31/12, con la familia reunida, y aprobó pasarlo a las 20:30 (29/12/2026)"
     },
     {
      "hora": "22:00",

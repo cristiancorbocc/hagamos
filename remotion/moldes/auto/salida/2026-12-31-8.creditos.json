@@ -1,53 +1,8 @@
 {
- "fotos": {
-  "e1": {
-   "medida": [
-    1600,
-    2400
-   ],
-   "autor": "prensa de The Argentine Experience",
-   "lic": "foto de prensa",
-   "archivo": "https://theargentineexperience.com/wp-content/uploads/2025/06/AN7A3659-min.webp",
-   "fuente": "prensa",
-   "pagina": "https://theargentineexperience.com/es/cena-menu-interactivo-maridaje-vinos-buenos-aires/"
-  },
-  "e2": {
-   "medida": [
-    1600,
-    2400
-   ],
-   "autor": "prensa de The Argentine Experience",
-   "lic": "foto de prensa",
-   "archivo": "https://theargentineexperience.com/wp-content/uploads/2025/06/picada.webp",
-   "fuente": "prensa",
-   "pagina": "https://theargentineexperience.com/es/cena-menu-interactivo-maridaje-vinos-buenos-aires/"
-  },
-  "m1": {
-   "medida": [
-    1708,
-    2560
-   ],
-   "autor": "prensa de Bar Mágico",
-   "lic": "foto de prensa",
-   "archivo": "https://barmagico.com.ar/wp-content/uploads/2025/04/butacas-70-scaled.jpg",
-   "fuente": "prensa",
-   "pagina": "https://barmagico.com.ar/"
-  },
-  "m2": {
-   "medida": [
-    2400,
-    1602
-   ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-5858038",
-   "fuente": "Pexels",
-   "lugar": null
-  }
- },
+ "fotos": {},
  "musica": {
   "fuente": "incompetech",
-  "titulo": "Quirky Dog",
-  "credito": "Música: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  "titulo": "Marty Gots a Plan",
+  "credito": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0"
  }
 }
