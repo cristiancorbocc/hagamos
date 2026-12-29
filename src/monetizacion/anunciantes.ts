@@ -44,12 +44,14 @@ export const ANUNCIANTES: Anunciante[] = [
     id: 'boardbuster',
     marca: 'Boardbuster',
     rubro: 'Alquiler y venta de juegos de mesa',
-    rutas: ['/juegos', '/juegos/*', '/ideas/en-casa', '/ideas/en-casa/*', '/blog/alquiler-de-juegos-de-mesa-en-buenos-aires'],
+    rutas: ['/juegos', '/juegos/*', '/ideas/en-casa', '/ideas/en-casa/*', '/blog/alquiler-de-juegos-de-mesa-en-buenos-aires', '/agenda/este-finde'],
     // Dueño 20/12/2026: además de Juegos, en Planes caseros y en la guía de alquiler de juegos (SEO/GEO).
     ubicaciones: [
       { id: 'juegos', nombre: 'Juegos', rutas: ['/juegos', '/juegos/*'] },
       { id: 'en_casa', nombre: 'Planes caseros', rutas: ['/ideas/en-casa', '/ideas/en-casa/*'], desde: '2026-12-20' },
       { id: 'guia_alquiler', nombre: 'Guía de alquiler de juegos', rutas: ['/blog/alquiler-de-juegos-de-mesa-en-buenos-aires'], desde: '2026-12-20' },
+      // Página con muchas más visitas que las del rubro: cuenta desde el día en que se sumó, nunca lo anterior.
+      { id: 'este_finde', nombre: 'Este finde', rutas: ['/agenda/este-finde'], desde: '2026-12-29' },
     ],
     guias: [
       { ruta: '/blog/alquiler-de-juegos-de-mesa-en-buenos-aires', titulo: 'Alquiler de juegos de mesa en Buenos Aires: guía', busqueda: 'alquiler de juegos de mesa en buenos aires' },

@@ -464,6 +464,13 @@ El barrio oficial de su dirección (`https://ws.usig.buenosaires.gob.ar/datos_ut
 ## Boardbuster: ganar el SEO/GEO del alquiler de juegos (20/12/2026, dueño: «intentemos ganarle el SEO y el GEO, llevando adelante el 10 % de descuento»)
 
 - La tarjeta patrocinada va en /juegos, Planes caseros y la guía `/blog/alquiler-de-juegos-de-mesa-en-buenos-aires`; siempre "Patrocinado", `rel=sponsored`, y el patrocinio no cambia el orden ni las recomendaciones de la guía.
+- **Este finde (29/12/2026, propuesta de Claude; sale solo con el sí del dueño):** la tarjeta se suma a `/agenda/este-finde`. Motivo: las tres
+  páginas del rubro casi no tienen visitas (del 21 al 27/12: `/juegos` 5, Planes caseros 0, la guía 0) y Este finde tuvo 182, más que cualquier otra
+  (portada 90, Hoy 85, Agenda 83). No es la posición: donde se dibujó, se vio. Va después del primer grupo de planes, nunca dentro ni pegada a
+  «Nuestros elegidos» («Nadie paga por estar acá»), y no cambia el orden. Usa el lugar `listado-tarjeta`: si ese lugar se vende, la tarjeta se corre
+  sola, así que nunca hay más de 3 anuncios. El reporte la cuenta aparte y solo desde el día en que se puso (`tramosDeRutas`).
+- **Medición (29/12/2026):** la vista de un anuncio esperaba a Analytics 4 s, y a quien lee sin tocar nada se le carga a los 8: esa vista se perdía.
+  Ahora espera 10 s (`medir`, `Anuncio.tsx`). Vale para todos los anuncios.
 - Cada lugar se mide por separado y el reporte al anunciante lo muestra. Boardbuster no contrató redes, así que nada suyo sale en nuestras redes (dueño, 20/12); «Web + redes» sigue siendo una opción del media kit.
 - Se vende como **Patrocinio de rubro** (media kit y /publicidad, 20/12): tarjeta con cupón exclusivo en la sección del rubro y planes relacionados + una guía editorial que responde la búsqueda del rubro en Google y las IAs + reporte por ubicación y de la guía en Google (Search Console).
 

@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { landingFromPath } from '../events/landings';
 import type { AgendaEvent } from '../events/importer';
 import { RouterProvider } from '../router';
 import { ResumenLanding as Resumen } from './ResumenLanding';
 import { queAbre } from '../events/queAbre31';
+import { ANUNCIOS, type Anuncio } from '../monetizacion/anuncios';
 
 const ResumenLanding = (props: React.ComponentProps<typeof Resumen>) => (
   <RouterProvider initialPath="/agenda">
@@ -15,6 +16,26 @@ const ResumenLanding = (props: React.ComponentProps<typeof Resumen>) => (
 
 const plan = (id: string, title: string, category: string): AgendaEvent =>
   ({ id, title, category, free: null, start: '2026-12-31', end: '2026-12-31', venue: 'Sala', source: 'x', url: 'https://x.test' }) as unknown as AgendaEvent;
+
+describe('Patrocinio en Este finde (29/12/2026)', () => {
+  const landing = landingFromPath('/agenda/este-finde', '2026-12-29')!;
+  const vendidos = ANUNCIOS as Anuncio[];
+  afterEach(() => {
+    vendidos.length = 0;
+  });
+
+  it('va marcado, y si el lugar se vende se corre solo', () => {
+    const libre = render(<ResumenLanding landing={landing} events={[]} today="2026-12-29" parte="patrocinio" />);
+    expect(libre.container.textContent).toContain('Patrocinado');
+    libre.unmount();
+    vendidos.push({
+      id: 'prueba', anunciante: 'Marca de prueba', formato: 'tarjeta', espacios: ['listado-tarjeta'], desde: '2000-01-01', hasta: '2099-12-31',
+      titulo: 'Un título corto', url: 'https://example.com/promo', imagen: { src: '/publicidad/prueba.webp', ancho: 1200, alto: 900, alt: 'Foto de prueba' },
+    });
+    const vendido = render(<ResumenLanding landing={landing} events={[]} today="2026-12-29" parte="patrocinio" />);
+    expect(vendido.container.textContent).toBe('');
+  });
+});
 
 describe('Mandar al grupo en las fechas especiales', () => {
   const evs = [plan('a', 'Plan A', 'teatro'), plan('b', 'Plan B', 'musica'), plan('c', 'Plan C', 'cine'), plan('d', 'Plan D', 'teatro')];

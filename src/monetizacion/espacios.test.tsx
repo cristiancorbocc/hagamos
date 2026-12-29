@@ -122,6 +122,30 @@ describe('espacios publicitarios en las páginas', () => {
     expect(vacio.container.querySelectorAll('.anuncio, .anuncio-li').length).toBe(0);
   });
 
+  // Patrocinio de rubro en Este finde (29/12/2026): cuenta dentro del máximo de 3 y nunca va antes de los planes.
+  const boardbuster = (c: HTMLElement) => c.querySelectorAll('.juegos-caja--patrocinio');
+  it('este finde: una sola tarjeta de Boardbuster, marcada, después de 3 planes y lejos de los elegidos', async () => {
+    const { container } = mostrar('/agenda/este-finde');
+    const link = await screen.findByRole('link', { name: /Alquilá en Boardbuster/ }, { timeout: 5000 });
+    expect(boardbuster(container)).toHaveLength(1);
+    const tarjeta = boardbuster(container)[0]!;
+    expect(tarjeta.textContent).toContain('Patrocinado');
+    expect(link.getAttribute('rel')).toContain('sponsored');
+    expect(link.getAttribute('data-ev-label')).toBe('este_finde');
+    expect(new URL(link.getAttribute('href')!).searchParams.get('utm_content')).toBe('este_finde_tarjeta');
+    expect(antes(container, tarjeta)).toBeGreaterThanOrEqual(3);
+    expect(container.querySelector('.elegidos')?.contains(tarjeta) ?? false).toBe(false);
+  });
+
+  it('hoy y la agenda general no la llevan', async () => {
+    for (const ruta of ['/agenda', '/agenda/hoy']) {
+      const { container } = mostrar(ruta);
+      await screen.findByRole('heading', { level: 1 });
+      expect(boardbuster(container)).toHaveLength(0);
+      cleanup();
+    }
+  });
+
   it('no hay espacios nuevos fuera de /juegos', () => {
     const lista: EspacioAnuncio[] = TODOS;
     expect(new Set(lista).size).toBe(lista.length);

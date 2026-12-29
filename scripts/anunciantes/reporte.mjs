@@ -17,7 +17,7 @@ import { SOLO_PERSONAS } from '../lib/ga-limpio.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { ANUNCIANTES, anunciantePorId } from '../../src/monetizacion/anunciantes.ts';
 import {
-  asuntoReporte, completarDias, diasEntre, esFecha, logoSvg, mtdDesde, periodoPorDefecto, renderHtml, renderOnePager, rutasARegex, semanasHasta, sumarDias,
+  asuntoReporte, completarDias, diasEntre, esFecha, logoSvg, mtdDesde, periodoPorDefecto, renderHtml, renderOnePager, rutasARegex, semanasHasta, sumarDias, tramosDeRutas,
 } from '../../src/monetizacion/reporteAnunciante.ts';
 
 const args = process.argv.slice(2);
@@ -76,7 +76,17 @@ async function datosGA() {
   }
   const token = await accessToken(key);
   const rango = [{ startDate: desde, endDate: hasta }];
-  const enRutas = { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'FULL_REGEXP', value: rutasARegex(anunciante.rutas) } } };
+  // Cada ubicación cuenta desde el día en que se puso la tarjeta (tramosDeRutas), nunca las visitas de antes.
+  const filtroRutas = (a, b) => {
+    const ruta = (rutas) => ({ filter: { fieldName: 'pagePath', stringFilter: { matchType: 'FULL_REGEXP', value: rutasARegex(rutas) } } });
+    const tramos = tramosDeRutas(anunciante, a, b);
+    if (tramos.length === 1) return ruta(tramos[0].rutas);
+    return { orGroup: { expressions: tramos.map((t) => ({ andGroup: { expressions: [
+      ruta(t.rutas),
+      { filter: { fieldName: 'date', inListFilter: { values: completarDias(t.desde, t.hasta, []).map((d) => d.fecha.replaceAll('-', '')) } } },
+    ] } })) } };
+  };
+  const enRutas = filtroRutas(desde, hasta);
   const conLimpio = (...extra) => ({ andGroup: { expressions: [...SOLO_PERSONAS.andGroup.expressions, ...extra] } });
   const clic = [
     { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: anunciante.clic.evento } } },
@@ -133,9 +143,9 @@ async function datosGA() {
     const [mV, mC, diarias] = await Promise.all([
       mTipo === 'visibles'
         ? gaR(mDesde, hasta, { metrics: [{ name: 'eventCount' }], dimensionFilter: visibleFiltro })
-        : gaR(mDesde, hasta, { metrics: [{ name: 'screenPageViews' }], dimensionFilter: conLimpio(enRutas) }),
+        : gaR(mDesde, hasta, { metrics: [{ name: 'screenPageViews' }], dimensionFilter: conLimpio(filtroRutas(mDesde, hasta)) }),
       gaR(mDesde, hasta, { metrics: [{ name: 'eventCount' }], dimensionFilter: conLimpio(...clic) }),
-      gaR(sem[0]?.desde ?? desde, hasta, { dimensions: [{ name: 'date' }], metrics: [{ name: 'screenPageViews' }], dimensionFilter: conLimpio(enRutas), limit: 400 }),
+      gaR(sem[0]?.desde ?? desde, hasta, { dimensions: [{ name: 'date' }], metrics: [{ name: 'screenPageViews' }], dimensionFilter: conLimpio(filtroRutas(sem[0]?.desde ?? desde, hasta)), limit: 400 }),
     ]);
     mtd = { desde: mDesde, hasta, vistasTipo: mTipo, vistas: (mTipo === 'visibles' ? mV[0]?.eventCount : mV[0]?.screenPageViews) ?? 0, clics: mC[0]?.eventCount ?? 0 };
     const porFecha = new Map(diarias.map((r) => [f(r.date), r.screenPageViews]));
@@ -198,12 +208,14 @@ function datosDemo() {
 function planConsultas() {
   const vistasTipo = desde >= VISIBLES_DESDE ? 'visibles' : 'paginas';
   const mDesde = mtdDesde(anunciante.inicio, hasta);
+  // Una ubicación cuenta desde que se puso la tarjeta: cada tramo se consulta con sus rutas y se suman.
+  const tramos = (a, b) => tramosDeRutas(anunciante, a, b).map((t) => ({ desde: t.desde, hasta: t.hasta, regexRutas: rutasARegex(t.rutas) }));
   return {
     periodo: { desde, hasta, vistas: vistasTipo === 'visibles' ? 'evento anuncio_visible, item_id = ' + anunciante.marca + ', contado por customEvent:label' : 'screenPageViews de las rutas de cada ubicación' },
-    ubicaciones: (anunciante.ubicaciones ?? []).map((u, i) => ({ id: u.id, nombre: u.nombre, regexRutas: rutasARegex(u.rutas), clicsSinLabelCuentanAca: i === 0 })),
+    ubicaciones: (anunciante.ubicaciones ?? []).map((u, i) => ({ id: u.id, nombre: u.nombre, desde: u.desde ?? anunciante.inicio, regexRutas: rutasARegex(u.rutas), clicsSinLabelCuentanAca: i === 0 })),
     clics: { evento: anunciante.clic.evento, contentType: anunciante.clic.contentType ?? null, porDimension: 'customEvent:label (id de la ubicación)' },
-    mtd: { desde: mDesde, hasta, vistas: mDesde >= VISIBLES_DESDE ? 'anuncio_visible (item_id = marca)' : 'screenPageViews de todas las rutas', regexRutas: rutasARegex(anunciante.rutas) },
-    semanas: semanasHasta(anunciante.inicio, hasta).map((w) => ({ ...w, vistas: 'screenPageViews de todas las rutas' })),
+    mtd: { desde: mDesde, hasta, vistas: mDesde >= VISIBLES_DESDE ? 'anuncio_visible (item_id = marca)' : 'screenPageViews: sumar los tramos, cada uno con sus fechas y su regexRutas', tramos: tramos(mDesde, hasta) },
+    semanas: semanasHasta(anunciante.inicio, hasta).map((w) => ({ ...w, vistas: 'screenPageViews: sumar los tramos, cada uno con sus fechas y su regexRutas', tramos: tramos(w.desde, w.hasta) })),
     filtroSoloPersonas: SOLO_PERSONAS,
   };
 }

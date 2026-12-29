@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ANUNCIANTES, anunciantePorId } from './anunciantes';
 import {
-  mtdDesde, renderOnePager, semanasHasta,
+  mtdDesde, renderOnePager, semanasHasta, tramosDeRutas,
   armarAnalisis, asuntoReporte, completarDias, ctr, diasEntre, periodoPorDefecto, renderHtml, rutasARegex, totales, type DatosReporte,
 } from './reporteAnunciante';
 
@@ -47,6 +47,25 @@ describe('cálculos del reporte de anunciantes', () => {
     expect(re.test('/juegos/desafio')).toBe(true);
     expect(re.test('/juegosx')).toBe(false);
     expect(re.test('/agenda')).toBe(false);
+  });
+});
+
+describe('una ubicación nueva cuenta desde que tiene la tarjeta (29/12/2026)', () => {
+  const a = { rutas: ['/juegos', '/agenda/este-finde'], ubicaciones: [{ id: 'j', nombre: 'J', rutas: ['/juegos'] }, { id: 'f', nombre: 'F', rutas: ['/agenda/este-finde'], desde: '2026-12-30' }] };
+  it('parte la semana en dos y no suma las visitas de antes', () => {
+    expect(tramosDeRutas(a, '2026-12-28', '2027-01-03')).toEqual([
+      { desde: '2026-12-28', hasta: '2026-12-29', rutas: ['/juegos'] },
+      { desde: '2026-12-30', hasta: '2027-01-03', rutas: ['/juegos', '/agenda/este-finde'] },
+    ]);
+  });
+  it('antes, no está; después, un solo tramo con todo', () => {
+    expect(tramosDeRutas(a, '2026-12-21', '2026-12-27')).toEqual([{ desde: '2026-12-21', hasta: '2026-12-27', rutas: ['/juegos'] }]);
+    expect(tramosDeRutas(a, '2027-01-04', '2027-01-10')).toEqual([{ desde: '2027-01-04', hasta: '2027-01-10', rutas: a.rutas }]);
+  });
+  it('Boardbuster: Este finde está, con su fecha, y no se cuela en las semanas anteriores', () => {
+    const finde = bb.ubicaciones!.find((u) => u.id === 'este_finde')!;
+    expect(finde.desde).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(tramosDeRutas(bb, '2026-12-21', '2026-12-27').flatMap((t) => t.rutas)).not.toContain('/agenda/este-finde');
   });
 });
 

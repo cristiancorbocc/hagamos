@@ -16,6 +16,10 @@ import { HoyPorHora } from './HoyPorHora';
 import { PlanesPorHora } from './PlanesPorHora';
 import { ACCESOS_DEL_DIA, preguntasDelDia, queAbre } from '../events/queAbre31';
 import { mensajeFecha, mensajeFinde } from '../events/mensajeFinde';
+import { PatrocinioJuegosCard } from '../monetizacion/Afiliado';
+import { anuncioPara } from '../monetizacion/anuncios';
+import { PATROCINIO_JUEGOS } from '../monetizacion/config';
+import '../monetizacion/Patrocinio.css';
 
 /** Las preguntas de esa noche llevan ancla: ahí caen los accesos de arriba. */
 const ancla = (landing: Landing | undefined, q: string) => {
@@ -84,10 +88,13 @@ function AccesoFecha({ today }: { today: string }) {
  * 150 kB de la primera visita); el pre-render la registra en `ssrComponents` y `preloadRoute` la trae antes de montar,
  * así el primer render ya la tiene.
  */
-export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'accesos' | 'corto' | 'resumen' | 'preguntas' | 'compartir' | 'por-hora' | 'hoy' | 'elegidos' | 'lista' | 'calendario'; /** Con `parte="hoy"` y `parte="lista"`: lo que se muestra, ya filtrado. */ hoy?: readonly AgendaEvent[]; /** Con `parte="lista"`: primer día que se mira. */ desde?: string }) {
+export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'accesos' | 'corto' | 'resumen' | 'preguntas' | 'compartir' | 'por-hora' | 'hoy' | 'elegidos' | 'lista' | 'calendario' | 'patrocinio'; /** Con `parte="hoy"` y `parte="lista"`: lo que se muestra, ya filtrado. */ hoy?: readonly AgendaEvent[]; /** Con `parte="lista"`: primer día que se mira. */ desde?: string }) {
   // /agenda/categoria/<slug>: la categoría sale de la dirección (así AgendaPage, que va en el JS de entrada, no la pasa).
   const slug = /^\/agenda\/categoria\/([a-z-]+)$/.exec(useRouter().path)?.[1];
   const categoria = slug ? categoryFromSlug(slug) : null;
+  // Patrocinio de rubro en Este finde (29/12/2026): va después del primer grupo de planes, lejos de "Nuestros elegidos".
+  // Si ese lugar se vende (`listado-tarjeta`), la tarjeta se corre sola: nunca hay más de 3 anuncios en la página.
+  if (parte === 'patrocinio') return anuncioPara('listado-tarjeta', 'agenda') ? null : <PatrocinioJuegosCard p={PATROCINIO_JUEGOS} ubicacion="este_finde" />;
   if (parte === 'hoy')
     return (
       <>
