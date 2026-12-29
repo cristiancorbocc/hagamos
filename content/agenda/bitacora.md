@@ -67,6 +67,7 @@ Desde el 29/12/2026:
 - Año Nuevo en La Biblioteca Café: se ve `cur-ano-nuevo-biblioteca-cafe-2026` (hasta el 31/12/2026); queda oculta `teatrina-17foky6` (hasta el 31/12/2026).
 - Especial Año Nuevo en Michelangelo: se ve `cur-ano-nuevo-michelangelo-2026` (hasta el 31/12/2026); queda oculta `teatrina-m3el7l` (hasta el 31/12/2026).
 - Polenta: se ve `cur-ano-nuevo-polenta-deseo-2026` (hasta el 31/12/2026); queda oculta `teatrina-fhpzlf` (hasta el 31/12/2026).
+- Vestir mundos: se ve `cur-vestir-mundos-moderno` (hasta el 31/03/2027); queda oculta `linda-recorrido-publico-por-la-exposicion-vestir-mundos-1rgiw54` (hasta el 07/01/2027).
 - Bosques Umbral: se ve `cur-bosques-umbral-moderno` (hasta el 30/04/2027); queda oculta `tba-exposicion-bosques-umbral-nkl4vy` (hasta el 03/01/2027).
 - Karol G: Viajando por el mundo Tropitour: se ve `cur-karol-g-river-2027` (hasta el 05/02/2027); queda oculta `teatrina-karol-g-viajando-por-el-mundo-tropitour-1uoeyuu` (hasta el 05/02/2027).
 - U2: The Greatest Show On Earth World Tour: se ve `cur-u2-river-2027` (hasta el 29/03/2027); queda oculta `allaccess-u2-the-greatest-show-on-earth-world-tour-te3eo0` (hasta el 29/03/2027).
