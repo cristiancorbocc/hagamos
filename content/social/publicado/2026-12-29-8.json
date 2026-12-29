@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-29T23:30:03.305Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1525907296162313",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-29-8",
     "texto_final": "La Casa de los Lirios (avenida Rivadavia 2031, Balvanera) tiene la fachada ondulada y cubierta de flores de lirio, como en una obra de Gaudí. La proyectó el ingeniero Eduardo Rodríguez Ortega y la Ciudad la protege de forma integral. ¿Y el 31? Más de 60 planes del 31, por hora: https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors.\n\n#buenosaires #balvanera #gaudi",
     "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
