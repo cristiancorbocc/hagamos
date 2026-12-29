@@ -258,7 +258,8 @@ function cierre(cv, desde) {
   const out = []; let marca;
   for (let i = 0; i < cv.length; i++) {
     const w = cv[i];
-    if (w.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const e = cv[i + 2]; marca = w.t + desde; out.push({ w: 'chehagamos.com', t: w.t + desde, d: e.t + e.d - w.t }); i += 2; }
+    if (w.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const juegos = limpia(cv[i + 3]?.w ?? '') === 'barra' && limpia(cv[i + 4]?.w ?? '') === 'juegos'; // «… punto com barra juegos» (Famoso por barrio, 29/12/2026)
+      const n = juegos ? 4 : 2, e = cv[i + n]; marca = w.t + desde; out.push({ w: juegos ? 'chehagamos.com/juegos' : 'chehagamos.com', t: w.t + desde, d: e.t + e.d - w.t }); i += n; }
     else out.push({ ...w, t: w.t + desde });
   }
   if (marca == null) throw new Error('el cierre tiene que decir «chehagamos punto com»');

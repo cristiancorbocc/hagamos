@@ -3,7 +3,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Opinar } from './Opinar';
-import { anotarOpinion, promedioDe, yaOpino } from './opinion';
+import { anotarOpinion, promedioDe, rutaOpinada, yaOpino } from './opinion';
 // @ts-expect-error módulo .mjs sin tipos
 import { opinionesPorFicha } from '../../scripts/lib/opiniones.mjs';
 
@@ -18,6 +18,7 @@ describe('puntaje (dueño, 27/12/2026: puntuación y comentario opcional)', () =
     expect(promedioDe('place', 'x', { '/lugares/x': [0, 0, 0, 0, 4] })).toBeNull();
     expect(promedioDe('place', 'x', { '/lugares/x': [1, 0, 0, 0, 4] })).toEqual({ promedio: '4,2', total: 5 });
     expect(promedioDe('event', 'x', { '/lugares/x': [1, 0, 0, 0, 4] })).toBeNull();
+    expect(rutaOpinada('juego', 'famoso-por-barrio')).toBe('/juegos/famoso-por-barrio');
   });
 
   it('se puntúa con un toque; el comentario es opcional y se manda aparte', async () => {

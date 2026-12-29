@@ -8,10 +8,20 @@
 - **Dónde:** una fecha en `CADENCIA` (`scripts/social/validate.mjs`); de ahí la toman el plan, la cobertura, las reservas y el parte. El reloj de
   Cloudflare y `redes.yml` no cambian: ya disparan en todos los horarios.
 - **Textos:** agentes, skills y documentos decían cuatro fechas distintas (14/12, 01/01, 29/01 y 30/01). Ahora todos dicen lo mismo.
-- **El plan del 1/1** estaba armado con 4 turnos: `plan-dia.mjs` lo rehace con 6 en la primera corrida después de publicar, mientras no haya
-  ninguna pieza de ese día escrita.
+- **El plan del 1/1** estaba armado con 4 turnos y ya tenía una pieza escrita (Famoso por barrio, 15:30), así que no se rehace solo: se le sumaron
+  las 12:30 y las 20:30 y lo demás quedó igual. Desde el 2/1 sale con 6 de entrada.
+- **Famoso por barrio** sigue siendo una por día, dentro de los turnos: en enero rota entre 12:30, 15:30, 18:30 y 20:30; desde febrero, 15:30 y 18:30.
 - **Falta:** pegar en la rutina del reel de las 12:30 y 20:30 el texto corregido de `docs/RUTINAS_NUBE.md` (hoy, si falta la pieza, se calla).
 - **Publicado** el 29/12 con el sí del dueño: «Publicalo» (PR 107).
+
+## La foto de la guía de bowling (29/12/2026)
+
+- **Qué pasó:** la guía nueva de bowling entró a main con la foto de la ficha de Jobs Núñez y sin pasar por el banco de fotos. Los tests la frenaron y, con
+  ella, toda la subida del sitio desde las 12:37.
+- **Arreglo (dueño: «Sí […] tienen que ser las mejores»):** foto propia, `BowlingAlleys.jpg` de Commons (CC BY-SA 4.0), con las pistas y los pinos a la vista. Banco
+  `blog-bowling-en-buenos-aires` en `scripts/photo-pool.json`. La nube no llega a Commons: se bajó con una corrida temporal de Actions, ya borrada.
+- **De paso:** serigrafía, serigrafista, figurines y bioparque (en inglés, como nombre del lugar) están bien escritas y van al diccionario.
+- **Para la rutina de contenido:** antes de sumar una guía, correr `npm run check`; su foto entra por `photo-pool.json`, nunca copiada de una ficha.
 
 ## Reyes: la página del 6 de enero también nombra las vísperas (29/12/2026)
 
@@ -20,6 +30,16 @@
 - **Decisión:** dos planes nuevos en la agenda, y el texto, la descripción y dos preguntas de esa página los nombran hasta el 5/1 (`src/events/reyes.ts`).
   Va por fecha: en 2028 no aparece nada hasta releer las fuentes. No se tocan los accesos de fin de año, que son de otra página.
 - **Lo que la fuente no dice, se dice:** la Ciudad no publicó hasta qué día se reciben las cartas ni si es gratis; la ficha lo aclara y no pone «gratis».
+
+## Famoso por barrio sale de Beta, pide opinión y tiene una pieza por día en redes (dueño, 29/12/2026)
+
+- **Pedido:** «Saca a "Famosos por Barrio" de Beta, y habla con el robot de contenido para que meta 1 vez por día contenido… que diga que el juego
+  es totalmente gratuito para jugar en familia y con amigos… Suma un botón de feedback… que la placa final sea chehagamos.com/juegos».
+- **Sitio:** la tarjeta dice «Gratis» en vez de «Beta». «Contanos cómo mejorarlo» está en el inicio y al terminar: nota de 1 a 5 y comentario
+  opcional, sin pedir datos. Usa el mismo camino que «¿Valió la pena?» (evento `opinion_1` a `opinion_5` y mail).
+- **Redes, desde el 01/01/2027:** una por día dentro de los 4 turnos, 15:30 y 18:30 alternando; el 30 y el 31/12 ya estaban escritos. No se
+  suma un quinto turno: la regla de 4 h entre piezas no da. La arma un comando con los datos ya verificados del juego, así no puede inventar.
+- **Sin fotos de los famosos:** se usan las tarjetas del juego, el mapa real y una captura (regla: nada con personas reconocibles).
 
 ## Páginas duplicadas en Google: las tres eran planes que pasaron o cambiaron de dirección (29/12/2026)
 
@@ -109,6 +129,9 @@
 
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
+- **Pasaporche, librito y menos vueltas** (dueño, 29/12, sobre el video): «no quiero ver más la palabra pasaporte, tiene que ser pasaporche»; los colores del sello
+  «hay que explicarlo después»; «hacés 1, 2 y 3, estás participando»; lo que no se guarda «va en términos y condiciones»; nada de pestañas («un coso de
+  Excel»): «cada hoja debería moverse como si fuera un librito». Hecho el mismo día. Reemplaza a «pasaporte porteño».
 - **Feedback del onboarding** (dueño, 29/12): «no hablemos de firma, hablemos de registro»; «pasaporte porteño»; Google solamente y después Facebook, «no vamos a
   agregar mails con contraseña»; avisos cortos; la hoja se mueve al abrir y los datos tienen «forma de hoja»; el pasaporte se puede editar; se empieza por cualquier barrio y
   se hacen varias licencias a la vez; los 10 primeros lugares, gratis y no comerciales, porque «la idea futura» es vender sellos a los comercios.
@@ -483,6 +506,13 @@ El barrio oficial de su dirección (`https://ws.usig.buenosaires.gob.ar/datos_ut
 - `scripts/busquedas.mjs` (en «Analytics diario») escribe `content/analytics/busquedas.md`. El repo es público: solo se muestran textos que buscaron 3 personas o más en 7 días. Lo leen el analista SEO y los curadores (`docs/PROTOCOLO_CURADURIA.md`, modo 2).
 - Significancia estadística (dueño, 21/12/2026: «usar eso cuando tengamos un muestreo con significancia estadística para armar guías y páginas»): ventana de 28 días; nada se usa para contenido hasta que buscaron 400 personas (margen de error ≤ ±5 puntos al 95 %); de ahí, solo las filas con señal firme: ≥10 personas y piso del intervalo de Wilson al 95 % de 2 % o más de las personas que buscan. También se mide la combinación tipo + barrio («parrillas en Palermo»), que es la forma de casi toda guía.
 - Chat con IA en el sitio: no por ahora. Se suma (Haiku 5.5 con tope de gasto) solo si el reporte muestra demanda de preguntas libres; necesita cuenta y pago del dueño.
+
+## Reporte a Boardbuster: los números tienen que cerrar (29/12/2026, dueño: «El reporte tiene que tener consistencia… que esté chequeado 1000 veces para que no se mande información falsa»)
+
+- Qué pasó: el del 28/12 decía 4 arriba y 6 en el gráfico de la misma semana. El 4 son veces que la tarjeta se vio en pantalla; el 3, el 6 y el 9 eran visitas a páginas, con casi el mismo nombre. Además el 6 contaba páginas de adentro de /juegos, que no llevan la tarjeta: a /juegos entraron 5 veces.
+- Comprobado con `content/analytics/history` y los reportes diarios: semana del 21 al 27/12, 4 vistas de la tarjeta y 0 clics. Del 16 al 20/12 hubo 3 visitas a /juegos; las vistas de la tarjeta de esos días no se midieron y no se pueden recuperar.
+- Regla: *vistas* es solo la tarjeta en pantalla, en todo el reporte y todas las semanas, desde el 21/12. Todos los números salen de las mismas filas y un control frena el envío si algo no cierra (`docs/PUBLICIDAD_REPORTES.md`, «Números que cierran»).
+- Medición: la vista de un anuncio esperaba a Analytics 4 s, y a quien lee sin tocar nada se le carga a los 8: esa vista se perdía y no se recupera. Ahora espera 10 s (`medir`, `Anuncio.tsx`). Desde que sale, el número puede subir un poco sin que haya más gente.
 
 ## Boardbuster: mail correcto del reporte semanal (21/12/2026, dueño: «Cambiá el mail del reporte semanal de Boardbuster a boardbuster.ar@gmail.com… No reenvíes el reporte de hoy»)
 

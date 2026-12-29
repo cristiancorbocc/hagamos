@@ -48,7 +48,16 @@ describe('reporte diario', () => {
     });
     expect(md).toContain('## Patrocinio en /juegos (Boardbuster)');
     expect(md).toContain('| Clicks en la tarjeta | nuevo (3 vs 0) |');
-    expect(md).toContain('| Clicks cada 100 vistas | 7,5 % | 6,7 % |');
+    expect(md).toContain('| Clicks cada 100 visitas | 7,5 % | 6,7 % |');
+  });
+
+  it('avisa si el reporte del anunciante está frenado; los lunes también dice que cerró (29/12/2026)', () => {
+    const x = { actual: 1, previo: 0 };
+    const p = { marca: 'Boardbuster', dia: { clicks: x, personas: x, vistas: x }, semana: { clicks: x, personas: x, vistas: x } };
+    const con = (controlAnunciante: object) => armarReporte({ ...base, patrocinio: p, controlAnunciante });
+    expect(con({ lunes: false, semana: 's', problemas: ['las filas suman 3'] })).toMatch(/frenado[^]*- las filas suman 3/);
+    expect(con({ lunes: true, semana: 'del 28/12 al 03/01', problemas: [] })).toContain('Reporte de Boardbuster (del 28/12 al 03/01):** los números cierran');
+    expect(con({ lunes: false, semana: 's', problemas: [] })).not.toContain('Reporte de Boardbuster (');
   });
 
   it('muestra los clics por partner y dónde tocaron, también en cero (28/12/2026)', () => {

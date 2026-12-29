@@ -1,5 +1,5 @@
 // "¿Fuiste? ¿Valió la pena?" (27/12/2026): personas por nota y por ficha, para content/producto/opiniones.json.
-const FICHA = /^\/(agenda|lugares)\/[a-z0-9-]+$/;
+const FICHA = /^\/(agenda|lugares|juegos)\/[a-z0-9-]+$/;
 
 /** Filas de GA4 (página, evento opinion_N, personas) → { "/lugares/x": [n1, n2, n3, n4, n5] }, en orden estable. */
 export function opinionesPorFicha(filas) {

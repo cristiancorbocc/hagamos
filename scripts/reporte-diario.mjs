@@ -3,7 +3,7 @@
 // Solo cuenta personas en www.chehagamos.com: sin pruebas, robots ni lectores de links (scripts/lib/ga-limpio.mjs).
 // Uso: GA_PROPERTY_ID=… GA_SA_KEY='{…}' node scripts/reporte-diario.mjs [salida.md]
 // Sin secretos no hace nada. La clave nunca se imprime.
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { accessToken, gaReport, gscQuery } from './lib/ga.mjs';
 import { SOLO_PERSONAS } from './lib/ga-limpio.mjs';
 import { finDeMes, metaConGa, metaDelMes } from './lib/goal.mjs';
@@ -11,6 +11,9 @@ import { armarReporte } from './lib/reporte-formato.mjs';
 import { planesNuevosDelDia } from './lib/planes-nuevos.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 import { PATROCINIO_JUEGOS } from '../src/monetizacion/config.ts';
+import { ANUNCIANTES } from '../src/monetizacion/anunciantes.ts';
+import { inicioMedicion, problemasDeMedicion } from '../src/monetizacion/controlReporte.ts';
+import { sumarDias } from '../src/monetizacion/reporteAnunciante.ts';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
 const KEY_JSON = process.env.GA_SA_KEY?.trim();
@@ -167,6 +170,21 @@ const partners = Object.entries({ civitatis: 'Civitatis', getyourguide: 'GetYour
   return { nombre, dia: par(m, 'ayer', 'anteayer'), semana: par(m, 'semana', 'semanaPrevia'), donde };
 });
 
+// Control del reporte semanal al anunciante (dueño, 29/12/2026): a las 8, una hora antes de que salga, con la medición que
+// dejó «Analytics diario». Si algo no cierra, el aviso de este reporte (que llega por mail) lo dice en «Patrocinio».
+const controlAnunciante = (() => {
+  const a = ANUNCIANTES.find((x) => x.marca === PATROCINIO_JUEGOS?.marca);
+  if (!a) return null;
+  const lunes = new Date(`${ayer}T12:00:00Z`).getUTCDay() === 0;
+  const desde = [sumarDias(ayer, -6), inicioMedicion(a)].sort()[1];
+  const semana = `del ${desde.slice(8)}/${desde.slice(5, 7)} al ${ayer.slice(8)}/${ayer.slice(5, 7)}`;
+  try {
+    return { lunes, semana, problemas: problemasDeMedicion(JSON.parse(readFileSync(`content/analytics/anunciantes/${a.id}.json`, 'utf8')), a, desde, ayer) };
+  } catch {
+    return { lunes, semana, problemas: lunes ? ['no está la medición de Analytics de esta mañana'] : [] };
+  }
+})();
+
 const md = armarReporte({
   fecha: ayer,
   dia: bloque('ayer', 'anteayer'),
@@ -178,6 +196,7 @@ const md = armarReporte({
   meta,
   planesNuevos: planesNuevosDelDia(ayer),
   patrocinio,
+  controlAnunciante,
   partners,
 });
 writeFileSync(OUT, md);

@@ -114,21 +114,21 @@ const POS_1 = [[112, 178, -9], [300, 190, 5], [488, 176, -4], [198, 350, 7], [40
 const POS_2 = [[112, 182, -6], [300, 192, 5], [488, 180, -4], [206, 356, 6], [396, 360, -5]] as const;
 
 /** Página de un barrio. La segunda aparece con la licencia A: tapada hasta el día 91 y con nombres desde ese día. */
-export function Pagina({ barrio, sellos, tanda, vista, alTocar }: { barrio: BarrioId; sellos: Record<string, Sello>; tanda: 1 | 2; vista: Vista; /** Sin esto, la página se mira y no se toca (en el librito). */ alTocar?: (id: string) => void }) {
+export function Pagina({ barrio, sellos, tanda, vista, alTocar, cosida }: { barrio: BarrioId; sellos: Record<string, Sello>; tanda: 1 | 2; vista: Vista; /** Una hoja del librito: recta del lado de la costura. */ cosida?: boolean; /** Sin esto, la página se mira y no se toca. */ alTocar?: (id: string) => void }) {
   const lista = lugaresDe(barrio).filter((l) => l.tanda === tanda);
   const nombre = nombreDe(barrio);
   const pos = tanda === 1 ? POS_1 : POS_2;
   const alto = tanda === 1 ? 820 : 480;
   const tapado = tanda === 2 && vista.segunda !== 'abierta';
   const n = lista.filter((l) => sellos[l.id]).length;
-  const marco = `M22 0H578Q600 0 600 22V${alto - 22}Q600 ${alto} 578 ${alto}H22Q0 ${alto} 0 ${alto - 22}V22Q0 0 22 0Z`;
+  const marco = cosida ? MARCO_DATOS : `M22 0H578Q600 0 600 22V${alto - 22}Q600 ${alto} 578 ${alto}H22Q0 ${alto} 0 ${alto - 22}V22Q0 0 22 0Z`;
   const derecha = tapado && vista.abre ? `Se abre el ${fechaCorta(vista.abre)}` : `${n} de ${lista.length}`;
   return (
     <svg className={`pas-pagina${tanda === 2 && !tapado ? ' pas-pagina--nueva' : ''}`} viewBox={`-4 -4 608 ${alto + 8}`} role={tapado || !alTocar ? 'img' : 'group'} aria-label={`Sellos de ${nombre}${tanda === 2 ? ', página 2' : ''}: ${derecha}`}>
-      <clipPath id={`pas-hoja-${tanda}`}>
+      <clipPath id={`pas-hoja-${tanda}${cosida ? `-${barrio}` : ''}`}>
         <path d={marco} />
       </clipPath>
-      <g clipPath={`url(#pas-hoja-${tanda})`}>
+      <g clipPath={`url(#pas-hoja-${tanda}${cosida ? `-${barrio}` : ''})`}>
         <path d={marco} fill="#f3f6ee" />
         <path d={ONDAS} fill="none" stroke="#a9cfe0" strokeWidth="1.1" opacity=".75" />
         <path d={ROSETA} fill="none" stroke="#f0b9a4" strokeWidth="1" opacity=".6" transform={tanda === 2 ? 'translate(60 -90) scale(.8)' : undefined} />
@@ -192,7 +192,7 @@ const paraMrz = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '<');
 export function LicenciaBarrio({ barrio, licencia: l, titular, hechos, total }: { /** Su nombre: «Palermo» */ barrio: string; licencia: Licencia | null; titular: Titular; hechos: number; total: number }) {
   const [c0, c1, papel, trama] = l?.dorada ? ['#fff0b8', '#e3a92e', '#fbe6ab', '#c98f1f'] : l ? ['#f7f9fb', '#a9b4c0', '#e6ebf0', '#8b97a5'] : ['#dcebd2', '#bcd9ad', '#f3f6ee', '#a9cfe0'];
   const metal = !l ? '' : l.dorada ? 'Dorada' : 'Plateada';
-  // Pueden verse varias a la vez en el pasaporte: cada metal, su degradé.
+  // Pueden verse varias a la vez en el Pasaporche: cada metal, su degradé.
   const id = `pas-metal-${l ? metal.toLowerCase() : '0'}`;
   const cinta = !l ? 'En trámite' : l.vigente ? null : 'Renovala';
   const tono = l ? '#a31d05' : '#16336b';
@@ -248,12 +248,12 @@ export function LicenciaBarrio({ barrio, licencia: l, titular, hechos, total }: 
   );
 }
 
-/** La hoja de datos: es «el pasaporte» que se comparte. Tiene el formato de una hoja, igual que las de los barrios, para que no se
+/** La hoja de datos: es «el Pasaporche» que se comparte. Tiene el formato de una hoja, igual que las de los barrios, para que no se
  *  confunda con una licencia (dueño, 29/12/2026). Se va llenando mientras la persona lo crea. */
 export function HojaDatos({ titular, sellos, licencias, emitido = true }: { titular: Titular; sellos: number; licencias: number; /** Falta emitirlo: todavía sin fecha. */ emitido?: boolean }) {
   const quien = titular.usuario || '¿Quién sos?';
   return (
-    <svg className="pas-datos" viewBox="-4 -4 608 828" role="img" aria-label={`Pasaporte porteño de ${titular.usuario || 'alguien sin usuario todavía'}${emitido ? `, nivel ${nivel(sellos).nombre}, ${sellos} ${sellos === 1 ? 'sello' : 'sellos'}` : ''}`}>
+    <svg className="pas-datos" viewBox="-4 -4 608 828" role="img" aria-label={`Pasaporche de ${titular.usuario || 'alguien sin usuario todavía'}${emitido ? `, nivel ${nivel(sellos).nombre}, ${sellos} ${sellos === 1 ? 'sello' : 'sellos'}` : ''}`}>
       <clipPath id="pas-hd"><path d={MARCO_DATOS} /></clipPath>
       <clipPath id="pas-hd-foto"><rect x="56" y="112" width="250" height="300" rx="10" /></clipPath>
       <g clipPath="url(#pas-hd)" fill={TINTA}>
@@ -262,7 +262,7 @@ export function HojaDatos({ titular, sellos, licencias, emitido = true }: { titu
         <path d={ROSETA} fill="none" stroke="#f0b9a4" strokeWidth="1" opacity=".6" />
         <rect width="26" height="820" fill="#dbe4d6" />
         <path d="M13 24V800" stroke="#16336b" strokeWidth="4" strokeDasharray="20 14" />
-        <text x="56" y="76" fontSize="46" fontWeight="900" fill="#16336b">Pasaporte porteño</text>
+        <text x="56" y="76" fontSize="46" fontWeight="900" fill="#16336b">Pasaporche</text>
         <g clipPath="url(#pas-hd-foto)">
           <g transform="translate(29 112) scale(.76)"><Animal id={titular.animal} /></g>
         </g>
@@ -287,7 +287,7 @@ export function HojaDatos({ titular, sellos, licencias, emitido = true }: { titu
   );
 }
 
-/** El pasaporte recién entregado: se levanta la tapa, pasa una hoja y queda la de los datos (dueño, 29/12/2026). */
+/** El Pasaporche recién entregado: se levanta la tapa, pasa una hoja y queda la de los datos (dueño, 29/12/2026). */
 export function Apertura({ children }: { children: ReactNode }) {
   return (
     <div className="pas-libro">
@@ -300,7 +300,7 @@ export function Apertura({ children }: { children: ReactNode }) {
   );
 }
 
-/** Tapa del pasaporte cerrado. Inspirada en uno de verdad, sin escudos ni símbolos oficiales (dueño): el emblema es propio. */
+/** Tapa del Pasaporche cerrado. Inspirada en uno de verdad, sin escudos ni símbolos oficiales (dueño): el emblema es propio. */
 export function Tapa() {
   return (
     <svg className="pas-tapa" viewBox="0 0 340 470" role="img" aria-label="Tapa del Pasaporche, azul con letras doradas">
@@ -308,7 +308,7 @@ export function Tapa() {
       <path d="M6 4H308Q330 4 330 26V440Q330 462 308 462H6Z" fill="#1c3f82" stroke={TINTA} strokeWidth="5" strokeLinejoin="round" />
       <path d="M26 6V460" stroke="#122c5f" strokeWidth="6" />
       <g fill="#f2c65a" textAnchor="middle">
-        <text x="178" y="76" fontSize="29" fontWeight="700">Pasaporte porteño</text>
+        <text x="178" y="76" fontSize="29" fontWeight="700">Buenos Aires</text>
         <text x="178" y="406" fontSize="42" fontWeight="900">Pasaporche</text>
       </g>
       <g fill="none" stroke="#f2c65a" strokeLinejoin="round" strokeLinecap="round">

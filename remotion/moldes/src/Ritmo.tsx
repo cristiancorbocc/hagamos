@@ -301,7 +301,8 @@ export const Web: React.FC<{ c: CorteG; dur: number }> = ({ c, dur }) => {
   const f = useCurrentFrame();
   const m = fr(c.web.marca - c.web.desde + 0.1);
   const barra = interpolate(f, [m, m + 10], [0, 1], { ...clamp, easing: EXPO });
-  const letras = 'chehagamos.com'.split('');
+  const url = (c.web as { url?: string }).url ?? 'chehagamos.com'; // Famoso por barrio cierra en chehagamos.com/juegos (dueño, 29/12/2026)
+  const letras = url.split('');
   return (
     <AbsoluteFill style={{ background: TIN }}>
       <div style={{ position: 'absolute', top: 640, left: M, right: M }}>
@@ -311,7 +312,7 @@ export const Web: React.FC<{ c: CorteG; dur: number }> = ({ c, dur }) => {
         <div style={{ height: 4, background: NAR, width: `${barra * 100}%`, margin: '34px 0 26px' }} />
         <div style={{ display: 'flex' }}>
           {letras.map((l, i) => (
-            <Linea key={i} desde={m + i} dur={10}><span style={{ fontFamily: F, fontWeight: 900, fontSize: 98, letterSpacing: -4, color: i >= 10 ? NAR : '#fff', whiteSpace: 'pre' }}>{l}</span></Linea>
+            <Linea key={i} desde={m + i} dur={10}><span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(98, Math.round(1540 / url.length)), letterSpacing: url.length > 14 ? -2 : -4, color: i >= 10 ? NAR : '#fff', whiteSpace: 'pre' }}>{l}</span></Linea>
           ))}
         </div>
       </div>

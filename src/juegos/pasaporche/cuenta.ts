@@ -8,8 +8,8 @@ import { esAnimal, type AnimalId, FOTOS_POR_LUGAR, TERMINOS } from './reglasCuen
 const API = '/api/pasaporche/';
 export const ENTRAR = `${API}entrar`;
 
-export type Cuenta = { usuario: string; animal: AnimalId; /** Día en que se emitió el pasaporte. */ desde: string; sellos: Record<string, Sello> };
-/** «caida»: este celular ya tenía cuenta y el servidor no contesta. No se muestra un pasaporte vacío ni se sella por afuera. */
+export type Cuenta = { usuario: string; animal: AnimalId; /** Día en que se emitió el Pasaporche. */ desde: string; sellos: Record<string, Sello> };
+/** «caida»: este celular ya tenía cuenta y el servidor no contesta. No se muestra un Pasaporche vacío ni se sella por afuera. */
 export type Sesion = { tipo: 'apagada' } | { tipo: 'cargando' } | { tipo: 'caida' } | { tipo: 'afuera' } | { tipo: 'alta' } | { tipo: 'adentro'; cuenta: Cuenta };
 export const APAGADA: Sesion = { tipo: 'apagada' };
 

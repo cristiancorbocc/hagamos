@@ -10,6 +10,7 @@ const base = { ruta: '/lugares/caminito', nota: '4', comentario: 'Muy lindo', we
 describe('Worker /api/opinion', () => {
   it('acepta nota sola o con comentario', () => {
     expect(worker.validarOpinion(base).opinion).toEqual({ ruta: '/lugares/caminito', nota: 4, comentario: 'Muy lindo' });
+    expect(worker.validarOpinion({ ...base, ruta: '/juegos/famoso-por-barrio' }).opinion?.ruta).toBe('/juegos/famoso-por-barrio');
     expect(worker.validarOpinion({ ...base, comentario: undefined }).opinion.comentario).toBe('');
   });
 

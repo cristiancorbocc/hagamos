@@ -15,11 +15,11 @@ export const CLASES = [
 
 export type Sello = { fecha: string; fotos: number };
 export type Intento = { lugar: string; metros: number; precision: number; hora: string; valio: boolean };
-/** A nombre de quién está el pasaporte: lo que la persona elige al crearlo. */
+/** A nombre de quién está el Pasaporche: lo que la persona elige al crearlo. */
 export type Titular = { usuario: string; animal: AnimalId; desde: string };
 export type Estado = {
   v: 1;
-  /** Sin titular todavía no hay pasaporte. Con cuenta, el titular es el de la cuenta. */
+  /** Sin titular todavía no hay Pasaporche. Con cuenta, el titular es el de la cuenta. */
   titular?: Titular;
   sellos: Record<string, Sello>;
   /** Mediciones de la prueba en la calle: lugar más cercano, distancia y precisión. Nunca el punto exacto. */

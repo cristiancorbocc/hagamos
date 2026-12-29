@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T07:46:59.987Z",
+ "generado": "2026-12-29T15:58:58.533Z",
  "hasta": "2026-12-27",
  "paginas": [
   {
@@ -39,7 +39,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-27T12:51:48Z",
+    "ultimoRastreo": "2026-12-29T10:20:00Z",
     "canonica": "https://www.chehagamos.com/"
    }
   },
@@ -80,7 +80,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-25T02:46:06Z",
+    "ultimoRastreo": "2026-12-29T10:23:09Z",
     "canonica": "https://www.chehagamos.com/agenda"
    }
   },
@@ -162,7 +162,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-29T06:11:56Z",
+    "ultimoRastreo": "2026-12-29T15:23:09Z",
     "canonica": "https://www.chehagamos.com/agenda/este-finde"
    }
   },
@@ -203,7 +203,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-27T22:00:08Z",
+    "ultimoRastreo": "2026-12-29T10:20:53Z",
     "canonica": "https://www.chehagamos.com/agenda/gratis"
    }
   },
@@ -244,7 +244,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-28T06:53:47Z",
+    "ultimoRastreo": "2026-12-29T10:49:47Z",
     "canonica": "https://www.chehagamos.com/agenda/diciembre-2026"
    }
   },
@@ -695,7 +695,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-28T05:18:42Z",
+    "ultimoRastreo": "2026-12-29T08:13:00Z",
     "canonica": "https://www.chehagamos.com/agenda/carnaval"
    }
   },
@@ -736,7 +736,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-28T08:45:38Z",
+    "ultimoRastreo": "2026-12-29T14:46:02Z",
     "canonica": "https://www.chehagamos.com/agenda/feriado-8-de-diciembre"
    }
   },
@@ -859,7 +859,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-23T02:24:28Z",
+    "ultimoRastreo": "2026-12-29T10:50:50Z",
     "canonica": "https://www.chehagamos.com/agenda/nochebuena"
    }
   },
@@ -1105,7 +1105,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-27T06:43:28Z",
+    "ultimoRastreo": "2026-12-29T10:45:19Z",
     "canonica": "https://www.chehagamos.com/agenda/cur-paseo-de-navidad-plaza-sicilia-2026"
    }
   },

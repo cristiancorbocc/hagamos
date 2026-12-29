@@ -2,7 +2,7 @@
 
 > Lo escribe `scripts/social/plan-dia.mjs`. La rutina escribe exactamente esto. Si un turno no se puede cumplir, va otro molde que no esté ese día, con el porqué en `"cambioDePlan"`: ningún turno queda vacío por el plan.
 
-Turnos escritos que siguieron el plan: **41 de 42**.
+Turnos escritos que siguieron el plan: **42 de 43**.
 
 ## 2026-12-31
 
@@ -19,9 +19,11 @@ Turnos escritos que siguieron el plan: **41 de 42**.
 
 | Turno | Archivo | Molde | Mundo | Para qué | Por qué |
 |---|---|---|---|---|---|
-| 08:00 | 2027-01-01-3 | sin-sufrir | **comer** `"mundo": "comer"` | rinde | rinde 1.36 (1 = promedio; 15 piezas) |
-| 15:30 | 2027-01-01-6 | ciudad-numeros | **adrenalina** `"mundo": "adrenalina"` | rinde | rinde 1.34 (1 = promedio; 16 piezas) |
-| 18:30 | 2027-01-01-7 | barrio-que-no | libre | rinde | rinde 1.49 (1 = promedio; 6 piezas) |
+| 08:00 | 2027-01-01-3 | ciudad-numeros | **adrenalina** `"mundo": "adrenalina"` | rinde | entra por la mitad de entretenimiento (rinde 1.34; 16 piezas) |
+| 12:30 | 2027-01-01 | a-o-b | **comer** `"mundo": "comer"` | rinde | entra por la mitad de entretenimiento (rinde 1.32; 11 piezas) |
+| 15:30 | 2027-01-01-6 | famoso-por-barrio | libre | fijo | una por día (dueño, 29/12/2026): la arma `famoso-del-dia.mjs` |
+| 18:30 | 2027-01-01-7 | sin-sufrir | **noche** `"mundo": "noche"` | rinde | rinde 1.36 (1 = promedio; 15 piezas) |
+| 20:30 | 2027-01-01-8 | se-termina | libre | prueba `"prueba": "se-termina-fecha"` | El gancho de «se termina» dice el día («Hasta el domingo: 3 planes gratis»). Todo lo demás igual. |
 | 22:00 | 2027-01-01-4 | gratis-y-bueno | libre | prueba `"prueba": "gratis-finde-con-eventos"` | «Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día ("evento": "<id>"). |
 
 ## Mundos (la mitad de cada día es entretenimiento, aunque se pague)

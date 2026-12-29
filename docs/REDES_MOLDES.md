@@ -142,8 +142,16 @@ Mientras los moldes se arman afuera del robot, sale un solo corte para todas las
 | 10 | Cómo hacer X sin sufrir (`sin-sufrir`) | Una guía de 3 pasos + yapa para ir a un lugar o evento sin errores | Gancho literal con dato que sorprende desde el cuadro 0 («UNA FERIA QUE ABRE» → sello «1 DÍA POR SEMANA») → paso 1, 2 y 3 con número gigante, título y chips con datos de la fuente oficial, barra de progreso → «DE YAPA» → lista que se tilda al compás → cierre «MANDÁSELO A TU AMIGO QUE HACE TODO AL REVÉS» | despertador (lo apaga de un manotazo) | reggaetón de Pixabay 97 (sin Content ID), también en TikTok |
 | 11 | La ciudad en números (`ciudad-numeros`) | Un número con fuente hecho imagen | Gancho desde el cuadro 0: número gigante que cuenta hasta el dato con la voz («BUENOS AIRES 58 RESTAURANTES EN LA GUÍA MICHELIN») → grilla de puntos (uno por unidad) pintada por grupo cuando la voz nombra cada parte → el dato que sorprende con sello (★★ ARAMBURU) → lista de nombres con su estrella → cierre «¿Y VOS, CUÁNTOS PROBASTE?»; fuente en pantalla | atrapa estrellas que caen | clásica de Pixabay 113 («Elegant Music», sin Content ID) para temas de alto estándar, también en TikTok |
 | 12 | Escapada sin auto alquilado (`escapada-sin-auto`) | Un pueblo a ≤4 h que se alcanza en tren o micro (dato del transporte verificado en la fuente oficial) | Gancho desde el cuadro 0: «DESDE RETIRO / SALE UN TREN» y un boleto que se sella con el dato del pueblo («PUEBLO DE 1615») → reveal con el recorrido Retiro → destino (trencito que avanza) y los km → tres paradas con el recorrido arriba que se enciende parada por parada, foto real de cada una y datos que entran con la voz → consejo «MIRÁ EL HORARIO DE LA VUELTA» con boleto de vuelta (nunca horarios) → cierre «GUARDALO PARA EL PRÓXIMO FINDE» con la lista; fuente en pantalla | viaja en la ventanilla de un vagón y saluda | acústica de viaje de Pixabay 120 («Acoustic Road Adventure», sin Content ID), también en TikTok |
+| — | Famoso por barrio (`famoso-por-barrio`) | El juego del sitio, una pieza **por día** desde el 01/01/2027 (dueño, 29/12/2026) | Una ronda real: rota «¿En qué barrio nació?» (mapa real), «¿Quién nació primero?» (duelos) y «¿Quién soy?» (cuatro pistas) → captura del juego con ¡GRATIS!, EN FAMILIA y CON AMIGOS → placa final `chehagamos.com/juegos` | gana | Incompetech, la que hace más que no suena |
 
 ### Detalles de cada molde
+
+**Famoso por barrio, una por día (dueño, 29/12/2026: «que meta 1 vez por día contenido… que diga que el juego es totalmente
+gratuito para jugar en familia y con amigos… que la placa final sea chehagamos.com/juegos»).** Va dentro de los turnos del día,
+no suma uno: en enero rota entre 12:30, 15:30, 18:30 y 20:30; desde el 01/02/2027, 15:30 y 18:30. La arma `scripts/social/famoso-del-dia.mjs <fecha>` con los datos verificados del juego
+(`src/juegos/famosos.ts`, `hitos.ts`): el robot no inventa ni busca datos. Sin fotos de los famosos: tarjetas, mapa y captura
+del juego (`remotion/moldes/base/famoso-juego.png`; si cambia la pantalla del juego, sacarla de nuevo). Nadie vuelve antes de 25
+días (`src/social/famoso-del-dia.test.ts`). Molde: `remotion/moldes/src/Famoso.tsx`.
 
 **1. Se termina:** solo planes con fecha de fin verificada.
 
