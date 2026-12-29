@@ -44,10 +44,11 @@ export const ANUNCIANTES: Anunciante[] = [
     id: 'boardbuster',
     marca: 'Boardbuster',
     rubro: 'Alquiler y venta de juegos de mesa',
-    rutas: ['/juegos', '/juegos/*', '/ideas/en-casa', '/ideas/en-casa/*', '/blog/alquiler-de-juegos-de-mesa-en-buenos-aires'],
+    rutas: ['/juegos', '/ideas/en-casa', '/ideas/en-casa/*', '/blog/alquiler-de-juegos-de-mesa-en-buenos-aires'],
+    // /juegos exacta (29/12/2026): los juegos de adentro (/juegos/…) no llevan la tarjeta y sus visitas se contaban igual.
     // Dueño 20/12/2026: además de Juegos, en Planes caseros y en la guía de alquiler de juegos (SEO/GEO).
     ubicaciones: [
-      { id: 'juegos', nombre: 'Juegos', rutas: ['/juegos', '/juegos/*'] },
+      { id: 'juegos', nombre: 'Juegos', rutas: ['/juegos'] },
       { id: 'en_casa', nombre: 'Planes caseros', rutas: ['/ideas/en-casa', '/ideas/en-casa/*'], desde: '2026-12-20' },
       { id: 'guia_alquiler', nombre: 'Guía de alquiler de juegos', rutas: ['/blog/alquiler-de-juegos-de-mesa-en-buenos-aires'], desde: '2026-12-20' },
     ],

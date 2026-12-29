@@ -59,9 +59,25 @@ script con reglas simples (`armarAnalisis`): es un borrador, editalo en el `-cor
 
 `node scripts/anunciantes/reporte.mjs <id> --onepager` (o `"formato": "onepager"` en el `anunciantes.json` privado): una
 página con los espacios que ocupa (vistas, clics y CTR de cada uno, y "Nuevo: desde…" si se sumó en la semana), los tres
-números de la semana, el acumulado del mes (desde el 1 o el inicio de la campaña) y un gráfico de visitas semanales
-(hasta 8 semanas). Sin análisis, sin estrategia y **sin SEO/GEO** (con Boardbuster compite con la suya); no invita a
-pedir otros períodos. Período por defecto: los 7 días que terminan ayer (para mandarlo el lunes), nunca antes del inicio.
-"Vistas" de la tarjeta de patrocinio = `anuncio_visible` (≥50 % en pantalla 1 s, `item_id` = marca, `label` = ubicación)
-desde el 21/12/2026; antes, visitas a las páginas. Material de venta y modelos: Drive, carpeta Comercial
+números de la semana, el acumulado del mes (desde el 1 o el inicio de la medición) y un gráfico de vistas de la tarjeta
+por semana (hasta 8 semanas) con su total. Sin análisis, sin estrategia y **sin SEO/GEO** (con Boardbuster compite con la suya); no invita a
+pedir otros períodos. Período por defecto: los 7 días que terminan ayer (para mandarlo el lunes), nunca antes del 21/12/2026.
+Material de venta y modelos: Drive, carpeta Comercial
 (01 Para vender, 02 Reportes a anunciantes, 03 Anunciantes) y la "Guía comercial (INTERNA)".
+
+## Números que cierran (dueño, 29/12/2026: «El reporte tiene que tener consistencia… que esté chequeado 1000 veces»)
+
+- **Una palabra, una medida.** *Vistas* = veces que la tarjeta estuvo en pantalla (`anuncio_visible`, ≥50 % 1 s, `item_id` =
+  marca, `label` = ubicación); hay dato desde el 21/12/2026. *Visitas* = entradas a una página (`screenPageViews`): va en el
+  reporte largo y en el diario, nunca en el one-pager ni sumada con las vistas.
+- **Una sola fuente.** «Analytics diario» (04:30) corre `scripts/anunciantes/medir.mjs` y deja
+  `content/analytics/anunciantes/<id>.json`: vistas y clics por día y ubicación. Todos los números del one-pager salen de esas
+  filas (`armarOnePager`); nadie los copia a mano.
+- **Control que frena** (`src/monetizacion/controlReporte.ts`, con tests): las filas contra Analytics por día y en total; que
+  la medición sea de hoy y cubra la semana; ubicaciones sin cargar, filas repetidas o más clics que vistas; la segunda lectura
+  con el conector (`--plan` y `--datos`), si se hace; y los números escritos en el HTML terminado, recalculados aparte.
+- **Si algo no cierra**, `reporte.mjs` no deja ningún archivo para mandar (borra los de ese período), escribe
+  `<base>-FRENADO.txt` con el motivo y sale con código 3. Qué hacer: correr «Analytics diario», armar una vez más y, si se
+  frena de nuevo, avisar al dueño. Nunca armarlo a mano. El reporte diario de las 08:00 trae el resultado del control: los
+  lunes siempre, otros días solo si falla.
+- Analytics termina de contar hasta 2 días después. Si una semana ya enviada cambia, el reporte siguiente lo dice.

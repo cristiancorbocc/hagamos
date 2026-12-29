@@ -442,6 +442,13 @@ El barrio oficial de su dirección (`https://ws.usig.buenosaires.gob.ar/datos_ut
 - Significancia estadística (dueño, 21/12/2026: «usar eso cuando tengamos un muestreo con significancia estadística para armar guías y páginas»): ventana de 28 días; nada se usa para contenido hasta que buscaron 400 personas (margen de error ≤ ±5 puntos al 95 %); de ahí, solo las filas con señal firme: ≥10 personas y piso del intervalo de Wilson al 95 % de 2 % o más de las personas que buscan. También se mide la combinación tipo + barrio («parrillas en Palermo»), que es la forma de casi toda guía.
 - Chat con IA en el sitio: no por ahora. Se suma (Haiku 5.5 con tope de gasto) solo si el reporte muestra demanda de preguntas libres; necesita cuenta y pago del dueño.
 
+## Reporte a Boardbuster: los números tienen que cerrar (29/12/2026, dueño: «El reporte tiene que tener consistencia… que esté chequeado 1000 veces para que no se mande información falsa»)
+
+- Qué pasó: el del 28/12 decía 4 arriba y 6 en el gráfico de la misma semana. El 4 son veces que la tarjeta se vio en pantalla; el 3, el 6 y el 9 eran visitas a páginas, con casi el mismo nombre. Además el 6 contaba páginas de adentro de /juegos, que no llevan la tarjeta: a /juegos entraron 5 veces.
+- Comprobado con `content/analytics/history` y los reportes diarios: semana del 21 al 27/12, 4 vistas de la tarjeta y 0 clics. Del 16 al 20/12 hubo 3 visitas a /juegos; las vistas de la tarjeta de esos días no se midieron y no se pueden recuperar.
+- Regla: *vistas* es solo la tarjeta en pantalla, en todo el reporte y todas las semanas, desde el 21/12. Todos los números salen de las mismas filas y un control frena el envío si algo no cierra (`docs/PUBLICIDAD_REPORTES.md`, «Números que cierran»).
+- Medición: la vista de un anuncio esperaba a Analytics 4 s, y a quien lee sin tocar nada se le carga a los 8: esa vista se perdía y no se recupera. Ahora espera 10 s (`medir`, `Anuncio.tsx`). Desde que sale, el número puede subir un poco sin que haya más gente.
+
 ## Boardbuster: mail correcto del reporte semanal (21/12/2026, dueño: «Cambiá el mail del reporte semanal de Boardbuster a boardbuster.ar@gmail.com… No reenvíes el reporte de hoy»)
 
 - El envío del 21/12 9:07 fue a boatdbuster.ar@gmail.com (con t) y Gmail lo rebotó: esa cuenta no existe.

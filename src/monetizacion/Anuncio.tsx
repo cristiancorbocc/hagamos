@@ -40,8 +40,11 @@ export function EspacioEnLista({ espacio, seccion, lista }: { espacio: EspacioAn
 
 export const ETIQUETA_PUBLICIDAD = 'Publicidad';
 
-/** Manda el evento cuando GA ya está cargado (la barra de medición lo carga después del primer dibujo). */
-function medir(name: Parameters<typeof trackEvent>[0], params: EventParams, intentos = 8): void {
+/**
+ * Manda el evento cuando GA ya está cargado (la barra de medición lo carga después del primer dibujo). Espera 10 s: a
+ * quien lee sin tocar nada GA se le carga a los 8 (`SEGUNDOS_A_LA_VISTA`), y con 4 s su vista se perdía (29/12/2026).
+ */
+function medir(name: Parameters<typeof trackEvent>[0], params: EventParams, intentos = 20): void {
   const w = typeof window === 'undefined' ? undefined : (window as Window & { gtag?: unknown });
   if (!w) return;
   if (typeof w.gtag === 'function' || intentos <= 0) {
