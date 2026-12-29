@@ -1,0 +1,25 @@
+{
+  "guion": "bef3986d2c84bee3",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3756708,
+  "seconds": 36.2,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-29",
+    "molde": "barrio-que-no",
+    "musica": "Música: «Mighty Like Us», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-29T18:59:12.420Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "19c9a578f481cc909e3f70927a347499d38ee76e5c6b2ee522258eb9c03ced70"
+}
