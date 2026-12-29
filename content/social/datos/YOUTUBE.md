@@ -2,37 +2,37 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 14 Shorts; promedio de la cuenta **30 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 14 Shorts; promedio de la cuenta **32 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (64 vistas, n=4); menos **26 a 40 s** (18, n=8).
-- Cómo arranca el título: más **pregunta** (51 vistas, n=5); menos **otro** (23, n=6).
+- Duración: más **más de 40 s** (64 vistas, n=4); menos **26 a 40 s** (22, n=8).
+- Cómo arranca el título: más **pregunta** (57 vistas, n=5); menos **otro** (23, n=6).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 201 | 7 | placas | más de 40 s | ¿Esto es Europa? No, es Almagro: la Basílica de María Auxiliadora #Shorts |
+| 49 | 1 | placas | 26 a 40 s | ¿La Casa Viacava está en Milán? No, está en Almagro #Shorts |
 | 36 | 0 | placas | más de 40 s | Puente Transbordador de La Boca en números: 112 años #Shorts |
 | 26 | 0 | placas | sin dato | La Boca: la historia del barrio y 5 planes para hacer |
 | 26 | 0 | placas | 26 a 40 s | Parque de los Niños, Núñez: paseo, bicisendas y picnic #Shorts |
-| 21 | 0 | placas | 26 a 40 s | Monumento de los Españoles, en Palermo, en números: 24 metros #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 14 | 30 | 0.6 |
+| placas | 14 | 32 | 0.7 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | más de 40 s | 4 | 64 | 2 |
-| 26 a 40 s | 8 | 18 | 0.1 |
+| 26 a 40 s | 8 | 22 | 0.3 |
 | sin dato | 2 (poco) | 13 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| pregunta | 5 | 51 | 1.6 |
+| pregunta | 5 | 57 | 1.8 |
 | otro | 6 | 23 | 0.2 |
 | número + categoría ("3 mercados…") | 2 (poco) | 10 | 0 |
 | "Qué hacer…" | 1 (poco) | 8 | 0 |
@@ -40,9 +40,9 @@
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 14 | 30 | 0.6 |
+| sin momento | 14 | 32 | 0.7 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 14 | 30 | 0.6 |
+| sin voz | 14 | 32 | 0.7 |

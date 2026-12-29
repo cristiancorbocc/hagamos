@@ -1,141 +1,151 @@
 {
-  "fetchedAt": "2026-12-29T15:30:06.154Z",
+  "fetchedAt": "2026-12-29T18:30:07.391Z",
   "account": {
-    "video_count": 165,
+    "likes_count": 594,
+    "video_count": 166,
     "follower_count": 51,
-    "following_count": 1,
-    "likes_count": 591
+    "following_count": 1
   },
   "videos": [
     {
+      "id": "7724754383069629703",
+      "like_count": 2,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724754383069629703?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Martes al mediodía y ya querés moverte? En el Parque Sarmiento, en Saavedra, tenés setenta hectáreas para correr en la pista de atletismo, salir en bici o en patines y armar tu rutina en el circuito aeróbico. Confirmá horarios y entrada antes de ir. #buenosaires #saavedra #deporte #planes",
+      "view_count": 57,
+      "comment_count": 0,
+      "create_time": 1798559552
+    },
+    {
+      "id": "7724695413021838610",
+      "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724695413021838610?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Hielo en pleno verano en Fantasy Skate (Villa Devoto) o volante de carrera en IronDriver (Palermo)? Comentá A o B y bancate los comentarios. Los dos son con entrada paga: confirmá días y turnos en la fuente. #buenosaires #planes #quehacer #palermo ",
-      "view_count": 68,
+      "view_count": 73,
       "comment_count": 0,
-      "create_time": 1798545813,
-      "id": "7724695413021838610",
-      "like_count": 0
+      "create_time": 1798545813
     },
     {
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724526208507055367?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Se te acaba diciembre y no hiciste nada? El cascanueces se despide del Teatro Colón el martes 29 a las 20 h, Bebop Club cierra su ciclo de soul el miércoles 30 a las 22.30 h y Blow Up Reloaded termina el domingo 3 de enero en La Rural. Confirmalo en la fuente antes de ir. #buenosaires #planes #agenda #teatrocolon",
+      "view_count": 11,
       "comment_count": 0,
       "create_time": 1798506452,
       "id": "7724526208507055367",
       "like_count": 1,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724526208507055367?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Se te acaba diciembre y no hiciste nada? El cascanueces se despide del Teatro Colón el martes 29 a las 20 h, Bebop Club cierra su ciclo de soul el miércoles 30 a las 22.30 h y Blow Up Reloaded termina el domingo 3 de enero en La Rural. Confirmalo en la fuente antes de ir. #buenosaires #planes #agenda #teatrocolon",
-      "view_count": 11
+      "share_count": 0
     },
     {
+      "title": "¿En qué barrio está el Abasto Shopping? ¿Y las Galerías Pacífico? ¿Y el Movistar Arena? Jugá las tres rondas y contanos cuántas acertaste. #buenosaires #barriosporteños #porteños #movistararena ",
+      "view_count": 191,
       "comment_count": 0,
       "create_time": 1798501040,
       "id": "7724503020913937671",
       "like_count": 3,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724503020913937671?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿En qué barrio está el Abasto Shopping? ¿Y las Galerías Pacífico? ¿Y el Movistar Arena? Jugá las tres rondas y contanos cuántas acertaste. #buenosaires #barriosporteños #porteños #movistararena ",
-      "view_count": 178
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724503020913937671?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
-      "title": "¿Cuántos años tiene la Basílica de Nuestra Señora del Pilar, en Recoleta? ¡Doscientos noventa y cuatro! Se inauguró en 1732 y su altar mayor tiene ornamentación inca del Alto Perú, muy ricamente trabajado en plata. ¿La viste de cerca alguna vez? #buenosaires #recoleta #datos #basilicadelpilar ",
-      "view_count": 127,
-      "comment_count": 0,
       "create_time": 1798494394,
       "id": "7724474540650220806",
       "like_count": 2,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724474540650220806?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724474540650220806?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Cuántos años tiene la Basílica de Nuestra Señora del Pilar, en Recoleta? ¡Doscientos noventa y cuatro! Se inauguró en 1732 y su altar mayor tiene ornamentación inca del Alto Perú, muy ricamente trabajado en plata. ¿La viste de cerca alguna vez? #buenosaires #recoleta #datos #basilicadelpilar ",
+      "view_count": 132,
+      "comment_count": 0
     },
     {
+      "share_count": 1,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724436825795726600?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿La Casa Viacava está en Milán? No. Está en Almagro: Rivadavia 3667, una obra de 1917 del italiano Virginio Colombo, con fachada art nouveau y restaurada en 2022. Guardalo y mandáselo a quien ama el art nouveau. #buenosaires #almagro #artnouveau #virginiocolombo",
-      "view_count": 273,
+      "view_count": 302,
       "comment_count": 0,
       "create_time": 1798485625,
       "id": "7724436825795726600",
-      "like_count": 2,
-      "share_count": 1,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724436825795726600?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "like_count": 3
     },
     {
+      "id": "7724386932817546503",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724386932817546503?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "3 planes gratis esta semana. Guardalo. Más planes gratis: link en el perfil. #buenosaires #gratis #planes ",
       "view_count": 73,
       "comment_count": 0,
-      "create_time": 1798473995,
-      "id": "7724386932817546503"
+      "create_time": 1798473995
     },
     {
-      "create_time": 1798473812,
-      "id": "7724386140827962631",
-      "like_count": 14,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724386140827962631?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Quién pintó La Boca de todos los colores? La historia empieza con los inmigrantes del puerto y sigue con un chico que llegó con medio pañuelo: Benito Quinquela Martín. ¿Y vos, qué conocés de La Boca? #laboca #historia  #caminito #historia",
-      "view_count": 452,
-      "comment_count": 0
+      "view_count": 453,
+      "comment_count": 0,
+      "create_time": 1798473812,
+      "id": "7724386140827962631",
+      "like_count": 14
     },
     {
+      "id": "7724320743600786695",
       "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724320743600786695?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Lunes y ya necesitás aire? Tres planes en el Parque de los Niños, en Núñez, sobre el Río de la Plata. 1. Caminá el paseo junto al agua. 2. Según la Ciudad, tiene bicisendas: llevá la bici o los rollers. 3. Armá un picnic: hay mesas para eso. De yapa: una pasarela lo conecta con la costa de Vicente López. Confirmá el horario antes de ir. Guardalo y mandáselo a quien siempre dice que en la ciudad no hay verde. Más planes: link en el perfil. Fotos ilustrativas.",
-      "view_count": 150,
+      "view_count": 188,
       "comment_count": 0,
-      "create_time": 1798458594,
-      "id": "7724320743600786695"
+      "create_time": 1798458594
     },
     {
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724154884282404103?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Querés arrancar la semana sin gastar en entrada? Lunes, las fotos de árboles de Ángela Copello en la Casa de la Cultura. Martes, Estado de Asamblea en ArtHaus. Miércoles, recorrido por las fotos de José Luis Perotta en el Museo de la Ciudad. Confirmalo en la fuente antes de ir. #buenosaires #gratis #planes #cultura",
       "view_count": 155,
       "comment_count": 0,
       "create_time": 1798419974,
       "id": "7724154884282404103",
-      "like_count": 2
+      "like_count": 2,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724154884282404103?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Querés arrancar la semana sin gastar en entrada? Lunes, las fotos de árboles de Ángela Copello en la Casa de la Cultura. Martes, Estado de Asamblea en ArtHaus. Miércoles, recorrido por las fotos de José Luis Perotta en el Museo de la Ciudad. Confirmalo en la fuente antes de ir. #buenosaires #gratis #planes #cultura"
     },
     {
-      "view_count": 11,
-      "comment_count": 0,
-      "create_time": 1798414658,
       "id": "7724132098323287304",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724132098323287304?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Domingo a la noche y mañana se labura? Cerrá el finde en la Plaza Lavalle, en San Nicolás, frente a Tribunales: fútbol tenis, teqball, calistenia al aire libre y hamacas con forma de bailarinas. Confirmá el horario antes de ir. #buenosaires #sannicolas #paseos #plazalavalle "
+      "title": "¿Domingo a la noche y mañana se labura? Cerrá el finde en la Plaza Lavalle, en San Nicolás, frente a Tribunales: fútbol tenis, teqball, calistenia al aire libre y hamacas con forma de bailarinas. Confirmá el horario antes de ir. #buenosaires #sannicolas #paseos #plazalavalle ",
+      "view_count": 11,
+      "comment_count": 0,
+      "create_time": 1798414658
     },
     {
       "share_count": 1,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724124035214347528?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Borges laburó en la Biblioteca Miguel Cané? Sí. Fue bibliotecario ahí, en Boedo (Carlos Calvo 4319), de 1937 a 1946, y en la planta alta todavía están su escritorio y su máquina de escribir. #buenosaires #boedo #borges #bibliotecas",
-      "view_count": 384,
+      "view_count": 387,
       "comment_count": 0,
       "create_time": 1798412796,
       "id": "7724124035214347528",
       "like_count": 8
     },
     {
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724055066851806482?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Se te termina el finde largo y no sabés adónde ir? Van tres planes gratis que se terminan en diciembre: cine africano hoy domingo 27 en el Museo del Cine, milonga con clase de tango el lunes 28 y taller de escritura el martes 29 en la Casa de la Cultura, siempre a las 18 h. Confirmalo en la fuente antes de ir. #buenosaires #gratis #planes #milonga",
-      "view_count": 284,
-      "comment_count": 0,
-      "create_time": 1798396739,
       "id": "7724055066851806482",
       "like_count": 2,
-      "share_count": 0
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724055066851806482?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Se te termina el finde largo y no sabés adónde ir? Van tres planes gratis que se terminan en diciembre: cine africano hoy domingo 27 en el Museo del Cine, milonga con clase de tango el lunes 28 y taller de escritura el martes 29 en la Casa de la Cultura, siempre a las 18 h. Confirmalo en la fuente antes de ir. #buenosaires #gratis #planes #milonga",
+      "view_count": 285,
+      "comment_count": 0,
+      "create_time": 1798396739
     },
     {
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724007972795469064?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿En qué barrio está el Gran Rex? ¿Y el Parque de Innovación? ¿Y la Bombonera? Mandáselo a quien va a errar en todas. #buenosaires #barriosporteños #porteños #labombonera",
       "view_count": 4,
       "comment_count": 0,
       "create_time": 1798385764,
       "id": "7724007972795469064",
-      "like_count": 1
+      "like_count": 1,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724007972795469064?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
       "comment_count": 0,
@@ -148,64 +158,54 @@
       "view_count": 420
     },
     {
+      "comment_count": 0,
+      "create_time": 1798334192,
+      "id": "7723786436259974406",
       "like_count": 32,
       "share_count": 3,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723786436259974406?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Esto es una catedral europea? No, es Almagro: la Basílica de San Carlos y María Auxiliadora, en Hipólito Yrigoyen 3999, terminada en 1910. Ahí bautizaron a Jorge Mario Bergoglio, el futuro papa Francisco, el 25 de diciembre de 1936. Fotos ilustrativas. #buenosaires #almagro #rincones #papafrancisco",
-      "view_count": 531,
-      "comment_count": 0,
-      "create_time": 1798334192,
-      "id": "7723786436259974406"
+      "view_count": 531
     },
     {
-      "view_count": 356,
       "comment_count": 1,
       "create_time": 1798330766,
       "id": "7723771698260086034",
       "like_count": 7,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723771698260086034?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Sabías que el Monumento de los Españoles, en Palermo, mide más de veinticuatro metros? Fue un regalo de la colectividad española en 1910, y la figura de arriba es la República, de mármol: ¿la viste de cerca alguna vez? #buenosaires #palermo #datos #monumentodelosespañoles"
+      "title": "¿Sabías que el Monumento de los Españoles, en Palermo, mide más de veinticuatro metros? Fue un regalo de la colectividad española en 1910, y la figura de arriba es la República, de mármol: ¿la viste de cerca alguna vez? #buenosaires #palermo #datos #monumentodelosespañoles",
+      "view_count": 356
     },
     {
-      "create_time": 1798321825,
       "id": "7723733321800305928",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723733321800305928?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Querés cerrar el año con cultura y sin pagar entrada? Tres muestras gratis: Renata Schussheim en el Centro Cultural Recoleta (domingo 27), Juan Carlos Romero en el Centro Cultural de la Cooperación (lunes 28) y Alicia D'Amico en la FotoGalería Sara Facio del Teatro San Martín (martes 29). Confirmalo en la fuente antes de ir.",
       "view_count": 136,
-      "comment_count": 0
+      "comment_count": 0,
+      "create_time": 1798321825
     },
     {
-      "create_time": 1798310464,
-      "id": "7723684524932025608",
-      "like_count": 6,
       "share_count": 1,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7723684524932025608?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿En qué barrio está la Casa Rosada? ¿Y los Tribunales? ¿Y el Congreso? Mandáselo a quien va a errar en todas. #buenosaires #barriosporteños #porteños #casarosada",
-      "view_count": 452,
-      "comment_count": 0
+      "view_count": 453,
+      "comment_count": 0,
+      "create_time": 1798310464,
+      "id": "7723684524932025608",
+      "like_count": 6
     },
     {
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7723637088322653448?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Sábado de finde largo y sin plan? Caminá el Parque Rivadavia, en Caballito: feria de libros y discos usados, una antigua noria hecha fuente y un lago artificial. Mirá el horario de la feria antes de ir. #buenosaires #caballito #paseos #parquerivadavia",
-      "view_count": 585,
+      "view_count": 587,
       "comment_count": 0,
       "create_time": 1798299403,
       "id": "7723637088322653448",
-      "like_count": 4,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723637088322653448?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
-    },
-    {
-      "like_count": 3,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7723591127424601351?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 235,
-      "comment_count": 0,
-      "create_time": 1798288708,
-      "id": "7723591127424601351"
+      "like_count": 4
     }
   ]
 }

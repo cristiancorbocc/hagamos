@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-29T17:47:31.750Z",
+  "fetchedAt": "2026-12-29T18:31:12.341Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122115057279566504",
+      "createdAt": "2026-12-29T18:30:39+0000",
+      "url": "https://www.facebook.com/reel/1966343571019532/",
+      "text": "Tres paseos gratis de viernes a domingo:\nrecorrida por Villa Devoto (viernes 1), Pasaje Lanín, en Barracas, con sus frentes de mosaicos (sábado 2) y Plaza Cleme",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122115013143566504",
       "createdAt": "2026-12-29T15:30:34+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-26T18:30:36+0000",
       "url": "https://www.facebook.com/reel/1723153696032409/",
       "text": "¿En qué barrio está la Casa Rosada? En Monserrat. ¿Y el Palacio de Justicia, los Tribunales? En San Nicolás. ¿Y el Congreso?\nEn Balvanera, porque Congreso es un",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122114130723566504",
-      "createdAt": "2026-12-26T15:21:04+0000",
-      "url": "https://www.facebook.com/reel/1712589757267751/",
-      "text": "¿Sábado de finde largo y sin plan?\nEl Parque Rivadavia, en Caballito, abrió en 1928 y tiene feria de libros, revistas y discos usados, una antigua noria que hoy",
       "reactions": 0,
       "comments": 0,
       "shares": 0
