@@ -36,23 +36,38 @@
    "lic": "CC BY-SA 4.0",
    "archivo": "Calle Lanín, Buenos Aires 03.jpg"
   },
-  "vu1": {
+  "cl1": {
    "medida": [
-    1584,
-    2400
+    2000,
+    1124
    ],
-   "autor": "Fernando Martello",
-   "lic": "CC BY-SA 4.0",
-   "archivo": "Residencia en calle estomba vurquiza.jpg"
+   "autor": "prensa de la Ciudad de Buenos Aires",
+   "lic": "foto de prensa",
+   "archivo": "https://static.buenosaires.gob.ar/sites/default/files/media/image/2019/12/04/5aaa919b35314c61d78b72d4b8f03b27bad6eb25.jpg",
+   "fuente": "prensa",
+   "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/fotogaleria-de-plaza-clemente-un-espacio-publico-co-creado-con-los-vecinos"
   },
-  "vu2": {
+  "cl2": {
    "medida": [
-    2400,
-    1796
+    2910,
+    1942
    ],
-   "autor": "Roberto Fiadone",
-   "lic": "CC BY-SA 4.0",
-   "archivo": "Díaz Colodrero 2495 01.jpg"
+   "autor": "prensa de la Ciudad de Buenos Aires",
+   "lic": "foto de prensa",
+   "archivo": "https://static.buenosaires.gob.ar/sites/default/files/media/image/2019/07/01/7462661a393fe9af855d0d14afb6dbcdf0aa3272.jpg",
+   "fuente": "prensa",
+   "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-inauguro-la-plaza-clemente-en-colegiales-que-suma-7280-metros"
+  },
+  "cl3": {
+   "medida": [
+    5841,
+    4000
+   ],
+   "autor": "prensa de la Ciudad de Buenos Aires",
+   "lic": "foto de prensa",
+   "archivo": "https://static.buenosaires.gob.ar/sites/default/files/media/image/2019/12/04/9d8f3d4a4a714e002bb1e5392dca90eab329b493.jpg",
+   "fuente": "prensa",
+   "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/fotogaleria-de-plaza-clemente-un-espacio-publico-co-creado-con-los-vecinos"
   }
  },
  "musica": {
