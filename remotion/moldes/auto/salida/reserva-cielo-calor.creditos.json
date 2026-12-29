@@ -1,0 +1,56 @@
+{
+ "fotos": {
+  "h2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Santeri Viinamäki",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "White figure skates.jpg"
+  },
+  "s1": {
+   "medida": [
+    1594,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-2565622",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "s2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5060940",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "t1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Will Shenton",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Negroni on the Rocks.jpg"
+  },
+  "t2": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-16228260",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": "groove-house-tiktok-122.mp3"
+}
