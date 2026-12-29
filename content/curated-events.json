@@ -6726,9 +6726,12 @@
     "end": "2027-01-31",
     "days": [
       "2027-01-03",
+      "2027-01-10",
+      "2027-01-17",
+      "2027-01-24",
       "2027-01-31"
     ],
-    "schedule": "Domingos 3 y 31 de enero a las 20 h. Otras fechas de enero, en la fuente.",
+    "schedule": "Domingos 3, 10, 17, 24 y 31 de enero a las 20 h.",
     "sourceUrl": "https://www.plateanet.com/obra/35878?obra=MUY-DOMINGO",
     "sourceName": "Plateanet",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -6808,5 +6811,43 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-29",
     "ticketUrl": "https://entradauno.com/landing/chakras-meditacion-sensorial-en-completa-oscuridad?idEspectaculoCartel=15687"
+  },
+  {
+    "id": "cur-buzones-rojos-reyes-2027",
+    "title": "Buzones rojos para los Reyes Magos",
+    "description": "Los chicos retiran una postal, escriben un deseo para los Reyes y otro para su barrio, y la dejan en un buzón rojo histórico. Hay 15, uno por comuna; en El Viejo Buzón, la postal y el buzón están en el mismo lugar.",
+    "category": "Infantil",
+    "venue": "El Viejo Buzón",
+    "address": "Neuquén 1100",
+    "barrio": "Caballito",
+    "lat": -34.61597,
+    "lng": -58.44901,
+    "free": null,
+    "start": "2026-12-28",
+    "end": "2027-01-05",
+    "schedule": "De 10 a 18 h. La Ciudad no publicó hasta qué día se reciben: conviene ir antes del 5 de enero. Los otros 14 puntos, en la fuente.",
+    "sourceUrl": "https://buenosaires.gob.ar/noticias/reyes-magos-los-chicos-pueden-dejar-sus-deseos-en-los-historicos-buzones-rojos-de-la",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-29"
+  },
+  {
+    "id": "cur-noche-de-jugueterias-reyes-2027",
+    "title": "Noche de Reyes en las jugueterías de Caballito",
+    "description": "En la víspera de Reyes, las jugueterías cercanas al Parque Rivadavia suman personajes y actividades para chicos. Las adheridas de toda la Ciudad tienen promociones y abren hasta más tarde.",
+    "category": "Infantil",
+    "venue": "Parque Rivadavia y jugueterías cercanas",
+    "address": "Av. Rivadavia 4800",
+    "barrio": "Caballito",
+    "lat": -34.61673,
+    "lng": -58.43272,
+    "free": null,
+    "start": "2027-01-05",
+    "end": "2027-01-05",
+    "schedule": "Martes 5 de enero desde las 18 h. La hora de cierre depende de cada juguetería.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/la-ruta-de-las-jugueterias",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-29"
   }
 ]

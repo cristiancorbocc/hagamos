@@ -1,0 +1,45 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-29T15:30:00.677Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7724748514839971841",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-29T15:30:03.482Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "2380945269370648",
+    "url": "https://www.facebook.com/reel/2380945269370648",
+    "format": "reel",
+    "at": "2026-12-29T15:30:16.164Z",
+    "texto_final": "¿Martes al mediodía y ya querés moverte?\nEl Parque Sarmiento, en Saavedra, tiene pista de atletismo, bicisenda, circuito aeróbico, doce canchas de tenis y dos piscinas olímpicas, según la Ciudad. Confirmá horarios y entrada antes de ir. ¿Con quién te armás la rutina? https://www.chehagamos.com/fb/lugares/parque-sarmiento\n\nMúsica: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.",
+    "link_final": "https://www.chehagamos.com/fb/lugares/parque-sarmiento"
+  },
+  "youtube": {
+    "id": "cYP2_jwBiwU",
+    "url": "https://www.youtube.com/shorts/cYP2_jwBiwU",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-29T15:30:20.474Z",
+    "titulo": "Parque Sarmiento, Saavedra: pista, bicisenda y circuito #Shorts",
+    "huella": "chehagamos-2026-12-29",
+    "texto_final": "Qué hacer un martes en el Parque Sarmiento, en Saavedra: pista de atletismo, bicisenda y circuito aeróbico, según la Ciudad. De yapa, doce canchas de tenis y dos piscinas olímpicas. Confirmá horarios y entrada antes de ir. https://www.chehagamos.com/lugares/parque-sarmiento\n\nMúsica: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #saavedra #deporte",
+    "link_final": "https://www.chehagamos.com/lugares/parque-sarmiento",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "id": "18063980783563810",
+    "permalink": "https://www.threads.com/@chehagamos/post/DhiZ0qUx-Vh",
+    "mode": "video",
+    "clave": "url:/lugares/parque-sarmiento",
+    "at": "2026-12-29T15:31:17.383Z",
+    "texto_final": "¿Martes al mediodía y ya querés moverte? El Parque Sarmiento, en Saavedra, tiene pista de atletismo, bicisenda, circuito aeróbico, doce canchas de tenis y dos piscinas olímpicas. Confirmá horarios y entrada antes de ir. ¿Con quién te armás la rutina?\n\nhttps://www.chehagamos.com/th/lugares/parque-sarmiento",
+    "link_final": "https://www.chehagamos.com/th/lugares/parque-sarmiento"
+  }
+}

@@ -3,6 +3,13 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (29/12/2026) · M-2912: el feriado en /agenda/este-finde
+
+El 1/1 es viernes feriado y la página decía solo «2 y 3 de enero»; el feriado estaba en la FAQ del pie. Ahora, bajo el
+título hay un botón («El viernes 1 es feriado (Año Nuevo): planes de ese día →») que sale del calendario oficial; sin
+feriado pegado al finde no aparece. El rango de fechas no cambia. A la vista a 375×667 en claro y oscuro. Un feriado que
+cae en sábado (sin finde largo) no suma botón: el día ya está en la página.
+
 ## Guardián UX (29/12/2026) · las dos tareas de una persona real
 
 - Producción (6:00): `visual.json` y `flujos.json` sin problemas. Local: `build`, `check` y `qa:flujos` (22 de 22) en verde. `qa:visual`: solo errores 429 de consola (servidor externo de mapas/fotos que limita pedidos desde la nube; 5 y luego 3 vistas, distintas cada vez), sin desbordes ni contraste.

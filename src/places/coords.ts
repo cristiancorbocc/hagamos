@@ -505,7 +505,6 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'la-poesia': [-34.61608, -58.37328],
   'la-puerto-rico': [-34.61027, -58.37237],
   'thibon': [-34.60039, -58.38955],
-  'don-victoriano': [-34.60415, -58.39035],
   'la-perla-boca': [-34.63344, -58.35351],
   'montecarlo-bar': [-34.57706, -58.43384],
   'shelter-coffee': [-34.56506, -58.44762],

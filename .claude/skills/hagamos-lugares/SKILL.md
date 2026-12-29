@@ -7,6 +7,7 @@ description: Use when adding, verifying, updating or removing a place on Che, ha
 
 Checklist completo en `docs/AGENTES.md` → "Al sumar un lugar". Resumen:
 
+0. **Buscar repetidos por nombre y por dirección** en `places.ts`: un local, una ficha. Si ya hay dos, unirlas (`LUGARES_UNIDOS`, 29/12/2026).
 1. **Verificar** que existe y está abierto en su fuente oficial (o medio confiable del año). Guardar `source` y `verified`.
    Toda cifra (superficie, año, altura) lleva respaldo oficial (dueño, 27/12/2026: «Lo que no quiero que pase es que los
    datos que compartamos no estén respaldados»). Superficie de parques: contrastar con «Espacios verdes catastrales» de

@@ -1903,8 +1903,8 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   },
   'osaka-buenos-aires': {
     about: 'Es el restaurante de cocina fusión entre Perú y Japón que la cadena Osaka tiene en Concepción Arenal al 2900, en Colegiales. Tiene una barra de sushi destacada y una terraza agradable, y la Guía Michelin lo incluyó entre los recomendados de la edición 2026 de Buenos Aires.',
-    tip: 'Conviene reservar y pedir la terraza si el clima acompaña; confirmá días, horarios y la carta vigente en la fuente antes de ir.',
-    source: 'https://www.argentina.travel/en/news/michelin-recommended-restaurants-in-the-palermo-neighborhood',
+    tip: 'Osaka tiene otro local en Puerto Madero: al reservar elegí «Concepción», que es el de Colegiales. Pedí la terraza si el clima acompaña y confirmá días, horarios y la carta vigente en la fuente antes de ir.',
+    source: 'https://osakanikkei.com/es/buenos-aires-es/book-es/',
   },
   'fogon-asado': {
     about: 'Es una parrilla de Palermo Soho que convierte el asado argentino en un menú de pasos, con un sommelier que acompaña cada tiempo con maridaje. La Guía Michelin la incluyó entre los restaurantes recomendados de la edición 2026 de Buenos Aires.',
@@ -1917,8 +1917,8 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://www.mozoba.com/es/michelin',
   },
   'el-gato-negro': {
-    about: 'Es una casa de especias, cafés y tés de la avenida Corrientes que abrió en 1927 y conserva mostradores y estantes de roble de principios del siglo XX. Además de vender especias de todo el mundo, tiene un sector con mesas y sillas Thonet donde se toma café o té.',
-    tip: 'Es un buen alto en el Microcentro para llevarte especias y tomar algo; confirmá días y horarios en la fuente antes de ir.',
+    about: 'Es una casa de especias, cafés y tés de la avenida Corrientes que abrió en 1927 y conserva mostradores y estantes de roble de principios del siglo XX. Además de vender especias de todo el mundo, tiene mesas y sillas Thonet para tomar café o té, y Time Out ubica su cafetería en el primer piso. También lo vas a ver nombrado como Don Victoriano, por su fundador, Victoriano López Robredo: es el mismo lugar.',
+    tip: 'Combinalo con una vuelta por la Avenida Corrientes, que concentra teatros y librerías, y llevate especias; confirmá días y horarios en la fuente antes de ir.',
     source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-gato-negro-don-victoriano',
   },
   'los-maestros': {
@@ -2544,11 +2544,6 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'thibon': {
     about: 'Thibon está en Montevideo 723. Time Out cuenta que su origen se remonta a 1938 y que fue restaurado por los dueños de Gato Negro tras una amenaza de cierre en 2023. Es un bar notable que sigue abierto y conserva su espíritu, en una zona de teatros y de la Avenida Corrientes.',
     tip: 'Queda cerca de la Avenida Corrientes, ya en la guía. Confirmá días y horarios en la fuente.',
-    source: 'https://www.timeout.com/es/buenos-aires/bares-notables-de-buenos-aires-que-tenes-que-conocer-las-violetas-confiteria-ideal-bar-britanico',
-  },
-  'don-victoriano': {
-    about: 'Don Victoriano funciona en el primer piso de Gato Negro, en Avenida Corrientes 1669. Time Out cuenta que Gato Negro fue fundada en 1927 como casa de tés y especias. Es un café con historia para una pausa en pleno centro, con un negocio de especias y un salón con ventanal.',
-    tip: 'Combinalo con una vuelta por la Avenida Corrientes, que concentra teatros y librerías. Confirmá días y horarios en la fuente.',
     source: 'https://www.timeout.com/es/buenos-aires/bares-notables-de-buenos-aires-que-tenes-que-conocer-las-violetas-confiteria-ideal-bar-britanico',
   },
   'la-perla-boca': {

@@ -2340,31 +2340,6 @@
     "pago": true
   },
   {
-    "id": "entradasba-1a68gjk",
-    "title": "Visita Cementerio de la Recoleta",
-    "description": "",
-    "category": "Paseo",
-    "venue": "Cementerio de la Recoleta",
-    "address": "Junín 1760",
-    "barrio": "Recoleta",
-    "lat": -34.588138,
-    "lng": -58.392385,
-    "free": null,
-    "start": "2026-12-29",
-    "end": "2026-12-31",
-    "schedule": "mar 29/12, mié 30/12 y jue 31/12, 09:00 h. Confirmá en Entradas BA.",
-    "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9",
-    "sourceName": "Entradas BA",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-29",
-    "days": [
-      "2026-12-29",
-      "2026-12-30",
-      "2026-12-31"
-    ],
-    "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9"
-  },
-  {
     "id": "teatrina-karmate-el-futuro-era-esto-19val1w",
     "title": "¡Karmate! El futuro era esto",
     "description": "",
@@ -2472,6 +2447,25 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
     "fetchedAt": "2026-12-29",
     "pago": true
+  },
+  {
+    "id": "linda-brindis-sonoro-1p9qcrn",
+    "title": "Brindis sonoro",
+    "description": "La Casa de la Cultura invita a un gran BRINDIS SONORO, que reúne a artistas de los ciclos de Tango, Folclore, Rock, Lírica y Familia.",
+    "category": "Música",
+    "venue": "Casa de la Cultura",
+    "address": "Av. de Mayo 575",
+    "barrio": "San Nicolás",
+    "lat": -34.60843,
+    "lng": -58.37442,
+    "free": true,
+    "start": "2026-12-30",
+    "end": "2026-12-30",
+    "schedule": "Miércoles 30 de diciembre, 18 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/brindis-sonoro",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
   },
   {
     "id": "teatrina-bruno-castiglioni-16t1w4d",
@@ -3149,6 +3143,30 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-28",
     "pago": true
+  },
+  {
+    "id": "entradasba-1a68gjk",
+    "title": "Visita Cementerio de la Recoleta",
+    "description": "",
+    "category": "Paseo",
+    "venue": "Cementerio de la Recoleta",
+    "address": "Junín 1760",
+    "barrio": "Recoleta",
+    "lat": -34.588138,
+    "lng": -58.392385,
+    "free": null,
+    "start": "2026-12-30",
+    "end": "2026-12-31",
+    "schedule": "mié 30/12 y jue 31/12, 09:00 h. Confirmá en Entradas BA.",
+    "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9",
+    "sourceName": "Entradas BA",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
+    "fetchedAt": "2026-12-29",
+    "days": [
+      "2026-12-30",
+      "2026-12-31"
+    ],
+    "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9"
   },
   {
     "id": "teatrina-viviana-scarlassa-evocacion-tango-xno0si",
@@ -4486,25 +4504,6 @@
     "sourceUrl": "https://venti.live/evento/desorden-2-ene-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
-    "fetchedAt": "2026-12-29"
-  },
-  {
-    "id": "hoymilonga-el-abrazo-verdadero-vfdxef",
-    "title": "El Abrazo Verdadero",
-    "description": "Milonga para bailar tango en Salón Marabu.",
-    "category": "Música",
-    "venue": "Salón Marabu",
-    "address": "Maipú 365",
-    "barrio": "San Nicolás",
-    "lat": -34.603945,
-    "lng": -58.376597,
-    "free": null,
-    "start": "2027-01-02",
-    "end": "2027-01-02",
-    "schedule": "sáb 02/01, 18:15 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-29"
   },
   {
@@ -6157,6 +6156,30 @@
     ]
   },
   {
+    "id": "linda-exploratorio-moderno-encuentro-de-creacion-y-accesibilidad-19f0ujx",
+    "title": "Exploratorio Moderno: Encuentro de creación y accesibilidad: Museo Moderno",
+    "description": "Como espacio de encuentro y creación, este verano el Moderno recibe a personas que asisten a centros de inclusión social, centros de día y grupos de habilidades sociales.",
+    "category": "Exposición",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-04",
+    "end": "2027-01-07",
+    "days": [
+      "2027-01-04",
+      "2027-01-06",
+      "2027-01-07"
+    ],
+    "schedule": "Lunes 4, miércoles 6 y jueves 7 de enero, 11 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/exploratorio-moderno-encuentro-de-creacion-y-accesibilidad",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
+  },
+  {
     "id": "teatrina-jazz-n-beatles-1ngc6ar",
     "title": "Jazz N’ Beatles",
     "description": "",
@@ -6412,6 +6435,34 @@
     "fetchedAt": "2026-12-29"
   },
   {
+    "id": "linda-vestir-suenos-espacio-de-exploracion-y-creatividad-19nfd2z",
+    "title": "Vestir sueños: Espacio de exploración y creatividad",
+    "description": "Para que la ropa exista, primero hay que diseñarla. En este espacio, te proponemos crear figurines y jugar con personajes de papel para cambiarles el atuendo.",
+    "category": "Otros",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-04",
+    "end": "2027-01-10",
+    "days": [
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-09",
+      "2027-01-10"
+    ],
+    "schedule": "Todos los días desde las 15 h. Confirmá en la fuente por feriados.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/vestir-suenos-espacio-de-exploracion-y-creatividad",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
+  },
+  {
     "id": "bebop-club-1950-chicago-blues-bebop-summer-blues-sessions-vol-hosted-by-6vhkc0",
     "title": "1950 Chicago Blues | Bebop Summer Blues Sessions vol. | Hosted By Blues Crew",
     "description": "",
@@ -6498,6 +6549,25 @@
       "2027-01-05",
       "2027-01-12"
     ]
+  },
+  {
+    "id": "linda-reyes-en-la-ciudad-1mjc7sv",
+    "title": "Reyes en la Ciudad",
+    "description": "El martes 5 de enero, de 18 a 23 h, en la víspera de Reyes, Parque Rivadavia será el escenario de una gran celebración para toda la familia.",
+    "category": "Gastronomía",
+    "venue": "Parque Rivadavia",
+    "address": "Av. Rivadavia 4900",
+    "barrio": "Caballito",
+    "lat": -34.61739,
+    "lng": -58.43423,
+    "free": true,
+    "start": "2027-01-05",
+    "end": "2027-01-05",
+    "schedule": "Martes 5 de enero, 18 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/reyes-en-la-ciudad-parque-rivadavia",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
   },
   {
     "id": "teatrina-sade-jazz-45qi8v",
@@ -6637,6 +6707,25 @@
       "2027-01-06",
       "2027-01-13"
     ]
+  },
+  {
+    "id": "linda-marea-creativa-taller-de-dibujo-y-pintura-en-gran-formato-1ywft6p",
+    "title": "Marea creativa: Taller de dibujo y pintura en gran formato",
+    "description": "Inspirado en las huellas que las olas dejan en las orillas, este taller nos invita a explorar los límites de las formas para crear composiciones en gran formato a través del dibujo y la pintura.",
+    "category": "Otros",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-06",
+    "end": "2027-01-06",
+    "schedule": "Miércoles 6 de enero, 17 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/marea-creativa-taller-de-dibujo-y-pintura-en-gran-formato",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
   },
   {
     "id": "teatrina-sloo8b",
@@ -7126,6 +7215,25 @@
     "pago": true
   },
   {
+    "id": "linda-pinturas-de-hielo-taller-de-pintura-experimental-18dy7i8",
+    "title": "Pinturas de hielo: Taller de pintura experimental",
+    "description": "A partir de las obras de Erica Bohm que pueden verse en la exposición Océano interior, en este taller vamos a trabajar con pinturas en grandes formatos.",
+    "category": "Otros",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-07",
+    "end": "2027-01-07",
+    "schedule": "Jueves 7 de enero, 17 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/pinturas-de-hielo-taller-de-pintura-experimental",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
+  },
+  {
     "id": "teatrina-18g24ee",
     "title": "Queen del Chaco",
     "description": "",
@@ -7144,6 +7252,25 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-28",
     "pago": true
+  },
+  {
+    "id": "linda-recorrido-publico-por-la-exposicion-vestir-mundos-1rgiw54",
+    "title": "Recorrido público por la exposición Vestir mundos",
+    "description": "Un recorrido especial por Vestir mundos, de la mano de Franco Chimento y Raúl Flores, sus curadores.",
+    "category": "Paseo",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-07",
+    "end": "2027-01-07",
+    "schedule": "Jueves 7 de enero, 16 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/recorrido-publico-por-la-exposicion-vestir-mundos",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
   },
   {
     "id": "teatrina-ewngx2",
@@ -7660,6 +7787,25 @@
     ]
   },
   {
+    "id": "venti-el-ultimo-baile-dee-jason-miguel-silver-1u2glnk",
+    "title": "EL ÚLTIMO BAILE - DEE JASON | MIGUEL SILVER",
+    "description": "",
+    "category": "Fiesta",
+    "venue": "Under Club",
+    "address": "C1414BFE, Coronel Niceto Vega 5699, Buenos Aires",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-08",
+    "end": "2027-01-08",
+    "schedule": "vie 08/01, 23:59 h. Entradas en Venti.",
+    "sourceUrl": "https://venti.live/evento/el-ltimo-baile-dee-jason-miguel-silver",
+    "sourceName": "Venti",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
+    "fetchedAt": "2026-12-29"
+  },
+  {
     "id": "teatrina-e3n3ok",
     "title": "Grupo Leo Cejas",
     "description": "",
@@ -7742,6 +7888,25 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-28",
     "pago": true
+  },
+  {
+    "id": "linda-las-tres-ecologias-taller-de-serigrafia-artesanal-191pp6o",
+    "title": "Las tres ecologías: Taller de serigrafía artesanal",
+    "description": "La artista visual y serigrafista Lucía Bouzada propone un taller de serigrafía inspirado en la exposición Bosques Umbral.",
+    "category": "Otros",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-08",
+    "end": "2027-01-08",
+    "schedule": "Viernes 8 de enero, 17 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/las-tres-ecologias-taller-de-serigrafia-artesanal",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
   },
   {
     "id": "teatrina-lu-galiano-y-marian-grimi-rptstn",
@@ -8108,6 +8273,25 @@
     "fetchedAt": "2026-12-28"
   },
   {
+    "id": "linda-aventureros-taller-de-juegos-teatrales-uetrxk",
+    "title": "Aventureros: Taller de juegos teatrales",
+    "description": "Niños, niñas y adultos podrán ingresar al fascinante mundo del teatro a través de la creatividad, la improvisación y el trabajo en equipo.",
+    "category": "Teatro",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "schedule": "Sábado 9 de enero, 16 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/aventureros-taller-de-juegos-teatrales",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
+  },
+  {
     "id": "teatrina-azotador-thrash-metal-desde-bolivia-vszx3m",
     "title": "Azotador: thrash metal desde Bolivia",
     "description": "",
@@ -8179,6 +8363,25 @@
       "2027-02-26",
       "2027-03-06"
     ]
+  },
+  {
+    "id": "linda-carcajadas-taller-de-esgrafiado-65e68k",
+    "title": "Carcajadas: Taller de esgrafiado",
+    "description": "En este taller, inspirado en el mural del artista Manuel Brandazza que forma parte de la exposición Naturaleza arquitecta, vamos a experimentar con la técnica del esgrafiado.",
+    "category": "Otros",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "schedule": "Sábado 9 de enero, 11:30 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/carcajadas-taller-de-esgrafiado",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
   },
   {
     "id": "teatrina-caro-zbogar-en-cervelar-131n920",
@@ -8334,6 +8537,25 @@
       "2027-01-30"
     ],
     "pago": true
+  },
+  {
+    "id": "linda-el-futuro-en-tus-manos-taller-de-arte-en-lsa-con-infancias-1l4s96z",
+    "title": "El futuro en tus manos: Taller de arte en LSA con infancias",
+    "description": "Este taller, a cargo de Mercedes Pandullo —persona sorda, docente y licenciada en Educación especial—, ofrece una oportunidad para el encuentro de la comunidad sorda.",
+    "category": "Otros",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "schedule": "Sábado 9 de enero, 17:30 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/el-futuro-en-tus-manos-taller-de-arte-en-lsa-con-infancias",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
   },
   {
     "id": "teatrina-ever-green-canciones-para-siempre-1ot0th4",
@@ -8952,6 +9174,25 @@
     "pago": true
   },
   {
+    "id": "linda-aventuras-del-bosque-taller-de-dibujo-1mzailc",
+    "title": "Aventuras del bosque: Taller de dibujo",
+    "description": "En la tradición de los naturalistas viajeros, que hacían dibujos para compartir lo que encontraban en tierras lejanas, en este taller vamos a conocer a seres e historias escondidos en la exposición Bosques Umbral.",
+    "category": "Otros",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "schedule": "Domingo 10 de enero, 16 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/aventuras-del-bosque-taller-de-dibujo",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
+  },
+  {
     "id": "teatrina-baile-social-con-juanma-torres-rhythm-blues-combo-1gf3ejy",
     "title": "Baile social con Juanma Torres Rhythm & Blues Combo",
     "description": "",
@@ -9072,6 +9313,25 @@
     "pago": true
   },
   {
+    "id": "linda-madrigueras-taller-para-la-primera-infancia-2u1khe",
+    "title": "Madrigueras: Taller para la primera infancia",
+    "description": "Este taller, inspirado en las estrategias de diferentes animales, es una oportunidad para imaginar y construir madrigueras, nidos y guaridas con arcilla.",
+    "category": "Otros",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "schedule": "Domingo 10 de enero, 11:30 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/madrigueras-taller-para-la-primera-infancia",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
+  },
+  {
     "id": "teatrina-mr-splendini-ilusiones-dwx58q",
     "title": "Mr. Splendini – Ilusiones",
     "description": "",
@@ -9155,6 +9415,34 @@
     ]
   },
   {
+    "id": "linda-animalario-fantastico-espacio-de-exploracion-y-creatividad-1f4i0b7",
+    "title": "Animalario fantástico: Espacio de exploración y creatividad",
+    "description": "Una propuesta que consiste en mezclar animales conocidos con seres fantásticos para dar vida a criaturas inéditas.",
+    "category": "Otros",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-11",
+    "end": "2027-01-17",
+    "days": [
+      "2027-01-11",
+      "2027-01-12",
+      "2027-01-13",
+      "2027-01-14",
+      "2027-01-15",
+      "2027-01-16",
+      "2027-01-17"
+    ],
+    "schedule": "Todos los días desde las 15 h. Confirmá en la fuente por feriados.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/animalario-fantastico-espacio-de-exploracion-y-creatividad",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
+  },
+  {
     "id": "teatrina-denise-izaguirre-noneto-new-york-jazz-night-xbqltd",
     "title": "Denise Izaguirre Noneto: New York Jazz Night",
     "description": "",
@@ -9218,6 +9506,25 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-28",
     "pago": true
+  },
+  {
+    "id": "linda-pixeles-taller-de-pixel-art-1fevzsv",
+    "title": "Píxeles: Taller de pixel art",
+    "description": "A partir de las obras de Jimena Travaglio exhibidas en la exposición Bosques Umbral, este taller propone explorar el universo de la pintura píxel como un puente entre técnicas artesanales y tecnologías digitales.",
+    "category": "Otros",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-11",
+    "end": "2027-01-11",
+    "schedule": "Lunes 11 de enero, 16 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/pixeles-taller-de-pixel-art",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
   },
   {
     "id": "teatrina-1t007pl",
@@ -9416,6 +9723,29 @@
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-28"
+  },
+  {
+    "id": "linda-exploratorio-moderno-encuentro-de-creacion-y-accesibilidad-1ye0d45",
+    "title": "Exploratorio Moderno: Encuentro de creación y accesibilidad: Museo Moderno",
+    "description": "Como espacio de encuentro y creación, este verano el Moderno recibe a personas que asisten a centros de inclusión social, centros de día y grupos de habilidades sociales.",
+    "category": "Exposición",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37052,
+    "free": true,
+    "start": "2027-01-13",
+    "end": "2027-01-14",
+    "days": [
+      "2027-01-13",
+      "2027-01-14"
+    ],
+    "schedule": "Miércoles 13 y jueves 14 de enero, 11 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/exploratorio-moderno-encuentro-de-creacion-y-accesibilidad-0",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
   },
   {
     "id": "teatrina-federico-mizrahi-quinteto-1ullny7",
@@ -18137,6 +18467,31 @@
     "ticketUrl": "https://livepass.com.ar/events/ella-es-tan-cargosa-en-cafe-berlin"
   },
   {
+    "id": "linda-fuerza-bruta-ldkh40",
+    "title": "Fuerza Bruta",
+    "description": "Fuerza Bruta está de vuelta esta temporada de verano en la Sala SinPiso, con su show lleno de euforia.",
+    "category": "Teatro",
+    "venue": "Sala SinPiso",
+    "address": "Julio Argentino Noble 4100",
+    "barrio": "Palermo",
+    "lat": -34.55957,
+    "lng": -58.42113,
+    "free": null,
+    "pago": true,
+    "start": "2027-02-19",
+    "end": "2027-03-28",
+    "weekdays": [
+      0,
+      5,
+      6
+    ],
+    "schedule": "Viernes a las 21 h; sábados a las 20 h; domingos a las 19 h. Confirmá en la fuente por feriados.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/fuerza-bruta-0",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
+  },
+  {
     "id": "teatrina-isa-cullen-y-tobias-beccar-824m3w",
     "title": "Isa Cullen y Tobías Beccar",
     "description": "",
@@ -19441,6 +19796,26 @@
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-28"
+  },
+  {
+    "id": "linda-sin-bandera-pnxhjg",
+    "title": "Sin Bandera",
+    "description": "Sin Bandera celebra sus 25 años de trayectoria con Escenas Tour.",
+    "category": "Música",
+    "venue": "Movistar Arena",
+    "address": "Humboldt 450",
+    "barrio": "Villa Crespo",
+    "lat": -34.59501,
+    "lng": -58.44821,
+    "free": null,
+    "pago": true,
+    "start": "2027-02-27",
+    "end": "2027-02-27",
+    "schedule": "Sábado 27 de febrero, 21 h.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/sin-bandera",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-29"
   },
   {
     "id": "teatrina-tercer-cuerpo-qzylzp",

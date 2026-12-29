@@ -11,6 +11,15 @@
 - **El plan del 1/1** estaba armado con 4 turnos: `plan-dia.mjs` lo rehace con 6 en la primera corrida después de publicar, mientras no haya
   ninguna pieza de ese día escrita.
 - **Falta:** pegar en la rutina del reel de las 12:30 y 20:30 el texto corregido de `docs/RUTINAS_NUBE.md` (hoy, si falta la pieza, se calla).
+- **Publicado** el 29/12 con el sí del dueño: «Publicalo» (PR 107).
+
+## Reyes: la página del 6 de enero también nombra las vísperas (29/12/2026)
+
+- **Pedido:** de las prioridades de la semana, el dueño dijo «Armalos» a los elegidos del finde y los planes de Reyes.
+- **Qué pasaba:** `/agenda/dia-de-reyes` muestra solo el 6/1, y lo propio de Reyes en la Ciudad es antes: los buzones rojos y la noche del martes 5.
+- **Decisión:** dos planes nuevos en la agenda, y el texto, la descripción y dos preguntas de esa página los nombran hasta el 5/1 (`src/events/reyes.ts`).
+  Va por fecha: en 2028 no aparece nada hasta releer las fuentes. No se tocan los accesos de fin de año, que son de otra página.
+- **Lo que la fuente no dice, se dice:** la Ciudad no publicó hasta qué día se reciben las cartas ni si es gratis; la ficha lo aclara y no pone «gratis».
 
 ## Páginas duplicadas en Google: las tres eran planes que pasaron o cambiaron de dirección (29/12/2026)
 
@@ -50,6 +59,12 @@
 - **Prioridades del analista y blog:** no se tomaron hoy (la sesión se fue en revisión y lugares). Pendiente: una guía de entretenimiento pago/noche.
 - **Motor de crecimiento:** sin propuestas aprobadas; no se hizo mejora de UX. Propuestas nuevas: #53 "Mañana llueve" en `/agenda/hoy`, #54 ficha de `open-park-land` con respuesta directa y FAQ, #55 plan de Año Nuevo compartible por WhatsApp.
 - 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Un lugar, una ficha: El Gato Negro y Osaka (29/12/2026)
+- **El Gato Negro:** `don-victoriano` y `el-gato-negro` eran el mismo local (Corrientes 1669). Turismo de la Ciudad lo llama «El Gato Negro (Don Victoriano)» y el catálogo de Bares Notables 2026 (Resolución 1225/2026) lista «El Gato Negro»: queda ese nombre. Conserva la foto, el sello y los datos de las dos; los buscadores y links viejos van con 301.
+- **Criterio nuevo:** cuando dos fichas de lugar son el mismo local, se unen en la del nombre oficial y la vieja entra en `LUGARES_UNIDOS` (`functions/_middleware.ts`). Antes de sumar un lugar, buscar también por dirección.
+- **Osaka:** sigue abierto en Concepción Arenal 2913. Leído el 29/12 en la página oficial de reservas (mesas para «Concepción» desde hoy), en la Guía Michelin (misma dirección) y en opiniones de noviembre y diciembre de 2026. La portada de Buenos Aires de su web solo da la dirección de Puerto Madero, que es otro local: de ahí la duda. Fuente de la ficha: la página oficial.
+- **Publicado:** a main el 29/12 con el sí del dueño: «Publicar» (PR 104).
 
 ## Civitatis prendido y clics medidos por partner (28/12/2026)
 

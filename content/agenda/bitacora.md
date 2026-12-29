@@ -67,6 +67,7 @@ Desde el 29/12/2026:
 - Año Nuevo en La Biblioteca Café: se ve `cur-ano-nuevo-biblioteca-cafe-2026` (hasta el 31/12/2026); queda oculta `teatrina-17foky6` (hasta el 31/12/2026).
 - Especial Año Nuevo en Michelangelo: se ve `cur-ano-nuevo-michelangelo-2026` (hasta el 31/12/2026); queda oculta `teatrina-m3el7l` (hasta el 31/12/2026).
 - Polenta: se ve `cur-ano-nuevo-polenta-deseo-2026` (hasta el 31/12/2026); queda oculta `teatrina-fhpzlf` (hasta el 31/12/2026).
+- Vestir mundos: se ve `cur-vestir-mundos-moderno` (hasta el 31/03/2027); queda oculta `linda-recorrido-publico-por-la-exposicion-vestir-mundos-1rgiw54` (hasta el 07/01/2027).
 - Bosques Umbral: se ve `cur-bosques-umbral-moderno` (hasta el 30/04/2027); queda oculta `tba-exposicion-bosques-umbral-nkl4vy` (hasta el 03/01/2027).
 - Karol G: Viajando por el mundo Tropitour: se ve `cur-karol-g-river-2027` (hasta el 05/02/2027); queda oculta `teatrina-karol-g-viajando-por-el-mundo-tropitour-1uoeyuu` (hasta el 05/02/2027).
 - U2: The Greatest Show On Earth World Tour: se ve `cur-u2-river-2027` (hasta el 29/03/2027); queda oculta `allaccess-u2-the-greatest-show-on-earth-world-tour-te3eo0` (hasta el 29/03/2027).
@@ -553,3 +554,9 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Año Nuevo:** no hay cronograma oficial de la Ciudad con fuegos para el 31/12/2026 en fuentes abiertas; la nota de Time Out solo trae cenas de restaurantes sin web oficial confirmable. No se publicó nada.
 - **No hecho hoy:** barrido de ticketeras y salas, 12 búsquedas, pistas de redes, radar, elegidos de enero y del finde (corrida corta; sin fuentes que abran). Siguen unas 20 fichas con "confirmá en la fuente".
 - 👤 Para el dueño: permitir cck.gob.ar y los dominios que no resuelven en la red del entorno de la nube (docs/AGENTES.md).
+
+## 2026-12-29 — elegidos del finde y Reyes (tarea del dueño: «Armalos»)
+- **elegidos: 5 para el finde 2027-01-02** (El Zanjón, Karayekov Big Band, PatinDay de Blanco, Muy Domingo, Blow Up Reloaded), con la página de cada uno abierta el 28 o el 29/12. No hace falta reescribirlos el jueves, salvo que uno se caiga. Salió el finde del 26/12, que ya pasó.
+- **Sumadas: 2, propias de Reyes.** Buzones rojos (buenosaires.gob.ar, noticia del 28/12; no dice hasta qué día ni si es gratis: queda hasta el 5/1 y sin «gratis») y la noche de las jugueterías del martes 5/1 (Linda). Muy Domingo pasa de 2 a 5 fechas de enero, según Plateanet.
+- **Ojo:** Karayekov está dos veces y se ve la copia de Teatrina (dura más): el elegido usa ese id.
+- **Afuera, sin fuente de este año:** calesitas gratis y llegada de los Reyes a la plaza (eran de enero de 2026), rosca gigante y shoppings.

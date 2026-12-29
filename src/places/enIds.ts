@@ -20,4 +20,5 @@ export const EN_PLACE_SLUGS: readonly string[] = [
   'museo-mundial-del-tango', 'museo-nacional-del-cabildo', 'madero-tango', 'rojo-tango', 'gala-tango',
   'plaza-san-martin', 'torre-monumental', 'biblioteca-nacional', 'parque-centenario', 'la-catedral-club',
   'san-isidro', 'isla-martin-garcia', 'paseo-de-la-historieta', 'museo-sivori', 'lujan',
+  'confiteria-la-ideal', '36-billares', 'temaiken', 'pasaje-lanin', 'la-casa-de-d10s',
 ];

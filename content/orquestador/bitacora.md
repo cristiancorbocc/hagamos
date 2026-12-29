@@ -3,6 +3,22 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (29/12/2026 11:30) · corrida completa (martes: UX/UI)
+
+**Estado: 🟡** (1 rojo en el parte: Threads 62 % en hora del 22 al 28/12, por el token invalidado que ya está pedido al dueño; 0 alarmas abiertas).
+
+- **Verificado de ayer:** la alarma #63 está cerrada (0 avisos `alarma` abiertos). Bebop, después de la agenda de las 03:30: **57 fichas, todas con hora** (0 «a confirmar»). `validate` del 29 y el 30/12 sin ✗, así que 29-6 y 2026-12-30 ya se rearmaron. Las fotos de Escapadas (Commons) se miran mañana 30/12, como estaba previsto.
+- **🟡 Fin de año flojo en la cola → `social-media-manager`:** `validate` daba 0 de 6 piezas a `/agenda/fin-de-ano` el 29, 1 de 7 el 30 y 1 de 7 el 31; la regla pide 2 por día, y es el pico del año (las IAs ya mandan 37 sesiones por semana, y redes → web bajó 41 %). Cambió el link y el cierre de 29-6, 29-8, 30-3, 30, 31-3 y 31, sin tocar los videos (6971bcf7, check en verde). **Verificado:** el 29 tiene 2, el 30 tiene 3 y el 31 tiene 3, sin el aviso de la regla.
+- **🔴 a verificar a las 23:30: los videos del 31/12.** `validate 2026-12-31` da ✗ «falta el video» en 6 piezas. `moldes-auto` no las pasa a la cola porque 31-6 dura 46,2 s (el máximo es 45), y una pieza mala frena el paso de todo el día. El arreglo es el PR #100, de otra sesión, que tiene **conflictos (mergeable_state dirty) y no va a entrar solo**. No lo toco porque no es mío. Si a las 23:30 no está en main, plan B: reservas a la misma hora con `scripts/social/reemplazo.mjs` para cada turno sin video del 31. Va como amarillo para ingeniería de redes: que la cola pase las piezas buenas aunque una del día falle (no lo hago hoy para no chocar con #100).
+- **🟡 Fallo chico (redes):** `node scripts/social/motivo-fecha.mjs <fecha>` no hace nada desde la línea de comandos («unsettled top-level await», parece un import circular con `threads.mjs`). Queda anotado para el próximo turno de ingeniería de redes. No frena la publicación.
+- **Control del martes · UX/UI:** `npm run qa:flujos` da **22 de 22 recorridos en verde**. Para que corra en la nube, el Playwright del proyecto pedía el headless 1255 y apunté al 1243 del entorno (solo pasa acá; en Actions instala el suyo). Recorrido con mis ojos a 375×667, en claro y oscuro: `/agenda/hoy` → ficha («Antes que se pudra el corazón») tiene foto real, Gratis, «Mandar al grupo» y «Cómo llegar» a la vista, y volver deja en `/agenda/hoy`. Sin trabas.
+
+**Mejora del día (M-2912):** `/agenda/este-finde` es la 2.ª landing (122 sesiones; las IAs mandan 56). Decía «2 y 3 de enero» y el feriado del viernes 1/1 estaba solo en la FAQ del pie. `guardian-ux` sumó bajo el título «El viernes 1 es feriado (Año Nuevo): planes de ese día →», que lleva a `/agenda/ano-nuevo`, sin cambiar el rango de «este finde» (9723f33e). **Verificado:** está en main y `ResumenLanding.test.tsx` da 10/10 (3 casos nuevos); el JS pesa 149,5 de 150 kB. Meta: rebote ≤ 15 % con ≥ 80 sesiones del 30/12 al 03/01 (`M-2912-este-finde-feriado`, lectura 04/01).
+
+**A verificar (23:30 y mañana):** los videos del 31/12 en la cola (PR #100 o reservas); que la cola del 1/1 aparezca con 2 piezas a `/agenda/ano-nuevo`; las fotos de Escapadas (plazo 30/12); que Threads vuelva cuando el dueño renueve el token.
+
+Nada nuevo para el dueño (el token de Threads sigue pendiente desde el 27/12).
+
 ## Orquestador (28/12/2026 11:30) · corrida completa (lunes: exactitud y redes)
 
 **Estado: 🔴 → 🟡** (3 rojos en el parte: resumen semanal sin salir, Threads 65 % en hora y un turno de hoy tarde en Threads. El resumen se arregló y se verificó; Threads espera el token del dueño).

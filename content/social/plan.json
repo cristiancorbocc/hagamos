@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-29T11:01:47.881Z",
+ "fetchedAt": "2026-12-29T15:31:41.566Z",
  "dias": {
   "2026-12-24": {
    "generado": "2026-12-22",
@@ -352,7 +352,7 @@
      "stem": "2027-01-01-6",
      "molde": "ciudad-numeros",
      "rol": "rinde",
-     "motivo": "rinde 1.33 (1 = promedio; 16 piezas)",
+     "motivo": "rinde 1.34 (1 = promedio; 16 piezas)",
      "mundo": "adrenalina"
     },
     {
@@ -360,7 +360,7 @@
      "stem": "2027-01-01-7",
      "molde": "barrio-que-no",
      "rol": "rinde",
-     "motivo": "rinde 1.48 (1 = promedio; 6 piezas)"
+     "motivo": "rinde 1.49 (1 = promedio; 6 piezas)"
     },
     {
      "hora": "22:00",

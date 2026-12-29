@@ -757,6 +757,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'Luján pairs the Basílica de Nuestra Señora de Luján with the Enrique Udaondo museum complex, which gathers the old Cabildo, the Viceroy’s House and transport museums. Everything surrounds the main square, so it is done on foot in a day.',
     tip: 'For a quieter visit, avoid the pilgrimage dates. Kids tend to love the old carriages and cars in the museum.',
   },
+  'confiteria-la-ideal': {
+    section: 'Historic cafés',
+    why: 'A 1912 confitería with a stained-glass dome, restored and reopened in 2022, in the downtown.',
+    about:
+      'Founded in 1912, Confitería La Ideal (Suipacha 384) closed in 2017 and reopened after a building restoration that ended in November 2022. Its great attraction is the century-old dome of 60 stained-glass panels, with original chandeliers, and its own laundry where what it sells is made. According to the City, in the 1970s its first floor became a milonga hall.',
+    tip: 'Check at the source what it offers today (café, milonga, classes): the page does not list current activities.',
+  },
+  '36-billares': {
+    section: 'Historic cafés',
+    why: 'A historic bar on Avenida de Mayo with billiard tables, tango and more than a century of history.',
+    about:
+      'A historic bar on Avenida de Mayo with more than a hundred years of history and a billiards hall in the basement. It keeps the spirit of an old-time porteño café and often has tango shows.',
+    tip: 'Add it to a walk along Avenida de Mayo, between Café Tortoni and Palacio Barolo.',
+  },
+  'temaiken': {
+    section: 'Day trips',
+    why: 'A bioparque with animals from around the world in natural settings, an hour from the city.',
+    about:
+      'A bioparque in Escobar dedicated to conservation, with animals from around the world in natural settings, an aquarium and walking routes. It is one of the most popular family outings from Buenos Aires.',
+    tip: 'Plan on a full day and arrive early; check the season’s hours on the official site.',
+  },
+  'pasaje-lanin': {
+    section: 'Sights and walks',
+    why: 'A whole block with the house fronts covered in colorful mosaics.',
+    about:
+      'A block in Barracas where the artist Marino Santa María covered the house fronts with colorful mosaics. It is an open-air art gallery, free and always open.',
+    tip: 'It is a short stop: add it to a walk through La Boca or San Telmo.',
+  },
+  'la-casa-de-d10s': {
+    section: 'Museums',
+    why: 'Maradona’s first own home, steps from the Argentinos Juniors stadium, now a museum with thousands of original objects.',
+    about:
+      'It is the first home owned by Diego Maradona and his family, given to him by Argentinos Juniors when he turned 18. It is at Lascano 2257, steps from the stadium that now carries his name, and holds more than 3,000 original objects. The Buenos Aires Legislature declared it of Sports, Tourist and Cultural Interest.',
+    tip: 'Make an afternoon of La Paternal: the house, the statue of Diego and the Argentinos stadium. Tickets are bought at the door or booked ahead; check the days at the source.',
+  },
 };
 
 /** Only facts read on the official site on the check date; no prices or hours (they change). */

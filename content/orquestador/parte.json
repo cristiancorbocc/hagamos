@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-29T02:38:21.320Z",
-  "fecha": "2026-12-28",
-  "hora": "23:38",
+  "generadoEn": "2026-12-29T14:40:18.947Z",
+  "fecha": "2026-12-29",
+  "hora": "11:40",
   "general": "🔴",
   "senales": [
     {
@@ -118,28 +118,13 @@
     }
   ],
   "turnos": {
-    "estado": "🔴",
-    "vencidos": 6,
-    "problemas": [
-      {
-        "fecha": "2026-12-28",
-        "hora": "08:00",
-        "stem": "2026-12-28-3",
-        "grave": true,
-        "falta": "salió 632 min tarde (threads)"
-      },
-      {
-        "fecha": "2026-12-28",
-        "hora": "12:30",
-        "stem": "2026-12-28",
-        "grave": true,
-        "falta": "salió 482 min tarde (threads)"
-      }
-    ]
+    "estado": "🟢",
+    "vencidos": 1,
+    "problemas": []
   },
   "puntualidad": {
     "estado": "🔴",
-    "nota": "21/12 al 27/12: 83 % en hora (161 de 194; Instagram 90 %, Facebook 88 %, TikTok (bandeja) 86 %, YouTube 89 %, Threads 65 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 1. Detalle: `node scripts/social/puntualidad.mjs`."
+    "nota": "22/12 al 28/12: 81 % en hora (156 de 193; Instagram 86 %, Facebook 86 %, TikTok (bandeja) 84 %, YouTube 89 %, Threads 62 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 1. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
     "estado": "🟢",
@@ -152,93 +137,94 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 382 ms) · 2122 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 392 ms) · 2168 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "748 (▲ 286 %)"
+        "842 (▲ 281 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "569 (▲ 318 %)"
+        "629 (▲ 293 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "76 %"
+        "75 %"
       ],
       [
         "Permanencia promedio",
-        "137 s (▼ 35 %)"
+        "135 s (▼ 32 %)"
       ],
       [
         "Meta del mes",
-        "1269 de 2000 (63.5 %) · ritmo 7 d 107/día · hace falta 183/día"
+        "1409 de 2000 (70.5 %) · ritmo 7 d 122/día · hace falta 197/día"
       ],
       [
         "↳ Google",
-        "279 sesiones (▲ 125 %) · 71 s · rebote 16 %"
+        "304 sesiones (▲ 116 %) · 71 s · rebote 15 %"
       ],
       [
         "↳ Bing",
-        "6 sesiones (=) · 10 s · rebote 67 %"
+        "7 sesiones (=) · 9 s · rebote 57 %"
       ],
       [
         "↳ Otros buscadores",
-        "5 sesiones (▲ 400 %) · 45 s · rebote 0 %"
+        "4 sesiones (▲ 100 %) · 36 s · rebote 0 %"
       ],
       [
         "↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude)",
-        "316 sesiones (▲ 31500 %) · 55 s · rebote 26 %"
+        "378 sesiones (▲ 12500 %) · 50 s · rebote 30 %"
       ],
       [
         "↳ Redes sociales",
-        "15 sesiones (▼ 44 %) · 112 s · rebote 33 %"
+        "16 sesiones (▼ 41 %) · 91 s · rebote 38 %"
       ],
       [
         "↳ Directo",
-        "126 sesiones (▲ 260 %) · 64 s · rebote 33 %"
+        "145 sesiones (▲ 254 %) · 74 s · rebote 38 %"
       ],
       [
         "↳ Las IAs mandan a",
-        "/agenda/este-finde (56) · /agenda/hoy (42) · /agenda/fin-de-ano (28) · /agenda/navidad (26) · /agenda/gratis (12) · 58 % a páginas de fecha"
+        "/agenda/hoy (62) · /agenda/este-finde (56) · /agenda/fin-de-ano (37) · /agenda/navidad (27) · /agenda/diciembre-2026 (12) · 60 % a páginas de fecha"
       ],
       [
         "↳ Qué hace esa gente",
-        "42 fueron a entradas o a la fuente · 3 compartieron · 3 guardaron"
+        "45 fueron a entradas o a la fuente · 3 compartieron · 3 guardaron"
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 1697 contra 2000.",
-      "Redes sociales cayó 44 % contra la semana anterior.",
+      "Meta del mes fuera de ritmo: proyección 1775 contra 2000.",
+      "Redes sociales cayó 41 % contra la semana anterior.",
       "Posible robot en Analytics: pantalla 432x984, Spanish, Argentina (San Nicolas de los Arroyos): 3 sesiones, 0 % con interacción, 0 s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md)."
     ]
   },
   "agenda": {
     "estado": "🟢",
-    "nota": "1304 planes vigentes · próximos 14 días: 93 % con hora (meta 90) y 60 % con costo confirmado (meta 80) · Firecrawl: quedan 512 de 1000 hasta el 06/01 (58 por día) · gasto del período por quién: curador 48, import-events 5, navegador 0 · lecturas gratis por el navegador propio: 56",
+    "nota": "1348 planes vigentes · próximos 14 días: 93 % con hora (meta 90) y 60 % con costo confirmado (meta 80) · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, AllAccess · Firecrawl: quedan 464 de 1000 hasta el 06/01 (56 por día) · gasto del período por quién: curador 50, import-events 6, navegador 0 · lecturas gratis por el navegador propio: 58",
     "cuenta": {
-      "total": 1304,
-      "stand-up": 36,
-      "Exposición": 75,
-      "Cine": 13,
-      "Música": 772,
-      "Teatro": 293,
-      "Paseo": 23,
-      "Otros": 16,
-      "Danza": 10,
-      "Fiesta": 65,
-      "Infantil": 11,
+      "total": 1348,
+      "stand-up": 39,
+      "Exposición": 80,
+      "Teatro": 296,
+      "Paseo": 39,
+      "Música": 769,
+      "Deporte": 4,
+      "Cine": 10,
+      "Otros": 25,
+      "Infantil": 18,
+      "Danza": 11,
+      "Fiesta": 71,
       "Gastronomía": 14,
-      "Deporte": 1,
       "Feria": 11
     }
   },
   "pedidos": [
-    "👤 Para el dueño: Commons bloquea la nube con 429 hace días; bajar las fotos desde otra red para que entren escapadas nuevas. _(content/escapadas/bitacora.md)_",
-    "👤 Para el dueño: igual que ayer, antes del 16/01 conviene que alguien con red mire a mano La Ópera y V_ONCE. _(content/guardian/bitacora.md)_"
+    "👤 Para el dueño: permitir cck.gob.ar y los dominios que no resuelven en la red del entorno de la nube (docs/AGENTES.md). _(content/agenda/bitacora.md)_",
+    "👤 Para el dueño: antes del 16/01 alguien con red debería mirar a mano V_ONCE, The Argentine Experience (¿Gorriti o Fitz Roy?) y si La Ópera es de verdad Bar Notable (ficha dice 2026; sin respaldo hallado). _(content/guardian/bitacora.md)_",
+    "👤 Para el dueño: propuesta (cambia cómo se ve el mapa): dar nombre visible al tocar un punto y mostrar \"Barrio\" como botones arriba del mapa, no dentro de Filtros. _(content/ux/bitacora.md)_"
   ],
   "avisos": [
     "🟡 El repo es una copia corta (shallow): las edades pueden salir falsas. Corré `git fetch --unshallow` y repetí."
@@ -248,22 +234,22 @@
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
       "estado": "🟢",
-      "atrasoMin": null,
-      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
+      "atrasoMin": 18,
+      "nota": "tocaba 12-29 03:30 ART; guardó 12-29 04:00, atraso 18 min"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
       "estado": "🟢",
-      "atrasoMin": null,
-      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
+      "atrasoMin": 15,
+      "nota": "tocaba 12-29 04:30 ART; guardó 12-29 04:48, atraso 15 min"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟢",
-      "atrasoMin": null,
-      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
+      "atrasoMin": 49,
+      "nota": "tocaba 12-29 06:00 ART; guardó 12-29 07:01, atraso 49 min"
     },
     {
       "id": "pistas-redes",
@@ -282,9 +268,9 @@
     {
       "id": "pistas-lectura",
       "nombre": "Pistas de Instagram: lectura real",
-      "estado": "🔴",
+      "estado": "🟢",
       "atrasoMin": null,
-      "nota": "no leyó ninguna (2026-12-28): Meta 100: Unsupported get request. Object with ID '17841440453287173' does not exist, cannot be loaded due to "
+      "nota": "leyó 12 de 13 cuentas (2026-12-29)"
     },
     {
       "id": "instagram-metricas",
@@ -303,42 +289,21 @@
     {
       "id": "prometido-Reporte diario (08:00)",
       "nombre": "Prometido: Reporte diario (08:00)",
-      "estado": "🟡",
-      "atrasoMin": null,
-      "nota": "GitHub no contestó"
-    },
-    {
-      "id": "prometido-Reporte semanal de visitas (lunes 08:15)",
-      "nombre": "Prometido: Reporte semanal de visitas (lunes 08:15)",
-      "estado": "🟡",
-      "atrasoMin": null,
-      "nota": "GitHub no contestó"
-    },
-    {
-      "id": "prometido-Análisis semanal de contenido (lunes 08:15)",
-      "nombre": "Prometido: Análisis semanal de contenido (lunes 08:15)",
-      "estado": "🟡",
-      "atrasoMin": null,
-      "nota": "GitHub no contestó"
-    },
-    {
-      "id": "prometido-Resumen de los lunes",
-      "nombre": "Prometido: Resumen de los lunes",
       "estado": "🟢",
       "atrasoMin": null,
-      "nota": "content/semanal/2026-12-28.md"
+      "nota": "08:02 · https://github.com/cristiancorbocc/hagamos/issues/99"
     }
   ],
   "fallosRedes": {
-    "estado": "🟡",
-    "nota": "1 fallo(s) sin recuperar entre ayer y hoy: threads ×1 (2026-12-27-4: Error validating access token: The session has been invalidated because the user changed t)"
+    "estado": "🟢",
+    "nota": "sin fallos sin recuperar (ayer y hoy)"
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 5/5 (tocaban 5 a las 23:38), último pin 2026-12-28 19:20.",
-    "hoy": 5,
-    "esperados": 5,
-    "ultimo": "2026-12-28 19:20",
+    "nota": "hoy 1/5 (tocaban 1 a las 11:40), último pin 2026-12-29 11:16.",
+    "hoy": 1,
+    "esperados": 1,
+    "ultimo": "2026-12-29 11:16",
     "errorsSeguidos": 0
   },
   "mediciones": {
@@ -353,8 +318,8 @@
   },
   "estadoMd": {
     "estado": "🟢",
-    "lineas": 121,
-    "nota": "121 líneas, dentro de la regla."
+    "lineas": 122,
+    "nota": "122 líneas, dentro de la regla."
   },
   "indexacion": {
     "estado": "🟢",
