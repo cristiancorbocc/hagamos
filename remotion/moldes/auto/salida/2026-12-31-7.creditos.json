@@ -1,0 +1,71 @@
+{
+ "fotos": {
+  "pu1": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-20897695",
+   "fuente": "Pexels",
+   "lugar": "puerto-madero"
+  },
+  "pu2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-21033402",
+   "fuente": "Pexels",
+   "lugar": "puerto-madero"
+  },
+  "pl1": {
+   "medida": [
+    3840,
+    2160
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Vista aérea del Planetario Galileo Galilei 07.jpg"
+  },
+  "pl2": {
+   "medida": [
+    3840,
+    2160
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Vista aérea del Planetario Galileo Galilei 08.jpg"
+  },
+  "mu1": {
+   "medida": [
+    2400,
+    1350
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-3857365",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "mu2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-8512617",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Dragon and Toast",
+  "credito": "Música: «Dragon and Toast», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
