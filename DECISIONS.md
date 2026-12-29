@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Cuatro planes con foto que muestra el plan (29/12/2026, dueño: «Cambiarlas»)
+
+- **Qué pasaba:** cuatro elegidos del finde y de Reyes tenían su foto bien puesta según las reglas, pero no contaba el plan: El Zanjón, una calle
+  cualquiera; PatinDay, una pista de atletismo; Blow Up, La Rural vacía; los buzones de Reyes, unos títeres.
+- **Fotos del lugar:** El Zanjón, sus galerías de ladrillo (banco `sala-el-zanjon`); los buzones, la foto de la ficha de El Viejo Buzón, con el buzón rojo.
+- **Fotos de la actividad, con aviso «Foto ilustrativa»:** PatinDay, un encuentro nocturno de rollers en un puerto (`plan-rollers`); Blow Up, una pileta de
+  pelotas con esferas y luces (`plan-inflables`). Son de Commons y no de esos eventos.
+- **Regla nueva:** si un plan se entiende por lo que se hace y no por la sala, su foto va en `PLAN_POOLS` (`src/photos/eventPhoto.ts`), antes que la de la sala.
+
 ## Redes: siguen las 6 por día en enero; 4 desde el 01/02/2027 (29/12/2026, dueño)
 
 - **Dueño:** «en enero ibamos a empezar por 4 publicaciones por día en redes sociales pero vamos a mantener las 6 hasta febrero». Reemplaza la baja
