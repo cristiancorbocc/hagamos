@@ -179,6 +179,7 @@ Un lugar y el dato que nadie cuenta. Una por semana como mucho (el dueño pidió
 
 ## Famoso por barrio (`"componente": "famoso"`; dueño, 29/12/2026)
 Una por día. La arma sola `node scripts/social/famoso-del-dia.mjs <fecha>` con los datos del juego: no la escribas a mano.
+El control de audio puede pedir revisar «barra juegos»: el transcriptor lo escribe como dirección web. No es un error; no cambies el cierre.
 
 ## Ajustes de la semana
 Los reescribe la rutina de redes los lunes a las 06:00 a partir de `content/social/datos/LEARNINGS.md` (dueño,
