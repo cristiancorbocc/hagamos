@@ -7,28 +7,29 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | al día | 2026-12-28 18:30 | 28 piezas de @chehagamos.ba, solo lectura, los lunes; 4 sin reconocer |
-| TikTok | al día | 2026-12-29 18:30 | hace 3 h |
-| YouTube | al día | 2026-12-29 21:00 | hace 0 h |
-| Facebook | al día | 2026-12-29 21:00 | hace 0 h |
-| Threads | al día | 2026-12-29 21:01 | hace 0 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2026-12-29 21:30 | hace 0 h |
+| YouTube | al día | 2026-12-29 21:44 | hace 0 h |
+| Facebook | al día | 2026-12-29 21:44 | hace 0 h |
+| Threads | al día | 2026-12-29 21:44 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-29 18:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-29 15:30 | 3 paseos gratis | – | – | – | – | – | – | – |
-| 2026-12-29 12:30 | Parque Sarmiento sin sufrir | – | – | – | – | 57 | 2 / 0 / 0 | 3.5 % |
+| 2026-12-29 12:30 | Parque Sarmiento sin sufrir | – | – | – | – | 71 | 2 / 0 / 0 | 2.8 % |
 | 2026-12-29 08:00 | ¿Hielo o volante? | – | – | – | – | – | – | – |
 | 2026-12-28 22:00 | 3 planes que se terminan | – | – | – | – | – | – | – |
 | 2026-12-28 20:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-28 19:33 |  | – | – | – | – | 453 | 14 / 0 / 0 | 3.1 % |
 | 2026-12-28 19:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 18:30 | La Basílica del Pilar en números | – | – | – | – | – | – | – |
-| 2026-12-28 15:30 | ¿La Casa Viacava está en Milán? | – | – | – | – | 302 | 3 / 1 / 0 | 1.3 % |
+| 2026-12-28 15:30 | ¿La Casa Viacava está en Milán? | – | – | – | – | 319 | 3 / 1 / 0 | 1.3 % |
 | 2026-12-28 12:30 | 3 planes gratis esta semana | – | – | – | – | 73 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-28 11:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 08:00 | Parque de los Niños sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-27 22:00 | 3 planes gratis para la semana | – | – | – | – | – | – | – |
 | 2026-12-27 20:30 | Plaza Lavalle sin sufrir | – | – | – | – | – | – | – |
-| 2026-12-27 18:30 | ¿Borges laburó en la Biblioteca Miguel Cané? | – | – | – | – | 387 | 8 / 1 / 0 | 2.3 % |
+| 2026-12-27 18:30 | ¿Borges laburó en la Biblioteca Miguel Cané? | – | – | – | – | 424 | 9 / 1 / 0 | 2.4 % |
 | 2026-12-27 15:30 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
 | 2026-12-27 12:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-27 08:00 | El Puente Transbordador en números | – | – | – | – | – | – | – |
