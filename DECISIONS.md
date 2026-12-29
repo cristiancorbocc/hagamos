@@ -12,6 +12,7 @@
 - **Prueba sin publicar (29/12, en GitHub, sin créditos y con otra versión de Chromium):** abrieron 37 de 49 fuentes en 47 segundos; 5 rechazan robots y 7 vinieron vacías.
   Quality Gate en seco: 275 publicadas, 0 descartadas. En la nube del curador se comprueba con la corrida del 30/12.
 - **Control:** queda en `content/curaduria/barrido.json`; el parte del orquestador pasa a amarillo si un día falta o si abre menos de la mitad.
+- **Publicado:** a main el 29/12 con el sí del dueño: «Sí, sumalos» (PR 101).
 - **Año Nuevo:** 15 planes para el 1, 2 y 3/1, cada uno con su página oficial abierta el 29/12. El 1/1 solo cuentan los que lo dicen por escrito (seis
   caminatas en inglés). Afuera: diez fiestas que solo estaban en Passline (regla del 08/12) y lo que cierra según el cronograma de la Ciudad.
 
