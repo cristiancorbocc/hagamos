@@ -4,6 +4,14 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
 
+## 2026-12-29 — curador gastronómico (corrida de las 15:00)
+
+- **Sumados (0):** ninguno. Mejor 0 perfectos que dudosos: Bar 9 de Julio (Mataderos) solo tiene la nota del Gobierno de la Ciudad de 2015 (Larrazábal 1270) y ninguna fuente de 2026 que pruebe que sigue abierto; Gardiner sigue sin coordenada en OSM; el resto de los candidatos no ganó una segunda fuente hoy.
+- **Re-verificados (3):** Las Cuartetas (San Nicolás; Wikipedia, sociedad de los empleados "vigente hasta hoy", y Canal26 13/09/2026, Corrientes 838), El Imperio de la Pizza (Chacarita; PizzaSpots verificada el 18/09/2026, abierta desde 1947, y Canal26 13/09/2026, Corrientes 6895) y La Mezzetta (Villa Ortúzar; PizzaSpots verificada el 18/09/2026, desde 1939, y Restaurant Guru actualizada el 02/12/2026, Álvarez Thomas 1321): `verified` 2026-12-29.
+- **Salió:** nadie.
+- **Fuentes que sirvieron o fallaron:** Yelp y Tripadvisor dan 403 con WebFetch; Time Out de Las Cuartetas da 404; iProfesional (13/08/2024) es vieja y no confirma apertura.
+- **Candidatos para mañana (20):** sin cambios; faltan segundas fuentes de 2026 para Bar 9 de Julio, Café Nostalgia, Bar Los Andes, Richmond y La Nueva Andaluza, y las de Versalles y Parque Avellaneda. Barrios sin nada: Agronomía, Vélez Sarsfield, Villa Lugano, Villa Real, Villa Riachuelo y Villa Soldati.
+
 ## 2026-12-29 — curador gastronómico
 
 - **Sumados (5):** Café Olimpo (Monte Castro; Irigoyen 1491), Bar del Glorias (Mataderos; Andalgalá 1982), El Coleccionista (Caballito; Av. Rivadavia 4929), Bar Bidou (San Nicolás; Av. Roque Sáenz Peña 858) y Petit Colón (San Nicolás; Libertad 505). Todos Bar Notable. Fuentes abiertas hoy: catálogo de Notables en El Observador (18/09/2026) y goargentina.travel (2026) para los cinco; el Glorias además Avispados (09/2026, participó de la Noche de los Bares Notables) y Time Out (28/07/2025). OSM da las coordenadas y el barrio. Fotos: solo Petit Colón (Commons CC BY-SA 4.0, mostrador de pastelería, mirada); los otros cuatro con foto de referencia (`photo: false`) porque Commons no tiene archivos de ellos. Total: 862 lugares. Tanda corta: lo pidió un encargo puntual; no hubo experiencias (karting, láser tag, etc.), solo gastronomía.

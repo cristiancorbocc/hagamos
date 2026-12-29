@@ -2,7 +2,7 @@
 
 Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso: `docs/PLAN_GASTRONOMIA.md`.
 
-**395 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
+**394 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
 
 | Rubro | Lugares |
 |---|---|
@@ -10,8 +10,8 @@ Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso
 | Parrillas | 29 |
 | Bodegones | 45 |
 | Pizzerías | 29 |
-| Cafés | 124 |
-| Bares | 170 |
+| Cafés | 123 |
+| Bares | 169 |
 | Heladerías | 20 |
 
 | Sello | Lugares |
@@ -74,7 +74,7 @@ los barrios de arriba y los rubros en 0.
 | Retiro | Centro | 19 | 5 | 0 | 0 | 1 | 5 | 11 | 0 | 0 |
 | San Telmo | Sur | 19 | 5 | 2 | 0 | 1 | 8 | 11 | 0 | 0 |
 | Villa Crespo | Palermo y Chacarita | 20 | 6 | 2 | 1 | 3 | 5 | 4 | 1 | 1 |
-| San Nicolás | Centro | 35 | 2 | 1 | 3 | 5 | 20 | 22 | 1 | 1 |
+| San Nicolás | Centro | 34 | 2 | 1 | 3 | 5 | 19 | 21 | 1 | 1 |
 | Palermo | Palermo y Chacarita | 79 | 19 | 7 | 2 | 3 | 14 | 38 | 4 | 6 |
 
 ## Candidatos
