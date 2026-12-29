@@ -16,7 +16,8 @@ el 04/12/2026.
 > 21/12 esta rutina escribe y manda a la cola los moldes sola, sin pedir ok**. En cada corrida:
 > 1. **Revisar lo armado (primero):** para cada pieza de la cola de hoy, mañana y pasado con video en
 >    `remotion/moldes/auto/salida/<stem>.hoja.jpg`, mirá la hoja a tamaño real contra la «Lista de control» de
->    `docs/REDES_MOLDES.md` (textos cortados, subtítulos pisados, fotos que no son el lugar, datos). Si algo falla,
+>    `docs/REDES_MOLDES.md` (textos cortados, subtítulos pisados, fotos que no son el lugar, datos)
+>    y leé `<stem>*.audio.json` si dice «revisar» (punto 16 de esa lista). Si algo falla,
 >    corregí `remotion/moldes/auto/piezas/<stem>.json` y borrá `remotion/moldes/auto/salida/<stem>.*` y
 >    `public/redes/v/<stem>.mp4*` en el mismo commit (en git está el vale `.mp4.nube.json`; el video, en el Release): el robot la rearma sola. Si no tiene arreglo, cambiá el tema.
 > 2. **Escribir pasado mañana (48 h antes), en TODA corrida desde el 20/12** (el 20/12 a las 06:00 la rutina vio «OK» y no escribió el martes 22): todos los turnos de `slotsFor(<pasado mañana>)` que no estén en la cola; `cobertura.mjs` los lista en «Para escribir HOY» y la corrida no termina mientras esa sección exista.

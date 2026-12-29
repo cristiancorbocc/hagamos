@@ -93,6 +93,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/social/puntualidad.mjs`, `por-pieza.mjs` | Puntualidad por red, turno y día (y registros perdidos); personas al sitio por pieza (`utm_content` o página y día) |
 | `scripts/social/video.mjs`, `render.mjs`, `sheet.mjs` | Video (ffmpeg/Remotion), placas y hoja de cuadros |
 | `scripts/social/validate.mjs`, `variedad.mjs`, `calidad.mjs` | Controles de cada publicación |
+| `scripts/social/oir.py`, `control-audio.mjs` | Lo que se oye en cada video contra su guion, antes de la cola (corre en `moldes-auto.yml`; 29/12/2026) |
 | `scripts/social/seleccionar.mjs`, `contexto-temporal.mjs` | Contexto calendario de cada turno (feriados de `content/feriados-ar.json`, finde XL, after office, clima) y candidatos; `--simular <pieza>` |
 | `scripts/social/plan-dia.mjs` | Molde de cada turno según lo que rinde y pruebas que se cierran solas (`content/social/plan.md`, `pruebas.json`); `--control <fecha>` |
 | `scripts/social/almacen-videos.mjs` | Videos fuera de git (26/12/2026): `guardar` sube el `.mp4` al Release `videos-redes` y deja su vale `.mp4.nube.json`; `traer` lo baja (`docs/MEDIOS_FUERA_DE_GIT.md`) |

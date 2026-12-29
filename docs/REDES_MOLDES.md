@@ -371,9 +371,12 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
 
 15. **Si el texto promete algo, la foto lo muestra** (28/12: «arte urbano» con dos casas sin murales). Ninguna escena larga
    de solo texto: en `ciudad-numeros`, `corte.desg.planos` pone fotos de fondo en los tres datos.
-16. **El audio se controla** (dueño, 28/12: «¿Por qué no escuchas el audio?»): Claude no oye, pero transcribe la voz con un
-    programa (faster-whisper, modelo small), la compara con el guion y mide volumen, saturación y silencios. Diferencias de
-    ortografía o números en cifras no cuentan. La entonación y el gusto los juzga el dueño.
+16. **El audio se controla solo** (dueño, 29/12: «Agrega el control del audio al robot»): `moldes-auto.yml` escribe lo que
+    se oye en cada versión (`oir.py`), lo compara con su guion (`control-audio.mjs`) y deja `salida/<stem>.audio.json`.
+    «grave» (falta un tramo, no hay voz, 3 s mudos, saturado): se rearma una vez y, si sigue mal, no pasa a la cola. Su turno lo cubre una reserva.
+    «revisar»: palabras que oyó distinto; no frena. Mirarlas al revisar la hoja: si es un nombre propio o una frase que
+    puede entenderse mal, reescribirla (o sumarla a `PORTENO` en `voz.py`); si se equivocó el transcriptor, seguir. Si el
+    transcriptor no anda, el video sale igual, con aviso. La entonación y el gusto los juzga el dueño.
 17. A o B: dos cosas para **hacer** esta semana, no dos bares por su historia (28/12: no gustó Roberto o Imperio).
 
 **Salida**

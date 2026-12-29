@@ -167,6 +167,19 @@ export function turnosVacios(dia, existentes, ahora) {
     .filter(({ stem }) => !existentes.includes(stem));
 }
 
+/**
+ * ¿Un molde de hoy llega a su turno sin video? Desde AVISO_TURNO_VACIO_MIN minutos antes entra una reserva, así la hora se
+ * cumple (29/12/2026: el control de audio puede dejar afuera un video roto). Hasta 6 h después, como un turno vacío.
+ * @param {any} post @param {string} stem @param {string} ahora HH:MM de Buenos Aires
+ */
+export function motivoSinVideo(post, stem, ahora, { videos = VIDEOS, existe = hayVideo } = {}) {
+  if (!post?.molde || !esPiezaDelDueno(post) || !/^\d{2}:\d{2}$/.test(post.publishAt ?? '')) return null;
+  const min = (/** @type {string} */ h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
+  const falta = min(post.publishAt) - min(ahora);
+  if (falta > AVISO_TURNO_VACIO_MIN || falta < -360) return null;
+  return existe(`${videos}/${stem}.mp4`) ? null : 'su video no está armado o no pasó el control de audio';
+}
+
 export const leerReservas = (dir = RESERVA) =>
   existsSync(dir)
     ? readdirSync(dir)
@@ -216,7 +229,8 @@ export function reemplazarDia(dia, { prueba = false, dirs = {}, agenda = leerAge
   for (const stem of queueStems(readdirSync(d.cola), dia)) {
     const post = leer(`${d.cola}/${stem}.json`, null);
     if (!post || post.reemplazo || yaResuelta(stem)) continue;
-    const motivo = motivoReemplazo(post, agenda, { stem, cola: colaOrdenada(d.cola) });
+    const motivo = motivoReemplazo(post, agenda, { stem, cola: colaOrdenada(d.cola) })
+      ?? (dia === (hoy ?? hoyBA) ? motivoSinVideo(post, stem, ahora ?? ahoraBA, { videos: d.videos }) : null);
     if (!motivo) continue;
     const elegido = elegirReserva(post, stem, { reservas, usadas, validar, contexto, sirve });
     if (!elegido) {
