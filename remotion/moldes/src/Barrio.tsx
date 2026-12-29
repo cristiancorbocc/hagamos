@@ -7,6 +7,7 @@
 import React from 'react';
 import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, Easing, random } from 'remotion';
+import { Efectos, ev } from './Efectos';
 import { NAR, TIN, SOL, PAP, F, clamp } from './Comercial2';
 import { Linea, Cortina, Subs, Web } from './Ritmo';
 import { Montaje, Progreso, Apertura, Puntaje, BEAT_M, type CorteM, type Plano } from './Mito';
@@ -196,20 +197,18 @@ export const Barrio: React.FC<{ c: CorteB }> = ({ c }) => {
           }} />
         </Sequence>
       ))}
-      {Array.from({ length: Math.floor(its[0].tClaim / BEAT_M) }, (_, b) => <Sequence key={'a' + b} from={fr(b * BEAT_M)}><Audio src={staticFile(b % 2 ? 'tic.wav' : 'golpe.wav')} volume={b % 2 ? 0.35 : 0.3} /></Sequence>)}
-      {its.map((r, i) => (
-        <React.Fragment key={'s' + i}>
-          <Sequence from={fr(r.tClaim) - 5}><Audio src={staticFile('whoosh.wav')} volume={0.45} /></Sequence>
-          <Sequence from={fr(r.tCount)}><Audio src={staticFile('subida.wav')} volume={0.5} /></Sequence>
-          {Array.from({ length: 9 }, (_, b) => <Sequence key={b} from={fr(r.tCount) + Math.round(b * BF / 3)}><Audio src={staticFile('tic.wav')} volume={b % 3 === 0 ? 0.75 : 0.3} /></Sequence>)}
-          <Sequence from={fr(r.tVer) - 1}><Audio src={staticFile('sello.wav')} volume={1} /></Sequence>
-          <Sequence from={fr(r.tVer)}><Audio src={staticFile('golpe.wav')} volume={0.7} /></Sequence>
-          <Sequence from={fr(r.tVer) + 16}><Audio src={staticFile('barrido.wav')} volume={0.35} /></Sequence>
-          <Sequence from={fr(r.tVer) + 36}><Audio src={staticFile('golpe.wav')} volume={0.4} /></Sequence>
-          <Sequence from={fr(r.tClave)}><Audio src={staticFile('tic.wav')} volume={0.5} /></Sequence>
-        </React.Fragment>
-      ))}
-      <Sequence from={fr(c.web.marca)}><Audio src={staticFile('golpe.wav')} volume={0.55} /></Sequence>
+      <Efectos lista={[
+        ...ev('apertura', [0]),
+        ...ev('fijo', Array.from({ length: Math.floor(its[0].tClaim / BEAT_M) }, (_, b) => fr(b * BEAT_M)).slice(1), 'tic', 0.35),
+        ...its.flatMap((r) => [
+          ...ev('pase', [fr(r.tClaim) - 5]),
+          ...ev('fijo', [fr(r.tCount)], 'subida', 0.45),
+          ...Array.from({ length: 9 }, (_, b) => ev('fijo', [fr(r.tCount) + Math.round(b * BF / 3)], 'tic', b % 3 === 0 ? 0.75 : 0.3)).flat(),
+          ...ev('fijo', [fr(r.tVer) - 1], 'sello', 0.9),
+          ...ev('acento', [fr(r.tVer) + 36, fr(r.tClave)]),
+        ]),
+        ...ev('cierre', [fr(c.web.marca)]),
+      ]} />
     </AbsoluteFill>
   );
 };

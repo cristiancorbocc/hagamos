@@ -9,6 +9,7 @@
 import React from 'react';
 import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from 'remotion';
+import { Efectos, ev } from './Efectos';
 import { NAR, TIN, SOL, F, clamp } from './Comercial2';
 import { Linea, Subs, Web } from './Ritmo';
 import { type Plano } from './Cielo';
@@ -250,7 +251,7 @@ export const EscapadaSinAuto: React.FC<{ c: CorteE }> = ({ c }) => {
     <Web c={c as any} dur={fr(c.fin2) - fr(c.web.desde - 0.1)} />,
   ];
   const fs = fr(c.gancho.tSello);
-  const golpes = [0, fs, fr(c.reveal.tNombre), fr(c.reveal.km.en), fr(c.reveal.planes.en), ...c.paradas.flatMap((p) => [fr(p.tTitulo), ...p.chips.map((x) => fr(x.en))]), fr(c.tip.tVuelta)];
+  const acentos = [fr(c.reveal.tNombre), fr(c.reveal.km.en), fr(c.reveal.planes.en), ...c.paradas.flatMap((p) => [fr(p.tTitulo), ...p.chips.map((x) => fr(x.en))]), fr(c.tip.tVuelta)];
   return (
     <AbsoluteFill style={{ background: '#000' }}>
       {escenas.map((el, i) => <Sequence key={i} from={fr(ts[i])} durationInFrames={Math.max(1, fr(ts[i + 1]) - fr(ts[i])) + (i < escenas.length - 1 ? 10 : 0)}>{el}</Sequence>)}
@@ -260,9 +261,11 @@ export const EscapadaSinAuto: React.FC<{ c: CorteE }> = ({ c }) => {
         const tt = x / FPS;
         return tt > c.fin2 - 1 ? Math.max(0, c.fin2 - tt) : 1;
       }} />}
-      {golpes.map((x, i) => <Sequence key={'g' + i} from={x}><Audio src={staticFile('golpe.wav')} volume={x === fs ? 1 : 0.4} /></Sequence>)}
-      {ts.slice(1, n + 4).map((t, i) => <Sequence key={'w' + i} from={fr(t)}><Audio src={staticFile('whoosh.wav')} volume={0.45} /></Sequence>)}
-      <Sequence from={fr(c.web.marca)}><Audio src={staticFile('golpe.wav')} volume={0.6} /></Sequence>
+      <Efectos lista={[
+        ...ev('apertura', [0]), ...ev('clave', [fs]), ...ev('acento', acentos),
+        ...ev('pase', ts.slice(1, n + 4).map(fr)),
+        ...ev('cierre', [fr(c.web.marca)]),
+      ]} />
     </AbsoluteFill>
   );
 };

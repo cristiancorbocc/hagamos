@@ -15,6 +15,7 @@
 //     con marcadores que se resuelven acá: "@k" (golpe en que arranca la parte k), "@k.voz", "@k.fin",
 //     "@k:palabra", "@k:palabra#2", "@k:palabra+0.2", "@desde" y "@marca" (cierre), "@fin2" (fin del video),
 //     "@foto:clave" (ruta de la foto) y "@credito:clave" («Autor, licencia»).
+import { MIRADA_DESDE, problemasDeEstirada } from '../../../scripts/social/fotos-criterio.mjs';
 import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -408,6 +409,12 @@ async function main() {
     console.log(`foto ${k}: ${f.file ?? (f.pexels ? 'pexels ' + f.pexels : f.cuadro ? 'cuadro ' + f.cuadro : f.flickr ? 'flickr ' + f.flickr : 'prensa ' + f.prensa.url)} ${r.medida.join('×')} · ${r.autor}, ${r.lic}`);
   }
 
+  // Dueño, 29/12/2026: «tienen que ser las mejores». Una foto estirada a más del doble sale borrosa en el celular.
+  if (s.stem >= MIRADA_DESDE) {
+    const borrosas = problemasDeEstirada(s, fotos);
+    if (borrosas.length) throw new Error(`fotos:\n  ${borrosas.join('\n  ')}`);
+  }
+
   const { c, fin, drop } = (s.tipo ?? 'dias') === 'segmentos' ? armarSegmentos(s, m, fotos) : armarDias(s, m, fotos);
   if (s.componente === 'rincon') {
     c.gancho.respuesta = respuestaDelGancho(s); // el sello dice lo mismo que la voz (dueño, 27/12/2026)
@@ -424,7 +431,7 @@ async function main() {
   if (largo) throw new Error(largo);
   console.log('voz:', c.palabras.map((x) => x.w).join(' '));
   const audio = { drop, beat: m.beat, musica: m.musica, musicaDesde: m.musicaDesde, fin };
-  writeFileSync(join(AUTO, 'corte.json'), JSON.stringify({ componente: s.componente, medidas, c, audio, fin }, null, 1));
+  writeFileSync(join(AUTO, 'corte.json'), JSON.stringify({ stem: s.stem, componente: s.componente, medidas, c, audio, fin }, null, 1));
   writeFileSync(join(AUTO, 'creditos.json'), JSON.stringify({ fotos, musica: s.musica }, null, 1));
   console.log(`listo: ${fin.toFixed(1)} s, drop ${drop.toFixed(2)} s (${Math.round((drop / fin) * 100)} %)`);
 }

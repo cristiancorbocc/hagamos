@@ -8,6 +8,7 @@
 import React from 'react';
 import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from 'remotion';
+import { Efectos, ev } from './Efectos';
 import { NAR, TIN, SOL, F, clamp } from './Comercial2';
 import { Linea, Subs, Web } from './Ritmo';
 import { type Plano } from './Cielo';
@@ -238,7 +239,7 @@ export const CiudadNumeros: React.FC<{ c: CorteN }> = ({ c }) => {
   ];
   const hablando = (x: number) => c.palabras.some((p) => x >= p.t - 0.12 && x <= p.t + p.d + 0.12);
   const fe = fr(c.gancho.tFin);
-  const golpes = [0, fe, fr(c.gancho.abajo.en), fr(c.gancho.chip.en), ...c.desg.partes.map((p) => fr(p.en)), fr(c.dato.sello.en), fr(c.dato.nombre.en), ...c.lista.nombres.map((x) => fr(x.en)), ...(c.fin.chip ? [fr(c.fin.chip.en)] : [])];
+  const acentos = [fr(c.gancho.abajo.en), fr(c.gancho.chip.en), ...c.desg.partes.map((p) => fr(p.en)), fr(c.dato.sello.en), fr(c.dato.nombre.en), ...c.lista.nombres.map((x) => fr(x.en)), ...(c.fin.chip ? [fr(c.fin.chip.en)] : [])];
   return (
     <AbsoluteFill style={{ background: '#000' }}>
       {escenas.map((el, i) => <Sequence key={i} from={fr(ts[i])} durationInFrames={Math.max(1, fr(ts[i + 1]) - fr(ts[i])) + (i < escenas.length - 1 ? 10 : 0)}>{el}</Sequence>)}
@@ -250,9 +251,11 @@ export const CiudadNumeros: React.FC<{ c: CorteN }> = ({ c }) => {
         const fin = tt > c.fin2 - 1 ? Math.max(0, c.fin2 - tt) : 1;
         return base * fin;
       }} />}
-      {golpes.map((x, i) => <Sequence key={'g' + i} from={x}><Audio src={staticFile('golpe.wav')} volume={x === fe ? 1 : 0.4} /></Sequence>)}
-      {ts.slice(1, 5).map((t, i) => <Sequence key={'w' + i} from={fr(t)}><Audio src={staticFile('whoosh.wav')} volume={0.45} /></Sequence>)}
-      <Sequence from={fr(c.web.marca)}><Audio src={staticFile('golpe.wav')} volume={0.6} /></Sequence>
+      <Efectos lista={[
+        ...ev('apertura', [0]), ...ev('clave', [fe]), ...ev('acento', acentos),
+        ...ev('pase', ts.slice(1, 5).map(fr)),
+        ...ev('cierre', [fr(c.web.marca)]),
+      ]} />
     </AbsoluteFill>
   );
 };

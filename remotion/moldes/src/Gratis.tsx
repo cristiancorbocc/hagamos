@@ -2,6 +2,7 @@ import React from 'react';
 import { cortinaDe } from './Cortina';
 import { espaciar } from './ritmoFotos';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
+import { Efectos, ev } from './Efectos';
 import {
   NAR, TIN, SOL, PAP, F, clamp, Toma, Letras, Cromatico, temblor, Grano, Fuga, Destello, Web, Subtitulos,
   type Encuadre, type Palabra,
@@ -292,17 +293,14 @@ export const Gratis: React.FC<{ c: CorteG; mapa: MapaG }> = ({ c, mapa }) => {
       <Audio src={staticFile(cortinaDe(c.musica))} startFrom={fr(c.musicaDesde)}
         volume={(f) => { const t = f / fps; const base = 1; /* cortina fija (dueño 13/12) */ return t > A.fin - 0.8 ? base * Math.max(0, (A.fin - t) / 0.8) : base; }} />
       {/* Un tic por fila, en el mismo cuadro en que aparece (dueño 20/12: «el sonido debería estar en sync»). */}
-      {Array.from({ length: lineas }, (_, i) => <Sequence key={'t' + i} from={fr(tTicket(c.gancho.tSello, i, lineas))}><Audio src={staticFile('tic.wav')} volume={0.55} /></Sequence>)}
-      <Sequence from={fr(c.gancho.tSello)}><Audio src={staticFile('sello.wav')} volume={0.95} /></Sequence>
-      <Sequence from={fr(c.gancho.tSello)}><Audio src={staticFile('golpe.wav')} volume={0.6} /></Sequence>
-      {A.dias.map((d, i) => <Sequence key={'b' + i} from={fr(d) - 2}><Audio src={staticFile('barrido.wav')} volume={0.6} /></Sequence>)}
-      {A.dias.map((d, i) => <Sequence key={'g' + i} from={fr(d) + 4}><Audio src={staticFile('golpe.wav')} volume={0.45} /></Sequence>)}
-      {[0, 1, 2].map((i) => <Sequence key={'p' + i} from={fr(A.tres) + 8 + i * 6 + 6}><Audio src={staticFile('pop.wav')} volume={0.6} /></Sequence>)}
-      <Sequence from={fr(A.gratis)}><Audio src={staticFile('sello.wav')} volume={0.9} /></Sequence>
-      <Sequence from={fr(A.gratis)}><Audio src={staticFile('golpe.wav')} volume={0.7} /></Sequence>
-      <Sequence from={fr(A.guarda)}><Audio src={staticFile('golpe.wav')} volume={0.75} /></Sequence>
-      <Sequence from={fr(c.web.desde) - 6}><Audio src={staticFile('barrido.wav')} volume={0.5} /></Sequence>
-      <Sequence from={fr(c.web.marca)}><Audio src={staticFile('golpe.wav')} volume={0.85} /></Sequence>
+      <Efectos lista={[
+        ...ev('fijo', Array.from({ length: lineas }, (_, i) => fr(tTicket(c.gancho.tSello, i, lineas))), 'tic', 0.55),
+        ...ev('fijo', [fr(c.gancho.tSello), fr(A.gratis)], 'sello', 0.9),
+        ...ev('pase', [...A.dias.map((d) => fr(d) - 2), fr(c.web.desde) - 6]),
+        ...ev('acento', [...A.dias.map((d) => fr(d) + 12), fr(A.guarda)]),
+        ...ev('fijo', [0, 1, 2].map((i) => fr(A.tres) + 14 + i * 6), 'pop', 0.5),
+        ...ev('cierre', [fr(c.web.marca)]),
+      ]} />
     </AbsoluteFill>
   );
 };

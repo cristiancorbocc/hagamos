@@ -4,10 +4,10 @@
  * de Elena por partes (cada parte arranca en un golpe de la música) y deja public/auto/corte.json.
  * Acá se monta el molde aprobado con ese contenido y la vara manifiesto (dueño, 15/12 y 18/12: «todos los moldes deberían
  * tener la personalidad de los videos comerciales sin repetir la música»): potencia del comercial (conPotencia), música
- * al golpe y un drop hacia el 40 % (la música se corta medio golpe y vuelve con destello y sacudón).
+ * al golpe y un drop hacia el 40 % (la música se corta medio golpe y vuelve con un recurso visual que rota: Drops.tsx).
  */
-import React from 'react';
-import { AbsoluteFill, Audio, Composition, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import React, { useMemo } from 'react';
+import { AbsoluteFill, Audio, Composition, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { FOTOS } from './Comercial2';
 import { cortinaDe } from './Cortina';
 import { conPotencia } from './Potencia';
@@ -22,6 +22,9 @@ import { Barrio } from './Barrio';
 import { RinconNo } from './Rincon';
 import { Salida } from './Salida';
 import { Detras } from './Detras';
+import { DirectorEfectos } from './Efectos';
+import { dropDe, semillaDe } from './directorEfectos';
+import { DropVisual, movimientoDelDrop } from './Drops';
 import { CieloV2 } from './CieloV2';
 import { FOTOS16 } from './fotos16';
 import mapa2 from '../datos/mapa2.json';
@@ -38,28 +41,29 @@ const COMPONENTES: Record<string, React.ComponentType<any>> = {
   barrio: conPotencia(Barrio as any), rincon: conPotencia(RinconNo as any), // 21/12/2026, dueño: «Dale»
 };
 
-/** Música, drop y sacudón por fuera del molde: el molde recibe una cortina muda y su diseño no se toca. */
+/** Música y drop por fuera del molde: el molde recibe una cortina muda y su diseño no se toca. */
 const ConDrop: React.FC<{ p: any }> = ({ p }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const M = COMPONENTES[p.componente];
   const { drop, beat, musica, musicaDesde, fin } = p.audio;
   const fd = Math.round(drop * fps), corte = Math.round((drop - beat / 2) * fps);
-  const flash = interpolate(f, [fd, fd + 2, fd + 7], [0, 0.85, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const sac = f >= fd && f < fd + 8 ? (1 - (f - fd) / 8) * 14 : 0;
+  const semilla = semillaDe(p.stem ?? '');
+  const visual = dropDe(semilla); // 29/12/2026, dueño: «una rotación de recursos para llamar la atención»
+  const contexto = useMemo(() => ({ drop: fd, semilla }), [fd, semilla]);
   return (
     <AbsoluteFill style={{ background: '#121212' }}>
-      <AbsoluteFill style={{ transform: `translate(${Math.sin(f * 2.7) * sac}px, ${Math.cos(f * 3.1) * sac}px) scale(${1 + sac / 400})` }}>
-        <M c={p.c} mapa={mapa2} m={p.c.mapa} />
+      <AbsoluteFill style={{ transform: movimientoDelDrop(visual.tipo, f - fd, f) }}>
+        <DirectorEfectos.Provider value={contexto}><M c={p.c} mapa={mapa2} m={p.c.mapa} /></DirectorEfectos.Provider>
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: '#fff', opacity: flash, pointerEvents: 'none' }} />
+      <DropVisual tipo={visual.tipo} f={f - fd} />
       <Audio src={staticFile(cortinaDe(musica))} startFrom={Math.round(musicaDesde * fps)} loop
         volume={(x) => {
           if (x >= corte && x < fd) return 0; // el drop: medio golpe de silencio
           const s = x / fps;
           return Math.min(1, s / 0.4) * (s > fin - 1 ? Math.max(0, fin - s) : 1);
         }} />
-      <Sequence from={fd}><Audio src={staticFile('golpe.wav')} volume={0.8} /></Sequence>
+      <Sequence from={fd}><Audio src={staticFile(`${visual.s}.wav`)} volume={visual.v} /></Sequence>
     </AbsoluteFill>
   );
 };

@@ -48,6 +48,16 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    - La toma que nombra o muestra un lugar tiene que ser ese lugar. Las demás (ambiente: ciudad, comida, tango, río,
      público) pueden ser **ilustrativas** con «Fotos ilustrativas» en el texto de la publicación. No cambies de tema
      porque falten fotos exactas de todo. Nunca IA, Google Maps ni Unsplash.
+4c. **Mirá cada foto antes de elegirla (dueño, 29/12/2026: «doble chequea las fotos… tienen que ser las mejores»; había salido la sala de un
+   teatro en obra en «3 planes gratis»).** El robot frena sin tu ayuda lo que está en obra, cerrado, descartado o estirado a más del doble
+   (`scripts/social/fotos-criterio.mjs`). Lo demás lo ves vos, abriendo la foto en grande:
+   - el lugar está **abierto y en uso**: sin andamios, persianas bajas, butacas tapadas ni carteles en blanco;
+   - se reconoce **en un segundo y en un celular**: luz buena, el lugar en el centro, sin cables ni autos que lo tapen;
+   - es **ese** lugar y no otro que se llama igual (el banco tenía 28 fotos de un parque «Buenos Aires» que está en San Pablo);
+   - la que **abre** el video es la más linda de todas, no la primera que apareció;
+   - muestra lo que la voz dice en ese momento.
+   Desde las piezas del 2/1/2027, una foto de Commons entra si tiene ✓ en el banco (`"apto": true`), si está en `content/social/banco/miradas.json`
+   o si la pieza trae `"ve": "<qué se ve: lugar, si está abierto, si es de día>"` al lado de `"file"`. Escribilo solo después de abrirla.
 4b. **Si Commons o los sitios oficiales no abren desde tu entorno (20 y 21/12: la rutina de las 06:00 dejó el martes 22 y el
    miércoles 23 vacíos porque no consiguió fotos; dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»):** no
    dejes el turno vacío. Armá la pieza con lo que ya está verificado en el repo: el banco `content/social/banco/commons.json`
@@ -120,6 +130,10 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
 10. Validá que el JSON parsea (`python3 -c "import json;json.load(open(...))"`).
 
 **A o B, «¿Qué porteño sos?» (dueño 18/12):** la pregunta va a la personalidad o al gusto de la persona, nunca repite el material del lugar («si te gusta descubrir lo nuevo, sos A»; no «si vas por el hormigón»).
+**Sonidos y recursos que llaman la atención (dueño, 29/12/2026: «controlar el abuso [de] ese sonido como un bombo… tener una rotación»):** no se
+eligen en la pieza. Los reparte `remotion/moldes/src/directorEfectos.ts`: tres bombos como mucho por video, y timbres, pases, apertura y golpe visual del drop que
+cambian de una pieza a la siguiente. Si tocás o sumás un molde, contale lo que pasa con `<Efectos lista={…}>`; nunca pongas `golpe.wav` a mano (lo frena una prueba).
+
 **Rotación (dueño 19/12):** cada día 6 moldes distintos, explorando primero los que tienen menos datos (`docs/REDES_MOLDES.md`, «Aprender y rotar»). Voz a +18 % (es el valor por defecto del armador) y nada lento al arranque.
 **Zona segura (dueño 18/12):** el armador ya deja libre la franja de abajo; no pongas `zonaAbajo` menor a 420.
 **Ya usados (no repetir música):** Hotrock, Cool Rock, Sax Rock and Roll, Motivator, Power Music, Volatile Reaction, Movement Proposition, Raving Energy, Rocket, Big Rock, Hitman.
