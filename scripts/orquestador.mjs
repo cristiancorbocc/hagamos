@@ -12,6 +12,7 @@ import {
 } from './lib/orquestador.mjs';
 import { ERRORES, evaluarPinterest } from './lib/pinterest-semaforo.mjs';
 import { lineaIndexacion } from './lib/indexacion.mjs';
+import { ARCHIVO as BARRIDO, estadoBarrido } from './lib/barrido.mjs';
 import { lineaSeguidores } from './lib/seguidores.mjs';
 import { archivosEnv, loadKey } from './firecrawl-scrape.mjs';
 import { gastoPorQuien, lecturasDe, leerLibro } from './lib/firecrawl-gasto.mjs';
@@ -287,6 +288,14 @@ const agenda = evaluarAgenda(
   if (fuentes.nota) {
     agenda.estado = peor(agenda.estado, fuentes.estado);
     agenda.nota += ` · ${fuentes.nota}`;
+  }
+}
+// Barrido de ticketeras y salas del curador (29/12/2026): si hoy no lo hizo, el orquestador lo despacha.
+{
+  const b = estadoBarrido(leerJson(BARRIDO), hoy);
+  if (b.nota) {
+    agenda.estado = peor(agenda.estado, b.estado);
+    agenda.nota += ` · ${b.nota}`;
   }
 }
 

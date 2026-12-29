@@ -82,6 +82,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `.claude/skills/watch/watch.mjs` | Mirar un video local con pocos cuadros (solo manual, nunca en workflows) |
 | `scripts/firecrawl-scrape.mjs` | Curadores: Markdown de páginas con JavaScript (Firecrawl, `FIRECRAWL_API_KEY`; automático si WebFetch vuelve vacío; en worktrees lee la clave de la copia principal) |
 | `scripts/social/meta-sonda.mjs`, `pinterest-vigia.mjs` | Sonda de solo lectura de métricas de Meta (`content/social/meta-sonda.json`) y vigía de Pinterest (rojo: >8 h sin pin o 2 errores) |
+| `scripts/barrido-curador.mjs` | Barrido diario del curador: lee todas las ticketeras y salas del catálogo que ningún robot importa, deja un texto por fuente y `content/curaduria/barrido.json` (lo mira el parte); `--solo=<ids>`, `--sin-firecrawl` |
 | `scripts/lib/navegador-lector.mjs` | Lector propio gratis (18/12/2026; va **primero** desde el 19/12, Firecrawl solo si no puede): Chromium sin cabeza (Playwright) → Markdown; lo usan `firecrawl-scrape.mjs` e `import-events.ts` sin clave, sin saldo, si Firecrawl falla o con `FIRECRAWL_SOLO_NAVEGADOR=1`; respeta robots.txt, solo http(s) públicos; libro con `quien=navegador`, `c:0`; sin Chromium (`npx playwright install chromium`) sigue como antes |
 | `scripts/check-*.mjs` | Peso, idioma ("app"), ortografía, JSON-LD y SEO técnico (`check-seo.mjs --reporte` → `content/seo/auditoria.md`) |
 | `scripts/qa-visual.mjs` | Capturas celular/compu, claro/oscuro, axe |
