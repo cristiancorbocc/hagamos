@@ -103,3 +103,24 @@ describe('Accesos a las respuestas del 31 (M-2612)', () => {
     expect(container.querySelector('.fecha-accesos')).toBeNull();
   });
 });
+
+describe('Feriado pegado al finde en /agenda/este-finde (M-2912)', () => {
+  const corto = (today: string, evs: AgendaEvent[]) =>
+    render(<ResumenLanding landing={landingFromPath('/agenda/este-finde', today)!} events={evs} today={today} parte="corto" />).container;
+  const en = (day: string) => ({ ...plan(day, `Plan ${day}`, 'teatro'), start: day, end: day });
+
+  it('el 1/1 viernes: acceso a Año Nuevo, con el dato del calendario', () => {
+    const a = corto('2026-12-30', [en('2027-01-01'), en('2027-01-02')]).querySelector('a[data-ev-label="finde-feriado"]')!;
+    expect(a.textContent).toBe('El viernes 1 es feriado (Año Nuevo): planes de ese día →');
+    expect(a.getAttribute('href')).toBe('/agenda/ano-nuevo');
+  });
+
+  it('sin planes ese día lleva a los findes largos', () => {
+    const a = corto('2026-12-30', [en('2027-01-02')]).querySelector('a[data-ev-label="finde-feriado"]')!;
+    expect(a.getAttribute('href')).toBe('/agenda/findes-largos');
+  });
+
+  it('un finde sin feriado queda igual', () => {
+    expect(corto('2027-01-12', [en('2027-01-16')]).querySelector('a[data-ev-label="finde-feriado"]')).toBeNull();
+  });
+});

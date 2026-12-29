@@ -6,7 +6,8 @@ import { landingSummary } from '../events/landingSummary';
 import { agendaSummary, categoriaSummary } from '../events/agendaSummary';
 import { categoryFromSlug } from '../events/categories';
 import { Link, useRouter } from '../router';
-import { fechasCercanas, type FechaEspecial } from '../events/fechas';
+import { diaLargo, fechasCercanas, type FechaEspecial } from '../events/fechas';
+import { FINDES_LARGOS_PATH, fechasDelFinde, findesLargos } from '../events/findesLargos';
 import { CalendarSubscribe } from './CalendarSubscribe';
 import { ElegidosFinde } from './ElegidosFinde';
 import { ListaCompleta } from './ListaCompleta';
@@ -79,6 +80,31 @@ function AccesoFecha({ today }: { today: string }) {
 }
 
 /**
+ * En /agenda/este-finde, si un feriado o día no laborable se pega al finde que se muestra (M-2912, 29/12/2026: el 1/1
+ * viernes, y la página decía solo "2 y 3 de enero"), el acceso a ese día. Sale del calendario oficial; el rango no cambia.
+ */
+function AccesoFeriado({ events, today }: { events: readonly AgendaEvent[]; today: string }) {
+  const [from, to] = whenRange('weekend', today);
+  const racha = findesLargos(today).find((f) => f.from <= to && f.to >= from);
+  if (!racha) return null;
+  const fechas = fechasDelFinde(racha, today);
+  const conPagina = (day: string) => fechas.find((f) => f.dates.includes(day) && filterEvents(events, day, today).length > 0);
+  const quedan = racha.feriados.filter((f) => f.fecha >= today);
+  const dia = quedan.find((f) => conPagina(f.fecha)) ?? quedan[0];
+  if (!dia) return null;
+  const fecha = conPagina(dia.fecha);
+  const [semana, numero] = diaLargo(dia.fecha).split(' ');
+  const que = dia.tipo === 'no_laborable' ? 'día no laborable' : 'feriado';
+  return (
+    <p>
+      <Link to={fecha ? `/agenda/${fecha.slug}` : FINDES_LARGOS_PATH} className="btn btn--primary" data-ev="explore" data-ev-id={fecha ? `fecha-${fecha.slug}` : 'findes-largos'} data-ev-label="finde-feriado">
+        El {semana} {numero} es {que}{racha.aConfirmar ? ' a confirmar' : ''} ({dia.nombre}): {fecha ? 'planes de ese día' : 'el finde largo'} →
+      </Link>
+    </p>
+  );
+}
+
+/**
  * Respuesta directa (arriba) y preguntas frecuentes (abajo) de las páginas de hoy, el finde y las fechas especiales:
  * las mismas que el JSON-LD de la página. Se baja aparte, solo en esas páginas (SEO-01, 09/12/2026: presupuesto de
  * 150 kB de la primera visita); el pre-render la registra en `ssrComponents` y `preloadRoute` la trae antes de montar,
@@ -139,7 +165,8 @@ export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { 
   }
   // Sin landing: /agenda (o una categoría): agendaSummary.ts (GEO, 11/12/2026).
   const s = !landing ? (categoria ? categoriaSummary(categoria, events, today) : agendaSummary(events, today)) : landing.fecha ? fechaSummary(landing, events, today) : landingSummary(landing, events, today);
-  const acceso = parte === 'corto' && landing?.path === '/agenda/hoy' ? <AccesoFecha today={today} /> : null;
+  const acceso =
+    parte !== 'corto' ? null : landing?.path === '/agenda/hoy' ? <AccesoFecha today={today} /> : landing?.path === '/agenda/este-finde' ? <AccesoFeriado events={events} today={today} /> : null;
   if (!s) return acceso;
   if (parte === 'accesos') return landing && !landing.pasada ? <Accesos day={landing.when} /> : null;
   if (parte === 'corto')
