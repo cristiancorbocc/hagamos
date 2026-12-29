@@ -3,7 +3,7 @@
   "publishAt": "20:30",
   "pillar": "Noche y música",
   "molde": "ciudad-numeros",
-  "estilo": "papel",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "La Ventana, en San Telmo, en números: 32 artistas en escena #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "link": "https://www.chehagamos.com/agenda/fin-de-ano",
   "piezaDelDueno": {

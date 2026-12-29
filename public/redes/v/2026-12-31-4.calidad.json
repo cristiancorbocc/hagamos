@@ -1,0 +1,25 @@
+{
+  "guion": "bc9d4dc69ba068d1",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3382214,
+  "seconds": 35,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-29",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-29T14:58:56.641Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "a4db90e6f0527cc6263abb8d34c4dfb89a72be67834fdd96ec09c5a5a4ccce5e"
+}

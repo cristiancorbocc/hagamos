@@ -47,6 +47,12 @@
 - **Motor de crecimiento:** sin propuestas aprobadas; no se hizo mejora de UX. Propuestas nuevas: #53 "Mañana llueve" en `/agenda/hoy`, #54 ficha de `open-park-land` con respuesta directa y FAQ, #55 plan de Año Nuevo compartible por WhatsApp.
 - 👤 Para el dueño: elegir propuesta (Aprobado el #N).
 
+## Un lugar, una ficha: El Gato Negro y Osaka (29/12/2026)
+- **El Gato Negro:** `don-victoriano` y `el-gato-negro` eran el mismo local (Corrientes 1669). Turismo de la Ciudad lo llama «El Gato Negro (Don Victoriano)» y el catálogo de Bares Notables 2026 (Resolución 1225/2026) lista «El Gato Negro»: queda ese nombre. Conserva la foto, el sello y los datos de las dos; los buscadores y links viejos van con 301.
+- **Criterio nuevo:** cuando dos fichas de lugar son el mismo local, se unen en la del nombre oficial y la vieja entra en `LUGARES_UNIDOS` (`functions/_middleware.ts`). Antes de sumar un lugar, buscar también por dirección.
+- **Osaka:** sigue abierto en Concepción Arenal 2913. Leído el 29/12 en la página oficial de reservas (mesas para «Concepción» desde hoy), en la Guía Michelin (misma dirección) y en opiniones de noviembre y diciembre de 2026. La portada de Buenos Aires de su web solo da la dirección de Puerto Madero, que es otro local: de ahí la duda. Fuente de la ficha: la página oficial.
+- **Publicado:** a main el 29/12 con el sí del dueño: «Publicar» (PR 104).
+
 ## Civitatis prendido y clics medidos por partner (28/12/2026)
 
 - Dueño: «Me gustaría que midamos el clic en cada uno de los partners». Cada clic es `affiliate_click` en GA4 con el partner (`content_type`) y la
