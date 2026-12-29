@@ -40,7 +40,7 @@ acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo pla
 ### Tanda 3 (22/12/2026)
 
 - **Datos propios:** `/planes/gratis-por-barrio` (`src/planes/gratisDatos.ts`) cuenta en cada publicación los planes gratis por barrio (30 días) y por finde, con método y fecha; el mismo conteo sale en `/api/gratis.json`. Ningún número se escribe a mano.
-- **Direcciones de actividades nuevas:** `<fuente>-<título>-<código>` (`src/events/idsLegibles.ts`, corre en el importador). Una dirección guardada nunca cambia, aunque cambie el título. Los lectores siguen armando `<fuente>-<código>`.
+- **Direcciones de actividades nuevas:** `<fuente>-<título>-<código>` (`src/events/idsLegibles.ts`, corre en el importador). Una dirección guardada nunca cambia, aunque cambie el título. Un plan que falta unos días y vuelve recupera la última que tuvo, y la vieja sin título va con 301 a la ficha de hoy (29/12/2026). Los lectores siguen armando `<fuente>-<código>`.
 - **Agenda del navegador:** `vite.config.ts` la entrega validada y sin repetidos; el HTML, el importador y los tests siguen con los archivos enteros.
 
 ## 3. Controles automáticos

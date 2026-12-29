@@ -746,6 +746,8 @@ async function main(): Promise<void> {
   const leidas: FichasLeidas =
     leidasArchivo && typeof leidasArchivo === 'object' && !Array.isArray(leidasArchivo) ? { ...(leidasArchivo as FichasLeidas) } : {};
 
+  const idsLeidos = leerJson(retiradasFile);
+  const idsConocidos: readonly unknown[] = Array.isArray(idsLeidos) ? idsLeidos : [];
   if (!SOLO_CURADURIA && !SIN_RED) {
     for (const [i, source] of ENABLED_SOURCES.filter((s) => !SOLO_FUENTES || SOLO_FUENTES.includes(s.id)).entries()) {
       if (i > 0) await sleep(10_000);
@@ -755,8 +757,8 @@ async function main(): Promise<void> {
         const curados = leerJson(curatedFile);
         const leidos = source.id === 'linda' ? soloLoQueFalta(enteros, existing, [...existing, ...incoming, ...(Array.isArray(curados) ? curados : [])]) : enteros;
         if (source.id === 'linda') console.log(`LINDA: ${enteros.length} vigentes, ${leidos.length} que no tenía otra fuente`);
-        // Lo nuevo sale con dirección legible; lo guardado conserva la suya (SA-06).
-        const events = conIdsLegibles(leidos, existing);
+        // Lo nuevo sale con dirección legible; lo guardado y lo que vuelve después de faltar conservan la suya (SA-06).
+        const events = conIdsLegibles(leidos, existing, idsConocidos);
         incoming.push(...events);
         existing = sinBajas(existing, events, source.id, today);
         reports.push(report);

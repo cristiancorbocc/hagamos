@@ -171,10 +171,17 @@ for (const e of server.ENDED_EVENTS) if (!terminadas.includes(e)) redirecciones[
 for (const slug of server.findesPasados(today)) redirecciones[slug] ??= 'este-finde';
 // Lo que tuvo ficha y ya no la tiene (tope, 45 días o salió de los datos) tampoco da 404 (23/12/2026).
 const retiradas = ['retiradas', 'terminadas'].flatMap((n) => JSON.parse(readFileSync(`content/curaduria/${n}.json`, 'utf8')));
+// Si el plan sigue con otra dirección (las que llevan el título, desde el 23/12), va a su ficha de hoy y no a "Este
+// finde": el 29/12/2026 eran 26 planes vigentes, y Google perdía la página que ya conocía.
+const conDireccion = [...conFicha, ...Object.keys(redirecciones)];
 for (const r of retiradas) {
   const id = typeof r === 'string' ? r : r.id;
-  if (!conFicha.has(id)) redirecciones[id] ??= 'este-finde';
+  if (conFicha.has(id) || Object.hasOwn(redirecciones, id)) continue;
+  const hoy = server.direccionDeHoy(id, conDireccion);
+  redirecciones[id] = hoy ? (redirecciones[hoy] ?? hoy) : 'este-finde';
 }
+// Lo que tiene página nunca redirige (29/12/2026): en la lista de retiradas había páginas de fecha, como fin-de-ano.
+for (const { path } of pages) if (path.startsWith('/agenda/')) delete redirecciones[path.slice('/agenda/'.length)];
 const redireccionesFile = join(dist, server.AGENDA_REDIRECCIONES_PATH.slice(1));
 mkdirSync(dirname(redireccionesFile), { recursive: true });
 writeFileSync(redireccionesFile, `${JSON.stringify(redirecciones, null, 1)}
