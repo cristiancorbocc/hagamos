@@ -1,0 +1,119 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    1920,
+    1150
+   ],
+   "autor": "prensa de La Ventana",
+   "lic": "foto de prensa",
+   "archivo": "https://laventanaweb.com/images/salon.jpg",
+   "fuente": "prensa",
+   "pagina": "https://laventanaweb.com/es"
+  },
+  "n2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-33731287",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n3": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-33731188",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n4": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-2188012",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n5": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-33731252",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n6": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-1709920",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "m1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-374877",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "m2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-33731252",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "m3": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-4110415",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "m4": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-1709920",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Dirt Rhodes",
+  "credito": "Música: «Dirt Rhodes», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
