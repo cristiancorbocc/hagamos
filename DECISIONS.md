@@ -7,8 +7,8 @@
 - **Lo que se midió:** 187 de las 206 fotos de Commons usadas desde el 25/12 no las había mirado nadie. En 29 videos del 27 al 31/12 había 12,7 bombos
   por video, uno cada 3 s, y 21 arrancaban con uno; casi todo lo demás era el mismo barrido.
 - **Fotos:** `scripts/social/fotos-criterio.mjs` frena lo que está en obra, cerrado o descartado (desde el 30/12) y, desde las piezas del 2/1, las de Commons
-  que nadie miró y las estiradas a más del doble. Se miraron unas 440 del banco: 98 con ✓ y 85 descartadas (43 en obra o cerradas, 28 de un parque de San Pablo que se
-  llama Buenos Aires, 14 retratos u otras). Las de las reservas y piezas guardadas quedaron miradas en `content/social/banco/miradas.json`.
+  que nadie miró y las estiradas a más del doble. Se miraron unas 550 del banco: 132 con ✓ y 95 descartadas (43 en obra o cerradas, 28 de un parque de San Pablo que se
+  llama Buenos Aires y el resto, retratos u oscuras). Las de las reservas y piezas guardadas quedaron miradas en `content/social/banco/miradas.json`.
 - **Sonido:** un solo lugar decide qué suena (`remotion/moldes/src/directorEfectos.ts`). Tres bombos como mucho por video y nunca dos a menos de 4 s.
   Lo demás usa nueve sonidos nuevos, propios y más suaves, que cambian de pieza en pieza; muchos carteles entran callados.
 - **Imagen:** el golpe visual del medio del video era siempre el mismo destello blanco; ahora rota entre cinco. Cambia lo decidido el 13/12 (drop
