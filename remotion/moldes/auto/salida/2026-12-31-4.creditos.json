@@ -1,0 +1,141 @@
+{
+ "fotos": {
+  "ent": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-36948103",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "par": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-18299587",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "piz": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5056621",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "asa": {
+   "medida": [
+    3624,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-32875726",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "pi2": {
+   "medida": [
+    1920,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-22797802",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "fer": {
+   "medida": [
+    1347,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-13246779",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "fe2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-34233503",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "le1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-9621275",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "le2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-31545665",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "le3": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-33397990",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "cu1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-2210543",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "cu2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-976862",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Groove Grove",
+  "credito": "Música: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
