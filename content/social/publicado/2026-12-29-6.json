@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-29T18:30:04.672Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1966343571019532",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-29-6",
     "texto_final": "Viernes 1 (feriado): recorrida por Villa Devoto desde la esquina Diego Armando Maradona. Sábado 2: Pasaje Lanín, en Barracas, tres cuadras de casas con mosaicos de Marino Santa María. Domingo 3: Plaza Clemente, en Colegiales, con su observatorio de mariposas. Fotos ilustrativas. Confirmalo en la fuente. ¿Y el 31? Más de 60 planes del 31, por hora: https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Gonna Start», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y prensa de la Ciudad de Buenos Aires (créditos en el video)\n\n#buenosaires #gratis #planes",
     "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
