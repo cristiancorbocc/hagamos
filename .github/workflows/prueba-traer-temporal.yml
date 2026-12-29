@@ -1,0 +1,29 @@
+# Temporal (prueba de redes 29/12): deja lo que armaron las otras pruebas en una rama aparte para poder mirarlo. Se borra al terminar.
+name: Prueba traer temporal
+on:
+  push:
+    branches: [pruebas/redes-29-12]
+    paths: ['.github/prueba/traer.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "run=$(jq -r .run .github/prueba/traer.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ steps.r.outputs.run }}
+          github-token: ${{ github.token }}
+          path: /tmp/salida
+      - env:
+          TOKEN: ${{ github.token }}
+          RUN: ${{ steps.r.outputs.run }}
+        run: |
+          cd /tmp/salida && git init -q -b s && git add -A
+          git -c user.name=prueba -c user.email=prueba@users.noreply.github.com commit -qm "Salida de prueba $RUN"
+          git push -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" "s:refs/heads/pruebas/salida-$RUN"
