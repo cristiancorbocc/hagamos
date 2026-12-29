@@ -1,0 +1,54 @@
+{
+ "fotos": {
+  "i1": {
+   "medida": [
+    2400,
+    1599
+   ],
+   "autor": "HalloweenHJB",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Edificio Otto Wulff-estatuas-TM.jpg"
+  },
+  "i2": {
+   "medida": [
+    1920,
+    2400
+   ],
+   "autor": "Deensel",
+   "lic": "CC BY 2.0",
+   "archivo": "Edificio Otto Wulff (41376258912).jpg"
+  },
+  "i3": {
+   "medida": [
+    1796,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Edificio Otto Wulff, 01.jpg"
+  },
+  "i4": {
+   "medida": [
+    1796,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Edificio Otto Wulff, 02.jpg"
+  },
+  "i5": {
+   "medida": [
+    2400,
+    1802
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Cariátides Edificio Otto Wulff 01.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Mighty Like Us",
+  "credito": "Música: «Mighty Like Us», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
