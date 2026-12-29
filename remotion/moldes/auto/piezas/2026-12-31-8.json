@@ -62,13 +62,13 @@
    "k": "b",
    "gap": 0.3,
    "minBeats": 8,
-   "texto": "B: en Bar Mágico ves magia de cerca, en una sala para treinta personas, y te tomás un trago entre show y show. El sábado hay función."
+   "texto": "B: en Bar Mágico ves magia de cerca, en una sala para treinta personas, con un trago entre show y show. El sábado hay función."
   },
   {
    "k": "duelo",
    "gap": 0.5,
    "minBeats": 6,
-   "texto": "Los dos son pagos. A se reserva y se cena. B va con entrada y te asombrás sin entender cómo lo hacen."
+   "texto": "Los dos son pagos. A se reserva y se cena. B va con entrada y te asombrás."
   },
   {
    "k": "porteno",
@@ -298,7 +298,7 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Empanadas en The Argentine Experience, en Palermo, o magia en Bar Mágico, en Constitución? Sin tibios, elegí uno."
+     "texto": "¿Empanadas en The Argentine Experience, en Palermo, o magia en Bar Mágico, en Constitución? Sin tibios."
     },
     {
      "k": "a",
@@ -306,11 +306,11 @@
     },
     {
      "k": "b",
-     "texto": "Si vas por la B, en Bar Mágico, ves magia de cerca, en una sala para treinta personas, y te tomás un trago entre show y show. El sábado hay función."
+     "texto": "Si vas por la B, en Bar Mágico, ves magia de cerca, en una sala para treinta personas, con un trago entre show y show. El sábado hay función."
     },
     {
      "k": "duelo",
-     "texto": "Los dos son pagos. A se reserva y se cena. B va con entrada y te asombrás sin entender cómo lo hacen."
+     "texto": "Los dos son pagos. A se reserva y se cena. B va con entrada y te asombrás."
     },
     {
      "k": "porteno",
@@ -339,11 +339,11 @@
     },
     {
      "k": "b",
-     "texto": "B: Bar Mágico está en Carlos Calvo 1631, en Constitución. Ves magia de cerca en una sala para treinta personas y te tomás un trago entre show y show. El sábado dos hay función."
+     "texto": "B: en Bar Mágico, en Constitución, ves magia de cerca en una sala para treinta personas, con un trago entre show y show. El sábado dos hay función."
     },
     {
      "k": "duelo",
-     "texto": "Los dos son pagos. A se reserva y se cena. B va con entrada y te asombrás sin entender cómo lo hacen."
+     "texto": "Los dos son pagos. A se reserva y se cena. B va con entrada y te asombrás."
     },
     {
      "k": "porteno",
