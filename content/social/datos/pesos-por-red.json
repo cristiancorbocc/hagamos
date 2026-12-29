@@ -1058,7 +1058,7 @@
     },
     "Gratis": {
      "n": 15,
-     "seguidores": 1658,
+     "seguidores": 1659,
      "indice": 1.06
     },
     "¿Adiviná dónde es?": {
@@ -1238,7 +1238,7 @@
     },
     "Historia y datos": {
      "n": 24,
-     "seguidores": 2306,
+     "seguidores": 2308,
      "indice": 0.94
     },
     "Paseos": {
@@ -1248,7 +1248,7 @@
     },
     "Barrios": {
      "n": 5,
-     "seguidores": 1026,
+     "seguidores": 1027,
      "indice": 1.61
     },
     "Agenda": {
@@ -1260,17 +1260,17 @@
    "turnos": {
     "noche": {
      "n": 72,
-     "seguidores": 7098,
+     "seguidores": 7099,
      "indice": 0.95
     },
     "tarde": {
      "n": 51,
-     "seguidores": 5601,
+     "seguidores": 5603,
      "indice": 1.06
     },
     "mañana": {
      "n": 33,
-     "seguidores": 3462,
+     "seguidores": 3463,
      "indice": 1.01
     }
    },
@@ -1307,7 +1307,7 @@
     },
     "sin-molde × Gratis": {
      "n": 4,
-     "seguidores": 1312,
+     "seguidores": 1313,
      "indice": 2.24
     },
     "sin-molde × ¿Adiviná dónde es?": {
@@ -1532,8 +1532,8 @@
     },
     "de-que-barrio × Historia y datos": {
      "n": 4,
-     "seguidores": 98,
-     "indice": 0.56
+     "seguidores": 100,
+     "indice": 0.57
     },
     "sin-sufrir × Gratis": {
      "n": 1,
@@ -1552,8 +1552,8 @@
     },
     "barrio-que-no × Barrios": {
      "n": 4,
-     "seguidores": 896,
-     "indice": 1.66
+     "seguidores": 897,
+     "indice": 1.67
     },
     "a-o-b × Paseos": {
      "n": 5,

@@ -9,11 +9,11 @@
 ## Personas al sitio por pieza (GA4, últimos 28 días, hasta ayer; personas = sesiones desde Argentina)
 - 2026-12-06-8 · 1 persona (Threads 1; por página y día) · /lugares/tipo/coctelerias
 - Por destino: /lugares/tipo/… 1 persona.
-- Sin pieza: 46 personas (bio o perfil de Instagram 39, WhatsApp 5, sin pieza que coincida 2). Total desde redes: 47 personas.
+- Sin pieza: 48 personas (bio o perfil de Instagram 41, WhatsApp 5, sin pieza que coincida 2). Total desde redes: 49 personas.
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 39 (antes 48).
-- Vistas por pieza: **440** (antes 320) ↑
+- Vistas por pieza: **441** (antes 320) ↑
 - Alcance por pieza (cuentas únicas, Instagram): **160** (antes 0) ↑
 - Retención media: **s/d** (antes s/d)
 - Guardados + compartidos + comentarios cada 1.000 vistas: **3.3** (antes 2.2) ↑
