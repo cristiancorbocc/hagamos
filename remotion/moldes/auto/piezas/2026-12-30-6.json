@@ -26,9 +26,6 @@
     "c3": {
       "file": "Teatro Regio, interior 03.jpg"
     },
-    "v1": {
-      "file": "Teatro Avenida 1.JPG"
-    },
     "v2": {
       "file": "Teatro Avenida-Cúpula.jpg"
     },
@@ -124,20 +121,6 @@
         ],
         "planos": [
           {
-            "src": "@foto:c1",
-            "a": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.8
-            },
-            "b": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.656
-            },
-            "credito": "@credito:c1"
-          },
-          {
             "src": "@foto:c2",
             "a": {
               "x": 0.5,
@@ -150,6 +133,20 @@
               "w": 0.574
             },
             "credito": "@credito:c2"
+          },
+          {
+            "src": "@foto:c1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.8
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.656
+            },
+            "credito": "@credito:c1"
           },
           {
             "src": "@foto:c3",
@@ -192,20 +189,6 @@
           }
         ],
         "planos": [
-          {
-            "src": "@foto:v1",
-            "a": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.75
-            },
-            "b": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.615
-            },
-            "credito": "@credito:v1"
-          },
           {
             "src": "@foto:v2",
             "a": {
