@@ -363,28 +363,42 @@ function mtdHtml(m: NonNullable<DatosReporte['mtd']>, semanaDesde: string): stri
 const ajusteHtml = (x: DatosReporte['ajuste']): string =>
   x ? `<div style="font-family:${FUENTE};font-size:12px;line-height:18px;color:${COLORES.muted};margin-top:6px;">La semana del ${fechaCorta(x.desde)} al ${fechaCorta(x.hasta)} pasó de ${fmtNum(x.antes)} a ${fmtNum(x.ahora)}: Google Analytics terminó de contarla después de que te mandamos el reporte.</div>` : '';
 
-/** Barras de vistas de la tarjeta por semana (tabla, se ve igual en Gmail y en el PDF), con la suma abajo. */
-function graficoSemanas(semanas: NonNullable<DatosReporte['semanas']>): string {
-  const max = Math.max(1, ...semanas.map((x) => x.vistas));
-  const alto = 96;
-  const ancho = `${(100 / Math.max(semanas.length, 4)).toFixed(3)}%`;
-  const ultima = semanas.length - 1;
-  const barras = semanas
-    .map((x, i) => {
-      const h = x.vistas === 0 ? 2 : Math.max(4, Math.round((x.vistas / max) * alto));
-      const color = x.vistas === 0 ? COLORES.border : i === ultima ? COLORES.brand : COLORES.tint;
-      return `<td width="${ancho}" valign="bottom" align="center" style="padding:0 6px;height:${alto + 20}px;font-family:${FUENTE};"><div style="font-size:12px;line-height:16px;color:${COLORES.ink};font-weight:700;">${marcar(`barra-${i}`, fmtNum(x.vistas))}</div><div style="height:${h}px;background:${color};border-radius:6px 6px 0 0;"></div></td>`;
-    })
-    .join('');
-  const etiquetas = semanas.map((x) => `<td align="center" style="padding-top:6px;font-family:${FUENTE};font-size:11px;line-height:14px;color:${COLORES.muted};">${fechaCorta(x.desde)}<br>al ${fechaCorta(x.hasta)}</td>`).join('');
-  // Con menos de 4 semanas, lugares vacíos a la derecha: las próximas semanas van a ir apareciendo ahí.
-  const vacias = Math.max(0, 4 - semanas.length);
-  const relleno = `<td width="${ancho}" style="padding:0 6px;"></td>`.repeat(vacias);
+/**
+ * Línea de tiempo con las vistas de la tarjeta por semana (dueño, 29/12/2026) y la suma abajo. Son tablas porque Gmail no
+ * dibuja SVG: el número arriba, un punto sobre la línea (más grande cuantas más vistas) y la semana abajo. Con menos de
+ * 4 semanas, las que faltan van en gris, con su fecha y sin número.
+ */
+function lineaDeTiempo(semanas: NonNullable<DatosReporte['semanas']>): string {
   const primera = semanas[0];
+  const ultima = semanas.at(-1);
+  if (!primera || !ultima) return '';
+  const max = Math.max(1, ...semanas.map((x) => x.vistas));
+  const futuras = Array.from({ length: Math.max(0, 4 - semanas.length) }, (_, i) => ({ desde: sumarDias(ultima.hasta, 7 * i + 1), hasta: sumarDias(ultima.hasta, 7 * i + 7) }));
+  const cantidad = semanas.length + futuras.length;
+  const ancho = `${(100 / cantidad).toFixed(3)}%`;
+  const tramo = (color: string) => `<td valign="middle" style="padding:0;"><div style="height:3px;line-height:3px;font-size:0;background:${color};">&nbsp;</div></td>`;
+  const punto = (lado: number, fondo: string, borde: string) =>
+    `<td width="${lado}" valign="middle" style="padding:0;width:${lado}px;"><div style="box-sizing:border-box;width:${lado}px;height:${lado}px;line-height:0;font-size:0;background:${fondo};border:3px solid ${borde};border-radius:50%;">&nbsp;</div></td>`;
+  const parada = (izquierda: string, p: string, derecha: string) =>
+    `<td width="${ancho}" height="34" valign="middle" style="padding:0;height:34px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${tramo(izquierda)}${p}${tramo(derecha)}</tr></table></td>`;
+  const numeros = semanas
+    .map((x, i) => `<td width="${ancho}" align="center" style="padding:0 2px 4px 2px;font-family:${FUENTE};font-size:${cantidad > 4 ? 14 : 22}px;line-height:26px;font-weight:800;color:${x === ultima ? COLORES.accent : COLORES.ink};">${marcar(`barra-${i}`, fmtNum(x.vistas))}</td>`)
+    .join('');
+  const linea =
+    semanas
+      .map((x, i) => {
+        const lado = x.vistas === 0 ? 12 : Math.round(14 + 14 * Math.sqrt(x.vistas / max));
+        const derecha = x !== ultima ? COLORES.brand : futuras.length ? COLORES.border : 'transparent';
+        return parada(i === 0 ? 'transparent' : COLORES.brand, punto(lado, x.vistas === 0 ? COLORES.surface : COLORES.brand, COLORES.brand), derecha);
+      })
+      .join('') + futuras.map((_, i) => parada(COLORES.border, punto(12, COLORES.surface, COLORES.border), i === futuras.length - 1 ? 'transparent' : COLORES.border)).join('');
+  const fechas = [...semanas, ...futuras]
+    .map((x) => `<td align="center" valign="top" style="padding:4px 2px 0 2px;font-family:${FUENTE};font-size:11px;line-height:14px;color:${x === ultima ? COLORES.ink : COLORES.muted};${x === ultima ? 'font-weight:700;' : ''}">${fechaCorta(x.desde)}<br>al ${fechaCorta(x.hasta)}</td>`)
+    .join('');
   const total = semanas.reduce((n, x) => n + x.vistas, 0);
   return (
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;"><tr>${barras}${relleno}</tr><tr>${etiquetas}${'<td></td>'.repeat(vacias)}</tr></table>` +
-    (primera ? `<div style="font-family:${FUENTE};font-size:14px;line-height:20px;color:${COLORES.ink};margin-top:12px;"><b>Total del ${fechaCorta(primera.desde)} al ${fechaCorta(semanas[ultima]?.hasta ?? primera.hasta)}:</b> ${marcar('barras-total', fmtNum(total))} ${total === 1 ? 'vista' : 'vistas'}</div>` : '')
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;"><tr>${numeros}${'<td></td>'.repeat(futuras.length)}</tr><tr>${linea}</tr><tr>${fechas}</tr></table>` +
+    `<div style="font-family:${FUENTE};font-size:14px;line-height:20px;color:${COLORES.ink};margin-top:14px;"><b>Total del ${fechaCorta(primera.desde)} al ${fechaCorta(ultima.hasta)}:</b> ${marcar('barras-total', fmtNum(total))} ${total === 1 ? 'vista' : 'vistas'}</div>`
   );
 }
 
@@ -425,7 +439,7 @@ export function renderOnePager(d: DatosReporte, a: Anunciante, o: OpcionesHtml):
     numeroGrande(fmtPct(ctrU), 'CTR', 'clics ÷ vistas', COLORES.accent, 'semana-ctr') +
     `</tr></table></td></tr>` +
     (d.mtd ? seccion(`En lo que va de ${MESES_LARGOS[Number(d.mtd.hasta.slice(5, 7)) - 1]}`, mtdHtml(d.mtd, d.desde)) : '') +
-    (d.semanas?.length ? seccion('Vistas de tu tarjeta, semana por semana', graficoSemanas(d.semanas) + ajusteHtml(d.ajuste)) : '') +
+    (d.semanas?.length ? seccion('Vistas de tu tarjeta, semana por semana', lineaDeTiempo(d.semanas) + ajusteHtml(d.ajuste)) : '') +
     seccion(`Tus espacios hoy (${ubic.length})`, `<div style="font-family:${FUENTE};font-size:14px;line-height:21px;color:${COLORES.ink};margin-bottom:12px;">Tu tarjeta está publicada desde el ${fechaLarga(a.inicio)}, siempre marcada como "Patrocinado". Estos son los espacios que ocupa y cómo rindió cada uno esta semana:</div>` + tabla) +
     `<tr><td style="padding:10px 6px 0 6px;"><div style="font-family:${FUENTE};font-size:12px;line-height:18px;color:${COLORES.muted};padding:6px 4px;"><b>Cómo medimos.</b> ${metodo}</div></td></tr>` +
     `<tr><td style="padding:10px 6px 0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.ink};border-radius:14px;"><tr><td style="padding:16px 22px;font-family:${FUENTE};color:#f5f5f7;font-size:14px;line-height:21px;">` +

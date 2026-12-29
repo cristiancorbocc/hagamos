@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Reporte de Boardbuster: el gráfico semanal es una línea de tiempo (29/12/2026, dueño)
+
+- **Dueño:** «Me gustaría que el gráfico semanal sea una timeline. El resto ok». Reemplaza las barras.
+- **Cómo queda:** un punto por semana sobre una línea, con el número arriba y las fechas abajo; el punto crece con las vistas. Hasta juntar cuatro
+  semanas, las próximas van en gris, con su fecha y sin número. Los números salen de la misma medición y pasan por el mismo control.
+- **Sin mail aclaratorio:** el dueño prefiere mandar el reporte corregido el lunes 04/01, sin un mail aparte.
+
 ## Cuatro planes con foto que muestra el plan (29/12/2026, dueño: «Cambiarlas»)
 
 - **Qué pasaba:** cuatro elegidos del finde y de Reyes tenían su foto bien puesta según las reglas, pero no contaba el plan: El Zanjón, una calle

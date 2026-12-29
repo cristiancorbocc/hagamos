@@ -43,12 +43,19 @@ describe('reporte del anunciante: una sola medida en todo el reporte (dueño, 29
     for (const t of ['SEO', 'GEO', 'Search Console', 'IAs', 'otro período']) expect(html).not.toContain(t);
   });
 
-  it('semana que cruza de mes: las barras suman el total y el mes lo explica', () => {
+  it('semana que cruza de mes: la línea de tiempo suma el total y el mes lo explica', () => {
     const { html, n, problemas } = armar(dosSemanas, '2026-12-28', '2027-01-03');
     expect(problemas).toEqual([]);
     expect([n('barra-0'), n('barra-1'), n('barras-total')]).toEqual(['4', '1.209', '1.213']);
     expect([n('semana-vistas'), n('tabla-vistas'), n('mes-vistas'), n('mes-clics')]).toEqual(['1.209', '1.209', '1.200', '2']);
     expect(html).toContain('cuentan en ese mes');
+  });
+
+  it('la línea de tiempo muestra las semanas en orden y las que faltan van con fecha y sin número', () => {
+    const { html, n } = armar(dosSemanas, '2026-12-28', '2027-01-03');
+    const orden = ['21/12<br>al 27/12', '28/12<br>al 3/1', '4/1<br>al 10/1', '11/1<br>al 17/1'].map((x) => html.indexOf(x));
+    expect(orden.every((x, i) => x > (orden[i - 1] ?? 0))).toBe(true);
+    expect(n('barra-2')).toBe(undefined);
   });
 
   it('si Analytics corrigió la semana ya enviada, lo dice', () => {
