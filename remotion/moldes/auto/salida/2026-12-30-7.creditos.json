@@ -1,14 +1,5 @@
 {
  "fotos": {
-  "par": {
-   "medida": [
-    800,
-    599
-   ],
-   "autor": "Schummy",
-   "lic": "Public domain",
-   "archivo": "Parque Thays.jpg"
-  },
   "pal": {
    "medida": [
     2400,
@@ -32,8 +23,8 @@
     2312,
     1668
    ],
-   "autor": "Unknown authorUnknown author",
-   "lic": "Public domain",
+   "autor": "autor desconocido",
+   "lic": "dominio público",
    "archivo": "Italpark pista autos chocadores.jpg"
   },
   "ma1": {
