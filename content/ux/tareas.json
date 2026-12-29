@@ -127,14 +127,28 @@
     "tarea": "Ver en el mapa qué hay en Recoleta y abrir un lugar",
     "desde": "/",
     "logro": "ficha de un lugar de Recoleta abierta desde el mapa",
-    "toques": 5
+    "toques": 5,
+    "ultima": {
+      "fecha": "2026-12-29",
+      "resultado": "con-trabas",
+      "toques": 7,
+      "pantallas": 2,
+      "traba": "Barrio es un desplegable dentro de Filtros, a 2 pantallas; hubo que escribir Recoleta en el buscador. Tras acercar, los puntos del mapa no tienen nombre: se llega a la ficha bajando a la lista. Tocar un punto abre una mini-ficha y falta un toque (Ver el lugar). 7 toques, meta 5."
+    }
   },
   {
     "id": "volver-sin-perder",
     "tarea": "Filtrar la agenda, entrar a tres planes y volver cada vez sin perder los filtros",
     "desde": "/agenda",
     "logro": "los filtros y el lugar de la lista siguen igual",
-    "toques": 8
+    "toques": 8,
+    "ultima": {
+      "fecha": "2026-12-29",
+      "resultado": "con-trabas",
+      "toques": 2,
+      "pantallas": 0,
+      "traba": "Al tocar una categoría (Teatro) con Solo gratis puesto, el filtro se perdía en silencio y quedaban planes pagos; arreglado hoy (se conserva si la categoría tiene planes gratis). Sin hacer: entrar a tres planes (cubierto por el recorrido volver-con-filtros)."
+    }
   },
   {
     "id": "turista-en-ingles",

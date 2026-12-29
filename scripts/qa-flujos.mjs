@@ -160,6 +160,18 @@ const FLUJOS = [
     },
   },
   {
+    id: 'categoria-conserva-gratis',
+    nombre: 'Agenda: cambiar de categoría con "Solo gratis" puesto no saca el filtro',
+    async run(page, origin) {
+      await open(page, origin, '/agenda?cuando=todo&gratis=1');
+      const tab = page.locator('.cat-tab:not([aria-current="page"])').first();
+      await tab.waitFor({ timeout: 10_000 });
+      await tab.click();
+      await page.waitForURL((u) => u.pathname.startsWith('/agenda/categoria/'), { timeout: 10_000 });
+      check((await here(page)).includes('gratis=1'), `al cambiar de categoría se perdió "gratis" (${await here(page)})`);
+    },
+  },
+  {
     id: 'agenda-sin-resultados',
     nombre: 'Una búsqueda sin resultados ofrece planes, no una pantalla vacía',
     async run(page, origin) {
