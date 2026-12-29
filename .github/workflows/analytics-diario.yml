@@ -44,6 +44,14 @@ jobs:
           GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
           GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
         run: node scripts/ga-report.mjs
+      - name: Medir los anuncios vendidos
+        # Dueño, 29/12/2026 → content/analytics/anunciantes/<id>.json: de acá salen los números del reporte semanal al
+        # anunciante. Si falla, ese reporte se frena solo y el reporte diario lo avisa. Nunca frena el de analytics.
+        continue-on-error: true
+        env:
+          GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
+          GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
+        run: node scripts/anunciantes/medir.mjs
       - name: Qué busca la gente en el sitio
         # Dueño, 21/12/2026: el buscador como fuente de insights → content/analytics/busquedas.md (solo textos que
         # buscaron 3 personas o más). Nunca frena el reporte de analytics.

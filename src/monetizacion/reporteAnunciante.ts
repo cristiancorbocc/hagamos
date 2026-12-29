@@ -23,12 +23,14 @@ export interface DatosReporte {
   dispositivos: { nombre: string; personas: number }[];
   /** Vistas y clics por lugar donde está la pieza (dueño 20/12/2026: Juegos, Planes caseros, guía). */
   porUbicacion?: { nombre: string; vistas: number; clics: number; ruta?: string; desde?: string }[];
-  /** Qué cuentan las vistas: la tarjeta en pantalla (≥50 % 1 s, desde el 20/12/2026) o, antes, las páginas donde está. */
-  vistasTipo?: 'visibles' | 'paginas';
+  /** One-pager: primer día con vistas de la tarjeta en pantalla. Es la única medida que usa: antes no hay dato. */
+  medidoDesde?: string;
   /** One-pager: acumulado del mes (desde el 1 o desde el inicio de la campaña) hasta el fin del período. */
-  mtd?: { desde: string; hasta: string; vistas: number; clics: number; vistasTipo: 'visibles' | 'paginas' };
-  /** One-pager: visitas semanales (lunes a domingo) a las páginas con la tarjeta, de la más vieja a la más nueva. */
+  mtd?: { desde: string; hasta: string; vistas: number; clics: number };
+  /** One-pager: vistas de la tarjeta por semana (lunes a domingo), de la más vieja a la más nueva. */
   semanas?: { desde: string; hasta: string; vistas: number }[];
+  /** One-pager: la semana anterior cambió después de enviada (Analytics termina de contar hasta 2 días más tarde). */
+  ajuste?: { desde: string; hasta: string; antes: number; ahora: number };
   /** Cómo le va en Google a cada guía de su rubro (Search Console: impresiones, clics y posición promedio). */
   enGoogle?: { titulo: string; ruta: string; busqueda: string; impresiones: number; clics: number; posicion: number | null; publicada?: string }[];
 }
@@ -152,14 +154,14 @@ export function armarAnalisis(d: DatosReporte, a: Anunciante): Analisis {
     funciono.push(`Todavía no registramos visitas en las páginas donde está ${a.pieza} en este período (${dias} ${dias === 1 ? 'día' : 'días'}).`);
     haremos.push('Revisar que la medición esté bien y llevar más gente a las páginas donde está tu pieza.');
   } else {
-    funciono.push(`${mayus(a.pieza)} se mostró ${fmtNum(t.vistas)} ${t.vistas === 1 ? 'vez' : 'veces'} a ${fmtNum(t.personas)} ${t.personas === 1 ? 'persona' : 'personas'} (vistas de las páginas donde vive; es una aproximación a las impresiones).`);
-    if (t.vistas < MUESTRA_CHICA) funciono.push(`Es una muestra todavía chica: con ${fmtNum(t.vistas)} vistas no se puede hablar de rendimiento, y los porcentajes de este reporte son solo orientativos.`);
+    funciono.push(`Las páginas donde está ${a.pieza} tuvieron ${fmtNum(t.vistas)} ${t.vistas === 1 ? 'visita' : 'visitas'} de ${fmtNum(t.personas)} ${t.personas === 1 ? 'persona' : 'personas'}.`);
+    if (t.vistas < MUESTRA_CHICA) funciono.push(`Es una muestra todavía chica: con ${fmtNum(t.vistas)} visitas no se puede hablar de rendimiento, y los porcentajes de este reporte son solo orientativos.`);
     const mejor = mejoresDias(d, 1)[0];
-    if (mejor && dias > 1) funciono.push(`El día con más movimiento fue el ${fechaLarga(mejor.fecha)}, con ${fmtNum(mejor.vistas)} ${mejor.vistas === 1 ? 'vista' : 'vistas'}.`);
+    if (mejor && dias > 1) funciono.push(`El día con más movimiento fue el ${fechaLarga(mejor.fecha)}, con ${fmtNum(mejor.vistas)} ${mejor.vistas === 1 ? 'visita' : 'visitas'}.`);
     const canal = [...d.canales].sort((x, y) => y.sesiones - x.sesiones)[0];
     if (canal && canal.sesiones > 0) funciono.push(`La mayor parte de la gente llegó por "${nombreCanal(canal.nombre)}" (${fmtNum(canal.sesiones)} ${canal.sesiones === 1 ? 'visita' : 'visitas'}).`);
     if (t.clics === 0) funciono.push('Todavía no hubo clics en el botón. Con tan pocas visitas es normal, pero no lo vamos a maquillar: lo seguimos de cerca.');
-    else funciono.push(`Hubo ${fmtNum(t.clics)} ${t.clics === 1 ? 'clic' : 'clics'} en el botón (${fmtPct(t.ctr)} de las vistas).`);
+    else funciono.push(`Hubo ${fmtNum(t.clics)} ${t.clics === 1 ? 'clic' : 'clics'} en el botón (${fmtPct(t.ctr)} de las visitas).`);
     if (t.vistas < MUESTRA_CHICA) haremos.push('Sumar tráfico a las páginas donde está tu pieza desde el resto del sitio.');
     if (t.clics === 0) haremos.push('Probar con el texto y el lugar del botón si el comportamiento sigue igual la semana próxima.');
     else haremos.push('Mantener la tarjeta donde está y repetir lo que trajo clics.');
@@ -199,12 +201,15 @@ export interface OpcionesHtml {
 const FUENTE = "Archivo,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const celda = (t: string, estilo = '') => `<td style="font-family:${FUENTE};${estilo}">${t}</td>`;
 
-function numeroGrande(valor: string, rotulo: string, nota: string, color: string): string {
+/** Número marcado para que el control lo lea del HTML terminado (`numerosDelHtml`, controlReporte.ts). */
+const marcar = (clave: string, valor: string): string => `<span data-n="${clave}">${esc(valor)}</span>`;
+
+function numeroGrande(valor: string, rotulo: string, nota: string, color: string, clave?: string): string {
   return (
     `<td width="33%" valign="top" style="padding:6px;">` +
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.surface};border:1px solid ${COLORES.border};border-radius:14px;"><tr>` +
     `<td style="padding:18px 14px;font-family:${FUENTE};text-align:center;">` +
-    `<div style="font-size:40px;line-height:44px;font-weight:800;letter-spacing:-1px;color:${color};">${esc(valor)}</div>` +
+    `<div style="font-size:40px;line-height:44px;font-weight:800;letter-spacing:-1px;color:${color};">${clave ? marcar(clave, valor) : esc(valor)}</div>` +
     `<div style="font-size:14px;font-weight:700;color:${COLORES.ink};margin-top:4px;">${esc(rotulo)}</div>` +
     `<div style="font-size:12px;line-height:16px;color:${COLORES.muted};margin-top:4px;">${esc(nota)}</div>` +
     `</td></tr></table></td>`
@@ -264,14 +269,14 @@ export function renderHtml(d: DatosReporte, a: Anunciante, o: OpcionesHtml): str
 
   const resumen =
     `<tr><td style="padding:4px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>` +
-    numeroGrande(fmtNum(t.vistas), 'Vistas', `de las páginas donde está tu pieza (≈ impresiones)`, COLORES.accent) +
+    numeroGrande(fmtNum(t.vistas), t.vistas === 1 ? 'Visita' : 'Visitas', 'a las páginas donde está tu pieza', COLORES.accent) +
     numeroGrande(fmtNum(t.personas), t.personas === 1 ? 'Persona' : 'Personas', 'que entraron, contadas una sola vez', COLORES.ink) +
-    numeroGrande(fmtNum(t.clics), t.clics === 1 ? 'Clic' : 'Clics', t.ctr === null ? 'sin vistas para calcular el porcentaje' : `${fmtPct(t.ctr)} de las vistas (CTR)`, COLORES.accent) +
+    numeroGrande(fmtNum(t.clics), t.clics === 1 ? 'Clic' : 'Clics', t.ctr === null ? 'sin visitas para calcular el porcentaje' : `${fmtPct(t.ctr)} de las visitas`, COLORES.accent) +
     `</tr></table></td></tr>`;
 
-  const topTxt = top.length ? listaTabla('Los días con más vistas', top.map((x) => [fechaLarga(x.fecha), `${fmtNum(x.vistas)} ${x.vistas === 1 ? 'vista' : 'vistas'}`]), '') : '';
+  const topTxt = top.length ? listaTabla('Los días con más visitas', top.map((x) => [fechaLarga(x.fecha), `${fmtNum(x.vistas)} ${x.vistas === 1 ? 'visita' : 'visitas'}`]), '') : '';
   const grafico =
-    `<div style="font-family:${FUENTE};font-size:13px;color:${COLORES.muted};margin-bottom:8px;">Vistas por día de ${esc(rutas)}</div>` +
+    `<div style="font-family:${FUENTE};font-size:13px;color:${COLORES.muted};margin-bottom:8px;">Visitas por día a ${esc(rutas)}</div>` +
     graficoPorDia(d.porDia) +
     (top.length ? `<div style="margin-top:14px;">${topTxt}</div>` : '');
 
@@ -289,8 +294,8 @@ export function renderHtml(d: DatosReporte, a: Anunciante, o: OpcionesHtml): str
 
   const metodo =
     `Período: ${fechaLarga(d.desde)} al ${fechaLarga(d.hasta)} (${dias} ${dias === 1 ? 'día' : 'días'}, hora de Buenos Aires). Fuente: Google Analytics 4 de www.chehagamos.com${d.enGoogle?.length ? ' y Google Search Console para la guía' : ''}, solo personas (sin robots, sin pruebas internas), sin datos personales. ` +
-    `"Vistas" son las visitas a ${esc(rutas)}; es una aproximación a las impresiones de tu pieza, no un conteo exacto de cuántas veces se vio en pantalla. ` +
-    `"Clics" son los clics en el botón de tu pieza. CTR = clics ÷ vistas. "Personas" cuenta cada visitante una sola vez en el período.`;
+    `"Visitas" son las veces que alguien entró a ${esc(rutas)}; no es cuántas veces se vio tu pieza en pantalla, que es otra medida. ` +
+    `"Clics" son los clics en el botón de tu pieza. El porcentaje es clics ÷ visitas. "Personas" cuenta cada visitante una sola vez en el período.`;
 
   return (
     `<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(asuntoReporte(a, d))}</title>` +
@@ -345,16 +350,20 @@ export function renderHtml(d: DatosReporte, a: Anunciante, o: OpcionesHtml): str
 
 const MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
-function mtdHtml(m: NonNullable<DatosReporte['mtd']>): string {
+function mtdHtml(m: NonNullable<DatosReporte['mtd']>, semanaDesde: string): string {
   const c = (valor: string, rotulo: string) =>
     `<td width="33%" align="center" style="font-family:${FUENTE};padding:4px;"><div style="font-size:26px;line-height:30px;font-weight:800;color:${COLORES.ink};">${valor}</div><div style="font-size:12px;color:${COLORES.muted};">${rotulo}</div></td>`;
   return (
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${c(fmtNum(m.vistas), m.vistasTipo === 'visibles' ? 'vistas de tu tarjeta' : 'vistas de las páginas')}${c(fmtNum(m.clics), m.clics === 1 ? 'clic' : 'clics')}${c(fmtPct(ctr(m.clics, m.vistas)), 'CTR')}</tr></table>` +
-    `<div style="font-family:${FUENTE};font-size:12px;color:${COLORES.muted};text-align:center;margin-top:6px;">Del ${fechaLarga(m.desde)} al ${fechaLarga(m.hasta)}</div>`
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${c(marcar('mes-vistas', fmtNum(m.vistas)), m.vistas === 1 ? 'vista de tu tarjeta' : 'vistas de tu tarjeta')}${c(marcar('mes-clics', fmtNum(m.clics)), m.clics === 1 ? 'clic' : 'clics')}${c(marcar('mes-ctr', fmtPct(ctr(m.clics, m.vistas))), 'CTR')}</tr></table>` +
+    `<div style="font-family:${FUENTE};font-size:12px;color:${COLORES.muted};text-align:center;margin-top:6px;">Del ${fechaLarga(m.desde)} al ${fechaLarga(m.hasta)}${semanaDesde.slice(0, 7) < m.desde.slice(0, 7) ? '. Los días de esta semana que cayeron en el mes anterior cuentan en ese mes.' : ''}</div>`
   );
 }
 
-/** Barras de visitas por semana (tabla, se ve igual en Gmail y en el PDF). */
+/** Analytics termina de contar hasta 2 días después: si una semana ya enviada cambió, se dice. */
+const ajusteHtml = (x: DatosReporte['ajuste']): string =>
+  x ? `<div style="font-family:${FUENTE};font-size:12px;line-height:18px;color:${COLORES.muted};margin-top:6px;">La semana del ${fechaCorta(x.desde)} al ${fechaCorta(x.hasta)} pasó de ${fmtNum(x.antes)} a ${fmtNum(x.ahora)}: Google Analytics terminó de contarla después de que te mandamos el reporte.</div>` : '';
+
+/** Barras de vistas de la tarjeta por semana (tabla, se ve igual en Gmail y en el PDF), con la suma abajo. */
 function graficoSemanas(semanas: NonNullable<DatosReporte['semanas']>): string {
   const max = Math.max(1, ...semanas.map((x) => x.vistas));
   const alto = 96;
@@ -364,34 +373,37 @@ function graficoSemanas(semanas: NonNullable<DatosReporte['semanas']>): string {
     .map((x, i) => {
       const h = x.vistas === 0 ? 2 : Math.max(4, Math.round((x.vistas / max) * alto));
       const color = x.vistas === 0 ? COLORES.border : i === ultima ? COLORES.brand : COLORES.tint;
-      return `<td width="${ancho}" valign="bottom" align="center" style="padding:0 6px;height:${alto + 20}px;font-family:${FUENTE};"><div style="font-size:12px;line-height:16px;color:${COLORES.ink};font-weight:700;">${fmtNum(x.vistas)}</div><div style="height:${h}px;background:${color};border-radius:6px 6px 0 0;"></div></td>`;
+      return `<td width="${ancho}" valign="bottom" align="center" style="padding:0 6px;height:${alto + 20}px;font-family:${FUENTE};"><div style="font-size:12px;line-height:16px;color:${COLORES.ink};font-weight:700;">${marcar(`barra-${i}`, fmtNum(x.vistas))}</div><div style="height:${h}px;background:${color};border-radius:6px 6px 0 0;"></div></td>`;
     })
     .join('');
   const etiquetas = semanas.map((x) => `<td align="center" style="padding-top:6px;font-family:${FUENTE};font-size:11px;line-height:14px;color:${COLORES.muted};">${fechaCorta(x.desde)}<br>al ${fechaCorta(x.hasta)}</td>`).join('');
   // Con menos de 4 semanas, lugares vacíos a la derecha: las próximas semanas van a ir apareciendo ahí.
   const vacias = Math.max(0, 4 - semanas.length);
   const relleno = `<td width="${ancho}" style="padding:0 6px;"></td>`.repeat(vacias);
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;"><tr>${barras}${relleno}</tr><tr>${etiquetas}${'<td></td>'.repeat(vacias)}</tr></table>`;
+  const primera = semanas[0];
+  const total = semanas.reduce((n, x) => n + x.vistas, 0);
+  return (
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;"><tr>${barras}${relleno}</tr><tr>${etiquetas}${'<td></td>'.repeat(vacias)}</tr></table>` +
+    (primera ? `<div style="font-family:${FUENTE};font-size:14px;line-height:20px;color:${COLORES.ink};margin-top:12px;"><b>Total del ${fechaCorta(primera.desde)} al ${fechaCorta(semanas[ultima]?.hasta ?? primera.hasta)}:</b> ${marcar('barras-total', fmtNum(total))} ${total === 1 ? 'vista' : 'vistas'}</div>` : '')
+  );
 }
 
 export function renderOnePager(d: DatosReporte, a: Anunciante, o: OpcionesHtml): string {
-  const t = totales(d);
-  const visibles = d.vistasTipo === 'visibles';
-  const ubic = d.porUbicacion?.length ? d.porUbicacion : [{ nombre: a.pieza, vistas: t.vistas, clics: t.clics }];
+  const ubic = d.porUbicacion?.length ? d.porUbicacion : [{ nombre: a.pieza, ruta: undefined, desde: undefined, vistas: 0, clics: 0 }];
   const vistasU = ubic.reduce((s, u) => s + u.vistas, 0);
   const clicsU = ubic.reduce((s, u) => s + u.clics, 0);
   const ctrU = ctr(clicsU, vistasU);
   const th = (x: string, al = 'left') => `<td style="font-family:${FUENTE};font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:${COLORES.muted};padding:0 0 8px ${al === 'right' ? '18px' : '0'};text-align:${al};border-bottom:2px solid ${COLORES.ink};">${x}</td>`;
   const td = (x: string, al = 'left', fuerte = false) => `<td style="font-family:${FUENTE};font-size:14px;${fuerte ? 'font-weight:700;' : ''}color:${COLORES.ink};padding:10px 0 10px ${al === 'right' ? '18px' : '0'};text-align:${al};border-bottom:1px solid ${COLORES.border};">${x}</td>`;
   const filas = ubic
-    .map((u) => `<tr>${td(`<b>${esc(u.nombre)}</b>${u.ruta ? `<br><span style="color:${COLORES.muted};font-size:12px;">chehagamos.com${esc(u.ruta)}</span>` : ''}${u.desde && u.desde > d.desde ? `<br><span style="color:${COLORES.accent};font-size:12px;font-weight:700;">Nuevo: desde el ${fechaLarga(u.desde)}</span>` : ''}`)}${td(fmtNum(u.vistas), 'right')}${td(fmtNum(u.clics), 'right')}${td(fmtPct(ctr(u.clics, u.vistas)), 'right', true)}</tr>`)
+    .map((u, i) => `<tr>${td(`<b>${esc(u.nombre)}</b>${u.ruta ? `<br><span style="color:${COLORES.muted};font-size:12px;">chehagamos.com${esc(u.ruta)}</span>` : ''}${u.desde && u.desde > d.desde ? `<br><span style="color:${COLORES.accent};font-size:12px;font-weight:700;">Nuevo: desde el ${fechaLarga(u.desde)}</span>` : ''}`)}${td(marcar(`espacio-${i}-vistas`, fmtNum(u.vistas)), 'right')}${td(marcar(`espacio-${i}-clics`, fmtNum(u.clics)), 'right')}${td(fmtPct(ctr(u.clics, u.vistas)), 'right', true)}</tr>`)
     .join('');
   const tabla =
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${th('Espacio')}${th('Vistas', 'right')}${th('Clics', 'right')}${th('CTR', 'right')}</tr>${filas}` +
-    `<tr>${td('<b>Total</b>')}${td(fmtNum(vistasU), 'right', true)}${td(fmtNum(clicsU), 'right', true)}${td(fmtPct(ctrU), 'right', true)}</tr></table>`;
-  const nota = visibles
-    ? '"Vistas": veces que tu tarjeta estuvo al menos a la mitad en pantalla durante 1 segundo (estándar del mercado).'
-    : '"Vistas": visitas a las páginas donde está tu tarjeta (una aproximación a las impresiones).';
+    `<tr>${td('<b>Total</b>')}${td(marcar('tabla-vistas', fmtNum(vistasU)), 'right', true)}${td(marcar('tabla-clics', fmtNum(clicsU)), 'right', true)}${td(marcar('tabla-ctr', fmtPct(ctrU)), 'right', true)}</tr></table>`;
+  const nota =
+    '"Vistas": veces que tu tarjeta estuvo al menos a la mitad en pantalla durante 1 segundo (estándar del mercado).' +
+    (d.medidoDesde && d.medidoDesde > a.inicio ? ` Las contamos desde el ${fechaLarga(d.medidoDesde)}. Las visitas a las páginas son otra medida: no están en este reporte ni se suman con las vistas.` : '');
   const metodo =
     `Del ${fechaLarga(d.desde)} al ${fechaLarga(d.hasta)}, hora de Buenos Aires. ${nota} "Clics": toques en tu tarjeta, que lleva a tu sitio. CTR = clics ÷ vistas. ` +
     'Fuente: Google Analytics 4 de www.chehagamos.com, solo personas (sin robots ni pruebas internas) y sin datos personales. Tu link lleva UTM: lo ves también en tu propio Analytics.';
@@ -408,12 +420,12 @@ export function renderOnePager(d: DatosReporte, a: Anunciante, o: OpcionesHtml):
     `<div style="font-size:15px;line-height:22px;color:${COLORES.muted};">Semana del ${fechaLarga(d.desde)} al ${fechaLarga(d.hasta)}${a.cupon ? ` · cupón <b style="color:${COLORES.ink};">${esc(a.cupon)}</b>` : ''}</div>` +
     `</td></tr></table></td></tr>` +
     `<tr><td style="padding:4px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>` +
-    numeroGrande(fmtNum(vistasU), 'Vistas', visibles ? 'de tu tarjeta en pantalla' : 'de las páginas con tu tarjeta', COLORES.accent) +
-    numeroGrande(fmtNum(clicsU), clicsU === 1 ? 'Clic' : 'Clics', 'en tu tarjeta, hacia tu sitio', COLORES.ink) +
-    numeroGrande(fmtPct(ctrU), 'CTR', 'clics ÷ vistas', COLORES.accent) +
+    numeroGrande(fmtNum(vistasU), vistasU === 1 ? 'Vista' : 'Vistas', 'de tu tarjeta en pantalla', COLORES.accent, 'semana-vistas') +
+    numeroGrande(fmtNum(clicsU), clicsU === 1 ? 'Clic' : 'Clics', 'en tu tarjeta, hacia tu sitio', COLORES.ink, 'semana-clics') +
+    numeroGrande(fmtPct(ctrU), 'CTR', 'clics ÷ vistas', COLORES.accent, 'semana-ctr') +
     `</tr></table></td></tr>` +
-    (d.mtd ? seccion(`En lo que va de ${MESES_LARGOS[Number(d.mtd.hasta.slice(5, 7)) - 1]}`, mtdHtml(d.mtd)) : '') +
-    (d.semanas?.length ? seccion('Visitas semanales a tus espacios', graficoSemanas(d.semanas)) : '') +
+    (d.mtd ? seccion(`En lo que va de ${MESES_LARGOS[Number(d.mtd.hasta.slice(5, 7)) - 1]}`, mtdHtml(d.mtd, d.desde)) : '') +
+    (d.semanas?.length ? seccion('Vistas de tu tarjeta, semana por semana', graficoSemanas(d.semanas) + ajusteHtml(d.ajuste)) : '') +
     seccion(`Tus espacios hoy (${ubic.length})`, `<div style="font-family:${FUENTE};font-size:14px;line-height:21px;color:${COLORES.ink};margin-bottom:12px;">Tu tarjeta está publicada desde el ${fechaLarga(a.inicio)}, siempre marcada como "Patrocinado". Estos son los espacios que ocupa y cómo rindió cada uno esta semana:</div>` + tabla) +
     `<tr><td style="padding:10px 6px 0 6px;"><div style="font-family:${FUENTE};font-size:12px;line-height:18px;color:${COLORES.muted};padding:6px 4px;"><b>Cómo medimos.</b> ${metodo}</div></td></tr>` +
     `<tr><td style="padding:10px 6px 0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.ink};border-radius:14px;"><tr><td style="padding:16px 22px;font-family:${FUENTE};color:#f5f5f7;font-size:14px;line-height:21px;">` +

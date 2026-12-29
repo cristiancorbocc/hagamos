@@ -40,11 +40,12 @@ describe('cálculos del reporte de anunciantes', () => {
     expect(dias.map((d) => d.vistas)).toEqual([3, 0, 0, 12]);
     expect(totales(juguete)).toEqual({ vistas: 22, personas: 15, clics: 1, ctr: 4.55 });
   });
-  it('rutas: /juegos exacta y /juegos/* todo lo de abajo', () => {
+  it('rutas: /juegos exacta, y /x/* todo lo de abajo', () => {
     const re = new RegExp(rutasARegex(bb.rutas));
     expect(re.test('/juegos')).toBe(true);
     expect(re.test('/juegos/')).toBe(true);
-    expect(re.test('/juegos/desafio')).toBe(true);
+    expect(re.test('/juegos/desafio')).toBe(false); // los juegos de adentro no llevan la tarjeta (29/12/2026)
+    expect(new RegExp(rutasARegex(['/juegos/*'])).test('/juegos/desafio')).toBe(true);
     expect(re.test('/juegosx')).toBe(false);
     expect(re.test('/agenda')).toBe(false);
   });
@@ -116,11 +117,11 @@ describe('one-pager semanal (dueño, 20/12/2026)', () => {
     const html = renderOnePager(
       { ...juguete, enGoogle: [{ titulo: 'G', ruta: '/blog/x', busqueda: 'b', impresiones: 9, clics: 1, posicion: 3 }],
         porUbicacion: [{ nombre: 'Juegos', ruta: '/juegos', vistas: 10, clics: 1 }],
-        mtd: { desde: '2026-12-16', hasta: '2026-12-20', vistas: 10, clics: 1, vistasTipo: 'paginas' },
+        mtd: { desde: '2026-12-16', hasta: '2026-12-20', vistas: 10, clics: 1 },
         semanas: [{ desde: '2026-12-16', hasta: '2026-12-20', vistas: 10 }] },
       bb, { logoSrc: 'cid:logo' });
     expect(html).toContain('En lo que va de diciembre');
-    expect(html).toContain('Visitas semanales a tus espacios');
+    expect(html).toContain('Vistas de tu tarjeta, semana por semana');
     expect(html).toContain('Tus espacios hoy');
     expect(html).not.toMatch(/Google \(|Search Console|SEO|GEO|IAs|otro período/);
   });
