@@ -59,7 +59,9 @@ describe('reporte del anunciante: una sola medida en todo el reporte (dueño, 29
       expect(problemasDelHtml(html, dosSemanas, d)).toEqual([]);
       const orden = ['16/12<br>al 20/12', '21/12<br>al 27/12', '28/12<br>al 3/1'].map((x) => html.indexOf(x));
       expect(orden.every((x, i) => x > (orden[i - 1] ?? 0))).toBe(true);
-      expect(html).toContain('sin medir');
+      expect(html).toContain('Salió tu tarjeta<br>sin medir');
+      // La línea empieza en la primera semana medida: dos puntos, no tres.
+      if (logoSrc === 'data:') expect((/<polyline points="([^"]*)"/.exec(html)?.[1] ?? '').split(' ')).toHaveLength(2);
       expect(html).not.toContain('4/1<br>');
       // Gmail no admite SVG: solo va en el PDF.
       expect(html.includes('<svg')).toBe(logoSrc === 'data:');

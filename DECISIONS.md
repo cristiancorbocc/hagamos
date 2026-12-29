@@ -6,7 +6,8 @@
   literalmente una línea semana a semana y que no arranque desde hoy, que arranque desde el primer momento».
 - **Cómo queda:** una línea que sube y baja, con el número de cada semana, desde el 16/12 hasta la última semana cerrada. Sin semanas futuras.
 - **Del 16 al 20/12 no hay vistas medidas:** la medición de la tarjeta en pantalla se sumó al sitio el 20/12 a la tarde, y Analytics no tiene ninguna antes
-  del 22/12. Ese tramo va punteado y «sin medir»: ni un cero ni las visitas a páginas de los primeros reportes. El total dice desde cuándo cuenta.
+  del 22/12. Esa semana lleva una marca sobre el eje, «Salió tu tarjeta, sin medir», y la línea
+  empieza en la primera semana medida: unirlas diría que subió de cero a 4. Tampoco van las visitas a páginas de los primeros reportes.
 - **Mail y PDF:** Gmail no admite SVG, así que en el mail la línea se arma con una tabla y bordes. El control revisa los números de las dos versiones.
   El PDF se achica lo justo para entrar en una hoja.
 - **Sin mail aclaratorio:** el dueño prefiere mandar el reporte corregido el lunes 04/01, sin un mail aparte.

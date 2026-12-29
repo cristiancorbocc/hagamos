@@ -373,8 +373,8 @@ export function llevaNumero(i: number, total: number): boolean {
 
 /**
  * Gráfico de línea con las vistas de la tarjeta, semana a semana, desde que salió (dueño, 29/12/2026: «literalmente una
- * línea semana a semana… que arranque desde el primer momento»). Las semanas de antes de medir van en gris, punteadas y
- * con «sin medir»: ni un cero ni otra medida. Sin semanas futuras. En el PDF la línea es un SVG; en el mail, que no
+ * línea semana a semana… que arranque desde el primer momento»). Las semanas de antes de medir van con una marca gris sobre
+ * el eje («Salió tu tarjeta, sin medir») y sin línea: unirlas con la primera medida diría que subió desde cero. Sin semanas futuras. En el PDF la línea es un SVG; en el mail, que no
  * admite SVG, son columnas finitas de una tabla, cada una a su altura y pintadas con el borde (los fondos se pueden perder).
  */
 function graficoDeLinea(semanas: NonNullable<DatosReporte['semanas']>, sinMedir: NonNullable<DatosReporte['sinMedir']>, enMail: boolean): string {
@@ -392,30 +392,27 @@ function graficoDeLinea(semanas: NonNullable<DatosReporte['semanas']>, sinMedir:
   const px = (x: number) => `${Math.max(0, Math.round(x * 10) / 10)}px`;
   const rotulo = (x: (typeof puntos)[number], i: number): string => {
     if (!llevaNumero(i, n)) return '';
-    if (x.vistas === undefined) return `<div style="font-size:11px;line-height:13px;padding-bottom:4px;color:${COLORES.muted}">sin medir</div>`;
+    if (x.vistas === undefined) return `<div style="font-size:11px;line-height:13px;padding-bottom:4px;color:${COLORES.muted}">${i === 0 ? 'Salió tu tarjeta<br>' : ''}sin medir</div>`;
     return `<div style="font-size:${n > 6 ? 12 : x.vistas > 999 ? 14 : 18}px;line-height:22px;font-weight:800;color:${x === ultima ? COLORES.accent : COLORES.ink}">${marcar(`barra-${i - sinMedir.length}`, fmtNum(x.vistas))}</div>`;
   };
   const tabla = (filas: string, estilo = '') => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;border-collapse:collapse${estilo}"><tr valign="bottom">${filas}</tr></table>`;
 
   const dibujoPdf = (): string => {
     const x = (i: number) => ((i + 0.5) * 100) / n;
-    const linea = (de: number, a: number, extra: string) =>
-      a > de ? `<polyline points="${Array.from({ length: a - de + 1 }, (_, k) => `${(x(de + k) * 10).toFixed(1)},${(ALTO + 40 - (alturas[de + k] ?? 0)).toFixed(1)}`).join(' ')}" fill="none" vector-effect="non-scaling-stroke" stroke-width="${TRAZO}" stroke-linejoin="round" ${extra}/>` : '';
+    const linea = semanas.map((_, k) => `${(x(sinMedir.length + k) * 10).toFixed(1)},${(ALTO + 40 - (alturas[sinMedir.length + k] ?? 0)).toFixed(1)}`).join(' ');
     const marcas = puntos
       .map((p, i) => {
         const abajo = alturas[i] ?? 0;
         const medida = p.vistas !== undefined;
         return (
           `<div style="position:absolute;left:${x(i).toFixed(3)}%;bottom:${px(abajo - lado / 2)};width:${lado}px;height:${lado}px;margin-left:-${lado / 2}px;box-sizing:border-box;border-radius:50%;border:3px solid ${color(medida)};background:${medida ? COLORES.brand : COLORES.surface}"></div>` +
-          `<div style="position:absolute;left:${x(i).toFixed(3)}%;bottom:${px(abajo + lado / 2)};width:60px;margin-left:-30px;text-align:center;font-family:${FUENTE}">${rotulo(p, i)}</div>`
+          `<div style="position:absolute;left:${x(i).toFixed(3)}%;bottom:${px(abajo + lado / 2)};width:${medida ? '60px;margin-left:-30px' : `${(100 / n).toFixed(3)}%;margin-left:-${(50 / n).toFixed(3)}%`};text-align:center;font-family:${FUENTE}">${rotulo(p, i)}</div>`
         );
       })
       .join('');
     return (
       `<div style="position:relative;height:${ALTO + 40}px;border-bottom:1px solid ${COLORES.border}"><svg width="100%" height="${ALTO + 40}" viewBox="0 0 1000 ${ALTO + 40}" preserveAspectRatio="none" style="position:absolute;left:0;top:0;display:block">` +
-      linea(0, sinMedir.length, `stroke="${COLORES.muted}" stroke-dasharray="4 5"`) +
-      linea(sinMedir.length, n - 1, `stroke="${COLORES.brand}"`) +
-      `</svg>${marcas}</div>`
+      `<polyline points="${linea}" fill="none" vector-effect="non-scaling-stroke" stroke-width="${TRAZO}" stroke-linejoin="round" stroke="${COLORES.brand}"/></svg>${marcas}</div>`
     );
   };
 
@@ -435,19 +432,20 @@ function graficoDeLinea(semanas: NonNullable<DatosReporte['semanas']>, sinMedir:
       return Array.from({ length: cuantas }, (_, k) => {
         const de = t0 + ((t1 - t0) * k) / cuantas;
         const a = t0 + ((t1 - t0) * (k + 1)) / cuantas;
-        const medido = de >= sinMedir.length - 1e-9;
-        if (de < -1e-9 || a > n - 1 + 1e-9 || (!medido && k % 2 === 1)) return '<td></td>';
+        if (de < sinMedir.length - 1e-9 || a > n - 1 + 1e-9) return '<td></td>';
         const abajo = Math.min(y(de), y(a)) - TRAZO / 2 - piso;
-        return `<td style="padding:0 0 ${px(abajo)}"><div style="border-top:${px(Math.abs(y(a) - y(de)) + TRAZO)} solid ${color(medido)}"></div></td>`;
+        return `<td style="padding:0 0 ${px(abajo)}"><div style="border-top:${px(Math.abs(y(a) - y(de)) + TRAZO)} solid ${COLORES.brand}"></div></td>`;
       }).join('');
     };
     return tabla(
       puntos
         .map((x, i) => {
           const alto = alturas[i] ?? 0;
-          const piso = Math.max(0, Math.floor(Math.min(y(i - borde), y(i + borde), alto - lado / 2) - TRAZO));
           const medida = x.vistas !== undefined;
+          const piso = medida ? Math.max(0, Math.floor(Math.min(y(Math.max(i - borde, sinMedir.length)), y(i + borde), alto - lado / 2) - TRAZO)) : 0;
           const punto = `<td width="${lado}" style="width:${lado}px;padding:0 0 ${px(alto - lado / 2 - piso)}"><div style="box-sizing:border-box;height:${lado}px;border-radius:50%;border:${medida ? lado / 2 : 3}px solid ${color(medida)}"></div></td>`;
+          // Sin línea al lado, la marca de una semana sin medir usa todo el ancho.
+          if (!medida) return `<td align="center" style="padding:0;font-family:${FUENTE}">${rotulo(x, i)}${tabla(`<td></td>${punto}<td></td>`)}</td>`;
           return `<td style="padding:0">${tabla(
             columnas(i - 0.5, i - borde, 0) +
               `<td width="${(borde * 200).toFixed(1)}%" align="center" style="padding:0 0 ${piso}px;font-family:${FUENTE}">${rotulo(x, i)}${tabla(columnas(i - borde, i - orilla, piso) + punto + columnas(i + orilla, i + borde, piso))}</td>` +
@@ -468,7 +466,7 @@ function graficoDeLinea(semanas: NonNullable<DatosReporte['semanas']>, sinMedir:
     (enMail ? dibujoMail() : dibujoPdf()) +
     tabla(fechas) +
     `<div style="font-family:${FUENTE};font-size:14px;line-height:20px;color:${COLORES.ink};margin-top:14px;"><b>Total${salida ? ' medido,' : ''} del ${fechaCorta(primera.desde)} al ${fechaCorta(ultima.hasta)}:</b> ${marcar('barras-total', fmtNum(total))} ${total === 1 ? 'vista' : 'vistas'}</div>` +
-    (salida ? `<div style="font-family:${FUENTE};font-size:12px;line-height:18px;color:${COLORES.muted};margin-top:4px;">Tu tarjeta salió el ${fechaCorta(salida.desde)} y sus vistas se miden desde el ${fechaCorta(primera.desde)}. Por eso el primer tramo va punteado y sin número.</div>` : '')
+    (salida ? `<div style="font-family:${FUENTE};font-size:12px;line-height:18px;color:${COLORES.muted};margin-top:4px;">Tu tarjeta salió el ${fechaCorta(salida.desde)} y sus vistas se miden desde el ${fechaCorta(primera.desde)}. Por eso la línea empieza ahí.</div>` : '')
   );
 }
 
