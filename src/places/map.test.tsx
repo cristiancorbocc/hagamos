@@ -73,7 +73,7 @@ describe('mapa', () => {
 
   it('/mapa#cerca pide la ubicación al llegar; /mapa sin eso, nunca', async () => {
     const getCurrentPosition = vi.fn();
-    vi.stubGlobal('navigator', Object.assign(Object.create(window.navigator), { geolocation: { getCurrentPosition } }));
+    Object.defineProperty(window.navigator, 'geolocation', { value: { getCurrentPosition }, configurable: true });
     Element.prototype.scrollIntoView = vi.fn();
     const mapa = (
       <RouterProvider>
@@ -87,7 +87,7 @@ describe('mapa', () => {
     window.history.replaceState(null, '', '/mapa#cerca');
     render(mapa);
     await waitFor(() => expect(getCurrentPosition).toHaveBeenCalledTimes(1));
-    vi.unstubAllGlobals();
+    Reflect.deleteProperty(window.navigator, 'geolocation');
     window.history.replaceState(null, '', '/');
   });
   it('filtro por tipo: ?tipo=comer abre solo lugares para comer, sin la agenda', () => {
