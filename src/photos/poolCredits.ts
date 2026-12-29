@@ -5312,5 +5312,26 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Playa_(6688649655).jpg"
+ },
+ "plan-rollers-01": {
+  "file": "Wednesday Night Skate WNS NYC-2022-07-06-IMG 2483 FRD-scaled-2048.jpg",
+  "author": "Fred Hsu on en.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wednesday_Night_Skate_WNS_NYC-2022-07-06-IMG_2483_FRD-scaled-2048.jpg"
+ },
+ "plan-inflables-01": {
+  "file": "Ball pit.jpg",
+  "author": "Motion2020",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Ball_pit.jpg"
+ },
+ "sala-el-zanjon-01": {
+  "file": "El Zanjón.jpg",
+  "author": "CarlosSandovalS",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:El_Zanj%C3%B3n.jpg"
  }
 };
