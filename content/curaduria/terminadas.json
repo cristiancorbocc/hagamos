@@ -170,28 +170,6 @@
     "fetchedAt": "2026-12-10"
   },
   {
-    "id": "cur-buenos-aires-cumbia-club-ciudad-2026",
-    "title": "Buenos Aires Cumbia",
-    "description": "Festival de cumbia con varias bandas del género en el Club Ciudad de Buenos Aires, en Núñez.",
-    "category": "Música",
-    "venue": "Club Ciudad de Buenos Aires",
-    "address": "Av. del Libertador 7501",
-    "barrio": "Núñez",
-    "lat": -34.54304,
-    "lng": -58.45831,
-    "free": null,
-    "start": "2026-12-19",
-    "end": "2026-12-19",
-    "days": [
-      "2026-12-19"
-    ],
-    "schedule": "Sábado 19 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
-    "sourceName": "Agenda anual de la Ciudad · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
-  },
-  {
     "id": "cur-escalandrum-piazzolla-74-centenario-2026",
     "title": "Escalandrum presenta Piazzolla 74",
     "description": "El sexteto de Pipi Piazzolla lleva al jazz las obras de su abuelo, tal como las grabó en vivo en el Teatro Colón. Gratis y al aire libre.",

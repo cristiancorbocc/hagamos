@@ -1,5 +1,20 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Páginas duplicadas en Google: las tres eran planes que pasaron o cambiaron de dirección (29/12/2026)
+
+- **Aviso:** Search Console dio por fallida (26/12) la corrección pedida el 11/12. Leída la lista por dentro: son **3 páginas**, todas de la agenda. El
+  arreglo del 11/12 (PR 11) era de otros planes; de estas, una ya estaba y dos se sumaron alrededor del 21/12.
+- **Cuáles:** `cur-candlelight-clasicos-rock-aca` y `cur-buenos-aires-cumbia-club-ciudad-2026` (terminaron el 19/12; Google las leyó el 20/12 y prefirió
+  `/agenda/este-finde`) y `tba-18o2ukk` (Bosques Umbral; leída el 2/12, prefirió su otra dirección, `tba-nkl4vy`; hoy daba 404). Google no dice por qué elige.
+- **Arreglo de las tres:** Candlelight va a la próxima fecha del mismo concierto (`teatrina-6x3uho`), Bosques Umbral a su ficha vigente y Buenos Aires Cumbia,
+  que no tiene otra fecha, a «Este finde», lo mismo que eligió Google.
+- **Lo que apareció al buscar la causa:** desde el 23/12 un plan que falta unos días y vuelve salía con otra dirección (la del título), y la que Google
+  conocía iba a «Este finde». Eran 26 planes vigentes. Ahora la vieja va a la ficha de hoy (`direccionDeHoy`) y el que vuelve recupera la última que
+  tuvo (`conIdsLegibles` mira `retiradas.json`).
+- **Resguardo:** la lista de redirecciones incluía páginas de fecha vigentes (`fin-de-ano`, `ano-nuevo`, `enero-2027`). No redirigían, pero con una copia
+  guardada de Cloudflare (regla del 28/12) podían ir a «Este finde». El build saca de la lista todo lo que tiene página.
+- **Después de publicar (dueño):** Search Console → Indexación → Páginas → «Duplicada: Google ha elegido…» → «Validar corrección».
+
 ## El curador no se corta porque fallen las primeras páginas (29/12/2026)
 
 - **Qué pasó:** el 25, 27, 28 y 29/12 el curador de la 01:00 terminó con 0 planes nuevos y anotó «corrida corta». La del 29/12, leída paso por paso:
