@@ -169,6 +169,10 @@ export const SELLOS_DE: Readonly<Record<string, readonly SelloDe[]>> = {
   'el-simbolo': [notable],
   'bar-don-juan': [notable],
   'cafe-de-la-u': [notable],
+  'cafe-olimpo': [notable],
+  'bar-del-glorias': [notable],
+  'el-coleccionista': [notable],
+  'bar-bidou': [notable],
 };
 
 /** Sellos de un lugar, del más pesado al más liviano. */

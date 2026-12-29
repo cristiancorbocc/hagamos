@@ -8,6 +8,7 @@ const post: Post = {
   description:
     'Rainy day in Buenos Aires? Great museums, guided tours of the Teatro Colón and Palacio Barolo, covered markets, historic cafés and indoor games.',
   published: '2026-12-02',
+  updated: '2026-12-29',
   lang: 'en',
   alternate: 'que-hacer-en-buenos-aires-con-lluvia',
   status: 'published',
@@ -45,7 +46,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'The Manzana de las Luces, a block of colonial buildings, offers tours that include historic tunnels.',
+      text: 'The Manzana de las Luces, a block of colonial buildings, offers guided tours; its 17th-century tunnels are closed for restoration, so confirm what the tour includes on the official site.',
     },
     {
       type: 'places',
@@ -53,7 +54,7 @@ const post: Post = {
       notes: {
         'teatro-colon': 'One of the world’s great opera houses; the guided tour shows the halls and the auditorium.',
         'palacio-barolo': 'A building inspired by the Divine Comedy, with guided tours up to its viewpoint.',
-        'manzana-de-las-luces': 'Colonial buildings with historic tunnels, seen on a guided tour.',
+        'manzana-de-las-luces': 'A block of colonial buildings, seen on a guided tour (the tunnels are closed for restoration).',
         'centro-cultural-recoleta': 'Exhibitions, music and activities in a former convent next to the cemetery.',
       },
     },

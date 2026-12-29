@@ -2,10 +2,11 @@ import type { Post } from '../posts';
 
 const post: Post = {
   slug: 'que-hacer-con-chicos-en-buenos-aires',
-  title: 'Salir con chicos en Buenos Aires: lugares, parques y museos por edad',
+  title: 'Salir con chicos en Buenos Aires: parques y museos por edad',
   description:
     'Lugares, parques y museos para salir con chicos en Buenos Aires, de bebés a más de 6 años. Los planes completos por edad están en la sección En familia.',
   published: '2026-11-30',
+  updated: '2026-12-29',
   status: 'published',
   query: 'qué hacer con chicos en buenos aires',
   cover: 'planetario',
@@ -42,12 +43,14 @@ const post: Post = {
     { type: 'h2', text: '¿Adónde ir con chicos en la ciudad?' },
     { type: 'p', text: 'Además de los planes, hay lugares de la ciudad pensados para ir con chicos: parques como los Bosques de Palermo, el Jardín Botánico o la Reserva Ecológica, y museos como el Planetario o el de Ciencias Naturales. Abajo están los que marcamos como aptos para chicos, con su barrio y el botón para llegar.' },
     { type: 'placesWhere', kids: true, limit: 8 },
+    { type: 'p', text: 'Para que la salida salga bien, elegí un solo plan por jornada y dejá aire entre una cosa y la siguiente, sin apuro. Llevá agua, algo rico para comer, toallitas y una muda de ropa; en verano sumá gorra y protector, y con lluvia tené un museo como alternativa. Antes de ir a un lugar cerrado, confirmá en su sitio oficial si abre ese día y qué condiciones tiene la entrada, porque cambian.' },
     { type: 'cta', to: '/blog/piletas-en-buenos-aires-para-pasar-el-dia', label: 'Ver las piletas para pasar el día' },
     {
       type: 'faq',
       items: [
         { q: '¿Qué hacer con chicos en Buenos Aires?', a: 'Parques como los Bosques de Palermo, el Jardín Botánico o la Reserva Ecológica, museos como el Planetario o el de Ciencias Naturales, y planes en casa separados por edad, todos sin gasto obligatorio.' },
         { q: '¿Hay planes para bebés?', a: 'Sí. En “En familia” hay planes pensados para 0 a 1 año, como la canasta de tesoros o el rato de piso con espejo, cada uno con sus notas de seguridad.' },
+        { q: '¿Cómo elegir un plan según la edad de los chicos?', a: 'Con bebés y chicos de 1 a 3 años, planes cortos y tranquilos; de 3 a 6, actividades pensadas para su edad; desde los 6, museos y recorridos más largos. En “En familia” están separados por edad y con sus notas de seguridad.' },
       ],
     },
   ],

@@ -4,6 +4,14 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
 
+## 2026-12-29 — curador gastronómico
+
+- **Sumados (5):** Café Olimpo (Monte Castro; Irigoyen 1491), Bar del Glorias (Mataderos; Andalgalá 1982), El Coleccionista (Caballito; Av. Rivadavia 4929), Bar Bidou (San Nicolás; Av. Roque Sáenz Peña 858) y Petit Colón (San Nicolás; Libertad 505). Todos Bar Notable. Fuentes abiertas hoy: catálogo de Notables en El Observador (18/09/2026) y goargentina.travel (2026) para los cinco; el Glorias además Avispados (09/2026, participó de la Noche de los Bares Notables) y Time Out (28/07/2025). OSM da las coordenadas y el barrio. Fotos: solo Petit Colón (Commons CC BY-SA 4.0, mostrador de pastelería, mirada); los otros cuatro con foto de referencia (`photo: false`) porque Commons no tiene archivos de ellos. Total: 862 lugares. Tanda corta: lo pidió un encargo puntual; no hubo experiencias (karting, láser tag, etc.), solo gastronomía.
+- **Re-verificados (0):** hoy no se corrió el lote.
+- **Salió:** nadie.
+- **Fuentes que sirvieron o fallaron:** Infogastronómica y Avispados dan anti-robot con WebFetch (anduvieron con `firecrawl-scrape.mjs`); la API de Commons y Nominatim limitaron los pedidos (429) y Plaza Café no tiene punto en OSM (es el Café Plaza ya cargado). Di Berni y La Miralla: sin año de apertura en ninguna fuente.
+- **Candidatos para mañana (19):** Bar 9 de Julio (Mataderos), Café Nostalgia, Bar Los Andes, Confitería Richmond y La Nueva Andaluza (todos Notables, falta una fuente de 2026 que pruebe que siguen abiertos; Nueva Andaluza además tiene dos direcciones en conflicto), más los de Versalles y Parque Avellaneda. Barrios sin nada: Agronomía, Vélez Sarsfield, Villa Lugano, Villa Real, Villa Riachuelo y Villa Soldati.
+
 ## 2026-12-28 — curador gastronómico
 
 - **Sumados (2):** Fogón Asado (Palermo, parrilla, Recomendado Guía Michelin 2026; Uriarte 1423) y Sacro (Palermo, restaurante vegetal, Recomendado Guía Michelin 2026; Costa Rica 6038). Fuentes abiertas hoy: La Nación (14/07/2026, ambos en la lista de 38 recomendados de Buenos Aires) y Mozo BA (ambos Recomendados 2026, Palermo Soho y Palermo Hollywood); OSM los ubica en esas direcciones (Palermo). Fotos de referencia (`photo: false`). Total: 857 lugares. Mejor 2 perfectos que 10 dudosos: Raggio Osteria figura solo en Mozo BA (La Nación y Cronista no lo traen) y Buri, Sál y Mercado de Liniers no aparecen en ninguna lista 2026 abierta hoy.

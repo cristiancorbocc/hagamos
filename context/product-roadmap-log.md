@@ -6,6 +6,41 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-29 (martes, 32 °C, lluvia 12 %; mañana 67 %)
+
+### #53 · UX: "Mañana llueve" en `/agenda/hoy` con planes bajo techo para el día siguiente
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** en `/agenda/hoy` y `/agenda/manana`, si el día siguiente tiene lluvia de 60 % o más, un bloque corto ofrece 3 planes bajo techo con link a "Si llueve".
+- **Por qué mueve la aguja:** foto del día: lluvia de 67 % mañana tras un día de 32 °C; `/agenda/hoy` es entrada con 66 sesiones.
+- **Qué archivos toca:** `src/pages/` (hoy), `src/domain/` (regla de clima), `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** clics a fichas bajo techo desde esa página (GA4), a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial al límite: se carga aparte.
+- **Plan técnico:** 1. Reusar el clima ya cargado. 2. Regla con test. 3. QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #54 · SEO/GEO: ficha de `/lugares/open-park-land` con respuesta directa y FAQ
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A2 Visibilidad en buscadores
+- **Qué es:** la ficha tiene 1.280 impresiones en pos. 11,9; sumar respuesta de 40 a 60 palabras arriba, FAQ con schema y 3 links internos desde guías de parques y piletas.
+- **Por qué mueve la aguja:** foto del día: 1.280 impresiones, posición 11,9 (segunda de Search Console).
+- **Qué archivos toca:** `src/places/details.ts`, `src/seo/`, test.
+- **Impacto esperado:** más clics en Search Console, a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo.
+- **Plan técnico:** 1. Leer la ficha y su fuente. 2. Título con la pregunta. 3. Medir.
+- **Estado:** Propuesta
+
+### #55 · Marketing: "Plan de Año Nuevo" compartible por WhatsApp desde `/agenda/fin-de-ano`
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A6 Difusión
+- **Qué es:** botón "Mandar el plan del 31 al grupo" con 5 opciones reales con fuente y el link, para la semana de más tráfico del mes.
+- **Por qué mueve la aguja:** foto del día: `/agenda/fin-de-ano` tiene 103 entradas; Direct 302 y Organic Social 60 sesiones.
+- **Qué archivos toca:** `src/pages/`, `src/analytics/`, test.
+- **Impacto esperado:** toques del botón y entradas directas, a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo.
+- **Plan técnico:** 1. Reusar el compartir de las fichas. 2. Evento sin datos personales. 3. QA en celular.
+- **Estado:** Propuesta
+
 ## 2026-12-26 (sábado, 28 °C, lluvia 86 %; el domingo 0 %)
 
 ### #50 · Lluvia hoy, sol mañana: "Hoy bajo techo, mañana afuera" en `/agenda/este-finde`

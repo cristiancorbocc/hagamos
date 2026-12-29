@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Mejora diaria (29/12/2026)
+
+- **Revisión rotativa (10 ítems):** 7 guías y 3 lugares con fecha de hoy. "De noche" y "December" perdieron lo vencido (Milonga de campeones, Fuerza Bruta, Die Walküre, telescopio del Planetario); "Rain": túneles de la Manzana de las Luces cerrados por restauración; Bebop Club corregido ("casi todos los días"). Sin poder verificar (bloqueos): Parque Norte, Bomba de Tiempo, Microteatro, Teatro Ciego, Palacio Libertad, Palacio Barolo, Bellas Artes (quedaron como estaban; ver `learnings-log.md`).
+- **Lugares:** 5 sumados (Café Olimpo, Bar del Glorias, El Coleccionista, Bar Bidou, Petit Colón; Monte Castro, Mataderos, Caballito, San Nicolás). Total 862. No se llegó a 10-15 ni hubo experiencias: las APIs de Commons y Nominatim limitaron pedidos. 1 foto propia (Commons CC BY-SA), 4 con referencia de su rubro. Avance a 10x: 862 de 750 lugares de la meta base, ritmo corto hoy.
+- **Prioridades del analista y blog:** no se tomaron hoy (la sesión se fue en revisión y lugares). Pendiente: una guía de entretenimiento pago/noche.
+- **Motor de crecimiento:** sin propuestas aprobadas; no se hizo mejora de UX. Propuestas nuevas: #53 "Mañana llueve" en `/agenda/hoy`, #54 ficha de `open-park-land` con respuesta directa y FAQ, #55 plan de Año Nuevo compartible por WhatsApp.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
 ## Civitatis prendido y clics medidos por partner (28/12/2026)
 
 - Dueño: «Me gustaría que midamos el clic en cada uno de los partners». Cada clic es `affiliate_click` en GA4 con el partner (`content_type`) y la

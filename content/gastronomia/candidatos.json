@@ -82,16 +82,6 @@
       "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Confirmar barrio en la fuente. Sin sello: confirmar 2 años o más abierto."
     },
     {
-      "id": "petit-colon",
-      "nombre": "Petit Colón",
-      "rubro": "cafes",
-      "barrio": "San Nicolás",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/petit-col%C3%B3n"
-      ],
-      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
-    },
-    {
       "id": "la-miralla",
       "nombre": "Parrilla La Miralla",
       "rubro": "parrillas",
@@ -174,6 +164,68 @@
         "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
       ],
       "falta": "27/12: argentina.travel (15/05/2025) los cita por la Guía Michelin 2025, no 2026; Cronista (31/07/2026) no los nombra. Sin sello vigente hasta confirmar la edición 2026 en una segunda fuente."
+    },
+    {
+      "id": "bar-9-de-julio",
+      "nombre": "Bar 9 de Julio",
+      "rubro": "bares",
+      "barrio": "Mataderos",
+      "direccion": "Avenida Larrazábal 1270",
+      "sello": "notable",
+      "fuentes": [
+        "https://www.elobservador.com/argentina/sociedad/la-noche-los-bares-notables-2026-el-mapa-los-sitios-y-emblemas-portenos-que-participaran-del-evento-gastronomico-n6057693",
+        "https://buenosaires.gob.ar/noticias/el-bar-9-de-julio-fue-declarado-de-interes-cultural"
+      ],
+      "falta": "29/12: está en el catálogo de Bares Notables (El Observador, 18/09/2026) pero ninguna fuente de 2026 prueba que sigue abierto (goargentina.travel no lo trae). Falta: segunda fuente reciente y una foto propia en Commons."
+    },
+    {
+      "id": "cafe-nostalgia",
+      "nombre": "Café Nostalgia",
+      "rubro": "bares",
+      "barrio": "Palermo",
+      "direccion": "Soler 3599",
+      "sello": "notable",
+      "fuentes": [
+        "https://www.elobservador.com/argentina/sociedad/la-noche-los-bares-notables-2026-el-mapa-los-sitios-y-emblemas-portenos-que-participaran-del-evento-gastronomico-n6057693"
+      ],
+      "falta": "29/12: está en el catálogo de Bares Notables (El Observador, 18/09/2026) pero ninguna fuente de 2026 prueba que sigue abierto. Falta: segunda fuente reciente y una foto propia en Commons."
+    },
+    {
+      "id": "bar-los-andes",
+      "nombre": "Bar Los Andes",
+      "rubro": "bares",
+      "barrio": "Villa Crespo",
+      "direccion": "Avenida Scalabrini Ortiz 1316",
+      "sello": "notable",
+      "fuentes": [
+        "https://www.elobservador.com/argentina/sociedad/la-noche-los-bares-notables-2026-el-mapa-los-sitios-y-emblemas-portenos-que-participaran-del-evento-gastronomico-n6057693"
+      ],
+      "falta": "29/12: está en el catálogo de Bares Notables (El Observador, 18/09/2026) pero ninguna fuente de 2026 prueba que sigue abierto. Falta: segunda fuente reciente y una foto propia en Commons."
+    },
+    {
+      "id": "confiteria-richmond",
+      "nombre": "Confitería Richmond",
+      "rubro": "bares",
+      "barrio": "San Nicolás",
+      "direccion": "Florida 468",
+      "sello": "notable",
+      "fuentes": [
+        "https://www.elobservador.com/argentina/sociedad/la-noche-los-bares-notables-2026-el-mapa-los-sitios-y-emblemas-portenos-que-participaran-del-evento-gastronomico-n6057693"
+      ],
+      "falta": "29/12: está en el catálogo de Bares Notables (El Observador, 18/09/2026) pero ninguna fuente de 2026 prueba que sigue abierto. Falta: segunda fuente reciente y una foto propia en Commons."
+    },
+    {
+      "id": "la-nueva-andaluza",
+      "nombre": "La Nueva Andaluza",
+      "rubro": "bares",
+      "barrio": "Villa General Mitre",
+      "direccion": "Camarones 1412",
+      "sello": "notable",
+      "fuentes": [
+        "https://www.elobservador.com/argentina/sociedad/la-noche-los-bares-notables-2026-el-mapa-los-sitios-y-emblemas-portenos-que-participaran-del-evento-gastronomico-n6057693",
+        "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-nueva-andaluza"
+      ],
+      "falta": "29/12: la ficha de Turismo BA da Camarones 1412 y el catálogo (El Observador, 18/09/2026) Avenida San Martín 2462: confirmar la dirección. Falta una fuente de 2026 que pruebe que sigue abierto."
     }
   ],
   "sellosPorConfirmar": [

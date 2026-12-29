@@ -394,6 +394,31 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
     source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios',
   },
+  'cafe-olimpo': {
+    about: 'Café Olimpo es el único Bar Notable de Monte Castro: un café de esquina con salón tradicional y recuerdos del barrio, donde se desayuna, se merienda y se come. Está en Irigoyen 1491, en el oeste de la Ciudad, lejos del circuito turístico.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://goargentina.travel/en/cafeterias/',
+  },
+  'bar-del-glorias': {
+    about: 'El Bar del Glorias funciona dentro del Club Glorias Argentinas, en Mataderos, y tiene el aire de un café de barrio con tradición tanguera: mesas rodeadas de fotos y banderines, y milongas y shows de tango en su agenda. Es Bar Notable de la Ciudad y participó de la Noche de los Bares Notables 2026.',
+    tip: 'Mirá su agenda de milongas y shows antes de ir y combinalo con la Feria de Mataderos, que queda cerca. Confirmá días y horarios en sus redes.',
+    source: 'https://avispados.com.ar/2026/09/el-bar-del-glorias-participara-de-la-noche-de-los-bares-notables/',
+  },
+  'el-coleccionista': {
+    about: 'El Coleccionista está frente al Parque Rivadavia, en Caballito, y su nombre rinde homenaje a los coleccionistas de sellos, monedas y medallas. Conserva el ambiente de bar porteño y figura en el catálogo de Bares Notables de la Ciudad.',
+    tip: 'Después del café, caminá por el Parque Rivadavia, con sus puestos de libros y de coleccionismo. Confirmá días y horarios antes de ir.',
+    source: 'https://goargentina.travel/en/cafeterias/',
+  },
+  'bar-bidou': {
+    about: 'Bar Bidou es un café y restaurante clásico sobre la Diagonal Norte, con barra de madera y un comedor decorado a la manera tradicional. Funciona como pausa entre el Obelisco y el centro cívico y está en el catálogo de Bares Notables de la Ciudad.',
+    tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
+    source: 'https://goargentina.travel/en/cafeterias/',
+  },
+  'petit-colon': {
+    about: 'Petit Colón es un café y confitería frente a la Plaza Lavalle, cerca de Tribunales y del Teatro Colón. Maderas, relieves dorados y una barra larga le dan carácter a sus pausas de café y té, y está en el catálogo de Bares Notables de la Ciudad.',
+    tip: 'Pedí un té o un café con algo dulce y mirá el salón: la barra y los relieves son lo mejor. Confirmá días y horarios antes de ir.',
+    source: 'https://goargentina.travel/en/cafeterias/',
+  },
   'josephinas-cafe': {
     about: 'Josephina’s Café es uno de los 12 locales que la Ciudad sumó en agosto de 2026 a su catálogo de Bares Notables, que reconoce cafés, bares, billares y confiterías por su antigüedad, su arquitectura o su vínculo con la historia del barrio. Queda en Guido 1532, Recoleta. Es una buena excusa para salir del circuito de siempre y tomar algo donde van los vecinos.',
     tip: 'Confirmá días y horarios antes de ir: los bares de barrio cambian de horario seguido.',
@@ -1176,7 +1201,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://www.timeout.com/es/buenos-aires/mejores-cervecerias-donde-tomar-cerveza',
   },
   'bebop-club': {
-    about: 'Lo dirige el sommelier Aldo Graziani y es uno de los clubes de jazz más activos de la ciudad, con funciones todas las noches. Además de jazz hay big bands, soul, blues y homenajes. Para una salida con buena música y buen vino, en pareja o con amigos.',
+    about: 'Con vinos seleccionados por el sommelier Aldo Graziani, es uno de los clubes de jazz más activos de la ciudad, con funciones casi todos los días. Además de jazz hay big bands, soul, blues y homenajes. Para una salida con buena música y buen vino, en pareja o con amigos.',
     tip: 'Mirá la cartelera y sacá entrada antes: varios shows se agotan. Las noches de big band son un gran plan para estrenarse.',
     source: 'https://www.bebopclub.com.ar/',
   },

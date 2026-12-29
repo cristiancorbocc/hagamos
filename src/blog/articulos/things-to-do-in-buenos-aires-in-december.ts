@@ -9,14 +9,14 @@ const post: Post = {
   description:
     'A local guide to Buenos Aires in December 2026: holidays, free events, pools, tango and night plans, with checked dates and times.',
   published: '2026-12-02',
-  verified: '2026-12-02',
+  updated: '2026-12-29',
+  verified: '2026-12-29',
   lang: 'en',
   sources: [
     { name: 'Argentina.gob.ar: national holidays 2026', url: 'https://www.argentina.gob.ar/jefatura/feriados-nacionales-2026' },
     { name: 'Turismo BA: Italian Food Festival', url: 'https://turismo.buenosaires.gob.ar/es/article/festival-de-cocina-italiana' },
     { name: 'Usina del Arte: Luthería en Buenos Aires', url: 'https://usinadelarte.ar/actividad/lutheria-en-buenos-aires-25o-edicion-en-la-usina-del-arte/' },
     { name: 'Turismo BA: Feria de Mataderos', url: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos' },
-    { name: 'Planetario Galileo Galilei: telescope nights', url: 'https://planetario.buenosaires.gob.ar/telescopios' },
     { name: 'Ciudad Cultural Konex: La Bomba de Tiempo', url: 'https://www.cckonex.org/espectaculo/la-bomba-de-tiempo/' },
     { name: 'Teatro Colón: Die Walküre', url: 'https://teatrocolon.org.ar/produccion/die-walkure/' },
     { name: 'Turismo BA: Mirador Obelisco', url: 'https://turismo.buenosaires.gob.ar/es/article/mirador-obelisco' },
@@ -31,7 +31,7 @@ const post: Post = {
   blocks: [
     {
       type: 'p',
-      text: 'December is early summer in Buenos Aires: long days, warm nights and the city at its most outdoors. In 2026 it opened with a four-day weekend from Saturday 5 to Tuesday 8 (already over) and still brings free festivals, rooftop and river views, tango until late and pools that are already open. Here is what is still on, with dates checked against official sources.',
+      text: 'December is early summer in Buenos Aires: long days, warm nights and the city at its most outdoors. In 2026 it opened with a four-day weekend from Saturday 5 to Tuesday 8 (already over) and still brings free festivals, rooftop and river views, tango until late and pools that are already open. Here is what is still on, with dates checked against official sources (last review 29 December).',
     },
     { type: 'h2', text: 'Key dates in December 2026' },
     {
@@ -54,7 +54,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'At the Usina del Arte in La Boca, Luthería en Buenos Aires gathered instrument makers from all over the country from Saturday 5 to Monday 7, 14 to 20 h, free. The Feria de Mataderos fair brings folk music, regional food and crafts on Sundays, and the Planetarium runs free telescope nights on Saturdays and Sundays at 20 h when the sky is clear.',
+      text: 'At the Usina del Arte in La Boca, Luthería en Buenos Aires gathered instrument makers from all over the country from Saturday 5 to Monday 7, 14 to 20 h, free. The Feria de Mataderos fair brings folk music, regional food and crafts on Sundays from 11 to 19 h (March to December) and is called off when it rains.',
     },
     {
       type: 'p',
@@ -66,7 +66,7 @@ const post: Post = {
       notes: {
         'usina-del-arte': 'A former power plant in La Boca turned into a free arts and music venue.',
         'feria-mataderos': 'A Sunday fair of folk music, regional food and crafts on the west side of the city.',
-        planetario: 'The spaceship-shaped planetarium in Palermo, with dome shows and free telescope nights.',
+        planetario: 'The spaceship-shaped planetarium in Palermo, with dome shows.',
         'teatro-colon': 'One of the world’s great opera houses; the season closes in early December.',
       },
     },
@@ -132,7 +132,7 @@ const post: Post = {
         },
         {
           q: 'What is free to do in Buenos Aires in December?',
-          a: 'The Feria de Mataderos on Sundays, telescope nights at the Planetarium on weekends and walks at the Costanera Sur Ecological Reserve.',
+          a: 'The Feria de Mataderos on Sundays, the free historic tramway in Caballito and walks at the Costanera Sur Ecological Reserve.',
         },
         {
           q: 'Where can I swim in Buenos Aires in December?',

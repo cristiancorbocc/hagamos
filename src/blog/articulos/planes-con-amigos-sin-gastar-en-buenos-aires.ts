@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Planes para salir con amigos sin gastar dinero en Buenos Aires: parques, ferias, museos y planes armados para grupo, con la agenda gratuita de la semana.',
   published: '2026-12-01',
+  updated: '2026-12-29',
   verified: '2026-12-28',
   sources: [
     { name: 'Turismo Buenos Aires: qué hacer en la Ciudad', url: 'https://turismo.buenosaires.gob.ar/es' },

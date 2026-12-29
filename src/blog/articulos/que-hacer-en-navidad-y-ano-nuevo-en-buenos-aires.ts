@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Ideas para las fiestas en Buenos Aires: paseos al aire libre, planes con amigos o en familia y cómo confirmar qué abre en feriados antes de salir.',
   published: '2026-12-01',
+  updated: '2026-12-29',
   alternate: 'christmas-and-new-years-in-buenos-aires',
   status: 'published',
   query: 'qué hacer en navidad y año nuevo en buenos aires',
@@ -33,6 +34,7 @@ const post: Post = {
     { type: 'h2', text: 'Para visitantes que pasan las fiestas en la ciudad' },
     { type: 'p', text: 'Si estás de visita, las fechas de fiestas son buenas para recorrer el centro histórico con menos movimiento. Plaza de Mayo, San Telmo y La Boca se caminan bien, pero verificá qué museos y lugares abren cada día, porque en feriados suelen cambiar los horarios.' },
     { type: 'places', ids: ['plaza-de-mayo', 'caminito', 'feria-san-telmo'] },
+    { type: 'p', text: 'Un ejemplo claro de por qué conviene confirmar siempre: según su sitio oficial, el Teatro Colón hace visitas guiadas todos los días del año salvo el 1 de mayo, el 24, 25 y 31 de diciembre y el 1 de enero. Si tenés pensado ir en esas fechas, mirá primero la web del lugar y tené a mano una alternativa al aire libre por si no abre.' },
     { type: 'cta', to: '/de-visita', label: 'Guía para visitantes' },
     { type: 'h2', text: 'Cómo no quedarte sin plan en un feriado' },
     {

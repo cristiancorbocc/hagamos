@@ -530,4 +530,5 @@ export const PLACE_PHOTOS: Readonly<Record<string, PlacePhoto>> = {
   "jw-bradley": {"file":"Flickr 28741613832_625ab55c96_b.jpg","author":"Beatrice Murch","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","page":"https://www.flickr.com/photos/blmurch/28741613832/"},
   "la-glorieta-de-quique": {"file":"Flickr 52542659014_c1a306c59f_b.jpg","author":"Laurent Neyssensas","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/","page":"https://www.flickr.com/photos/loneyss/52542659014/"},
   "rojo-tango": {"file":"Flickr 18470702693_58bbb37c49_z.jpg","author":"Luiz Eduardo","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","page":"https://www.flickr.com/photos/leduardo/18470702693/"},
+  "petit-colon": {"file":"Petit Colón 07.jpg","author":"Roberto Fiadone","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Petit_Col%C3%B3n_07.jpg"},
 };

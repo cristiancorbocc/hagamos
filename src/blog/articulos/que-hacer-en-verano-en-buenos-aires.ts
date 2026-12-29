@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Planes para el verano en Buenos Aires: parques y agua, escapadas cerca, museos con aire y salidas al aire libre cuando baja el sol.',
   published: '2026-11-30',
+  updated: '2026-12-29',
   verified: '2026-12-22',
   sources: [
     { name: 'Parque Norte: temporada de piletas', url: 'https://parquenorte.com/tarifas/' },
@@ -18,7 +19,7 @@ const post: Post = {
   cover: 'rosedal',
   tags: ['temporada', 'gratis'],
   blocks: [
-    { type: 'p', text: 'Respuesta corta: en verano, parques y paseos a la mañana temprano y al atardecer, museos con aire al mediodía y, para meterte al agua, una pileta: en la costa de la Ciudad está prohibido bañarse en el Río de la Plata desde 1975. Fechas que ordenan el verano 2027: Parque Norte con pileta hasta el 28 de febrero y el finde largo de Carnaval, del sábado 6 al martes 9 de febrero.' },
+    { type: 'p', text: 'Respuesta corta: en verano, parques y paseos a la mañana temprano y al atardecer, museos con aire al mediodía y, para meterte al agua, una pileta: en la costa de la Ciudad está prohibido bañarse en el Río de la Plata desde 1975. Fechas clave: Parque Norte con pileta hasta el 28 de febrero y Carnaval del 6 al 9 de febrero.' },
     { type: 'p', text: 'Quedarse en Buenos Aires en verano tiene lo suyo: la ciudad se vacía un poco, hay más actividades al aire libre y las noches son largas. La regla es simple: a la mañana temprano y al atardecer, afuera; al mediodía, bajo techo. Con eso en mente, acá van planes para el calor, solos, en pareja, con amigos o con chicos.' },
     { type: 'h2', text: '¿Dónde buscar verde y sombra en las primeras horas?' },
     { type: 'p', text: 'Los parques grandes son el mejor plan de la mañana, cuando todavía no pega el sol. Los Bosques de Palermo tienen lagos y mucha sombra, la Reserva Ecológica Costanera Sur se recorre junto al río y el Jardín Botánico es un refugio fresco en medio de la ciudad. Llevá agua, gorra y protector.' },

@@ -1,7 +1,7 @@
 import type { Post } from '../posts';
 
 // Fuentes: agenda de Turismo BA y sitios oficiales de cada actividad, semana del 30/11 al 08/12/2026
-// (content/events.json: tba-pf0un Mirador Obelisco, tba-11hvkvz telescopio del Planetario, tba-brjr4g La Bomba de Tiempo,
+// (content/events.json: tba-pf0un Mirador Obelisco, tba-11hvkvz telescopio del Planetario (retirado 29/12), tba-brjr4g La Bomba de Tiempo,
 // tba-1y37pqt Milonga de campeones, tba-ixvw79 Microteatro, tba-60p67f y tba-gce70f Teatro Ciego, tba-v25mh8 Fuerza Bruta,
 // tba-prccep La ratonera, tba-jleq1z La función que sale mal, tba-6on4oe Cuando Frank conoció a Carlitos, tba-qjggum Die Walküre).
 // Bares, clubes y milongas: src/places/places.ts.
@@ -11,17 +11,14 @@ const post: Post = {
   description:
     'Qué hacer de noche en Buenos Aires: miradores, teatro en Corrientes, tango, jazz, bares notables, coctelerías y planes gratis, con días y horarios reales.',
   published: '2026-12-02',
-  verified: '2026-12-02',
+  updated: '2026-12-29',
+  verified: '2026-12-29',
   sources: [
     { name: 'Turismo BA: eventos en la Ciudad', url: 'https://turismo.buenosaires.gob.ar/es/eventos' },
     { name: 'Mirador Obelisco (Turismo BA)', url: 'https://turismo.buenosaires.gob.ar/es/article/mirador-obelisco' },
-    { name: 'Planetario Galileo Galilei: observación por telescopio', url: 'https://planetario.buenosaires.gob.ar/telescopios' },
     { name: 'Ciudad Cultural Konex: La Bomba de Tiempo', url: 'https://www.cckonex.org/espectaculo/la-bomba-de-tiempo/' },
-    { name: 'Casa de la Cultura: Milonga de campeones', url: 'https://casadelaculturaba.org/actividad/milonga-de-campeones/' },
     { name: 'Microteatro Buenos Aires', url: 'https://www.microteatro.com.ar/' },
     { name: 'Teatro Ciego: A ciegas gourmet', url: 'https://teatrociego.org/a-ciegas-gourmet/' },
-    { name: 'Fuerza Bruta (Turismo BA)', url: 'https://turismo.buenosaires.gob.ar/es/article/fuerza-bruta' },
-    { name: 'Teatro Colón: Die Walküre', url: 'https://teatrocolon.org.ar/produccion/die-walkure/' },
   ],
   alternate: 'buenos-aires-nightlife-guide',
   status: 'published',
@@ -31,26 +28,23 @@ const post: Post = {
   blocks: [
     {
       type: 'p',
-      text: 'De noche, Buenos Aires ofrece teatro sobre la avenida Corrientes, tango en milongas que terminan de madrugada, jazz en Palermo, bares notables con más de un siglo, coctelerías de nivel mundial y planes gratis como mirar el cielo con telescopio en el Planetario. Acá están ordenados por tipo de salida, con días y horarios.',
+      text: 'De noche, Buenos Aires ofrece teatro sobre la avenida Corrientes, tango en milongas que terminan de madrugada, jazz en Palermo, bares notables con más de un siglo, coctelerías de nivel mundial y planes gratis como caminar Puerto Madero. Acá están ordenados por tipo de salida, con días y horarios.',
     },
     { type: 'h2', text: 'Planes de noche según el día' },
     {
       type: 'table',
-      caption: 'Planes nocturnos con día y horario (programación publicada para diciembre de 2026)',
+      caption: 'Planes nocturnos con día y horario (confirmá cada uno en su sitio antes de ir)',
       head: ['Plan', 'Dónde', 'Días y horario', 'Entrada'],
       rows: [
         ['La Bomba de Tiempo (percusión)', 'Ciudad Cultural Konex, Balvanera', 'Lunes, 20 h', 'Con entrada'],
-        ['Milonga de campeones (tango)', 'Casa de la Cultura, Monserrat', 'Lunes, 18 a 21 h', 'Gratis'],
         ['Microteatro (obras cortas)', 'Microteatro Buenos Aires, Palermo', 'Martes a domingo, desde las 20 h', 'Con entrada'],
         ['Mirador del Obelisco', 'Obelisco, San Nicolás', 'Domingo a miércoles hasta las 21 h; jueves a sábado hasta las 23:45', 'Con entrada'],
-        ['Fuerza Bruta Aven', 'Sala SinPiso, Palermo', 'Jueves y viernes 21 h, sábados 20 h, domingos 19 h', 'Con entrada'],
         ['Teatro Ciego: A ciegas gourmet', 'Teatro Ciego, Palermo', 'Jueves 21:30, viernes 21 h, sábados 22 h, domingos 20 h', 'Con entrada'],
-        ['Observación por telescopio', 'Planetario Galileo Galilei, Palermo', 'Sábados y domingos, 20 h (si el cielo está despejado)', 'Gratis'],
       ],
     },
     {
       type: 'p',
-      text: 'Los horarios son los que publicó cada organizador para la primera semana de diciembre de 2026 y pueden cambiar en feriados. La agenda del sitio se actualiza todos los días con lo que pasa en la semana.',
+      text: 'Los horarios son los que publicó cada organizador y pueden cambiar en feriados y en la temporada de verano. La agenda del sitio se actualiza todos los días con lo que pasa en la semana.',
     },
     { type: 'h2', text: '¿Qué espectáculos hay en la avenida Corrientes?' },
     {
@@ -63,7 +57,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Para algo distinto, Teatro Ciego propone obras y cenas en oscuridad total, y Fuerza Bruta Aven es un espectáculo aéreo donde el público está de pie en medio de la acción. En el Teatro Colón, la ópera Die Walküre tiene funciones hasta el sábado 5 a las 20 h y cierra el domingo 6 a las 17 h.',
+      text: 'Para algo distinto, Teatro Ciego propone obras y cenas en oscuridad total.',
     },
     { type: 'h2', text: '¿Dónde bailar tango y escuchar música en vivo de noche?' },
     {
@@ -94,8 +88,6 @@ const post: Post = {
     {
       type: 'list',
       items: [
-        'Observación por telescopio en el Planetario: sábados y domingos a las 20 h, si el cielo está despejado.',
-        'Milonga de campeones en la Casa de la Cultura: los lunes de 18 a 21 h, con entrada libre.',
         'Caminar Puerto Madero de noche, cruzar el Puente de la Mujer y seguir por los diques iluminados.',
         'Dar una vuelta por Plaza Serrano y las calles de Palermo Soho, que a la noche se llenan de gente.',
       ],
@@ -114,11 +106,11 @@ const post: Post = {
       items: [
         {
           q: '¿Qué se puede hacer gratis de noche en Buenos Aires?',
-          a: 'Mirar el cielo con telescopio en el Planetario los sábados y domingos a las 20 h, ir a la Milonga de campeones de la Casa de la Cultura los lunes de 18 a 21 h y caminar Puerto Madero o Palermo Soho.',
+          a: 'Caminar Puerto Madero y cruzar el Puente de la Mujer, o dar una vuelta por Palermo Soho. Para actividades gratis con fecha, mirá la agenda del sitio.',
         },
         {
           q: '¿Qué hacer un lunes a la noche en Buenos Aires?',
-          a: 'El lunes es el día de La Bomba de Tiempo, el show de percusión del Konex a las 20 h. También está la Milonga de campeones, gratis, de 18 a 21 h en la Casa de la Cultura.',
+          a: 'El lunes es el día de La Bomba de Tiempo, el show de percusión del Konex a las 20 h; confirmá la fecha en el sitio del Konex.',
         },
         {
           q: '¿A qué hora se sale de noche en Buenos Aires?',
