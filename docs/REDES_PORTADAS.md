@@ -46,3 +46,36 @@ La prueba: tapando el logo y el nombre del lugar, ¿se nota? Sale de cuatro cosa
 - Personas reales, personajes conocidos o el estilo reconocible de un autor. Nada que se burle de un origen, un cuerpo o un oficio.
 - Un dato sin fuente: los que aparecen salen de las `fuentes` de la pieza.
 - Albus: `docs/ALBUS_PERSONAJE.md` no permite otro estilo de dibujo.
+
+## Todas juntas: la grilla de Instagram y de TikTok
+
+Dueño, 29/12/2026: «necesito que tengan correlación entre todas las que vayamos publicando […] que se vea lindo el feed, no como portadas
+aisladas». No se continúan entre sí: comparten un sistema.
+
+**Lo que nunca cambia (el hilo que las une)**
+- La franja negra empieza siempre a la misma altura (y 1066 de 1440), así en cada fila se arma una línea continua.
+- El título va siempre arriba, en la misma letra y con el mismo peso; el remate, amarillo con relieve naranja; guarda, lugar y firma, en el mismo lugar.
+- Mismo pincel, mismas tintas y mismo papel.
+
+**Lo que rota**
+- **Fondo, paleta cerrada de seis.** De la marca: naranja `#FF4A1C`, sol `#FFC21A` y papel `#F6EAD6`. De mezclarla y de su opuesto: rosa `#F79A83`,
+  agua `#8CCBB8` y petróleo `#24505E`. No se suman otros fondos.
+- **Encuadre:** `uno` (un personaje), `dos` (dos que se cruzan) y `manos` (las manos cuentan el chiste).
+
+**Regla de vecinas.** En una grilla de tres por fila, la de al lado salió una publicación antes; la de abajo, tres; las diagonales, dos y cuatro.
+1. El fondo no se repite en las últimas cuatro.
+2. Al lado y arriba cambia también el grupo de color (fuerte, claro, frío) y el encuadre, siempre que se pueda.
+
+Mira lo último publicado y no un dibujo fijo: si una no sale o sale en otro orden, la cuenta se hace igual. El fondo que toca lo dice
+`node scripts/social/feed-armonia.mjs --fondo AAAA-MM-DD HH:MM uno|dos|manos`, **antes** de dibujar. Los quiebres salen con
+`node scripts/social/feed-armonia.mjs AAAA-MM-DD`.
+
+**Cruce con diciembre.** Las portadas viejas cuentan con su color (naranja, papel, noche): las primeras caricaturas arrancan con otros.
+
+**Recorte.** El archivo mide 1080×1920; las dos grillas muestran el 3:4 del medio (y 240 a 1680). Todo lo que se lee va ahí, y abajo quedan 110 px
+libres para el contador de vistas.
+
+**TikTok.** El video llega a la bandeja sin portada: si no se elige la imagen en «Portada» al publicar, TikTok muestra un cuadro del video.
+
+**En la pieza:** `"portada": { "caricatura": { "fondo": "sol", "encuadre": "dos" } }` y el dibujo en `public/redes/p/<stem>/portada.jpg`. El robot lo usa
+tal cual y no lo pisa; si falta el archivo, sale la portada de siempre.

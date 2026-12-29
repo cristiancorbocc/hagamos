@@ -8,6 +8,8 @@
   sátira, obviamente comedia […] ironía».
 - **Qué es:** humor gráfico porteño. Cada portada es un chiste del lugar, con personajes de manos y nariz enormes, tinta de pincel y remate en una
   franja con guarda fileteada. Reglas en `docs/REDES_PORTADAS.md`. Albus no va: su manual no permite otro estilo de dibujo.
+- **La grilla (dueño):** «necesito que tengan correlación […] que se vea lindo el feed, no como portadas aisladas». Paleta cerrada de seis fondos,
+  franja siempre a la misma altura y regla de vecinas que mira las últimas publicadas (`feed-armonia.mjs`, control en su test).
 - **Descartado el mismo día:** mezclar fotos con dibujos y la ilustración plana y geométrica.
 - **Regla:** ninguna portada nueva se publica sin que el dueño la apruebe. Hasta entonces el robot dibuja las de siempre.
 
