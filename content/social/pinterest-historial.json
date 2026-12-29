@@ -862,5 +862,17 @@
     "url": "https://www.pinterest.com/pin/222787512814039521/",
     "sandbox": true,
     "at": "2026-12-29T17:11:06.952Z"
+  },
+  {
+    "clave": "/lugares/museo-sivori#a",
+    "path": "/lugares/museo-sivori",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "museos",
+    "id": "222787512814040642",
+    "url": "https://www.pinterest.com/pin/222787512814040642/",
+    "sandbox": true,
+    "at": "2026-12-29T19:06:25.072Z"
   }
 ]
