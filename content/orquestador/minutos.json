@@ -1,25 +1,25 @@
 {
-  "generadoEn": "2026-12-29T15:55:04.137Z",
+  "generadoEn": "2026-12-29T15:58:59.668Z",
   "mes": "2026-12",
-  "total": 32688,
-  "corridas": 4348,
-  "proyeccionMes": 34942,
+  "total": 32690,
+  "corridas": 4355,
+  "proyeccionMes": 34944,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
       "minutos": 11368,
-      "corridas": 1209
+      "corridas": 1211
     },
     {
       "nombre": "Subida a Cloudflare",
       "minutos": 8054,
-      "corridas": 1245
+      "corridas": 1247
     },
     {
       "nombre": "Redes",
-      "minutos": 4207,
-      "corridas": 685
+      "minutos": 4202,
+      "corridas": 684
     },
     {
       "nombre": "Moldes automáticos",
@@ -63,8 +63,8 @@
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 119,
-      "corridas": 50
+      "minutos": 122,
+      "corridas": 51
     },
     {
       "nombre": "Prueba de video",
@@ -73,8 +73,8 @@
     },
     {
       "nombre": "Fotos de lugares",
-      "minutos": 60,
-      "corridas": 9
+      "minutos": 62,
+      "corridas": 10
     },
     {
       "nombre": "Reporte diario",
@@ -158,6 +158,11 @@
     },
     {
       "nombre": "Banco de videos",
+      "minutos": 2,
+      "corridas": 2
+    },
+    {
+      "nombre": "Foto de la guía de bowling (temporal)",
       "minutos": 2,
       "corridas": 2
     },
