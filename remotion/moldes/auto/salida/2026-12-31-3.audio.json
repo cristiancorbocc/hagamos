@@ -1,10 +1,12 @@
 {
- "estado": "bien",
- "coincide": 100,
+ "estado": "revisar",
+ "coincide": 99,
  "graves": [],
- "revisar": [],
+ "revisar": [
+  "el guion dice «Wulff» y se oye «Wolf»"
+ ],
  "segundos": 36.1,
  "volumen": -23.5,
  "pico": -5.6,
- "oye": "¿El edificio Otto Wulf está en Viena? No, está en Montserrat. El edificio Otto Wulf está en la avenida Belgrano y Perú, con ocho gigantes que parecen sostenerlo. Mirá la manzana que forma Moreno, Perú, la avenida Belgrano y Chacabuco. Se inauguró en 1914 y esos gigantes, de 5 metros, representan a los trabajadores que lo construyeron. Y mirá bien la fachada, según la ciudad, tiene más de 680 ojos. Guardalo y mandáselo a quien nunca mira para arriba. Más rincones así, en un toque. Cheagamos.com"
+ "oye": "¿El edificio Otto Wolf está en Viena? No, está en Montserrat. El edificio Otto Wolf está en la avenida Belgrano y Perú, con ocho gigantes que parecen sostenerlo. Mirá la manzana que forma Moreno, Perú, la avenida Belgrano y Chacabuco. Se inauguró en 1914 y esos gigantes, de 5 metros, representan a los trabajadores que lo construyeron. Y mirá bien la fachada, según la ciudad, tiene más de 680 ojos. Guardálo y mandáselo a quien nunca mira para arriba. Más rincones así, en un toque. Cheagamos.com"
 }
