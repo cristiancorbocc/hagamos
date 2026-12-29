@@ -287,8 +287,7 @@ body:has(.pas) {
   transition: transform 90ms, box-shadow 90ms;
 }
 .pas .btn--primary:active,
-.pas .btn--secondary:active,
-.pas-firmar--va {
+.pas .btn--secondary:active {
   transform: translateY(4px);
   box-shadow: 0 0 0 #121212;
 }
@@ -367,12 +366,20 @@ body:has(.pas) {
     transform: scaleY(2);
   }
 }
-.pas-ficha,
 .pas-escena {
   margin: 0 auto;
 }
+/* Mientras se crea o se edita: la hoja, entera y chica, para que lo que se elige quede a la vista. */
+.pas-ficha {
+  width: 54%;
+  margin: var(--s3) auto;
+}
+/* La página del pasaporte: el botón Volver a la guía es un link. */
+.pas-botones a.btn {
+  text-align: center;
+}
 .pas .pas-datos {
-  margin: var(--s3) 0;
+  margin: 0;
   filter: drop-shadow(0 5px 0 rgb(18 18 18 / 22%));
 }
 /* Tapa e invitación */
@@ -473,8 +480,8 @@ body:has(.pas) {
   animation: pas-cae 700ms cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 .pas .pas-entrega svg.pas-tapa {
-  width: 70%;
-  max-width: 17rem;
+  width: 78%;
+  max-width: none;
 }
 @keyframes pas-cae {
   from {
@@ -483,22 +490,53 @@ body:has(.pas) {
 }
 .pas-estreno {
   position: relative;
-  perspective: 900px;
 }
-.pas-estreno .pas-datos {
-  transform-origin: 50% 0;
-  animation: pas-abre 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Se abre como un libro: se levanta la tapa, pasa una hoja y queda la de los datos. */
+.pas-libro {
+  position: relative;
+  width: 78%;
+  margin: var(--s3) auto;
+  perspective: 1100px;
 }
-@keyframes pas-abre {
+.pas-vuelta {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 18px 18px 4px;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  visibility: hidden;
+  animation: pas-pasa 900ms 150ms cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+.pas-vuelta--tapa {
+  background: #122c5f;
+}
+.pas-vuelta--hoja {
+  border: 3px solid #121212;
+  background: repeating-linear-gradient(#f3f6ee 0 14px, #d3e5ea 14px 15px);
+  animation-delay: 600ms;
+}
+.pas .pas-vuelta svg.pas-tapa {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  transform: none;
+  backface-visibility: hidden;
+}
+@keyframes pas-pasa {
   from {
-    transform: rotateX(-88deg);
-    opacity: 0;
+    transform: none;
+    visibility: visible;
+  }
+  to {
+    transform: rotateY(-172deg);
+    visibility: visible;
   }
 }
 .pas-emitido {
   position: absolute;
-  top: 33%;
-  right: 3%;
+  top: 74%;
+  right: 5%;
   padding: 0 10px;
   border: 4px solid #a31d05;
   border-radius: 8px;
@@ -508,7 +546,7 @@ body:has(.pas) {
   font-size: 1.0625rem;
   font-weight: 900;
   transform: rotate(-8deg);
-  animation: pas-sella 420ms 700ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  animation: pas-sella 420ms 1650ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
 @keyframes pas-sella {
   from {
@@ -605,6 +643,10 @@ body:has(.pas) {
     transform: translate(var(--x), var(--y)) rotate(300deg);
   }
 }
+/* En la entrega esperan a que el pasaporte termine de abrirse. */
+.pas-estreno .pas-papelitos i {
+  animation-delay: 1700ms;
+}
 /* El librito: la hoja que sigue asoma, para que se entienda que se pasa. */
 .pas-librito {
   margin: 0 calc(-1 * var(--s4));
@@ -627,6 +669,11 @@ body:has(.pas) {
   font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
+}
+.pas-solapas small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 .pas-solapas [aria-pressed='true'] {
   background: #1c3f82;
@@ -654,6 +701,19 @@ body:has(.pas) {
   color: #121212;
   scroll-snap-align: start;
 }
+/* Al abrir el pasaporte, la primera hoja se da vuelta. */
+.pas-hojas {
+  perspective: 1100px;
+}
+.pas-hoja:first-child {
+  transform-origin: 0 50%;
+  animation: pas-hoja 620ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+@keyframes pas-hoja {
+  from {
+    transform: rotateY(82deg);
+  }
+}
 .pas .pas-hoja svg {
   margin: 0 0 var(--s3);
 }
@@ -667,30 +727,6 @@ body:has(.pas) {
 .pas-nivel,
 .pas-faltan {
   text-align: center;
-}
-/* Firmar: el botón se llena mientras se mantiene apretado. */
-.pas .pas-firmar {
-  position: relative;
-  overflow: hidden;
-  min-height: 3.5rem;
-  touch-action: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-}
-.pas-firmar span {
-  position: relative;
-}
-.pas-firmar::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--sun);
-  transform: scaleX(0);
-  transform-origin: 0 0;
-}
-.pas-firmar--va::before {
-  transform: none;
-  transition: transform 1200ms linear;
 }
 /* Práctica: la persona se acerca al lugar. */
 .pas-caminar {
@@ -836,23 +872,14 @@ body:has(.pas) {
 }
 @media (prefers-reduced-motion: reduce) {
   .pas-entrega,
-  .pas-estreno .pas-datos,
+  .pas-vuelta,
+  .pas-hoja:first-child,
   .pas-emitido,
   .pas-papelitos i,
   .pas-tramos .pas-nuevo,
   .pas-yo,
-  .pas-caminar--cerca .pas-yo,
-  .pas-trazo {
+  .pas-caminar--cerca .pas-yo {
     animation: none;
-  }
-}
-.pas-trazo {
-  stroke-dasharray: 1;
-  animation: pas-firma 1000ms ease-in-out both;
-}
-@keyframes pas-firma {
-  from {
-    stroke-dashoffset: 1;
   }
 }
 .pas--flujo .pas-beta,

@@ -2,6 +2,8 @@
 /** Prueba cerrada: pocas cuentas hasta que la abogada apruebe los términos (Google no limita quién entra). Después, 500. */
 export const TOPE_CUENTAS = 10;
 export const TOPE_INTENTOS = 60;
+/** Cambios de usuario por cuenta y por día. */
+export const TOPE_USUARIO = 10;
 /** Mails con código: por dirección y por hora, y en total por día (para que un abuso no salga caro). */
 export const TOPE_MAILS = 3;
 /** 90 por 31 días = 2.790: nunca pasa los 3.000 mails por mes incluidos en el plan de US$5 (dueño, 28/12/2026). */

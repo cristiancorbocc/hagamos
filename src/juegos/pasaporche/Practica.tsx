@@ -13,9 +13,9 @@ export type PasoPractica = 0 | 1 | 2 | 3;
 
 const TEXTOS = [
   ['Practicá un sello', 'El punto naranja sos vos. Tocá el mapa para acercarte al lugar.', 'Hacer check-in'],
-  ['¡Sellado!', 'Un lugar, un sello. Este es plateado. Si además sacás 2 fotos, se vuelve dorado.', 'Probar con 2 fotos'],
-  ['¡Ahora es dorado!', 'Cada barrio es una hoja con 10 lugares. Tocás uno y te dice dónde queda y cómo llegar.', '¿Y si junto los 10?'],
-  ['Y ganás la licencia', 'Con los 10 sellos, la licencia del barrio queda a tu nombre.', 'Ahora en serio: abrir mi pasaporte'],
+  ['¡Sellado!', 'Un lugar, un sello. Por ir, el sello es plateado. Si además le sacás 2 fotos al lugar, ese mismo sello se vuelve dorado.', 'Probar con 2 fotos'],
+  ['¡Tu sello es dorado!', 'Cada barrio es una hoja con 10 lugares gratis. Empezás por el que quieras y podés ir por varios a la vez.', '¿Y si junto los 10?'],
+  ['Y ganás la licencia', 'Con los 10 sellos de un barrio, su licencia queda a tu nombre. Podés juntar una de cada uno.', 'Ahora en serio: abrir mi pasaporte'],
 ] as const;
 
 /** Cómo se juega, haciéndolo (dueño, 28/12/2026: «usamos todo lo que es gaming… mientras le explicamos cómo funciona»). */

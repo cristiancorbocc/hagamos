@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useState, type ReactNode, type RefObject } from 'react';
 import { Animal } from './Animal';
 import { HojaDatos } from './dibujos';
 import type { Titular } from './motor';
@@ -54,50 +54,36 @@ export function sugerir(animal: AnimalId, azar = Math.random): string {
   return `${base.slice(0, 18).replace(/_$/, '')}${10 + Math.floor(azar() * 90)}`;
 }
 
-/** Firmar es un gesto: se mantiene apretado mientras la firma se dibuja. Con teclado o lector de pantalla, un toque alcanza. */
-export function BotonFirma({ firmando, alEmpezar, alSoltar }: { firmando: boolean; alEmpezar: () => void; alSoltar: () => void }) {
-  const [corto, setCorto] = useState(false);
-  const dedo = useRef(false);
-  const soltar = () => {
-    if (!dedo.current) return;
-    dedo.current = false;
-    setCorto(true);
-    alSoltar();
-  };
+/** El mismo campo al crear el pasaporte y al editarlo. */
+export function CampoUsuario({ valor, mal, alCambiar }: { valor: string; mal: boolean; alCambiar: (usuario: string) => void }) {
   return (
     <>
-      <div className="pas-botones">
-        <button
-          type="button"
-          className={`btn btn--primary pas-firmar${firmando ? ' pas-firmar--va' : ''}`}
-          onPointerDown={() => {
-            dedo.current = true;
-            setCorto(false);
-            alEmpezar();
-          }}
-          onPointerUp={soltar}
-          onPointerCancel={soltar}
-          onPointerLeave={soltar}
-          onContextMenu={(e) => e.preventDefault()}
-          onClick={(e) => e.detail === 0 && alEmpezar()}
-        >
-          <span>{firmando ? 'Firmando…' : 'Mantené apretado para firmar'}</span>
-        </button>
-      </div>
-      <p role="status" className="pas-chico">
-        {corto && !firmando ? 'Casi: no sueltes hasta que termine la firma.' : ''}
+      <label htmlFor="pas-usuario">Tu usuario</label>
+      <input
+        id="pas-usuario"
+        value={valor}
+        maxLength={20}
+        autoComplete="off"
+        autoCapitalize="none"
+        spellCheck={false}
+        aria-invalid={mal || undefined}
+        aria-describedby="pas-usuario-ayuda"
+        onChange={(e) => alCambiar(e.target.value.toLowerCase().replace(/\s/g, '_'))}
+      />
+      <p id="pas-usuario-ayuda" role="status" className={mal ? 'pas-mal' : 'pas-chico'}>
+        {mal ? 'Así no se puede: van de 3 a 20 letras sin tilde o números, y empieza con letra.' : 'De 3 a 20 letras sin tilde o números. No uses tu nombre completo.'}
       </p>
     </>
   );
 }
 
-const PASOS = ['Tu avatar', 'Tu usuario', 'Tu firma'] as const;
+const PASOS = ['Tu avatar', 'Tu usuario', 'Tu registro'] as const;
 
 /**
  * Sacar el pasaporte es la primera jugada (dueño, 28/12/2026: «haces el registro medio gaming»): la hoja de datos se va
- * llenando arriba mientras se elige. El último paso, la firma, lo pone la página según haya cuentas o no.
+ * llenando arriba mientras se elige. El último paso, el registro, lo pone la página según haya cuentas o no.
  */
-export function Alta({ paso, borrador, hoy, titulo, firmando, alCambiar, alPaso, alSalir, firma }: { paso: Paso; borrador: Borrador; hoy: string; titulo: RefObject<HTMLHeadingElement | null>; firmando: boolean; alCambiar: (b: Borrador) => void; alPaso: (p: Paso) => void; alSalir: () => void; firma: ReactNode }) {
+export function Alta({ paso, borrador, hoy, titulo, alCambiar, alPaso, alSalir, registro }: { paso: Paso; borrador: Borrador; hoy: string; titulo: RefObject<HTMLHeadingElement | null>; alCambiar: (b: Borrador) => void; alPaso: (p: Paso) => void; alSalir: () => void; registro: ReactNode }) {
   const [mal, setMal] = useState(false);
   const titular: Titular = { ...borrador, desde: hoy };
   const usuario = borrador.usuario.trim().toLowerCase();
@@ -116,10 +102,10 @@ export function Alta({ paso, borrador, hoy, titulo, firmando, alCambiar, alPaso,
         </ol>
       </div>
       <h1 ref={titulo} tabIndex={-1}>
-        {paso === 1 ? 'Elegí tu avatar' : paso === 2 ? '¿Qué nombre va?' : 'Firmá y es tuyo'}
+        {paso === 1 ? 'Elegí tu avatar' : paso === 2 ? '¿Qué nombre va?' : 'Último paso: tu registro'}
       </h1>
       <div className="pas-ficha">
-        <HojaDatos titular={titular} sellos={0} licencias={0} emitido={false} firmando={firmando} />
+        <HojaDatos titular={titular} sellos={0} licencias={0} emitido={false} />
       </div>
       {paso === 1 ? (
         <>
@@ -141,24 +127,14 @@ export function Alta({ paso, borrador, hoy, titulo, firmando, alCambiar, alPaso,
             alPaso(3);
           }}
         >
-          <label htmlFor="pas-usuario">Tu usuario</label>
-          <input
-            id="pas-usuario"
-            value={borrador.usuario}
-            maxLength={20}
-            autoComplete="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            aria-invalid={mal || undefined}
-            aria-describedby="pas-usuario-ayuda"
-            onChange={(e) => {
+          <CampoUsuario
+            valor={borrador.usuario}
+            mal={mal}
+            alCambiar={(u) => {
               setMal(false);
-              alCambiar({ ...borrador, usuario: e.target.value.toLowerCase().replace(/\s/g, '_') });
+              alCambiar({ ...borrador, usuario: u });
             }}
           />
-          <p id="pas-usuario-ayuda" role="status" className={mal ? 'pas-mal' : 'pas-chico'}>
-            {mal ? 'Así no se puede: van de 3 a 20 letras sin tilde o números, y empieza con letra.' : 'De 3 a 20 letras sin tilde o números. No uses tu nombre completo.'}
-          </p>
           <div className="pas-botones">
             <button type="submit" className="btn btn--primary">
               Seguir
@@ -176,7 +152,7 @@ export function Alta({ paso, borrador, hoy, titulo, firmando, alCambiar, alPaso,
           </div>
         </form>
       ) : (
-        firma
+        registro
       )}
     </>
   );

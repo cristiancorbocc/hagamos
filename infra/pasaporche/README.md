@@ -4,11 +4,11 @@
 Usa las mismas reglas que la página (`src/juegos/pasaporche/motor.ts`). Es aparte del Worker de formularios y del sitio.
 
 - `GET entrar` y `volver`: ida y vuelta a Google (código + PKCE, `state` y `nonce`). `GET yo`: quién está y sus sellos.
-- `POST mail`, `codigo`, `clave`: entrada con mail (solo si está `CORREO`). El mismo código sirve para crear la cuenta y para
-  cambiar la contraseña. `POST crear`, `sello`, `foto`, `recuerdo` (elige cuál queda en el pasaporte), `quitar-foto`, `salir`, `borrar`: solo desde el propio sitio.
+- `POST mail`, `codigo`, `clave`: entrada con mail, **descartada** (dueño, 29/12/2026) y siempre apagada: no hay pantalla que la use. El mismo código sirve para crear la cuenta y para
+  cambiar la contraseña. `POST crear`, `usuario` (cambiarlo, hasta 10 veces por día), `sello`, `foto`, `recuerdo` (elige cuál queda en el pasaporte), `quitar-foto`, `salir`, `borrar`: solo desde el propio sitio.
 - `GET fotos` y `foto/<id>`: cada persona ve solo las suyas (solo si está `FOTOS`).
 
-**Qué guarda:** mail, usuario, avatar del pasaporte (un animal dibujado), código de la cuenta de Google (si la usa), resultado de scrypt de la contraseña (no se puede leer),
+**Qué guarda:** mail, usuario, avatar del pasaporte (un animal dibujado), código de la cuenta de Google,
 versión del texto aceptado, sellos (día, hora, distancia, cantidad de fotos), ficha de cada foto y la huella de cada sesión.
 **Nunca** el nombre, la contraseña ni el punto exacto. Mismo mail con Google y con contraseña = una sola cuenta.
 

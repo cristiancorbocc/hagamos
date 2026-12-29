@@ -1,9 +1,9 @@
 // La cuenta del Pasaporche en el navegador: habla con infra/pasaporche/worker.ts. La sesión va en una cookie que este
-// código no puede leer, y la contraseña no se guarda acá. Si el servidor no está, el juego sigue andando sin cuenta.
+// código no puede leer. Si el servidor no está, el juego sigue andando sin cuenta.
 import { hoyBA } from '../desafio';
 import { esFecha, leerTexto } from './guardado';
 import type { Lectura, Sello } from './motor';
-import { esAnimal, type AnimalId, CLAVE_MIN, FOTOS_POR_LUGAR, TERMINOS } from './reglasCuenta';
+import { esAnimal, type AnimalId, FOTOS_POR_LUGAR, TERMINOS } from './reglasCuenta';
 
 const API = '/api/pasaporche/';
 export const ENTRAR = `${API}entrar`;
@@ -13,8 +13,8 @@ export type Cuenta = { usuario: string; animal: AnimalId; /** Día en que se emi
 export type Sesion = { tipo: 'apagada' } | { tipo: 'cargando' } | { tipo: 'caida' } | { tipo: 'afuera' } | { tipo: 'alta' } | { tipo: 'adentro'; cuenta: Cuenta };
 export const APAGADA: Sesion = { tipo: 'apagada' };
 
-/** Qué tiene prendido el servidor: entrada con mail y lugar para guardar las fotos. */
-let hay = { correo: false, fotos: false };
+/** Qué tiene prendido el servidor: lugar para guardar las fotos. */
+let hay = { fotos: false };
 export const servicios = () => hay;
 
 let actual: Sesion = APAGADA;
@@ -50,12 +50,6 @@ const MENSAJES: Record<string, string> = {
   completo: 'Ya se llenaron los lugares de esta prueba.',
   acepto: 'Falta marcar la casilla.',
   entrada: 'Se cerró tu entrada. Volvé a entrar.',
-  mail: 'Ese mail no parece completo. Revisalo.',
-  correo: 'No pudimos mandar el mail. Probá en unos minutos o entrá con Google.',
-  codigo: 'Ese código no es. Fijate en el último mail que te mandamos.',
-  vencido: 'Ese código ya no sirve. Pedí uno nuevo.',
-  clave: 'El mail o la contraseña no coinciden.',
-  'clave-corta': `La contraseña lleva ${CLAVE_MIN} caracteres o más, que no sean todos iguales ni tu mail.`,
   espera: 'Hubo muchos intentos seguidos. Esperá un rato y probá de nuevo.',
   foto: 'No pudimos leer esa foto. Probá con otra.',
   'foto-grande': 'Esa foto pesa demasiado. Probá con otra.',
@@ -92,8 +86,8 @@ export async function conectar(): Promise<void> {
   try {
     const r = await fetch(`${API}yo`);
     if (!r.ok) throw new Error(String(r.status));
-    const j = (await r.json()) as { cuenta?: { usuario?: unknown; animal?: unknown; desde?: unknown; sellos?: unknown } | null; alta?: unknown; hay?: { correo?: unknown; fotos?: unknown } };
-    hay = { correo: j.hay?.correo === true, fotos: j.hay?.fotos === true };
+    const j = (await r.json()) as { cuenta?: { usuario?: unknown; animal?: unknown; desde?: unknown; sellos?: unknown } | null; alta?: unknown; hay?: { fotos?: unknown } };
+    hay = { fotos: j.hay?.fotos === true };
     if (j.cuenta && typeof j.cuenta.usuario === 'string') poner({ tipo: 'adentro', cuenta: { usuario: j.cuenta.usuario, ...datosDe(j.cuenta), sellos: limpios(j.cuenta.sellos) } });
     else poner({ tipo: j.alta === true ? 'alta' : 'afuera' });
   } catch {
@@ -109,6 +103,10 @@ export async function crearCuenta(usuario: string, animal: AnimalId): Promise<vo
 export async function cambiarAnimal(animal: AnimalId): Promise<void> {
   await pedir('animal', { animal });
   if (actual.tipo === 'adentro') poner({ tipo: 'adentro', cuenta: { ...actual.cuenta, animal } });
+}
+export async function cambiarUsuario(usuario: string): Promise<void> {
+  await pedir('usuario', { usuario });
+  if (actual.tipo === 'adentro') poner({ tipo: 'adentro', cuenta: { ...actual.cuenta, usuario } });
 }
 
 async function actualizar(ruta: string, datos: unknown): Promise<void> {
@@ -140,17 +138,6 @@ export async function misFotos(): Promise<FotoGuardada[]> {
 }
 export const elegirRecuerdo = (id: string) => actualizar('recuerdo', { id });
 export const quitarFoto = (id: string) => actualizar('quitar-foto', { id });
-
-/** Después de cada paso, el servidor dice si ya está adentro o le falta elegir usuario. */
-export async function entrarConClave(mail: string, clave: string): Promise<void> {
-  await pedir('clave', { mail, clave });
-  await conectar();
-}
-export const pedirCodigo = async (mail: string): Promise<void> => void (await pedir('mail', { mail }));
-export async function usarCodigo(codigo: string, clave: string): Promise<void> {
-  await pedir('codigo', { codigo: codigo.replace(/\D/g, ''), clave });
-  await conectar();
-}
 
 export async function salirDeCuenta(): Promise<void> {
   await pedir('salir');
