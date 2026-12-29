@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        stem: [2026-12-31-6, 2026-12-31-6.tiktok, 2026-12-31-6.youtube, 2026-12-31-8, 2026-12-31-8.tiktok, 2026-12-31-8.youtube, 2026-12-31-4.youtube]
+        stem: [2026-12-31-6, 2026-12-31-6.tiktok, 2026-12-31-6.youtube, 2026-12-31-8, 2026-12-31-8.tiktok, 2026-12-31-8.youtube, 2026-12-31-4, 2026-12-31-4.tiktok, 2026-12-31-4.youtube]
     steps:
       # Sin el token en .git/config: npm ci, pip y la bajada de fotos y música no lo ven.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
