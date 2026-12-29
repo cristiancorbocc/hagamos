@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-31",
+  "publishAt": "08:00",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿La Basílica de San José de Flores está en Roma? No, está en Flores #Shorts",
+    "description": "La Basílica de San José de Flores (avenida Rivadavia 6950, Flores) se inauguró en 1883: en su fachada se destacan columnas corintias y en el frontis, las imágenes de los doce apóstoles. Es la iglesia donde el Papa Francisco sintió el llamado a consagrar su vida al Evangelio, según la Ciudad. Arranca el finde largo: guardalo. https://www.chehagamos.com/barrios/flores\n\nMúsica: «Mighty Like Us», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors.\n\n#buenosaires #flores #basilica"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/barrios/flores",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-29",
+    "que": "Molde «El barrio que no te contaron»: la Basílica de San José de Flores, en Flores, con el mapa de su manzana y el dato del Papa Francisco.",
+    "musica": "Música: «Mighty Like Us», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/basilica-de-san-jose-de-flores"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿La Basílica de San José de Flores está en Roma?",
+      "subtitle": "No. Está en Flores"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿La Basílica de San José de Flores está en Roma? No. Está en Flores.\n\nQueda en la avenida Rivadavia 6950: se inauguró en 1883, tiene columnas corintias y, en el frontis, las imágenes de los doce apóstoles. Es la iglesia donde el Papa Francisco sintió el llamado a consagrar su vida al Evangelio.\n\nArranca el finde largo: guardalo y mandáselo a quien no conoce Flores. Más rincones así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Mighty Like Us», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #flores #basilica"
+  },
+  "facebook": {
+    "text": "¿La Basílica de San José de Flores está en Roma? No: está en Flores (avenida Rivadavia 6950). Se inauguró en 1883, tiene columnas corintias y los doce apóstoles en el frontis, y es la iglesia donde el Papa Francisco sintió el llamado a consagrar su vida al Evangelio. Para el finde largo, ¿la conocías? Flores en el sitio: https://www.chehagamos.com/barrios/flores"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿La Basílica de San José de Flores está en Roma? No. Está en Flores",
+    "caption": "¿La Basílica de San José de Flores está en Roma? No: está en Flores. ¿La conocías? Link en el perfil: más rincones. #buenosaires #flores #basilica\n\nMúsica: «Mighty Like Us», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 2,
+    "rol": "abre"
+  },
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": true,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "arranca-finde-largo",
+    "angulo": "Hoy es el último día hábil: arranca un finde largo de 3 días (viernes 1/1 al domingo 3/1). Planes para la primera noche y escapadas para aprovecharlo.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-29"
+  }
+}

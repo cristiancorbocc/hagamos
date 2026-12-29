@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-31",
+  "publishAt": "18:30",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes gratis este finde largo en Buenos Aires #Shorts",
+    "description": "Viernes 1 (feriado): Noche de Jam en NEMPLA, escuela de música de Chacarita, a las 23. Sábado 2: PatinDay de Blanco, rollers de noche en Puerto Madero. Domingo 3: telescopios a la puerta del Planetario Galileo Galilei, en Palermo (con cielo despejado). Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/findes-largos\n\nMúsica: «Dragon and Toast», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #gratis #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/agenda/findes-largos",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-29",
+    "que": "Molde «Gratis y bueno», prueba «gratis-finde-con-eventos»: 3 planes gratis de la agenda del 1 al 3 de enero (Noche de Jam en NEMPLA, en Chacarita; PatinDay de Blanco, en Puerto Madero; telescopios en el Planetario Galileo Galilei, en Palermo).",
+    "musica": "Música: «Dragon and Toast», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://teatrina.com/obras/noche-de-jam-en-nempla",
+    "https://linda.buenosaires.gob.ar/eventos/patinday-de-blanco-6a-edicion",
+    "https://planetario.buenosaires.gob.ar/telescopios"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis este finde",
+      "subtitle": "Viernes 1, sábado 2 y domingo 3 de enero"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Finde largo y cero ganas de gastar? Tres planes gratis, uno por día.\n\nViernes 1 (feriado): Noche de Jam en NEMPLA, la escuela de música de Chacarita, a la noche.\nSábado 2: PatinDay de Blanco, rollers y ropa blanca en un recorrido nocturno por Puerto Madero.\nDomingo 3: telescopios a la puerta del Planetario Galileo Galilei, en Palermo, por orden de llegada y con cielo despejado.\n\nGuardalo y contanos con cuál arrancás. Confirmalo en la fuente antes de ir. Más planes gratis: link en el perfil.\n\nMúsica: «Dragon and Toast», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #gratis #planes"
+  },
+  "facebook": {
+    "text": "Tres planes gratis este finde largo: Noche de Jam en NEMPLA, en Chacarita (viernes 1), PatinDay de Blanco en Puerto Madero (sábado 2) y telescopios en el Planetario Galileo Galilei, en Palermo (domingo 3, con cielo despejado). ¿Con cuál arrancás? https://www.chehagamos.com/agenda/findes-largos"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis este finde largo",
+    "caption": "3 planes gratis este finde largo, uno por día. Guardalo. Más planes gratis: link en el perfil. #buenosaires #gratis #planes\n\nMúsica: «Dragon and Toast», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 3,
+    "rol": "abre"
+  },
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": true,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "arranca-finde-largo",
+    "angulo": "Hoy es el último día hábil: arranca un finde largo de 3 días (viernes 1/1 al domingo 3/1). Planes para la primera noche y escapadas para aprovecharlo.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-29"
+  },
+  "cambioDePlan": "Prueba «gratis-finde-con-eventos»: gancho «este finde» con un evento gratis de la agenda por día (viernes 1: teatrina-noche-de-jam-en-nempla-pguw60; sábado 2: linda-patinday-de-blanco-6-edicion-1phsm1i; domingo 3: tba-observacion-por-telescopio-11hvkvz). El arte urbano de Villa Urquiza dura más de un mes y el robot lo frena; Villa Devoto, Estado de Asamblea y El San Martín en los '80 ya salieron en los últimos días. El viernes tiene una sola fuente (Teatrina): confirmar.",
+  "prueba": "gratis-finde-con-eventos"
+}

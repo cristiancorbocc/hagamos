@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-31",
+  "publishAt": "15:30",
+  "pillar": "Entretenimiento",
+  "molde": "a-o-b",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Cena con empanadas o magia? 2 planes distintos #Shorts",
+    "description": "Dos planes distintos en Buenos Aires: armar tu propia empanada en The Argentine Experience, en Palermo (una cena interactiva con vinos argentinos que abre el 31 de diciembre y el 1 de enero), o ver magia de cerca en Bar Mágico, en San Cristóbal (viernes y sábados, con una entrada por show). Los dos son con entrada paga. ¿A o B? https://www.chehagamos.com/lugares/the-argentine-experience\n\nMúsica: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de The Argentine Experience y de Bar Mágico; foto ilustrativa de Pexels\n\n#buenosaires #planes #quehacer"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares/the-argentine-experience",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-29",
+    "que": "Molde «A o B» (duelo, mundo distinto): armar tu empanada en The Argentine Experience contra ver magia de cerca en Bar Mágico.",
+    "musica": "Música: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://theargentineexperience.com/es/cena-menu-interactivo-maridaje-vinos-buenos-aires/",
+    "https://theargentineexperience.com/blog/christmas-new-years-buenos-aires/",
+    "https://barmagico.com.ar/preguntasfrecuentes",
+    "https://barmagico.com.ar/que-somos/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Empanadas o magia?",
+      "subtitle": "The Argentine Experience o Bar Mágico"
+    },
+    {
+      "kind": "item",
+      "lugar": "the-argentine-experience",
+      "title": "The Argentine Experience"
+    },
+    {
+      "kind": "item",
+      "lugar": "bar-magico",
+      "title": "Bar Mágico"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Empanadas en The Argentine Experience, en Palermo, o magia en Bar Mágico, en San Cristóbal? Cero tibios.\n\nA: The Argentine Experience. Armás tu propia empanada con repulgue y cenás en una mesa compartida, con vinos argentinos. Se reserva en su web.\nB: Bar Mágico. Los viernes y sábados ves magia de cerca, en una sala para 30 personas, y entre show y show te tomás un trago. Cada show tiene su entrada.\n\nComentá A o B. Y bancate los comentarios.\n\nLos dos son con entrada paga: confirmá días y horarios en su web antes de ir. Más planes distintos: link en el perfil. Guardalo o mandáselo a quien siempre dice que no hay nada nuevo para hacer.\n\nMúsica: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de The Argentine Experience y de Bar Mágico; foto ilustrativa de Pexels\n\n#buenosaires #planes #quehacer"
+  },
+  "facebook": {
+    "text": "¿Empanadas o magia? Dos planes distintos. The Argentine Experience, en Palermo, es una cena interactiva donde armás tu propia empanada y compartís la mesa. Bar Mágico, en San Cristóbal, tiene magia de cerca en una sala para 30 personas, los viernes y sábados. Los dos son con entrada paga. Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/the-argentine-experience\n\nMúsica: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de The Argentine Experience y de Bar Mágico; foto ilustrativa de Pexels"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Empanadas o magia?",
+    "caption": "The Argentine Experience o Bar Mágico: dos planes distintos, un solo bando. ¿A o B? Comentá.\nMás planes en la guía: link en el perfil. #buenosaires #planes #quehacer\n\nMúsica: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de The Argentine Experience y de Bar Mágico; foto ilustrativa de Pexels"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-29"
+  },
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": true,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "arranca-finde-largo",
+    "angulo": "Hoy es el último día hábil: arranca un finde largo de 3 días (viernes 1/1 al domingo 3/1). Planes para la primera noche y escapadas para aprovecharlo.",
+    "serie": "radar-de-barrio"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 2,
+    "rol": "cierra"
+  },
+  "mundo": "distinto"
+}

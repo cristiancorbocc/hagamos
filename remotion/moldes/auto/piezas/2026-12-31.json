@@ -1,0 +1,343 @@
+{
+ "stem": "2026-12-31",
+ "molde": "se-termina",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Reformat",
+  "credito": "Música: «Reformat», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://buenosaires.gob.ar/noticias/la-navidad-ilumino-el-obelisco-y-puso-en-marcha-un-mes-de-celebraciones-en-la-ciudad-mas (oficial, leída 29/12/2026: la Ciudad encendió el gran arbolito de la Plaza de la República, frente al Obelisco, con un espectáculo de Natalie Pérez y el Coro y Ensamble Harmony Buenos Aires; «durante todo diciembre y hasta Reyes» la Ciudad suma colores, espectáculos, villancicos y adornos luminosos)",
+  "https://larutadelasjugueterias.com/ (oficial, leída 29/12/2026: «Hasta el 6 de enero»; recorrés las jugueterías adheridas de la Ciudad de Buenos Aires, sumás sellos en tu pasaporte y jugás en el tablero de la Ruta; «del 8 de diciembre al 6 de enero»; iniciativa de la Cámara Argentina de la Industria del Juguete con el Ministerio de Desarrollo Económico de la Ciudad)",
+  "https://buenosaires.gob.ar/noticias/navidad-en-la-ciudad-mas-linda-del-mundo-donde-ver-los-17-arboles-iluminados-en-distintos (oficial, leída 29/12/2026: la Ciudad iluminó árboles navideños en parques y plazas de las 15 comunas, entre ellos Vuelta de Rocha, en Av. Pedro de Mendoza y Rocha, La Boca; el fin de la programación navideña, «hasta Reyes», sale de la primera nota)"
+ ],
+ "cierre": "Contame a cuál vas. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "HASTA EL",
+   "MIÉRCOLES 6"
+  ],
+  "en": [
+   "Hasta",
+   "miércoles"
+  ],
+  "sello": "SE TERMINAN",
+  "enSello": "terminan",
+  "fecha": "3 PLANES · HASTA EL 6 DE ENE"
+ },
+ "anclas": {
+  "dias": [
+   "Primero",
+   "Segundo",
+   "tercero"
+  ],
+  "tres": "Los",
+  "gratis": "fecha",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Contame",
+   "a cuál vas"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "antes de que / se termine."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "ob1": {
+   "pexels": 22690612
+  },
+  "ob2": {
+   "pexels": 33476541
+  },
+  "ob3": {
+   "pexels": 22690642
+  },
+  "ju1": {
+   "file": "Calle Florida, Buenos Aires.jpg"
+  },
+  "ju2": {
+   "file": "Buenos Aires - San Nicolás - Galerías Pacífico - árbol navideño -.JPG"
+  },
+  "ro1": {
+   "cuadro": "pexelsv-15125897-3.6"
+  },
+  "ro2": {
+   "file": "CasaPROA-LaBoca.jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "MIÉRCOLES",
+   "corto": "MIÉ",
+   "num": "6",
+   "lugar": "Plaza de la / República",
+   "barrio": "San Nicolás",
+   "que": "Arbolito · hasta Reyes",
+   "punto": [
+    -34.60372,
+    -58.38157
+   ],
+   "claves": [
+    "arbolito",
+    "Obelisco"
+   ],
+   "evento": "cur-arbol-navidad-obelisco-2026",
+   "planos": [
+    {
+     "foto": "ob1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "ob2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "ob3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MIÉRCOLES",
+   "corto": "MIÉ",
+   "num": "6",
+   "lugar": "Ruta de / Jugueterías",
+   "barrio": "Toda la Ciudad",
+   "que": "Pasaporte con sellos",
+   "punto": [
+    -34.6118,
+    -58.4173
+   ],
+   "claves": [
+    "sellos",
+    "pasaporte"
+   ],
+   "evento": "tba-la-ruta-de-las-jugueterias-171pkwx",
+   "planos": [
+    {
+     "foto": "ju1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "ju2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "ju1",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.42
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MIÉRCOLES",
+   "corto": "MIÉ",
+   "num": "6",
+   "lugar": "Vuelta / de Rocha",
+   "barrio": "La Boca",
+   "que": "Árbol · hasta Reyes",
+   "punto": [
+    -34.6342,
+    -58.3626
+   ],
+   "claves": [
+    "Vuelta",
+    "Boca"
+   ],
+   "evento": "cur-arbol-navidad-la-boca-2026",
+   "planos": [
+    {
+     "foto": "ro1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "ro2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "ro1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¡Hasta el miércoles seis de enero! Tres planes de Navidad en Buenos Aires que se terminan con los Reyes."
+  },
+  {
+   "k": "uno",
+   "texto": "Primero, el arbolito de la Plaza de la República, frente al Obelisco, en San Nicolás: la Navidad de la Ciudad sigue hasta Reyes."
+  },
+  {
+   "k": "dos",
+   "texto": "Segundo, la Ruta de las Jugueterías: recorrés las jugueterías adheridas de la Ciudad, sumás sellos en tu pasaporte y jugás en el tablero de la Ruta, hasta el seis de enero."
+  },
+  {
+   "k": "tre",
+   "texto": "Y tercero, el árbol de la Vuelta de Rocha, sobre la avenida Pedro de Mendoza, en La Boca: también queda hasta Reyes."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres tienen fecha de cierre."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo antes de que se termine."
+  }
+ ],
+ "etiqueta": "HASTA EL 6",
+ "total": [
+  "DESPUÉS",
+  "YA FUE"
+ ],
+ "remate": "LOS 3, CON FECHA",
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¡Hasta el miércoles seis de enero! Tres planes de Navidad en Buenos Aires se terminan con los Reyes."
+    },
+    {
+     "k": "uno",
+     "texto": "Primero, el arbolito de la Plaza de la República, frente al Obelisco, en San Nicolás: la Navidad de la Ciudad sigue hasta Reyes."
+    },
+    {
+     "k": "dos",
+     "texto": "Segundo, la Ruta de las Jugueterías: recorrés las jugueterías adheridas de la Ciudad, sumás sellos en tu pasaporte y jugás en el tablero de la Ruta, hasta el seis de enero."
+    },
+    {
+     "k": "tre",
+     "texto": "Y tercero, el árbol de la Vuelta de Rocha, sobre la avenida Pedro de Mendoza, en La Boca: también queda hasta Reyes."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres tienen fecha de cierre."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo antes de que se termine."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer en Buenos Aires hasta Reyes? Hasta el miércoles seis de enero, tres planes de Navidad que se terminan."
+    },
+    {
+     "k": "uno",
+     "texto": "Primero, el arbolito de la Plaza de la República, frente al Obelisco, en San Nicolás: la Navidad de la Ciudad sigue hasta Reyes."
+    },
+    {
+     "k": "dos",
+     "texto": "Segundo, la Ruta de las Jugueterías: recorrés las jugueterías adheridas de la Ciudad, sumás sellos en tu pasaporte y jugás en el tablero de la Ruta, hasta el seis de enero."
+    },
+    {
+     "k": "tre",
+     "texto": "Y tercero, el árbol de la Vuelta de Rocha, sobre la avenida Pedro de Mendoza, en La Boca: también queda hasta Reyes. La Ciudad iluminó diecisiete árboles en parques y plazas de las quince comunas, y este es uno."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres tienen fecha de cierre."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo antes de que se termine y suscribite."
+    }
+   ]
+  }
+ }
+}

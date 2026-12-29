@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-31",
+  "publishAt": "12:30",
+  "pillar": "Agenda",
+  "molde": "se-termina",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "prueba": "se-termina-fecha",
+  "youtube": {
+    "title": "Hasta el miércoles 6: 3 planes de Navidad que terminan #Shorts",
+    "description": "Hasta el miércoles 6 de enero (Reyes): el arbolito de la Plaza de la República, frente al Obelisco; la Ruta de las Jugueterías, con pasaporte y sellos; y el árbol de la Vuelta de Rocha, en La Boca. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda\n\nMúsica: «Reformat», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)\n\n#buenosaires #navidad #agenda"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/agenda",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-29",
+    "que": "Molde «Se termina» (prueba se-termina-fecha): 3 planes de Navidad que se terminan el miércoles 6 de enero, Reyes (arbolito del Obelisco, Ruta de las Jugueterías y árbol de la Vuelta de Rocha).",
+    "musica": "Música: «Reformat», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://buenosaires.gob.ar/noticias/la-navidad-ilumino-el-obelisco-y-puso-en-marcha-un-mes-de-celebraciones-en-la-ciudad-mas",
+    "https://larutadelasjugueterias.com/",
+    "https://buenosaires.gob.ar/noticias/navidad-en-la-ciudad-mas-linda-del-mundo-donde-ver-los-17-arboles-iluminados-en-distintos"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Hasta el miércoles 6: 3 planes",
+      "subtitle": "Navidad en Buenos Aires, hasta Reyes"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¡Hasta el miércoles 6 de enero! Tres planes de Navidad que se terminan con los Reyes.\n\nEl arbolito de la Plaza de la República, frente al Obelisco (San Nicolás).\nLa Ruta de las Jugueterías: pasaporte, sellos y tablero de juego.\nEl árbol de la Vuelta de Rocha, sobre Av. Pedro de Mendoza (La Boca).\n\nGuardalo y contame a cuál vas. Confirmalo en la fuente antes de ir. Más planes: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Reformat», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)\n\n#buenosaires #navidad #agenda"
+  },
+  "facebook": {
+    "text": "Hasta el miércoles 6 de enero, tres planes de Navidad en Buenos Aires: el arbolito de la Plaza de la República, frente al Obelisco; la Ruta de las Jugueterías, con pasaporte y sellos; y el árbol de la Vuelta de Rocha, en La Boca. Contame a cuál vas. Confirmalo en la fuente. https://www.chehagamos.com/agenda"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Hasta el miércoles 6: 3 planes",
+    "caption": "Hasta el miércoles 6 de enero: 3 planes de Navidad que se terminan. Guardalo. Más planes: link en el perfil. #buenosaires #navidad #agenda\n\nMúsica: «Reformat», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "sin-auto",
+    "nombre": "Sin Auto",
+    "posicion": 1,
+    "total": 1,
+    "rol": "abre"
+  },
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": true,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "arranca-finde-largo",
+    "angulo": "Hoy es el último día hábil: arranca un finde largo de 3 días (viernes 1/1 al domingo 3/1). Planes para la primera noche y escapadas para aprovecharlo.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-29"
+  }
+}
