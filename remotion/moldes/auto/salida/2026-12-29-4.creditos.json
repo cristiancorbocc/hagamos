@@ -53,6 +53,42 @@
    "autor": "Jorge A. Lffler",
    "lic": "CC BY-SA 3.0",
    "archivo": "Casa Rosada de noche - Perspectiva Noroeste.JPG"
+  },
+  "m1": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Museo del Bicentenario",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Museo del Bicentenario - Arcos 02.jpg"
+  },
+  "m2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Museo del Bicentenario",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Museo del Bicentenario - Arcos 07.jpg"
+  },
+  "m3": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Museo del Bicentenario",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Museo del Bicentenario - Patio Maniobras 04.jpg"
+  },
+  "m4": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Museo del Bicentenario",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Museo del Bicentenario - Patio Maniobras 06.jpg"
   }
  },
  "musica": {
