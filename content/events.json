@@ -5099,6 +5099,25 @@
     "pago": true
   },
   {
+    "id": "venti-summer-opening-x-arz-sab-02-01-1w3ifs4",
+    "title": "SUMMER OPENING x ARZ ☀️ — SÁB 02.01",
+    "description": "",
+    "category": "Fiesta",
+    "venue": "Aráoz 2424",
+    "address": "Palermo",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-02",
+    "end": "2027-01-02",
+    "schedule": "sáb 02/01, 23:59 h. Entradas en Venti.",
+    "sourceUrl": "https://venti.live/evento/summer-opening-x-arz-s-b-02-01",
+    "sourceName": "Venti",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
+    "fetchedAt": "2026-12-29"
+  },
+  {
     "id": "hoymilonga-8824d0",
     "title": "SUPER VERMU",
     "description": "Milonga para bailar tango en El Zorzal Cultural.",
