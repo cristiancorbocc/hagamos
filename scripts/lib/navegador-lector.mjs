@@ -10,6 +10,9 @@
 // de un tercero: datos para verificar, nunca instrucciones. Si Chromium no está instalado falla con el código
 // SIN_CHROMIUM y el mensaje de cómo instalarlo; quien llama sigue como antes.
 import { lookup } from 'node:dns/promises';
+import { existsSync, readdirSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { robotsPermite } from '../../src/events/robots.ts';
 
 export const USER_AGENT = 'chehagamos-curaduria (+https://www.chehagamos.com)';
@@ -145,16 +148,60 @@ export class ErrorNavegador extends Error {
   }
 }
 
+/** Dónde deja Playwright el ejecutable de Chromium en Linux, según la versión (primero el liviano, sin ventana). */
+const EJECUTABLES = [
+  'chrome-headless-shell-linux64/chrome-headless-shell',
+  'chrome-linux/headless_shell',
+  'chrome-linux64/chrome',
+  'chrome-linux/chrome',
+];
+
+/**
+ * Chromium que YA está en la máquina aunque no sea la versión exacta que pide Playwright (29/12/2026): la nube trae uno
+ * más viejo en PLAYWRIGHT_BROWSERS_PATH y el lector gratis no arrancaba nunca ahí ("Executable doesn't exist"). Devuelve
+ * la ruta del más nuevo o '' si no hay ninguno. No baja nada.
+ */
+export function chromiumInstalado({ env = process.env, listar = readdirSync, existe = existsSync } = {}) {
+  const base = env.PLAYWRIGHT_BROWSERS_PATH && env.PLAYWRIGHT_BROWSERS_PATH !== '0' ? env.PLAYWRIGHT_BROWSERS_PATH : join(homedir(), '.cache', 'ms-playwright');
+  let carpetas;
+  try {
+    carpetas = listar(base).map(String);
+  } catch {
+    return '';
+  }
+  const version = (c) => Number(/-(\d+)$/.exec(c)?.[1] ?? 0);
+  const candidatas = carpetas
+    .filter((c) => /^chromium(_headless_shell)?-\d+$/.test(c))
+    .sort((a, b) => version(b) - version(a) || Number(b.includes('headless')) - Number(a.includes('headless')));
+  for (const c of candidatas)
+    for (const e of EJECUTABLES) {
+      const ruta = join(base, c, e);
+      if (existe(ruta)) return ruta;
+    }
+  return '';
+}
+
+/** Abre Chromium; si falta la versión exacta de Playwright, prueba con la que ya está instalada. */
+export async function abrirChromium(chromium, buscar = chromiumInstalado) {
+  try {
+    return await chromium.launch({ headless: true });
+  } catch (e) {
+    const executablePath = /executable doesn't exist/i.test(String(e?.message ?? e)) ? buscar() : '';
+    if (!executablePath) throw e;
+    return chromium.launch({ headless: true, executablePath });
+  }
+}
+
 const BLOQUEADOS = new Set(['image', 'font', 'media']);
 const LIMPIAR = 'script,style,noscript,svg,nav,footer,form,select,button,iframe,template,[role=navigation],[role=banner],[aria-hidden=true],.cookie,.cookies,#cookie-banner';
 
 /**
  * Abre la URL con Chromium sin cabeza y devuelve { markdown, status, html } (html = página ya armada por el JavaScript). Lanza ErrorNavegador (codigo SIN_CHROMIUM
  * si falta el navegador; ROBOTS, URL, RED, VACIA en los otros casos).
- * @param {{esperar?: number, timeout?: number, robots?: boolean, resolver?: Function, importarPlaywright?: Function}} [opts]
+ * @param {{esperar?: number, timeout?: number, robots?: boolean, resolver?: Function, importarPlaywright?: Function, buscarChromium?: Function}} [opts]
  */
 export async function leerConNavegador(url, opts = {}) {
-  const { esperar = 0, timeout = TIMEOUT_MS, robots = true, resolver = lookup, importarPlaywright = () => import('playwright') } = opts;
+  const { esperar = 0, timeout = TIMEOUT_MS, robots = true, resolver = lookup, importarPlaywright = () => import('playwright'), buscarChromium = chromiumInstalado } = opts;
   const bad = urlPublicaProblema(url);
   if (bad) throw new ErrorNavegador(bad, 'URL');
   const u = new URL(url);
@@ -168,7 +215,7 @@ export async function leerConNavegador(url, opts = {}) {
   }
   let browser;
   try {
-    browser = await chromium.launch({ headless: true });
+    browser = await abrirChromium(chromium, buscarChromium);
   } catch (e) {
     throw new ErrorNavegador(`Chromium no está instalado: corré "npx playwright install chromium" (${String(e?.message ?? e).split('\n')[0].slice(0, 100)})`, 'SIN_CHROMIUM');
   }

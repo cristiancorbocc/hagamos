@@ -32,5 +32,6 @@ código y el sello «Recomendado» (es gratis: trae enlaces y tráfico).
 | 20/12/2026 | **Guías "presentadas por"** una marca, marcadas y sin tocar el criterio editorial | Blog | Idea | Vender al anunciante |
 | 20/12/2026 | **Paquetes de temporada** (Carnaval, vacaciones de invierno, fin de año) para anunciantes | Sitio + redes | Idea | Vender al anunciante |
 | 20/12/2026 | **Newsletter o canal de WhatsApp con un espacio patrocinado** | Envío semanal | Idea (las comunicaciones salientes siguen en "todavía no", 07/12) | Habilitar el canal |
+| 29/12/2026 | **Sello de un comercio en el Pasaporche**: un bar o local paga por tener su sello, marcado como publicidad y aparte de los 10 gratis de cada barrio | Pasaporche | Idea (dueño, 29/12) | Beta abierta a todos y gente jugando |
 
 Siguen afuera, también con más tráfico: redes de anuncios como AdSense (decisión del dueño, 17/12/2026).

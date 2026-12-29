@@ -9,14 +9,13 @@ import {
   APAGADA,
   borrarCuenta,
   cambiarAnimal,
+  cambiarUsuario,
   conectar,
   crearCuenta,
   elegirRecuerdo,
-  entrarConClave,
   fotoEnCuenta,
   leerSesion,
   misFotos,
-  pedirCodigo,
   quitarFoto,
   rutaFoto,
   rutaRecuerdo,
@@ -24,19 +23,18 @@ import {
   sellarEnCuenta,
   servicios,
   suscribirSesion,
-  usarCodigo,
   type FotoGuardada,
 } from '../juegos/pasaporche/cuenta';
-import { Alta, BotonFirma, ElegirAnimal, guardarBorrador, leerBorrador, type Borrador, type Paso } from '../juegos/pasaporche/Alta';
-import { FiltroTinta, HojaDatos, LicenciaBarrio, Mira, Pagina, SelloSuelto, Tapa, Tramos } from '../juegos/pasaporche/dibujos';
+import { Alta, CampoUsuario, ElegirAnimal, guardarBorrador, leerBorrador, type Borrador, type Paso } from '../juegos/pasaporche/Alta';
+import { Apertura, FiltroTinta, HojaDatos, LicenciaBarrio, Mira, Pagina, SelloSuelto, Tapa, Tramos } from '../juegos/pasaporche/dibujos';
 import { FICHAS } from '../juegos/pasaporche/fichas';
 import { Librito } from '../juegos/pasaporche/Librito';
 import { guardar, leer, suscribir } from '../juegos/pasaporche/guardado';
 import { BARRIOS, LUGARES, lugar as buscar, nombreDe, type BarrioId, type Lugar, type Punto } from '../juegos/pasaporche/lugares';
 import { MapaLugares } from '../juegos/pasaporche/MapaLugares';
 import { Practica, type PasoPractica } from '../juegos/pasaporche/Practica';
-import { festejo, nivel, nivelSiguiente, teQuedan } from '../juegos/pasaporche/niveles';
-import { CLAVE_MAX, CLAVE_MIN, FOTOS_POR_LUGAR, type AnimalId } from '../juegos/pasaporche/reglasCuenta';
+import { festejo, nivel, teQuedan } from '../juegos/pasaporche/niveles';
+import { FOTOS_POR_LUGAR, USUARIO, type AnimalId } from '../juegos/pasaporche/reglasCuenta';
 import {
   ESTADO_VACIO,
   RADIO_METROS,
@@ -68,8 +66,6 @@ type Pantalla =
   | { tipo: 'buscando' }
   | { tipo: 'error'; texto: string }
   | { tipo: 'entrar' }
-  | { tipo: 'mail' }
-  | { tipo: 'codigo'; mail: string }
   | { tipo: 'cuenta' }
   | { tipo: 'resultado'; r: Resultado; lectura: Lectura }
   | { tipo: 'lugar'; id: string }
@@ -167,15 +163,19 @@ export function PasaporchePage() {
   const [borrador, setBorrador] = useState<Borrador>(() => (typeof window === 'undefined' ? { usuario: '', animal: 'carpincho' } : leerBorrador()));
   /** Volvió de Google sin terminar: sigue el alta enseguida, salvo que elija dejarla para después. */
   const [despues, setDespues] = useState(false);
-  const [firmando, setFirmando] = useState(false);
+  const [emitiendo, setEmitiendo] = useState(false);
+  /** El usuario que se está escribiendo en «Editar mi pasaporte»; null = el que ya tiene. */
+  const [nuevoUsuario, setNuevoUsuario] = useState<string | null>(null);
+  const [malUsuario, setMalUsuario] = useState(false);
+  const [guardado, setGuardado] = useState(false);
   const [verMapa, setVerMapa] = useState(false);
   /** El punto tocado en el mapa: primero dice cuál es, después se abre. */
   const [punto, setPunto] = useState<string | null>(null);
   const elegida = pantalla ?? deAntes ?? PASAPORTE;
   const alta = useMemo<Pantalla>(() => ({ tipo: 'crear', paso: borrador.usuario ? 3 : 1 }), [borrador.usuario]);
-  // Mientras se dibuja la firma sigue el alta: con la cuenta recién creada, si no, el pasaporte se vería antes de la entrega.
+  // Mientras se emite sigue el alta: con la cuenta recién creada, si no, el pasaporte se vería antes de la entrega.
   // Sin pasaporte no hay nada que abrir: queda la tapa, con la invitación a sacarlo.
-  const p = elegida.tipo === 'pasaporte' && ((sesion.tipo === 'alta' && !despues) || firmando) ? alta : !titular && QUEDAN.includes(elegida.tipo) ? PASAPORTE : elegida;
+  const p = elegida.tipo === 'pasaporte' && ((sesion.tipo === 'alta' && !despues) || emitiendo) ? alta : !titular && QUEDAN.includes(elegida.tipo) ? PASAPORTE : elegida;
   const [aviso, setAviso] = useState('');
   const [fotos, setFotos] = useState<FotoGuardada[]>([]);
   /** La última foto sacada, solo en la memoria de esta página: sirve para compartirla, con o sin cuenta. */
@@ -246,6 +246,9 @@ export function PasaporchePage() {
     const suyo = x.tipo === 'barrio' ? x.id : x.tipo === 'lugar' || x.tipo === 'sello' ? buscar(x.id)?.barrio : undefined;
     if (suyo) setUltimo(suyo);
     if (sesion.tipo === 'alta' && x.tipo === 'pasaporte') setDespues(true);
+    setNuevoUsuario(null);
+    setMalUsuario(false);
+    setGuardado(false);
     // Dónde estaba al sellar no se guarda en ningún lado: al historial va la pantalla sola.
     if (QUEDAN.includes(x.tipo)) window.history.pushState({ pas: { p: x.tipo === 'sello' ? { tipo: 'sello', id: x.id, nuevo: false } : x, antes: elegida.tipo } }, '');
     setP(x);
@@ -265,22 +268,9 @@ export function PasaporchePage() {
   const emitir = () => {
     guardarBorrador(null);
     medir('crear');
-    setFirmando(false);
+    setEmitiendo(false);
+    navigator.vibrate?.(80);
     setP({ tipo: 'emitido', abierto: false });
-  };
-  /** Se ve la firma dibujarse y recién ahí se entrega. */
-  const firmar = (accion: () => void) => {
-    if (firmando) return;
-    setFirmando(true);
-    const reloj = window.setTimeout(() => {
-      cancelar.current = () => {};
-      navigator.vibrate?.(80);
-      accion();
-    }, 1200);
-    cancelar.current = () => {
-      window.clearTimeout(reloj);
-      setFirmando(false);
-    };
   };
   const emitirAca = () => {
     guardar({ ...leer(), titular: { usuario: borrador.usuario, animal: borrador.animal, desde: hoyBA() } });
@@ -367,7 +357,7 @@ export function PasaporchePage() {
     if (!s) return;
     const propia = ultima?.lugar === l.id;
     const avance = `${v.hechos} de ${v.activos.length}`;
-    await mandar(l.id, `Sumé ${l.nombre} a mi Pasaporche: ${avance} sellos de la ${licencia}.`, id || propia ? 'pasaporche_foto' : 'pasaporche_sello', async ({ imagenSello }) => {
+    await mandar(l.id, `Sumé ${l.nombre} a mi pasaporte porteño: ${avance} sellos de la ${licencia}.`, id || propia ? 'pasaporche_foto' : 'pasaporche_sello', async ({ imagenSello }) => {
       let foto = !id && propia ? ultima.foto : undefined;
       if (id) {
         const r = await fetch(rutaFoto(id));
@@ -383,7 +373,7 @@ export function PasaporchePage() {
     if (dibujo) await mandar(nombre, texto, label, ({ imagenDibujo }) => imagenDibujo(dibujo, renglones));
   };
   const compartirPasaporte = () =>
-    compartirDibujo('.pas-datos', 'pasaporte', juntados ? `Este es mi Pasaporche: ya tengo ${juntados} ${juntados === 1 ? 'sello' : 'sellos'}. ¿Sacás el tuyo?` : 'Saqué mi Pasaporche para juntar sellos por Buenos Aires. ¿Sacás el tuyo?', 'pasaporche_pasaporte', [
+    compartirDibujo('.pas-datos', 'pasaporte', juntados ? `Este es mi pasaporte porteño: ya tengo ${juntados} ${juntados === 1 ? 'sello' : 'sellos'}. ¿Sacás el tuyo?` : 'Saqué mi pasaporte porteño para juntar sellos por Buenos Aires. ¿Sacás el tuyo?', 'pasaporche_pasaporte', [
       `Nivel: ${nivel(juntados).nombre}`,
       'Un sello por cada lugar que piso',
     ]);
@@ -409,7 +399,7 @@ export function PasaporchePage() {
   const google = (
     <a className="btn btn--secondary pas-google" href={ENTRAR}>
       <LogoGoogle />
-      {p.tipo === 'crear' ? 'Firmar con Google' : 'Continuar con Google'}
+      {p.tipo === 'crear' ? 'Registrarme con Google' : 'Continuar con Google'}
     </a>
   );
 
@@ -507,68 +497,72 @@ export function PasaporchePage() {
         </>
       );
   } else if (p.tipo === 'crear') {
-    const firma =
+    const registro =
       sesion.tipo === 'alta' ? (
         <form
           className="pas-alta"
           onSubmit={(e) => {
             e.preventDefault();
             void guardando(async () => {
-              await crearCuenta(borrador.usuario, borrador.animal);
-              firmar(emitir);
+              setEmitiendo(true);
+              try {
+                await crearCuenta(borrador.usuario, borrador.animal);
+                emitir();
+              } finally {
+                setEmitiendo(false);
+              }
             });
           }}
         >
-          <p>
-            Guardamos tu mail, tu usuario, tu avatar y tus sellos, con día, hora y distancia al lugar; si entrás con Google, también el código de esa
-            cuenta. No guardamos tu nombre ni el punto donde estás. Los datos quedan en la Unión Europea, en Cloudflare. Podés borrar todo desde «Mis datos».
-          </p>
-          {servicios().fotos ? (
-            <p>
-              <strong>Las fotos que subas también se guardan, y Che, hagamos puede usarlas en sus guías, redes y publicidad.</strong> Nunca publicamos caras
-              reconocibles. En tu pasaporte queda una por lugar, en tamaño chico; las demás se pueden borrar después de revisarlas.
-            </p>
-          ) : null}
+          <p>Guardamos solo tus datos básicos y lo que hagas en el juego. No guardamos tu nombre ni tu ubicación exacta.</p>
           <label className="pas-casilla">
             <input type="checkbox" name="acepto" required />
-            <span>Tengo 18 años o más y acepto participar de esta prueba, con {servicios().fotos ? 'esos datos y ese uso de mis fotos' : 'esos datos'}.</span>
+            <span>
+              Tengo 18 años o más y acepto participar de esta prueba, según los <a href="/terminos" target="_blank" rel="noopener">Términos</a> y la{' '}
+              <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a>.
+            </span>
           </label>
           <p role="status">{aviso}</p>
           <div className="pas-botones">
             <button type="submit" className="btn btn--primary" disabled={ocupado}>
               Emitir mi pasaporte
             </button>
-            {boton('Dejarlo para después', () => ir(PASAPORTE), 'quiet')}
+            <Link className="btn btn--quiet" to="/">
+              Volver a la guía
+            </Link>
           </div>
         </form>
       ) : sesion.tipo === 'afuera' ? (
         <>
-          <p>Firmás entrando con tu cuenta de Google. Así tu pasaporte queda guardado aunque cambies de celular.</p>
+          <p>Registrate con tu cuenta de Google y tu pasaporte queda guardado, aunque cambies de celular.</p>
           <div className="pas-botones">
             {google}
-            {servicios().correo ? boton('Firmar con mi mail', () => ir({ tipo: 'mail' })) : null}
-            {boton('Seguir sin cuenta', () => firmar(emitirAca), 'quiet')}
+            <Link className="btn btn--quiet" to="/">
+              Volver a la guía
+            </Link>
           </div>
-          <p className="pas-chico">Sin cuenta, el pasaporte queda solo en este celular, y lo que juntes no pasa después a una cuenta.</p>
+          <p className="pas-chico">Tomamos solo tus datos básicos, para reconocerte cuando vuelvas.</p>
         </>
       ) : (
         <>
-          <p>Último paso. Los sellos, después, se ganan en la calle.</p>
-          <BotonFirma firmando={firmando} alEmpezar={() => firmar(emitirAca)} alSoltar={() => cancelar.current()} />
+          <p>Ya está casi listo. Los sellos, después, se ganan en la calle.</p>
+          <div className="pas-botones">{boton('Emitir mi pasaporte', emitirAca, 'primary')}</div>
         </>
       );
-    cuerpo = <Alta paso={p.paso} borrador={borrador} hoy={hoy} firmando={firmando} titulo={titulo} alCambiar={cambiarBorrador} alPaso={(paso) => ir({ tipo: 'crear', paso })} alSalir={() => ir(PASAPORTE)} firma={firma} />;
+    cuerpo = <Alta paso={p.paso} borrador={borrador} hoy={hoy} titulo={titulo} alCambiar={cambiarBorrador} alPaso={(paso) => ir({ tipo: 'crear', paso })} alSalir={() => ir(PASAPORTE)} registro={registro} />;
   } else if (p.tipo === 'emitido' && titular) {
     // La entrega: llega cerrado, la persona lo abre y adentro está su hoja, con el sello de emitido.
     cuerpo = (
       <>
-        {h1(p.abierto ? '¡Ya es tuyo!' : 'Acá está tu pasaporte')}
+        {h1(p.abierto ? '¡Ya es tuyo!' : 'Acá está tu pasaporte porteño')}
         {p.abierto ? (
           <div className="pas-estreno" ref={marco}>
-            <HojaDatos titular={titular} sellos={juntados} licencias={ganadas} />
-            <strong className="pas-emitido" aria-hidden="true">
-              Emitido
-            </strong>
+            <Apertura>
+              <HojaDatos titular={titular} sellos={juntados} licencias={ganadas} />
+              <strong className="pas-emitido" aria-hidden="true">
+                Emitido
+              </strong>
+            </Apertura>
             <Papelitos />
           </div>
         ) : (
@@ -602,109 +596,13 @@ export function PasaporchePage() {
         <div className="pas-botones">
           {google}
         </div>
-        {servicios().correo ? (
-          <>
-            <h2>O con tu mail</h2>
-            <form
-              className="pas-alta"
-              onSubmit={(e) => {
-                e.preventDefault();
-                const d = new FormData(e.currentTarget);
-                void guardando(async () => {
-                  await entrarConClave(String(d.get('mail')), String(d.get('clave')));
-                  ir({ tipo: 'pasaporte' });
-                });
-              }}
-            >
-              <label htmlFor="pas-mail">Mail</label>
-              <input id="pas-mail" name="mail" type="email" required maxLength={200} autoComplete="username" autoCapitalize="none" spellCheck={false} />
-              <label htmlFor="pas-clave">Contraseña</label>
-              <input id="pas-clave" name="clave" type="password" required maxLength={CLAVE_MAX} autoComplete="current-password" />
-              <div className="pas-botones">
-                <button type="submit" className="btn btn--primary" disabled={ocupado}>
-                  Entrar
-                </button>
-                <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'mail' })}>
-                  Crear cuenta u olvidé mi contraseña
-                </button>
-              </div>
-              <p role="status">{aviso}</p>
-            </form>
-          </>
-        ) : null}
         <div className="pas-botones">
           {boton('Volver', () => ir(PASAPORTE), 'quiet')}
         </div>
       </>
     );
-  } else if (p.tipo === 'mail') {
-    cuerpo = (
-      <>
-        {h1('Te mandamos un código')}
-        <p>Escribí tu mail y te llega un código de 6 números. Sirve para crear tu cuenta o para cambiar la contraseña.</p>
-        <form
-          className="pas-alta"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const mail = String(new FormData(e.currentTarget).get('mail')).trim();
-            void guardando(async () => {
-              await pedirCodigo(mail);
-              ir({ tipo: 'codigo', mail });
-            });
-          }}
-        >
-          <label htmlFor="pas-mail">Mail</label>
-          <input id="pas-mail" name="mail" type="email" required maxLength={200} autoComplete="email" autoCapitalize="none" spellCheck={false} />
-          <div className="pas-botones">
-            <button type="submit" className="btn btn--primary" disabled={ocupado}>
-              Mandame el código
-            </button>
-            <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'entrar' })}>
-              Volver
-            </button>
-          </div>
-          <p role="status">{aviso}</p>
-        </form>
-      </>
-    );
-  } else if (p.tipo === 'codigo') {
-    cuerpo = (
-      <>
-        {h1('Revisá tu mail')}
-        <p>
-          Mandamos un código a <strong>{p.mail}</strong>. Si no lo ves, mirá en spam. Vale 15 minutos.
-        </p>
-        <form
-          className="pas-alta"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const d = new FormData(e.currentTarget);
-            void guardando(async () => {
-              await usarCodigo(String(d.get('codigo')), String(d.get('clave')));
-              setDespues(false);
-              setP(PASAPORTE);
-            });
-          }}
-        >
-          <input type="hidden" name="usuario" autoComplete="username" value={p.mail} readOnly />
-          <label htmlFor="pas-codigo">Código de 6 números</label>
-          <input id="pas-codigo" name="codigo" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" maxLength={7} />
-          <label htmlFor="pas-clave">Tu contraseña nueva</label>
-          <input id="pas-clave" name="clave" type="password" required minLength={CLAVE_MIN} maxLength={CLAVE_MAX} autoComplete="new-password" aria-describedby="pas-clave-ayuda" />
-          <p id="pas-clave-ayuda" className="pas-chico">De {CLAVE_MIN} caracteres o más. Una frase corta es fácil de recordar.</p>
-          <div className="pas-botones">
-            <button type="submit" className="btn btn--primary" disabled={ocupado}>
-              Guardar y entrar
-            </button>
-            <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'mail' })}>
-              Pedir otro código
-            </button>
-          </div>
-          <p role="status">{aviso}</p>
-        </form>
-      </>
-    );
   } else if (p.tipo === 'cuenta' && titular) {
+    const escrito = nuevoUsuario ?? titular.usuario;
     const cerrar = (accion: () => Promise<void>) =>
       void guardando(async () => {
         await accion();
@@ -713,14 +611,45 @@ export function PasaporchePage() {
     cuerpo = (
       <>
         {atras('pasaporte')}
-        {h1('Mis datos')}
-        <p>
-          Tu usuario es <strong>{titular.usuario}</strong>. {cuenta ? 'Tus sellos quedan guardados en tu cuenta.' : 'Tu pasaporte queda en este celular.'}
-        </p>
+        {h1('Editar mi pasaporte')}
+        <div className="pas-ficha">
+          <HojaDatos titular={{ ...titular, usuario: nuevoUsuario ?? titular.usuario }} sellos={juntados} licencias={ganadas} />
+        </div>
+        <form
+          className="pas-alta"
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!USUARIO.test(escrito)) return setMalUsuario(true);
+            void guardando(async () => {
+              if (cuenta) await cambiarUsuario(escrito);
+              else guardar({ ...leer(), titular: { ...titular, usuario: escrito } });
+              setNuevoUsuario(null);
+              setGuardado(true);
+            });
+          }}
+        >
+          <CampoUsuario
+            valor={escrito}
+            mal={malUsuario}
+            alCambiar={(u) => {
+              setMalUsuario(false);
+              setGuardado(false);
+              setAviso('');
+              setNuevoUsuario(u);
+            }}
+          />
+          <p role="status">{aviso || (guardado ? 'Listo: tu usuario ya cambió.' : '')}</p>
+          <div className="pas-botones">
+            <button type="submit" className="btn btn--primary" disabled={ocupado || escrito === titular.usuario}>
+              Guardar usuario
+            </button>
+          </div>
+        </form>
         <h2>Tu avatar</h2>
         <ElegirAnimal valor={titular.animal} alElegir={cambiarAvatar} disabled={ocupado} />
+        <p className="pas-chico">{cuenta ? 'Tus sellos quedan guardados en tu cuenta.' : 'Tu pasaporte queda en este celular.'}</p>
         <div className="pas-botones">{boton('Ver cómo se juega', () => setP({ tipo: 'practica', paso: 0 }))}</div>
-        <p role="status">{aviso}</p>
         {cuenta ? (
           <div className="pas-botones">
             {boton('Salir de mi cuenta', () => cerrar(salirDeCuenta))}
@@ -750,16 +679,18 @@ export function PasaporchePage() {
           <SelloSuelto lugar={l} />
         </div>
         <MapaLugares lugares={soloEse} sellos={estado.sellos} nombre={`Dónde queda ${l.nombre}`} />
-        <div className="pas-botones pas-botones--dos">
+        <div className={`pas-botones${ficha.guia ? ' pas-botones--dos' : ''}`}>
           <a className="btn btn--primary" href={comoLlegar(l)} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="juego" data-ev-id="pasaporche">
             Cómo llegar
           </a>
-          <Link className="btn btn--secondary" to={`/lugares/${ficha.guia}`}>
-            Ver en la guía
-          </Link>
+          {ficha.guia ? (
+            <Link className="btn btn--secondary" to={`/lugares/${ficha.guia}`}>
+              Ver en la guía
+            </Link>
+          ) : null}
         </div>
         <div className="pas-botones">{boton('Ya estoy acá: hacer check-in', () => void checkIn())}</div>
-        <p className="pas-chico">El sello se gana a menos de {RADIO_METROS} metros del lugar.</p>
+        <p className="pas-chico">El sello se gana a menos de {RADIO_METROS} metros del lugar. No hace falta entrar ni pagar.</p>
         {atajos && !cuenta ? (<details className="pas-prueba">
           <summary>Solo para la prueba</summary>
           <button type="button" className="btn btn--secondary" onClick={() => void poner(l)}>
@@ -820,7 +751,7 @@ export function PasaporchePage() {
         {p.nuevo && !gano && nivel(juntados).sellos === juntados ? (
           <p className="pas-nivel">Nivel nuevo: <strong>{nivel(juntados).nombre}</strong></p>
         ) : null}
-        {oro ? null : <p>{s.fotos ? 'Una foto más y tu sello es dorado.' : suben ? 'Con 2 fotos pasa a dorado: una te queda de recuerdo y la otra puede salir en la guía.' : 'Con 2 fotos, tu sello pasa a dorado. Las fotos no quedan guardadas: compartilas antes de salir.'}</p>}
+        {oro ? null : <p>{s.fotos ? 'Una foto más del lugar y este sello pasa de plateado a dorado.' : `Este sello es plateado. Sacale 2 fotos al lugar y pasa a dorado.${suben ? '' : ' Las fotos no quedan guardadas: compartilas antes de salir.'}`}</p>}
         <p role="status">{aviso}</p>
         <div className="pas-botones">
           {pendiente && !ocupado ? (
@@ -893,7 +824,7 @@ export function PasaporchePage() {
         ) : null}
         <p className="pas-chico">
           {suben
-            ? `Tu recuerdo queda en el pasaporte y lo podés cambiar cuando quieras.${s.fotos >= FOTOS_POR_LUGAR ? ' Para sacar otra foto, borrá una.' : ''} Las demás las revisamos: pueden pasar a la guía o borrarse. Sin caras reconocibles.`
+            ? `Al subir una foto aceptás que Che, hagamos la use en su guía, sus redes y su publicidad. Tu recuerdo queda en el pasaporte y lo podés cambiar cuando quieras.${s.fotos >= FOTOS_POR_LUGAR ? ' Para sacar otra foto, borrá una.' : ''} Las demás las revisamos: pueden pasar a la guía o borrarse. Sin caras reconocibles.`
             : 'Acá tus fotos no se guardan: si querés compartirlas, hacelo antes de salir de esta página.'}
         </p>
       </>
@@ -905,7 +836,7 @@ export function PasaporchePage() {
           <Tapa />
           <div>
             {h1('Sacá tu pasaporte porteño')}
-            <p>Visitá los lugares de cada barrio, sellá cada uno y ganá su licencia.</p>
+            <p>Salí a caminar, sellá los lugares de cada barrio y ganá sus licencias.</p>
           </div>
         </div>
         <div className="pas-botones">
@@ -917,13 +848,13 @@ export function PasaporchePage() {
         <h2>Cómo se juega</h2>
         <ol className="pas-reglas">
           <li>
-            <strong>Sacás tu pasaporte.</strong> Elegís avatar y nombre, y firmás.
+            <strong>Sacás tu pasaporte.</strong> Elegís avatar y usuario, y te registrás.
           </li>
           <li>
-            <strong>Vas y sellás.</strong> En cada lugar hacés check-in con el celular y te llevás su sello. Con 2 fotos, es dorado.
+            <strong>Vas y sellás.</strong> En cada lugar hacés check-in con el celular y te llevás su sello plateado. Si además le sacás 2 fotos al lugar, el sello es dorado.
           </li>
           <li>
-            <strong>Ganás la licencia del barrio.</strong> Son 10 sellos por barrio. Hoy están Palermo, Recoleta y San Telmo.
+            <strong>Ganás la licencia de cada barrio.</strong> Son 10 lugares gratis por barrio. Empezás por el que quieras y podés ir por varios a la vez: Palermo, Recoleta y San Telmo.
           </li>
         </ol>
       </>
@@ -993,7 +924,7 @@ export function PasaporchePage() {
             {v.segunda === 'cerrada' ? <Pagina barrio={barrio} sellos={estado.sellos} tanda={2} vista={v} alTocar={ver} /> : null}
           </div>
         )}
-        <p className="pas-chico">Plateado: fuiste. Dorado: además sacaste 2 fotos.</p>
+        <p className="pas-chico">Sello plateado: fuiste al lugar. Sello dorado: además le sacaste 2 fotos.</p>
         <p role="status">{aviso}</p>
         {v.licencia || !v.hechos || verMapa ? null : <div className="pas-botones">{boton('Compartir mis sellos', () => void compartirBarrio())}</div>}
         {v.hechos < total ? <div className="pas-fija">{boton('Hacer check-in', () => void checkIn(), 'primary')}</div> : null}
@@ -1015,10 +946,9 @@ export function PasaporchePage() {
       </>
     );
   } else {
-    const sigue = nivelSiguiente(juntados);
     cuerpo = (
       <>
-        {h1('Tu pasaporte')}
+        {h1('Tu pasaporte porteño')}
         <div ref={marco}>
           <Librito
             hojas={[
@@ -1027,12 +957,8 @@ export function PasaporchePage() {
                 contenido: (
                   <>
                     <HojaDatos titular={titular} sellos={juntados} licencias={ganadas} />
-                    {sigue ? (
-                      <p>
-                        {sigue.sellos - juntados === 1 ? 'Con 1 sello más pasás' : `Con ${sigue.sellos - juntados} sellos más pasás`} al nivel <strong>{sigue.nombre}</strong>.
-                      </p>
-                    ) : null}
-                    <p>Pasá la hoja: cada barrio es una licencia para ganar.</p>
+                    <p>Empezá por el barrio que quieras y andá por varios a la vez: cada uno tiene su licencia.</p>
+                    {boton('Editar mi pasaporte', () => ir({ tipo: 'cuenta' }))}
                   </>
                 ),
               },
@@ -1040,6 +966,7 @@ export function PasaporchePage() {
                 const w = armarVista(estado, hoy, b.id);
                 return {
                   nombre: b.nombre,
+                  avance: `${w.hechos} de ${w.activos.length}`,
                   contenido: (
                     <>
                       {w.licencia ? <LicenciaBarrio barrio={b.nombre} licencia={w.licencia} titular={titular} hechos={w.hechos} total={w.activos.length} /> : <Pagina barrio={b.id} sellos={estado.sellos} tanda={1} vista={w} />}
@@ -1056,7 +983,7 @@ export function PasaporchePage() {
         <p role="status">{aviso}</p>
         <div className="pas-botones">
           {boton('Compartir mi pasaporte', () => void compartirPasaporte())}
-          {boton(sesion.tipo === 'alta' ? 'Terminar de crear mi cuenta' : 'Mis datos', () => (sesion.tipo === 'alta' ? (setDespues(false), setP(PASAPORTE)) : ir({ tipo: 'cuenta' })), 'quiet')}
+          {sesion.tipo === 'alta' ? boton('Terminar de crear mi cuenta', () => (setDespues(false), setP(PASAPORTE)), 'quiet') : null}
         </div>
         {atajos ? (<details className="pas-prueba">
           <summary>Solo para la prueba</summary>

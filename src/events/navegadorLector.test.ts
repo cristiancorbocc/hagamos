@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { decidirNavegador, esDireccionPrivada, hostEsPublico, htmlAMarkdown, leerConNavegador, urlPublicaProblema } from '../../scripts/lib/navegador-lector.mjs';
+import { abrirChromium, chromiumInstalado, decidirNavegador, esDireccionPrivada, hostEsPublico, htmlAMarkdown, leerConNavegador, urlPublicaProblema } from '../../scripts/lib/navegador-lector.mjs';
 
 describe('htmlAMarkdown', () => {
   const html = `<main><h1>Cartelera &amp; más</h1><script>x=1</script><nav><a href="/m">Menú</a></nav>
@@ -39,7 +39,29 @@ describe('seguridad de la URL', () => {
   });
   it('sin Chromium falla limpio con SIN_CHROMIUM', async () => {
     const bueno = async () => [{ address: '93.184.216.34' }];
-    await expect(leerConNavegador('https://sitio-prueba.com/a', { robots: false, resolver: bueno, importarPlaywright: async () => ({ chromium: { launch: async () => { throw new Error('Executable doesn\'t exist'); } } }) })).rejects.toMatchObject({ codigo: 'SIN_CHROMIUM' });
+    await expect(leerConNavegador('https://sitio-prueba.com/a', { robots: false, resolver: bueno, buscarChromium: () => '', importarPlaywright: async () => ({ chromium: { launch: async () => { throw new Error('Executable doesn\'t exist'); } } }) })).rejects.toMatchObject({ codigo: 'SIN_CHROMIUM' });
+  });
+});
+
+describe('Chromium de la nube (29/12/2026: el lector gratis no arrancaba nunca ahí)', () => {
+  const env = { PLAYWRIGHT_BROWSERS_PATH: '/pw' };
+  const falta = new Error("browserType.launch: Executable doesn't exist at /pw/chromium_headless_shell-1255/chrome");
+  it('encuentra el Chromium instalado más nuevo aunque no sea la versión que pide Playwright', () => {
+    const hay = new Set(['/pw/chromium-1243/chrome-linux64/chrome', '/pw/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', '/pw/chromium-1100/chrome-linux/chrome']);
+    const existe = (r: string) => hay.has(r);
+    expect(chromiumInstalado({ env, listar: () => ['ffmpeg-1011', 'firefox-1500', 'chromium-1100', 'chromium-1243', 'chromium_headless_shell-1243'], existe })).toBe('/pw/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell');
+    expect(chromiumInstalado({ env, listar: () => ['chromium-1243', 'chromium-1100'], existe })).toBe('/pw/chromium-1243/chrome-linux64/chrome');
+    expect(chromiumInstalado({ env, listar: () => ['firefox-1500'], existe })).toBe('');
+    expect(chromiumInstalado({ env, listar: () => { throw new Error('ENOENT'); }, existe })).toBe('');
+  });
+  it('si falta la versión exacta, abre la instalada; cualquier otro error sigue como error', async () => {
+    const pedidos: Array<Record<string, unknown>> = [];
+    const chromium = { launch: async (o: Record<string, unknown>) => { pedidos.push(o); if (!o.executablePath) throw falta; return 'navegador'; } };
+    expect(await abrirChromium(chromium, () => '/pw/chromium-1243/chrome-linux64/chrome')).toBe('navegador');
+    expect(pedidos).toHaveLength(2);
+    expect(pedidos[1]).toEqual({ headless: true, executablePath: '/pw/chromium-1243/chrome-linux64/chrome' });
+    await expect(abrirChromium(chromium, () => '')).rejects.toThrow(/Executable/);
+    await expect(abrirChromium({ launch: async () => { throw new Error('se cerró solo'); } }, () => '/pw/x')).rejects.toThrow('se cerró solo');
   });
 });
 

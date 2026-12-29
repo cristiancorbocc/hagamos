@@ -1,5 +1,21 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## El curador no se corta porque fallen las primeras páginas (29/12/2026)
+
+- **Qué pasó:** el 25, 27, 28 y 29/12 el curador de la 01:00 terminó con 0 planes nuevos y anotó «corrida corta». La del 29/12, leída paso por paso:
+  7 minutos y 8 páginas, sin `npm ci` ni el lector propio. Dos direcciones no están en el catálogo y no existen o no responden (`cck.gob.ar`,
+  `bsas.gob.ar`), dos sitios rechazan robots (Palacio Libertad, Niceto) y cuatro abrieron. No era la red: el entorno la tiene completa desde el 06/12.
+- **Tres causas:** (1) el lector gratis pide la versión exacta de Chromium de Playwright y la nube trae una más vieja: no arrancaba nunca; (2) el aviso de
+  WebFetch y el texto de la rutina empujan a cortar cuando un dominio no resuelve; (3) el barrido dependía de que el agente fuera página por página.
+- **Decisión:** el lector usa el Chromium que ya esté instalado. El barrido es un comando, `scripts/barrido-curador.mjs`: unas 50 fuentes, gratis primero, hasta 10
+  lecturas de Firecrawl y solo para páginas vacías. Un sitio que rechaza robots se anota y se deja. «El entorno está cerrado» vale solo si no abre ninguna.
+- **Prueba sin publicar (29/12, en GitHub, sin créditos y con otra versión de Chromium):** abrieron 37 de 49 fuentes en 47 segundos; 5 rechazan robots y 7 vinieron vacías.
+  Quality Gate en seco: 275 publicadas, 0 descartadas. En la nube del curador se comprueba con la corrida del 30/12.
+- **Control:** queda en `content/curaduria/barrido.json`; el parte del orquestador pasa a amarillo si un día falta o si abre menos de la mitad.
+- **Publicado:** a main el 29/12 con el sí del dueño: «Sí, sumalos» (PR 101).
+- **Año Nuevo:** 15 planes para el 1, 2 y 3/1, cada uno con su página oficial abierta el 29/12. El 1/1 solo cuentan los que lo dicen por escrito (seis
+  caminatas en inglés). Afuera: diez fiestas que solo estaban en Passline (regla del 08/12) y lo que cierra según el cronograma de la Ciudad.
+
 ## Mejora diaria (29/12/2026)
 
 - **Revisión rotativa (10 ítems):** 7 guías y 3 lugares con fecha de hoy. "De noche" y "December" perdieron lo vencido (Milonga de campeones, Fuerza Bruta, Die Walküre, telescopio del Planetario); "Rain": túneles de la Manzana de las Luces cerrados por restauración; Bebop Club corregido ("casi todos los días"). Sin poder verificar (bloqueos): Parque Norte, Bomba de Tiempo, Microteatro, Teatro Ciego, Palacio Libertad, Palacio Barolo, Bellas Artes (quedaron como estaban; ver `learnings-log.md`).
@@ -51,6 +67,9 @@
 
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
+- **Feedback del onboarding** (dueño, 29/12): «no hablemos de firma, hablemos de registro»; «pasaporte porteño»; Google solamente y después Facebook, «no vamos a
+  agregar mails con contraseña»; avisos cortos; la hoja se mueve al abrir y los datos tienen «forma de hoja»; el pasaporte se puede editar; se empieza por cualquier barrio y
+  se hacen varias licencias a la vez; los 10 primeros lugares, gratis y no comerciales, porque «la idea futura» es vender sellos a los comercios.
 - **Para retomar el proyecto, empezar por `docs/PASAPORCHE.md`** (dueño, 28/12). Acá quedan las decisiones con sus palabras.
 - **Tres barrios y avatar** (dueño, 29/12: «Cambia el concepto de foto por avatar porque sino parece que le exigimos al usuario una foto de él», «sumar 10 lugares
   para Recoleta y 10 lugares para San Telmo»): hecho el mismo día. Una licencia por barrio, un solo check-in para los tres y una sola base de sellos.

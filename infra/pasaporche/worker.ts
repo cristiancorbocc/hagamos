@@ -338,6 +338,14 @@ async function cambiarAnimal(env: Env, cuenta: string, d: Record<string, unknown
   await env.CUENTAS.prepare('UPDATE cuentas SET animal = ? WHERE id = ?').bind(d.animal, cuenta).run();
   return json({ animal: d.animal });
 }
+/** El usuario también se cambia desde «Editar mi pasaporte» (dueño, 29/12/2026). Con freno: si no, serviría para averiguar cuáles existen. */
+async function cambiarUsuario(env: Env, cuenta: string, d: Record<string, unknown>): Promise<Response> {
+  const usuario = typeof d.usuario === 'string' ? d.usuario.trim().toLowerCase() : '';
+  if (!USUARIO.test(usuario) || RESERVADOS.test(usuario)) return error('usuario', 400);
+  if (!(await permitir(env, `usuario:${cuenta}`, T.TOPE_USUARIO, 24 * 60 * MINUTO))) return error('espera', 429);
+  const { meta } = await env.CUENTAS.prepare('UPDATE OR IGNORE cuentas SET usuario = ? WHERE id = ?').bind(usuario, cuenta).run();
+  return meta.changes ? json({ usuario }) : error('ocupado', 409);
+}
 
 async function ponerSello(env: Env, cuenta: string, d: Record<string, unknown>): Promise<Response> {
   if (!numero(d.lat, -90, 90) || !numero(d.lng, -180, 180) || !numero(d.precision, 0, 1e7) || typeof d.lugar !== 'string') return error('datos', 400);
@@ -529,6 +537,7 @@ async function atender(r: Request, env: Env): Promise<Response> {
   if (ruta === 'quitar-foto' && env.FOTOS) return quitarFoto(env, env.FOTOS, c.id, datos);
   if (ruta === 'recuerdo' && env.FOTOS) return elegirRecuerdo(env, c.id, datos);
   if (ruta === 'animal') return cambiarAnimal(env, c.id, datos);
+  if (ruta === 'usuario') return cambiarUsuario(env, c.id, datos);
   if (ruta === 'borrar') return borrar(env, c.id);
   return error('ruta', 404);
 }

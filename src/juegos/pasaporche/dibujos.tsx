@@ -1,4 +1,4 @@
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { Animal } from './Animal';
 import { FORMAS, lugaresDe, nombreDe, type BarrioId, type Lugar } from './lugares';
 import { esDorado, fechaCorta, type Licencia, type Sello, type Titular, type Vista } from './motor';
@@ -178,6 +178,14 @@ const Dato = ({ x, y, titulo, valor }: { x: number; y: number; titulo: string; v
     <text x={x} y={y + 30} fontSize={valor.length > 18 ? 24 : 28} fontWeight="800">{valor}</text>
   </>
 );
+const Campo = ({ x, y, titulo, valor }: { x: number; y: number; titulo: string; valor: string }) => (
+  <>
+    <text x={x} y={y} fontSize="24" fontWeight="500">{titulo}</text>
+    <text x={x} y={y + 36} fontSize="32" fontWeight="800">{valor}</text>
+  </>
+);
+/** Recta del lado de la costura, redondeada del otro: una hoja, no una tarjeta. */
+const MARCO_DATOS = 'M0 0H574Q600 0 600 26V794Q600 820 574 820H0Z';
 const paraMrz = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '<');
 
 /** La licencia del barrio. Sin ganarla todavía, se ve en gris y «En trámite»: es la meta, y se entiende qué falta. */
@@ -240,42 +248,55 @@ export function LicenciaBarrio({ barrio, licencia: l, titular, hechos, total }: 
   );
 }
 
-/** La hoja de datos: es «el pasaporte» que se comparte. Se va llenando mientras la persona lo crea. */
-export function HojaDatos({ titular, sellos, licencias, emitido = true, firmando }: { titular: Titular; sellos: number; licencias: number; firmando?: boolean; /** Falta emitirlo: todavía sin fecha. */ emitido?: boolean }) {
+/** La hoja de datos: es «el pasaporte» que se comparte. Tiene el formato de una hoja, igual que las de los barrios, para que no se
+ *  confunda con una licencia (dueño, 29/12/2026). Se va llenando mientras la persona lo crea. */
+export function HojaDatos({ titular, sellos, licencias, emitido = true }: { titular: Titular; sellos: number; licencias: number; /** Falta emitirlo: todavía sin fecha. */ emitido?: boolean }) {
+  const quien = titular.usuario || '¿Quién sos?';
   return (
-    <svg className="pas-datos" viewBox="0 0 640 452" role="img" aria-label={`Pasaporche de ${titular.usuario || 'alguien sin usuario todavía'}${emitido ? `, nivel ${nivel(sellos).nombre}, ${sellos} ${sellos === 1 ? 'sello' : 'sellos'}` : ''}`}>
-      <clipPath id="pas-hd"><rect width="640" height="452" rx="18" /></clipPath>
-      <clipPath id="pas-hd-foto"><rect x="28" y="92" width="206" height="250" rx="10" /></clipPath>
+    <svg className="pas-datos" viewBox="-4 -4 608 828" role="img" aria-label={`Pasaporte porteño de ${titular.usuario || 'alguien sin usuario todavía'}${emitido ? `, nivel ${nivel(sellos).nombre}, ${sellos} ${sellos === 1 ? 'sello' : 'sellos'}` : ''}`}>
+      <clipPath id="pas-hd"><path d={MARCO_DATOS} /></clipPath>
+      <clipPath id="pas-hd-foto"><rect x="56" y="112" width="250" height="300" rx="10" /></clipPath>
       <g clipPath="url(#pas-hd)" fill={TINTA}>
-        <rect width="640" height="452" fill="#f3f6ee" />
+        <rect width="600" height="820" fill="#f3f6ee" />
         <path d={ONDAS} fill="none" stroke="#a9cfe0" strokeWidth="1.1" opacity=".75" />
-        <path d={roseta(470, 210, 190)} fill="none" stroke="#f0b9a4" strokeWidth="1" opacity=".6" />
-        <text x="28" y="62" fontSize="40" fontWeight="900" fill="#16336b">Pasaporche</text>
-        <text x="612" y="60" fontSize="22" fontWeight="700" fill="#16336b" textAnchor="end">Buenos Aires</text>
+        <path d={ROSETA} fill="none" stroke="#f0b9a4" strokeWidth="1" opacity=".6" />
+        <rect width="26" height="820" fill="#dbe4d6" />
+        <path d="M13 24V800" stroke="#16336b" strokeWidth="4" strokeDasharray="20 14" />
+        <text x="56" y="76" fontSize="46" fontWeight="900" fill="#16336b">Pasaporte porteño</text>
         <g clipPath="url(#pas-hd-foto)">
-          <g transform="translate(5 92) scale(.63)"><Animal id={titular.animal} /></g>
+          <g transform="translate(29 112) scale(.76)"><Animal id={titular.animal} /></g>
         </g>
-        <rect x="28" y="92" width="206" height="250" rx="10" fill="none" stroke={TINTA} strokeWidth="4" />
-        <Dato x={258} y={112} titulo="Titular" valor={titular.usuario || '¿Quién sos?'} />
-        <Dato x={258} y={182} titulo="Nivel" valor={nivel(sellos).nombre} />
-        <Dato x={258} y={252} titulo="Sellos" valor={String(sellos)} />
-        <Dato x={400} y={252} titulo="Licencias" valor={String(licencias)} />
-        <Dato x={258} y={310} titulo="Emitido" valor={emitido ? fechaCorta(titular.desde) : 'En trámite'} />
-        <text x="440" y="310" fontSize="18" fontWeight="500">Firma</text>
-        {emitido || firmando ? (
-          <path className={firmando ? 'pas-trazo' : undefined} pathLength="1" d="M438 346c8-30 22-38 24-20s-14 26-8 10 22-20 22-4 14 4 20-8 8 14 16 6 10-14 14-4 12 8 20-2 14-8 24 0M446 354c50-12 104-14 158-8" fill="none" stroke="#16336b" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        ) : (
-          <path d="M440 346H604" stroke="#75808c" strokeWidth="3" strokeDasharray="7 7" />
-        )}
-        <rect y="364" width="640" height="88" fill="#fff" />
-        <path d="M0 364H640" stroke={TINTA} strokeWidth="4" />
-        <g className="pas-mono" fontSize="24" fontWeight="500">
-          <text x="24" y="399" textLength="592">{mrz(`PAS<BUE<<${paraMrz(titular.usuario || 'TU USUARIO')}`)}</text>
-          <text x="24" y="431" textLength="592">{mrz(`${paraMrz(titular.animal)}<<${sellos}<SELLOS<<${licencias}<LICENCIAS`)}</text>
+        <rect x="56" y="112" width="250" height="300" rx="10" fill="none" stroke={TINTA} strokeWidth="4" />
+        <Campo x={334} y={136} titulo="Nivel" valor={nivel(sellos).nombre} />
+        <Campo x={334} y={222} titulo="Sellos" valor={String(sellos)} />
+        <Campo x={450} y={222} titulo="Licencias" valor={String(licencias)} />
+        <Campo x={334} y={308} titulo="Emitido" valor={emitido ? fechaCorta(titular.desde) : 'En trámite'} />
+        <text x="56" y="454" fontSize="24" fontWeight="500">Titular</text>
+        <text x="56" y="502" fontSize={quien.length > 15 ? 38 : 50} fontWeight="900">{quien}</text>
+        <text x="56" y="554" fontSize="24" fontWeight="500">Vale para</text>
+        <text x="56" y="592" fontSize="32" fontWeight="800">Perderse por Buenos Aires</text>
+        <rect y="694" width="600" height="126" fill="#fff" />
+        <path d="M0 694H600" stroke={TINTA} strokeWidth="4" />
+        <g className="pas-mono" fontSize="22" fontWeight="500">
+          <text x="44" y="744" textLength="516">{mrz(`PAS<BUE<<${paraMrz(titular.usuario || 'TU USUARIO')}`)}</text>
+          <text x="44" y="784" textLength="516">{mrz(`${paraMrz(titular.animal)}<<${sellos}<SELLOS<<${licencias}<LICENCIAS`)}</text>
         </g>
       </g>
-      <rect x="2.5" y="2.5" width="635" height="447" rx="17" fill="none" stroke={TINTA} strokeWidth="5" />
+      <path d={MARCO_DATOS} fill="none" stroke={TINTA} strokeWidth="5" />
     </svg>
+  );
+}
+
+/** El pasaporte recién entregado: se levanta la tapa, pasa una hoja y queda la de los datos (dueño, 29/12/2026). */
+export function Apertura({ children }: { children: ReactNode }) {
+  return (
+    <div className="pas-libro">
+      {children}
+      <div className="pas-vuelta pas-vuelta--hoja" aria-hidden="true" />
+      <div className="pas-vuelta pas-vuelta--tapa" aria-hidden="true">
+        <Tapa />
+      </div>
+    </div>
   );
 }
 
@@ -287,7 +308,7 @@ export function Tapa() {
       <path d="M6 4H308Q330 4 330 26V440Q330 462 308 462H6Z" fill="#1c3f82" stroke={TINTA} strokeWidth="5" strokeLinejoin="round" />
       <path d="M26 6V460" stroke="#122c5f" strokeWidth="6" />
       <g fill="#f2c65a" textAnchor="middle">
-        <text x="178" y="76" fontSize="26" fontWeight="700">Buenos Aires</text>
+        <text x="178" y="76" fontSize="29" fontWeight="700">Pasaporte porteño</text>
         <text x="178" y="406" fontSize="42" fontWeight="900">Pasaporche</text>
       </g>
       <g fill="none" stroke="#f2c65a" strokeLinejoin="round" strokeLinecap="round">

@@ -23,11 +23,13 @@ para turistas. Es un MVP de hasta 500 personas: simple como Duolingo y con cuida
 ## El recorrido (rehecho el 29/12/2026: el dueño dijo que la UX era «muy floja»)
 
 1. **Tapa** y tres renglones de cómo se juega. Botón «Sacar mi pasaporte».
-2. **Crear el pasaporte es registrarse, jugando:** avatar (seis animales; el dueño pidió no decir «foto», para que nadie crea que se le exige una suya, 29/12) → usuario («Tirame uno» sugiere) → firma, manteniendo apretado.
-   Con el link de prueba, en la firma está «Entrar con Google»; sin cuenta, el pasaporte queda en ese celular.
-3. **Entrega** del pasaporte cerrado, se abre, sello «Emitido». Está en blanco: las licencias se ganan.
+2. **Crear el pasaporte es registrarse, jugando:** avatar (seis animales; el dueño pidió no decir «foto», para que nadie crea que se le exige una suya, 29/12) → usuario («Tirame uno» sugiere) → **registro**
+   con Google (nunca se dice «firma»: podría parecer una firma real). Con el link de prueba, sin registrarse no hay pasaporte; por el link común,
+   mientras Google no esté abierto a todos, el pasaporte se emite sin cuenta y queda en ese celular. El aviso es corto: datos básicos y lo demás en Términos y Privacidad.
+3. **Entrega** del pasaporte cerrado: se levanta la tapa, pasa una hoja y queda la de los datos (una hoja, no una tarjeta como la licencia), con el sello «Emitido». Está en blanco: las licencias se ganan.
 4. **Práctica** de cuatro pantallas (acercarse, sello plateado, dorado, licencia). Se puede saltar y no suma ningún sello.
-5. **El pasaporte es un librito con solapas:** Datos y una hoja por barrio: Palermo, Recoleta y San Telmo.
+5. **El pasaporte es un librito con solapas:** Datos y una hoja por barrio, con su avance («3 de 10»). Se empieza por cualquiera y se
+   juega en varios a la vez. En Datos, «Editar mi pasaporte» cambia el usuario y el avatar.
 6. **Cada barrio:** los 10 sellos, o el mapa con cada lugar. Al tocar uno: dónde queda, «Cómo llegar» y su ficha en la guía.
 7. **Al sellar:** felicitación, cuántos lugares faltan para la licencia y nivel nuevo. Los niveles salen de los sellos (`niveles.ts`).
 8. **Se comparte** el pasaporte, la hoja con los sellos, la licencia, cada sello y la foto.
@@ -43,12 +45,15 @@ El botón Atrás del celular vuelve de pantalla en pantalla. Durante el alta y l
   Cada barrio tiene su licencia. Recoleta y San Telmo solo tienen los 10 primeros: ahí no se promete ni se abre nada más hasta cargar otros 5.
   Cada letra siguiente suma 5 lugares y 30 días (hoy el código llega hasta la B). Si todos los sellos son dorados, la licencia es dorada.
 - **El check-in mira los tres barrios a la vez:** no hace falta decir en cuál se está. El nivel cuenta los sellos de todos.
-- **Palermo, los 10 primeros:** Rosedal, Planetario, Jardín Japonés, MALBA, Museo Evita, Botánico, Ecoparque, Arte Decorativo, Plaza Serrano
-  y Plaza Armenia. **Los 5 siguientes:** Museo Sívori, Hipódromo, Plaza Italia, Pasaje Santa Rosa y C3 Ciencia.
-- **Recoleta:** Cementerio, Centro Cultural Recoleta, La Biela, Plaza Francia (vale también la plaza de la feria, al lado), Bellas Artes, Floralis,
-  Parque Thays, Biblioteca Nacional, El Ateneo Grand Splendid y Museo Xul Solar.
-- **San Telmo:** Plaza Dorrego, Mercado, Mafalda, Parque Lezama, Museo Histórico Nacional, El Moderno, El Federal, Británico, La Poesía y
-  El Viejo Almacén.
+- **Los 10 primeros de cada barrio son gratis, sin comercios y, en lo posible, al aire libre** (dueño, 29/12). El check-in vale desde afuera. Museos y
+  lugares pagos van, a lo sumo, entre los 5 siguientes. Hay una prueba que frena un lugar gastronómico entre los 10.
+- **Palermo:** Rosedal, Planetario, Botánico, Plaza Serrano, Plaza Armenia, Plaza Italia, Pasaje Santa Rosa, Monumento de los Españoles, Lago de Regatas
+  y Parque Las Heras. **Los 5 siguientes:** Jardín Japonés, MALBA, Museo Evita, Ecoparque y Arte Decorativo.
+- **Recoleta:** Cementerio, Centro Cultural Recoleta, Plaza Francia (vale también la plaza de la feria, al lado), Bellas Artes, Floralis,
+  Parque Thays, Biblioteca Nacional, Gomero, Facultad de Derecho y Plaza Rodríguez Peña.
+- **San Telmo:** Plaza Dorrego, Mafalda, Parque Lezama, Museo Histórico Nacional, Pasaje San Lorenzo, Pasaje Giuffra, San Pedro Telmo, Catedral
+  Rusa, Canto al Trabajo e Isidoro.
+- **La ficha en la guía es opcional:** varios lugares nuevos todavía no la tienen y ahí no aparece el botón.
 - **El avatar** es un animal porteño, nunca la cara de la persona. Se elige entre
   carpincho, paloma, cotorra, perro, tortuga y Albus, y se cambia cuando la persona quiera.
 - **Fotos:** con cuenta, una queda de recuerdo en el pasaporte, en tamaño chico, y se cambia cuando la persona quiera. Sin cuenta, las
@@ -63,10 +68,10 @@ El botón Atrás del celular vuelve de pantalla en pantalla. Durante el alta y l
 | Barrios que se juegan | Palermo (15 lugares), Recoleta (10) y San Telmo (10) |
 | Página `/juegos/pasaporche` | En línea, con link desde `/juegos`, sin comunicar y fuera de Google (noindex) |
 | Cuentas con Google, sellos y fotos en el servidor | Encendidas, plan gratis de Cloudflare, tope de **10 cuentas** |
-| Entrada con mail y contraseña | Programada y **apagada**: necesita el plan de US$5 por mes |
+| Entrada con mail y contraseña | **Descartada** (dueño, 29/12). Las pantallas se sacaron; en el servidor queda código apagado |
 | Textos legales | Borradores; los revisa la abogada del dueño |
 
-Quien entra por el link común juega **sin cuenta** y todo queda en su celular. El botón «Entrar con Google» y los atajos de prueba
+Quien entra por el link común juega **sin cuenta** y todo queda en su celular. El botón de Google y los atajos de prueba
 aparecen solo en
 `https://www.chehagamos.com/juegos/pasaporche?prueba=1`. Con la cuenta iniciada, de los atajos queda solo «Copiar resultados»; sellar
 sin ir y adelantar días son para jugar sin cuenta.
@@ -106,7 +111,11 @@ Cada renglón es un intento, hasta los últimos 100: `hora | lugar | a N m | pre
   cada lugar, el link a su ficha de la guía, que pidió el dueño el mismo día.
 - **Sin listado de lugares:** la hoja de sellos y el mapa ya lo dicen (dueño, 28/12: «es redundante»).
 - **Los datos viven en Cloudflare**, en la Unión Europea porque no ofrece Argentina. Hostinger se evaluó y se descartó.
-- **Plan gratis y solo Google por ahora.** Si algún día se suma el mail, tope de US$5 por mes. Facebook, solo si escala.
+- **Plan gratis y registro solo con Google; después, Facebook. Nunca mail con contraseña** (dueño, 29/12).
+- **«Registro», nunca «firma»; «pasaporte porteño»** para que se entienda que es un juego, sin aclararlo (dueño, 29/12).
+- **Cualquier barrio y varias licencias a la vez:** la gente tiene que moverse por la ciudad, no repetir barrio (dueño, 29/12).
+- **Sin comercios entre los 10:** más adelante se les venden sellos (idea en `docs/MONETIZAR_DESDE_100.md`).
+- **Sin frase de «te falta un sello para tal nivel»:** no se entendía (dueño, 29/12).
 - **La ubicación valida; la foto no.** Se descartó validar fotos con IA en el momento: era lo que encarecía el juego.
 - **Nombres:** «Pasaporche» y «Licencia [barrio]». Descartados «Visa» (palabra registrada) y «Residencia». Sellos, no puntos.
 - **Diseño aprobado** (dueño: «Me encantó!»): dibujo de la marca; sellos que parecen de tinta. Sin escudos ni símbolos oficiales.
@@ -151,7 +160,7 @@ no qué versión tiene)
 - **Abrir la cuenta a todos** (con los textos aprobados): `ENTRADA_PUBLICA` en `PasaporchePage.tsx`, sacar `?prueba=1` de `JUEGO` en
   `worker.ts`, subir `TOPE_CUENTAS` en `topes.ts`, actualizar `TERMINOS` en `reglasCuenta.ts`, los textos de «prueba cerrada» en `src/pages/LegalPages.tsx` y publicar
   la pantalla de Google. Salir en Google es otra decisión: el `noindex` está en `src/seo/meta.ts`.
-- **Fotos y mail:** variables `PASAPORCHE_FOTOS` y `PASAPORCHE_CORREO` en GitHub → Settings → Secrets and variables → Actions → **Variables**
+- **Fotos (y mail, que no se usa):** variables `PASAPORCHE_FOTOS` y `PASAPORCHE_CORREO` en GitHub → Settings → Secrets and variables → Actions → **Variables**
   (no Secrets). No apagar las fotos si ya hay subidas: quien las tenga no podría borrar su cuenta.
 - **Barrio nuevo** (desde el 29/12 es cargar datos): sumarlo a `BARRIOS` y su lista de 10 en `lugares.ts` (contorno de OpenStreetMap, forma y
   dibujo del sello; `sello` es el nombre corto si no entra), sus fichas en `fichas.ts`, la caja del barrio en la prueba de contornos y los textos

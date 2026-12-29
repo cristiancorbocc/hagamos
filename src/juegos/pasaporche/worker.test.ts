@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import type { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { limpiarJpeg } from '../../../infra/pasaporche/jpeg';
-import { TOPE_CLAVES, TOPE_CLAVES_MAIL, TOPE_CUENTAS, TOPE_INTENTOS, TOPE_MAILS, TOPE_MAILS_CONEXION, TOPE_MAILS_DIRECCION } from '../../../infra/pasaporche/topes';
+import { TOPE_CLAVES, TOPE_CLAVES_MAIL, TOPE_CUENTAS, TOPE_INTENTOS, TOPE_MAILS, TOPE_MAILS_CONEXION, TOPE_MAILS_DIRECCION, TOPE_USUARIO } from '../../../infra/pasaporche/topes';
 import * as programa from '../../../infra/pasaporche/worker';
 import type { Env } from '../../../infra/pasaporche/worker';
 import { FOTO_BYTES, FOTOS_POR_LUGAR, RECUERDO_BYTES, TERMINOS } from './reglasCuenta';
@@ -83,7 +83,7 @@ const nueva = async (sub: string, usuario: string) => {
   expect((await alta(p, usuario)).status).toBe(200);
   return p;
 };
-const EVITA = { lat: -34.58075, lng: -58.41474, precision: 10, lugar: 'museo-evita' };
+const GOMERO = { lat: -34.58775, lng: -58.3913, precision: 10, lugar: 'gomero' };
 const todo = () => JSON.stringify([cuentas, palermo].flatMap(({ db }) => db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map((t) => db.prepare(`SELECT * FROM ${String(t.name)}`).all())));
 
 beforeEach(() => {
@@ -150,9 +150,9 @@ describe('entrada con Google', () => {
 describe('sellos', () => {
   it('sella a menos de 50 metros, una sola vez, y no guarda el punto exacto', async () => {
     const p = await nueva('111', 'cris');
-    const r = (await (await p.ir('sello', EVITA)).json()) as { sellos: Record<string, { fotos: number }> };
-    expect(r.sellos['museo-evita']).toMatchObject({ fotos: 0 });
-    await p.ir('sello', EVITA);
+    const r = (await (await p.ir('sello', GOMERO)).json()) as { sellos: Record<string, { fotos: number }> };
+    expect(r.sellos['gomero']).toMatchObject({ fotos: 0 });
+    await p.ir('sello', GOMERO);
     expect(palermo.db.prepare('SELECT * FROM sellos').all()).toHaveLength(1);
     expect(todo()).not.toMatch(/34\.58|58\.41/);
   });
@@ -164,18 +164,18 @@ describe('sellos', () => {
   });
   it('no sella de lejos, con mala señal, otro lugar, uno de los 5 cerrados ni con datos rotos', async () => {
     const p = await nueva('111', 'cris');
-    const codigo = async (d: object) => (await p.ir('sello', { ...EVITA, ...d })).status;
+    const codigo = async (d: object) => (await p.ir('sello', { ...GOMERO, ...d })).status;
     expect(await codigo({ lat: -34.57 })).toBe(409);
     expect(await codigo({ precision: 200 })).toBe(409);
     expect(await codigo({ lugar: 'malba' })).toBe(409);
-    expect(await codigo({ lat: -34.58733, lng: -58.430975, lugar: 'pasaje-santa-rosa' })).toBe(409);
+    expect(await codigo({ lat: -34.58075, lng: -58.41474, lugar: 'museo-evita' })).toBe(409);
     for (const d of [{ lat: '1' }, { lat: null }, { precision: -1 }, { lugar: 3 }, { lng: 500 }]) expect(await codigo(d)).toBe(400);
     expect(palermo.db.prepare('SELECT * FROM sellos').all()).toHaveLength(0);
   });
   it('frena el exceso de intentos en el día', async () => {
     const p = await nueva('111', 'cris');
-    for (let i = 0; i < TOPE_INTENTOS; i++) await p.ir('sello', { ...EVITA, lat: -34.5 });
-    expect((await p.ir('sello', EVITA)).status).toBe(429);
+    for (let i = 0; i < TOPE_INTENTOS; i++) await p.ir('sello', { ...GOMERO, lat: -34.5 });
+    expect((await p.ir('sello', GOMERO)).status).toBe(429);
   });
   it('el animal de la foto: se elige al crear, se cambia después y nada fuera de la lista entra', async () => {
     const p = persona();
@@ -188,21 +188,34 @@ describe('sellos', () => {
     expect(await (await q.ir('yo')).json()).toMatchObject({ cuenta: { animal: 'carpincho' } });
     expect((await persona().ir('animal', { animal: 'perro' })).status).toBe(401);
   });
+  it('el usuario se cambia: ni tomado, ni reservado, ni inválido; con tope por día y sin tocar a los demás', async () => {
+    const p = await nueva('g-uno', 'ana');
+    const q = await nueva('g-dos', 'beto');
+    const cambiar = async (usuario: unknown) => (await p.ir('usuario', { usuario })).status;
+    expect(await cambiar('BETO')).toBe(409);
+    for (const x of ['admin', '<b>', 'x', 7]) expect(await cambiar(x)).toBe(400);
+    expect(await cambiar(' Anita ')).toBe(200);
+    expect(await (await p.ir('yo')).json()).toMatchObject({ cuenta: { usuario: 'anita' } });
+    expect(await (await q.ir('yo')).json()).toMatchObject({ cuenta: { usuario: 'beto' } });
+    for (let i = 2; i < TOPE_USUARIO; i++) expect(await cambiar(`ana_${i}`)).toBe(200);
+    expect(await cambiar('otra_mas')).toBe(429);
+    expect((await persona().ir('usuario', { usuario: 'nadie' })).status).toBe(401);
+  });
   it('cada persona ve y cambia solo lo suyo', async () => {
     const a = await nueva('111', 'cris');
     const b = await nueva('222', 'ana');
-    await a.ir('sello', EVITA);
-    await b.ir('foto', { lugar: 'museo-evita' });
-    await a.ir('foto', { lugar: 'museo-evita' });
+    await a.ir('sello', GOMERO);
+    await b.ir('foto', { lugar: 'gomero' });
+    await a.ir('foto', { lugar: 'gomero' });
     expect(await (await b.ir('yo')).json()).toMatchObject({ cuenta: { usuario: 'ana', sellos: {} } });
-    expect(await (await a.ir('yo')).json()).toMatchObject({ cuenta: { sellos: { 'museo-evita': { fotos: 1 } } } });
+    expect(await (await a.ir('yo')).json()).toMatchObject({ cuenta: { sellos: { 'gomero': { fotos: 1 } } } });
   });
 });
 
 describe('puerta', () => {
   it('sin cuenta no se escribe y solo se acepta lo que viene del sitio', async () => {
     const x = persona();
-    for (const ruta of ['sello', 'foto', 'borrar', 'crear']) expect((await x.ir(ruta, EVITA)).status).toBe(401);
+    for (const ruta of ['sello', 'foto', 'borrar', 'crear']) expect((await x.ir(ruta, GOMERO)).status).toBe(401);
     const p = await nueva('111', 'cris');
     expect((await p.ir('borrar', {}, { Origin: 'https://malo.com' })).status).toBe(403);
     expect((await p.ir('borrar', {}, { 'Content-Type': 'text/plain' })).status).toBe(415);
@@ -223,8 +236,8 @@ describe('puerta', () => {
   it('borrar la cuenta elimina todo lo de esa persona y nada de otra', async () => {
     const a = await nueva('111', 'cris');
     const b = await nueva('222', 'ana');
-    await a.ir('sello', EVITA);
-    await b.ir('sello', EVITA);
+    await a.ir('sello', GOMERO);
+    await b.ir('sello', GOMERO);
     await a.ir('borrar', {});
     expect(todo()).not.toMatch(/cris|"111"/);
     expect(palermo.db.prepare('SELECT * FROM sellos').all()).toHaveLength(1);
@@ -404,7 +417,7 @@ describe('fotos', () => {
     };
   });
   const CHICA = jpeg(50);
-  const subir = (p: Persona, foto = jpeg(), cab: Record<string, string> = {}, lugar = 'museo-evita', corte = CHICA.length) => {
+  const subir = (p: Persona, foto = jpeg(), cab: Record<string, string> = {}, lugar = 'gomero', corte = CHICA.length) => {
     const todo = Buffer.concat([CHICA, foto]);
     return p.ir(`foto?lugar=${lugar}&recuerdo=${corte}`, todo, { 'Content-Type': 'image/jpeg', 'Content-Length': String(todo.length), ...cab });
   };
@@ -420,9 +433,9 @@ describe('fotos', () => {
     const p = await nueva('111', 'cris');
     expect((await subir(p)).status).toBe(409);
     expect(guardadas.size).toBe(0);
-    await p.ir('sello', EVITA);
+    await p.ir('sello', GOMERO);
     await subir(p);
-    expect(await (await subir(p)).json()).toMatchObject({ sellos: { 'museo-evita': { fotos: 2 } } });
+    expect(await (await subir(p)).json()).toMatchObject({ sellos: { 'gomero': { fotos: 2 } } });
     expect([...guardadas.keys()][0]).toMatch(/^palermo\/[0-9a-f-]{36}\/[0-9a-f-]{36}-recuerdo[.]jpg$/);
     expect([...guardadas.keys()][1]).toMatch(/^palermo\/[0-9a-f-]{36}\/[0-9a-f-]{36}[.]jpg$/);
     await subir(p);
@@ -432,7 +445,7 @@ describe('fotos', () => {
   it('cada persona ve y borra solo sus fotos', async () => {
     const a = await nueva('111', 'cris');
     const b = await nueva('222', 'ana');
-    await a.ir('sello', EVITA);
+    await a.ir('sello', GOMERO);
     await subir(a);
     const { fotos } = (await (await a.ir('fotos')).json()) as { fotos: { id: string }[] };
     const id = fotos[0]!.id;
@@ -450,12 +463,12 @@ describe('fotos', () => {
     // Sin el original (se borra después de la revisión), el recuerdo sigue estando.
     guardadas.delete([...guardadas.keys()].find((k) => !k.includes('recuerdo'))!);
     expect(await pesa(`foto/${id}`)).toBe(chica);
-    expect(await (await a.ir('quitar-foto', { id })).json()).toMatchObject({ sellos: { 'museo-evita': { fotos: 0 } } });
+    expect(await (await a.ir('quitar-foto', { id })).json()).toMatchObject({ sellos: { 'gomero': { fotos: 0 } } });
     expect(guardadas.size).toBe(0);
   });
   it('la primera foto es el recuerdo; se cambia eligiendo otra o subiendo una nueva', async () => {
     const [a, b] = [await nueva('111', 'cris'), await nueva('222', 'ana')];
-    for (const p of [a, b]) await p.ir('sello', EVITA);
+    for (const p of [a, b]) await p.ir('sello', GOMERO);
     const ids = async () => ((await (await a.ir('fotos')).json()) as { fotos: { id: string }[] }).fotos.map((f) => f.id);
     await subir(a);
     const [primera] = await ids();
@@ -475,21 +488,21 @@ describe('fotos', () => {
   });
   it('rechaza fotos pesadas, de otro tipo, de otro sitio o sin cuenta', async () => {
     const p = await nueva('111', 'cris');
-    await p.ir('sello', EVITA);
+    await p.ir('sello', GOMERO);
     expect((await subir(p, jpeg(), { 'Content-Length': String(FOTO_BYTES + CHICA.length + 1) })).status).toBe(413);
     expect((await subir(p, jpeg(FOTO_BYTES))).status).toBe(413);
     expect((await subir(p, jpeg(FOTO_BYTES), { 'Content-Length': '10' })).status).toBe(400);
     expect((await subir(p, jpeg(), { 'Content-Type': 'image/svg+xml' })).status).toBe(415);
     expect((await subir(p, jpeg(), { Origin: 'https://malo.com' })).status).toBe(403);
     expect((await subir(p, jpeg(), {}, 'otro')).status).toBe(400);
-    for (const corte of [0, -1, 1.5, 9, RECUERDO_BYTES + 1, Number.NaN]) expect((await subir(p, jpeg(), {}, 'museo-evita', corte)).status).toBe(400);
+    for (const corte of [0, -1, 1.5, 9, RECUERDO_BYTES + 1, Number.NaN]) expect((await subir(p, jpeg(), {}, 'gomero', corte)).status).toBe(400);
     expect((await subir(persona())).status).toBe(401);
     expect(guardadas.size).toBe(0);
   });
   it('si el archivo no se guarda, la ficha tampoco queda; borrar la cuenta borra sus fotos y no las de otra', async () => {
     const [a, b] = [await nueva('111', 'cris'), await nueva('222', 'ana')];
     for (const p of [a, b]) {
-      await p.ir('sello', EVITA);
+      await p.ir('sello', GOMERO);
       await subir(p);
     }
     const { put } = env.FOTOS!;
@@ -504,7 +517,7 @@ describe('fotos', () => {
   });
   it('si se borra la cuenta mientras sube una foto o entra un sello, no queda nada suelto', async () => {
     const p = await nueva('111', 'cris');
-    await p.ir('sello', EVITA);
+    await p.ir('sello', GOMERO);
     const { put } = env.FOTOS!;
     env.FOTOS!.put = async (k, v, o) => {
       await p.ir('borrar', {});
@@ -519,7 +532,7 @@ describe('fotos', () => {
       if (sql.startsWith('INSERT OR IGNORE INTO sellos')) cuentas.db.exec('DELETE FROM cuentas');
       return preparar(sql);
     };
-    expect((await q.ir('sello', EVITA)).status).toBe(401);
+    expect((await q.ir('sello', GOMERO)).status).toBe(401);
     palermo.prepare = preparar;
     expect(palermo.db.prepare('SELECT * FROM sellos').all()).toHaveLength(0);
   });
