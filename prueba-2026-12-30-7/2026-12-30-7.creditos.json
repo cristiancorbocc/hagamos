@@ -1,0 +1,54 @@
+{
+ "fotos": {
+  "pal": {
+   "medida": [
+    2400,
+    2400
+   ],
+   "autor": "Rodrigo Paredes from Ciudad Autónoma de Buenos Aires, Argentina",
+   "lic": "CC BY 2.0",
+   "archivo": "Palm (23916304894).jpg"
+  },
+  "esc": {
+   "medida": [
+    1714,
+    2400
+   ],
+   "autor": "https://www.flickr.com/people/davidw/",
+   "lic": "CC BY 2.0",
+   "archivo": "Parque Thays Sculpture.jpg"
+  },
+  "ita": {
+   "medida": [
+    2312,
+    1668
+   ],
+   "autor": "autor desconocido",
+   "lic": "dominio público",
+   "archivo": "Italpark pista autos chocadores.jpg"
+  },
+  "ma1": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Gobierno de la Ciudad de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Museo de Arquitectura y Diseño.jpg"
+  },
+  "ma2": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Marisay1973",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "La entrada del MARQ.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Cut and Run",
+  "credito": "Música: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
