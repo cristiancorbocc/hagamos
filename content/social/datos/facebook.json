@@ -1,10 +1,73 @@
 {
-  "fetchedAt": "2026-12-28T11:14:29.434Z",
+  "fetchedAt": "2026-12-29T11:14:40.910Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114948025566504",
+      "createdAt": "2026-12-29T11:00:44+0000",
+      "url": "https://www.facebook.com/reel/1042599505324553/",
+      "text": "¿Hielo en pleno verano o volante de carrera?\nFantasy Skate, en Villa Devoto, tiene pista techada y los patines van con la entrada. IronDriver, en Palermo, tiene",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122114832615566504",
+      "createdAt": "2026-12-29T01:00:38+0000",
+      "url": "https://www.facebook.com/reel/1351593670485496/",
+      "text": "Tres planes que se terminan esta semana:\nla última función de El cascanueces en el Teatro Colón (martes 29, 20 h), el cierre del ciclo de soul de diciembre en B",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122114821983566504",
+      "createdAt": "2026-12-28T23:31:02+0000",
+      "url": "https://www.facebook.com/reel/1469509238727332/",
+      "text": "¿En qué barrio está el Abasto Shopping? ¿Y las Galerías Pacífico? ¿Y el Movistar Arena?\nJugá las tres rondas y contanos cuántas acertaste. Más juegos: https://w",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122114804625566504",
+      "createdAt": "2026-12-28T21:31:23+0000",
+      "url": "https://www.facebook.com/reel/1222732613421250/",
+      "text": "¿Cuántos años tiene la Basílica de Nuestra Señora del Pilar, en Recoleta? ¡Doscientos noventa y cuatro!\nSe inauguró en 1732 y en 1942 la declararon Monumento Hi",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122114767071566504",
+      "createdAt": "2026-12-28T18:30:53+0000",
+      "url": "https://www.facebook.com/reel/1155560863910345/",
+      "text": "¿La Casa Viacava está en Milán? No: está en Almagro (avenida Rivadavia 3667).\nEs una obra de 1917 del arquitecto italiano Virginio Colombo, con fachada art nouv",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122114731035566504",
+      "createdAt": "2026-12-28T15:53:55+0000",
+      "url": "https://www.facebook.com/reel/1229285566106655/",
+      "text": "¿Qué tiene que ver medio pañuelo con los colores de La Boca?\n\nLos inmigrantes que llegaron al puerto pintaron sus casas de chapa con la pintura que sobraba en l",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122114722785566504",
+      "createdAt": "2026-12-28T15:30:56+0000",
+      "url": "https://www.facebook.com/reel/1683601626790907/",
+      "text": "Tres planes gratis esta semana:\nArte Mutante en el Centro Cultural de la Cooperación (lunes 28), las fotos inéditas de Alicia D'Amico en el Teatro San Martín (m",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114660229566504",
       "createdAt": "2026-12-28T11:00:38+0000",
@@ -118,69 +181,6 @@
       "createdAt": "2026-12-26T11:00:37+0000",
       "url": "https://www.facebook.com/reel/2133950223919378/",
       "text": "Tres planes gratis que se terminan en diciembre:\nel Mago Ursini en la Chacra de los Remedios (sábado 26, 17 h), el mercado Sabe la Tierra en el Parque Saavedra ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113917123566504",
-      "createdAt": "2026-12-26T01:00:36+0000",
-      "url": "https://www.facebook.com/reel/2090703251511372/",
-      "text": "Tres planes gratis que se terminan:\nGénesis en la Casa de la Cultura (sábado 26), el mercado navideño del Parque de los Patricios (domingo 27) y el último día d",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113900095566504",
-      "createdAt": "2026-12-25T23:31:03+0000",
-      "url": "https://www.facebook.com/reel/1210763968562252/",
-      "text": "¿Noche de Navidad sin plan?\nLa Costanera Norte, entre Recoleta y Ciudad Universitaria, es la única avenida de la Ciudad que da al río: carritos con choripanes y",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113881333566504",
-      "createdAt": "2026-12-25T21:30:31+0000",
-      "url": "https://www.facebook.com/reel/2420780108458712/",
-      "text": "¿En qué barrio está el Luna Park? En San Nicolás. ¿La Facultad de Derecho de la UBA? En Recoleta.\n¿Y La Redonda, la iglesia de la Inmaculada Concepción? En Belg",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113848219566504",
-      "createdAt": "2026-12-25T18:30:42+0000",
-      "url": "https://www.facebook.com/reel/2492941374776232/",
-      "text": "Tres planes gratis en Buenos Aires para el feriado:\nla Fuente de las Nereidas, de Lola Mora, en la Costanera Sur (viernes 25), El hombre mosca en el Museo del C",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113809063566504",
-      "createdAt": "2026-12-25T15:30:37+0000",
-      "url": "https://www.facebook.com/reel/2236799063937540/",
-      "text": "Doce columnas.\n\nLa Catedral Metropolitana, en Plaza de Mayo, simboliza con ellas a los doce apóstoles; es Monumento Histórico Nacional desde 1942. ¿Las contaste",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113747923566504",
-      "createdAt": "2026-12-25T11:00:35+0000",
-      "url": "https://www.facebook.com/reel/1157713956889737/",
-      "text": "¿London City o Café Roma? Uno sobre Avenida de Mayo (café desde 1954), el otro en La Boca (abierto desde 1905).\nLos dos son Bares Notables de la Ciudad. Contano",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113616571566504",
-      "createdAt": "2026-12-25T01:00:32+0000",
-      "url": "https://www.facebook.com/reel/1064223180056740/",
-      "text": "¿Finde largo sin plan?\nLa Torre Monumental, en Retiro, tiene un mirador con vista al barrio y al puerto, y su reloj toca la misma melodía que el Big Ben. El vie",
       "reactions": 0,
       "comments": 0,
       "shares": 0

@@ -19,10 +19,13 @@
       "file": "Buenos Aires - Avenida Corrientes - Teatro Opera.jpg"
     },
     "pb": {
-      "file": "Teatro Citi Opera.JPG"
+      "file": "Cine Teatro Ópera 07.jpg"
     },
     "pc": {
       "pexels": 37919823
+    },
+    "pd": {
+      "file": "Teatro Opera - panoramio (1).jpg"
     }
   },
   "segmentos": [
@@ -31,7 +34,7 @@
       "at": 0.05,
       "pad": 0.05,
       "gap": 0.3,
-      "texto": "¿Cuánto sabés del Teatro Ópera, sobre la avenida Corrientes, en San Nicolás? Van tres frases. Contá cuántas acertás."
+      "texto": "¿Cuánto sabés del Teatro Ópera, en la avenida Corrientes? Van tres frases. Contá cuántas acertás."
     },
     {
       "k": "c1",
@@ -57,7 +60,7 @@
       "pad": 0.12,
       "gap": 0.35,
       "minBeats": 5,
-      "texto": "Verdad. En 1872 fue el primer teatro de Buenos Aires con luz de gas."
+      "texto": "Verdad. Estrenó la luz de gas en 1872, antes que ningún otro."
     },
     {
       "k": "c3",
@@ -124,30 +127,16 @@
         "sello": "ES DE 1936",
         "planos": [
           {
-            "src": "@foto:pa",
-            "a": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.5
-            },
-            "b": {
-              "x": 0.5,
-              "y": 0.46,
-              "w": 0.41
-            },
-            "credito": "@credito:pa"
-          },
-          {
             "src": "@foto:pb",
             "a": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.45
+              "x": 0.55,
+              "y": 0.3,
+              "w": 0.6
             },
             "b": {
-              "x": 0.5,
-              "y": 0.46,
-              "w": 0.37
+              "x": 0.55,
+              "y": 0.3,
+              "w": 0.492
             },
             "credito": "@credito:pb"
           },
@@ -156,26 +145,40 @@
             "a": {
               "x": 0.5,
               "y": 0.5,
-              "w": 0.45
+              "w": 0.8
             },
             "b": {
               "x": 0.5,
-              "y": 0.46,
-              "w": 0.37
+              "y": 0.5,
+              "w": 0.656
             },
             "credito": "@credito:pc"
+          },
+          {
+            "src": "@foto:pd",
+            "a": {
+              "x": 0.45,
+              "y": 0.35,
+              "w": 0.6
+            },
+            "b": {
+              "x": 0.45,
+              "y": 0.35,
+              "w": 0.492
+            },
+            "credito": "@credito:pd"
           },
           {
             "src": "@foto:pa",
             "a": {
               "x": 0.4,
-              "y": 0.45,
-              "w": 0.35
+              "y": 0.4,
+              "w": 0.4
             },
             "b": {
               "x": 0.4,
-              "y": 0.41,
-              "w": 0.29
+              "y": 0.4,
+              "w": 0.328
             },
             "credito": "@credito:pa"
           }
@@ -207,7 +210,7 @@
         "sello": "LUZ DE GAS",
         "planos": [
           {
-            "src": "@foto:pb",
+            "src": "@foto:pa",
             "a": {
               "x": 0.5,
               "y": 0.5,
@@ -215,50 +218,50 @@
             },
             "b": {
               "x": 0.5,
-              "y": 0.46,
+              "y": 0.5,
               "w": 0.41
             },
-            "credito": "@credito:pb"
+            "credito": "@credito:pa"
           },
           {
-            "src": "@foto:pa",
+            "src": "@foto:pd",
             "a": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.45
+              "x": 0.55,
+              "y": 0.3,
+              "w": 0.5
             },
             "b": {
-              "x": 0.5,
-              "y": 0.46,
-              "w": 0.37
+              "x": 0.55,
+              "y": 0.3,
+              "w": 0.41
             },
-            "credito": "@credito:pa"
+            "credito": "@credito:pd"
           },
           {
             "src": "@foto:pc",
             "a": {
               "x": 0.5,
               "y": 0.5,
-              "w": 0.45
+              "w": 0.8
             },
             "b": {
               "x": 0.5,
-              "y": 0.46,
-              "w": 0.37
+              "y": 0.5,
+              "w": 0.656
             },
             "credito": "@credito:pc"
           },
           {
             "src": "@foto:pb",
             "a": {
-              "x": 0.4,
-              "y": 0.45,
-              "w": 0.35
+              "x": 0.55,
+              "y": 0.28,
+              "w": 0.45
             },
             "b": {
-              "x": 0.4,
-              "y": 0.41,
-              "w": 0.29
+              "x": 0.55,
+              "y": 0.28,
+              "w": 0.369
             },
             "credito": "@credito:pb"
           }
@@ -290,7 +293,49 @@
         "sello": "EL REX DE PARÍS",
         "planos": [
           {
+            "src": "@foto:pb",
+            "a": {
+              "x": 0.55,
+              "y": 0.28,
+              "w": 0.45
+            },
+            "b": {
+              "x": 0.55,
+              "y": 0.28,
+              "w": 0.369
+            },
+            "credito": "@credito:pb"
+          },
+          {
+            "src": "@foto:pd",
+            "a": {
+              "x": 0.45,
+              "y": 0.35,
+              "w": 0.6
+            },
+            "b": {
+              "x": 0.45,
+              "y": 0.35,
+              "w": 0.492
+            },
+            "credito": "@credito:pd"
+          },
+          {
             "src": "@foto:pc",
+            "a": {
+              "x": 0.5,
+              "y": 0.45,
+              "w": 0.6
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.45,
+              "w": 0.5
+            },
+            "credito": "@credito:pc"
+          },
+          {
+            "src": "@foto:pa",
             "a": {
               "x": 0.5,
               "y": 0.5,
@@ -298,52 +343,10 @@
             },
             "b": {
               "x": 0.5,
-              "y": 0.46,
+              "y": 0.5,
               "w": 0.41
             },
-            "credito": "@credito:pc"
-          },
-          {
-            "src": "@foto:pb",
-            "a": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.45
-            },
-            "b": {
-              "x": 0.5,
-              "y": 0.46,
-              "w": 0.37
-            },
-            "credito": "@credito:pb"
-          },
-          {
-            "src": "@foto:pa",
-            "a": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.45
-            },
-            "b": {
-              "x": 0.5,
-              "y": 0.46,
-              "w": 0.37
-            },
             "credito": "@credito:pa"
-          },
-          {
-            "src": "@foto:pc",
-            "a": {
-              "x": 0.4,
-              "y": 0.45,
-              "w": 0.35
-            },
-            "b": {
-              "x": 0.4,
-              "y": 0.41,
-              "w": 0.29
-            },
-            "credito": "@credito:pc"
           }
         ],
         "tClaim": "@c3",
@@ -376,7 +379,7 @@
       "segmentos": [
         {
           "k": "intro",
-          "texto": "¿Sabías que el Teatro Ópera, sobre la avenida Corrientes, en San Nicolás, fue el primer teatro porteño con luz de gas? Contá cuántas acertás de tres."
+          "texto": "¿Cuánto sabés del Teatro Ópera, en la avenida Corrientes? Van tres, contá cuántas acertás."
         },
         {
           "k": "c1",
@@ -396,7 +399,7 @@
         },
         {
           "k": "v2",
-          "texto": "Verdad. En 1872 fue el primer teatro de Buenos Aires con luz de gas."
+          "texto": "Verdad. Estrenó la luz de gas en 1872, antes que ningún otro."
         },
         {
           "k": "c3",
@@ -446,7 +449,7 @@
         {
           "k": "v2",
           "minBeats": 3,
-          "texto": "Verdad. En 1872 fue el primer teatro de Buenos Aires con luz de gas."
+          "texto": "Verdad. Estrenó la luz de gas en 1872, antes que ningún otro."
         },
         {
           "k": "c3",

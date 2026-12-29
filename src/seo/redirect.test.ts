@@ -155,11 +155,11 @@ describe('copia oculta de un plan repetido: 301 a la que se ve', () => {
   });
 
   describe('onRequest', () => {
-    const contexto = (url: string, { status = 404, method = 'GET', lista = mapa as unknown, sinLista = false, roto = false, assets = true, falla = false } = {}) => {
+    const contexto = (url: string, { status = 404, method = 'GET', edad = '', lista = mapa as unknown, sinLista = false, roto = false, assets = true, falla = false } = {}) => {
       const leidas: string[] = [];
       const context: ContextoPages = {
         request: new Request(url, { method }),
-        next: async () => new Response(status === 404 ? 'No encontrada' : 'ficha', { status }),
+        next: async () => new Response(status === 404 ? 'No encontrada' : status === 304 ? null : 'ficha', { status, headers: edad ? { Age: edad } : {} }),
         env: assets
           ? {
               ASSETS: {
@@ -198,6 +198,35 @@ describe('copia oculta de un plan repetido: 301 a la que se ve', () => {
         const res = await onRequest(context);
         expect(res.status, url).toBe('status' in opciones ? opciones.status : 404);
         expect(leidas, url).toEqual([]);
+      }
+    });
+
+    it('copia vieja de Cloudflare (200 o 304 con Age) de una ficha quitada → 301, igual que un 404 (28/12/2026)', async () => {
+      for (const status of [200, 304]) {
+        const res = await onRequest(contexto(`${SITIO}/agenda/tba-frida`, { status, edad: '27520' }).context);
+        expect(res.status).toBe(301);
+        expect(res.headers.get('Location')).toBe(`${SITIO}/agenda/cur-viva-frida`);
+      }
+      // Lo que tiene destino propio lo conserva.
+      const id = Object.keys(AGENDA_TERMINADAS)[0]!;
+      const propio = await onRequest(contexto(`${SITIO}/agenda/${id}`, { status: 200, edad: '5', lista: { [id]: 'este-finde' } }).context);
+      expect(propio.headers.get('Location')).toBe(`${SITIO}${AGENDA_TERMINADAS[id]}`);
+    });
+
+    it('con Age pero fuera de la lista (sigue publicada), con destino malo, sin lista o fuera de /agenda, se muestra tal cual', async () => {
+      const id = Object.keys(AGENDA_TERMINADAS)[0]!;
+      for (const [ruta, opciones] of [
+        ['/agenda/cur-otra', {}],
+        [`/agenda/${id}`, {}],
+        ['/agenda/tba-frida', { sinLista: true }],
+        ['/agenda/tba-frida', { falla: true }],
+        ['/agenda/tba-frida', { lista: { 'tba-frida': '//evil.example' } }],
+        ['/agenda/tba-frida', { method: 'POST' }],
+        ['/lugares/tba-frida', {}],
+      ] as const) {
+        const res = await onRequest(contexto(`${SITIO}${ruta}`, { status: 200, edad: '27520', ...opciones }).context);
+        expect(res.status, ruta).toBe(200);
+        expect(await res.text()).toBe('ficha');
       }
     });
 

@@ -1,6 +1,7 @@
 // Reglas del Pasaporche, sin pantallas ni navegador: las usa hoy la página y las puede usar mañana el servidor u otra
 // versión del juego. Definiciones del dueño (27/12/2026) en DECISIONS.md.
-import { LUGARES, type Lugar, type Punto } from './lugares';
+import { BARRIOS, lugaresDe, type BarrioId, type Lugar, type Punto } from './lugares';
+import type { AnimalId } from './reglasCuenta';
 
 export const RADIO_METROS = 50;
 /** Con peor precisión que esta, el celular no sabe bien dónde está: se pide probar de nuevo. */
@@ -14,8 +15,12 @@ export const CLASES = [
 
 export type Sello = { fecha: string; fotos: number };
 export type Intento = { lugar: string; metros: number; precision: number; hora: string; valio: boolean };
+/** A nombre de quién está el pasaporte: lo que la persona elige al crearlo. */
+export type Titular = { usuario: string; animal: AnimalId; desde: string };
 export type Estado = {
   v: 1;
+  /** Sin titular todavía no hay pasaporte. Con cuenta, el titular es el de la cuenta. */
+  titular?: Titular;
   sellos: Record<string, Sello>;
   /** Mediciones de la prueba en la calle: lugar más cercano, distancia y precisión. Nunca el punto exacto. */
   intentos: Intento[];
@@ -68,9 +73,9 @@ export const esDorado = (s: Sello) => s.fotos >= FOTOS_PARA_DORADO;
 export type Licencia = { clase: 'A' | 'B'; sellos: number; desde: string; vence: string; vigente: boolean; dorada: boolean };
 
 /** La licencia sale de los sellos: se entrega el día del último que faltaba. */
-function licenciaDe(e: Estado, hoy: string, { clase, sellos, dias }: (typeof CLASES)[number]): Licencia | null {
-  const pide = LUGARES.slice(0, sellos).map((l) => e.sellos[l.id]);
-  if (!pide.every((s): s is Sello => !!s)) return null;
+function licenciaDe(e: Estado, hoy: string, barrio: BarrioId, { clase, sellos, dias }: (typeof CLASES)[number]): Licencia | null {
+  const pide = lugaresDe(barrio).slice(0, sellos).map((l) => e.sellos[l.id]);
+  if (pide.length < sellos || !pide.every((s): s is Sello => !!s)) return null;
   const desde = pide.map((s) => s.fecha).sort().at(-1)!;
   const vence = sumarDias(desde, dias);
   return { clase, sellos, desde, vence, vigente: hoy < vence, dorada: pide.every(esDorado) };
@@ -78,7 +83,8 @@ function licenciaDe(e: Estado, hoy: string, { clase, sellos, dias }: (typeof CLA
 
 export type Vista = {
   licencia: Licencia | null;
-  /** Segunda página: no existe hasta tener la licencia A; después muestra cuándo abre, y desde el día 91, los cinco. */
+  /** Segunda página: no existe hasta tener la licencia A, ni en los barrios que todavía no tienen cinco lugares más;
+   *  después muestra cuándo abre, y desde el día 91, los cinco. */
   segunda: 'oculta' | 'cerrada' | 'abierta';
   abre: string | null;
   faltanDias: number;
@@ -86,19 +92,26 @@ export type Vista = {
   hechos: number;
 };
 
-export function vista(e: Estado, hoy: string): Vista {
-  const a = licenciaDe(e, hoy, CLASES[0]);
-  const abierta = !!a && hoy >= a.vence;
-  const activos = LUGARES.filter((l) => l.tanda === 1 || abierta);
+/** Cómo va un barrio. */
+export function vista(e: Estado, hoy: string, barrio: BarrioId): Vista {
+  const a = licenciaDe(e, hoy, barrio, CLASES[0]);
+  const lugares = lugaresDe(barrio);
+  const hayMas = lugares.some((l) => l.tanda === 2);
+  const abierta = hayMas && !!a && hoy >= a.vence;
+  const activos = abierta ? lugares : lugares.filter((l) => l.tanda === 1);
   return {
-    licencia: licenciaDe(e, hoy, CLASES[1]) ?? a,
-    segunda: !a ? 'oculta' : abierta ? 'abierta' : 'cerrada',
-    abre: a?.vence ?? null,
-    faltanDias: a && !abierta ? diasEntre(hoy, a.vence) : 0,
+    licencia: licenciaDe(e, hoy, barrio, CLASES[1]) ?? a,
+    segunda: !a || !hayMas ? 'oculta' : abierta ? 'abierta' : 'cerrada',
+    abre: hayMas && a ? a.vence : null,
+    faltanDias: hayMas && a && !abierta ? diasEntre(hoy, a.vence) : 0,
     activos,
     hechos: activos.filter((l) => e.sellos[l.id]).length,
   };
 }
+
+/** Todo lo que se puede sellar hoy, en cualquier barrio: el check-in no pregunta en cuál está la persona. */
+export const activosHoy = (e: Estado, hoy: string): Lugar[] => BARRIOS.flatMap((b) => vista(e, hoy, b.id).activos);
+export const licencias = (e: Estado, hoy: string) => BARRIOS.filter((b) => vista(e, hoy, b.id).licencia).length;
 
 export type Lectura = { lat: number; lng: number; precision: number };
 export type Resultado =
@@ -115,6 +128,14 @@ export function ubicar(l: Lectura, activos: readonly Lugar[]): Resultado {
   if (l.precision > PRECISION_MAXIMA) return { tipo: 'impreciso', precision: Math.round(l.precision) };
   if (cerca.length) return { tipo: 'aca', opciones: cerca };
   return { tipo: 'lejos', ...orden[0]! };
+}
+
+/** El lugar sin sellar que queda más cerca de un punto, en línea recta. */
+export function proximo(desde: Punto, activos: readonly Lugar[], sellos: Estado['sellos']): { lugar: Lugar; metros: number } | null {
+  const faltan = activos.filter((l) => !sellos[l.id]);
+  if (!faltan.length) return null;
+  const r = ubicar({ lat: desde[0], lng: desde[1], precision: 0 }, faltan);
+  return r.tipo === 'aca' ? r.opciones[0]! : r.tipo === 'lejos' ? r : null;
 }
 
 /** Un lugar se sella una sola vez: volver a hacerlo no cambia la fecha. */

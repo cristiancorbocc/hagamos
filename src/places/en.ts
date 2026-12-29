@@ -722,6 +722,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'A traditional tango show with dinner and tango classes, in the heart of downtown Buenos Aires, at 5 de Julio 434 in Monserrat. The program changes often: check it on the official site before you go.',
     tip: 'It is about five blocks from Plaza de Mayo: a good way to end a day walking the historic center with a night of tango.',
   },
+  'san-isidro': {
+    section: 'Day trips',
+    why: 'A neo-Gothic cathedral, cobbled streets and river-view bluffs, a quiet half-day north of the city.',
+    about:
+      'The historic center of San Isidro, north of the city, has a neo-Gothic cathedral, cobbled streets, old mansions and bluffs with views of the river. It works as a calm trip for half a day or a full one.',
+    tip: 'Combine it with the Tren de la Costa or with a walk along the bluffs at sunset.',
+  },
+  'isla-martin-garcia': {
+    section: 'Day trips',
+    why: 'An island in the Río de la Plata with a lighthouse, an old quarantine hospital and trails, reached by boat from Tigre.',
+    about:
+      'A river island reached by boat from the Estación Fluvial in Tigre, about two hours each way. It has a small village, a lighthouse, the former lazaretto and walking trails, and it is visited on a guided tour. A full day of nature and history.',
+    tip: 'Book the excursion in advance: the boat leaves early in the morning from Tigre, so take the train with time to spare.',
+  },
+  'paseo-de-la-historieta': {
+    section: 'Sights and walks',
+    why: 'Statues of Mafalda and other Argentine comic characters along the streets of the south.',
+    about:
+      'An open-air route of sculptures of classic Argentine comic characters, spread across San Telmo, Monserrat and Puerto Madero. It starts at the corner of Defensa and Chile, where Mafalda sits on a bench. Free and a good fit with kids.',
+    tip: 'The photo with Mafalda has a line on weekends: go early and keep walking to the San Telmo market.',
+  },
+  'museo-sivori': {
+    section: 'Museums',
+    why: 'Argentine art inside the Palermo woods, facing the Rosedal bridge, with changing exhibitions.',
+    about:
+      'The city’s museum of visual arts, devoted to Argentine art, with its own collection and temporary shows. It sits opposite the Rosedal bridge, so it fits easily into a day by the lakes. It has been recognized as an accessible venue.',
+    tip: 'Plan it as part of a walk around the Rosedal: go into the museum during the sunniest hours and carry on along the lakes afterwards.',
+  },
+  'lujan': {
+    section: 'Day trips',
+    why: 'The country’s best-known neo-Gothic basilica and, across the square, the Cabildo and the Udaondo museums.',
+    about:
+      'Luján pairs the Basílica de Nuestra Señora de Luján with the Enrique Udaondo museum complex, which gathers the old Cabildo, the Viceroy’s House and transport museums. Everything surrounds the main square, so it is done on foot in a day.',
+    tip: 'For a quieter visit, avoid the pilgrimage dates. Kids tend to love the old carriages and cars in the museum.',
+  },
 };
 
 /** Only facts read on the official site on the check date; no prices or hours (they change). */

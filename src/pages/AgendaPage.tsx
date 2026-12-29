@@ -322,10 +322,12 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
 
   // Al cambiar de categoría se conserva el día elegido; el href queda limpio para buscadores.
   const { navigate } = useRouter();
-  const carry = (path: string) => (ev: MouseEvent<HTMLAnchorElement>) => {
+  // Si "Solo gratis" está puesto y la categoría tiene planes gratis, también se conserva (si no, quedaría vacía).
+  const carry = (path: string, category?: Category) => (ev: MouseEvent<HTMLAnchorElement>) => {
     if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     ev.preventDefault();
-    navigate(`${path}?${whenQuery(when)}`);
+    const gratis = onlyFree && (category === undefined || events.some((e) => e.category === category && e.free === true && vigente(e, today)));
+    navigate(`${path}?${whenQuery(when)}${gratis ? '&gratis=1' : ''}`);
   };
 
   // Solo categorías con página propia hoy (mismo criterio que el build).
@@ -547,7 +549,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
       )}
       {/* En la agenda general el resumen va después de la lista (auditoría UX-04, 22/12/2026): en el celular ocupaba la
           primera pantalla y no se veía ningún plan. En las páginas de una fecha o de "hoy" sigue arriba: es la respuesta. */}
-      {directa && conResumen && (
+      {directa && (conResumen || landing?.path === '/agenda/hoy') && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="corto" />
         </Suspense>
@@ -703,7 +705,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                   <Fragment key={c}>
                   <Link
                     to={categoryPath(c)}
-                    onClick={carry(categoryPath(c))}
+                    onClick={carry(categoryPath(c), c)}
                     className="cat-tab"
                     aria-current={fixedCategory === c ? 'page' : undefined}
                   >
@@ -971,7 +973,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                       {CATEGORY_INFO[category].label} <span className="section-count">{list.length}</span>
                     </h2>
                     {list.length > SECTION_PREVIEW && (
-                      <Link to={categoryPath(category)} onClick={carry(categoryPath(category))} className="section-link">
+                      <Link to={categoryPath(category)} onClick={carry(categoryPath(category), category)} className="section-link">
                         Ver las {list.length}
                         <span className="visually-hidden"> de {CATEGORY_INFO[category].label}</span>
                       </Link>
@@ -986,7 +988,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                     {/* Al final de la fila que se desliza (celular): seguir a la categoría sin volver arriba (07/12/2026). */}
                     {list.length > SECTION_PREVIEW && (
                       <li className="row-more" aria-hidden="true">
-                        <Link to={categoryPath(category)} onClick={carry(categoryPath(category))} tabIndex={-1}>
+                        <Link to={categoryPath(category)} onClick={carry(categoryPath(category), category)} tabIndex={-1}>
                           Ver las {list.length} →
                         </Link>
                       </li>

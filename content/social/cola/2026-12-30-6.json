@@ -6,8 +6,8 @@
   "estilo": "papel",
   "music": "ninguna",
   "youtube": {
-    "title": "¿Teatro Astral o Teatro Avenida? Dos teatros de Buenos Aires #Shorts",
-    "description": "Dos teatros de Buenos Aires: el Teatro Astral, en Corrientes (desde 1927, fachada art decó), contra el Teatro Avenida, en la Avenida de Mayo (desde 1908, sala en herradura). ¿A o B? https://www.chehagamos.com/lugares/teatro-astral\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #teatro"
+    "title": "¿Teatro Regio o Teatro Avenida? Dos teatros de Buenos Aires #Shorts",
+    "description": "Dos teatros de Buenos Aires: el Teatro Regio, en la avenida Córdoba (desde 1929, estilo barroco español), contra el Teatro Avenida, en la Avenida de Mayo (desde 1908, sala en herradura). ¿A o B? https://www.chehagamos.com/lugares/teatro-regio\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #teatro"
   },
   "pinterest": {
     "skip": true
@@ -19,20 +19,20 @@
     "familia": "B",
     "variante": "tipo-papel"
   },
-  "link": "https://www.chehagamos.com/lugares/teatro-astral",
+  "link": "https://www.chehagamos.com/lugares/teatro-regio",
   "piezaDelDueno": {
     "aprobada": "2026-12-23",
-    "que": "Molde «A o B» (duelo): Teatro Astral contra Teatro Avenida.",
+    "que": "Molde «A o B» (duelo): Teatro Regio contra Teatro Avenida.",
     "musica": "Música: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
   "sources": [
-    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-astral",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-regio",
     "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-avenida"
   ],
   "slides": [
     {
       "kind": "cover",
-      "title": "¿Teatro Astral o Teatro Avenida?",
+      "title": "¿Teatro Regio o Teatro Avenida?",
       "subtitle": "Dos teatros de Buenos Aires"
     },
     {
@@ -43,14 +43,14 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "¿Teatro Astral o Teatro Avenida? Dos teatros de Buenos Aires, cero tibios.\n\nA: el Teatro Astral, en Corrientes, abrió en 1927, con fachada art decó y un techo corredizo poco común.\nB: el Teatro Avenida, en la Avenida de Mayo, abrió en 1908 y tiene una sala en herradura.\n\nComentá A o B. Y bancate los comentarios.\n\nMás teatros en la guía: link en el perfil. Guardalo o mandáselo a quien siempre dice «no sé qué ver».\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #teatro #quehacer"
+    "caption": "¿Teatro Regio o Teatro Avenida? Dos teatros de Buenos Aires, cero tibios.\n\nA: el Teatro Regio, en la avenida Córdoba, abrió en 1929, con estilo barroco español y un techo corredizo.\nB: el Teatro Avenida, en la Avenida de Mayo, abrió en 1908 y tiene una sala en herradura.\n\nComentá A o B. Y bancate los comentarios.\n\nMás teatros en la guía: link en el perfil. Guardalo o mandáselo a quien siempre dice «no sé qué ver».\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #teatro #quehacer"
   },
   "facebook": {
-    "text": "¿Teatro Astral o Teatro Avenida? Uno en Corrientes (desde 1927), el otro en la Avenida de Mayo (desde 1908). Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/teatro-astral\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+    "text": "¿Teatro Regio o Teatro Avenida? Uno en la avenida Córdoba (desde 1929), el otro en la Avenida de Mayo (desde 1908). Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/teatro-regio\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "tiktok": {
     "format": "video",
-    "title": "¿Teatro Astral o Teatro Avenida?",
+    "title": "¿Teatro Regio o Teatro Avenida?",
     "caption": "Dos teatros, un solo bando. ¿A o B? Comentá.\nMás teatros en la guía: link en el perfil. #buenosaires #teatro #quehacer"
   },
   "revision": {
@@ -75,7 +75,7 @@
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
     "posicion": 3,
-    "total": 6,
+    "total": 7,
     "rol": "sigue"
   }
 }

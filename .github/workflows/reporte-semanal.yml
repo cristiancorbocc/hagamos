@@ -25,6 +25,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # Uno por día: si el pedido a horario (scripts/pedir-a-horario.mjs) ya lo publicó, el programado de GitHub, que llega
+      # horas tarde, no manda otro mail.
+      - name: ¿Ya salió hoy?
+        id: ya
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            n="$(gh issue list --repo "$GITHUB_REPOSITORY" --label reporte-semanal --state all --limit 5 --json createdAt --jq "[.[] | select(.createdAt >= \"$(date -u +%F)T09\")] | length")"
+            [ "${n:-0}" -gt 0 ] && echo "salio=true" >> "$GITHUB_OUTPUT"
+          fi
+          exit 0
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
@@ -39,10 +51,29 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: Armar el reporte
+        if: steps.ya.outputs.salio != 'true'
         env:
           GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
           GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
         run: node scripts/reporte-semanal.mjs reporte.md
+      # Análisis de contenido (dueño, 28/12/2026): la semana contra toda la historia y las pruebas. Va en un aviso propio para
+      # que llegue como mail aparte. semanal.yml guarda el mismo informe en content/social/semanal/ y abre las pruebas.
+      - name: Armar el análisis de contenido
+        if: steps.ya.outputs.salio != 'true'
+        continue-on-error: true
+        run: node scripts/social/analisis-semanal.mjs --salida contenido.md
+      - name: Publicar el análisis de contenido
+        if: steps.ya.outputs.salio != 'true' && hashFiles('contenido.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DUENO: ${{ github.repository_owner }}
+        run: |
+          gh label create analisis-contenido --color FF4A1C --description "Análisis semanal de contenido de redes" --force
+          for n in $(gh issue list --label analisis-contenido --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --reason completed
+          done
+          printf '\n\n@%s' "$DUENO" >> contenido.md
+          gh issue create --title "$(cat contenido.md.titulo)" --label analisis-contenido --body-file contenido.md
       - name: Publicarlo como aviso para el dueño
         if: hashFiles('reporte.md') != ''
         env:

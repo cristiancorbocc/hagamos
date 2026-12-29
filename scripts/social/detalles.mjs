@@ -8,6 +8,8 @@
 // La pronunciación («guardálo») la resuelve remotion/moldes/herramientas/voz.py.
 export const DETALLES_DESDE = '2026-12-23';
 export const RELATO_DESDE = '2026-12-24';
+/** Desde qué día rige la variedad de fotos (dueño, 28/12/2026). */
+const FOTOS_DESDE = '2026-12-30';
 
 const VERBOS = new Set(('es son era eran fue fueron ser hay hubo había tiene tienen tenés tenían tuvo mide miden queda quedan abre abren cierra cierran '
   + 'cuesta sale salen llega llegan lleva llevan toca suena funciona funcionó va van vas voy viene vienen ve ven ves muestra muestran guarda guardan '
@@ -87,6 +89,21 @@ export function problemasDeRespuesta(pieza) {
   return e;
 }
 
+/** Variedad de fotos (dueño, 28/12/2026, Parque de los Niños: dos fotos se repetían durante casi todo el video): al menos una
+ *  foto distinta cada tres tomas, ninguna más de 3 veces, dos por lado en «A o B» y dos por día en «Gratis y bueno». @param {any} pieza */
+export function problemasDeFotos(pieza) {
+  /** @type {string[]} */
+  const e = [];
+  /** @param {any} o @returns {string[]} */
+  const usadas = (o) => (JSON.stringify(o ?? {}).match(/"src":"@foto:\w+"/g) ?? []).map((x) => x.slice(13, -1));
+  const tomas = usadas(pieza.corte), distintas = new Set(tomas).size, hacen = Math.ceil(tomas.length / 3);
+  if (distintas < hacen) e.push(`${distintas} fotos para ${tomas.length} tomas: se ven repetidas, hacen falta ${hacen} distintas`);
+  for (const k of new Set(tomas)) { const n = tomas.filter((x) => x === k).length; if (n > 3) e.push(`la foto «${k}» sale ${n} veces: 3 como mucho`); }
+  for (const l of pieza.corte?.lados ?? []) if (new Set(usadas(l)).size < 2) e.push(`el lado ${l.letra} muestra una sola foto: sumá otra del lugar`);
+  for (const d of pieza.dias ?? []) if (new Set((d.planos ?? []).map((/** @type {any} */ p) => p.foto)).size < 2) e.push(`${d.dia} muestra una sola foto: sumá otra`);
+  return e;
+}
+
 /** Problemas de un guion (lista de textos). @param {string[]} textos */
 export function problemasDeTexto(textos) {
   /** @type {string[]} */
@@ -108,11 +125,12 @@ export function problemasDeDetalles(stem, pieza, conCorte) {
   // La pantalla también: «GUARDALO Y MANDÁSELO» solo deja la misma pregunta sin responder aunque la voz lo diga.
   const cartel = (pieza.corte?.fin?.lineas ?? []).join(' ');
   const pantalla = ENVIAR.test(cartel) ? [`pantalla: «${cartel}» no dice a quién mandárselo (corte.fin.lineas)`] : [];
+  const fotos = /^\d{4}/.test(stem) && stem.slice(0, 10) >= FOTOS_DESDE ? problemasDeFotos(pieza).map((x) => `fotos: ${x}`) : [];
   // Una sola frase sin verbo por versión se permite (un golpe: «Sin tibios.»); con dos ya es una lista y no un relato.
   const relato = !/^\d{4}/.test(stem) || stem.slice(0, 10) >= RELATO_DESDE ? versiones.flatMap(([n, p]) => {
     const s = frasesSueltas((p.segmentos ?? []).filter((/** @type {any} */ x) => !/^(?:cierre|c\d)$/.test(x.k)).map((/** @type {any} */ x) => x.texto ?? ''));
     return s.length > 1 ? [`${n}: palabras sueltas, no un relato: ${s.map((x) => `«${x}»`).join(', ')}. Escribilas como frase entera, enganchada con la anterior`] : [];
   }) : [];
-  return pantalla.concat(relato, problemasDeListas(pieza).map((x) => `pantalla: ${x}`), versiones.flatMap(([n, p]) => (stem === '2026-12-27-3' ? [] : problemasDeRespuesta(p)) // ya publicada antes de la regla
+  return pantalla.concat(relato, fotos, problemasDeListas(pieza).map((x) => `pantalla: ${x}`), versiones.flatMap(([n, p]) => (stem === '2026-12-27-3' ? [] : problemasDeRespuesta(p)) // ya publicada antes de la regla
     .map((x) => `${n}: ${x}`)), versiones.flatMap(([n, p]) => problemasDeTexto((p.segmentos ?? []).map((/** @type {any} */ s) => s.texto ?? '')).map((x) => `${n}: ${x}`)));
 }

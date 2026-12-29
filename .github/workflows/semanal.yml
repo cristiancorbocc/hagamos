@@ -63,6 +63,8 @@ jobs:
         run: |
           node scripts/social/tablero.mjs
           node scripts/semanal.mjs
+          # Análisis de contenido y pruebas de la semana (dueño, 28/12/2026). Lo manda por mail reporte-semanal.yml.
+          node scripts/social/analisis-semanal.mjs --abrir || echo "::warning::El análisis de contenido falló."
       - name: Evolucionar formatos de redes (después de analyze-learnings, que corre dentro de semanal.mjs)
         if: steps.ya.outputs.salio != 'true'
         run: node scripts/social/evolve-formats.mjs
@@ -92,6 +94,7 @@ jobs:
         run: |
           git config user.name "hagamos-semanal-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d content/social/semanal ] && git add content/social/semanal
           git add content/semanal context/tablero.md content/analytics/tablero.json content/social/tablero.md content/social/datos/LEARNINGS.md content/social/formatos_activos.json content/social/voz_registro.json
           # Lo demás que reescribe semanal.mjs (ciclo semanal, learnings-log y la regla que se queda): sin esto el pull --rebase
           # de git-token.mjs frenaba con "unstaged changes" y el resumen no se guardaba (orquestador, 14/12/2026).
@@ -100,4 +103,7 @@ jobs:
           [ -f content/social/formatos-pedido-id.md ] && git add content/social/formatos-pedido-id.md
           git diff --cached --quiet && exit 0
           git commit -m "Resumen semanal $(date -u +%F) [skip ci]"
-          node scripts/lib/git-token.mjs empujar
+          # El robot de redes rehace LEARNINGS.md y el tablero de redes en cada turno: si guardó mientras se armaba el
+          # resumen, en esos dos gana main (se vuelven a armar en el próximo turno). El 21/12 el choque en LEARNINGS.md
+          # tiró el resumen entero (orquestador, 28/12/2026). En cualquier otro archivo, choque = aborta como antes.
+          EMPUJAR_PREFERIR_MAIN="content/social/datos/LEARNINGS.md content/social/tablero.md" node scripts/lib/git-token.mjs empujar

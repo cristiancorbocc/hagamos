@@ -12,12 +12,55 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { SLOT_STEM, slotsFor } from './validate.mjs';
+import { MOLDE_CIELO, cieloDelDia, pronosticoGuardado } from './pronostico.mjs';
+import { TIPOS_CULTURALES, lugaresDelSitio } from './anti-turista.mjs';
 
 export const PLAN = 'content/social/plan.json';
 export const PLAN_MD = 'content/social/plan.md';
 export const PRUEBAS = 'content/social/pruebas.json';
 /** Los moldes que el robot sabe armar solo (docs/REDES_MOLDES.md, «Conectados al robot»). Al conectar otro, sumarlo acá. */
-export const MOLDES_ROBOT = ['gratis-y-bueno', 'se-termina', 'sin-sufrir', 'ciudad-numeros', 'escapada-sin-auto', 'mito-o-verdad', 'a-o-b', 'de-que-barrio', 'barrio-que-no'];
+export const MOLDES_ROBOT = ['gratis-y-bueno', 'se-termina', 'sin-sufrir', 'ciudad-numeros', 'escapada-sin-auto', 'mito-o-verdad', 'a-o-b', 'de-que-barrio', 'barrio-que-no', 'arma-tu-salida', 'historia-detras', MOLDE_CIELO];
+/**
+ * Moldes que solo van en algunos turnos (dueño, 28/12/2026, «Armá tu salida»: «al plan diario para los turnos de noche»).
+ * `desde`: primer día en que entran; lo que ya estaba planeado no cambia (y el 31/12 y el 1/1 muchos lugares cierran).
+ * `descanso`: días entre una y otra. Usa tres lugares por video y ninguno se repite en 30 días: todas las noches no alcanza.
+ * `fijo`: cuando le toca, va. Compitiendo por rendimiento no salía hasta el 09/01: sin medir pesa 1 y las pruebas abiertas se llevaban
+ * el único turno de probar; así no se podía conocer nunca.
+ * «La historia detrás»: el tope del dueño es 2 por semana (13/12/2026); va 1 cada 7 días porque el 28/12 pidió menos cultura.
+ * «Plan según el cielo»: a la mañana, para el mismo día, y solo si el pronóstico es noticia (pronostico.mjs).
+ */
+export const SOLO_EN = {
+  'arma-tu-salida': { turnoDesde: '20:00', desde: '2027-01-02', descanso: 3, mundo: 'noche', fijo: true },
+  'historia-detras': { desde: '2027-01-02', descanso: 7 },
+  [MOLDE_CIELO]: { turnoHasta: '12:30', desde: '2027-01-02', descanso: 3 },
+};
+/**
+ * Mundos de entretenimiento (dueño, 28/12/2026: «nos estamos yendo muy para el lado cultural… nuestra propuesta de valor
+ * debe ser un poquito más total»). El plan elegía el molde pero no el tema, y sin eso todo caía en museos, parques y
+ * datos históricos. La mitad de los turnos de cada día lleva un mundo de estos; la otra mitad sigue libre (gratis,
+ * cultura, escapadas). Rige para los días que se escriban desde ahora: lo ya escrito no se toca.
+ */
+export const MUNDOS = {
+  adrenalina: 'Adrenalina y juegos: karting, láser, paintball, escape rooms, trampolines, simuladores, bowling, kayak',
+  noche: 'La noche: speakeasies y bares escondidos, coctelerías, cervecerías, terrazas, boliches, música en vivo, stand-up',
+  comer: 'Comer y brindar: parrillas, asado, bodegones, pizzerías, ferias y festivales de comida, catas',
+  distinto: 'Algo que no esperabas: experiencias nuevas o raras (cena a ciegas, bar de magia, clases, simulador de vuelo, ferias con fuegos)',
+};
+/** Qué mundos entran bien en cada molde. Los que no están (gratis, rincones, escapadas) quedan siempre libres. */
+export const MUNDOS_POR_MOLDE = {
+  'a-o-b': ['adrenalina', 'noche', 'comer', 'distinto'],
+  'sin-sufrir': ['adrenalina', 'noche', 'comer', 'distinto'],
+  'de-que-barrio': ['adrenalina', 'noche', 'comer'],
+  'ciudad-numeros': ['adrenalina', 'noche', 'comer'],
+  'mito-o-verdad': ['noche', 'comer'],
+  'se-termina': ['noche', 'distinto'],
+  'arma-tu-salida': ['noche'],
+  [MOLDE_CIELO]: ['adrenalina', 'comer', 'distinto'],
+};
+/** La noche no va a la mañana ni al mediodía. */
+const NOCHE_DESDE = '15:30';
+export const cupoMundos = (turnos) => Math.ceil(turnos / 2);
+
 export const EXPLOTAR = 0.7;
 export const MAX_PRUEBAS = 2;
 const DIAS_GUARDADOS = 45;
@@ -28,7 +71,9 @@ export const sumarDias = (d, n) => new Date(Date.parse(`${d}T12:00:00Z`) + n * 8
 const stemDe = (fecha, hora) => `${fecha}${SLOT_STEM[hora] ?? ''}`;
 
 /** Arma el plan de un día (puro). `historia`: [{ stem, fecha, hora, molde, prueba }] de la cola, sin ese día. */
-export function armarPlan({ fecha, turnos = slotsFor(fecha), pesos = {}, historia = [], pruebas = [], moldes = MOLDES_ROBOT }) {
+export function armarPlan({ fecha, turnos = slotsFor(fecha), pesos = {}, historia = [], pruebas = [], moldes: todos = MOLDES_ROBOT, cielo = null }) {
+  const entra = (m, hora) => !SOLO_EN[m] || (hora >= (SOLO_EN[m].turnoDesde ?? '') && hora <= (SOLO_EN[m].turnoHasta ?? '24:00'));
+  const moldes = todos.filter((m) => (m !== MOLDE_CIELO || cielo) && (!SOLO_EN[m] || (fecha >= SOLO_EN[m].desde && !historia.some((h) => h.molde === m && h.fecha > sumarDias(fecha, -SOLO_EN[m].descanso) && h.fecha < fecha) && turnos.some((h) => entra(m, h)))));
   const deMolde = (m) => pesos.moldes?.[m] ?? {};
   const indice = (m) => deMolde(m).indice ?? 1;
   const medidas = (m) => deMolde(m).n ?? 0;
@@ -42,6 +87,9 @@ export function armarPlan({ fecha, turnos = slotsFor(fecha), pesos = {}, histori
     if (historia.filter((h) => h.prueba === p.id).length >= p.piezas) continue;
     elegidos.push({ molde: p.aplica.molde, rol: 'prueba', prueba: p.id, motivo: p.cambio });
   }
+  // El cielo no espera su turno: si hay tormenta o calor fuerte, ese día va (ocupa uno de los que rinden, no el de probar).
+  if (moldes.includes(MOLDE_CIELO)) elegidos.push({ molde: MOLDE_CIELO, rol: 'rinde', motivo: `el pronóstico da ${cielo}: "cielo": "${cielo}"`, cielo });
+  for (const m of moldes) if (SOLO_EN[m]?.fijo) elegidos.push({ molde: m, rol: 'rinde', motivo: `le toca (cada ${SOLO_EN[m].descanso} noches como mínimo; ${medidas(m)} piezas medidas)` });
   const porRendir = [...moldes].sort((a, b) => indice(b) - indice(a) || medidas(b) - medidas(a) || moldes.indexOf(a) - moldes.indexOf(b));
   for (const m of porRendir) {
     if (elegidos.filter((e) => e.rol === 'rinde').length >= total - cupoProbar) break;
@@ -53,15 +101,47 @@ export function armarPlan({ fecha, turnos = slotsFor(fecha), pesos = {}, histori
     if (!usado(m)) elegidos.push({ molde: m, rol: 'probar', motivo: `falta conocerlo (${medidas(m)} piezas medidas)` });
   }
 
+  // Si los elegidos no alcanzan para la mitad de entretenimiento, el molde libre que menos rinde le deja el lugar a uno que sí sirve.
+  const sirve = (e) => !e.prueba && MUNDOS_POR_MOLDE[e.molde];
+  while (elegidos.filter(sirve).length < cupoMundos(total)) {
+    const suma = porRendir.find((m) => MUNDOS_POR_MOLDE[m] && !usado(m));
+    const sale = elegidos.findLastIndex((e) => e.rol === 'rinde' && !MUNDOS_POR_MOLDE[e.molde]);
+    if (!suma || sale < 0) break;
+    elegidos[sale] = { molde: suma, rol: 'rinde', motivo: `entra por la mitad de entretenimiento (rinde ${indice(suma)}; ${medidas(suma)} piezas)` };
+  }
+
   const libres = [...turnos];
   const veces = (m, hora) => historia.filter((h) => h.molde === m && h.hora === hora).length;
   const ultima = (m, hora) => historia.filter((h) => h.molde === m && h.hora === hora).map((h) => h.fecha).sort().at(-1) ?? '';
-  const filas = elegidos.map((e) => {
-    libres.sort((a, b) => veces(e.molde, a) - veces(e.molde, b) || ultima(e.molde, a).localeCompare(ultima(e.molde, b)) || a.localeCompare(b));
+  // Primero eligen horario los moldes con turno fijo (la salida, de noche; el cielo, a la mañana): si no, otro se los saca.
+  const libertad = (m) => turnos.filter((h) => entra(m, h)).length;
+  const filas = [...elegidos].sort((a, b) => libertad(a.molde) - libertad(b.molde)).map((e) => {
+    libres.sort((a, b) => Number(entra(e.molde, b)) - Number(entra(e.molde, a)) || veces(e.molde, a) - veces(e.molde, b) || ultima(e.molde, a).localeCompare(ultima(e.molde, b)) || a.localeCompare(b));
     const hora = libres.shift();
     return { hora, stem: stemDe(fecha, hora), ...e };
   });
-  return filas.sort((a, b) => a.hora.localeCompare(b.hora));
+  return repartirMundos(filas.sort((a, b) => a.hora.localeCompare(b.hora)), historia);
+}
+
+/**
+ * Le pone mundo a la mitad de los turnos (puro): el que menos salió primero, sin repetir en el día y nunca en el turno de
+ * una prueba (cambia una sola cosa). Empieza por los moldes que aceptan menos mundos, para que no se queden sin lugar.
+ */
+export function repartirMundos(filas, historia = []) {
+  const cupo = cupoMundos(filas.length);
+  const veces = (m) => historia.filter((h) => h.mundo === m).length;
+  const ultima = (m) => historia.filter((h) => h.mundo === m).map((h) => h.fecha).sort().at(-1) ?? '';
+  const orden = Object.keys(MUNDOS).sort((a, b) => veces(a) - veces(b) || ultima(a).localeCompare(ultima(b)));
+  const entran = (t, m) => !t.prueba && MUNDOS_POR_MOLDE[t.molde]?.includes(m) && (m !== 'noche' || t.hora >= NOCHE_DESDE);
+  // Un molde de un solo mundo (la salida de noche) lo lleva siempre: sin él la pieza quedaría como libre.
+  const puesto = new Map(filas.filter((t) => SOLO_EN[t.molde]?.mundo && !t.prueba).map((t) => [t.stem, SOLO_EN[t.molde].mundo]));
+  for (const m of orden) {
+    if (puesto.size >= cupo) break;
+    if ([...puesto.values()].includes(m)) continue;
+    const t = filas.filter((x) => !puesto.has(x.stem) && entran(x, m)).sort((a, b) => MUNDOS_POR_MOLDE[a.molde].length - MUNDOS_POR_MOLDE[b.molde].length || b.hora.localeCompare(a.hora))[0];
+    if (t) puesto.set(t.stem, m);
+  }
+  return filas.map((t) => (puesto.has(t.stem) ? { ...t, mundo: puesto.get(t.stem) } : t));
 }
 
 /* ---------- Pruebas ---------- */
@@ -123,13 +203,20 @@ export const medicionComoExperimento = (p) => ({
 
 /* ---------- Control ---------- */
 /** Qué no cumple lo escrito de un día contra su plan (puro). Un cambio vale si dice por qué en "cambioDePlan". */
-export function controlar(plan, piezas = {}) {
+export function controlar(plan, piezas = {}, tipoDe = () => undefined) {
   const out = [];
   for (const t of plan?.turnos ?? []) {
     const p = piezas[t.stem];
     if (!p || p.borrado) continue; // el turno sin pieza lo reclama cobertura.mjs
+    // El mundo no se negocia con "cambioDePlan": se puede cambiar por otro de entretenimiento, no por un museo.
+    if (t.mundo) {
+      const tipo = tipoDe(/\/lugares\/([\w-]+)\/?$/.exec(p.link ?? '')?.[1]);
+      if (!MUNDOS[p.mundo]) out.push(`${t.stem} (${t.hora}): el turno es de entretenimiento («${t.mundo}») y falta "mundo" en la cola (${Object.keys(MUNDOS).join(', ')})`);
+      else if (TIPOS_CULTURALES.has(tipo)) out.push(`${t.stem} (${t.hora}): dice «${p.mundo}» pero habla de un lugar de tipo «${tipo}»: elegí uno de entretenimiento`);
+    }
     if (String(p.cambioDePlan ?? '').trim().length >= 20) continue;
     if (p.molde !== t.molde) out.push(`${t.stem} (${t.hora}): el plan pide «${t.molde}» y la pieza es «${p.molde ?? 'sin molde'}». Cambiala o explicá por qué en "cambioDePlan" (20 letras o más)`);
+    else if (t.cielo && p.cielo !== t.cielo) out.push(`${t.stem} (${t.hora}): el pronóstico da ${t.cielo}: falta "cielo": "${t.cielo}" en la cola`);
     else if (t.prueba && p.prueba !== t.prueba) out.push(`${t.stem} (${t.hora}): es de la prueba «${t.prueba}»: falta "prueba": "${t.prueba}"`);
   }
   return out;
@@ -162,7 +249,9 @@ export function leerCola(dir = COLA) {
  * con alguna pieza ya escrita no se toca: el plan no cambia a mitad de camino.
  */
 export function diasPorArmar(dias, piezas, hoy) {
-  const escrito = (f) => Object.keys(piezas).some((s) => s.slice(0, 10) === f);
+  // Solo cuentan los turnos del día: un extra (sufijo -9: serie de barrios, fiestas) dejaba el día entero sin plan (28/12/2026).
+  const deTurno = new Set(Object.values(SLOT_STEM));
+  const escrito = (f) => Object.keys(piezas).some((s) => s.slice(0, 10) === f && deTurno.has(s.slice(10)));
   const [d2, d3] = [sumarDias(hoy, 2), sumarDias(hoy, 3)];
   return [d2, d3].filter((f) => !escrito(f) && (f === d3 || dias[f]?.generado !== hoy));
 }
@@ -172,9 +261,11 @@ export function planMd({ dias, pruebas, piezas, hoy, problemas = [] }) {
   const L = [`# Plan de redes (${hoy})`, '', '> Lo escribe `scripts/social/plan-dia.mjs`. La rutina escribe exactamente esto. Si un turno no se puede cumplir, va otro molde que no esté ese día, con el porqué en `"cambioDePlan"`: ningún turno queda vacío por el plan.', ''];
   L.push(escritos ? `Turnos escritos que siguieron el plan: **${siguen} de ${escritos}**.` : 'Todavía no hay turnos escritos con plan.');
   for (const [f, plan] of Object.entries(dias).filter(([x]) => x >= sumarDias(hoy, 1)).sort()) {
-    L.push('', `## ${f}`, '', '| Turno | Archivo | Molde | Para qué | Por qué |', '|---|---|---|---|---|');
-    for (const t of plan.turnos) L.push(`| ${t.hora} | ${t.stem} | ${t.molde} | ${t.rol}${t.prueba ? ` \`"prueba": "${t.prueba}"\`` : ''} | ${t.motivo.replace(/\|/g, '/')} |`);
+    L.push('', `## ${f}`, '', '| Turno | Archivo | Molde | Mundo | Para qué | Por qué |', '|---|---|---|---|---|---|');
+    for (const t of plan.turnos) L.push(`| ${t.hora} | ${t.stem} | ${t.molde} | ${t.mundo ? `**${t.mundo}** \`"mundo": "${t.mundo}"\`` : 'libre'} | ${t.rol}${t.prueba ? ` \`"prueba": "${t.prueba}"\`` : ''} | ${t.motivo.replace(/\|/g, '/')} |`);
   }
+  L.push('', '## Mundos (la mitad de cada día es entretenimiento, aunque se pague)', '');
+  for (const [m, que] of Object.entries(MUNDOS)) L.push(`- **${m}**: ${que}.`);
   L.push('', '## Pruebas', '');
   for (const p of pruebas) {
     const r = p.resultado;
@@ -186,7 +277,7 @@ export function planMd({ dias, pruebas, piezas, hoy, problemas = [] }) {
 }
 
 /** Mide las pruebas, arma los planes que faltan y escribe los tres archivos. `filas`: observacionesPorRed. */
-export function actualizarPlan({ hoy = fechaBA(), filas = [], pesos = leer('content/social/datos/moldes-pesos.json', {}), ahora = new Date().toISOString() } = {}) {
+export function actualizarPlan({ hoy = fechaBA(), pronostico = pronosticoGuardado(), filas = [], pesos = leer('content/social/datos/moldes-pesos.json', {}), ahora = new Date().toISOString() } = {}) {
   const piezas = leerCola();
   const reg = leer(PRUEBAS, { pruebas: [] });
   const problemas = problemasDePruebas(reg.pruebas);
@@ -196,9 +287,9 @@ export function actualizarPlan({ hoy = fechaBA(), filas = [], pesos = leer('cont
   const antes = leer(PLAN, { dias: {} });
   const dias = Object.fromEntries(Object.entries(antes.dias).filter(([f]) => f >= sumarDias(hoy, -DIAS_GUARDADOS)));
   for (const fecha of diasPorArmar(dias, piezas, hoy)) {
-    const escrita = Object.entries(piezas).filter(([, p]) => !p.borrado && p.molde).map(([stem, p]) => ({ stem, fecha: stem.slice(0, 10), hora: p.publishAt, molde: p.molde, prueba: p.prueba }));
+    const escrita = Object.entries(piezas).filter(([, p]) => !p.borrado && p.molde).map(([stem, p]) => ({ stem, fecha: stem.slice(0, 10), hora: p.publishAt, molde: p.molde, prueba: p.prueba, mundo: p.mundo }));
     const planeada = Object.entries(dias).filter(([f]) => f < fecha).flatMap(([f, d]) => d.turnos.map((t) => ({ ...t, fecha: f }))).filter((t) => !piezas[t.stem]);
-    dias[fecha] = { generado: hoy, turnos: armarPlan({ fecha, pesos, historia: [...escrita, ...planeada], pruebas: problemas.length ? [] : pruebas }) };
+    dias[fecha] = { generado: hoy, turnos: armarPlan({ fecha, pesos, historia: [...escrita, ...planeada], cielo: cieloDelDia(pronostico[fecha]), pruebas: problemas.length ? [] : pruebas }) };
   }
   // "fetchedAt": en un choque de dos turnos guardar.mjs se queda con el más nuevo. Sin cambios no se toca.
   if (JSON.stringify(dias) !== JSON.stringify(antes.dias)) writeFileSync(PLAN, `${JSON.stringify({ fetchedAt: ahora, dias }, null, 1)}\n`);
@@ -216,7 +307,8 @@ if (process.argv[1]?.endsWith('plan-dia.mjs')) {
     const { revisarPiezas } = await import('./revisar-piezas.mjs');
     const piezas = revisarPiezas((s) => s.slice(0, 10) === fecha);
     const noSeArman = piezas.flatMap((x) => x.frena.map((m) => `${x.stem}: ${m}`));
-    const delPlan = [...controlar(plan, leerCola()), ...problemasDePruebas(leer(PRUEBAS, { pruebas: [] }).pruebas)];
+    const tipos = new Map(lugaresDelSitio().map((l) => [l.id, l.kind]));
+    const delPlan = [...controlar(plan, leerCola(), (id) => tipos.get(id)), ...problemasDePruebas(leer(PRUEBAS, { pruebas: [] }).pruebas)];
     const mal = [...delPlan, ...noSeArman];
     for (const m of mal) console.log(`✗ ${m}`);
     for (const x of piezas) for (const m of x.justo) console.log(`⚠ ${x.stem}: ${m}`);
@@ -224,7 +316,9 @@ if (process.argv[1]?.endsWith('plan-dia.mjs')) {
     console.log(plan ? (delPlan.length ? `El ${fecha} no cumple el plan.` : `✓ ${fecha} cumple el plan.`) : `${fecha}: sin plan (se escribió antes del plan o falta correr analyze-learnings.mjs).`);
     process.exit(mal.length ? 1 : 0);
   }
-  const { observacionesPorRed } = await import('./analyze-learnings.mjs');
-  const { dias, problemas } = actualizarPlan({ filas: observacionesPorRed({ hoy: new Date() }) });
-  console.log(`${PLAN_MD}: ${Object.keys(dias).length} días con plan${problemas.length ? ` · ${problemas.length} problemas en pruebas.json` : ''}`);
+  // Sin await arriba de todo: analyze-learnings.mjs importa este archivo y se quedaban esperando uno al otro.
+  import('./analyze-learnings.mjs').then(({ observacionesPorRed }) => {
+    const { dias, problemas } = actualizarPlan({ filas: observacionesPorRed({ hoy: new Date() }) });
+    console.log(`${PLAN_MD}: ${Object.keys(dias).length} días con plan${problemas.length ? ` · ${problemas.length} problemas en pruebas.json` : ''}`);
+  });
 }

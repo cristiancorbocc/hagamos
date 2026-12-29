@@ -1,22 +1,48 @@
 {
  "fotos": {
-  "c1": {
+  "h1": {
    "medida": [
-    2400,
-    1735
+    1600,
+    1200
    ],
-   "autor": "Roberto Fiadone",
-   "lic": "CC BY-SA 4.0",
-   "archivo": "El Boliche de Roberto.jpg"
+   "autor": "prensa de Fantasy Skate",
+   "lic": "foto de prensa",
+   "archivo": "https://fantasyskate.com.ar/wp-content/uploads/2025/09/foto-exterior.webp",
+   "fuente": "prensa",
+   "pagina": "https://fantasyskate.com.ar/"
   },
-  "v1": {
+  "h2": {
    "medida": [
-    2400,
-    1714
+    1600,
+    1200
    ],
-   "autor": "Roberto Fiadone",
-   "lic": "CC BY 4.0",
-   "archivo": "Hotel Savoy, Buenos Aires, bar.jpg"
+   "autor": "prensa de Fantasy Skate",
+   "lic": "foto de prensa",
+   "archivo": "https://fantasyskate.com.ar/wp-content/uploads/2025/09/foto-pista-06.webp",
+   "fuente": "prensa",
+   "pagina": "https://fantasyskate.com.ar/"
+  },
+  "s1": {
+   "medida": [
+    4000,
+    3000
+   ],
+   "autor": "prensa de IronDriver",
+   "lic": "foto de prensa",
+   "archivo": "https://experience.irondriver.com.ar/website/assets/images/landing/simu1.jpg",
+   "fuente": "prensa",
+   "pagina": "https://experience.irondriver.com.ar/"
+  },
+  "s2": {
+   "medida": [
+    2399,
+    1337
+   ],
+   "autor": "prensa de IronDriver",
+   "lic": "foto de prensa",
+   "archivo": "https://experience.irondriver.com.ar/website/assets/images/landing/volante_fondo.jpg",
+   "fuente": "prensa",
+   "pagina": "https://experience.irondriver.com.ar/"
   }
  },
  "musica": {

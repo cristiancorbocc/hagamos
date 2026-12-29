@@ -27,6 +27,12 @@
   },
   "arb": {
    "file": "Parque sarmiento arboleda interior.jpg"
+  },
+  "ten": {
+   "file": "Parque sarmiento tenis.jpg"
+  },
+  "gim": {
+   "file": "Parque sarmiento gimnasio.jpg"
   }
  },
  "segmentos": [
@@ -82,11 +88,15 @@
    "tema": "PARQUE SARMIENTO",
    "lineas": [
     {
-     "t": "MARTES",
+     "t": "¿MARTES",
      "en": 0
     },
     {
-     "t": "QUERÉS MOVERTE",
+     "t": "Y QUERÉS",
+     "en": "@intro:querés"
+    },
+    {
+     "t": "MOVERTE?",
      "en": "@intro:moverte"
     }
    ],
@@ -97,7 +107,7 @@
    ],
    "planos": [
     {
-     "src": "@foto:pis",
+     "src": "@foto:ent",
      "a": {
       "x": 0.5,
       "y": 0.5,
@@ -106,23 +116,23 @@
      "b": {
       "x": 0.5,
       "y": 0.5,
-      "w": 0.66
+      "w": 0.697
      },
-     "credito": "@credito:pis"
+     "credito": "@credito:ent"
     },
     {
-     "src": "@foto:ent",
+     "src": "@foto:pis",
      "a": {
-      "x": 0.55,
+      "x": 0.5,
       "y": 0.5,
       "w": 0.75
      },
      "b": {
-      "x": 0.55,
+      "x": 0.5,
       "y": 0.5,
-      "w": 0.62
+      "w": 0.615
      },
-     "credito": "@credito:ent"
+     "credito": "@credito:pis"
     },
     {
      "src": "@foto:arb",
@@ -134,7 +144,7 @@
      "b": {
       "x": 0.4,
       "y": 0.5,
-      "w": 0.42
+      "w": 0.41
      },
      "credito": "@credito:arb"
     }
@@ -165,28 +175,28 @@
       "a": {
        "x": 0.5,
        "y": 0.5,
-       "w": 0.85
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.66
-      },
-      "credito": "@credito:pis"
-     },
-     {
-      "src": "@foto:ent",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
        "w": 0.62
       },
       "b": {
        "x": 0.5,
        "y": 0.5,
-       "w": 0.5
+       "w": 0.508
       },
-      "credito": "@credito:ent"
+      "credito": "@credito:pis"
+     },
+     {
+      "src": "@foto:gim",
+      "a": {
+       "x": 0.55,
+       "y": 0.5,
+       "w": 0.7
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.5,
+       "w": 0.574
+      },
+      "credito": "@credito:gim"
      }
     ],
     "resumen": "PISTA DE ATLETISMO"
@@ -234,7 +244,7 @@
       "b": {
        "x": 0.45,
        "y": 0.5,
-       "w": 0.42
+       "w": 0.41
       },
       "credito": "@credito:pis"
      }
@@ -270,23 +280,23 @@
       "b": {
        "x": 0.5,
        "y": 0.5,
-       "w": 0.5
+       "w": 0.508
       },
       "credito": "@credito:arb"
      },
      {
-      "src": "@foto:ent",
+      "src": "@foto:gim",
       "a": {
-       "x": 0.7,
+       "x": 0.35,
        "y": 0.5,
-       "w": 0.45
+       "w": 0.5
       },
       "b": {
-       "x": 0.7,
+       "x": 0.35,
        "y": 0.5,
-       "w": 0.38
+       "w": 0.41
       },
-      "credito": "@credito:ent"
+      "credito": "@credito:gim"
      }
     ],
     "resumen": "CIRCUITO AERÓBICO"
@@ -312,32 +322,32 @@
    ],
    "planos": [
     {
-     "src": "@foto:ent",
+     "src": "@foto:ten",
      "a": {
-      "x": 0.78,
+      "x": 0.5,
       "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.72,
-      "y": 0.5,
-      "w": 0.38
-     },
-     "credito": "@credito:ent"
-    },
-    {
-     "src": "@foto:arb",
-     "a": {
-      "x": 0.45,
-      "y": 0.5,
-      "w": 0.42
+      "w": 0.7
      },
      "b": {
       "x": 0.5,
       "y": 0.5,
-      "w": 0.38
+      "w": 0.574
      },
-     "credito": "@credito:arb"
+     "credito": "@credito:ten"
+    },
+    {
+     "src": "@foto:ent",
+     "a": {
+      "x": 0.72,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.72,
+      "y": 0.5,
+      "w": 0.369
+     },
+     "credito": "@credito:ent"
     }
    ],
    "resumen": "CANCHAS Y PISCINAS"

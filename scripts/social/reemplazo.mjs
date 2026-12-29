@@ -20,6 +20,7 @@ import { SLOT_STEM, esPiezaDelDueno, faltantesEnAgenda, queueStems, slotsFor, va
 import { soloWebProblems } from './vigencia7.mjs';
 import { sinRepetirProblems } from './sin-repetir.mjs';
 import { colaOrdenada } from './formatos-editoriales.mjs';
+import { MOLDE_CIELO, motivoCielo, pronosticoGuardado } from './pronostico.mjs';
 import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
 
 export const RESERVA = 'content/social/reserva';
@@ -51,7 +52,7 @@ const ahoraEnBA = () => {
  * - repite un lugar del mes, un tema de la semana o pasa el tope de historias (dueño, 13/12/2026: "nada repetido en el
  *   mes"; sin-repetir.mjs). Con `stem` (el nombre en la cola); `cola` para tests.
  */
-export function motivoReemplazo(post, agenda, { stem, cola } = {}) {
+export function motivoReemplazo(post, agenda, { stem, cola, pronostico = pronosticoGuardado() } = {}) {
   if (!post || post.borrado || !/^\d{2}:\d{2}$/.test(post.publishAt ?? '')) return null;
   const motivos = faltantesEnAgenda(post, agenda).map((id) => {
     const visible = copiaQueSeVe(id, agenda);
@@ -62,6 +63,8 @@ export function motivoReemplazo(post, agenda, { stem, cola } = {}) {
     motivos.push(...vig.chequeos.filter((c) => !c.ok && !c.faltante).map((c) => c.motivo));
   }
   motivos.push(...soloWebProblems(post, { agenda }));
+  const cielo = motivoCielo(post, pronostico); // «Plan según el cielo»: si el tiempo cambió, no sale (28/12/2026)
+  if (cielo) motivos.push(cielo);
   // La pieza del dueño (molde aprobado) ya pasó su revisión de lugares y temas: validatePost no le aplica sin-repetir y
   // acá tampoco (17/12/2026: el molde A o B de heladerías daba «no llega» en cada turno por el tema del 11/12 y, con una
   // reserva válida, lo habría pisado). La agenda y la regla de 4 h sí le valen.
@@ -75,9 +78,9 @@ export const stemDeReserva = (id) => `reserva-${id}`;
 /**
  * ¿La reserva es un molde? (dueño 20/12/2026: las reservas sirven si son moldes con su video). Lleva "molde" y
  * "piezaDelDueno" como cualquier pieza molde; una de formato viejo (sin molde) no sirve: validatePost no la frena y
- * después rompía en la cola. @param {any} r
+ * después rompía en la cola. «Plan según el cielo» nunca es reserva: su pronóstico es de un día. @param {any} r
  */
-export const esReservaMolde = (r) => typeof r?.molde === 'string' && r.molde !== '' && esPiezaDelDueno(r);
+export const esReservaMolde = (r) => typeof r?.molde === 'string' && r.molde !== '' && r.molde !== MOLDE_CIELO && esPiezaDelDueno(r);
 
 /** ¿Tiene su video armado en public/redes/v/reserva-<slug>.mp4? Una reserva sin video no sirve. */
 export const reservaTieneVideo = (r, { videos = VIDEOS, existe = hayVideo } = {}) => existe(`${videos}/${stemDeReserva(r.id)}.mp4`);
@@ -164,6 +167,19 @@ export function turnosVacios(dia, existentes, ahora) {
     .filter(({ stem }) => !existentes.includes(stem));
 }
 
+/**
+ * ¿Un molde de hoy llega a su turno sin video? Desde AVISO_TURNO_VACIO_MIN minutos antes entra una reserva, así la hora se
+ * cumple (29/12/2026: el control de audio puede dejar afuera un video roto). Hasta 6 h después, como un turno vacío.
+ * @param {any} post @param {string} stem @param {string} ahora HH:MM de Buenos Aires
+ */
+export function motivoSinVideo(post, stem, ahora, { videos = VIDEOS, existe = hayVideo } = {}) {
+  if (!post?.molde || !esPiezaDelDueno(post) || !/^\d{2}:\d{2}$/.test(post.publishAt ?? '')) return null;
+  const min = (/** @type {string} */ h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
+  const falta = min(post.publishAt) - min(ahora);
+  if (falta > AVISO_TURNO_VACIO_MIN || falta < -360) return null;
+  return existe(`${videos}/${stem}.mp4`) ? null : 'su video no está armado o no pasó el control de audio';
+}
+
 export const leerReservas = (dir = RESERVA) =>
   existsSync(dir)
     ? readdirSync(dir)
@@ -213,7 +229,8 @@ export function reemplazarDia(dia, { prueba = false, dirs = {}, agenda = leerAge
   for (const stem of queueStems(readdirSync(d.cola), dia)) {
     const post = leer(`${d.cola}/${stem}.json`, null);
     if (!post || post.reemplazo || yaResuelta(stem)) continue;
-    const motivo = motivoReemplazo(post, agenda, { stem, cola: colaOrdenada(d.cola) });
+    const motivo = motivoReemplazo(post, agenda, { stem, cola: colaOrdenada(d.cola) })
+      ?? (dia === (hoy ?? hoyBA) ? motivoSinVideo(post, stem, ahora ?? ahoraBA, { videos: d.videos }) : null);
     if (!motivo) continue;
     const elegido = elegirReserva(post, stem, { reservas, usadas, validar, contexto, sirve });
     if (!elegido) {

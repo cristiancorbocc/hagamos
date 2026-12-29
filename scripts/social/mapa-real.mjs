@@ -11,6 +11,7 @@
 //      node scripts/social/mapa-real.mjs <lugar>  → baja el mapa de un lugar de src/places/coords.ts.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
+import { coordsLugar } from './coords-lugar.mjs';
 
 export const DIR = 'content/social/mapas';
 // Servidores públicos de Overpass (el principal suele dar 502 cuando está cargado; se prueba el otro).
@@ -32,16 +33,7 @@ export const recuadroLugar = (id) => recuadro([coordsLugar(id)], { minimo: ZOOM_
 /** Ancho del trazo de cada tipo de calle (en px para un mapa de 300 px; se escala con el tamaño). */
 const TRAZO = { motorway: 7, trunk: 7, primary: 5.5, secondary: 4.5, tertiary: 3.5, residential: 2, living_street: 1.6, pedestrian: 2.2, unclassified: 1.8 };
 
-let COORDS = null;
-/** [lat, lon] de los lugares del sitio (src/places/coords.ts, que sale de OpenStreetMap). */
-export function coordsLugar(id) {
-  if (!COORDS) {
-    COORDS = {};
-    const f = 'src/places/coords.ts';
-    if (existsSync(f)) for (const [, k, la, lo] of readFileSync(f, 'utf8').matchAll(/'([a-z0-9-]+)':\s*\[(-?\d+\.\d+),\s*(-?\d+\.\d+)\]/g)) COORDS[k] = [Number(la), Number(lo)];
-  }
-  return COORDS[id] ?? null;
-}
+export { coordsLugar };
 
 /** Recuadro cuadrado (en metros) [sur, oeste, norte, este] que contiene los puntos, con margen y un lado mínimo. */
 export function recuadro(puntos, { margen = 0.0025, minimo = RADIO_LUGAR } = {}) {

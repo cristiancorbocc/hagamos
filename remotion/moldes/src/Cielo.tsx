@@ -168,29 +168,29 @@ const Plan: React.FC<{ c: CorteS; p: PlanS; dur: number; i: number }> = ({ c, p,
 };
 
 /* Limpiaparabrisas: la escena nueva entra por un barrido circular desde abajo, con la escobilla */
-export const Limpia: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const Limpia: React.FC<{ children: React.ReactNode; escobilla?: boolean }> = ({ children, escobilla = true }) => {
   const f = useCurrentFrame();
   const a = interpolate(f, [0, 12], [0, 180], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const mask = `conic-gradient(from -90deg at 50% 100%, #000 ${a}deg, transparent ${a}deg)`;
   return (
     <AbsoluteFill>
       <AbsoluteFill style={f < 12 ? { WebkitMaskImage: mask, maskImage: mask } : undefined}>{children}</AbsoluteFill>
-      {f < 13 && <div style={{ position: 'absolute', left: 540, top: 1920, width: 2300, height: 26, marginTop: -13, background: '#111', borderRadius: 13, boxShadow: '0 0 30px rgba(0,0,0,0.6)',
+      {escobilla && f < 13 && <div style={{ position: 'absolute', left: 540, top: 1920, width: 2300, height: 26, marginTop: -13, background: '#111', borderRadius: 13, boxShadow: '0 0 30px rgba(0,0,0,0.6)',
         transformOrigin: '0 50%', transform: `rotate(${-180 + a}deg)` }} />}
     </AbsoluteFill>
   );
 };
 
 /* ---------- Cierre con Albus en el charco ---------- */
-export const Guarda: React.FC<{ c: CorteS; dur: number }> = ({ c, dur }) => (
-  <AbsoluteFill style={{ background: 'linear-gradient(180deg, #1a2433 0%, #0d1118 100%)' }}>
-    <Lluvia n={70} fuerza={0.7} />
+export const Guarda: React.FC<{ c: CorteS; dur: number; fondo?: string; ambiente?: React.ReactNode; top?: number }> = ({ c, dur, fondo = 'linear-gradient(180deg, #1a2433 0%, #0d1118 100%)', ambiente = <Lluvia n={70} fuerza={0.7} />, top = 480 }) => (
+  <AbsoluteFill style={{ background: fondo }}>
+    {ambiente}
     <div style={{ position: 'absolute', top: 280, left: M, right: M }}>
       {c.fin.lineas.map((l, i) => (
         <Linea key={i} desde={i * 3} sale={dur - 8}><div style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(130, Math.round(1300 / l.length)), lineHeight: 0.98, letterSpacing: -5, color: i ? SOL : '#fff', whiteSpace: 'nowrap' }}>{l}</div></Linea>
       ))}
     </div>
-    <div style={{ position: 'absolute', left: 0, top: 480 }}><AlbusAccion accion={c.albus} W={1080} H={820} S={460} desde={2} /></div>
+    <div style={{ position: 'absolute', left: 0, top }}><AlbusAccion accion={c.albus} W={1080} H={820} S={460} desde={2} /></div>
   </AbsoluteFill>
 );
 

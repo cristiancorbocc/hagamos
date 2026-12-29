@@ -145,5 +145,13 @@
     "id": "villa-lia",
     "file": "Entrada a Villa Lia.jpg",
     "position": "centre"
+  },
+  {
+    "id": "salto",
+    "file": "Salto(BA) Balneario 001.jpg"
+  },
+  {
+    "id": "suipacha",
+    "file": "242 Iglesia de Suipacha.jpg"
   }
 ]

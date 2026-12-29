@@ -106,6 +106,13 @@ describe('guardar en main con reintentos', () => {
     expect(llamadas).toContain('rebase --abort');
     expect(llamadas).not.toContain('push');
   });
+  it('el resumen semanal deja ganar a main en LEARNINGS.md y el tablero de redes (choque del 21/12/2026)', () => {
+    const wf = readFileSync('.github/workflows/semanal.yml', 'utf8');
+    const linea = wf.split('\n').find((l) => l.includes('git-token.mjs empujar')) ?? '';
+    expect(linea).toContain('EMPUJAR_PREFERIR_MAIN=');
+    expect(linea).toContain('content/social/datos/LEARNINGS.md');
+    expect(linea).toContain('content/social/tablero.md');
+  });
 });
 
 describe('agenda desde la PC del dueño (18/12/2026)', () => {

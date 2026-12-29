@@ -1,0 +1,46 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-28T15:30:01.070Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7724377353514682389",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-28T15:30:04.327Z",
+    "estado": "PUBLICADO_A_MANO",
+    "nota": "28/12/2026: el dueño avisó que lo subió a mano; en la cuenta hay uno solo, de las 13:06 (id 7724386932817546503). La API de TikTok daba este envío como PUBLISH_COMPLETE. No reenviar."
+  },
+  "facebook": {
+    "id": "1683601626790907",
+    "url": "https://www.facebook.com/reel/1683601626790907",
+    "format": "reel",
+    "at": "2026-12-28T15:30:21.495Z",
+    "texto_final": "Tres planes gratis esta semana:\nArte Mutante en el Centro Cultural de la Cooperación (lunes 28), las fotos inéditas de Alicia D'Amico en el Teatro San Martín (martes 29) y clase de folklore con peña en la Casa de la Cultura (miércoles 30). ¿Con cuál arrancás? https://www.chehagamos.com/fb/agenda/fin-de-ano",
+    "link_final": "https://www.chehagamos.com/fb/agenda/fin-de-ano"
+  },
+  "youtube": {
+    "id": "vaqeeB-YKgY",
+    "url": "https://www.youtube.com/shorts/vaqeeB-YKgY",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-28T15:30:26.530Z",
+    "titulo": "Qué hacer gratis en Buenos Aires del 28 al 30 de diciembre #Shorts",
+    "huella": "chehagamos-2026-12-28",
+    "texto_final": "Lunes 28: Arte Mutante, de Raúl Pesce, en el Centro Cultural de la Cooperación. Martes 29: fotos inéditas de Alicia D'Amico en el Teatro San Martín. Miércoles 30: clase de folklore y peña en la Casa de la Cultura. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes",
+    "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "id": "18022876214749552",
+    "permalink": "https://www.threads.com/@chehagamos/post/DhgsA6DBtWq",
+    "mode": "video",
+    "clave": "texto:3f14f62bc5c89da5",
+    "at": "2026-12-28T23:31:36.121Z",
+    "texto_final": "Tres planes gratis esta semana: Arte Mutante en el Centro Cultural de la Cooperación (lunes 28), las fotos inéditas de Alicia D'Amico en el Teatro San Martín (martes 29) y clase de folklore con peña en la Casa de la Cultura (miércoles 30). ¿Con cuál arrancás?\n\nhttps://www.chehagamos.com/th/agenda/fin-de-ano",
+    "link_final": "https://www.chehagamos.com/th/agenda/fin-de-ano"
+  }
+}

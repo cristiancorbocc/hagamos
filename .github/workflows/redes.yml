@@ -89,6 +89,8 @@ jobs:
         id: reemplazo
         if: github.event_name != 'push'
         run: |
+          # Pronóstico fresco: «Plan según el cielo» no sale si el tiempo cambió, y el plan lo pide solo si hace falta (28/12/2026).
+          node scripts/social/pronostico.mjs
           stems=$(node scripts/social/reemplazo.mjs hoy)
           if [ -z "$stems" ]; then echo "Nada para reemplazar."; exit 0; fi
           npm ci --no-audit --no-fund
@@ -251,7 +253,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          THREADS_MODE: ${{ vars.THREADS_MODE }}
+          THREADS_MODE: video # dueño, 28/12/2026: «subas todo vídeo. Ya no más texto»
           IG_PRUEBA: ${{ vars.IG_PRUEBA }}
           SOCIAL_PAUSED: ${{ vars.SOCIAL_PAUSED }}
           # publish.mjs sube a main el registro de cada red apenas responde (registro.mjs): solo importa archivos propios.
@@ -384,6 +386,32 @@ jobs:
           else
             echo "No toca ($ahora)."
           fi
+  # Reportes prometidos al dueño, a horario (28/12/2026): el diario todos los días y los semanales los lunes. Necesita el
+  # turno terminado: el semanal lee las métricas que el turno acaba de guardar. Lógica: scripts/pedir-a-horario.mjs.
+  reportes-a-horario:
+    needs: turno
+    if: ${{ always() && github.event_name != 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/pedir-a-horario.mjs
+            .nvmrc
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      - name: Pedir los que falten
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/pedir-a-horario.mjs
   producir:
     needs: turno
     if: ${{ always() && github.event_name != 'push' }}

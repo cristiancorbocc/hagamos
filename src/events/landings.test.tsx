@@ -82,6 +82,21 @@ describe('páginas temáticas de la agenda', () => {
     expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(2);
   });
 
+  it.each([
+    ['2026-12-31', 'Hoy es 31 de diciembre: qué abre, fuegos y cómo volver', '/agenda/fin-de-ano'],
+    ['2027-01-01', 'Hoy es Año Nuevo: qué abre y qué planes hay', '/agenda/ano-nuevo'],
+  ])('/agenda/hoy el %s lleva a la página de la fecha, aunque no haya planes (M-2812)', async (day, texto, href) => {
+    renderAt('/agenda/hoy', { landing: landingFromPath('/agenda/hoy')!, now: new Date(`${day}T15:00:00Z`) });
+    expect(await screen.findByRole('link', { name: new RegExp(texto) })).toHaveAttribute('href', href);
+  });
+
+  it('/agenda/hoy un día común no muestra el acceso a una fecha', async () => {
+    renderAt('/agenda/hoy', { landing: landingFromPath('/agenda/hoy')! });
+    // El resumen se baja aparte: se espera a que esté antes de afirmar que no hay acceso.
+    await screen.findByRole('heading', { name: 'Preguntas frecuentes' });
+    expect(screen.queryByRole('link', { name: /^Hoy es / })).toBeNull();
+  });
+
   it('SEO: cada página temática se pre-renderiza con sus eventos, migas y descripción corta', () => {
     const pages = seoPages([], EVENTS, '2026-11-12');
     for (const l of LANDINGS) {

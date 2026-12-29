@@ -93,6 +93,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/social/puntualidad.mjs`, `por-pieza.mjs` | Puntualidad por red, turno y día (y registros perdidos); personas al sitio por pieza (`utm_content` o página y día) |
 | `scripts/social/video.mjs`, `render.mjs`, `sheet.mjs` | Video (ffmpeg/Remotion), placas y hoja de cuadros |
 | `scripts/social/validate.mjs`, `variedad.mjs`, `calidad.mjs` | Controles de cada publicación |
+| `scripts/social/oir.py`, `control-audio.mjs` | Lo que se oye en cada video contra su guion, antes de la cola (corre en `moldes-auto.yml`; 29/12/2026) |
 | `scripts/social/seleccionar.mjs`, `contexto-temporal.mjs` | Contexto calendario de cada turno (feriados de `content/feriados-ar.json`, finde XL, after office, clima) y candidatos; `--simular <pieza>` |
 | `scripts/social/plan-dia.mjs` | Molde de cada turno según lo que rinde y pruebas que se cierran solas (`content/social/plan.md`, `pruebas.json`); `--control <fecha>` |
 | `scripts/social/almacen-videos.mjs` | Videos fuera de git (26/12/2026): `guardar` sube el `.mp4` al Release `videos-redes` y deja su vale `.mp4.nube.json`; `traer` lo baja (`docs/MEDIOS_FUERA_DE_GIT.md`) |
@@ -190,6 +191,7 @@ Cada parte del trabajo va al modelo más barato que la hace bien, sin preguntar.
 | Propuestas que llegan por mail (difusión) | `docs/PROPUESTAS_DIFUSION.md` (manual de trabajo) |
 | Albus, la mascota (no habla; uso en sitio y videos) | `docs/ALBUS_PERSONAJE.md` |
 | Juegos (`/juegos`) | skill `hagamos-juegos`, `context/juegos-reglas.md` |
+| **Pasaporche** (juego de check-ins por barrio): leer primero, antes de tocar o preguntar nada | `docs/PASAPORCHE.md` |
 | Motor de crecimiento | skill `daily-product-growth-engine` (`/mejora-diaria`), `context/product-roadmap-log.md` |
 | Decisiones con fecha | `DECISIONS.md` (lo último arriba de cada tema) |
 | Arquitectura y costos | `DIAGNOSTICO_ARQUITECTURA.md` |

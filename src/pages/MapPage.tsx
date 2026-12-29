@@ -434,12 +434,14 @@ export function MapPage({ now }: { now?: Date }) {
     };
   }, []);
 
+  // En todo lo que sigue, `map.current !== m` = la persona salió del mapa mientras cargaba: ya no hay dónde dibujar.
   // Marcas: se rehacen cuando cambian los filtros o el zoom. Los puntos cercanos van juntos en un círculo con el número.
   const pinKey = pins.map((p) => `${p.key}:${p.kind === 'venue' ? p.events.length : 0}`).join('|');
   useEffect(() => {
     const m = map.current;
     if (!ready || !m) return;
     void import('leaflet').then((L) => {
+      if (map.current !== m) return;
       for (const mk of markers.current) mk.remove();
       const z = m.getZoom();
       const groups = z >= 16 ? pins.map((p) => [p]) : clusterPins(pins, (lat, lng) => m.project([lat, lng], z));
@@ -491,6 +493,7 @@ export function MapPage({ now }: { now?: Date }) {
     const m = map.current;
     if (!ready || !m) return;
     void import('leaflet').then((L) => {
+      if (map.current !== m) return;
       ring.current?.remove();
       ring.current = null;
       if (!selected) return;
@@ -504,6 +507,7 @@ export function MapPage({ now }: { now?: Date }) {
     const m = map.current;
     if (!ready || !m) return;
     void import('leaflet').then((L) => {
+      if (map.current !== m) return;
       if (barrio) {
         const enBarrio = places.filter((p) => p.place.barrio === barrio);
         if (enBarrio.length) return void m.flyToBounds(L.latLngBounds(enBarrio.map((p) => [p.lat, p.lng])), { padding: [24, 24], maxZoom: 16, duration: 0.6 });
@@ -525,7 +529,7 @@ export function MapPage({ now }: { now?: Date }) {
     const t = setTimeout(() => {
       const ps = pinsRef.current;
       if (ps.length < 1 || ps.length > 60) return;
-      void import('leaflet').then((L) => m.flyToBounds(L.latLngBounds(ps.map((p) => [p.lat, p.lng] as [number, number])), { padding: [32, 32], maxZoom: 16, duration: 0.5 }));
+      void import('leaflet').then((L) => map.current === m && m.flyToBounds(L.latLngBounds(ps.map((p) => [p.lat, p.lng] as [number, number])), { padding: [32, 32], maxZoom: 16, duration: 0.5 }));
     }, 400);
     return () => clearTimeout(t);
   }, [nq, rubro, ready]);
@@ -560,6 +564,7 @@ export function MapPage({ now }: { now?: Date }) {
         const m = map.current;
         if (!m) return;
         void import('leaflet').then((L) => {
+          if (map.current !== m) return;
           me.current?.remove();
           me.current = L.circleMarker([coords.latitude, coords.longitude], { radius: 9, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1, interactive: false, className: 'map-me' }).addTo(m);
           m.flyTo([coords.latitude, coords.longitude], 15, { duration: 0.6 });
@@ -573,6 +578,19 @@ export function MapPage({ now }: { now?: Date }) {
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 },
     );
   };
+
+  // /mapa#cerca (el botón del Pasaporche): la persona ya pidió ver qué hay cerca, así que la lista se arma sin otro toque.
+  const cerca = useRef<HTMLElement>(null);
+  const alLlegar = useRef(cercaMio);
+  useEffect(() => {
+    if (window.location.hash !== '#cerca') return;
+    const reloj = window.setTimeout(() => {
+      cerca.current?.scrollIntoView({ block: 'start' });
+      trackEvent('cerca', { label: 'pasaporche' });
+      alLlegar.current();
+    });
+    return () => window.clearTimeout(reloj);
+  }, []);
 
   const wrap = useRef<HTMLDivElement>(null);
   const pick = (p: Pin) => {
@@ -717,7 +735,7 @@ export function MapPage({ now }: { now?: Date }) {
       </p>
 
       {/* Planes a menos de 2 km (dueño 11/12; en el Mapa desde el 15/12/2026). El navegador pide permiso recién al tocar. */}
-      <section className="cerca" aria-labelledby="cerca-title">
+      <section ref={cerca} id="cerca" className="cerca" aria-labelledby="cerca-title">
         <h2 id="cerca-title" className="section-title">
           Planes a menos de 2 km
         </h2>

@@ -1,14 +1,14 @@
-# Cobertura de comer y beber (2026-12-26)
+# Cobertura de comer y beber (2026-12-28)
 
 Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso: `docs/PLAN_GASTRONOMIA.md`.
 
-**387 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
+**390 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
 
 | Rubro | Lugares |
 |---|---|
-| Restaurantes | 73 |
-| Parrillas | 28 |
-| Bodegones | 44 |
+| Restaurantes | 74 |
+| Parrillas | 29 |
+| Bodegones | 45 |
 | Pizzerías | 29 |
 | Cafés | 119 |
 | Bares | 165 |
@@ -16,7 +16,7 @@ Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso
 
 | Sello | Lugares |
 |---|---|
-| Guía Michelin | 30 |
+| Guía Michelin | 32 |
 | Ranking internacional | 3 |
 | Restaurante Icónico | 23 |
 | Bar Notable | 77 |
@@ -70,16 +70,18 @@ los barrios de arriba y los rubros en 0.
 | Chacarita | Palermo y Chacarita | 15 | 4 | 0 | 1 | 1 | 5 | 7 | 1 | 0 |
 | Almagro | Oeste | 16 | 1 | 2 | 3 | 1 | 5 | 7 | 2 | 0 |
 | Belgrano | Norte | 16 | 4 | 3 | 0 | 1 | 3 | 5 | 1 | 0 |
-| Recoleta | Norte | 17 | 4 | 0 | 1 | 1 | 4 | 10 | 1 | 1 |
+| Recoleta | Norte | 19 | 4 | 0 | 2 | 1 | 4 | 11 | 1 | 0 |
 | Retiro | Centro | 19 | 5 | 0 | 0 | 1 | 5 | 11 | 0 | 0 |
 | San Telmo | Sur | 19 | 5 | 2 | 0 | 1 | 8 | 11 | 0 | 0 |
 | Villa Crespo | Palermo y Chacarita | 20 | 6 | 2 | 1 | 3 | 5 | 4 | 1 | 0 |
-| San Nicolás | Centro | 34 | 2 | 1 | 3 | 5 | 18 | 21 | 1 | 1 |
-| Palermo | Palermo y Chacarita | 77 | 18 | 6 | 2 | 3 | 14 | 38 | 4 | 7 |
+| San Nicolás | Centro | 33 | 2 | 1 | 3 | 5 | 18 | 20 | 1 | 1 |
+| Palermo | Palermo y Chacarita | 79 | 19 | 7 | 2 | 3 | 14 | 38 | 4 | 5 |
 
 ## Candidatos
 
-20 en `content/gastronomia/candidatos.json` (10 con sello, 3 sin barrio todavía: lo da OpenStreetMap).
+16 en `content/gastronomia/candidatos.json` (7 con sello, 2 sin barrio todavía: lo da OpenStreetMap).
+
+**Quedan menos de 20: sumar candidatos con fuente abierta antes de la tanda.**
 
 ## Sellos por confirmar
 

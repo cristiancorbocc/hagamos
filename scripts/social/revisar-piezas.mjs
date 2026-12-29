@@ -21,10 +21,11 @@ const SALIDA = 'remotion/moldes/auto/salida';
 
 /* ---------- Duración ---------- */
 // Medido con 134 armados reales del 24 al 29/12/2026 (largo del audio contra el guion): error típico 0,6 s, 9 de cada 10
-// dentro de 1,3 s. Letras, cifras y pausas de puntuación, a la velocidad de la voz, más lo que suma cada parte.
+// dentro de 1,3 s. Letras, cifras y pausas de puntuación, a la velocidad de la voz, más lo que suma cada parte. El 29/12 se
+// corrigieron «A o B» y «números», que con la voz nueva salen más largos.
 const POR_LETRA = 0.0557, POR_CIFRA = 0.3415, POR_PAUSA = 0.506, POR_PARTE = 1.1412;
 /** @type {Record<string, number>} */
-const DE_MOLDE = { numeros: -1.26, barrio: 2.14, gratis: -1.89, rincon: -0.47, guia: -0.81, duelo: -1.19, mito: 2.22 };
+const DE_MOLDE = { numeros: -0.5, barrio: 2.14, gratis: -1.89, rincon: -0.47, guia: -0.81, duelo: 0.6, mito: 2.22 };
 /** Segundos que va a durar el video de una versión. @param {any} p pieza con el corte ya aplicado */
 export function duracionProbable(p) {
   const textos = [...(p.segmentos ?? []).map((/** @type {any} */ s) => s.texto), p.cierre].filter(Boolean);

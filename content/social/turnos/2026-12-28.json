@@ -1,19 +1,28 @@
 {
   "fecha": "2026-12-28",
-  "actualizado": "08:14",
+  "actualizado": "23:53",
   "piezas": {
     "2026-12-28": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "12:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "publicado",
+        "hora": "12:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "bandeja",
+        "hora": "12:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "12:30"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "20:31"
       }
     },
     "2026-12-28-3": {
@@ -35,65 +44,101 @@
         "hora": "08:00"
       },
       "threads": {
-        "estado": "fallo",
-        "motivo": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reason…",
-        "hora": "08:14"
+        "estado": "publicado",
+        "hora": "18:32"
       }
     },
     "2026-12-28-4": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "22:00"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "publicado",
+        "hora": "22:00"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "bandeja",
+        "hora": "22:00"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "22:00"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "22:01"
       }
     },
     "2026-12-28-6": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "15:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "publicado",
+        "hora": "15:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "bandeja",
+        "hora": "15:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "15:30"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "15:31"
       }
     },
     "2026-12-28-7": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "18:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "publicado",
+        "hora": "18:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "bandeja",
+        "hora": "18:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "18:30"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "18:31"
       }
     },
     "2026-12-28-8": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "20:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "publicado",
+        "hora": "20:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "00:41"
+        "estado": "bandeja",
+        "hora": "20:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "20:30"
+      },
+      "threads": {
+        "estado": "omitido",
+        "motivo": "repetido: ya salió 2026-12-25-7 (2026-12-25)",
+        "hora": "20:30"
       }
     },
     "2026-12-28-9": {
@@ -108,6 +153,10 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "00:41"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "11:30"
       }
     },
     "2026-12-27-8": {
@@ -129,14 +178,68 @@
         "hora": "20:30"
       },
       "threads": {
+        "estado": "publicado",
+        "hora": "22:02"
+      }
+    },
+    "2026-12-28-2": {
+      "instagram": {
         "estado": "omitido",
-        "motivo": "tarde: llegó más de 60 min después de su hora (20:30); lo retoma el reintento",
+        "motivo": "Instagram en pausa",
+        "hora": "12:43"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "12:53"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "12:57"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "19:35"
+      }
+    },
+    "2026-12-28-5": {
+      "threads": {
+        "estado": "publicado",
+        "hora": "19:31"
+      },
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "12:10"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "12:10"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "12:10"
+      }
+    },
+    "2026-12-27-4": {
+      "instagram": {
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
         "hora": "21:51"
       },
-      "general": {
-        "estado": "fallo",
-        "motivo": "falta el video public/redes/v/2026-12-27-8.mp4",
-        "hora": "08:00"
+      "facebook": {
+        "estado": "publicado",
+        "hora": "21:51"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "21:51"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "21:51"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "15:32"
       }
     }
   }

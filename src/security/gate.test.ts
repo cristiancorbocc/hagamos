@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { FORBIDDEN_FILES, envExampleProblems, findSecrets, headerProblems, historySecrets, pasosDeWorkflow, securityTxtProblems, workflowProblems } from '../../scripts/security/gate.mjs';
+import { SECRET_PATTERNS, FORBIDDEN_FILES, envExampleProblems, findSecrets, headerProblems, historySecrets, pasosDeWorkflow, securityTxtProblems, workflowProblems } from '../../scripts/security/gate.mjs';
 import { headersFile, securityTxt } from '../seo/meta';
 
 describe('control de seguridad (pre-deploy-security-gate)', () => {
@@ -145,5 +145,18 @@ describe('manejo de secretos (SEG-11)', () => {
     // GITHUB_TOKEN lo pone GitHub solo; no se carga a mano.
     usados.delete('GITHUB_TOKEN');
     expect([...usados].filter((n) => !nombres.has(n)).sort()).toEqual([]);
+  });
+});
+
+describe('clave de IA o dirección web (28/12/2026)', () => {
+  const re = SECRET_PATTERNS.find(([n]: (string | RegExp)[]) => n === 'Clave de OpenAI/Anthropic')![1] as RegExp;
+  // Partidas a propósito: el control también lee este archivo.
+  const pre = 's' + 'k-';
+  it('una dirección web con «-sk-» no es una clave', () => {
+    expect(re.test(`teatrina-enez-4r-kilo-${pre}nit-de-llum-y-benjamin-gerez-pzxj49`)).toBe(false);
+  });
+  it('las claves de verdad se siguen frenando, también pegadas a otra palabra', () => {
+    const cuerpo = 'aB3dE5fG7hJ9kL1mN3pQ5';
+    for (const x of [pre + cuerpo, `${pre}ant-api03-${cuerpo}`, `clave="${pre}${cuerpo}"`, `mi-clave-${pre}${cuerpo}`, `${pre}or-v1-${'a1b2c3d4'.repeat(8)}`]) expect(re.test(x)).toBe(true);
   });
 });

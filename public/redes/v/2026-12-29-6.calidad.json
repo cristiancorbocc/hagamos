@@ -1,0 +1,25 @@
+{
+  "guion": "67ab59f39970e488",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3677191,
+  "seconds": 40.8,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-27",
+    "molde": "gratis-y-bueno",
+    "musica": "Música: «Gonna Start», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-29T03:08:56.227Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "43ec5a2557d5e8a8fe3e411a694d5a5b47a73797a8c49a93482e306e737bcfe0"
+}

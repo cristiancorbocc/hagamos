@@ -46,6 +46,12 @@ export const REDES_BASE = ['instagram', 'facebook', 'tiktok'];
  * archivo el robot no toca la API de Instagram y las demás redes siguen. Para volver: borrar el archivo. */
 export const PAUSA_IG = 'content/social/PAUSA-instagram';
 export const igPausado = (archivo = PAUSA_IG) => existsSync(archivo);
+/** Con la pausa puesta nada escribe en Instagram: ni publicar, ni responder, ni borrar (dueño, 28/12/2026: «no vamos a subir
+ * absolutamente nada vía API»). La cuenta nueva solo lee planes de otras cuentas (scripts/redes-pistas.mjs).
+ * @param {string} [metodo] @param {boolean} [pausado] */
+export function frenoEscrituraIg(metodo = 'GET', pausado = igPausado()) {
+  if (pausado && metodo.toUpperCase() !== 'GET') throw new Error('Instagram en pausa: no se escribe por la API (content/social/PAUSA-instagram)');
+}
 /** Las redes sin Instagram si está en pausa. @param {string[]} redes @param {boolean} [pausado] */
 export const sinPausadas = (redes, pausado = igPausado()) => (pausado ? redes.filter((r) => r !== 'instagram') : redes);
 /** Ventana normal de Threads en publish.mjs (THREADS_TARDE_MIN: un test los compara). Las demás redes: 6 h (isDue). */

@@ -59,7 +59,7 @@ export function franjaDuracion(seg) {
 
 const formatoDe = (p) => p.formatoEditorial ?? p.formatoCreativo ?? `render: ${p.remotion ? `remotion-${p.remotion.plantilla ?? 'lista'}` : (p.formato ?? 'placas')}`;
 const barrioDe = (p) => p.barrio ?? p.remotion?.paradas?.[0]?.barrio ?? '(sin barrio)';
-const ganchoDe = (p) => p.slides?.find((s) => s.kind === 'cover')?.title ?? (p.remotion?.gancho?.lineas ?? []).join(' ') ?? '';
+export const ganchoDe = (p) => p.slides?.find((s) => s.kind === 'cover')?.title ?? (p.remotion?.gancho?.lineas ?? []).join(' ') ?? '';
 /** Retención (0 a 1) de una red, si da el tiempo medio visto. */
 function retencionDe(fuentes, seg) {
   for (const f of fuentes) {
@@ -153,7 +153,7 @@ export function observacionesPorRed({ hoy = new Date(), cola = COLA, pub = PUB, 
     const i = buscarInstagram(stem, p, ig);
     const b = p.facebook?.id ? fb.find((x) => String(x.id) === String(p.facebook.id) || String(x.id).endsWith(`_${p.facebook.id}`)) : null;
     // Dimensiones para aprender por red (dueño 20/12/2026): molde, tema, turno y tipo de gancho de la pieza.
-    const dims = { molde: post.molde ?? 'sin-molde', tema: post.barrio ?? post.tema ?? post.pillar ?? '(sin tema)', turno: franjaDe(post.publishAt), gancho: tipoDeGancho(ganchoDe(post)), prueba: post.prueba ?? null, edad: Math.floor((hoy.getTime() - Date.parse(`${post.date}T${post.publishAt ?? '12:00'}:00-03:00`)) / 3600e3) };
+    const dims = { molde: post.molde ?? 'sin-molde', tema: post.barrio ?? post.tema ?? post.pillar ?? '(sin tema)', turno: franjaDe(post.publishAt), gancho: tipoDeGancho(ganchoDe(post)), prueba: post.prueba ?? null, mundo: post.mundo ?? 'libre', edad: Math.floor((hoy.getTime() - Date.parse(`${post.date}T${post.publishAt ?? '12:00'}:00-03:00`)) / 3600e3) };
     if (t) filas.push({ stem, red: 'tiktok', corte: p.tiktok.corte ?? 'principal', vistas: n(t.view_count), retencion: retencionDe([t]), ...dims });
     if (y) filas.push({ stem, red: 'youtube', corte: p.youtube.corte ?? 'principal', vistas: n(y.viewCount), retencion: retencionDe([y]), ...dims });
     if (i) filas.push({ stem, red: 'instagram', corte: 'principal', vistas: n(i.insights?.views ?? i.insights?.reach), retencion: retencionDe([i.insights]), alcance: n(i.insights?.reach), envios: n(i.insights?.shares), guardados: n(i.insights?.saved), ...dims });

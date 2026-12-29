@@ -1,0 +1,45 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-29T11:00:00.628Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7724678876017821714",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-29T11:00:03.718Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1042599505324553",
+    "url": "https://www.facebook.com/reel/1042599505324553",
+    "format": "reel",
+    "at": "2026-12-29T11:00:24.546Z",
+    "texto_final": "¿Hielo en pleno verano o volante de carrera?\nFantasy Skate, en Villa Devoto, tiene pista techada y los patines van con la entrada. IronDriver, en Palermo, tiene simuladores con más de 200 autos y 200 circuitos. Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/fb/lugares/fantasy-skate\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de Fantasy Skate y de IronDriver",
+    "link_final": "https://www.chehagamos.com/fb/lugares/fantasy-skate"
+  },
+  "youtube": {
+    "id": "SxuB_2wnFSQ",
+    "url": "https://www.youtube.com/shorts/SxuB_2wnFSQ",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-29T11:00:29.032Z",
+    "titulo": "¿Pista de hielo o simulador de carreras? 2 planes en Buenos Aires #Shorts",
+    "huella": "chehagamos-2026-12-29-3",
+    "texto_final": "Dos planes bajo techo para un día de calor en Buenos Aires: patinar sobre hielo en Fantasy Skate, en Villa Devoto (sin reserva y con los patines incluidos en la entrada), o correr en los simuladores de IronDriver, en Palermo (con turno). Los dos son con entrada paga. ¿A o B? https://www.chehagamos.com/lugares/fantasy-skate\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de Fantasy Skate y de IronDriver\n\n#buenosaires #planes #quehacer",
+    "link_final": "https://www.chehagamos.com/lugares/fantasy-skate",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "id": "18137204686705402",
+    "permalink": "https://www.threads.com/@chehagamos/post/Dhh68QMvRGD",
+    "mode": "video",
+    "clave": "url:/lugares/fantasy-skate",
+    "at": "2026-12-29T11:01:15.983Z",
+    "texto_final": "¿Hielo en pleno verano o volante de carrera? Fantasy Skate, en Villa Devoto, tiene pista techada y los patines van con la entrada. IronDriver, en Palermo, tiene simuladores con más de 200 autos y 200 circuitos. Contanos: ¿A o B?\n\nhttps://www.chehagamos.com/th/lugares/fantasy-skate",
+    "link_final": "https://www.chehagamos.com/th/lugares/fantasy-skate"
+  }
+}

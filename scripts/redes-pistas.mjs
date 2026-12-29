@@ -21,11 +21,15 @@ import { fechaBA } from '../src/lib/fechaBA.ts';
 import { ENDPOINT, archivosEnv, loadKey } from './firecrawl-scrape.mjs';
 import { gastoHoy, leerLibro, registrarGasto } from './lib/firecrawl-gasto.mjs';
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
+import { idConocido, leerManual } from './social/instagram-manual.mjs';
 import { actualizarInteres } from '../src/events/interes.ts';
 
 export const CUENTAS = 'content/curaduria/cuentas-pistas.json';
 export const ESTADO = 'content/curaduria/pistas-estado.json';
 export const INFORME = 'content/curaduria/pistas-redes.md';
+/** Una lectura cada 2 s y freno a los 3 rechazos: la cuenta que lee es nueva (28/12/2026). */
+export const PAUSA_META_MS = 2000;
+export const FALLOS_META_MAX = 3;
 /** Interés por actividad (me gusta + comentarios de posts que la nombran): lo lee la portada, "Destacados de hoy". */
 export const INTERES = 'content/agenda/interes.json';
 export const META_BASE = 'https://graph.facebook.com/v23.0';
@@ -166,23 +170,34 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
   let permisoFirecrawl;
   const tope = Number(conf.topeMensualFirecrawl ?? 80);
   const dias = Number(conf.dias ?? 10);
-  const metaListo = String(env.IG_TOKEN ?? '').startsWith('EAA') && /^\d+$/.test(String(env.IG_USER_ID ?? ''));
+  // El número lo trae el secreto o lo encontró el robot de redes; con el de la cuenta cerrada no se pregunta nada (28/12/2026).
+  const idCuenta = idConocido(env, leerManual());
+  const metaListo = String(env.IG_TOKEN ?? '').startsWith('EAA') && idCuenta !== null;
+  if (!metaListo) estado.meta = { ultimo: hoy, resultado: 'falta IG_TOKEN o el número de la cuenta nueva' };
   const key = loadKey(env, archivosEnv());
   const mes = mesDe(hoy);
   const lecturas = [];
   const leidosConInteres = [];
+  let leidasMeta = 0;
+  let fallosSeguidos = 0;
   for (const c of elegirCuentas(conf.cuentas ?? [], estado.leidas ?? {}, porNoche)) {
     let posts = null;
     let via = '';
     const errores = [];
-    if (metaListo) {
+    // Tres rechazos seguidos: es el permiso o la cuenta, no una cuenta ajena. No se insiste con las que faltan (28/12/2026).
+    if (metaListo && fallosSeguidos >= FALLOS_META_MAX) errores.push(`Meta: no se insiste, ${FALLOS_META_MAX} rechazos seguidos`);
+    else if (metaListo) {
+      if (fetchImpl === fetch && lecturas.length) await new Promise((r) => setTimeout(r, PAUSA_META_MS));
       try {
-        posts = await leerMeta(c.handle, env, fetchImpl);
+        posts = await leerMeta(c.handle, { ...env, IG_USER_ID: idCuenta }, fetchImpl);
         via = 'Meta';
+        leidasMeta += 1;
+        fallosSeguidos = 0;
         estado.meta = { ultimo: hoy, resultado: 'ok' };
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e);
         errores.push(msg);
+        fallosSeguidos += 1;
         estado.meta = { ultimo: hoy, resultado: msg };
       }
     }
@@ -215,6 +230,7 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
     lecturas.push({ handle: c.handle, via: via || 'sin leer', error: posts ? '' : errores.join('; '), posts: nuevos });
     console.log(`pistas: @${c.handle} ${posts ? `${via}, ${nuevos.length} posts nuevos` : `no se pudo leer (${errores.join('; ')})`}`);
   }
+  if (metaListo) estado.meta = { ...estado.meta, leidas: leidasMeta, de: lecturas.length };
   estado.vistos = podarVistos(estado.vistos ?? {}, hoy);
   estado.leidas = Object.fromEntries(Object.entries(estado.leidas ?? {}).sort(([a], [b]) => a.localeCompare(b)));
   console.log(`pistas: créditos de Firecrawl en ${mes}: ${estado.creditos?.[mes] ?? 0} de ${tope}`);

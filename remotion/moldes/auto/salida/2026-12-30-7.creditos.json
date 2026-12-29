@@ -26,6 +26,33 @@
    "autor": "https://www.flickr.com/people/davidw/",
    "lic": "CC BY 2.0",
    "archivo": "Parque Thays Sculpture.jpg"
+  },
+  "ita": {
+   "medida": [
+    2312,
+    1668
+   ],
+   "autor": "Unknown authorUnknown author",
+   "lic": "Public domain",
+   "archivo": "Italpark pista autos chocadores.jpg"
+  },
+  "ma1": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Gobierno de la Ciudad de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Museo de Arquitectura y Diseño.jpg"
+  },
+  "ma2": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Marisay1973",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "La entrada del MARQ.jpg"
   }
  },
  "musica": {

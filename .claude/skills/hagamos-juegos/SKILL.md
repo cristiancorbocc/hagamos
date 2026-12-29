@@ -10,7 +10,8 @@ Reglas aprobadas y detalle de cada juego: `context/juegos-reglas.md`. Código: `
 Para lo visual, sumar `hagamos-ux-ui` e `impeccable`; para el código, `web-dev` y `hagamos-engineering`.
 
 ## Reglas del dueño (no se negocian)
-- Juegos es sección propia del menú. Sin registro para jugar (las cuentas son futuro y piden OK del dueño).
+- Juegos es sección propia del menú. Sin registro para jugar (las cuentas son futuro y piden OK del dueño), salvo
+  el **Pasaporche**, que ya tiene cuentas y su propia guía: `docs/PASAPORCHE.md`.
 - Cada partida cambia: primero lo que ese navegador no vio (memoria en localStorage, sin datos personales).
 - Partidas largas de varias rondas: mínimo ~20 min (por defecto ≈35). Formatos cortos aparte (Desafío del día: 5
   preguntas en ~2 min, iguales para todos por fecha de Buenos Aires, racha con 1 día de gracia por semana).

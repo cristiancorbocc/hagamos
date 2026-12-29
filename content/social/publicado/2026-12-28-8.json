@@ -1,0 +1,40 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-28T23:30:20.411Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7724501288028784647",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-28T23:30:23.497Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1469509238727332",
+    "url": "https://www.facebook.com/reel/1469509238727332",
+    "format": "reel",
+    "at": "2026-12-28T23:30:43.268Z",
+    "texto_final": "¿En qué barrio está el Abasto Shopping? ¿Y las Galerías Pacífico? ¿Y el Movistar Arena?\nJugá las tres rondas y contanos cuántas acertaste. Más juegos: https://www.chehagamos.com/fb/juegos",
+    "link_final": "https://www.chehagamos.com/fb/juegos"
+  },
+  "youtube": {
+    "id": "HdVCS5oTyPo",
+    "url": "https://www.youtube.com/shorts/HdVCS5oTyPo",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-28T23:30:51.893Z",
+    "titulo": "¿De qué barrio es el Movistar Arena? 3 lugares que casi todos erran #Shorts",
+    "huella": "chehagamos-2026-12-28-8",
+    "texto_final": "¿De qué barrio son el Abasto Shopping, las Galerías Pacífico y el Movistar Arena? Tres rondas para ver cuánto conocés Buenos Aires. https://www.chehagamos.com/juegos\n\nMúsica: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video).\n\n#buenosaires #barriosporteños #porteños",
+    "link_final": "https://www.chehagamos.com/juegos",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-25-7 (2026-12-25)",
+    "at": "2026-12-28T23:30:56.571Z"
+  }
+}

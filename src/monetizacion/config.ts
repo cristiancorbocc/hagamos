@@ -1,13 +1,11 @@
-// Monetización APAGADA por defecto (decisión del dueño, 11/12/2026: "Monetización: las 3 decisiones").
-// Para prender los links de Civitatis: pegá el código de afiliado entre las comillas de CIVITATIS_AFILIADO.
-// Vacío = no se ve ningún link de afiliado ni etiqueta en el sitio.
-export const CIVITATIS_AFILIADO = '';
+// Civitatis prendido el 28/12/2026 (alta confirmada por ellos el 22/12): número de afiliado del dueño, que es público
+// (viaja en cada link). Vacío = no se ve ningún link de Civitatis en el sitio.
+export const CIVITATIS_AFILIADO = '117587';
 
-/**
- * Nombre del parámetro con el que Civitatis identifica al afiliado.
- * A CONFIRMAR con el panel de afiliados del dueño (no se pudo verificar en una página pública).
- */
+/** Parámetro del afiliado (`?aid=`), según la página de afiliados de Civitatis. */
 export const CIVITATIS_PARAM = 'aid';
+/** Parámetro de campaña de Civitatis: ahí va la ubicación, para cruzar su panel con nuestro Analytics. */
+export const CIVITATIS_CAMPANIA = 'cmp';
 
 const CIVITATIS_HOSTS = ['civitatis.com', 'www.civitatis.com'];
 
@@ -17,7 +15,7 @@ export const afiliadoActivo = (codigo: string = CIVITATIS_AFILIADO): boolean => 
  * Devuelve el link de Civitatis etiquetado con el código de afiliado, o null si está apagado
  * o la URL no es de Civitatis (https). Nunca arma links hacia otros dominios.
  */
-export function civitatisUrl(url: string, codigo: string = CIVITATIS_AFILIADO, param: string = CIVITATIS_PARAM): string | null {
+export function civitatisUrl(url: string, codigo: string = CIVITATIS_AFILIADO, campania?: string): string | null {
   const c = codigo.trim();
   if (!c) return null;
   let u: URL;
@@ -27,7 +25,8 @@ export function civitatisUrl(url: string, codigo: string = CIVITATIS_AFILIADO, p
     return null;
   }
   if (u.protocol !== 'https:' || !CIVITATIS_HOSTS.includes(u.hostname)) return null;
-  u.searchParams.set(param, c);
+  u.searchParams.set(CIVITATIS_PARAM, c);
+  if (campania) u.searchParams.set(CIVITATIS_CAMPANIA, campania);
   return u.toString();
 }
 
@@ -76,7 +75,7 @@ export const GYG_POR_LUGAR: Readonly<Record<string, TourGygDato>> = {
   colonia: { url: 'https://www.getyourguide.com/colonia-del-sacramento-l1111/', titulo: 'Uruguay in a day', gancho: 'Ferry day trips across the river to the old town of Colonia del Sacramento, a UNESCO World Heritage Site.', cta: 'See Colonia day trips' },
 };
 
-/** Tarjeta de GetYourGuide: la arma `ToursGuiados` (Afiliado.tsx). */
+/** Tarjeta de un socio de tours: la arma `ToursGuiados` o `ToursCivitatis` (Afiliado.tsx). */
 export interface TourGygDato {
   url: string;
   titulo: string;
@@ -102,6 +101,31 @@ export const GYG_TOUR_PROVINCE: TourGygDato = {
   gancho: 'Day trips with transport to Tigre, estancias and towns around Buenos Aires.',
   cta: 'See day trips',
 };
+
+/**
+ * Civitatis en las páginas en español (28/12/2026): páginas abiertas y verificadas ese día, una por lugar. Los ganchos
+ * dicen solo lo que figura en cada página, sin precios ni horarios.
+ */
+const CIV = 'https://www.civitatis.com/ar/';
+const CIV_TIGRE: TourGygDato = { url: `${CIV}tigre/`, titulo: 'Recorré el Delta en barco', gancho: 'Paseos en barco y excursiones a Tigre, con salidas desde Buenos Aires.', cta: 'Ver paseos en Tigre' };
+const CIV_ARECO: TourGygDato = { url: `${CIV}san-antonio-de-areco/`, titulo: 'Un día de campo en Areco', gancho: 'Tours por el pueblo, visitas a estancias y paseos a caballo.', cta: 'Ver tours en Areco' };
+export const CIVITATIS_POR_LUGAR: Readonly<Record<string, TourGygDato>> = {
+  'teatro-colon': { url: `${CIV}buenos-aires/teatro-colon/`, titulo: 'Conocé el Colón por dentro', gancho: 'Entradas y visitas guiadas por uno de los teatros más famosos del mundo.', cta: 'Ver visitas al Teatro Colón' },
+  'cementerio-recoleta': { url: `${CIV}buenos-aires/free-tour-cementerio-recoleta/`, titulo: 'Recorrelo con un guía', gancho: 'Un free tour por las tumbas más célebres de Recoleta y sus historias.', cta: 'Ver el tour por Recoleta' },
+  'cementerio-chacarita': { url: `${CIV}buenos-aires/tour-cementerio-chacarita/`, titulo: 'Las historias de la Chacarita', gancho: 'Un tour en español por el cementerio donde está la tumba de Carlos Gardel.', cta: 'Ver el tour por la Chacarita' },
+  'museo-pasion-boquense': { url: `${CIV}buenos-aires/entradas-bombonera-museo-pasion-boquense/`, titulo: 'Entrá al mundo Boca', gancho: 'Entradas al Museo de la Pasión Boquense, el museo del club.', cta: 'Ver entradas al museo' },
+  'estadio-monumental-river': { url: `${CIV}buenos-aires/entrada-museo-river-estadio-monumental/`, titulo: 'Viví el Monumental por dentro', gancho: 'Entrada al Museo River, que podés completar con la visita al estadio.', cta: 'Ver entradas al Museo River' },
+  caminito: { url: `${CIV}buenos-aires/free-tour-boca/`, titulo: 'La Boca con un guía', gancho: 'Un free tour por las calles de La Boca, entre fútbol y tango.', cta: 'Ver el tour por La Boca' },
+  tigre: CIV_TIGRE,
+  colonia: { url: `${CIV}colonia-sacramento/`, titulo: 'Colonia con un guía', gancho: 'Paseos guiados y actividades en la ciudad colonial a orillas del Río de la Plata.', cta: 'Ver tours en Colonia' },
+  'san-antonio-de-areco': CIV_ARECO,
+};
+export const CIVITATIS_POR_ESCAPADA: Readonly<Record<string, TourGygDato>> = {
+  tigre: CIV_TIGRE,
+  campanopolis: { url: `${CIV}buenos-aires/excursion-campanopolis/`, titulo: '¿Sin auto? Andá en excursión', gancho: 'Una excursión desde Buenos Aires a la aldea de estilo medieval.', cta: 'Ver la excursión' },
+  'san-antonio-de-areco': CIV_ARECO,
+};
+export const CIVITATIS_BA: TourGygDato = { url: `${CIV}buenos-aires/`, titulo: '¿Preferís ir con un guía?', gancho: 'Tours por los barrios, bus turístico, shows de tango y excursiones, todo en español.', cta: 'Ver tours en Buenos Aires' };
 
 /** Ficha “Destacado”: datos de una sala o lugar que pagó. Vacía = no se muestra nada. */
 export interface Destacado {

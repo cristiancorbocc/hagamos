@@ -91,7 +91,7 @@ jobs:
     needs: ver
     if: needs.ver.outputs.faltan != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     permissions:
       contents: write
     strategy:
@@ -126,6 +126,20 @@ jobs:
           npm ci --prefix remotion --no-audit --no-fund
           npm install --prefix remotion --no-save --no-audit --no-fund @remotion/motion-blur@4.0.549
           pip install -q --require-hashes -r scripts/social/requirements-tts.txt
+      # Control de audio (dueño, 29/12/2026: «Agrega el control del audio al robot»): el transcriptor va en su propio entorno,
+      # con versiones y huellas fijas. Si no se puede instalar, el video sale igual y queda el aviso.
+      - name: Modelo del transcriptor (caché)
+        continue-on-error: true
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-faster-whisper-small-536b0662
+      - name: Instalar el transcriptor
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          python3 -m venv "$RUNNER_TEMP/oir"
+          "$RUNNER_TEMP/oir/bin/pip" install -q --require-hashes --only-binary :all: -r scripts/social/requirements-oir.txt
       - name: Armar y renderizar
         env:
           STEM: ${{ matrix.stem }}
@@ -136,8 +150,27 @@ jobs:
           [ "$BASE" != "$STEM" ] && CORTE="${STEM#*.}"
           case "$CORTE" in ''|tiktok|youtube) ;; *) echo "corte inválido"; exit 1;; esac
           case "$BASE" in reserva-*) case "${BASE#reserva-}" in ''|*[!a-z0-9-]*) echo "nombre inválido"; exit 1;; esac;; *[!0-9-]*|'') echo "nombre inválido"; exit 1;; esac
-          node remotion/moldes/herramientas/auto-pieza.mjs "remotion/moldes/auto/piezas/$BASE.json" $CORTE
-          (cd remotion && npx remotion render moldes/src/auto.ts auto "../remotion/moldes/auto/salida/$STEM.mp4" --public-dir moldes/public --concurrency 2 --log warn)
+          armar() {
+            node remotion/moldes/herramientas/auto-pieza.mjs "remotion/moldes/auto/piezas/$BASE.json" $CORTE
+            (cd remotion && npx remotion render moldes/src/auto.ts auto "../remotion/moldes/auto/salida/$STEM.mp4" --public-dir moldes/public --concurrency 2 --log warn)
+          }
+          # 0: se puede usar (bien, para revisar o sin control por una falla del transcriptor); 3: falta voz o el sonido está roto.
+          audio() {
+            if ! timeout 300 "$RUNNER_TEMP/oir/bin/python" scripts/social/oir.py "remotion/moldes/auto/salida/$STEM.mp4" "$RUNNER_TEMP/oido.json"; then
+              echo "::warning::$STEM: no se pudo controlar el audio; el video sigue."; return 0
+            fi
+            local sale=0
+            node scripts/social/control-audio.mjs "$STEM" "$RUNNER_TEMP/oido.json" || sale=$?
+            [ "$sale" = 3 ] && return 3
+            [ "$sale" = 0 ] || echo "::warning::$STEM: falló el control de audio (código $sale); el video sigue."
+            return 0
+          }
+          armar
+          if ! audio; then
+            echo "::warning::$STEM: el audio salió mal; se arma otra vez."
+            armar
+            audio || { echo "::error::$STEM: el audio sigue mal después de rearmarlo; no pasa a la cola."; exit 1; }
+          fi
           # Créditos y hoja de cuadros: solo del video principal (los cortes usan las mismas fotos y música).
           if [ -z "$CORTE" ]; then
             cp remotion/moldes/public/auto/creditos.json "remotion/moldes/auto/salida/$STEM.creditos.json"
@@ -165,7 +198,7 @@ jobs:
           node scripts/social/almacen-videos.mjs guardar "remotion/moldes/auto/salida/$STEM.mp4"
           # Se rehizo: el vale de la versión anterior sale de la cola para que entre la nueva (un .mp4 puesto a mano no se toca).
           git rm -q --ignore-unmatch -- "public/redes/v/$STEM.mp4.nube.json"
-          for f in "remotion/moldes/auto/salida/$STEM.creditos.json" "remotion/moldes/auto/salida/$STEM.hoja.jpg"; do [ -f "$f" ] && git add -- "$f"; done
+          for f in "remotion/moldes/auto/salida/$STEM.creditos.json" "remotion/moldes/auto/salida/$STEM.hoja.jpg" "remotion/moldes/auto/salida/$STEM.audio.json"; do [ -f "$f" ] && git add -- "$f"; done
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet && exit 0

@@ -1,65 +1,65 @@
 {
-  "fecha": "2026-12-21",
+  "fecha": "2026-12-28",
   "numeros": [
     {
       "id": "N1",
       "nombre": "Personas por semana",
       "porque": "Es la meta madre: 2.000 en diciembre (desde 2027, el mes anterior + 20 %); todo lo demás explica por qué llegamos o no.",
-      "actual": 198,
-      "previo": 227,
+      "actual": 769,
+      "previo": 194,
       "meta": 452,
       "unidad": "visitas",
-      "pctMeta": 44,
-      "tendencia": "▼ 13 %",
-      "detalle": "Meta del mes: 523 de 2.000 (26.2 %)."
+      "pctMeta": 170,
+      "tendencia": "▲ 296 %",
+      "detalle": "Meta del mes: 1.290 de 2.000 (64.5 %)."
     },
     {
       "id": "N2",
       "nombre": "Personas desde Google",
       "porque": "El canal que escala solo (SEO/GEO) y el que más decide qué contenido hacer.",
-      "actual": 124,
-      "previo": 139,
+      "actual": 278,
+      "previo": 124,
       "meta": 181,
       "unidad": "visitas",
-      "pctMeta": 69,
-      "tendencia": "▼ 11 %",
+      "pctMeta": 154,
+      "tendencia": "▲ 124 %",
       "detalle": ""
     },
     {
       "id": "N3",
       "nombre": "Personas desde redes",
       "porque": "Mide si las 5 redes traen gente al sitio y no solo vistas.",
-      "actual": 27,
-      "previo": 11,
+      "actual": 15,
+      "previo": 27,
       "meta": 113,
       "unidad": "visitas",
-      "pctMeta": 24,
-      "tendencia": "▲ 145 %",
-      "detalle": "Por red (28 días): facebook 5 · whatsapp 5 · instagram 3 · threads 1."
+      "pctMeta": 13,
+      "tendencia": "▼ 44 %",
+      "detalle": "Por red (28 días): instagram 47 · facebook 6 · whatsapp 5 · threads 1."
     },
     {
       "id": "N4",
       "nombre": "Personas desde IAs",
       "porque": "Mide si ChatGPT, Gemini y compañía nos recomiendan (GEO/AEO).",
-      "actual": 1,
-      "previo": 0,
+      "actual": 317,
+      "previo": 1,
       "meta": 23,
       "unidad": "visitas",
-      "pctMeta": 4,
-      "tendencia": "nuevo (la semana anterior fue 0)",
+      "pctMeta": 1378,
+      "tendencia": "▲ (de 1 a 317, base chica)",
       "detalle": ""
     },
     {
       "id": "N5",
       "nombre": "Acciones de valor por cada 100 personas",
       "porque": "Dice si la gente que llega hace algo útil (compartir por WhatsApp o guardar), no solo mira.",
-      "actual": 3.6,
-      "previo": 3.8,
+      "actual": 2.1,
+      "previo": 3.6,
       "meta": 5,
       "unidad": "por 100",
-      "pctMeta": 72,
-      "tendencia": "▼ 5 %",
-      "detalle": "14 acciones (WhatsApp + guardar) en 28 días entre 390 personas. \"Cómo llegar\": todavía sin evento en GA4."
+      "pctMeta": 42,
+      "tendencia": "▼ 42 %",
+      "detalle": "23 acciones (WhatsApp + guardar) en 28 días entre 1080 personas. \"Cómo llegar\": todavía sin evento en GA4."
     }
   ]
 }

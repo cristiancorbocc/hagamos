@@ -46,4 +46,6 @@ export const ESCAPADA_PHOTOS: Readonly<Record<string, PlacePhoto>> = {
   "brandsen": {"file":"Estación Coronel Brandsen - Abril 2023 (5).jpg","author":"Hurfer","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Coronel_Brandsen_-_Abril_2023_(5).jpg"},
   "altamirano": {"file":"Altamirano, Buenos Aires, Argentina - Abril 2023 (2).jpg","author":"Hurfer","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Altamirano,_Buenos_Aires,_Argentina_-_Abril_2023_(2).jpg"},
   "villa-lia": {"file":"Entrada a Villa Lia.jpg","author":"Delotrooladoo","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Entrada_a_Villa_Lia.jpg"},
+  "salto": {"file":"Salto(BA) Balneario 001.jpg","author":"Germanramos","license":"CC0","licenseUrl":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","page":"https://commons.wikimedia.org/wiki/File:Salto(BA)_Balneario_001.jpg"},
+  "suipacha": {"file":"242 Iglesia de Suipacha.jpg","author":"Ulises Icardi","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:242_Iglesia_de_Suipacha.jpg"},
 };

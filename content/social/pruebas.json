@@ -3,19 +3,42 @@
   "pruebas": [
     {
       "id": "gratis-finde-con-eventos",
-      "hipotesis": "Los «gratis este finde» con eventos reales llegan a mucha más gente que una pieza común.",
+      "hipotesis": "Los «gratis este finde» con eventos reales, que en Instagram rinden 10 veces lo normal, también levantan en TikTok.",
       "cambio": "«Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día (\"evento\": \"<id>\").",
       "aplica": {
         "molde": "gratis-y-bueno"
       },
-      "red": "instagram",
-      "campo": "alcance",
+      "red": "tiktok",
+      "campo": "vistas",
       "horas": 48,
-      "umbral": 500,
+      "umbral": 180,
       "piezas": 6,
       "aciertos": 4,
       "inicio": "2026-12-29",
       "lectura": "2027-01-11",
+      "estado": "abierta",
+      "decision": null,
+      "resultado": {
+        "medidas": 0,
+        "aciertos": 0,
+        "valores": {}
+      }
+    },
+    {
+      "id": "se-termina-fecha",
+      "hipotesis": "Decir el día exacto en el gancho apura más que «se terminan».",
+      "cambio": "El gancho de «se termina» dice el día («Hasta el domingo: 3 planes gratis»). Todo lo demás igual.",
+      "aplica": {
+        "molde": "se-termina"
+      },
+      "red": "tiktok",
+      "campo": "vistas",
+      "horas": 48,
+      "umbral": 161,
+      "piezas": 4,
+      "aciertos": 3,
+      "inicio": "2026-12-31",
+      "lectura": "2027-01-13",
       "estado": "abierta",
       "decision": null,
       "resultado": {

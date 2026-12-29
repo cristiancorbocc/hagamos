@@ -1,0 +1,25 @@
+{
+  "guion": "67ab59f39970e488",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4335310,
+  "seconds": 38.5,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-28",
+    "molde": "gratis-y-bueno",
+    "musica": "Música: «Club Diver», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-28T14:34:02.642Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "bb00f17c458be7c3175d12af5e5679c33cda194cc6e4cc3eaa2281609df96d93"
+}

@@ -43,6 +43,8 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
      `banco-commons.mjs buscar`. El crédito con autor y licencia sale solo. No busques en flickr.com con un script.
    - También Commons en vivo si abre desde tu entorno (licencia CC0, dominio público, CC BY o CC BY-SA, autor conocido).
    - Lado corto ≥ 1080 px. Gente de fondo o de espaldas está bien; lo que no va es una cara reconocible como protagonista.
+   - **Variedad (dueño, 28/12/2026, «chequea todo para los próximos videos»):** una foto distinta cada 3 tomas como mínimo, ninguna más de 3 veces, 2 por lado en «A o B» y 2 por día en «Gratis y bueno» (el robot frena: `problemasDeFotos`). Buscá en Commons por categoría si el buscador falla. Mirá cada foto: lo que se ve tiene que ser lo que dice la voz (una estatua cualquiera no va cuando se nombra a Minujín o Botero; una lápida no va en «seis columnas»), sin carteles de marcas ni afiches con caras.
+   - **Sin relleno:** un «detalle más» no repite lo que ya dijo el gancho (el barrio, el año). El mismo tema (tres teatros, tres museos) no llena el día.
    - La toma que nombra o muestra un lugar tiene que ser ese lugar. Las demás (ambiente: ciudad, comida, tango, río,
      público) pueden ser **ilustrativas** con «Fotos ilustrativas» en el texto de la publicación. No cambies de tema
      porque falten fotos exactas de todo. Nunca IA, Google Maps ni Unsplash.
@@ -127,11 +129,53 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
 Al terminar, respondé en 5 líneas: tema, datos clave con su fuente, fotos elegidas, música, y cualquier duda.
 
 **Gratis y bueno, «este finde» o «esta semana» solo con eventos (auditoría aprobada por el dueño el 21/12/2026):** los tres reels que llegaron a ~1.380 personas (15, 16 y 18/12) mostraban eventos con día y lugar. Si el gancho promete el finde o la semana, cada día lleva `"evento": "<id>"` de `content/curated-events.json` o `content/events.json`, con `free: true` y ese día; el robot frena si falta (`scripts/social/gratis-con-fecha.mjs`). Con lugares de siempre, el gancho es «3 paseos gratis». El título sale completo sobre la foto del primer día desde el cuadro 0: esa foto tiene que ser la más fuerte.
-**Prueba del 29/12 al 9/1:** 6 piezas «gratis este finde» con eventos reales, una por día como mucho. Anda si 4 de 6 superan 500 de alcance en Instagram a las 48 h; si no, vuelve a su peso normal. Está en `content/social/pruebas.json` (`gratis-finde-con-eventos`): el plan le reserva el turno y el robot la mide y la cierra.
+**Se termina (28/12/2026):** cada plan necesita una fuente que diga que termina («hasta el…», «última función», «cierre»). La última fecha que lista LINDA no alcanza: muestra solo las próximas dos semanas de un show que puede seguir. Mirá la boletería de la sala: si vende fechas posteriores, no va. «No vuelven» solo si la fuente lo dice; si no, `"total": ["DESPUÉS", "YA FUE"]`.
+**Prueba del 29/12 al 9/1:** 6 piezas «gratis este finde» con eventos reales, una por día como mucho. Anda si 4 de 6 superan 180 vistas en TikTok a las 48 h (cambiado el 28/12: Instagram va a mano y no se puede medir solo); si no, vuelve a su peso normal. Está en `content/social/pruebas.json` (`gratis-finde-con-eventos`): el plan le reserva el turno y el robot la mide y la cierra.
 
 **¿De qué barrio es? (`"componente": "barrio"`, modelo `reserva-barrio-casa-rosada-kavanagh-congreso.json`, 21/12/2026):** 3 rondas con 3 barrios **oficiales** cada una («Congreso», «Abasto» u «Once» son zonas, no opciones). Cada ronda lleva `"geo"` (nombre de `remotion/moldes/datos/barrios-svg.json`) y `"punto": [lat, lon]`: el robot comprueba el barrio por coordenadas y frena si no coincide. Si dos fuentes oficiales dan barrios distintos, ese lugar no va. **El nombre del lugar nunca dice el barrio** (dueño, 27/12/2026: «En el nombre del lugar no tiene que estar el barrio, porque si no el juego no tiene sentido»): nada de «Estación Retiro» ni «Bosques de Palermo»; el robot lo frena. Tampoco lo adelantan los textos de las redes. Tres barrios correctos distintos; la voz solo nombra el lugar («Primera: la Casa Rosada») y las opciones se leen en pantalla: si las dice todas, el video pasa los 45 s. El cierre (`fin.lineas`) lleva 2 líneas, no 3.
 **El barrio que no te contaron (`"componente": "rincon"`, modelo `reserva-rincon-iglesia-rusa-san-telmo.json`, 21/12/2026):** un rincón que parece de otro lado, dentro de una manzana con cuatro calles. `"rincon": { "centro": [lat, lon] }` y en `corte.mapa.calles` las cuatro calles con su nombre de OpenStreetMap y su lado (n, e, s, o); el robot baja el mapa real y frena si no se cruzan o el lugar queda afuera. El año va con «DESDE»: usá uno sin discusión entre fuentes.
 **La pregunta del rincón nombra el lugar (dueño, 27/12/2026: «¿Borges laburó acá?» no decía dónde):** nunca «acá» ni «esto». La pieza lleva `"nombre"` y ese nombre entero va dentro de la pregunta, en las tres versiones y en `corte.gancho.pregunta` (hasta 4 renglones): «¿La Casa Viacava está en Milán? No. Está en Almagro.». Después de la pregunta la voz contesta «Sí» o «No» y el sello copia esa palabra solo; `corte.gancho.tNo` apunta a ella. El robot frena si falta algo o si la placa y la voz no coinciden (también en «¿Mito o verdad?»).
+
+## Los cuatro mundos (dueño, 28/12/2026)
+«Hay láser, hay paintball, hay kartings… obviamente que son pagas, pero el objetivo es ser inspiradores». «Speakeasy, la noche de Buenos Aires». «Planes más innovadores… ferias con asado». La mitad de los turnos trae un mundo en `plan.md`; va en la cola como `"mundo"`.
+- **De dónde sacar el tema:** `src/places/places.ts` por `kind`. `adrenalina`: Experiencia, Juegos, Deporte y aventura. `noche`: Coctelería, Cervecería, Boliche, Terraza, Música en vivo, Stand-up. `comer`: Parrilla, Bodegón, Pizzería, Restaurante, Feria y mercado. `distinto`: lo raro o lo nuevo (Teatro Ciego, Bar Mágico, vuelo en simulador) y eventos de la agenda (ferias de comida y fuegos, fiestas temáticas). Corré antes `sin-repetir.mjs <fecha>`.
+- **Contá qué se vive, no la historia del lugar:** qué hacés al entrar, con quién ir, qué sentís, qué lo hace distinto. Ej.: «Entrás por una puerta que no dice nada y adentro hay un bar de los años veinte». Nada de años, leyes ni arquitectos como eje. En `ciudad-numeros`, el número es de la experiencia (metros de pista, cantidad de salas), con fuente.
+- **Se paga y se dice:** «con entrada paga» o «se reserva»; sin precios. Nunca lo presentes como gratis.
+- **Fuente:** la web oficial del lugar vale como oficial. **Fotos:** las del lugar en su propia web van como `"prensa"`; el ambiente (barra, tragos, fuego, luces), de Pexels con «Fotos ilustrativas».
+- **La noche:** para mayores de 18 y sin invitar a tomar de más; los bares escondidos se nombran, no se arruina la sorpresa de cómo se entra si el lugar la cuida.
+
+## Armá tu salida (`"componente": "salida"`, modelo `reserva-salida-villa-crespo.json`; conectado el 28/12/2026)
+Una noche entera en un barrio: previa, cena y cierre, a pie. Va solo en turnos de noche y siempre con `"mundo": "noche"`.
+- **Paradas:** `"salida": { "paradas": ["<id>", "<id>", "<id>"] }`, ids de `src/places/places.ts` con coordenadas, en el orden en que se camina y los
+  tres del barrio de `corte.gancho.barrio`. Bar o coctelería, lugar para comer, y música en vivo, boliche o stand-up; tres tipos distintos.
+  Ninguno en los últimos 30 días (`sin-repetir.mjs <fecha>`). El robot frena si uno queda en otro barrio, es un museo o no se llega a pie.
+- **Mapa:** el robot dibuja las calles y el recorrido real, y pone los kilómetros y los minutos. La voz no los dice. Probalo antes con
+  `node remotion/moldes/herramientas/mapa-salida.mjs <pieza>`: guarda el mapa en `auto/mapas/`; subilo con la pieza.
+- **Cuándo:** los tres tienen que abrir la noche que decís («¿Viernes…?»), con fuente. Si no se confirma, el gancho no nombra el día.
+  Un cierre con agenda (recital, big band) se cuenta como lo que suele haber, salvo que la fuente traiga la fecha.
+- **Los tres guiones dicen las palabras que usan las marcas** (`@p2:cenar`, `@p3:bailá`): si un corte cambia una, el robot frena.
+- **Cola:** `link` a `https://www.chehagamos.com/arma-tu-salida`, y una placa por parada: `{ "kind": "item", "lugar": "<id>", "title": "<nombre>" }`,
+  para que ningún lugar se repita en el mes. Se paga y se dice en el texto, sin precios.
+
+## Plan según el cielo (`"componente": "cielo"`, modelo `reserva-cielo-calor.json`; conectado el 28/12/2026)
+Tres planes para el clima de ESE día. `plan.md` lo pide solo si el pronóstico es noticia (tormenta, 32 °C o más, 12 °C o menos) y dice cuál.
+- **Pieza:** `"cielo": { "tipo": "lluvia|calor|frio", "planes": ["<id>", "<id>", "<id>"] }` con ids de `src/places/places.ts`, y `corte.clima` igual al
+  tipo. `corte.pron` va vacío (`{}`): el robot pone el número real y su fuente. `"ejemplo"` es solo del modelo: en una pieza con fecha no va.
+- **La voz no dice grados ni porcentaje** (el pronóstico se mueve). El gancho pregunta y contesta «¡Mejor!»: «¿Te derretís de calor? ¡Mejor!».
+- **Los tres planes sirven para ese cielo y abren ese día**, con fuente. Lluvia: bajo techo (el robot frena los de aire libre). Calor: hielo, agua,
+  helado, terraza al caer el sol. Frío: adentro y caliente. Cada uno abre con su verbo: PATINÁ, PEDÍ, SUBÍ.
+- **Cola:** `"cielo": "<tipo>"`, el `"mundo"` del plan y una placa por plan con su `lugar`. Si el tiempo cambia, en el turno entra una reserva sola.
+- Si el armado frena porque el pronóstico cambió, va otro molde con el porqué en `"cambioDePlan"`. Nunca es una reserva.
+
+## La historia detrás (`"componente": "historia"`, modelo `reserva-historia-obelisco.json`; conectado el 28/12/2026)
+Un lugar y el dato que nadie cuenta. Una por semana como mucho (el dueño pidió menos cultura) y nunca en un turno con mundo.
+- **`"nombre"`** entero en la primera frase de las tres versiones. El gancho es la pregunta y `gancho.sello` es la respuesta que dice la voz.
+- **`corte.tiempos`:** 3 o 4, en orden, el último siempre HOY (qué se puede hacer ahí). Tipos: `cuenta` (cuadritos que se encienden hasta `total`: días,
+  años, salas; hasta 60), `archivo` (foto vieja enmarcada con `pie`: qué se ve y de qué año) y `foto` (entera). `dato` es el sello que cae con la voz.
+- **Fotos:** las viejas, de Commons en dominio público, y `pie` con el año de la foto (no el del hecho que se cuenta, si es otro). Una foto que no es del
+  lugar lleva `"ilustrativa": true`.
+- **Fuente oficial**; personas con nombre y apellido. Mejor si termina en algo para hacer que en una fecha.
+- **Cola:** una placa con el `lugar`; el molde ya cuenta solo para el tope de 2 historias por semana.
 
 ## Ajustes de la semana
 Los reescribe la rutina de redes los lunes a las 06:00 a partir de `content/social/datos/LEARNINGS.md` (dueño,

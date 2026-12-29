@@ -34,9 +34,10 @@ import { SPECS, ganchoAparte, recortarHashtags } from './buenas-practicas.mjs';
 import { FEED_DESDE, SERIES, anotarSecuencia, hiloDe, serieDe } from './feed-armonia.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { estaPodada } from './podar-medios.mjs';
-import { REDES_BASE, anotarReintento, cerrada, igPausado, planDelReintento, sinPausadas } from './reintento.mjs';
+import { RUTA as RUTA_MANUAL, idConocido, idDeLaPagina, leerManual, lecturaDeApi, sumarLectura, tocaLeerApi } from './instagram-manual.mjs';
+import { REDES_BASE, anotarReintento, cerrada, frenoEscrituraIg, igPausado, planDelReintento, sinPausadas } from './reintento.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
-import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
+import { anotarHistorial, creditosDeVideo, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
 import * as X from './x.mjs';
 import { SEGUIDORES_MINIMOS, TRIAL_PARAMS, esPrueba, idsDePrueba, rechazoDePrueba, seguidoresInstagram } from './reels-prueba.mjs';
 import { motivoMeta } from './meta-errores.mjs';
@@ -207,7 +208,10 @@ const igReady = () => Boolean(env.IG_TOKEN && env.IG_USER_ID) && !igPausado();
  * @param {any} path
  * @param {any} [opts]
  */
-const ig = (path, opts = {}) => api(`${IG}${path}`, { token: env.IG_TOKEN, ...opts });
+const ig = async (path, opts = {}) => {
+  frenoEscrituraIg(opts.method);
+  return api(`${IG}${path}`, { token: env.IG_TOKEN, ...opts });
+};
 
 /**
  * @param {Post} post
@@ -302,9 +306,9 @@ async function igStories(urls, isVideo) {
 }
 
 /** Datos para que el agente aprenda: cuenta, últimas publicaciones con métricas y comentarios (sin nombres de usuario). */
-async function igSync() {
-  const account = await ig(`/${env.IG_USER_ID}?fields=followers_count,follows_count,media_count`);
-  const { data: media = [] } = await ig(`/${env.IG_USER_ID}/media?fields=id,caption,media_type,timestamp,permalink,like_count,comments_count&limit=20`);
+async function igSync({ propios = true, cuantas = 20, cuenta = env.IG_USER_ID } = {}) {
+  const account = await ig(`/${cuenta}?fields=followers_count,follows_count,media_count`);
+  const { data: media = [] } = await ig(`/${cuenta}/media?fields=id,caption,media_type,timestamp,permalink,like_count,comments_count&limit=${cuantas}`);
   for (const m of media) {
     try {
       // Sonda real del 18/12/2026 (content/social/meta-sonda.json): en reels Meta NO da follows, profile_visits ni
@@ -325,7 +329,7 @@ async function igSync() {
     } catch (e) {
       m.insights = { error: String(e.message).slice(0, 120) };
     }
-    if (m.comments_count > 0) {
+    if (propios && m.comments_count > 0) {
       const { data: comments = [] } = await ig(`/${m.id}/comments?fields=id,text,timestamp,replies{id,from}&limit=50`);
       // Sin nombre de usuario: no guardamos datos personales. Solo si ya respondimos nosotros.
       m.comments = comments.map((/** @type {any} */ c) => ({
@@ -339,7 +343,7 @@ async function igSync() {
   }
   // Los reels de prueba no siempre aparecen en la lista del perfil: se piden por id para poder compararlos.
   const vistos = new Set(media.map((/** @type {any} */ m) => m.id));
-  for (const id of idsDePrueba()) {
+  for (const id of propios ? idsDePrueba() : []) {
     if (vistos.has(id)) {
       media.find((/** @type {any} */ m) => m.id === id).prueba = true;
       continue;
@@ -353,6 +357,25 @@ async function igSync() {
     }
   }
   return { fetchedAt: new Date().toISOString(), account, media };
+}
+
+/** Cuenta que se sube a mano: baja los números de sus reels, solo lectura (dueño, 28/12/2026). Un error no frena a las otras redes. */
+async function igLeerManual() {
+  const manual = leerManual() ?? { cuenta: '@chehagamos.ba', desde: '2026-12-25' };
+  const at = new Date().toISOString();
+  let idCuenta = idConocido(env, manual);
+  try {
+    idCuenta ??= idDeLaPagina(await ig(`/${env.FB_PAGE_ID}?fields=instagram_business_account{id,username}`));
+    const dir = 'content/social/cola';
+    const cola = readdirSync(dir).filter((f) => /^\d{4}-\d\d-\d\d.*\.json$/.test(f)).map((f) => ({ stem: f.slice(0, -5), post: readJson(`${dir}/${f}`, {}) }));
+    const { sinPieza, ...lectura } = lecturaDeApi(await igSync({ propios: false, cuantas: 50, cuenta: idCuenta }), cola, at);
+    writeJson(RUTA_MANUAL, { ...sumarLectura(manual, lectura), idCuenta, apiAt: at, apiError: null, sinPieza });
+    return `Instagram: ${lectura.piezas.length} reels leídos, ${sinPieza.length} sin pieza (solo lectura; se sube a mano)`;
+  } catch (e) {
+    const apiError = String(e.message).slice(0, 160);
+    writeJson(RUTA_MANUAL, { ...manual, idCuenta, apiAt: at, apiError });
+    return `Aviso: Instagram no dejó leer las métricas (${apiError})`;
+  }
 }
 
 /**
@@ -435,6 +458,22 @@ export async function ttEstado(publishId, token, { intentos = 12, espera = 10_00
     if (i < intentos - 1) await new Promise((r) => setTimeout(r, espera));
   }
   return ultimo;
+}
+
+/**
+ * Envíos a la bandeja que quedaron sin estado final (dueño, 28/12/2026: "No veo el contenido en la bandeja de entrada de
+ * TikTok"): TikTok puede seguir procesando después de los 2 min de ttEstado. Cada corrida los vuelve a mirar por 24 h.
+ * @param {{ stem: string, pub: any }[]} registros
+ * @param {number} ahora
+ * @returns {{ stem: string, pub: any }[]}
+ */
+export function ttSinConfirmar(registros, ahora) {
+  return registros.filter(({ pub }) => {
+    const t = pub?.tiktok;
+    if (t?.mode !== 'bandeja' || !t.publish_id) return false;
+    const edad = ahora - Date.parse(t.at);
+    return edad >= 0 && edad <= 24 * 3_600_000 && (t.estado === 'SIN_DATO' || String(t.estado ?? '').startsWith('PROCESSING'));
+  });
 }
 
 /**
@@ -1175,6 +1214,8 @@ export async function main() {
     }
     if (!DRY) writeJson(repliesPath, replies);
     report.push(`Instagram: ${sent} respuestas enviadas`);
+  } else if (igPausado() && !DRY && env.IG_TOKEN && tocaLeerApi(leerManual(), fechaBA(new Date()), fechaBA)) {
+    report.push(await igLeerManual());
   } else report.push(igPausado() ? 'Instagram: en pausa (content/social/PAUSA-instagram); las demás redes siguen' : 'Instagram: sin credenciales (no se publica)');
 
   // 1b) Threads: renovar el token largo (60 días) cada 7. Un error acá no frena a las otras redes.
@@ -1483,6 +1524,8 @@ export async function main() {
       const nowMs = Date.now();
       const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: leerHistorial(), mode: thModoDe(post), hayVideo: existsSync(videoFile), videoUrl });
       if (DRY) log(`[prueba] ${mostrarPrueba(prep, now)}`);
+      // Dueño, 28/12/2026: «subas todo vídeo. Ya no más texto». Sin el video no sale texto: queda en rojo y se reintenta.
+      else if (thModoDe(post) === 'video' && prep.payload.media_type !== 'VIDEO') failures.push(`Threads (${stem}): falta el video del turno; no sale como texto`);
       else if (!prep.sale) {
         anotar('threads', { omitido: prep.motivos.join(' · ').slice(0, 400), at: new Date().toISOString() });
         report.push(`Threads: ${stem} no sale (${prep.motivos[0]})`);
@@ -1492,6 +1535,8 @@ export async function main() {
           anotar('threads', await publicarThreads(prep));
           anotarHistorial({ clave: prep.clave, stem, id: published.threads.id, at: published.threads.at });
           report.push(`Threads publicado: ${published.threads.permalink ?? published.threads.id}`);
+          const creditos = prep.payload.media_type === 'VIDEO' ? creditosDeVideo(post) : null;
+          if (creditos) await thResponder(published.threads.id, creditos).catch((/** @type {any} */ e) => report.push(`Aviso: Threads salió sin la respuesta con el crédito de la música (${metaReason(e)})`));
         } catch (e) {
           failures.push(`Threads: ${metaReason(e)}`);
         }
@@ -1717,6 +1762,29 @@ export async function main() {
   }
 
   await Promise.all(estadosTT);
+  // Los que TikTok seguía procesando en una corrida anterior: una consulta por envío. No reenvía nada (saldría repetido).
+  if (!DRY && ttReady()) {
+    const dirPub = 'content/social/publicado';
+    const registros = readdirSync(dirPub).filter((/** @type {string} */ f) => f.endsWith('.json')).map((/** @type {string} */ f) => ({ stem: f.slice(0, -5), pub: readJson(`${dirPub}/${f}`, {}) }));
+    for (const { stem, pub } of ttSinConfirmar(registros, Date.now())) {
+      try {
+        /** @type {any} */ const e = await ttEstado(pub.tiktok.publish_id, (ttTok ??= await ttTokenGuardado()).access_token, { intentos: 1 });
+        if (e.status === 'SIN_DATO') {
+          avisos.push(`TikTok (${stem}): no se pudo consultar si llegó a la bandeja`);
+          continue;
+        }
+        if (e.status !== pub.tiktok.estado) {
+          pub.tiktok = { ...pub.tiktok, estado: e.status, ...(e.fail_reason ? { fail_reason: e.fail_reason } : {}) };
+          writeJson(`${dirPub}/${stem}.json`, pub);
+        }
+        if (e.status === 'FAILED') failures.push(`TikTok (${stem}): no llegó a la bandeja (${e.fail_reason ?? 'sin motivo'})`);
+        else if (e.status.startsWith('PROCESSING')) avisos.push(`TikTok (${stem}): sigue procesando, todavía no llegó a la bandeja`);
+        else report.push(`TikTok (${stem}): estado de la bandeja ${e.status}`);
+      } catch (/** @type {any} */ e) {
+        avisos.push(`TikTok (${stem}): estado sin revisar (${String(e.message).slice(0, 120)})`);
+      }
+    }
+  }
   if (!DRY) writeJson(statePath, state);
   log(report.join('\n'));
   if (avisos.length) log(`Avisos:\n- ${avisos.join('\n- ')}`);

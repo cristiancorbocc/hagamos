@@ -1,0 +1,173 @@
+# Pasaporche: guía para retomar el proyecto
+
+**Empezá por acá.** Este archivo alcanza para seguir sin que el dueño vuelva a explicar nada. Última puesta al día: 29/12/2026.
+Lo técnico del servidor está en `infra/pasaporche/README.md`; las palabras del dueño, con fecha, en `DECISIONS.md`
+(sección «Pasaporte por barrios»). Si algo se contradice, gana lo más nuevo. El repo es público: acá no van datos, fotos ni
+mails de jugadores, claves ni links privados.
+
+## En dos líneas
+
+Un juego dentro de chehagamos.com: la persona va a un lugar del barrio, hace check-in con la ubicación del celular y junta sellos en
+su pasaporte. Con los 10 lugares del barrio gana su licencia («Licencia Palermo»). Hoy es una Beta con tres
+barrios: Palermo, Recoleta y San Telmo.
+
+## Para qué existe (dueño, 28/12: «es clave»)
+
+1. Que la gente **vuelva**: más sesiones, que es lo que permite vender publicidad.
+2. Tener **fotos propias** para las guías, porque las gratuitas no alcanzan.
+3. Darle a la persona un **recuerdo** de Buenos Aires.
+
+Compartir empuja las tres. Todo cambio se mide contra eso. Es para quienes viven en Buenos Aires y alrededores o vienen seguido, no
+para turistas. Es un MVP de hasta 500 personas: simple como Duolingo y con cuidado Apple.
+
+## El recorrido (rehecho el 29/12/2026: el dueño dijo que la UX era «muy floja»)
+
+1. **Tapa** y tres renglones de cómo se juega. Botón «Sacar mi pasaporte».
+2. **Crear el pasaporte es registrarse, jugando:** avatar (seis animales; el dueño pidió no decir «foto», para que nadie crea que se le exige una suya, 29/12) → usuario («Tirame uno» sugiere) → firma, manteniendo apretado.
+   Con el link de prueba, en la firma está «Entrar con Google»; sin cuenta, el pasaporte queda en ese celular.
+3. **Entrega** del pasaporte cerrado, se abre, sello «Emitido». Está en blanco: las licencias se ganan.
+4. **Práctica** de cuatro pantallas (acercarse, sello plateado, dorado, licencia). Se puede saltar y no suma ningún sello.
+5. **El pasaporte es un librito con solapas:** Datos y una hoja por barrio: Palermo, Recoleta y San Telmo.
+6. **Cada barrio:** los 10 sellos, o el mapa con cada lugar. Al tocar uno: dónde queda, «Cómo llegar» y su ficha en la guía.
+7. **Al sellar:** felicitación, cuántos lugares faltan para la licencia y nivel nuevo. Los niveles salen de los sellos (`niveles.ts`).
+8. **Se comparte** el pasaporte, la hoja con los sellos, la licencia, cada sello y la foto.
+
+El botón Atrás del celular vuelve de pantalla en pantalla. Durante el alta y la práctica no se ven los menús del sitio.
+
+## Cómo se juega hoy
+
+- **Check-in:** la persona toca «Hacer check-in» y el celular da la ubicación. Vale a 50 metros o menos del **borde** del lugar
+  (contorno de OpenStreetMap). Si la señal tiene un error de más de 60 metros, se pide probar de nuevo. Un sello por lugar, sin repetir.
+- **Sello:** plateado con el check-in; **dorado con 2 fotos** (hasta 3 por lugar). La foto nunca es obligatoria.
+- **Licencia:** con los 10 lugares sale la clase A, por 90 días. El día 91 se abren 5 lugares más; con los 15 sale la B, por 120 días.
+  Cada barrio tiene su licencia. Recoleta y San Telmo solo tienen los 10 primeros: ahí no se promete ni se abre nada más hasta cargar otros 5.
+  Cada letra siguiente suma 5 lugares y 30 días (hoy el código llega hasta la B). Si todos los sellos son dorados, la licencia es dorada.
+- **El check-in mira los tres barrios a la vez:** no hace falta decir en cuál se está. El nivel cuenta los sellos de todos.
+- **Palermo, los 10 primeros:** Rosedal, Planetario, Jardín Japonés, MALBA, Museo Evita, Botánico, Ecoparque, Arte Decorativo, Plaza Serrano
+  y Plaza Armenia. **Los 5 siguientes:** Museo Sívori, Hipódromo, Plaza Italia, Pasaje Santa Rosa y C3 Ciencia.
+- **Recoleta:** Cementerio, Centro Cultural Recoleta, La Biela, Plaza Francia (vale también la plaza de la feria, al lado), Bellas Artes, Floralis,
+  Parque Thays, Biblioteca Nacional, El Ateneo Grand Splendid y Museo Xul Solar.
+- **San Telmo:** Plaza Dorrego, Mercado, Mafalda, Parque Lezama, Museo Histórico Nacional, El Moderno, El Federal, Británico, La Poesía y
+  El Viejo Almacén.
+- **El avatar** es un animal porteño, nunca la cara de la persona. Se elige entre
+  carpincho, paloma, cotorra, perro, tortuga y Albus, y se cambia cuando la persona quiera.
+- **Fotos:** con cuenta, una queda de recuerdo en el pasaporte, en tamaño chico, y se cambia cuando la persona quiera. Sin cuenta, las
+  fotos no se guardan: solo cuentan para el dorado y sirven para compartir en el momento.
+- **Compartir:** todo se vuelve una imagen para historias (1080 × 1920), que se arma en el celular.
+- **Al sellar:** se muestra el próximo lugar sin sellar más cercano y un enlace al Mapa del sitio (`/mapa#cerca`).
+
+## Estado al 29/12/2026
+
+| Parte | Estado |
+|---|---|
+| Barrios que se juegan | Palermo (15 lugares), Recoleta (10) y San Telmo (10) |
+| Página `/juegos/pasaporche` | En línea, con link desde `/juegos`, sin comunicar y fuera de Google (noindex) |
+| Cuentas con Google, sellos y fotos en el servidor | Encendidas, plan gratis de Cloudflare, tope de **10 cuentas** |
+| Entrada con mail y contraseña | Programada y **apagada**: necesita el plan de US$5 por mes |
+| Textos legales | Borradores; los revisa la abogada del dueño |
+
+Quien entra por el link común juega **sin cuenta** y todo queda en su celular. El botón «Entrar con Google» y los atajos de prueba
+aparecen solo en
+`https://www.chehagamos.com/juegos/pasaporche?prueba=1`. Con la cuenta iniciada, de los atajos queda solo «Copiar resultados»; sellar
+sin ir y adelantar días son para jugar sin cuenta.
+
+**Nunca probado de verdad:** crear una cuenta con un Google real, y la cámara, el GPS y el compartir en un celular en la calle.
+Las reglas, las pantallas y el servidor tienen pruebas automáticas, y se miró en tamaño celular, en claro y oscuro. Las imágenes para
+compartir se miraron a mano: no tienen prueba automática.
+
+## Qué sigue, en orden
+
+1. 👤 **El dueño crea su cuenta** en su casa, con el link de `?prueba=1`, desde Chrome o Safari (no desde WhatsApp ni Instagram: ahí Google
+   no deja entrar). Sale bien si vuelve al pasaporte con su usuario arriba.
+2. 👤 **Camina Palermo** del 31/12 al 03/01 con 2 o 3 amigos. Cada uno abre el link con `?prueba=1` en su celular y al final toca «Copiar
+   resultados» y lo manda. No agregar funciones antes de esos resultados (ver «Cuando lleguen los resultados»).
+3. **Pantalla privada de revisión semanal de fotos** (después de la caminata), con tres botones: *Elegir* (pasa a la guía), *Está
+   bien* y *No corresponde* (deja de contar para el dorado; el check-in no se pierde). Con 20 o 30 fotos buenas por lugar alcanza.
+4. **Antes de pasar de 10 cuentas:** frenar las fotos en 9 GB para que el servicio se corte y no cobre, y rehacer la cuenta de costos.
+5. 👤 **Textos aprobados por la abogada** y, recién ahí, abrirlo a todos (abajo, «Interruptores»).
+6. **Los demás usos del pasaporte, de a uno** (dueño, 28/12: primero el onboarding).
+7. Más adelante: lugar de la semana, beneficios y versión para tiendas. Marca y dominios propios esperan.
+
+Decidido y sin fecha: las letras de la C en adelante.
+
+## Cuando lleguen los resultados de la caminata
+
+Cada renglón es un intento, hasta los últimos 100: `hora | lugar | a N m | precisión N m | valió / no valió`.
+
+1. Separar los «no valió» de quien **estaba en el lugar**: son los que importan. Preguntar solo eso si no se entiende.
+2. Si fallan en **un** lugar, está mal su contorno: corregirlo en `lugares.ts`. Si fallan en **varios**, mirar la columna de precisión:
+   `RADIO_METROS` (50) y `PRECISION_MAXIMA` (60) están en `motor.ts`. Agrandarlos facilita sellar sin ir: mostrarle los números al dueño
+   antes de cambiarlos.
+3. Sumar lo que cuenten de las pantallas, corregir con su prueba y actualizar esta guía.
+
+## Lo decidido: no volver a preguntar ni a proponer
+
+- **El juego trata del juego** (dueño, 28/12: «No mezclar con la agenda»): nada de planes ni agenda adentro. Solo el botón al Mapa y, en
+  cada lugar, el link a su ficha de la guía, que pidió el dueño el mismo día.
+- **Sin listado de lugares:** la hoja de sellos y el mapa ya lo dicen (dueño, 28/12: «es redundante»).
+- **Los datos viven en Cloudflare**, en la Unión Europea porque no ofrece Argentina. Hostinger se evaluó y se descartó.
+- **Plan gratis y solo Google por ahora.** Si algún día se suma el mail, tope de US$5 por mes. Facebook, solo si escala.
+- **La ubicación valida; la foto no.** Se descartó validar fotos con IA en el momento: era lo que encarecía el juego.
+- **Nombres:** «Pasaporche» y «Licencia [barrio]». Descartados «Visa» (palabra registrada) y «Residencia». Sellos, no puntos.
+- **Diseño aprobado** (dueño: «Me encantó!»): dibujo de la marca; sellos que parecen de tinta. Sin escudos ni símbolos oficiales.
+- **Solo mayores de 18**, declarándolo. Los demás ven el nombre de usuario y nada más. El punto exacto no se guarda.
+- **La guía sigue abierta:** nunca se pide cuenta para ver planes.
+- **Nada de gastos, cuentas ni permisos nuevos** sin el OK del dueño.
+
+## Dónde está cada cosa
+
+| Qué | Dónde |
+|---|---|
+| Pantallas y estilos | `src/pages/PasaporchePage.tsx` y `.css` |
+| Reglas (distancia, sellos, licencias, próximo lugar) | `src/juegos/pasaporche/motor.ts` (las usan la página y el servidor) |
+| Lugares, contornos y formas de los sellos | `src/juegos/pasaporche/lugares.ts` |
+| Guardado en el celular / cuenta | `guardado.ts` / `cuenta.ts` y `reglasCuenta.ts` (misma carpeta) |
+| Fotos / imágenes para compartir | `foto.ts` / `imagen.ts` |
+| Alta, práctica, librito y mapa | `Alta.tsx`, `Practica.tsx`, `Librito.tsx`, `MapaLugares.tsx` |
+| Niveles y frases del festejo / dónde queda cada lugar y su ficha | `niveles.ts` / `fichas.ts` |
+| Dibujos | `dibujos.tsx`, `Animal.tsx` |
+| Servidor (`/api/pasaporche/*`), topes y bases | `infra/pasaporche/` (`worker.ts`, `topes.ts`, `migraciones/`) |
+| Pruebas | `pasaporche.test.tsx` y `worker.test.ts`, en `src/juegos/pasaporche/` |
+| Prototipo y borradores legales, fuera del repo | `C:\Users\ACER\HAGAMOS_fuentes\pasaporche` |
+
+**Cómo se publica:** la página sale con el sitio (subir a `main` y esperar unos 15 minutos). El servidor sale solo, con el flujo «Worker
+del Pasaporche», cuando en `main` cambian `infra/pasaporche/`, `motor.ts`, `lugares.ts`, `reglasCuenta.ts` o el propio flujo, o corriéndolo a mano. Si
+`worker.test.ts` falla, no sube nada. **Para saber si subió**, mirar en GitHub → Actions que el paso final haya publicado: si falta una
+clave, la corrida termina en verde con un aviso y no sube nada.
+
+**Cómo probar en la compu:** levantar el sitio, abrir `/juegos/pasaporche?prueba=1` y usar «Solo para la prueba». La
+entrada con Google anda solo en producción; el servidor se prueba con
+`npx vitest run src/juegos/pasaporche/worker.test.ts`.
+
+**Cómo ver si el servidor vive:** `https://www.chehagamos.com/api/pasaporche/yo` contesta (esto dice que está vivo,
+no qué versión tiene)
+`{"cuenta":null,"alta":false,"hay":{"correo":false,"fotos":true}}`. El robot guardián lo consulta todos los días.
+
+**Cómo se mide:** Google Analytics, eventos `juego` y `share` (`item_id: pasaporche`), `directions_click` desde «Cómo llegar» y
+`cerca` con la etiqueta `pasaporche` al llegar al Mapa. Nunca el lugar ni la persona.
+
+## Interruptores
+
+- **Abrir la cuenta a todos** (con los textos aprobados): `ENTRADA_PUBLICA` en `PasaporchePage.tsx`, sacar `?prueba=1` de `JUEGO` en
+  `worker.ts`, subir `TOPE_CUENTAS` en `topes.ts`, actualizar `TERMINOS` en `reglasCuenta.ts`, los textos de «prueba cerrada» en `src/pages/LegalPages.tsx` y publicar
+  la pantalla de Google. Salir en Google es otra decisión: el `noindex` está en `src/seo/meta.ts`.
+- **Fotos y mail:** variables `PASAPORCHE_FOTOS` y `PASAPORCHE_CORREO` en GitHub → Settings → Secrets and variables → Actions → **Variables**
+  (no Secrets). No apagar las fotos si ya hay subidas: quien las tenga no podría borrar su cuenta.
+- **Barrio nuevo** (desde el 29/12 es cargar datos): sumarlo a `BARRIOS` y su lista de 10 en `lugares.ts` (contorno de OpenStreetMap, forma y
+  dibujo del sello; `sello` es el nombre corto si no entra), sus fichas en `fichas.ts`, la caja del barrio en la prueba de contornos y los textos
+  «Hoy están…» de la tapa. Los 5 lugares siguientes van con `tanda: 2` y se abren solos.
+- **Una sola base para todos los barrios** (29/12): se llama `pasaporche-palermo` y las carpetas de fotos `palermo/`, por el primero. Alcanza para el
+  MVP; separar una base por barrio se mira recién si se llena.
+
+## Trampas conocidas
+
+- El plan gratis de Cloudflare permite 5 relojes y los usa el robot de redes: el Pasaporche no puede tener uno. La limpieza corre con las visitas.
+- Cloudflare no tiene un tope de gasto para toda la cuenta: los límites están en `topes.ts`.
+- El programa del servidor usa `topes.ts` aparte porque Cloudflare no arranca si `worker.ts` exporta otra cosa.
+- Un celular puede mentir su ubicación. El servidor aplica las reglas, pero no puede probar que el GPS sea verdadero.
+- En la vista previa, borrar antes la clave `hagamos.pasaporche.v1` del navegador para empezar de cero.
+- Toda pantalla nueva se mira a 375 px, en claro y oscuro; al animar, confirmar que la página no se ensancha.
+
+## Al cerrar cada tanda
+
+Actualizar acá «Estado» y «Qué sigue», la línea de Pasaporche en `ESTADO.md` y, si el dueño decidió algo, `DECISIONS.md`.

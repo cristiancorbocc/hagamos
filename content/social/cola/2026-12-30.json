@@ -70,5 +70,12 @@
   "revision": {
     "por": "robot",
     "fecha": "2026-12-28"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 7,
+    "rol": "sigue"
   }
 }

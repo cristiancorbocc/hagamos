@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: módulo .mjs sin tipos
-import { frasesSueltas, problemasDeDetalles, problemasDeListas, problemasDeRespuesta, problemasDeTexto, respuestaDelGancho } from '../../scripts/social/detalles.mjs';
+import { frasesSueltas, problemasDeDetalles, problemasDeFotos, problemasDeListas, problemasDeRespuesta, problemasDeTexto, respuestaDelGancho } from '../../scripts/social/detalles.mjs';
 // @ts-expect-error: módulo .mjs sin tipos
 import { conCorte } from '../../remotion/moldes/herramientas/cortes.mjs';
 // @ts-expect-error: módulo .mjs sin tipos
@@ -83,5 +83,24 @@ describe('Detalles antes de publicar (dueño, 22/12/2026)', () => {
     expect(aireDePregunta('reserva-x', '¿Y el nombre?')).toBe(0.7);
     expect(aireDePregunta('2026-12-29-4', '¿Y el nombre?')).toBe(0);
     expect(aireDePregunta('2026-12-30-4', '¿Y el nombre? Mirá el mapa.')).toBe(0);
+  });
+
+  it('variedad de fotos: ni la misma foto muchas veces ni un lado con una sola (28/12/2026)', () => {
+    const planos = (k: string) => [...k].map((x) => ({ src: `@foto:${x}` }));
+    expect(problemasDeFotos({ corte: { a: planos('abcabcabd') } })).toEqual([]);
+    expect(problemasDeFotos({ corte: { a: planos('abababababa') } }).length).toBeGreaterThan(1);
+    expect(problemasDeFotos({ corte: { lados: [{ letra: 'A', planos: planos('aaa') }, { letra: 'B', planos: planos('bcb') }] } })).toHaveLength(1);
+    expect(problemasDeFotos({ dias: [{ dia: 'LUNES', planos: [{ foto: 'x' }, { foto: 'x' }] }] })).toHaveLength(1);
+  });
+
+  it('las fotos del banco con una cara reconocible no se usan en ninguna pieza por salir', () => {
+    const banco = JSON.parse(readFileSync('content/social/banco/pexels.json', 'utf8')).medios.filter((m: { cara?: string }) => m.cara).map((m: { pexels: number }) => m.pexels);
+    expect(banco.length).toBeGreaterThan(3);
+    const dir = 'remotion/moldes/auto/piezas';
+    const malas = readdirSync(dir).filter((f) => f.startsWith('reserva-') || f >= '2026-12-29').filter((f) => {
+      const fotos = Object.values(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')).fotos ?? {}) as { pexels?: number }[];
+      return fotos.some((x) => x.pexels && banco.includes(x.pexels));
+    });
+    expect(malas).toEqual([]);
   });
 });

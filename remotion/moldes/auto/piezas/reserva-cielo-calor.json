@@ -1,0 +1,317 @@
+{
+ "stem": "reserva-cielo-calor",
+ "molde": "plan-segun-el-cielo",
+ "tipo": "segmentos",
+ "componente": "cielo",
+ "cielo": {
+  "tipo": "calor",
+  "planes": [
+   "fantasy-skate",
+   "saverio",
+   "trade-sky-bar"
+  ],
+  "ejemplo": {
+   "dia": "SÁBADO",
+   "valor": 34,
+   "sufijo": "°C DE MÁXIMA"
+  }
+ },
+ "musica": "groove-house-tiktok-122.mp3",
+ "musicaDesde": 1.0384,
+ "bpm": 122.4,
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://www.fantasyskate.com.ar (oficial, verificada por la curaduría: pista de hielo techada en Villa Devoto)",
+  "https://www.cronista.com/informacion-gral/noche-de-las-heladerias-2026-donde-conseguir-2x1-en-buenos-aires-barrio-por-barrio/ (medio, verificada por la curaduría: heladería Saverio, avenida San Juan)",
+  "https://www.timeout.com/es/buenos-aires/bares/mejores-bares (medio, verificada por la curaduría: Trade Sky Bar, piso 19 del edificio Comega)"
+ ],
+ "fotos": {
+  "h2": {
+   "file": "White figure skates.jpg"
+  },
+  "s1": {
+   "pexels": 2565622
+  },
+  "s2": {
+   "pexels": 5060940
+  },
+  "t1": {
+   "file": "Negroni on the Rocks.jpg"
+  },
+  "t2": {
+   "pexels": 16228260
+  }
+ },
+ "segmentos": [
+  {
+   "k": "gancho",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.35,
+   "texto": "¿Te derretís de calor? ¡Mejor! Te armé tres planes frescos para hoy."
+  },
+  {
+   "k": "p1",
+   "minBeats": 8,
+   "texto": "Primero patiná sobre hielo en Fantasy Skate, una pista techada en Villa Devoto."
+  },
+  {
+   "k": "p2",
+   "minBeats": 8,
+   "texto": "Después pedí un helado artesanal en Saverio, la heladería de San Cristóbal por la que pasó Carlos Gardel."
+  },
+  {
+   "k": "p3",
+   "minBeats": 8,
+   "texto": "Y cuando baja el sol, subí a Trade Sky Bar, una terraza en el piso 19 con vista al centro."
+  },
+  {
+   "k": "fin",
+   "pad": 0.25,
+   "minBeats": 5,
+   "texto": "Mandáselo a quien no suelta el ventilador."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más planes para hoy, en chehagamos punto com"
+  }
+ ],
+ "drop": "@p2",
+ "corte": {
+  "clima": "calor",
+  "pregunta": "¿CALOR?",
+  "tLlueve": "@gancho:derretís",
+  "tMejor": "@gancho:mejor",
+  "intro": {
+   "lineas": [
+    "3 PLANES",
+    "BIEN FRESCOS"
+   ],
+   "tiempos": [
+    "@gancho:tres",
+    "@gancho:frescos"
+   ]
+  },
+  "pron": {},
+  "planes": [
+   {
+    "n": "01",
+    "nombre": [
+     "FANTASY",
+     "SKATE"
+    ],
+    "chips": [
+     "BAJO TECHO",
+     "VILLA DEVOTO"
+    ],
+    "verbo": "PATINÁ",
+    "t": "@p1",
+    "fin": "@p2",
+    "tVerbo": "@p1:patiná",
+    "planos": [
+     {
+      "src": "@foto:h2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "credito": "@credito:h2"
+     },
+     {
+      "src": "@foto:h2",
+      "a": {
+       "x": 0.55,
+       "y": 0.35,
+       "w": 0.3
+      },
+      "b": {
+       "x": 0.52,
+       "y": 0.4,
+       "w": 0.34
+      },
+      "credito": "@credito:h2"
+     }
+    ]
+   },
+   {
+    "n": "02",
+    "nombre": [
+     "HELADERÍA",
+     "SAVERIO"
+    ],
+    "chips": [
+     "ARTESANAL",
+     "SAN CRISTÓBAL"
+    ],
+    "verbo": "PEDÍ",
+    "t": "@p2",
+    "fin": "@p3",
+    "tVerbo": "@p2:pedí",
+    "planos": [
+     {
+      "src": "@foto:s1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.9
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.8
+      },
+      "credito": "@credito:s1"
+     },
+     {
+      "src": "@foto:s2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.9
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.8
+      },
+      "credito": "@credito:s2"
+     }
+    ]
+   },
+   {
+    "n": "03",
+    "nombre": [
+     "TRADE",
+     "SKY BAR"
+    ],
+    "chips": [
+     "PISO 19",
+     "AL ATARDECER"
+    ],
+    "verbo": "SUBÍ",
+    "t": "@p3",
+    "fin": "@fin",
+    "tVerbo": "@p3:subí",
+    "planos": [
+     {
+      "src": "@foto:t2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.9
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.8
+      },
+      "credito": "@credito:t2"
+     },
+     {
+      "src": "@foto:t1",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.4,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "credito": "@credito:t1"
+     }
+    ]
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "MANDÁSELO",
+    "A QUIEN NO",
+    "SUELTA EL",
+    "VENTILADOR"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más planes",
+    "para hoy"
+   ],
+   "marca": "@marca"
+  },
+  "albus": "llega"
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Te derretís de calor en Buenos Aires? ¡Mejor! Tengo tres planes bien frescos."
+    },
+    {
+     "k": "p1",
+     "texto": "Primero patiná sobre hielo de verdad: Fantasy Skate es una pista techada y está en Villa Devoto."
+    },
+    {
+     "k": "p2",
+     "texto": "A la salida pedí un helado artesanal en Saverio, la heladería de San Cristóbal por la que pasó Carlos Gardel."
+    },
+    {
+     "k": "p3",
+     "texto": "Y para cerrar subí a Trade Sky Bar, que está en un piso 19, a ver el atardecer sobre el centro."
+    },
+    {
+     "k": "fin",
+     "texto": "Mandáselo a quien no suelta el ventilador."
+    },
+    {
+     "k": "cierre",
+     "texto": "Más planes, en chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Te derretís de calor y no sabés adónde ir? ¡Mejor! Hoy hay tres planes frescos en Buenos Aires."
+    },
+    {
+     "k": "p1",
+     "texto": "Primero patiná sobre hielo en Fantasy Skate, una pista techada en Villa Devoto donde también dan clases y se juega al hockey."
+    },
+    {
+     "k": "p2",
+     "texto": "Después pedí un helado artesanal en Saverio, una heladería de San Cristóbal que abrió en 1909 y por la que pasó Carlos Gardel."
+    },
+    {
+     "k": "p3",
+     "texto": "Y cuando baja el sol, subí a Trade Sky Bar: es una terraza en el piso 19 del edificio Comega, y desde ahí se ve todo el centro."
+    },
+    {
+     "k": "fin",
+     "texto": "Suscribite y tenés un plan para cada cielo."
+    },
+    {
+     "k": "cierre",
+     "texto": "Más planes para hoy, en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

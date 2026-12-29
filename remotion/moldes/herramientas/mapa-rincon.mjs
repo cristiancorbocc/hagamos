@@ -74,7 +74,7 @@ export function ordenar(elements) {
   return { vias, verdes, tren };
 }
 
-async function overpass(bbox) {
+export async function overpass(bbox) {
   const b = bbox.join(',');
   const q = `[out:json][timeout:40];(way["highway"~"^(primary|secondary|tertiary|residential|living_street|pedestrian|unclassified)$"](${b});way["leisure"~"^(park|pitch|stadium)$"](${b});way["railway"="rail"](${b}););out geom;`;
   const fallas = [];

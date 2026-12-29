@@ -52,6 +52,27 @@ export function ToursGuiados({ tour, id, codigo = GETYOURGUIDE_AFILIADO }: { tou
   );
 }
 
+export const AVISO_COMISION_ES = 'Se reserva en Civitatis, nuestro socio. Podemos recibir una comisión; a vos no te cuesta más.';
+
+/**
+ * Tarjeta de Civitatis para las páginas en español (28/12/2026), igual a la de GetYourGuide. `ubicacion` identifica
+ * dónde está (lugar_tigre, escapada_tigre, de_visita): va a Analytics como item_id y a Civitatis como campaña.
+ */
+export function ToursCivitatis({ tour, ubicacion, codigo = CIVITATIS_AFILIADO }: { tour?: TourGyg; ubicacion: string; codigo?: string }) {
+  const href = tour && civitatisUrl(tour.url, codigo, ubicacion);
+  if (!href) return null;
+  return (
+    <aside className="card tour-gyg" aria-labelledby={`civ-${ubicacion}`}>
+      <h2 id={`civ-${ubicacion}`} className="tour-gyg__titulo">{tour.titulo}</h2>
+      <p className="tour-gyg__gancho">{tour.gancho}</p>
+      <a className="btn btn--primary" href={href} target="_blank" rel="sponsored noopener noreferrer" data-ev="affiliate_click" data-ev-type="civitatis" data-ev-id={ubicacion}>
+        {tour.cta}<span aria-hidden="true"> →</span><span className="visually-hidden"> (abre Civitatis en otra pestaña)</span>
+      </a>
+      <p className="tour-gyg__aviso">{AVISO_COMISION_ES}</p>
+    </aside>
+  );
+}
+
 /** Ficha patrocinada, siempre marcada. Sin datos no se ve nada. */
 export function DestacadoCard({ destacado }: { destacado?: Destacado | null }) {
   if (!destacado) return null;

@@ -32,6 +32,18 @@
   },
   "n6": {
    "file": "Casa Rosada de noche - Perspectiva Noroeste.JPG"
+  },
+  "m1": {
+   "file": "Museo del Bicentenario - Arcos 02.jpg"
+  },
+  "m2": {
+   "file": "Museo del Bicentenario - Arcos 07.jpg"
+  },
+  "m3": {
+   "file": "Museo del Bicentenario - Patio Maniobras 04.jpg"
+  },
+  "m4": {
+   "file": "Museo del Bicentenario - Patio Maniobras 06.jpg"
   }
  },
  "segmentos": [
@@ -56,7 +68,7 @@
   {
    "k": "otras",
    "gap": 0.3,
-   "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda en Monserrat, pegado a la Plaza de Mayo."
+   "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda pegado a la Plaza de Mayo."
   },
   {
    "k": "fin",
@@ -162,6 +174,64 @@
       }
      ]
     }
+   ],
+   "planos": [
+    {
+     "src": "@foto:m1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.95
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.82
+     },
+     "credito": "@credito:m1"
+    },
+    {
+     "src": "@foto:m4",
+     "a": {
+      "x": 0.72,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.72,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:m4"
+    },
+    {
+     "src": "@foto:m2",
+     "a": {
+      "x": 0.3,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.34,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:m2"
+    },
+    {
+     "src": "@foto:m3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.95
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.82
+     },
+     "credito": "@credito:m3"
+    }
    ]
   },
   "dato": {
@@ -228,8 +298,8 @@
      "en": "@otras:actualidad"
     },
     {
-     "t": "MONSERRAT, PLAZA DE MAYO",
-     "en": "@otras:Monserrat"
+     "t": "JUNTO A PLAZA DE MAYO",
+     "en": "@otras:Plaza"
     }
    ],
    "planos": [
@@ -315,7 +385,7 @@
     },
     {
      "k": "otras",
-     "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda en Monserrat, pegado a la Plaza de Mayo."
+     "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda pegado a la Plaza de Mayo."
     },
     {
      "k": "fin",
@@ -345,7 +415,7 @@
     },
     {
      "k": "otras",
-     "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda en Monserrat, pegado a la Plaza de Mayo."
+     "texto": "Tres detalles más: ocupa también el lugar de la Aduana Taylor, sus salas llegan hasta la actualidad, y queda pegado a la Plaza de Mayo."
     },
     {
      "k": "fin",

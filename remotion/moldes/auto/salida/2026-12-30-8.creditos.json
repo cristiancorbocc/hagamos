@@ -1,0 +1,47 @@
+{
+ "fotos": {
+  "pa": {
+   "medida": [
+    2400,
+    1596
+   ],
+   "autor": "User:Barcex",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - Avenida Corrientes - Teatro Opera.jpg"
+  },
+  "pb": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Martín A. Aurand",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Cine Teatro Ópera 07.jpg"
+  },
+  "pc": {
+   "medida": [
+    3200,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-37919823",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "pd": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Aleksandrs Timofejev…",
+   "lic": "CC BY 3.0",
+   "archivo": "Teatro Opera - panoramio (1).jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Move Forward",
+  "credito": "Música: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

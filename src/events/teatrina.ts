@@ -298,6 +298,19 @@ export interface FuncionesDeObra {
   gorra: boolean;
   /** Teatrina la carga como obra, pero es una milonga para ir a bailar (La Hereje, 26/12/2026). */
   milonga: boolean;
+  /** La ficha anuncia más funciones que las que trae en schema.org (vienen de a 10): último día anunciado. */
+  siguenHasta: string | null;
+}
+
+/** "Hasta el 22/1/27 · 44 funciones": lo que la ficha dice en palabras, para saber si la lista viene cortada. */
+function anunciadas(html: string): { hasta: string; total: number } | null {
+  const texto = html
+    .replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&middot;/g, '·')
+    .replace(/\s+/g, ' ');
+  const m = /Hasta el (\d{1,2})\/(\d{1,2})\/(\d{2}) ?· ?(\d+) funciones/i.exec(texto);
+  return m ? { hasta: `20${m[3]}-${m[2]!.padStart(2, '0')}-${m[1]!.padStart(2, '0')}`, total: Number(m[4]) } : null;
 }
 
 /** Las funciones con hora de la ficha de una obra, solo las de esa sala y de hoy a 90 días. */
@@ -306,9 +319,11 @@ export function funcionesDeObra(html: string, salaSlug: string, hoy: string): Fu
   let gratis = false;
   let gorra = false;
   let milonga = false;
+  let listadas = 0;
   for (const nodo of findJsonLdEvents(html)) {
     const lugar = nodo.location as { url?: unknown } | undefined;
     if (typeof lugar?.url !== 'string' || !lugar.url.endsWith(`/salas/${salaSlug}`)) continue;
+    listadas += 1;
     if (/Cancelled|Postponed/.test(String(nodo.eventStatus ?? ''))) continue;
     const hora = horaLocal(nodo.startDate);
     const dia = String(nodo.startDate ?? '').slice(0, 10);
@@ -318,7 +333,15 @@ export function funcionesDeObra(html: string, salaSlug: string, hoy: string): Fu
     if (/\ba la gorra\b/i.test(String(nodo.description ?? ''))) gorra = true;
     if (String(nodo['@type']) === 'DanceEvent' && /\bes una milonga\b/i.test(String(nodo.description ?? ''))) milonga = true;
   }
-  return { porDia, gratis, gorra, milonga };
+  const dice = anunciadas(html);
+  const cortada = dice !== null && dice.total > listadas;
+  if (cortada && porDia.size > 1) {
+    // El corte puede caer a mitad de un día: si el último trae menos horas que los otros, no se muestra.
+    const dias = [...porDia.keys()].sort();
+    const ultimo = dias[dias.length - 1]!;
+    if (porDia.get(ultimo)!.length < Math.max(...dias.slice(0, -1).map((d) => porDia.get(d)!.length))) porDia.delete(ultimo);
+  }
+  return { porDia, gratis, gorra, milonga, siguenHasta: cortada ? dice.hasta : null };
 }
 
 /**
@@ -346,12 +369,15 @@ export function horarioDeFunciones(porDia: ReadonlyMap<string, string[]>): { dia
 export function conFunciones(e: AgendaEvent, f: FuncionesDeObra): AgendaEvent {
   const h = horarioDeFunciones(f.porDia);
   if (!h) return e;
+  const ultimo = h.dias[h.dias.length - 1]!;
+  // Con la lista cortada, la obra no termina en la última función leída; los días siguen siendo solo los que tienen hora.
+  const sigue = f.siguenHasta && f.siguenHasta > ultimo ? f.siguenHasta : null;
   const event: AgendaEvent = {
     ...e,
     start: h.dias[0]!,
-    end: h.dias[h.dias.length - 1]!,
-    schedule: `${h.schedule} Confirmá en Teatrina.`,
-    ...(h.dias.length > 1 ? { days: h.dias } : {}),
+    end: sigue ?? ultimo,
+    schedule: `${h.schedule}${sigue ? ` Hay funciones hasta el ${ddmm(sigue)}.` : ''} Confirmá en Teatrina.`,
+    ...(h.dias.length > 1 || sigue ? { days: h.dias } : {}),
     ...(f.milonga ? { category: 'Música' } : {}),
     ...(f.gratis ? { free: true } : {}),
     ...(f.gorra && !f.gratis ? { gorra: true } : {}),
@@ -370,7 +396,9 @@ export function reusarFunciones(e: AgendaEvent, guardado: AgendaEvent | undefine
   if (dias[0] !== e.start) return null;
   const resto = { ...guardado };
   delete resto.days;
-  return { ...resto, title: e.title, venue: e.venue, address: e.address, start: dias[0], end: dias[dias.length - 1]!, ...(dias.length > 1 ? { days: dias } : {}), fetchedAt: hoy };
+  const ultimo = dias[dias.length - 1]!;
+  const end = guardado.days && guardado.end > ultimo ? guardado.end : ultimo;
+  return { ...resto, title: e.title, venue: e.venue, address: e.address, start: dias[0], end, ...(dias.length > 1 || end > ultimo ? { days: dias } : {}), fetchedAt: hoy };
 }
 
 /** Qué fichas pedir hoy: lo que no se pudo reusar, primero lo que tiene función antes. Una sin hora publicada espera 3 días. */

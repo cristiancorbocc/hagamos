@@ -23,6 +23,15 @@
   },
   "esc": {
    "file": "Parque Thays Sculpture.jpg"
+  },
+  "ita": {
+   "file": "Italpark pista autos chocadores.jpg"
+  },
+  "ma1": {
+   "file": "Museo de Arquitectura y Diseño.jpg"
+  },
+  "ma2": {
+   "file": "La entrada del MARQ.jpg"
   }
  },
  "segmentos": [
@@ -102,23 +111,9 @@
      "b": {
       "x": 0.5,
       "y": 0.5,
-      "w": 0.66
+      "w": 0.697
      },
      "credito": "@credito:par"
-    },
-    {
-     "src": "@foto:esc",
-     "a": {
-      "x": 0.5,
-      "y": 0.4,
-      "w": 0.5
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.4,
-      "w": 0.42
-     },
-     "credito": "@credito:esc"
     },
     {
      "src": "@foto:pal",
@@ -130,9 +125,23 @@
      "b": {
       "x": 0.5,
       "y": 0.5,
-      "w": 0.5
+      "w": 0.508
      },
      "credito": "@credito:pal"
+    },
+    {
+     "src": "@foto:ita",
+     "a": {
+      "x": 0.45,
+      "y": 0.55,
+      "w": 0.7
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.55,
+      "w": 0.574
+     },
+     "credito": "@credito:ita"
     }
    ]
   },
@@ -157,7 +166,7 @@
     ],
     "planos": [
      {
-      "src": "@foto:par",
+      "src": "@foto:ita",
       "a": {
        "x": 0.5,
        "y": 0.5,
@@ -166,23 +175,23 @@
       "b": {
        "x": 0.5,
        "y": 0.5,
-       "w": 0.66
+       "w": 0.697
       },
-      "credito": "@credito:par"
+      "credito": "@credito:ita"
      },
      {
-      "src": "@foto:pal",
+      "src": "@foto:par",
       "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.62
-      },
-      "b": {
-       "x": 0.5,
+       "x": 0.7,
        "y": 0.5,
        "w": 0.5
       },
-      "credito": "@credito:pal"
+      "b": {
+       "x": 0.7,
+       "y": 0.5,
+       "w": 0.41
+      },
+      "credito": "@credito:par"
      }
     ],
     "resumen": "EL EX ITALPARK"
@@ -207,30 +216,30 @@
     ],
     "planos": [
      {
-      "src": "@foto:esc",
+      "src": "@foto:pal",
       "a": {
-       "x": 0.5,
-       "y": 0.4,
-       "w": 0.5
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.8
       },
       "b": {
-       "x": 0.5,
-       "y": 0.4,
-       "w": 0.42
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.656
       },
-      "credito": "@credito:esc"
+      "credito": "@credito:pal"
      },
      {
       "src": "@foto:par",
       "a": {
-       "x": 0.45,
+       "x": 0.4,
        "y": 0.5,
-       "w": 0.5
+       "w": 0.6
       },
       "b": {
-       "x": 0.45,
+       "x": 0.4,
        "y": 0.5,
-       "w": 0.42
+       "w": 0.492
       },
       "credito": "@credito:par"
      }
@@ -257,32 +266,32 @@
     ],
     "planos": [
      {
-      "src": "@foto:pal",
+      "src": "@foto:ma1",
       "a": {
        "x": 0.5,
-       "y": 0.5,
-       "w": 0.62
+       "y": 0.4,
+       "w": 0.9
       },
       "b": {
        "x": 0.5,
-       "y": 0.5,
-       "w": 0.5
+       "y": 0.4,
+       "w": 0.738
       },
-      "credito": "@credito:pal"
+      "credito": "@credito:ma1"
      },
      {
-      "src": "@foto:par",
+      "src": "@foto:ma2",
       "a": {
-       "x": 0.7,
+       "x": 0.5,
        "y": 0.5,
-       "w": 0.45
+       "w": 0.9
       },
       "b": {
-       "x": 0.7,
+       "x": 0.5,
        "y": 0.5,
-       "w": 0.38
+       "w": 0.738
       },
-      "credito": "@credito:par"
+      "credito": "@credito:ma2"
      }
     ],
     "resumen": "TORRE DE AGUA"
@@ -308,30 +317,30 @@
    ],
    "planos": [
     {
-     "src": "@foto:par",
+     "src": "@foto:esc",
      "a": {
-      "x": 0.78,
-      "y": 0.5,
-      "w": 0.42
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.6
      },
      "b": {
-      "x": 0.72,
-      "y": 0.5,
-      "w": 0.38
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.5
      },
-     "credito": "@credito:par"
+     "credito": "@credito:esc"
     },
     {
      "src": "@foto:pal",
      "a": {
-      "x": 0.45,
-      "y": 0.5,
-      "w": 0.42
+      "x": 0.5,
+      "y": 0.55,
+      "w": 0.6
      },
      "b": {
       "x": 0.5,
-      "y": 0.5,
-      "w": 0.38
+      "y": 0.55,
+      "w": 0.5
      },
      "credito": "@credito:pal"
     }
@@ -395,7 +404,7 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Qué hacer a pie en Recoleta un miércoles después del trabajo? El Parque Carlos Thays, sobre Libertador y Callao, tiene más de cuatro hectáreas, según la Ciudad."
+     "texto": "¿Querés caminar por Recoleta un miércoles después del trabajo? El Parque Carlos Thays, sobre Libertador y Callao, tiene más de cuatro hectáreas, según la Ciudad."
     },
     {
      "k": "uno",

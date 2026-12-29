@@ -3,11 +3,29 @@
   "c1": {
    "medida": [
     2400,
-    1746
+    1664
    ],
-   "autor": "Taken by the uploader, w:es:Usuario:Barcex",
-   "lic": "CC BY-SA 3.0",
-   "archivo": "Buenos Aires - Avenida Corrientes - Teatro Astral.jpg"
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Teatro Regio, año 2021.jpg"
+  },
+  "c2": {
+   "medida": [
+    2400,
+    1796
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Teatro Regio, interior 01.jpg"
+  },
+  "c3": {
+   "medida": [
+    1796,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Teatro Regio, interior 03.jpg"
   },
   "v1": {
    "medida": [
@@ -17,6 +35,24 @@
    "autor": "Musicajamasoida",
    "lic": "CC BY-SA 3.0",
    "archivo": "Teatro Avenida 1.JPG"
+  },
+  "v2": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Mava888",
+   "lic": "CC0",
+   "archivo": "Teatro Avenida-Cúpula.jpg"
+  },
+  "v3": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Mava888",
+   "lic": "CC0",
+   "archivo": "Teatro Avenida-Escenario.jpg"
   }
  },
  "musica": {

@@ -34,6 +34,7 @@ export const EVENTOS = [
  * @param {{mes: number, objetivo: number, diasRestantes: number} | null} d.meta
  * @param {{total: number, agenda: number, lugares: number, escapadas: number} | null} [d.planesNuevos]  del día del reporte
  * @param {{marca: string, dia: object, semana: object} | null} [d.patrocinio]  { clicks, personas, vistas: {actual, previo} }
+ * @param {{nombre: string, dia: object, semana: object, donde: {id: string, clics: number}[]}[]} [d.partners]  clics por partner
  */
 export function armarReporte(d) {
   const l = [];
@@ -78,6 +79,17 @@ export function armarReporte(d) {
     l.push(`| Personas que tocaron | ${variacion(p.dia.personas.actual, p.dia.personas.previo)} | ${variacion(p.semana.personas.actual, p.semana.personas.previo)} |`);
     l.push(`| Vistas de /juegos | ${variacion(p.dia.vistas.actual, p.dia.vistas.previo)} | ${variacion(p.semana.vistas.actual, p.semana.vistas.previo)} |`);
     l.push(`| Clicks cada 100 vistas | ${tasa(p.dia)} | ${tasa(p.semana)} |`);
+  }
+  // Clics por partner (dueño, 28/12/2026: «que midamos el clic en cada uno de los partners»). Con cero también se ve.
+  if (d.partners?.length) {
+    l.push('');
+    l.push('## Clics en partners');
+    l.push('| Partner | Ayer vs anteayer | Últimos 7 días vs 7 anteriores | Dónde tocaron (7 días) |');
+    l.push('|---|---|---|---|');
+    for (const p of d.partners) {
+      const donde = p.donde.map((x) => `${x.id} (${num(x.clics)})`).join(', ') || '—';
+      l.push(`| ${p.nombre} | ${variacion(p.dia.actual, p.dia.previo)} | ${variacion(p.semana.actual, p.semana.previo)} | ${donde} |`);
+    }
   }
   if (d.canales.length) {
     l.push('');

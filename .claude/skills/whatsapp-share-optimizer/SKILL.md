@@ -35,3 +35,5 @@ Che, ¿hacemos esto? 👇
 - `target="_blank"` siempre con `rel="noopener noreferrer"`.
 - El texto que se arma con datos se codifica con `encodeURIComponent`; nunca se arma HTML con él.
 - Medir: el evento `share` (GA4, sin datos personales) y las visitas con `utm_source=whatsapp`.
+
+- [PENDIENTE DE APLICAR · P2] 28/12/2026: El botón "Mandar al grupo" queda como estándar en cada ficha y guía que se comparte (prueba P2: llegó a 10 compartidos por WhatsApp en 7 días). (la aplica una sesión; la anotó scripts/semanal.mjs)

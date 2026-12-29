@@ -1,0 +1,25 @@
+{
+  "guion": "a8d7f0e7cab4987a",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2965300,
+  "seconds": 44.2,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-28",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-28T14:36:39.559Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "c1199dbd98166ea7206b4ec5965a8977bf97efe904bb2f77cca0d7d4acaa9ef4"
+}

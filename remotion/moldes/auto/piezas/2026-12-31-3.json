@@ -1,0 +1,398 @@
+{
+ "stem": "2026-12-31-3",
+ "molde": "barrio-que-no",
+ "nombre": "Basílica de San José de Flores",
+ "tipo": "segmentos",
+ "componente": "rincon",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Mighty Like Us",
+  "credito": "Música: «Mighty Like Us», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "rincon": {
+  "centro": [
+   -34.6297,
+   -58.463
+  ]
+ },
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/basilica-de-san-jose-de-flores (oficial, leída 29/12/2026: Rivadavia Av. 6950, barrio Flores; «Inaugurado en 1883, en su fachada se destacan columnas corintias y en el frontis, las imágenes de los doce apóstoles»; «Fue la iglesia en la que el Papa Francisco sintió el llamado divino para consagrar su vida al evangelio»)",
+  "https://www.openstreetmap.org/ (calles de la manzana: Avenida Rivadavia al norte, Avenida Rivera Indarte al este, Coronel Ramón Lorenzo Falcón al sur y Pedernera al oeste; la basílica está en Avenida Rivadavia 6950, Flores, ODbL)"
+ ],
+ "fotos": {
+  "i1": {
+   "file": "Basílica de Flores.jpg"
+  },
+  "i2": {
+   "file": "Basílica de San José de Flores vista desde la plaza.JPG"
+  },
+  "i3": {
+   "file": "Basílica de San José de Flores vista desde la plaza 3.JPG"
+  },
+  "i4": {
+   "file": "San José de Flores (39690414084).jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "a",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.35,
+   "texto": "¿La Basílica de San José de Flores está en Roma? No. Está en Flores."
+  },
+  {
+   "k": "b",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "La Basílica de San José de Flores está en la avenida Rivadavia 6950, con una fachada de columnas corintias."
+  },
+  {
+   "k": "c",
+   "gap": 1,
+   "minBeats": 8,
+   "texto": "Mirá la manzana que forman la avenida Rivadavia, Rivera Indarte, Falcón y Pedernera."
+  },
+  {
+   "k": "d",
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Se inauguró en 1883 y en el frontis tiene las imágenes de los doce apóstoles."
+  },
+  {
+   "k": "e",
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Y en esta basílica, el Papa Francisco sintió el llamado a consagrar su vida al Evangelio."
+  },
+  {
+   "k": "f",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Guardalo y mandáselo a quien no conoce Flores."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más rincones así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@c",
+ "corte": {
+  "albus": "lupa",
+  "gancho": {
+   "pregunta": [
+    "¿LA BASÍLICA DE",
+    "SAN JOSÉ DE",
+    "FLORES ESTÁ",
+    "EN ROMA?"
+   ],
+   "tNo": "@a:No",
+   "tLugar": "@a:Flores#2",
+   "lugar": "ESTÁ EN FLORES",
+   "planos": [
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.9
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "credito": "@credito:i1"
+    },
+    {
+     "src": "@foto:i4",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.5
+     },
+     "credito": "@credito:i4"
+    }
+   ]
+  },
+  "nombre": {
+   "t": "@b",
+   "tTitulo": "@b:Flores",
+   "titulo": [
+    "SAN JOSÉ",
+    "DE FLORES"
+   ],
+   "tChip": "@b:corintias",
+   "chip": [
+    "COLUMNAS",
+    "CORINTIAS"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.9
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "credito": "@credito:i2"
+    },
+    {
+     "src": "@foto:i3",
+     "a": {
+      "x": 0.45,
+      "y": 0.4,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.37,
+      "w": 0.42
+     },
+     "credito": "@credito:i3"
+    },
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.55,
+      "y": 0.35,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.32,
+      "w": 0.62
+     },
+     "credito": "@credito:i1"
+    }
+   ]
+  },
+  "mapa": {
+   "t": "@c",
+   "rotulo": "BASÍLICA DE FLORES",
+   "tLleno": "@c:Pedernera+0.5",
+   "calles": [
+    {
+     "n": "Avenida Rivadavia",
+     "label": [
+      "RIVADAVIA"
+     ],
+     "en": "@c:Rivadavia",
+     "lado": "n"
+    },
+    {
+     "n": "Avenida Rivera Indarte",
+     "label": [
+      "RIVERA",
+      "INDARTE"
+     ],
+     "en": "@c:Indarte",
+     "lado": "e"
+    },
+    {
+     "n": "Coronel Ramón Lorenzo Falcón",
+     "label": [
+      "FALCÓN"
+     ],
+     "en": "@c:Falcón",
+     "lado": "s"
+    },
+    {
+     "n": "Pedernera",
+     "label": [
+      "PEDERNERA"
+     ],
+     "en": "@c:Pedernera",
+     "lado": "o"
+    }
+   ]
+  },
+  "prot": {
+   "t": "@d",
+   "tAnio": "@d:1883",
+   "anio": "1883",
+   "tSello": "@d:apóstoles",
+   "sello": [
+    "LOS DOCE",
+    "APÓSTOLES",
+    "EN EL FRONTIS"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i4",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.5
+     },
+     "credito": "@credito:i4"
+    },
+    {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.5,
+      "y": 0.3,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.35,
+      "w": 0.66
+     },
+     "credito": "@credito:i2"
+    }
+   ]
+  },
+  "cerca": {
+   "t": "@e",
+   "tChip": "@e:Francisco",
+   "chip": "PAPA FRANCISCO",
+   "tTitulo": "@e:llamado",
+   "titulo": [
+    "SINTIÓ EL",
+    "LLAMADO"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i3",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.5
+     },
+     "credito": "@credito:i3"
+    },
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.5,
+      "y": 0.3,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.35,
+      "w": 0.66
+     },
+     "credito": "@credito:i1"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@f",
+   "lineas": [
+    "GUARDALO Y",
+    "MANDÁSELO A QUIEN",
+    "NO CONOCE FLORES"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más rincones así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿La Basílica de San José de Flores está en Roma? No. Está en Flores."
+    },
+    {
+     "k": "b",
+     "texto": "La Basílica de San José de Flores está en la avenida Rivadavia 6950, con una fachada de columnas corintias.",
+     "minBeats": 5
+    },
+    {
+     "k": "c",
+     "texto": "Mirá la manzana que forman la avenida Rivadavia, Rivera Indarte, Falcón y Pedernera.",
+     "minBeats": 6
+    },
+    {
+     "k": "d",
+     "texto": "Se inauguró en 1883 y en el frontis tiene las imágenes de los doce apóstoles.",
+     "minBeats": 4
+    },
+    {
+     "k": "e",
+     "texto": "Y en esta basílica, el Papa Francisco sintió el llamado a consagrar su vida al Evangelio.",
+     "minBeats": 4
+    },
+    {
+     "k": "f",
+     "texto": "Guardalo y mandáselo a quien no conoce Flores.",
+     "minBeats": 3
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Roma? No: Flores. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿La Basílica de San José de Flores está en Roma? No. Está en Flores."
+    },
+    {
+     "k": "b",
+     "texto": "La Basílica de San José de Flores está en la avenida Rivadavia 6950, con una fachada de columnas corintias."
+    },
+    {
+     "k": "c",
+     "texto": "Mirá la manzana que forman la avenida Rivadavia, Rivera Indarte, Falcón y Pedernera."
+    },
+    {
+     "k": "d",
+     "texto": "Se inauguró en 1883 y en el frontis tiene las imágenes de los doce apóstoles, en pleno barrio de Flores."
+    },
+    {
+     "k": "e",
+     "texto": "Y en esta basílica, el Papa Francisco sintió el llamado a consagrar su vida al Evangelio."
+    },
+    {
+     "k": "f",
+     "texto": "Guardalo, mandáselo a quien no conoce Flores y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más rincones así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

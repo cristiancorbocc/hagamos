@@ -1167,6 +1167,29 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (27/12/2026)"
+    },
+    {
+      "id": "M-2812-hoy-fecha-especial",
+      "area": "producto",
+      "titulo": "Acceso a la fecha especial arriba de /agenda/hoy",
+      "hipotesis": "Si quien llega a /agenda/hoy (sobre todo desde una IA) el 31/12 o el 1/1 ve arriba un acceso a la página de esa fecha, encuentra lo que busca y rebota menos.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "content/analytics/latest.json → landings /agenda/hoy (bounceRate, sessions)"
+      },
+      "fuente": "GA4",
+      "linea_base": {
+        "valor": 0.26,
+        "nota": "al 28/12: rebote 26 % con 46 sesiones (28 días); este-finde 17 %"
+      },
+      "umbral": {
+        "texto": "rebote ≤ 18 % con ≥ 40 sesiones del 29/12 al 04/01"
+      },
+      "inicio": "2026-12-28",
+      "lectura": "2027-01-05",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (28/12/2026)"
     }
   ]
 }

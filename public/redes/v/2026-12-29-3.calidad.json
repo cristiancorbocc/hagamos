@@ -1,11 +1,11 @@
 {
-  "guion": "913c3087fd9cb74f",
+  "guion": "0e8564eb2baa4ece",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3597651,
-  "seconds": 40.2,
+  "bitrate": 4059601,
+  "seconds": 42.6,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "a-o-b",
     "musica": "Música: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-28T00:47:41.869Z",
+  "at": "2026-12-29T02:51:18.500Z",
   "ok": true,
   "problems": [],
-  "sha256": "f645228cbbc6d2841d2064c49484512015c054329f73d2d4fc46fb3b45a31832"
+  "sha256": "37fff1ff2360a4e570484a5a4a99d0c52b35801ad564c79c40c532e324e13f4d"
 }

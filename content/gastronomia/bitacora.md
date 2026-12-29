@@ -4,6 +4,14 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
 
+## 2026-12-28 — curador gastronómico
+
+- **Sumados (2):** Fogón Asado (Palermo, parrilla, Recomendado Guía Michelin 2026; Uriarte 1423) y Sacro (Palermo, restaurante vegetal, Recomendado Guía Michelin 2026; Costa Rica 6038). Fuentes abiertas hoy: La Nación (14/07/2026, ambos en la lista de 38 recomendados de Buenos Aires) y Mozo BA (ambos Recomendados 2026, Palermo Soho y Palermo Hollywood); OSM los ubica en esas direcciones (Palermo). Fotos de referencia (`photo: false`). Total: 857 lugares. Mejor 2 perfectos que 10 dudosos: Raggio Osteria figura solo en Mozo BA (La Nación y Cronista no lo traen) y Buri, Sál y Mercado de Liniers no aparecen en ninguna lista 2026 abierta hoy.
+- **Re-verificados (3):** La Brigada (San Telmo; sitio oficial con horario y cierre de fin de año, Estados Unidos 465, y reseña LorenziGo 2026), El Tábano (Coghlan; Canal26 05/09/2026 y Ciudad.com.ar 03/09/2026, Rómulo Naón 3029) y Güerrín (San Nicolás; iProfesional 07/06/2026 y Turismo BA, Corrientes 1368): `verified` 2026-12-28.
+- **Salió:** nadie. Kobito salió de candidatos: Michelin lo retiró por error de geolocalización (está en Acassuso, provincia de Buenos Aires).
+- **Fuentes que fallaron:** ninguna fuente abierta da el año de apertura de Di Berni ni de Parrilla Los Martínez (Time Out: Av. Emilio Castro 5500, sin año); La Miralla igual. Guía Michelin oficial no abre con WebFetch.
+- **Candidatos para mañana (16):** Raggio Osteria (falta segunda fuente 2026), Gardiner (solo falta la coordenada) y los de Versalles y Parque Avellaneda. Barrios sin nada: Agronomía, Vélez Sarsfield, Villa Lugano, Villa Real, Villa Riachuelo y Villa Soldati.
+
 ## 2026-12-27 — curador gastronómico
 
 - **Sumados (1):** El Sanjuanino (Recoleta, bodegón, sin sello: trayectoria desde 1960). Fuentes abiertas hoy: Info Gastronómica (19/01/2025, réplica de La Nación: fundado en 1960 por Enrique Baudonnet, en Posadas a metros de Callao), Time Out (08/04/2026, Posadas 1515) y Tablejourney (revisado el 10/11/2026, Posadas 1515); OSM lo ubica en Recoleta. Con foto de referencia (`photo: false`). Total: 855 lugares. Mejor 1 perfecto que 10 dudosos: el resto de los candidatos sigue sin segunda fuente.

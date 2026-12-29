@@ -1,0 +1,45 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-29T01:00:00.705Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7724520683551918087",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-29T01:00:03.422Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1351593670485496",
+    "url": "https://www.facebook.com/reel/1351593670485496",
+    "format": "reel",
+    "at": "2026-12-29T01:00:19.501Z",
+    "texto_final": "Tres planes que se terminan esta semana:\nla última función de El cascanueces en el Teatro Colón (martes 29, 20 h), el cierre del ciclo de soul de diciembre en Bebop Club, en Palermo (miércoles 30, 22.30 h), y el último día de Blow Up Reloaded en La Rural (domingo 3 de enero). Contame a cuál vas. Confirmalo en la fuente. https://www.chehagamos.com/fb/agenda",
+    "link_final": "https://www.chehagamos.com/fb/agenda"
+  },
+  "youtube": {
+    "id": "AQp50aLW1dA",
+    "url": "https://www.youtube.com/shorts/AQp50aLW1dA",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-29T01:00:23.313Z",
+    "titulo": "3 planes que se terminan: última función, soul y arte inflable #Shorts",
+    "huella": "chehagamos-2026-12-28-4",
+    "texto_final": "Martes 29: última función de El cascanueces en el Teatro Colón. Miércoles 30: cierre del ciclo de soul de diciembre, Bebop R&B Collective, en Bebop Club (Palermo). Domingo 3 de enero: último día de Blow Up Reloaded en La Rural. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda\n\nMúsica: «Who Likes to Party», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)\n\n#buenosaires #planes #agenda",
+    "link_final": "https://www.chehagamos.com/agenda",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "id": "18137063114489725",
+    "permalink": "https://www.threads.com/@chehagamos/post/Dhg2Q_Vp-Ri",
+    "mode": "video",
+    "clave": "texto:6296e3175a21d307",
+    "at": "2026-12-29T01:01:09.277Z",
+    "texto_final": "Tres planes que se terminan esta semana: la última función de El cascanueces en el Teatro Colón (martes 29, 20 h), el cierre del ciclo de soul de diciembre en Bebop Club, en Palermo (miércoles 30, 22.30 h), y el último día de Blow Up Reloaded en La Rural (domingo 3 de enero). Contame a cuál vas. Confirmá antes de ir.\n\nhttps://www.chehagamos.com/th/agenda",
+    "link_final": "https://www.chehagamos.com/th/agenda"
+  }
+}

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { MIN_PIEZAS, buscarInstagram, cuentaManual, mediaManual, problemasDeLectura, separarCuentaAnterior, sumarLectura } from '../../scripts/social/instagram-manual.mjs';
+import { MIN_PIEZAS, buscarInstagram, cuentaManual, idConocido, idDeLaPagina, lecturaDeApi, mediaManual, tocaLeerApi, problemasDeLectura, separarCuentaAnterior, sumarLectura } from '../../scripts/social/instagram-manual.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { publicaciones } from '../../scripts/social/historial.mjs';
 import { fechaBA } from '../lib/fechaBA';
@@ -44,6 +44,42 @@ describe('Instagram a mano', () => {
     expect(cuentaManual(m, '2026-12-25', fechaBA).account).toEqual({ followers_count: 11 });
     expect(cuentaManual(m, '2026-12-26', fechaBA).account).toEqual({});
     expect(separarCuentaAnterior({ fechas: { '2026-12-24': { instagram: 117, tiktok: 31 } } }, '2026-12-25').fechas['2026-12-24']).toEqual({ instagram_anterior: 117, tiktok: 31 });
+  });
+  it('la API reconoce de qué pieza es cada reel y no adivina (dueño, 28/12/2026)', () => {
+    const post = (caption: string) => ({ instagram: { caption } });
+    const cola = [
+      { stem: '2026-12-27-3', post: post('¿Cuántos años tiene el Puente Transbordador Nicolás Avellaneda, en La Boca? ¡Ciento doce años!') },
+      { stem: '2026-12-27-7', post: post('¿Borges laburó en la Biblioteca Miguel Cané? Sí. Y queda en Boedo.') },
+      { stem: '2026-11-01', post: post('¿Cuántos años tiene el Puente Transbordador Nicolás Avellaneda, en La Boca?') },
+    ];
+    const m = (id: string, caption: string, insights: object) => ({ id, caption, timestamp: '2026-12-27T11:05:00+0000', like_count: 4, insights });
+    const media = [
+      m('1', '¿Cuántos años tiene el Puente Transbordador Nicolás Avellaneda, en La Boca? #laboca', { views: 90, reach: 70, ig_reels_avg_watch_time: 5500 }),
+      m('2', 'Un video de la casa sin ninguna relación', { views: 10 }),
+      m('3', '¿Borges laburó en la Biblioteca Miguel Cané? Queda en Boedo', { error: 'sin permiso' }),
+    ];
+    const l = lecturaDeApi({ account: { followers_count: 20 }, media }, cola, '2026-12-28T20:00:00Z');
+    expect(l.piezas).toEqual([expect.objectContaining({ stem: '2026-12-27-3', vistas: 90, alcance: 70, likes: 4, segundosVistos: 5.5 })]);
+    expect(l.sinPieza.map((x: { id: string }) => x.id)).toEqual(['2']);
+    expect(problemasDeLectura(l)).toEqual([]);
+    expect(mediaManual(sumarLectura({}, l))).toHaveLength(1);
+  });
+  it('lee una vez por semana, los lunes', () => {
+    const at = { apiAt: '2026-12-28T11:00:00Z' };
+    expect(tocaLeerApi(null, '2026-12-28', fechaBA)).toBe(true);
+    expect(tocaLeerApi(at, '2026-12-28', fechaBA)).toBe(false);
+    expect(tocaLeerApi(at, '2027-01-03', fechaBA)).toBe(false); // domingo de la misma semana
+    expect(tocaLeerApi(at, '2027-01-04', fechaBA)).toBe(true); // lunes siguiente
+    expect(tocaLeerApi({ ...at, apiError: 'x' }, '2026-12-29', fechaBA)).toBe(true); // el lunes falló: reintenta al otro día
+  });
+  it('encuentra solo el número de la cuenta nueva y nunca usa el de la que Meta cerró', () => {
+    const vieja = { IG_USER_ID: '17841440453287173' };
+    expect(idConocido(vieja, null)).toBeNull();
+    expect(idConocido(vieja, { idCuenta: '55' })).toBe('55');
+    expect(idConocido({ IG_USER_ID: '77' }, { idCuenta: '55' })).toBe('77');
+    expect(idDeLaPagina({ instagram_business_account: { id: '55', username: 'chehagamos.ba' } })).toBe('55');
+    expect(() => idDeLaPagina({ instagram_business_account: { id: '9', username: 'chehagamos' } })).toThrow(/vinculada @chehagamos,/);
+    expect(() => idDeLaPagina({ id: '1' })).toThrow(/no tiene vinculada/);
   });
   it('frena una lectura mal cargada', () => {
     expect(problemasDeLectura(lectura('2026-12-27T20:00:00-03:00', [pieza('a')]))).toEqual([]);

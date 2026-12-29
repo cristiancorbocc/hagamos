@@ -48,6 +48,9 @@ export function FechasQueVienen({ today, excluir, titulo = 'Fechas que vienen', 
         <p>
           <Link to="/agenda/este-finde" className="btn btn--chip" data-ev="explore" data-ev-id="este-finde" data-ev-label={donde}>
             Qué hacer este finde
+          </Link>{' '}
+          <Link to="/agenda/hoy" className="btn btn--chip" data-ev="explore" data-ev-id="hoy" data-ev-label={donde}>
+            Qué hacer hoy
           </Link>
         </p>
       )}

@@ -3,6 +3,22 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (28/12/2026 11:30) · corrida completa (lunes: exactitud y redes)
+
+**Estado: 🔴 → 🟡** (3 rojos en el parte: resumen semanal sin salir, Threads 65 % en hora y un turno de hoy tarde en Threads. El resumen se arregló y se verificó; Threads espera el token del dueño).
+
+- **🔴 Resumen semanal (alarma #63) → arreglo propio.** El del 21/12 se cayó al guardar por un choque en `content/social/datos/LEARNINGS.md`: el robot de redes rehace ese archivo y el tablero de redes en cada turno. Ahora `semanal.yml` guarda con `EMPUJAR_PREFERIR_MAIN` en esos dos (gana main; se rearman en el próximo turno), con test en `horarios.test.ts`. El cron de hoy no había largado a las 11:45 (3 h tarde), así que lo disparé a mano: **verificado, la corrida 52319696736 terminó en verde** y `content/semanal/2026-12-28.md` está en main. #63 se cierra sola con la próxima pasada de `alarma.yml`.
+- **🔴 Threads 65 % en hora (21-27/12) y 08:00 de hoy tarde:** la causa principal es el token invalidado del 27/12, que ya está en `pendientes-dueno.md` (no se repite). Lo demás → `social-media-manager`: en los formatos sin líneas de planes, Threads ahora usa el texto de Facebook de la pieza (sin link), con test; así se cierra el amarillo de ayer del texto genérico.
+- **🟡 Video del 27-8 que faltó → `social-media-manager`:** el vale existía; `videos-del-turno.mjs traer` daba la pieza por salida sin mirar Threads y no la bajaba para el reintento. Arreglado con test.
+- **Control del lunes · redes y marca** (`social-media-manager`): `2026-12-28` 12:30 y `2026-12-31-9` aprobadas; `2026-12-29-6` corregida, porque decía «Fachadas pintadas» sobre casas sin pintar. Ahora es «Villa Urquiza y Coghlan · Circuito a pie» y `moldes-auto` la rearma después de este push. `validate`: 28 y 31 en verde; 29 frena solo por 29-6 (rearmado pendiente) y 30, por `2026-12-30`, que rehace `moldes-auto`. El 31/12 tiene una sola pieza y el 1/1 ninguna: las escribe la rutina de las 06:00, 48 h antes.
+- **Control del lunes · exactitud** (`curador-agenda`): **60 % bien (18 de 30; meta 90)**, con 4 errores corregidos en la ficha (Teatrina pioxi5 «gratis», BN tpwycd horario, Milion barrio y coordenadas, Campanópolis duración) y 8 incompletas. Hay errores repetidos en una misma fuente, así que se arregla el lector → `guardian-sitio`: Bebop (26 de 26 fichas «Hora a confirmar» aunque la web da la hora), BN (horario del encabezado en lugar de los días del texto) y Teatrina (JSON-LD cortado en 10 funciones). **Arreglados los tres, con test** (`src/events/{salas,agendasPropias,teatrina}.ts`; `vitest src/events` 573 en verde). **Verificado en dry-run:** Bebop, 30 de 30 con hora; BN, las 11 fichas con días y horas del texto. El corte de Teatrina se confirmó con WebFetch: Dos pa dos anuncia 44 funciones y teníamos 10. El caché de lecturas (`boleterias-leidas.json`) se renueva solo en ≤ 7 días.
+- **Mediciones de hoy → `analista-seo-geo`:** `citas-ias-lunes` cerrada (312 sesiones desde IAs en 7 días; la medición semanal de otra sesión, con 60 respuestas leídas, da las **primeras citas con link**: ChatGPT 4 de 20 y AI Overviews 1 de 20; las páginas de fecha siguen primeras). `evento-filtro-embudo` cerrada: `filtro` llega a GA4 (253 eventos en 28 días); el embudo no se puede afirmar con `latest.json`. Títulos con CTR bajo (Open Park Land, Memphis): no se tocan por la regla SA-09 y porque se cambiaron hace menos de 14 días.
+- **Orden:** `ESTADO.md` pasó de 136 a 115 líneas (salieron los cambios del 15 al 20/12, que siguen en `DECISIONS.md`).
+
+**Mejora del día (M-2812):** `/agenda/hoy` es la 2.ª landing de las IAs (42 de 317) y tiene rebote 26 %. `guardian-ux` puso un botón arriba cuando hoy es fecha especial («Hoy es 31 de diciembre: qué abre, fuegos y cómo volver →» a `/agenda/fin-de-ano`; el 1/1 a `/agenda/ano-nuevo`). **Verificado:** test 12/12, peso JS 149,7 de 150 kB y lo miré en la captura a 375×667 en oscuro (a la vista, debajo del título). Meta: rebote ≤ 18 % con ≥ 40 sesiones del 29/12 al 04/01 (`M-2812-hoy-fecha-especial`, lectura 05/01).
+
+**A verificar (23:30 y mañana):** #63 cerrada; `validate` del 29 y el 30/12 en verde cuando `moldes-auto` rearme 29-6 y 2026-12-30 (mirar la hoja nueva de 29-6 antes de las 15:30 del 29); los lectores arreglados en la agenda de las 03:30 (Bebop con hora); que la cola del 31/12 y el 1/1 esté escrita; las fotos de Escapadas (Commons), en el plazo del 30/12. El peso del JS quedó a 0,3 kB del tope: lo próximo que sume JS tiene que sacar algo.
+
 ## Orquestador (27/12/2026 11:30) · corrida completa (domingo: retro de la semana)
 
 **Estado: 🟡** (1 rojo en el parte: el resumen semanal del 21/12, que se cierra solo el lunes 28/12).
@@ -546,3 +562,8 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - Parte 🔴 (1 en rojo). Redes: 6 turnos vencidos; 18:30 salió 88 min tarde y 20:30 82 min tarde (cron atrasado de GitHub); 22:00 no salió en Threads por token invalidado (cambio de contraseña). Pinterest 5/5, TikTok 19/20 sin perdidos.
 - Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Agenda de mañana: nada vencido. Sin despachos posibles: el token es un secreto (tarea del dueño).
 - Pendiente nuevo para el dueño: renovar `THREADS_ACCESS_TOKEN`. Puntualidad semanal 86 % (Threads 70 %).
+
+## Orquestador (28/12/2026 23:30)
+- Parte 🔴 (3 en rojo). Redes: 6 turnos vencidos; Threads sin publicar (08:00 y 12:30) por token invalidado, las otras 4 redes salieron; Pinterest 5/5, TikTok 18 publicados, 0 perdidos. Puntualidad semanal 83 % (Threads 65 %).
+- Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Sin despachos posibles: el token es un secreto (tarea del dueño). Rojo extra: pistas de Instagram sin lectura (Meta 100, objeto 17841440453287173 no carga).
+- Pendiente para el dueño: renovar `THREADS_ACCESS_TOKEN` (ya en pendientes-dueno.md).

@@ -1,0 +1,25 @@
+{
+  "guion": "d4c7bd8582bb9150",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2676140,
+  "seconds": 33.8,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-28",
+    "molde": "barrio-que-no",
+    "musica": "Música: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-28T15:23:54.092Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "7e808d9a19ebfcfd46065514afda074b2aacab4f254a87cd4f45f31171e170bf"
+}

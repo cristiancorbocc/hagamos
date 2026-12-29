@@ -5,8 +5,8 @@ import { fechaSummary } from '../events/fechaSummary';
 import { landingSummary } from '../events/landingSummary';
 import { agendaSummary, categoriaSummary } from '../events/agendaSummary';
 import { categoryFromSlug } from '../events/categories';
-import { useRouter } from '../router';
-import type { FechaEspecial } from '../events/fechas';
+import { Link, useRouter } from '../router';
+import { fechasCercanas, type FechaEspecial } from '../events/fechas';
 import { CalendarSubscribe } from './CalendarSubscribe';
 import { ElegidosFinde } from './ElegidosFinde';
 import { ListaCompleta } from './ListaCompleta';
@@ -57,6 +57,24 @@ function Accesos({ day }: { day: string }) {
         </a>
       ))}
     </nav>
+  );
+}
+
+/**
+ * En /agenda/hoy, si hoy es una fecha especial, el acceso a su página (M-2812, 28/12/2026: quien llega el 31/12 o el
+ * 1/1 busca lo de esa fecha). Promete solo lo que la página tiene para ese día.
+ */
+function AccesoFecha({ today }: { today: string }) {
+  const [hoy] = fechasCercanas(today, 0);
+  if (!hoy) return null;
+  const { slug, name } = hoy.fecha;
+  const que = preguntasDelDia(today).length > 0 ? 'qué abre, fuegos y cómo volver' : queAbre(today).length > 0 ? 'qué abre y qué planes hay' : 'los planes de la fecha';
+  return (
+    <p>
+      <Link to={`/agenda/${slug}`} className="btn btn--primary" data-ev="explore" data-ev-id={`fecha-${slug}`} data-ev-label="hoy-es">
+        Hoy es {name.replace(/^el (?=\d)/, '')}: {que} →
+      </Link>
+    </p>
   );
 }
 
@@ -121,14 +139,20 @@ export function ResumenLanding({ landing, events, today, parte, hoy, desde }: { 
   }
   // Sin landing: /agenda (o una categoría): agendaSummary.ts (GEO, 11/12/2026).
   const s = !landing ? (categoria ? categoriaSummary(categoria, events, today) : agendaSummary(events, today)) : landing.fecha ? fechaSummary(landing, events, today) : landingSummary(landing, events, today);
-  if (!s) return null;
+  const acceso = parte === 'corto' && landing?.path === '/agenda/hoy' ? <AccesoFecha today={today} /> : null;
+  if (!s) return acceso;
   if (parte === 'accesos') return landing && !landing.pasada ? <Accesos day={landing.when} /> : null;
   if (parte === 'corto')
-    return s.corto ? (
-      <p className="agenda-corto">
-        {s.corto} <FraseClima normal="Cada uno, con su fuente." desde={landing?.when === 'weekend' ? desdeFinde : today} hasta={landing?.when === 'weekend' ? finde[1] : today} />
-      </p>
-    ) : null;
+    return (
+      <>
+        {acceso}
+        {s.corto && (
+          <p className="agenda-corto">
+            {s.corto} <FraseClima normal="Cada uno, con su fuente." desde={landing?.when === 'weekend' ? desdeFinde : today} hasta={landing?.when === 'weekend' ? finde[1] : today} />
+          </p>
+        )}
+      </>
+    );
   if (parte === 'resumen') return <p className="lead agenda-summary">{s.text}</p>;
   const abre = landing ? queAbre(landing.when) : [];
   return (

@@ -20,6 +20,8 @@ import { conTextoFinal } from './texto-final.mjs';
 import { motivoMeta } from './meta-errores.mjs';
 import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
 
+/** @typedef {Record<string, any>} Post Pieza de la cola (la misma forma abierta que en publish.mjs). */
+
 export const TH = 'https://graph.threads.net/v1.0';
 export const MAX_CHARS = 480; // Threads permite 500: margen para que nunca corte.
 export const MIN_ANTICIPACION_MIN = 240; // 4 h entre ahora y el inicio del evento (hora de Buenos Aires).
@@ -97,6 +99,33 @@ export function lineasDePlanes(post) {
     .map((/** @type {any} */ l) => `• ${limpio(l.replace(/^(\p{Extended_Pictographic}|️|[•·-])+\s*/u, ''))}`);
 }
 
+/**
+ * Copy del post con video (dueño, 28/12/2026: «En el copy no quiero citas de ningún tipo… subas todo vídeo. Ya no más texto»):
+ * el texto de Facebook de la pieza, sin música, fotos, fuentes ni «según…», y el link corto en su renglón.
+ * @param {any} post @param {string} link @returns {string | null}
+ */
+export function copyDeVideo(post, link) {
+  const fb = post.piezaDelDueno && post.facebook?.text;
+  if (!fb) return null;
+  const parrafos = sanitize(fb).split('\n').filter((l) => !/^(M[uú]sica|Fotos?|Mapa|Fuentes?|Cr[eé]ditos?)\b/i.test(l.trim()));
+  const limpioDeCitas = parrafos
+    .join('\n')
+    .replace(/,? según (la Ciudad|Turismo( de)? (la Ciudad|Buenos Aires)|su sitio|la fuente)( oficial)?/gi, '')
+    .replace(/confirm(alo|á) en la fuente(?: antes de ir)?/gi, (m) => (m[0] === 'C' ? 'Confirmá antes de ir' : 'confirmá antes de ir'))
+    .replace(/\s*https:\/\/www\.chehagamos\.com\/\S*/g, ' ')
+    .replace(/ (?:[^.?!\n]*):\s*$/g, '');
+  const texto = `${sanitize(limpioDeCitas)}\n\n${link}`;
+  return texto.length <= MAX_CHARS ? texto : null;
+}
+
+/** Lo que piden las licencias (música CC BY) va en una respuesta al propio post, nunca en el copy. @param {any} post */
+export function creditosDeVideo(post) {
+  const textos = [post.facebook?.text, post.instagram?.caption, post.tiktok?.caption, post.youtube?.description].filter(Boolean).join('\n');
+  const musica = textos.match(/^Música: .*CC BY.*$/m)?.[0]?.trim();
+  if (!musica) return null;
+  return `${conPunto(musica)}${/fotos ilustrativas/i.test(textos) ? ' Fotos ilustrativas.' : ''}`;
+}
+
 /** ¿El link va en la tarjeta? Sí en los posts de texto; un video no lleva tarjeta (link_attachment es solo de texto). */
 const conTarjeta = () => thMode() !== 'video';
 
@@ -122,6 +151,8 @@ export function threadsText(post, { tarjeta = conTarjeta() } = {}) {
     const conCabecera = cabecera && !conLink.includes(cabecera.split('\n')[0]) ? `${cabecera}\n\n${conLink}` : conLink;
     return conCabecera.length <= MAX_CHARS ? conCabecera : conLink;
   }
+  const deVideo = link && copyDeVideo(original, link);
+  if (deVideo) return deVideo;
   const cover = (post.slides ?? []).find((/** @type {any} */ s) => s.kind === 'cover');
   const closing = (post.slides ?? []).find((/** @type {any} */ s) => s.kind === 'closing');
   const gancho = limpio(post.threads?.gancho ?? cover?.title ?? post.pillar ?? '');
@@ -129,6 +160,12 @@ export function threadsText(post, { tarjeta = conTarjeta() } = {}) {
   const motivo = motivoDe(original)?.replace(/:$/, '');
   const cierre = link ? `${conPunto(invitacion)} ${motivo ?? 'El plan completo'}: ${link}` : `${conPunto(invitacion)} ${motivo ? `${motivo}, en el link de abajo` : 'El plan completo, en el link de abajo'}.`;
   const planes = lineasDePlanes(post);
+  // Sin líneas de planes (cuenta, adivina, juegos y demás moldes) el gancho de la portada se repite entre piezas («¿De
+  // qué barrio es?»): manda el texto de Facebook de la misma pieza, que ya la cuenta con nombres (control del 28/12/2026).
+  if (!planes.length && !post.threads?.gancho && !post.threads?.cierre) {
+    const especifico = textoEspecifico(post, link ? `${motivo ?? 'El plan completo'}: ${link}` : `${motivo ?? 'El plan completo'}, en el link de abajo.`, cabecera);
+    if (especifico) return especifico;
+  }
   // Hasta 3 líneas; si no entra, se acortan y después se sacan (nunca se corta una palabra). La retoma de la bitácora
   // pesa más que el largo de las líneas: con el mismo número de planes, primero se acortan las líneas y recién después
   // queda solo la serie y la posición.
@@ -144,6 +181,28 @@ export function threadsText(post, { tarjeta = conTarjeta() } = {}) {
     }
   }
   return medirLinks(sanitize(`${gancho}\n\n${cierre}`), 'threads').slice(0, MAX_CHARS);
+}
+
+/** El primer párrafo del texto de Facebook sin su link (ni el rótulo que lo presenta), más el cierre. Si no entra, se
+ * sacan oraciones enteras antes de la última (la pregunta). null = no hay texto de Facebook.
+ * @param {any} post
+ * @param {string} cierre
+ * @param {string | null} cabecera
+ */
+function textoEspecifico(post, cierre, cabecera) {
+  const parrafo = sanitize(post.facebook?.text ?? '').split('\n\n')[0];
+  if (!parrafo) return null;
+  const oraciones = parrafo
+    .replace(/https?:\/\/\S+/g, '')
+    .trim()
+    .split(/(?<=[.?!…])\s+(?=[¿¡"«\p{Lu}\d])/u)
+    .filter((o) => !o.endsWith(':'));
+  const armar = () => {
+    const [gancho, ...resto] = oraciones;
+    return sanitize([cabecera, gancho, resto.join(' '), cierre].filter(Boolean).join('\n\n'));
+  };
+  while (oraciones.length > 2 && armar().length > MAX_CHARS) oraciones.splice(-2, 1);
+  return oraciones.length && armar().length <= MAX_CHARS ? armar() : null;
 }
 
 /** Encabezado de la bitácora de Threads: serie y posición, y cómo retoma (o que sigue más tarde).

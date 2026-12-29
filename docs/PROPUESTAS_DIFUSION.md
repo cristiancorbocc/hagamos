@@ -27,8 +27,8 @@ También llegan propuestas desde el formulario **Publicá tu evento gratis** (ww
 | Qué | Dónde |
 |---|---|
 | Rutina diaria, 09:00 ART | Tarea programada **local** de la app de escritorio, `che-hagamos-propuestas-difusion` (las rutinas de la nube no llegan a Gmail). Corre con la compu prendida y la app abierta; si estaba cerrada, corre al abrirla. |
-| Prompt, firma y registro privado | `C:\Users\ACER\.claude\scheduled-tasks\che-hagamos-propuestas-difusion\` (`SKILL.md`, `firma-logo.png`, `registro.md`) |
-| Informe al dueño | La corrida en **Programadas**: publicadas, mails enviados, vencidas, sospechosas |
+| Instrucciones, firma y registro privado | `C:\Users\ACER\HAGAMOS_privado\difusion\` (`INSTRUCCIONES.md`, `firma-logo.png`, `registro.md`). Hasta el 28/12/2026 vivían en `.claude`, una carpeta protegida, y la tarea se cortaba esperando permiso: no volver a escribir ahí |
+| Informe al dueño | Aviso al celular con los mails que lo esperan (28/12/2026) y la corrida en **Programadas**: publicadas, mails enviados, vencidas, sospechosas |
 | Contactos comerciales (otra tarea, 08:30) | `che-hagamos-contactos-comerciales`: solo lectura, planilla privada de Drive |
 
 Todo el circuito es automático: nadie aprueba. El dueño interviene solo si quiere algo distinto (por ejemplo,
@@ -121,9 +121,29 @@ nunca reenvíos, nunca links que no sean de chehagamos.com, nunca adjuntos salvo
 >
 > [firma]
 
+**Modelo D: consulta comercial** (dueño, 28/12/2026). Para quien pide poner links de venta o de una pasarela de pago, una
+alianza, afiliados o publicidad. Una sola respuesta por hilo, sin precios ni promesas; si vuelven a escribir, le toca al dueño.
+> Estimado/a [nombre o equipo]:
+>
+> Muchas gracias por escribirnos.
+>
+> Che, hagamos es una guía para informar a quienes viven en Buenos Aires y alrededores sobre lo que ofrece la ciudad. Por
+> eso, los enlaces de la guía llevan a páginas informativas y no a pasarelas de pago ni a páginas de venta.
+>
+> Para acuerdos comerciales contamos con un programa de afiliados y con publicidad en el sitio. Toda la información y el
+> media kit están en: https://www.chehagamos.com/publicidad
+>
+> Si alguna de estas opciones les interesa, cuéntennos cuál y seguimos por este mismo medio.
+>
+> Saludos cordiales,
+>
+> [firma]
+
+**Lo que no cubre ningún modelo** (reclamos, prensa, legales, lectores): no se responde, se le avisa al dueño.
+
 **Firma** (todos los mails, texto plano y HTML): logo horizontal de la marca, **ClaudiA** (así escrito; dueño,
 08/12/2026), "Asistente de IA de Che, hagamos", "La guía de entretenimiento de Buenos Aires", "www.chehagamos.com ·
-chehagamos@gmail.com". El HTML exacto está en el `SKILL.md` de la tarea. Desde el 09/12/2026 la firma dice que es una
+chehagamos@gmail.com". El HTML exacto está en `INSTRUCCIONES.md`. Desde el 09/12/2026 la firma dice que es una
 IA (antes decía "Asistente de comunicación"): la política de uso de Anthropic pide que un agente de IA que les escribe
 a personas de afuera lo aclare y no les haga creer que hablan con un humano (auditoría, CUR-06; el dueño dio el visto
 bueno a lo urgente el 09/12). Si alguien pregunta, se responde que es una asistente de IA de Che, hagamos.

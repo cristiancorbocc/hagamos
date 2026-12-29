@@ -19,19 +19,19 @@
    "file": "Teatro Liceo - Buenos Aires.JPG"
   },
   "n2": {
-   "pexels": 1049746
+   "file": "Teatro Liceo CABA.jpg"
   },
   "n3": {
    "pexels": 4722571
   },
   "n4": {
-   "pexels": 5070057
+   "file": "Teatro Liceo 3.JPG"
   },
   "n5": {
    "pexels": 7991321
   },
   "n6": {
-   "pexels": 10729285
+   "file": "Teatro Liceo 1.JPG"
   }
  },
  "segmentos": [
@@ -56,7 +56,7 @@
   {
    "k": "otras",
    "gap": 0.3,
-   "texto": "Dos detalles más: en el Teatro Liceo se ven obras en cartel, y queda en San Nicolás."
+   "texto": "Dos detalles más: está a pasos del Congreso, y sigue con obras en cartel."
   },
   {
    "k": "fin",
@@ -120,14 +120,14 @@
     {
      "src": "@foto:n2",
      "a": {
-      "x": 0.5,
+      "x": 0.42,
       "y": 0.5,
-      "w": 0.45
+      "w": 0.6
      },
      "b": {
-      "x": 0.53,
+      "x": 0.42,
       "y": 0.5,
-      "w": 0.39
+      "w": 0.492
      },
      "credito": "@credito:n2"
     }
@@ -220,26 +220,40 @@
    "titulo": "DOS DETALLES",
    "nombres": [
     {
-     "t": "OBRAS EN CARTEL",
-     "en": "@otras:obras"
+     "t": "A PASOS DEL CONGRESO",
+     "en": "@otras:Congreso"
     },
     {
-     "t": "SAN NICOLÁS",
-     "en": "@otras:Nicolás"
+     "t": "OBRAS EN CARTEL",
+     "en": "@otras:obras"
     }
    ],
    "planos": [
     {
-     "src": "@foto:n4",
+     "src": "@foto:n6",
      "a": {
-      "x": 0.66,
+      "x": 0.35,
       "y": 0.5,
-      "w": 0.42
+      "w": 0.5
      },
      "b": {
-      "x": 0.63,
+      "x": 0.35,
       "y": 0.5,
-      "w": 0.38
+      "w": 0.41
+     },
+     "credito": "@credito:n6"
+    },
+    {
+     "src": "@foto:n4",
+     "a": {
+      "x": 0.4,
+      "y": 0.62,
+      "w": 0.8
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.62,
+      "w": 0.656
      },
      "credito": "@credito:n4"
     },
@@ -251,25 +265,11 @@
       "w": 0.45
      },
      "b": {
-      "x": 0.53,
+      "x": 0.5,
       "y": 0.5,
-      "w": 0.39
+      "w": 0.369
      },
      "credito": "@credito:n5"
-    },
-    {
-     "src": "@foto:n6",
-     "a": {
-      "x": 0.4,
-      "y": 0.5,
-      "w": 0.4
-     },
-     "b": {
-      "x": 0.43,
-      "y": 0.5,
-      "w": 0.34
-     },
-     "credito": "@credito:n6"
     }
    ]
   },
@@ -311,7 +311,7 @@
     },
     {
      "k": "otras",
-     "texto": "Dos detalles más: en el Teatro Liceo se ven obras en cartel, y queda en San Nicolás."
+     "texto": "Dos detalles más: está a pasos del Congreso, y sigue con obras en cartel."
     },
     {
      "k": "fin",
@@ -341,7 +341,7 @@
     },
     {
      "k": "otras",
-     "texto": "Dos detalles más: en el Teatro Liceo se ven obras en cartel, y queda en San Nicolás."
+     "texto": "Dos detalles más: está a pasos del Congreso, y sigue con obras en cartel."
     },
     {
      "k": "fin",

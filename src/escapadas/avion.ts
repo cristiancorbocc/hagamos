@@ -229,7 +229,7 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
     ],
     coords: [-27.4959, -64.8641],
     fuentes: ['https://www.argentina.travel/actividades/termas-de-rio-hondo', VUELOS_AEROLINEAS],
-    verified: '2026-12-11',
+    verified: '2026-12-29',
   },
   {
     slug: 'puerto-iguazu',

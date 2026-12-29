@@ -1,11 +1,11 @@
 {
-  "guion": "615156678deda4d8",
+  "guion": "406e5b90395e4218",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3107934,
-  "seconds": 38.6,
+  "bitrate": 3087812,
+  "seconds": 39.1,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "gratis-y-bueno",
     "musica": "Música: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-26T15:17:36.296Z",
+  "at": "2026-12-28T13:12:24.821Z",
   "ok": true,
   "problems": [],
-  "sha256": "aaaf2d1972191a24be2885f13a7c0ade38fc48025be2a6bd11667b406c051272"
+  "sha256": "d42e3387959a53c4d333426e68788e38f8915f2c9b2bd47bca988aef947c5a54"
 }

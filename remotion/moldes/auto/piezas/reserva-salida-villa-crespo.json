@@ -1,0 +1,369 @@
+{
+ "stem": "reserva-salida-villa-crespo",
+ "molde": "arma-tu-salida",
+ "tipo": "segmentos",
+ "componente": "salida",
+ "musica": "electro-swing-reels-124.mp3",
+ "musicaDesde": 0.13,
+ "bpm": 124,
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "salida": {
+  "paradas": [
+   "bar-878",
+   "los-bohemios",
+   "swing-city"
+  ]
+ },
+ "fuentes": [
+  "https://www.theworlds50best.com/discovery/Establishments/Argentina/Buenos-Aires/Bar-878.html (medio, verificada por la curaduría el 05/12/2026: bar de Villa Crespo sin cartel, Thames 878)",
+  "https://www.canal26.com/historia/2026/08/08/de-la-tribuna-a-la-mesa-de-villa-crespo-la-historia-del-bodegon-bohemio-que-ya-es-cultura-portena/ (medio, verificada por la curaduría el 07/12/2026: bodegón del Club Atlético Atlanta, milanesas gigantes)",
+  "https://noticias.perfil.com/noticias/showbiz/el-jazz-revive-en-el-centenario-de-miles-y-coltrane.phtml (medio, verificada por la curaduría el 03/12/2026: Swing City, escuela de baile y club, big bands y pista)",
+  "https://www.openstreetmap.org/ (calles y recorrido a pie, ODbL)"
+ ],
+ "fotos": {
+  "n1": {
+   "file": "Negroni served in Vancouver BC.jpg"
+  },
+  "n2": {
+   "file": "Negroni on the Rocks.jpg"
+  },
+  "c1": {
+   "file": "Sede social del Club Atlético Atlanta.jpg"
+  },
+  "c2": {
+   "file": "Milanesa napolitana hecha en Argentina.jpg"
+  },
+  "s1": {
+   "pexels": 8512617
+  },
+  "s2": {
+   "pexels": 9002849
+  }
+ },
+ "segmentos": [
+  {
+   "k": "gancho",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Es viernes y nadie arma nada?"
+  },
+  {
+   "k": "arme",
+   "gap": 0.35,
+   "minBeats": 14,
+   "texto": "Te armé la salida: son tres paradas y se hace toda a pie, en Villa Crespo."
+  },
+  {
+   "k": "p1",
+   "gap": 0.35,
+   "minBeats": 8,
+   "texto": "Primero tocá el timbre en el 878 de la calle Thames: es un bar sin cartel y un clásico de la coctelería porteña."
+  },
+  {
+   "k": "p2",
+   "gap": 0.35,
+   "minBeats": 8,
+   "texto": "De ahí te vas a cenar a Los Bohemios, el bodegón del Club Atlanta. Pedí la milanesa, que es gigante."
+  },
+  {
+   "k": "p3",
+   "gap": 0.35,
+   "minBeats": 8,
+   "texto": "Y para el cierre está Swing City, donde tocan big bands en vivo. Vos bailá, aunque no sepas."
+  },
+  {
+   "k": "fin",
+   "pad": 0.25,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Mandáselo a quien siempre dice que no hay nada para hacer."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Armá tu salida, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@p2",
+ "corte": {
+  "gancho": {
+   "palabras": [
+    {
+     "texto": "¿VIERNES",
+     "en": 0
+    },
+    {
+     "texto": "Y NADIE",
+     "en": "@gancho:nadie"
+    },
+    {
+     "texto": "ARMA",
+     "en": "@gancho:arma"
+    },
+    {
+     "texto": "NADA?",
+     "en": "@gancho:nada"
+    }
+   ],
+   "tArme": "@arme.voz",
+   "arme": [
+    "TE ARMÉ",
+    "LA SALIDA"
+   ],
+   "tTres": "@arme:tres-0.1",
+   "tPie": "@arme:pie",
+   "tBarrio": "@arme:Villa",
+   "barrio": "VILLA CRESPO",
+   "km": ""
+  },
+  "planes": [
+   {
+    "momento": "PREVIA",
+    "etiqueta": "EL 878",
+    "nombre": [
+     "EL 878",
+     "THAMES 878"
+    ],
+    "verbo": "TOCÁ EL|TIMBRE",
+    "t": "@p1",
+    "tFoto": "@p1",
+    "fin": "@p2",
+    "tNombre": "@p1:878",
+    "tVerbo": "@p1:tocá",
+    "chips": [
+     {
+      "t": "SIN CARTEL",
+      "en": "@p1:cartel"
+     },
+     {
+      "t": "CLÁSICO PORTEÑO",
+      "en": "@p1:clásico"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:n1",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "credito": "@credito:n1"
+     },
+     {
+      "src": "@foto:n2",
+      "a": {
+       "x": 0.42,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.42,
+       "y": 0.5,
+       "w": 0.34
+      },
+      "credito": "@credito:n2"
+     }
+    ]
+   },
+   {
+    "momento": "CENA",
+    "etiqueta": "LOS BOHEMIOS",
+    "nombre": [
+     "LOS BOHEMIOS",
+     "CLUB ATLANTA"
+    ],
+    "verbo": "PEDÍ",
+    "t": "@p2",
+    "tFoto": "@p2:cenar-0.22",
+    "fin": "@p3",
+    "tNombre": "@p2:Bohemios",
+    "tVerbo": "@p2:Pedí",
+    "chips": [
+     {
+      "t": "MILANESA GIGANTE",
+      "en": "@p2:milanesa"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c2",
+      "a": {
+       "x": 0.55,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "credito": "@credito:c2"
+     }
+    ]
+   },
+   {
+    "momento": "CIERRE",
+    "etiqueta": "SWING CITY",
+    "nombre": [
+     "SWING CITY",
+     "VILLA CRESPO"
+    ],
+    "verbo": "BAILÁ",
+    "t": "@p3",
+    "tFoto": "@p3:Swing-0.22",
+    "fin": "@fin",
+    "tNombre": "@p3:Swing",
+    "tVerbo": "@p3:bailá",
+    "chips": [
+     {
+      "t": "BIG BANDS EN VIVO",
+      "en": "@p3:big"
+     },
+     {
+      "t": "AUNQUE NO SEPAS",
+      "en": "@p3:aunque"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:s1",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.34
+      },
+      "credito": "@credito:s1"
+     },
+     {
+      "src": "@foto:s2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.34
+      },
+      "credito": "@credito:s2"
+     }
+    ]
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "MANDÁSELO A",
+    "QUIEN DICE",
+    "«NO HAY NADA»"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Armá tu salida",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Viernes y nadie arma nada?"
+    },
+    {
+     "k": "arme",
+     "texto": "Tranqui, te armé la salida: tres paradas en Villa Crespo y vas de una a otra a pie."
+    },
+    {
+     "k": "p1",
+     "texto": "La noche arranca en el 878 de Thames, un bar sin cartel que ya es un clásico. Tocá el timbre y entrás."
+    },
+    {
+     "k": "p2",
+     "texto": "Cuando pique el hambre, andá a cenar a Los Bohemios, el bodegón del Club Atlanta. Pedí la milanesa, que es gigante."
+    },
+    {
+     "k": "p3",
+     "texto": "Y terminás en Swing City, con big bands en vivo y la pista llena. Bailá, aunque no sepas."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Con quién la hacés?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Así, el viernes ya está armado. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Es viernes y nadie arma nada en el grupo?"
+    },
+    {
+     "k": "arme",
+     "texto": "Te armé la salida completa: son tres paradas y se hace toda a pie, sin salir de Villa Crespo."
+    },
+    {
+     "k": "p1",
+     "texto": "La previa es en el 878 de la calle Thames. Tocá el timbre, porque es un bar sin cartel: nació escondido y hoy es un clásico de la coctelería porteña."
+    },
+    {
+     "k": "p2",
+     "texto": "Después caminás a cenar a Los Bohemios, el bodegón que funciona en el Club Atlanta. Pedí la milanesa, que es gigante y se comparte."
+    },
+    {
+     "k": "p3",
+     "texto": "Y para el cierre está Swing City, una escuela de baile que también es club, con big bands en vivo. Vos bailá, aunque no sepas."
+    },
+    {
+     "k": "fin",
+     "texto": "Guardalo para el próximo viernes y suscribite, que vienen más barrios."
+    },
+    {
+     "k": "cierre",
+     "texto": "Armá tu salida, en un toque. chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

@@ -1,53 +1,52 @@
 # Post-mortem de redes
 
-Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2026-12-28. 9 publicaciones con 48 h o más; promedio en TikTok: 174 vistas y 2.7 interacciones (likes + comentarios + compartidos).
+Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2026-12-29. 8 publicaciones con 48 h o más; promedio en TikTok: 249 vistas y 7.9 interacciones (likes + comentarios + compartidos).
 
 ## Formato creativo (F01–F20)
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| – | 9 | 174 | 2.7 | +0 % | empata |
+| – | 8 | 249 | 7.9 | +0 % | empata |
 
 ## Formato
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| placas | 9 | 174 | 2.7 | +0 % | empata |
+| placas | 8 | 249 | 7.9 | +0 % | empata |
 
 ## Horario
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| 22:00 | 2 | 259 | 4.5 | +49 % | pista (pocas publicaciones) |
-| 18:30 | 2 | 191 | 1.5 | +10 % | pista (pocas publicaciones) |
-| 08:00 | 1 | 149 | 1.0 | -14 % | pista (pocas publicaciones) |
-| 15:30 | 1 | 146 | 2.0 | -16 % | pista (pocas publicaciones) |
-| 12:30 | 1 | 146 | 2.0 | -16 % | pista (pocas publicaciones) |
-| 20:30 | 2 | 113 | 3.5 | -35 % | pista (pocas publicaciones) |
+| 22:00 | 2 | 326 | 17.5 | +31 % | pista (pocas publicaciones) |
+| 08:00 | 1 | 235 | 3.0 | -6 % | pista (pocas publicaciones) |
+| 12:30 | 1 | 235 | 3.0 | -6 % | pista (pocas publicaciones) |
+| 18:30 | 1 | 222 | 7.0 | -11 % | pista (pocas publicaciones) |
+| 20:30 | 3 | 216 | 5.0 | -13 % | empata |
 
 ## Pilar
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| Paseos | 2 | 307 | 8.0 | +76 % | pista (pocas publicaciones) |
-| Cultura | 1 | 149 | 1.0 | -14 % | pista (pocas publicaciones) |
-| Gratis | 1 | 146 | 2.0 | -16 % | pista (pocas publicaciones) |
-| Historia y datos | 4 | 133 | 1.3 | -23 % | pierde: probar otra cosa |
-| Agenda | 1 | 125 | 0.0 | -28 % | pista (pocas publicaciones) |
+| Barrios | 1 | 526 | 35.0 | +111 % | pista (pocas publicaciones) |
+| Historia y datos | 2 | 289 | 7.5 | +16 % | pista (pocas publicaciones) |
+| Paseos | 2 | 229 | 5.0 | -8 % | pista (pocas publicaciones) |
+| Agenda | 2 | 180 | 1.5 | -28 % | pista (pocas publicaciones) |
+| Gratis | 1 | 71 | 0.0 | -71 % | pista (pocas publicaciones) |
 
 ## Estilo
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| noche | 3 | 246 | 5.3 | +41 % | gana: repetir y escalar |
-| papel | 2 | 191 | 2.0 | +9 % | pista (pocas publicaciones) |
-| naranja | 4 | 112 | 1.0 | -36 % | pierde: probar otra cosa |
+| noche | 4 | 277 | 11.3 | +11 % | empata |
+| naranja | 1 | 222 | 7.0 | -11 % | pista (pocas publicaciones) |
+| papel | 3 | 221 | 3.7 | -11 % | empata |
 
 ## Música
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| ninguna | 9 | 174 | 2.7 | +0 % | empata |
+| ninguna | 8 | 249 | 7.9 | +0 % | empata |
 
 ## Tablero diario por red
 
@@ -68,48 +67,48 @@ Cada publicación contra el promedio de su red (desde 24 h; "parcial" hasta las 
 
 Mejor: 2026-12-22-3 (+275 %). Peor: 2026-12-23-7 (-56 %).
 
-### TikTok · promedio 245 vistas (17 publicaciones)
+### TikTok · promedio 270 vistas (16 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-26-9 (parcial) · 2026-12-26-9 | placas | 234 | 3 | -4 % |
-| 2026-12-26-8 (parcial) · El Monumento de los Españoles en números | placas | 311 | 8 | +27 % |
-| 2026-12-26-7 (parcial) · 3 muestras gratis para cerrar el año | placas | 135 | 1 | -45 % |
-| 2026-12-26-6 (parcial) · ¿De qué barrio es? | placas | 452 | 7 | +85 % |
-| 2026-12-26-4 (parcial) · ¿Esto es una catedral europea? | placas | 507 | 32 | +107 % |
-| 2026-12-26-3 (parcial) · 3 planes gratis que se terminan | placas | 234 | 3 | -4 % |
-| 2026-12-26 (parcial) · Parque Rivadavia sin sufrir | placas | 574 | 4 | +135 % |
-| 2026-12-25-9 · 2026-12-25-9 | placas | 146 | 2 | -40 % |
+| 2026-12-27-8 (parcial) · Plaza Lavalle sin sufrir | placas | 11 | 0 | -96 % |
+| 2026-12-27-7 (parcial) · ¿Borges laburó en la Biblioteca Miguel Cané? | placas | 383 | 9 | +42 % |
+| 2026-12-27-6 (parcial) · 3 planes gratis que se terminan | placas | 261 | 2 | -3 % |
+| 2026-12-27-4 (parcial) · 3 planes gratis para la semana | placas | 152 | 2 | -44 % |
+| 2026-12-27-3 (parcial) · El Puente Transbordador en números | placas | 418 | 6 | +55 % |
+| 2026-12-27 (parcial) · ¿De qué barrio es? | placas | 3 | 0 | -99 % |
+| 2026-12-26-9 · 2026-12-26-9 | placas | 235 | 3 | -13 % |
+| 2026-12-26-8 · El Monumento de los Españoles en números | placas | 356 | 8 | +32 % |
 
-Mejor: 2026-12-26 (+135 %). Peor: 2026-12-24-8 (-98 %).
+Mejor: 2026-12-26 (+116 %). Peor: 2026-12-27 (-99 %).
 
-### YouTube · promedio 41 vistas (13 publicaciones)
-
-| Publicación | Formato | Vistas | Interacciones | Contra el promedio |
-|---|---|---|---|---|
-| 2026-12-26-9 (parcial) · 2026-12-26-9 | placas | 10 | 0 | -76 % |
-| 2026-12-26-8 (parcial) · El Monumento de los Españoles en números | placas | 21 | 0 | -49 % |
-| 2026-12-26-7 (parcial) · 3 muestras gratis para cerrar el año | placas | 8 | 0 | -80 % |
-| 2026-12-26-6 (parcial) · ¿De qué barrio es? | placas | 18 | 0 | -56 % |
-| 2026-12-26-4 (parcial) · ¿Esto es una catedral europea? | placas | 200 | 6 | +388 % |
-| 2026-12-26-3 (parcial) · 3 planes gratis que se terminan | placas | 10 | 0 | -76 % |
-| 2026-12-26 (parcial) · Parque Rivadavia sin sufrir | placas | 20 | 0 | -51 % |
-| 2026-12-25-9 · 2026-12-25-9 | placas | 44 | 2 | +7 % |
-
-Mejor: 2026-12-26-4 (+388 %). Peor: 2026-12-26-7 (-80 %).
-
-### Facebook · promedio 0 interacciones (17 publicaciones)
+### YouTube · promedio 30 vistas (13 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-26-9 (parcial) · 2026-12-26-9 | placas | — | 0 | +0 % |
-| 2026-12-26-8 (parcial) · El Monumento de los Españoles en números | placas | — | 0 | +0 % |
-| 2026-12-26-7 (parcial) · 3 muestras gratis para cerrar el año | placas | — | 0 | +0 % |
-| 2026-12-26-6 (parcial) · ¿De qué barrio es? | placas | — | 0 | +0 % |
-| 2026-12-26-4 (parcial) · ¿Esto es una catedral europea? | placas | — | 0 | +0 % |
-| 2026-12-26-3 (parcial) · 3 planes gratis que se terminan | placas | — | 0 | +0 % |
-| 2026-12-26 (parcial) · Parque Rivadavia sin sufrir | placas | — | 0 | +0 % |
-| 2026-12-25-9 · 2026-12-25-9 | placas | — | 0 | +0 % |
+| 2026-12-27-8 (parcial) · Plaza Lavalle sin sufrir | placas | 20 | 0 | -34 % |
+| 2026-12-27-7 (parcial) · ¿Borges laburó en la Biblioteca Miguel Cané? | placas | 0 | 0 | -100 % |
+| 2026-12-27-6 (parcial) · 3 planes gratis que se terminan | placas | 9 | 1 | -70 % |
+| 2026-12-27-4 (parcial) · 3 planes gratis para la semana | placas | 12 | 0 | -60 % |
+| 2026-12-27-3 (parcial) · El Puente Transbordador en números | placas | 36 | 0 | +19 % |
+| 2026-12-27 (parcial) · ¿De qué barrio es? | placas | 19 | 1 | -37 % |
+| 2026-12-26-9 · 2026-12-26-9 | placas | 13 | 1 | -57 % |
+| 2026-12-26-8 · El Monumento de los Españoles en números | placas | 21 | 0 | -31 % |
 
-Mejor: 2026-12-26-9 (+0 %). Peor: 2026-12-26-9 (+0 %).
+Mejor: 2026-12-26-4 (+563 %). Peor: 2026-12-27-7 (-100 %).
+
+### Facebook · promedio 0 interacciones (15 publicaciones)
+
+| Publicación | Formato | Vistas | Interacciones | Contra el promedio |
+|---|---|---|---|---|
+| 2026-12-27-8 (parcial) · Plaza Lavalle sin sufrir | placas | — | 0 | +0 % |
+| 2026-12-27-7 (parcial) · ¿Borges laburó en la Biblioteca Miguel Cané? | placas | — | 0 | +0 % |
+| 2026-12-27-6 (parcial) · 3 planes gratis que se terminan | placas | — | 0 | +0 % |
+| 2026-12-27-4 (parcial) · 3 planes gratis para la semana | placas | — | 0 | +0 % |
+| 2026-12-27-3 (parcial) · El Puente Transbordador en números | placas | — | 0 | +0 % |
+| 2026-12-27 (parcial) · ¿De qué barrio es? | placas | — | 0 | +0 % |
+| 2026-12-26-9 · 2026-12-26-9 | placas | — | 0 | +0 % |
+| 2026-12-26-8 · El Monumento de los Españoles en números | placas | — | 0 | +0 % |
+
+Mejor: 2026-12-27-8 (+0 %). Peor: 2026-12-27-8 (+0 %).
 

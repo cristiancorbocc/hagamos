@@ -26,6 +26,9 @@ import { argsCuadro, cuadro } from '../../../scripts/social/banco-pexels-video.m
 import { fotoDeFlickr } from '../../../scripts/social/banco-flickr.mjs';
 import { RATE_PRINCIPAL, conCorte } from './cortes.mjs';
 import { mapaRincon } from './mapa-rincon.mjs';
+import { mapaSalida, prepararSalida } from './mapa-salida.mjs';
+import { CIELOS, bajarPronostico, pastilla } from '../../../scripts/social/pronostico.mjs';
+import { fechaBA } from '../../../src/lib/fechaBA.ts';
 import { respuestaDelGancho } from '../../../scripts/social/detalles.mjs';
 import { problemasDeRondas } from './barrio-de.mjs';
 import { eventosDeAgenda, problemasDeGratis } from '../../../scripts/social/gratis-con-fecha.mjs';
@@ -166,18 +169,19 @@ async function fotoCommons(archivo, destino) {
   const md = info.extmetadata ?? {};
   const lic = sinHtml(md.LicenseShortName?.value);
   if (!/^(CC0|Public domain|CC BY(-SA)? [\d.]+)/i.test(lic)) throw new Error(`licencia no apta para «${archivo}»: ${lic}`);
-  const autor = sinHtml(md.Artist?.value).replace(/^I´?m the owner of this work, User:/, '');
+  const autor = sinHtml(md.Artist?.value).replace(/^I´?m the owner of this work, User:/, '').replace(/^(?:unknown author\s*)+$/i, 'autor desconocido');
   // Sin autor no hay crédito limpio (dueño: «© chico» con nombre): esa foto no entra.
   if (!/^(CC0|Public domain)/i.test(lic) && (!autor || /unknown author|desconocido/i.test(autor))) throw new Error(`«${archivo}» no tiene autor para el crédito`);
   const { buf } = await conReintentos(`foto ${archivo}`, () => safeDownload(info.thumburl ?? info.url, { headers: UA }));
   writeFileSync(destino, buf);
-  return { medida: [info.thumbwidth ?? info.width, info.thumbheight ?? info.height], autor, lic, archivo };
+  return { medida: [info.thumbwidth ?? info.width, info.thumbheight ?? info.height], autor, lic: /^public domain$/i.test(lic) ? 'dominio público' : lic, archivo };
 }
 
 /** Foto de Pexels (licencia sin atribución obligatoria): solo las miradas y aptas del banco. */
 async function fotoPexels(id, destino) {
   const m = pexelsAptas().find((x) => String(x.pexels) === String(id));
   if (!m) throw new Error(`Pexels ${id} no está mirada y apta en content/social/banco/pexels.json`);
+  if (m.cara) throw new Error(`Pexels ${id} muestra una cara reconocible: elegí otra`);
   const { buf } = await conReintentos(`Pexels ${id}`, () => safeDownload(pexelsUrl(id, m.vertical), { headers: UA }));
   writeFileSync(destino, buf);
   const medida = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', destino])
@@ -213,6 +217,8 @@ export const dominioBase = (u) => {
   const n = /^(com|org|gob|gov|net|edu|tur|mus|int)$/.test(h.at(-2) ?? '') && (h.at(-1) ?? '').length === 2 ? 3 : 2;
   return h.slice(-n).join('.');
 };
+/** ¿La página nombra la foto, tal cual o codificada? Una página puede traer un «%» suelto: decodificarla entera frenaba la pieza (28/12/2026). */
+export const paginaNombra = (html, nombre) => html.includes(nombre) || html.includes(encodeURIComponent(nombre)) || html.includes(encodeURI(nombre));
 /**
  * Foto de prensa del organizador (dueño 21/12/2026: «Sí, sumalas»). Solo en la pieza que promociona ese plan:
  * la página donde el organizador la publica tiene que ser del mismo sitio que una de las "fuentes" de la pieza,
@@ -228,7 +234,7 @@ export async function fotoPrensa(p, fuentes, destino) {
     return res.text();
   });
   const nombre = decodeURIComponent(new URL(p.url).pathname.split('/').pop() ?? '');
-  if (!nombre || !(html.includes(p.url) || decodeURIComponent(html).includes(nombre))) throw new Error(`prensa de ${p.de}: la foto no aparece en ${p.pagina}`);
+  if (!nombre || !(html.includes(p.url) || paginaNombra(html, nombre))) throw new Error(`prensa de ${p.de}: la foto no aparece en ${p.pagina}`);
   const host = new URL(p.url).hostname.toLowerCase();
   const { buf } = await conReintentos(`prensa ${p.de}`, () => safeDownload(p.url, { headers: UA, hosts: [host] }));
   writeFileSync(destino, buf);
@@ -351,6 +357,15 @@ function armarDias(s, m, fotos) {
   return { c, fin, drop: dias[1] + 0.1 };
 }
 
+/** «Plan según el cielo»: el número de la pantalla es el pronóstico real del día de la pieza. Un modelo sin fecha lleva "ejemplo". */
+async function pronosticoDe(s) {
+  if (/^reserva-/.test(s.stem)) return { ...s.cielo.ejemplo, fuente: 'Muestra del molde: pronóstico de ejemplo' };
+  const fecha = s.stem.slice(0, 10), dia = (await conReintentos('pronóstico', bajarPronostico))[fecha];
+  if (!dia) throw new Error(`Open-Meteo no da pronóstico para el ${fecha}`);
+  if (!CIELOS[s.cielo.tipo].sigue(dia)) throw new Error(`el pronóstico del ${fecha} ya no es de ${s.cielo.tipo} (${Math.round(dia.max)} °C, lluvia ${Math.round(dia.lluvia)} %): va otro molde`);
+  return pastilla(fecha, s.cielo.tipo, dia, fechaBA());
+}
+
 async function main() {
   const archivo = process.argv[2];
   if (!archivo || !existsSync(archivo)) throw new Error('uso: auto-pieza.mjs remotion/moldes/auto/piezas/<stem>.json');
@@ -398,6 +413,11 @@ async function main() {
     c.gancho.respuesta = respuestaDelGancho(s); // el sello dice lo mismo que la voz (dueño, 27/12/2026)
     c.mapa.m = await mapaRincon(s); // calles reales de OpenStreetMap
   }
+  if (s.componente === 'salida') {
+    c.mapa = await mapaSalida(s); // calles y recorrido a pie reales (28/12/2026)
+    prepararSalida(c, c.mapa);
+  }
+  if (s.componente === 'cielo') c.pron = await pronosticoDe(s);
   // Tope de duración de la red (video-por-red.json): un corte largo nunca se publica; el control mide el audio ya armado.
   // También el principal (22/12/2026: el Autódromo salía de 54 s con tope de 45 en Instagram).
   const largo = errorDeDuracion(corte ?? 'principal', fin);

@@ -1,0 +1,81 @@
+{
+ "fotos": {
+  "bu1": {
+   "medida": [
+    3840,
+    2160
+   ],
+   "autor": "Mava888",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Butteler-Plaza Discépolo.jpg"
+  },
+  "bu2": {
+   "medida": [
+    1350,
+    2400
+   ],
+   "autor": "Mava888",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Calle Butteler - Plaza Discépolo.jpg"
+  },
+  "bu3": {
+   "medida": [
+    3840,
+    2151
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Barrio Azucena Butteler 02.jpg"
+  },
+  "tr1": {
+   "medida": [
+    2400,
+    1796
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Iglesia Transparente, Villa Real 01.jpg"
+  },
+  "tr2": {
+   "medida": [
+    2400,
+    1796
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Iglesia Transparente, Villa Real 02.jpg"
+  },
+  "pb1": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Aleposta",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Palacio de los bichos 1.jpg"
+  },
+  "pb2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Aleposta",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Palacio de los bichos 2.jpg"
+  },
+  "pb3": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Aleposta",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Palacio de los bichos 3.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Club Diver",
+  "credito": "Música: «Club Diver», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

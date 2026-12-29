@@ -19,7 +19,7 @@ Decisión del dueño (02/12/2026): el agente trabaja con autonomía, o sea que p
 
 ## Antes: crear las cuentas (las creás vos)
 Usá el mismo perfil en las dos redes, porque la consistencia ayuda a que buscadores e IAs reconozcan la marca:
-- **Usuario:** Instagram `@chehagamos.ba` (cuenta nueva, 24/12/2026; no conectarla a la API: `docs/INSTAGRAM_MANUAL.md`). TikTok y Threads `@chehagamos`.
+- **Usuario:** Instagram `@chehagamos.ba` (cuenta nueva, 24/12/2026; por la API solo lee, desde el 28/12/2026; se sube a mano: `docs/INSTAGRAM_MANUAL.md`). TikTok y Threads `@chehagamos`.
 - **Nombre:** `Che, hagamos · Qué hacer en Buenos Aires`. Instagram busca también por el nombre.
 - **Foto de perfil:** `brand/assets/perfil-redes.png` (la burbuja de la marca sobre naranja).
 - **Bio (Instagram, hasta 150 caracteres):** `Qué hacer en Buenos Aires, todos los días: planes, agenda, lugares y experiencias. Gratis primero. 👇`

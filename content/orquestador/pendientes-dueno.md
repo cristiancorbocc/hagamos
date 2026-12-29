@@ -14,4 +14,10 @@ copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la 
   ponele el nombre; 2) mantené apretada la destacada y tocá **Editar destacada**; 3) tocá **Editar portada** y elegí
   la tapa. Sale bien si en el perfil se ven las seis, cada una con su palabra.
 
-- 👤 **Che, falta renovar el token de Threads** (pedido 27/12/2026). Threads rechaza el token ("The session has been invalidated because the user changed their password"): el turno de las 22:00 del 27/12 no salió en Threads y los siguientes fallarán igual. Las otras 4 redes siguen bien. Propongo regenerarlo. Paso a paso: 1) entrá a developers.facebook.com → tu app → **Casos de uso** → Threads → **Configuración** → **Generar token** de la cuenta de Threads; 2) copialo; 3) en GitHub, repo `cristiancorbocc/hagamos` → **Settings** → **Secrets and variables** → **Actions** → **THREADS_ACCESS_TOKEN** → **Update** → pegalo → **Update secret**. Sale bien si el próximo turno aparece en Threads y el parte del orquestador deja de marcar fallo en threads.
+
+- 👤 **Che, falta renovar el token de Threads** (pedido el 27/12/2026). Threads no publica desde que cambiaste la contraseña
+  de la cuenta (error "session has been invalidated"); los turnos 08:00 y 12:30 del 28/12 quedaron sin salir en esa red.
+  Lo que propongo: generar un token nuevo y reemplazar el secreto. Paso a paso: 1) entrá a developers.facebook.com →
+  tu app de Threads → **Casos de uso / Threads API** → **Generar token de acceso** para @chehagamos y copialo; 2) en
+  GitHub → repo `hagamos` → **Settings** → **Secrets and variables** → **Actions** → `THREADS_ACCESS_TOKEN` →
+  **Update secret**, pegalo y **Update secret**; 3) no me lo pases por chat. Sale bien si el próximo turno aparece en Threads.

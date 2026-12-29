@@ -66,7 +66,7 @@ import { conCostos, costosAPedir, leerCosto, podarCostos, type Costos } from '..
 import { sinHora } from '../src/events/horario.ts';
 import { conFunciones, funcionesDeObra, importTeatrina, obrasAPedir, reusarFunciones, SIN_HORA_PUBLICADA, TEATRINA_INDICES, TEATRINA_SALAS, TOPE_OBRAS } from '../src/events/teatrina.ts';
 import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
-import { importCartelera, importIcs, importTribe, importVenti, SALAS_ABIERTAS, urlTribe, VENTI_API, type InformeSala } from '../src/events/salas.ts';
+import { conHoraDeFicha, importCartelera, importIcs, importTribe, importVenti, SALAS_ABIERTAS, urlTribe, VENTI_API, type InformeSala } from '../src/events/salas.ts';
 import { ENABLED_SOURCES, type SourceEntry } from '../src/events/sources.ts';
 import {
   aliasDeArchivo,
@@ -264,6 +264,22 @@ async function readSalas(source: SourceEntry, now: Date): Promise<{ events: Agen
       } else {
         partes.push(importCartelera(await fetchPermitido(sala.url), sala, today));
       }
+      // La hora de cada función, cuando solo está en el texto de su ficha (Bebop Club, 28/12/2026).
+      if (sala.horaEnFicha) {
+        for (const p of partes) {
+          for (const [i, e] of p.events.entries()) {
+            if (!sinHora(e) || !inWindow(e, today) || e.sourceUrl === sala.url) continue;
+            await sleep(2000);
+            try {
+              p.events[i] = conHoraDeFicha(e, await fetchPermitido(e.sourceUrl), sala.nombre);
+            } catch (error) {
+              console.log(`::warning::${sala.nombre}: ${e.sourceUrl}: ${error instanceof Error ? error.message : String(error)}`);
+            }
+          }
+        }
+        const vistas = partes.flatMap((p) => p.events).filter((e) => inWindow(e, today));
+        console.log(`${sala.nombre}: ${vistas.filter((e) => !sinHora(e)).length} de ${vistas.length} funciones con hora`);
+      }
       for (const p of partes) {
         events.push(...p.events);
         informe.totalInSource += p.report.totalInSource;
@@ -374,7 +390,20 @@ async function readAgendaPropia(source: SourceEntry, now: Date): Promise<{ event
   let lectura: LecturaAgenda;
   if (source.id === 'hoy-milonga') lectura = importHoyMilonga(await fetchPermitido(HOY_MILONGA_URL), today);
   else if (source.id === 'konex') lectura = importKonex(await variasPaginas(paginasKonex(today)), today);
-  else if (source.id === 'bn') lectura = importBibliotecaNacional(await variasPaginas(paginasBn(today)), today);
+  else if (source.id === 'bn') {
+    // Los días y horas de una muestra solo están en el texto de su ficha: se pide la de cada una que dura más de un día.
+    const listas = await variasPaginas(paginasBn(today));
+    const notas = new Map<string, string>();
+    for (const e of importBibliotecaNacional(listas, today).events.filter((x) => x.start !== x.end)) {
+      await sleep(2000);
+      try {
+        notas.set(e.sourceUrl, await fetchPermitido(e.sourceUrl));
+      } catch (error) {
+        console.log(`::warning::${source.name}: ${e.sourceUrl}: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+    lectura = importBibliotecaNacional(listas, today, notas);
+  }
   else if (source.id === 'linda') lectura = importLinda((await pedirBytes(LINDA_API, 'application/json')).toString('utf8'), today);
   else if (source.id === 'entradas-ba') {
     lectura = { events: [], report: { totalInSource: 0, accepted: 0, rejected: [] } };

@@ -24,7 +24,7 @@ type LL = [number, number];
 export type MapaA = { bbox: [number, number, number, number]; vias: { k: string; n: string; p: LL[] }[]; verdes: LL[][]; tren: LL[][]; paradas: LL[]; tramos: { m: number; s: number; p: LL[] }[] };
 export type Parada = {
   momento: string; nombre: string[]; tNombre: number; verbo: string; tVerbo: number; chips: { t: string; en: number }[];
-  planos: Plano[]; etiqueta: string; t: number; tFoto: number; fin: number;
+  planos: Plano[]; /** false si todas las fotos son del lugar */ ilustrativa?: boolean; etiqueta: string; t: number; tFoto: number; fin: number;
 };
 export type CorteA = {
   red: string; zonaAbajo: number; musica: string; musicaDesde: number; beat: number;
@@ -69,6 +69,10 @@ const MapaBarrio: React.FC<{ m: MapaA; dibuja: number; pins: number[]; ruta: num
   const todo = tramos.flat();
   const paradas = m.paradas.map(xy);
   const z = cam?.z ?? 1;
+  // Carteles de las paradas: si dos quedan a la misma altura, el de abajo baja (nunca uno encima del otro).
+  const altura: number[] = [];
+  let piso = -Infinity;
+  for (const i of [0, 1, 2].sort((a, b) => paradas[a][1] - paradas[b][1])) { altura[i] = Math.max(paradas[i][1] - 70, piso); piso = altura[i] + 74; }
   const tf = cam ? `translate(${540 - cam.x * z}px, ${960 - cam.y * z}px) scale(${z})` : undefined;
   const orden = [...m.vias].sort((a, b) => (ANCHOS[a.k] ?? 4) - (ANCHOS[b.k] ?? 4));
   return (
@@ -93,10 +97,10 @@ const MapaBarrio: React.FC<{ m: MapaA; dibuja: number; pins: number[]; ruta: num
           </div> : null;
         })}
         {tramo && (() => { const [x, y] = puntoEn(tramos[tramo.i], tramo.q); return <div style={{ position: 'absolute', left: x - 20 / z, top: y - 20 / z, width: 40 / z, height: 40 / z, borderRadius: '50%', background: '#fff', border: `${7 / z}px solid ${NAR}`, boxShadow: `0 0 ${30 / z}px ${SOL}` }} />; })()}
-        {etiquetas && paradas.map(([x, y], i) => {
+        {etiquetas && paradas.map(([x], i) => {
           const a = interpolate(ets, [i * 0.25, i * 0.25 + 0.3], [0, 1], { ...clamp, easing: EXPO });
           const der = x < 560;
-          return <div key={'e' + i} style={{ position: 'absolute', top: y - 70, left: der ? x + 44 : undefined, right: der ? undefined : 1080 - x + 44, opacity: a, transform: `translateX(${(1 - a) * (der ? -30 : 30)}px)`,
+          return <div key={'e' + i} style={{ position: 'absolute', top: altura[i], left: der ? x + 44 : undefined, right: der ? undefined : 1080 - x + 44, opacity: a, transform: `translateX(${(1 - a) * (der ? -30 : 30)}px)`,
             fontFamily: F, fontWeight: 900, fontSize: 40, color: '#fff', background: 'rgba(15,17,21,0.85)', padding: '6px 16px 10px', borderRadius: 10, whiteSpace: 'nowrap' }}>{etiquetas[i]}</div>;
         })}
       </div>
@@ -200,8 +204,12 @@ const ParadaV: React.FC<{ c: CorteA; p: Parada; dur: number; i: number }> = ({ c
   const fv = fr(p.tVerbo - p.tFoto), fn = fr(p.tNombre - p.tFoto);
   const verboSale = interpolate(f, [fv + B * 2, fv + B * 2 + 5], [1, 0], clamp);
   const tamN = Math.min(124, Math.round(1250 / Math.max(...p.nombre.map((l) => l.length))));
+  // Los datos y el verbo suben lo que haga falta para no pisar los subtítulos de esa red (YouTube los lleva más arriba).
+  const topChips = Math.min(1150, 1920 - c.zonaAbajo - 60 - 70 - p.chips.length * 96), sube = 1150 - topChips;
   const lv = p.verbo.split('|');
-  const tamV = Math.min(250, Math.round(1300 / Math.max(...lv.map((l) => l.length))));
+  // El verbo entra entre el nombre (termina en 648) y los datos, sin tocar ninguno.
+  const topV = Math.max(690, (lv.length > 1 ? 760 : 880) - sube);
+  const tamV = Math.min(250, Math.round(1300 / Math.max(...lv.map((l) => l.length))), Math.floor((topChips - topV) / (lv.length * 0.95)));
   const mo = interpolate(f, [0, 7], [1.8, 1], { ...clamp, easing: EXPO });
   return (
     <AbsoluteFill>
@@ -220,12 +228,12 @@ const ParadaV: React.FC<{ c: CorteA; p: Parada; dur: number; i: number }> = ({ c
       )}
       {/* Verbo gigante con la voz */}
       {f >= fv && verboSale > 0 && (
-        <div style={{ position: 'absolute', top: lv.length > 1 ? 760 : 880, width: '100%', opacity: verboSale, transform: `translateY(${(1 - verboSale) * -80}px)` }}>
+        <div style={{ position: 'absolute', top: topV, width: '100%', opacity: verboSale, transform: `translateY(${(1 - verboSale) * -80}px)` }}>
           {lv.map((l, j) => <div key={j} style={{ marginTop: j ? 10 : 0 }}><RGB texto={l} tam={tamV} color={j % 2 ? '#fff' : i % 2 ? NAR : SOL} desde={fv + j * 3} rot={i % 2 ? 3 : -3} /></div>)}
         </div>
       )}
       {/* Datos: cada uno cuando se dice */}
-      <div style={{ position: 'absolute', top: 1150, left: M, right: M, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 16 }}>
+      <div style={{ position: 'absolute', top: topChips, left: M, right: M, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 16 }}>
         {p.chips.map((ch, j) => {
           const d = fr(ch.en - p.tFoto);
           const a = interpolate(f, [d - 2, d + 5], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) });
@@ -233,7 +241,7 @@ const ParadaV: React.FC<{ c: CorteA; p: Parada; dur: number; i: number }> = ({ c
         })}
       </div>
       <div style={{ position: 'absolute', left: M, right: M, bottom: c.zonaAbajo + 12, fontFamily: F, fontWeight: 700, fontSize: 18, color: '#fff', opacity: 0.6 }}>
-        Foto ilustrativa: {Array.from(new Set(p.planos.map((x) => x.credito))).join(' · ')}
+        {p.ilustrativa === false ? 'Foto: ' : 'Foto ilustrativa: '}{Array.from(new Set(p.planos.map((x) => x.credito))).join(' · ')}
       </div>
     </AbsoluteFill>
   );
@@ -251,7 +259,7 @@ const Guarda: React.FC<{ c: CorteA; dur: number }> = ({ c, dur }) => {
           <Linea key={i} desde={i * 3} sale={dur - 8}><div style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(130, Math.round(1250 / l.length)), lineHeight: 0.98, letterSpacing: -5, color: i % 2 ? SOL : '#fff', whiteSpace: 'nowrap' }}>{l}</div></Linea>
         ))}
       </div>
-      <div style={{ position: 'absolute', left: 0, top: 560 }}><AlbusAccion accion="baila" W={1080} H={820} S={460} desde={2} /></div>
+      <div style={{ position: 'absolute', left: 0, top: 560 - Math.max(0, 1336 - (1920 - c.zonaAbajo - 120)) }}><AlbusAccion accion="baila" W={1080} H={820} S={460} desde={2} /></div>
     </AbsoluteFill>
   );
 };

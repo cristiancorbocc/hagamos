@@ -1,0 +1,336 @@
+{
+ "stem": "2026-12-31-7",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Dragon and Toast",
+  "credito": "Música: «Dragon and Toast», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://teatrina.com/obras/noche-de-jam-en-nempla (medio, cartelera Teatrina, importada a la agenda el 28/12/2026: Noche de Jam en NEMPLA, Escuela de Música, Av. Jorge Newbery 3907, Chacarita; viernes a las 23:00 (el 1/1 incluido); figura gratis; Teatrina pide confirmar; sin segunda fuente: confirmar antes de publicar)",
+  "https://linda.buenosaires.gob.ar/eventos/patinday-de-blanco-6a-edicion (oficial, Gobierno de la Ciudad, importada a la agenda el 29/12/2026: PatinDay de Blanco, 6ª edición, sábado 2 de enero en Puerto Madero; rollers, ropa blanca y espíritu solidario para empezar el año, un recorrido nocturno por íconos porteños que convoca a patinadores del AMBA y de otras ciudades; figura gratis)",
+  "https://planetario.buenosaires.gob.ar/telescopios (oficial, Ciudad de Buenos Aires; en la agenda de Turismo Buenos Aires importada el 28/12/2026: los fines de semana el Planetario Galileo Galilei, en Palermo, saca sus telescopios a la puerta del edificio y los presta para mirar el cielo; gratis, por orden de llegada, con cupo de 250 personas; solo con cielo despejado)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES GRATIS",
+   "ESTE FINDE LARGO"
+  ],
+  "en": [
+   "tres",
+   "planes"
+  ],
+  "sello": "SIN GASTAR",
+  "enSello": "gastar",
+  "fecha": "1 AL 3 DE ENERO"
+ },
+ "anclas": {
+  "dias": [
+   "viernes",
+   "sábado",
+   "domingo"
+  ],
+  "tres": "tres",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / con cuál arrancás."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "pu1": {
+   "pexels": 20897695
+  },
+  "pu2": {
+   "pexels": 21033402
+  },
+  "pl1": {
+   "file": "Vista aérea del Planetario Galileo Galilei 07.jpg"
+  },
+  "pl2": {
+   "file": "Vista aérea del Planetario Galileo Galilei 08.jpg"
+  },
+  "mu1": {
+   "pexels": 3857365
+  },
+  "mu2": {
+   "pexels": 8512617
+  }
+ },
+ "dias": [
+  {
+   "dia": "VIERNES",
+   "corto": "VIE",
+   "num": "1",
+   "lugar": "Noche de jam / NEMPLA",
+   "barrio": "Chacarita",
+   "que": "Música a la noche",
+   "punto": [
+    -34.589,
+    -58.456
+   ],
+   "claves": [
+    "Jam",
+    "NEMPLA"
+   ],
+   "evento": "teatrina-noche-de-jam-en-nempla-pguw60",
+   "planos": [
+    {
+     "foto": "mu1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "mu2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "mu1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "2",
+   "lugar": "PatinDay / de Blanco",
+   "barrio": "Puerto Madero",
+   "que": "Rollers de noche",
+   "punto": [
+    -34.60464,
+    -58.36355
+   ],
+   "claves": [
+    "PatinDay",
+    "rollers"
+   ],
+   "planos": [
+    {
+     "foto": "pu1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "pu2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "pu1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ],
+   "evento": "linda-patinday-de-blanco-6-edicion-1phsm1i"
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "3",
+   "lugar": "Planetario / Galileo",
+   "barrio": "Palermo",
+   "que": "Telescopios a la puerta",
+   "punto": [
+    -34.5696,
+    -58.4117
+   ],
+   "claves": [
+    "Planetario",
+    "telescopios"
+   ],
+   "planos": [
+    {
+     "foto": "pl1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "pl2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "pl1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ],
+   "evento": "tba-observacion-por-telescopio-11hvkvz"
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Finde largo y cero ganas de gastar? Tres planes gratis este finde, uno por día."
+  },
+  {
+   "k": "vie",
+   "texto": "El viernes uno, feriado, a la noche, hay Noche de Jam en NEMPLA, la escuela de música de Chacarita."
+  },
+  {
+   "k": "sab",
+   "texto": "El sábado dos, de noche, es el PatinDay de Blanco, en Puerto Madero: rollers, ropa blanca y un recorrido por íconos porteños."
+  },
+  {
+   "k": "dom",
+   "texto": "Y el domingo, en el Planetario Galileo Galilei, en Palermo, sacan los telescopios a la puerta para que mires el cielo, si está despejado."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres son gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos con cuál arrancás."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Finde largo y cero ganas de gastar? Acá van tres planes gratis este finde, uno por día."
+    },
+    {
+     "k": "vie",
+     "texto": "El viernes uno, feriado, a la noche, hay Noche de Jam en NEMPLA, la escuela de música de Chacarita."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado dos, de noche, es el PatinDay de Blanco, en Puerto Madero: rollers, ropa blanca y un recorrido por íconos porteños."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo, en el Planetario Galileo Galilei, en Palermo, sacan telescopios a la puerta y te los prestan para mirar el cielo, si está despejado."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y decime con cuál arrancás."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Cómo pasar este finde largo en Buenos Aires sin gastar? Acá van tres planes gratis, uno por día."
+    },
+    {
+     "k": "vie",
+     "texto": "El viernes uno, feriado, a las once de la noche, hay Noche de Jam en NEMPLA, la escuela de música de Chacarita, en Jorge Newbery 3907."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado dos, de noche, es el PatinDay de Blanco, en Puerto Madero: rollers, ropa blanca y un recorrido por íconos porteños que junta a patinadores del área metropolitana y de otras ciudades."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo, en el Planetario Galileo Galilei, en Palermo, sacan los telescopios a la puerta del edificio y te los prestan para mirar el cielo. Es por orden de llegada, con cupo de doscientas cincuenta personas, y solo con cielo despejado."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo para el finde y suscribite."
+    }
+   ]
+  }
+ },
+ "remate": "LOS 3, GRATIS",
+ "cambioDePlan": "Prueba «gratis-finde-con-eventos»: gancho «este finde» con un evento gratis de la agenda por día (viernes 1: teatrina-noche-de-jam-en-nempla-pguw60; sábado 2: linda-patinday-de-blanco-6-edicion-1phsm1i; domingo 3: tba-observacion-por-telescopio-11hvkvz). El arte urbano de Villa Urquiza dura más de un mes y el robot lo frena; Villa Devoto, Estado de Asamblea y El San Martín en los '80 ya salieron en los últimos días. El viernes tiene una sola fuente (Teatrina): confirmar."
+}

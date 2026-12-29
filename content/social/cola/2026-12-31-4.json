@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-31",
+  "publishAt": "22:00",
+  "pillar": "Salir",
+  "molde": "sin-sufrir",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Patio de los Lecheros, Caballito: dónde comer al aire libre #Shorts",
+    "description": "Dónde comer al aire libre en el finde largo: el Patio de los Lecheros, en Caballito, con parrilla, pizza, pastas y sector de mercado, según la Ciudad. De yapa, cafetería y actividades culturales de día y de noche. Se paga lo que pedís: confirmá el horario del feriado antes de ir. https://www.chehagamos.com/lugares/patio-de-los-lecheros\n\nMúsica: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #caballito #comer"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares/patio-de-los-lecheros",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-29",
+    "que": "Molde «Sin sufrir»: tres planes para comer al aire libre en el Patio de los Lecheros, en Caballito, para el finde largo, y una yapa.",
+    "musica": "Música: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://buenosaires.gob.ar/desarrolloeconomico/desarrollo-gastronomico/patio-de-los-lecheros"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Patio de los Lecheros sin sufrir",
+      "subtitle": "Caballito"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Arranca el finde largo y tenés hambre? Tres planes al aire libre en el Patio de los Lecheros, en Caballito.\n\n1. Pedí algo de la parrilla y comelo al aire libre.\n2. Pedí pizza o pastas, según tu antojo.\n3. Pasá por el sector de mercado y llevate productos regionales.\nDe yapa: cafetería y actividades culturales de día y de noche, según la Ciudad.\n\nSe paga lo que pedís: confirmá el horario del feriado antes de ir. Guardalo y mandáselo a quien nunca sabe dónde comer. Más planes: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #caballito #comer"
+  },
+  "facebook": {
+    "text": "¿Arranca el finde largo y tenés hambre? El Patio de los Lecheros, en Caballito, tiene parrilla, pizza, pastas, cocina internacional, cafetería y un sector de mercado con productos regionales, todo al aire libre, según la Ciudad. Se paga lo que pedís: confirmá el horario del feriado antes de ir. ¿Con quién vas? https://www.chehagamos.com/lugares/patio-de-los-lecheros\n\nMúsica: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Patio de los Lecheros sin sufrir",
+    "caption": "¿Arranca el finde largo y tenés hambre? El Patio de los Lecheros, en Caballito, tiene parrilla, pizza, pastas y un sector de mercado al aire libre.\nConfirmá el horario del feriado. ¿Con quién vas?\nMás planes: link en el perfil. #buenosaires #caballito #comer\n\nMúsica: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 3,
+    "rol": "cierra"
+  },
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": true,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "arranca-finde-largo",
+    "angulo": "Hoy es el último día hábil: arranca un finde largo de 3 días (viernes 1/1 al domingo 3/1). Planes para la primera noche y escapadas para aprovecharlo.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-29"
+  },
+  "mundo": "comer"
+}

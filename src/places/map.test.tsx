@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { matchRoute, RouterProvider } from '../router';
 import { clusterPins, eventCoords, MapPage, MapSheet, placePins, venuePins } from '../pages/MapPage';
 import { AGENDA_EVENTS } from '../events/agenda';
@@ -71,6 +71,25 @@ describe('mapa', () => {
     expect(document.documentElement).not.toHaveClass('map-lock');
   });
 
+  it('/mapa#cerca pide la ubicación al llegar; /mapa sin eso, nunca', async () => {
+    const getCurrentPosition = vi.fn();
+    Object.defineProperty(window.navigator, 'geolocation', { value: { getCurrentPosition }, configurable: true });
+    Element.prototype.scrollIntoView = vi.fn();
+    const mapa = (
+      <RouterProvider>
+        <MapPage now={new Date('2026-12-03T15:00:00Z')} />
+      </RouterProvider>
+    );
+    const { unmount } = render(mapa);
+    await new Promise((ok) => setTimeout(ok, 30));
+    expect(getCurrentPosition).not.toHaveBeenCalled();
+    unmount();
+    window.history.replaceState(null, '', '/mapa#cerca');
+    render(mapa);
+    await waitFor(() => expect(getCurrentPosition).toHaveBeenCalledTimes(1));
+    Reflect.deleteProperty(window.navigator, 'geolocation');
+    window.history.replaceState(null, '', '/');
+  });
   it('filtro por tipo: ?tipo=comer abre solo lugares para comer, sin la agenda', () => {
     window.history.replaceState({}, '', '/mapa?tipo=comer');
     render(

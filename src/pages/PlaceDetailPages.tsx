@@ -1,3 +1,5 @@
+import { ToursCivitatis } from '../monetizacion/Afiliado';
+import { CIVITATIS_POR_LUGAR } from '../monetizacion/config';
 import { useRef } from 'react';
 import { BLOG_TAGS, postPath, postText, visiblePosts, type Post } from '../blog/posts';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -428,6 +430,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
       )}
       {/* Galería de 2 o 3 fotos (dueño, 07/12/2026): exactas de Commons; si faltan, de referencia con "Foto ilustrativa". */}
       <PlaceGallery place={p} />
+      <ToursCivitatis ubicacion={`lugar_${p.id}`} tour={CIVITATIS_POR_LUGAR[p.id]} />
       {/* ¿Es tu lugar? (dueño, 15/12/2026): fotos y datos por mail, validados por el mail publicado del lugar. */}
       {esGastronomia(p) && <MejorarFicha lugar={p} />}
       <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(placeWhatsappText(p))}`} mapsHref={placeMapUrl(p)} title={p.name} type="place" id={p.id} />

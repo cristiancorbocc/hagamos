@@ -16,7 +16,8 @@ el 04/12/2026.
 > 21/12 esta rutina escribe y manda a la cola los moldes sola, sin pedir ok**. En cada corrida:
 > 1. **Revisar lo armado (primero):** para cada pieza de la cola de hoy, mañana y pasado con video en
 >    `remotion/moldes/auto/salida/<stem>.hoja.jpg`, mirá la hoja a tamaño real contra la «Lista de control» de
->    `docs/REDES_MOLDES.md` (textos cortados, subtítulos pisados, fotos que no son el lugar, datos). Si algo falla,
+>    `docs/REDES_MOLDES.md` (textos cortados, subtítulos pisados, fotos que no son el lugar, datos)
+>    y leé `<stem>*.audio.json` si dice «revisar» (punto 16 de esa lista). Si algo falla,
 >    corregí `remotion/moldes/auto/piezas/<stem>.json` y borrá `remotion/moldes/auto/salida/<stem>.*` y
 >    `public/redes/v/<stem>.mp4*` en el mismo commit (en git está el vale `.mp4.nube.json`; el video, en el Release): el robot la rearma sola. Si no tiene arreglo, cambiá el tema.
 > 2. **Escribir pasado mañana (48 h antes), en TODA corrida desde el 20/12** (el 20/12 a las 06:00 la rutina vio «OK» y no escribió el martes 22): todos los turnos de `slotsFor(<pasado mañana>)` que no estén en la cola; `cobertura.mjs` los lista en «Para escribir HOY» y la corrida no termina mientras esa sección exista.
@@ -31,6 +32,12 @@ el 04/12/2026.
 >    repetir nada en 14 días. Si un turno pide `"prueba": "<id>"`, copialo en la cola y hacé **solo** el cambio que dice
 >    esa prueba. Si un molde no se puede cumplir (sin eventos reales, sin fotos), usá otro que no esté ese día y explicá
 >    por qué en `"cambioDePlan"` de la cola: ningún turno queda vacío por el plan.
+>    **Mitad entretenimiento (dueño, 28/12/2026: «nos estamos yendo muy para el lado cultural… páginas de cultura hay un
+>    montón»):** si el turno trae mundo en `plan.md` (`adrenalina`, `noche`, `comer`, `distinto`), la pieza es de ese mundo:
+>    copiá `"mundo": "<mundo>"` en la cola y elegí un lugar o evento **aunque se pague**. Se puede cambiar por otro de los
+>    cuatro, nunca por un museo, parque, teatro o edificio, ni con `cambioDePlan`. Cómo se cuenta: `BRIEF_AGENTE.md`, «Los cuatro mundos».
+>    Si pide `arma-tu-salida`, seguí «Armá tu salida» del mismo brief; sin tres lugares confirmados a pie, va otro molde de noche.
+>    `plan-segun-el-cielo` e `historia-detras` también tienen su sección en el brief; el primero lleva `"cielo": "<tipo>"` en la cola.
 >    **Antes de cada push:** `node scripts/social/plan-dia.mjs --control <fecha>`; en rojo no se sube.
 >    Desde el 27/12/2026 también dice qué piezas no va a poder armar el robot (carteles, fotos, repetidos, días y duración;
 >    `revisar-piezas.mjs <stem>` las mira de a una).

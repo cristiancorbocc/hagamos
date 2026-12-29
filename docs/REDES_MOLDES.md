@@ -75,6 +75,7 @@ Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
 - La toma que nombra un lugar muestra ese lugar; las de ambiente pueden ser ilustrativas («Fotos ilustrativas» en el texto).
 - Nunca IA, Google Maps ni Unsplash.
 - Sin caras reconocibles ni marcas legibles, y nunca sacarles color.
+- Variedad de fotos (28/12/2026): una distinta cada 3 tomas, ninguna más de 3 veces, 2 por lado o por día; lo controla `problemasDeFotos` (`scripts/social/detalles.mjs`).
 - Siempre se miran antes de usarlas.
 
 ### Albus
@@ -149,8 +150,11 @@ Mientras los moldes se arman afuera del robot, sale un solo corte para todas las
 **2. Gratis y bueno:** gratis confirmado en la fuente oficial. Las visitas guiadas con inscripción se dicen («con
 inscripción»). «Este finde» o «esta semana» solo con eventos gratis de la agenda, cada uno con su id (`gratis-con-fecha.mjs`
 frena si no); con lugares de siempre, «3 paseos gratis». Abre con foto y título completo desde el cuadro 0 (21/12/2026).
+- El gancho no nombra los días (27/12/2026): el robot abre cada día en la primera vez que la voz lo dice. «Entre el viernes y el domingo»
+  en el gancho adelantaba el viernes y mostraba el domingo antes que el sábado.
 
-**3. La historia detrás:** cuenta como «historia» para el tope de 2 por semana.
+**3. La historia detrás:** cuenta como «historia» para el tope de 2 por semana; el plan pide una cada 7 días como mucho (28/12/2026, menos cultura).
+- El robot usa `Detras.tsx`, con la gramática de la pieza aprobada del Cabildo (`Historia.tsx`, dibujada a medida) y los datos de cada lugar.
 
 **4. ¿Mito o verdad porteño?**
 - El veredicto puede ser «en duda» si las fuentes no cierran: nunca se fuerza un sí o un no.
@@ -163,7 +167,7 @@ frena si no); con lugares de siempre, «3 paseos gratis». Abre con foto y títu
 - Cierre para mandar (dueño, 15/12/2026): «Mandáselo a quien va a errar en todas»; nunca «¿Cuántas sacaste?» ni «Mandáselo al que se cree más porteño». Vale para la voz, la pantalla y los textos de las 5 redes.
 
 **7. Armá tu salida** (aprobado por el dueño el 13/12/2026, primera pieza: un viernes en Villa Crespo)
-- Las 3 paradas abren el día de la salida (verificado en la fuente) y quedan a pie (recorrido real con `herramientas/mapa5.mjs`: calles de OpenStreetMap y ruta de routing.openstreetmap.de).
+- Las 3 paradas abren el día de la salida (verificado en la fuente) y quedan a pie (recorrido real con `herramientas/mapa-salida.mjs`, por el id de cada lugar: calles de OpenStreetMap y ruta de routing.openstreetmap.de).
 - Crédito del mapa en pantalla: «© colaboradores de OpenStreetMap (ODbL)».
 - Métrica: clics a /arma-tu-salida.
 
@@ -195,7 +199,9 @@ frena si no); con lugares de siempre, «3 paseos gratis». Abre con foto y títu
 **6. Plan según el cielo**
 - Pronóstico de Open-Meteo, con la fuente en pantalla.
 - Cada plan muestra un dato comprobado para ESE día, por ejemplo «abre los lunes»; un lugar que cierra ese día no entra.
-- Variantes por clima: lluvia (vidrio mojado), calor y frío.
+- Variantes por clima: lluvia (vidrio mojado), calor (sol que gira) y frío (vaho).
+- Sale a la mañana, para el mismo día, solo con tormenta (70 % y 3 mm), 32 °C o más, o 12 °C o menos (`scripts/social/pronostico.mjs`). El número lo pone
+  el robot al armar; en el turno se vuelve a mirar y, si el tiempo cambió, entra una reserva en el mismo horario.
 
 ### YouTube horizontal (formato 15) — criterio aprobado (dueño, 14/12/2026: «Te quedó hermoso el vídeo. Documentá este criterio»)
 
@@ -290,8 +296,11 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
   el molde con menos piezas medidas). Cada molde rota de horario, para separar qué hizo el molde y qué hizo la hora. Los
   pesos aprenden a las **24 h**: a esa altura una pieza ya tiene el 95 a 99 % de su resultado a 48 h (medido en 331
   publicaciones). Las pruebas viven en `content/social/pruebas.json` y se miden y cierran solas.
-- **Al conectar un molde nuevo al robot,** sumarlo a `MOLDES_ROBOT` en `plan-dia.mjs`. Desde el 21/12/2026 hay 9 conectados para
-  6 turnos.
+- **La mitad de cada día es entretenimiento, aunque se pague** (dueño, 28/12/2026: «nuestra propuesta de valor debe ser un
+  poquito más total»): `plan-dia.mjs` le pone un mundo (`adrenalina`, `noche`, `comer`, `distinto`) a 2 de 4 turnos (3 de 6),
+  rotando; `--control` frena si la pieza no lo lleva o habla de un museo. La otra mitad sigue libre: gratis, cultura, escapadas.
+  El análisis de los lunes compara cada mundo contra lo libre. Al conectar un molde, sumarlo también a `MUNDOS_POR_MOLDE`.
+- **Al conectar un molde nuevo al robot,** sumarlo a `MOLDES_ROBOT` en `plan-dia.mjs`. Desde el 28/12/2026 están los 12 conectados.
 - **Los lunes:** ajustar los moldes que flojean (gancho, ritmo, duración, cierre) y proponer o armar moldes nuevos a
   partir de lo que funcionó. Cada cambio y cada molde nuevo, con su porqué y sus números, en `LEARNINGS.md`.
 - **Sonido en sync y letra pareja (dueño 20/12):** cada efecto suena en el cuadro en que aparece lo que acompaña (el tic
@@ -302,7 +311,10 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
   largas al arranque (el ticket de Gratis se imprime en ~1 s), escenas cortas.
 - Conectados al robot: Sin sufrir (`guia`), Ciudad en números (`numeros`), Gratis y bueno y Se termina (`gratis`, con
   `etiqueta`, `total` y `remate`), Escapada sin auto (`escapada`), ¿Mito o verdad? (`mito`), A o B (`duelo`) y, desde el 21/12/2026
-  (dueño: «Dale»), ¿De qué barrio es? (`barrio`) y El barrio que no te contaron (`rincon`). Falta conectar: La historia detrás, Plan según el cielo y Armá tu salida.
+  (dueño: «Dale»), ¿De qué barrio es? (`barrio`) y El barrio que no te contaron (`rincon`). Desde el 28/12/2026 (dueño: «Dale,
+  conectalo»), Armá tu salida (`salida`): solo en turnos de noche, desde el 02/01/2027 y con 3 días entre una y otra, porque usa tres lugares
+  que no se repiten en 30 días (`SOLO_EN` en `plan-dia.mjs`). El mismo día (dueño: «Dale, conectá también los dos
+  moldes que faltan»), Plan según el cielo (`cielo`) y La historia detrás (`historia`): **los 12 están conectados.**
 - Las piezas que salen de la grilla no se borran: quedan en `remotion/moldes/auto/guardadas/`.
 - **Cada red, su versión (dueño 19/12: «que no todo el contenido sea lo mismo para todas las redes… una forma diferente
   de armar el mismo contenido para TikTok, para Instagram y para YouTube»).** Ese día Instagram rondaba 80 seguidores y
@@ -360,6 +372,16 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
 11. Subtítulos de punta a punta, chicos (44 px) y dentro de la zona segura. Nada los pisa: si algo choca (Albus), se
    mueve eso, nunca se sacan.
 12. Música rock distinta en cada pieza del día, sin Content ID, con crédito si es CC BY.
+
+15. **Si el texto promete algo, la foto lo muestra** (28/12: «arte urbano» con dos casas sin murales). Ninguna escena larga
+   de solo texto: en `ciudad-numeros`, `corte.desg.planos` pone fotos de fondo en los tres datos.
+16. **El audio se controla solo** (dueño, 29/12: «Agrega el control del audio al robot»): `moldes-auto.yml` escribe lo que
+    se oye en cada versión (`oir.py`), lo compara con su guion (`control-audio.mjs`) y deja `salida/<stem>.audio.json`.
+    «grave» (falta un tramo, no hay voz, 3 s mudos, saturado): se rearma una vez y, si sigue mal, no pasa a la cola. Su turno lo cubre una reserva.
+    «revisar»: palabras que oyó distinto; no frena. Mirarlas al revisar la hoja: si es un nombre propio o una frase que
+    puede entenderse mal, reescribirla (o sumarla a `PORTENO` en `voz.py`); si se equivocó el transcriptor, seguir. Si el
+    transcriptor no anda, el video sale igual, con aviso. La entonación y el gusto los juzga el dueño.
+17. A o B: dos cosas para **hacer** esta semana, no dos bares por su historia (28/12: no gustó Roberto o Imperio).
 
 **Salida**
 13. Peso del video menor a 25 MiB (el robot recomprime solo).

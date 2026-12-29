@@ -78,5 +78,7 @@ describe('pistas de redes', () => {
     expect(lecturas[0].via).toBe('Firecrawl');
     expect(lecturas[0].posts.map((p: { code: string }) => p.code)).toEqual(['P1']);
     expect(urls.some((u) => u.includes('EAAprueba'))).toBe(false);
+    // Tres rechazos seguidos y no insiste: la cuenta que lee es nueva (28/12/2026).
+    expect(urls.filter((u) => u.startsWith('https://graph.facebook.com'))).toHaveLength(3);
   });
 });

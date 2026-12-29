@@ -5,7 +5,10 @@
 // Planes repetidos (dueño, 09/12/2026): de dos copias de un mismo plan, el sitio muestra la que dura más y la otra no
 // tiene página. Quien abre /agenda/<copia oculta> (un link compartido, una red, un buscador) va con 301 a la copia que
 // se ve, con los mismos filtros y UTM. La lista la escribe el build (scripts/prerender.mjs, `agendaConPagina` en
-// src/events/importer.ts) y se lee solo cuando esa ficha no existe (404): el resto del sitio no paga nada.
+// src/events/importer.ts) y se lee solo cuando esa ficha no existe (404) o viene de una copia vieja: el resto
+// del sitio no paga nada.
+// Copias viejas (dueño, 28/12/2026: «Corregilo»): Cloudflare sigue sirviendo varios días páginas que ya no están en el
+// sitio, con 200 y la cabecera Age (las publicadas no la traen). Una ficha con Age que está en la lista también redirige.
 // Seguridad (skill appsec-hardening-guardian): el destino sale de esa lista cerrada, nunca de la URL; los dos ids se
 // validan contra un patrón y la redirección va siempre a /agenda/<id> del mismo sitio (sin redirección abierta).
 //
@@ -218,8 +221,12 @@ export const onRequest = async (context: ContextoPages): Promise<Response> => {
       return new Response(null, { status: 301, headers: { Location: fusionada, 'Cache-Control': CACHE_REDIRECCION } });
     }
   }
-  if (res.status !== 404 || (method !== 'GET' && method !== 'HEAD') || !RUTA_FICHA.test(new URL(url).pathname)) return res;
-  const destino = eventoTerminado(url) ?? copiaVisible(url, await leerRedirecciones(context));
+  const copiaVieja = res.status !== 404 && res.headers.has('Age');
+  if ((res.status !== 404 && !copiaVieja) || (method !== 'GET' && method !== 'HEAD') || !RUTA_FICHA.test(new URL(url).pathname)) return res;
+  // Con una copia vieja manda la lista del build: si la ficha no está ahí, sigue publicada y se muestra tal cual.
+  const terminado = eventoTerminado(url);
+  const enLista = copiaVieja || !terminado ? copiaVisible(url, await leerRedirecciones(context)) : null;
+  const destino = copiaVieja && !enLista ? null : (terminado ?? enLista);
   if (!destino) return res;
   await res.body?.cancel().catch(() => undefined);
   return new Response(null, { status: 301, headers: { Location: destino, 'Cache-Control': CACHE_REDIRECCION } });

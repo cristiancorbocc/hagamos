@@ -3,6 +3,20 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (29/12/2026) · las dos tareas de una persona real
+
+- Producción (6:00): `visual.json` y `flujos.json` sin problemas. Local: `build`, `check` y `qa:flujos` (22 de 22) en verde. `qa:visual`: solo errores 429 de consola (servidor externo de mapas/fotos que limita pedidos desde la nube; 5 y luego 3 vistas, distintas cada vez), sin desbordes ni contraste.
+- **Tarea 1 · ver en el mapa qué hay en Recoleta y abrir un lugar (meta 5): con trabas, 7 toques, 2 pantallas bajadas.** Pasos: "Lugares" → "Mapa" → "Filtros" → escribir "Recoleta" en "Buscar en el mapa" → "Ver" → bajar 2 → "Museo Xul Solar" (mini-ficha) → "Ver el lugar" (ficha). Trabas: el barrio es un desplegable dentro de Filtros, no se ve a primera vista y obliga a escribir; los puntos del mapa no se distinguen entre sí (solo números de grupos) y llegar a una ficha pide bajar a la lista; tocar un punto abre una mini-ficha y falta un toque más. Probado en oscuro. No se arregló hoy (cambia cómo funciona el mapa).
+- **Tarea 2 · filtrar la agenda y volver sin perder los filtros (meta 8): con trabas, 3 toques hechos.** Pasos: "Solo gratis" → "Música en vivo" → atrás: vuelve a `/agenda?cuando=hoy&gratis=1`. Traba real: al tocar una categoría (Teatro) con "Solo gratis" puesto, el filtro se perdía en silencio y aparecían planes pagos.
+- **Arreglo (1):** las pestañas de categoría, "Todas" y los "Ver todo" de cada sección de la agenda conservan "Solo gratis" (si la categoría tiene planes gratis hoy). Test: recorrido nuevo `categoria-conserva-gratis` en `qa-flujos.mjs`.
+- 👤 Para el dueño: propuesta (cambia cómo se ve el mapa): dar nombre visible al tocar un punto y mostrar "Barrio" como botones arriba del mapa, no dentro de Filtros.
+
+## Guardián UX (28/12/2026) · M-2812: /agenda/hoy en una fecha especial
+
+Encargo del orquestador (sin las dos tareas del día). Quien llegaba a `/agenda/hoy` el 31/12 o el 1/1 tenía la página de la fecha
+solo como una ficha más en la fila de fechas. Ahora, si hoy es una fecha especial, hay un botón arriba de todo ("Hoy es 31 de
+diciembre: qué abre, fuegos y cómo volver →"), visible a 375×667 en claro y oscuro. `/hoy` usa otro componente: no se tocó.
+
 ## Guardián UX (28/12/2026) · las dos tareas de una persona real
 
 - Producción (6:00): `visual.json` y `flujos.json` sin problemas. Local: `build` y `qa:flujos` 21 de 21 en verde. Sin cambios de código hoy: no se corrió `check` ni `qa:visual`.

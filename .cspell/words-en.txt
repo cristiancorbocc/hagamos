@@ -24,6 +24,7 @@ milonga
 milongas
 morcilla
 museo
+museos
 muzzarella
 napolitana
 parrilla

@@ -12,20 +12,20 @@
  "zonaAbajo": 420,
  "cola": 1.3,
  "fuentes": [
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/buque-museo-corbeta-uruguay (oficial; verificada por la curaduría el 14/12/2026, ficha del sitio: Corbeta Uruguay, construida en Inglaterra en 1874, la nave argentina más antigua que aún flota, museo desde 1960; el barrio Puerto Madero lo confirman los límites oficiales y las coordenadas)",
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-monte-de-piedad (oficial; verificada por la curaduría el 14/12/2026, ficha del sitio: Museo Monte de Piedad, inaugurado en agosto de 2003, ligado al antecedente histórico del Banco Ciudad, sobre la avenida Boedo; el barrio Boedo lo confirman los límites oficiales y las coordenadas)",
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-fotogr%C3%A1fico-simik (oficial; verificada por la curaduría el 14/12/2026, ficha del sitio: Museo Fotográfico Simik, abrió en febrero de 2002 con su primera vitrina, colección de cámaras y equipos históricos, sobre Federico Lacroze, en Chacarita; el barrio lo confirman los límites oficiales y las coordenadas)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-casa-carlos-gardel (oficial, leída 27/12/2026: Museo Casa Carlos Gardel, en el barrio de Balvanera, en la casa donde Gardel vivió con su madre desde 1927 hasta 1933; museo inaugurado el 4 de marzo de 2003; el barrio lo confirman los límites oficiales y las coordenadas; el Abasto no está entre los 48 barrios oficiales)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-monte-de-piedad (oficial; leída 27/12/2026: Museo Monte de Piedad, inaugurado en agosto de 2003, ligado al antecedente histórico del Banco Ciudad, sobre la avenida Boedo; el barrio Boedo lo confirman los límites oficiales y las coordenadas)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-del-autom%C3%B3vil (oficial, leída 27/12/2026: Museo del Automóvil, en el barrio de Villa Real, inaugurado en el año 2000, con autos de época y otros que pertenecieron a Juan Manuel Fangio y Oscar Gálvez; el barrio lo confirman los límites oficiales y las coordenadas)",
   "Barrios: límites oficiales de la Ciudad (remotion/moldes/datos/barrios-svg.json); el robot comprueba cada punto por coordenadas"
  ],
  "fotos": {
   "r1": {
-   "file": "J34 359 ARA Uruguay.jpg"
+   "file": "Museo Carlos Gardel, Buenos Aires.jpg"
   },
   "r2": {
-   "file": "J34 358 Korvette Uruguay.jpg"
+   "file": "ID 337 Casa-Museo de Carlos Gardel Interior 5321.jpg"
   },
   "r3": {
-   "file": "Puente de la Mujer y Corbeta Uruguay de noche.jpg"
+   "file": "Museo Casa Carlos Gardel.jpg"
   },
   "t1": {
    "file": "Museo Monte De Piedad.jpg"
@@ -37,13 +37,13 @@
    "file": "Banco Ciudad de Buenos Aires, Museo Monte De Piedad.jpg 02.jpg"
   },
   "c1": {
-   "file": "Fachada del Museo Fotográfico Simik.jpg"
+   "file": "Museo del Automovil, Villa Real, Buenos Aires.jpg"
   },
   "c2": {
-   "file": "Vitrina de exposicion.jpg"
+   "file": "Museo del Automóvil, (Villa Real) 01.jpg"
   },
   "c3": {
-   "file": "Museo Fotográfico Simik 2.jpg"
+   "file": "Museo del Automóvil, (Villa Real) 07.jpg"
   }
  },
  "segmentos": [
@@ -58,14 +58,14 @@
    "k": "c1",
    "gap": 2.0,
    "minBeats": 4,
-   "texto": "Arrancamos con la Corbeta Uruguay."
+   "texto": "Arrancamos con el Museo Casa Carlos Gardel."
   },
   {
    "k": "v1",
    "pad": 0.12,
    "gap": 0.4,
    "minBeats": 6,
-   "texto": "Es de Puerto Madero: la construyeron en Inglaterra en mil ochocientos setenta y cuatro y es la nave argentina más antigua que aún flota."
+   "texto": "Es de Balvanera: Gardel vivió ahí con su madre, y el Abasto es una zona, no un barrio."
   },
   {
    "k": "c2",
@@ -84,14 +84,14 @@
    "k": "c3",
    "gap": 2.0,
    "minBeats": 4,
-   "texto": "Y cerramos con el Museo Fotográfico Simik."
+   "texto": "Y cerramos con el Museo del Automóvil."
   },
   {
    "k": "v3",
    "pad": 0.12,
    "gap": 0.4,
    "minBeats": 6,
-   "texto": "Es de Chacarita: abrió en dos mil dos con su primera vitrina de cámaras históricas."
+   "texto": "Es de Villa Real, y guarda autos de Juan Manuel Fangio y de Oscar Gálvez."
   },
   {
    "k": "fin",
@@ -123,21 +123,21 @@
   },
   "items": [
    {
-    "lugar": "LA CORBETA URUGUAY",
+    "lugar": "LA CASA DE GARDEL",
     "opciones": [
-     "RETIRO",
-     "PUERTO MADERO",
+     "ALMAGRO",
+     "BALVANERA",
      "SAN NICOLÁS"
     ],
     "correcta": 1,
-    "geo": "Puerto Madero",
+    "geo": "Balvanera",
     "punto": [
-     -34.61454,
-     -58.36532
+     -34.60167,
+     -58.40781
     ],
     "datos": [
-     "CONSTRUIDA EN 1874",
-     "LA MÁS ANTIGUA QUE FLOTA"
+     "GARDEL VIVIÓ AHÍ",
+     "EL ABASTO ES UNA ZONA"
     ],
     "polaroid": {
      "src": "@foto:r1",
@@ -218,7 +218,7 @@
     "tFin": "@c2",
     "veredicto": "VERDAD",
     "titular": [
-     "CORBETA URUGUAY"
+     "CASA DE GARDEL"
     ],
     "prueba": "colores"
    },
@@ -323,21 +323,21 @@
     "prueba": "colores"
    },
    {
-    "lugar": "EL MUSEO SIMIK",
+    "lugar": "EL MUSEO DEL AUTOMÓVIL",
     "opciones": [
-     "CHACARITA",
-     "COLEGIALES",
-     "VILLA CRESPO"
+     "VILLA REAL",
+     "VERSALLES",
+     "VILLA DEVOTO"
     ],
     "correcta": 0,
-    "geo": "Chacarita",
+    "geo": "Villa Real",
     "punto": [
-     -34.58433,
-     -58.45372
+     -34.6206,
+     -58.52594
     ],
     "datos": [
-     "MUSEO DE CÁMARAS",
-     "ABRIÓ EN 2002"
+     "AUTOS DE FANGIO Y GÁLVEZ",
+     "INAUGURADO EN EL 2000"
     ],
     "polaroid": {
      "src": "@foto:c1",
@@ -418,7 +418,7 @@
     "tFin": "@fin",
     "veredicto": "VERDAD",
     "titular": [
-     "MUSEO SIMIK"
+     "MUSEO DEL AUTOMÓVIL"
     ],
     "prueba": "colores"
    }
@@ -446,17 +446,17 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿De qué barrio es? Te muestro tres museos porteños que casi todos ubican mal."
+     "texto": "¿De qué barrio es? Tres museos porteños que casi todos ubican mal."
     },
     {
      "k": "c1",
      "minBeats": 3,
-     "texto": "Arrancamos con la Corbeta Uruguay, el buque museo."
+     "texto": "Arrancamos con el Museo Casa Carlos Gardel."
     },
     {
      "k": "v1",
      "minBeats": 5,
-     "texto": "Es de Puerto Madero, y la construyeron en Inglaterra en mil ochocientos setenta y cuatro: es la nave argentina más antigua que aún flota."
+     "texto": "Es de Balvanera, y ojo, porque el Abasto es una zona y no un barrio."
     },
     {
      "k": "c2",
@@ -466,17 +466,17 @@
     {
      "k": "v2",
      "minBeats": 5,
-     "texto": "Es de Boedo, y lo inauguraron en dos mil tres: está ligado a la historia del Banco Ciudad."
+     "texto": "Es de Boedo, y está ligado a la historia del Banco Ciudad."
     },
     {
      "k": "c3",
      "minBeats": 3,
-     "texto": "Y cerramos con el Museo Fotográfico Simik."
+     "texto": "Y cerramos con el Museo del Automóvil."
     },
     {
      "k": "v3",
      "minBeats": 5,
-     "texto": "Es de Chacarita, y abrió en dos mil dos con su primera vitrina de cámaras históricas."
+     "texto": "Es de Villa Real, y guarda autos de Juan Manuel Fangio y de Oscar Gálvez."
     },
     {
      "k": "fin",
@@ -498,11 +498,11 @@
     },
     {
      "k": "c1",
-     "texto": "Arrancamos con la Corbeta Uruguay, un buque museo."
+     "texto": "Arrancamos con el Museo Casa Carlos Gardel."
     },
     {
      "k": "v1",
-     "texto": "Es de Puerto Madero. La construyeron en Inglaterra en mil ochocientos setenta y cuatro y se convirtió en museo en mil novecientos sesenta: es la nave argentina más antigua que aún flota."
+     "texto": "Es de Balvanera. Gardel vivió en esa casa con su madre desde mil novecientos veintisiete, y el Abasto es una zona, no un barrio."
     },
     {
      "k": "c2",
@@ -510,15 +510,15 @@
     },
     {
      "k": "v2",
-     "texto": "Es de Boedo, sobre la avenida Boedo. Lo inauguraron en agosto de dos mil tres y está ligado a la historia del Banco Ciudad."
+     "texto": "Es de Boedo. Lo inauguraron en dos mil tres y está ligado a la historia del Banco Ciudad."
     },
     {
      "k": "c3",
-     "texto": "Y cerramos con el Museo Fotográfico Simik."
+     "texto": "Y cerramos con el Museo del Automóvil."
     },
     {
      "k": "v3",
-     "texto": "Es de Chacarita, sobre Federico Lacroze. Abrió en febrero de dos mil dos con su primera vitrina y hoy muestra cámaras y equipos históricos."
+     "texto": "Es de Villa Real. Abrió en el año dos mil y guarda autos de Juan Manuel Fangio y de Oscar Gálvez."
     },
     {
      "k": "fin",

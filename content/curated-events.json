@@ -31,32 +31,6 @@
     "cierre": "2026-12-29"
   },
   {
-    "id": "cur-bebop-big-band-lunes-diciembre",
-    "title": "Bebop Big Band: lunes de diciembre",
-    "description": "La big band de la casa toca swing y jazz de orquesta todos los lunes del mes en el club de Palermo Soho. Buen plan para arrancar la semana.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-07",
-    "end": "2026-12-28",
-    "days": [
-      "2026-12-07",
-      "2026-12-14",
-      "2026-12-21",
-      "2026-12-28"
-    ],
-    "schedule": "Lunes 7, 14, 21 y 28 de diciembre a las 20.",
-    "sourceUrl": "https://www.bebopclub.com.ar/",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-26",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/e13a831d-67fa-4b0a-b870-b444d9dd785f"
-  },
-  {
     "id": "cur-romulo-maccio-mnba-2026",
     "title": "Rómulo Macciò. La pintura como destino",
     "description": "Más de 50 obras del pintor argentino entre 1960 y 2016 en el pabellón de exposiciones temporarias.",
@@ -967,30 +941,6 @@
     "sourceName": "Centro Cultural Recoleta · Linda",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-20"
-  },
-  {
-    "free": null,
-    "lat": null,
-    "lng": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20",
-    "id": "cur-la-bomba-de-tiempo-konex-2026",
-    "title": "La Bomba de Tiempo: los lunes en el Konex",
-    "description": "La orquesta de percusión dirigida por señas improvisa cada lunes en el Konex. Un clásico porteño para arrancar la semana bailando.",
-    "category": "Música",
-    "venue": "Ciudad Cultural Konex",
-    "address": "Sarmiento 3131",
-    "barrio": "Balvanera",
-    "sourceName": "Ciudad Cultural Konex",
-    "start": "2026-12-14",
-    "end": "2026-12-28",
-    "days": [
-      "2026-12-14",
-      "2026-12-21",
-      "2026-12-28"
-    ],
-    "schedule": "Todos los lunes a las 20 h (14, 21 y 28 de diciembre). Patio. Confirmá en la fuente si hay feriados o cambios.",
-    "sourceUrl": "https://www.cckonex.org/"
   },
   {
     "free": true,
@@ -2301,7 +2251,7 @@
     "ticketUrl": "https://www.ticketek.com.ar/victor-wooten-and-the-wooten-brothers/teatro-coliseo",
     "sourceName": "Teatro Coliseo",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-18"
+    "fetchedAt": "2026-12-29"
   },
   {
     "id": "cur-gibran-alcocer-coliseo-2027",
@@ -2412,7 +2362,7 @@
     "days": [
       "2027-03-18"
     ],
-    "schedule": "Jueves 18 de marzo de 2027 a las 21 h.",
+    "schedule": "Jueves 18 de marzo de 2027. Hora a confirmar en la fuente.",
     "sourceUrl": "https://www.ticketek.com.ar/jack-savoretti/teatro-opera",
     "ticketUrl": "https://www.ticketek.com.ar/jack-savoretti/teatro-opera",
     "sourceName": "Ticketek (ficha de venta oficial)",
@@ -3334,28 +3284,6 @@
       6,
       0
     ]
-  },
-  {
-    "id": "cur-milonga-de-campeones-casa-de-la-cultura-28-dic-2026",
-    "title": "Milonga de Campeones en la Casa de la Cultura",
-    "description": "Clase de tango, pista abierta y exhibiciones, para todos los niveles.",
-    "category": "Danza",
-    "venue": "Casa de la Cultura",
-    "address": "Av. de Mayo 575",
-    "barrio": "Monserrat",
-    "lat": -34.60843,
-    "lng": -58.37442,
-    "free": true,
-    "start": "2026-12-28",
-    "end": "2026-12-28",
-    "days": [
-      "2026-12-28"
-    ],
-    "schedule": "Lunes 28 de diciembre a las 18 h. Entrada libre y gratuita, sujeta a capacidad.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/milonga-de-campeones",
-    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-21"
   },
   {
     "id": "cur-tertulias-liricas-casa-de-la-cultura-29-dic-2026",

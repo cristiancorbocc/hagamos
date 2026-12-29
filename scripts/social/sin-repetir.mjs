@@ -67,7 +67,7 @@ export function sitio(lugares = null) {
 
 /** ¿Es una pieza de historia o "ayer y hoy"? @param {any} post */
 export const esHistoria = (post) =>
-  post?.formatoEditorial === 'historia' || post?.formatoEditorial === 'ayer-y-hoy' || post?.pillar === HISTORY_PILLAR || /ayer y hoy/i.test(post?.voz?.bloques?.[0] ?? '');
+  post?.molde === 'historia-detras' || post?.formatoEditorial === 'historia' || post?.formatoEditorial === 'ayer-y-hoy' || post?.pillar === HISTORY_PILLAR || /ayer y hoy/i.test(post?.voz?.bloques?.[0] ?? '');
 
 /**
  * Lugares de una pieza: claves estables (el id del sitio si se conoce; si no, "nombre:<nombre>"). Salen de las paradas

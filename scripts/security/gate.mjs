@@ -17,7 +17,8 @@ export const SECRET_PATTERNS = [
   ['Clave privada', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
   ['Cuenta de servicio de Google', /"private_key"\s*:/],
   ['Token de GitHub', /\b(ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|gh[ousr]_[A-Za-z0-9]{36})\b/],
-  ['Clave de OpenAI/Anthropic', /\bsk-(ant-)?[A-Za-z0-9_-]{20,}/],
+  // Pegado a una palabra con guion y todo en minúscula es una dirección web, no una clave (28/12/2026: «…-kilo-sk-nit-de-llum-y-…»).
+  ['Clave de OpenAI/Anthropic', /(?<![a-z0-9]-)\bsk-(ant-)?[A-Za-z0-9_-]{20,}|\bsk-(?=[A-Za-z0-9_-]*[A-Z])[A-Za-z0-9_-]{20,}/],
   ['Token de Slack', /\bxox[baprs]-[A-Za-z0-9-]{10,}/],
   ['Clave de AWS', /\bAKIA[0-9A-Z]{16}\b/],
   ['Token de Meta', /\bEAA[A-Za-z0-9]{60,}/],

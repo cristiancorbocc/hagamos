@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-28",
+  "publishAt": "19:33",
+  "horarioDelDueno": true,
+  "pillar": "Barrios",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/barrios/la-boca",
+  "music": "ninguna",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-28",
+    "que": "La Boca, capítulo 2 de «Buenos Aires, barrio por barrio», vertical aprobado el 27/12, a Threads con video y a Facebook como reel (dueño, 28/12: «Quiero que subas el vídeo de la Boca, cap 2 ahora a todas las redes»). TikTok va a la bandeja del dueño (28/12: «Manda el video a la bandeja de entrada de tik tok»); Instagram lo sube él.",
+    "musica": "Pixabay Music, sin Content ID"
+  },
+  "sources": [
+    "remotion/moldes/piezas/youtube-04-la-boca.md",
+    "docs/SERIE_BARRIOS.md"
+  ],
+  "slides": [],
+  "threads": {
+    "video": true,
+    "text": "A Quinquela Martín lo dejaron en un orfanato cuando era un bebé, con medio pañuelo. Años después, por su impulso, una vía abandonada de La Boca se convirtió en Caminito.\n\n¿Qué es lo primero que le mostrarías del barrio a alguien que no lo conoce?\n\nPlanes en La Boca: https://www.chehagamos.com/barrios/la-boca"
+  },
+  "instagram": {
+    "format": "reel",
+    "skip": true,
+    "caption": "¿Qué tiene que ver medio pañuelo con los colores de La Boca?\n\nLos inmigrantes que llegaron al puerto pintaron sus casas de chapa con la pintura que sobraba en los astilleros. Y un chico que había llegado a un orfanato con medio pañuelo, Benito Quinquela Martín, terminó impulsando Caminito.\n\n¿Qué es lo primero que le mostrarías de La Boca a alguien que no la conoce?\n\nMás planes en el barrio: https://www.chehagamos.com/barrios/la-boca"
+  },
+  "facebook": {
+    "text": "¿Qué tiene que ver medio pañuelo con los colores de La Boca?\n\nLos inmigrantes que llegaron al puerto pintaron sus casas de chapa con la pintura que sobraba en los astilleros. Y un chico que había llegado a un orfanato con medio pañuelo, Benito Quinquela Martín, terminó impulsando Caminito.\n\n¿Qué es lo primero que le mostrarías de La Boca a alguien que no la conoce?\n\nMás planes en el barrio: https://www.chehagamos.com/barrios/la-boca"
+  },
+  "youtube": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 9,
+    "rol": "sigue"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Quién pintó La Boca de todos los colores?",
+    "caption": "¿Quién pintó La Boca de todos los colores? La historia empieza con los inmigrantes del puerto y sigue con un chico que llegó con medio pañuelo: Benito Quinquela Martín.\n\n¿Y vos, qué conocés de La Boca?\n\n#laboca #buenosaires #caminito #historia"
+  }
+}

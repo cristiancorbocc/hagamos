@@ -1,5 +1,45 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Civitatis prendido y clics medidos por partner (28/12/2026)
+
+- Dueño: «Me gustaría que midamos el clic en cada uno de los partners». Cada clic es `affiliate_click` en GA4 con el partner (`content_type`) y la
+  ubicación (`item_id`); sale en el reporte diario, también cuando da cero. A Civitatis la misma ubicación le llega como campaña (`cmp`).
+- Civitatis va en español (fichas, escapadas y `/de-visita`) y GetYourGuide sigue en inglés: no compiten en la misma página.
+- Analytics cuenta clics; las reservas y la comisión se ven solo en el panel de cada partner.
+- Dueño, 28/12: «La semana que viene podemos sumar los otros partners sugeridos» (Viator, Booking.com y Mercado Libre). Las altas las hace el dueño.
+
+## La mitad del contenido nuevo es entretenimiento, aunque se pague (28/12/2026)
+
+- Dueño: «últimamente todo lo que es el contenido está virando mucho a lo gratis y lo cultural… hay láser, hay paintball, hay kartings…
+  Speakeasy, la noche de Buenos Aires… ferias con asado… nuestra propuesta de valor debe ser un poquito más total». Lo programado no se toca.
+- Causa: el plan diario elegía el molde y no el tema. Ahora 2 de 4 turnos (3 de 6) llevan un mundo que rota: adrenalina, noche, comer,
+  distinto. El control frena si la pieza habla de un museo. Lo gratis y lo cultural sigue en la otra mitad. También en guías y en el curador.
+- Se mide: el análisis de los lunes compara cada mundo contra lo libre; la proporción se revisa con 12 piezas medidas de entretenimiento.
+- **«Armá tu salida» al robot** (dueño: «Dale, conectalo… para los turnos de noche»): tres paradas a pie en un barrio, con mapa y recorrido reales. Desde el
+  02/01/2027 (lo ya planeado no cambia; el 31/12 y el 1/1 muchos lugares cierran), después de las 20:00 y con 3 días entre una y otra: usa tres lugares
+  por video y ninguno se repite en 30 días. Tiene el turno asegurado cuando le toca: compitiendo por rendimiento no salía hasta el 09/01.
+- **Los otros dos moldes también** (dueño: «Dale, conectá también los dos moldes que faltan»). «Plan según el cielo»: a la mañana y solo con tormenta, 32 °C o
+  más, o 12 °C o menos; el número lo pone el robot y, si el tiempo cambia antes del turno, entra una reserva. «La historia detrás»: el tope del dueño
+  es 2 por semana, va 1 porque el mismo día pidió menos cultura; no entra en la mitad de entretenimiento. Desde el 02/01/2027.
+
+## @chehagamos.ba lee las 91 cuentas de planes; se sube a mano (28/12/2026)
+
+- Dueño: «quiero seguir haciendo la auditoría sobre esas 91 cuentas para ver e inspirarme en nuevos planes […] no vamos a subir absolutamente
+  nada vía API». Y después: «sí quiero la API para bajar información y que vos hagas un reporte interno […] Lo único que no quiero es subir
+  contenido». Los números de sus reels se leen una vez por semana, los lunes, y entran al análisis («no hace falta todos los días. Tampoco me gusta
+  llamar la atención de Meta»); las 91 cuentas, 13 por noche: cada una, una vez por semana. Reemplaza lo del 24/12 en un solo punto: la cuenta nueva sí se conecta, pero solo para leer.
+- Riesgo avisado: según soporte de Meta, @chehagamos cayó por usar la API siendo nueva. Por eso lee una cuenta cada 2 segundos y, con tres
+  rechazos seguidos, corta. El parte avisa si no leyó.
+
+## Lo prometido al dueño sale, llega y se controla (28/12/2026; auditoría de procesos)
+
+- **Análisis de contenido, todos los lunes** (dueño): la semana pasada y toda la historia, «para comenzar a evaluar y armar diferentes tipos de
+  pruebas a lo largo de la semana». Cada red se compara contra su propia mediana. Dos pruebas abiertas como mucho; las completa el robot.
+- **Links de la guía** (dueño): van a páginas informativas, nunca a una pasarela de pago. Para un acuerdo comercial, programa de afiliados o
+  publicidad con el media kit. Esas consultas las contesta la tarea de las 09:00 (modelo D); precios y negociación, solo el dueño.
+- **Todo mail de una persona se contesta o se le avisa al dueño.** Ninguno queda solo anotado.
+- **Los reportes los pide el turno de redes de las 08:00**, no el programado de GitHub, que queda de respaldo.
+
 
 ## Redes: los moldes se revisan antes de armar y lo armado pasa solo a la cola (27/12/2026; espera el sí del dueño)
 
@@ -13,16 +53,24 @@
   arriba del tope frena; cerca del tope, avisa. `auto-pieza.mjs` sigue midiendo el audio y tiene la última palabra.
 - **Probado contra esos armados:** de 39 fallas distintas marca 30 y avisa 2. Las otras 7 son bajadas de fotos o música, que no se ven en el texto.
   De los videos que se armaron bien, frenó uno de más (44,6 s reales, estimó 46).
-  Repetido el 28/12 con la voz nueva (el suspenso después de la pregunta ya cuenta): de 15 fallas del 29 y el 30/12 marca 14 y avisa la otra;
-  ninguna falsa en 30 videos buenos. Ese día los del 30/12 ya armados seguían fuera de la cola: falta la corrida que pide `seguir`.
+  Repetido el 28/12: de 15 fallas del 29 y el 30/12 marca 14 y avisa la otra. El 29/12 la voz nueva alargó los «A o B» y no vio 3 del 31/12:
+  corregida la cuenta de ese molde, marca uno y avisa los otros dos. Es una estimación: puede errar 2 s y el robot tiene la última palabra.
 - **Causa 2:** `moldes-auto.yml` mira qué pasar a la cola al empezar, y lo que sube con el token de Actions no dispara otra corrida. Lo recién
   armado esperaba a que alguien subiera otra cosa o lo corriera a mano (22, 24 y 25/12).
 - **Arreglo:** un último paso (`seguir`, `moldes-seguir.mjs`) pide otra corrida solo si un video que faltaba ya está armado y no pasó. Lo que
   falla no la pide, así que no queda dando vueltas.
-- **Qué cambia:** el video entra a la cola apenas se arma. La hoja de cuadros se sigue mirando en las corridas de las 06:00 y las 14:00, con el
-  video ya en la cola: si algo está mal, se corrige la pieza y se borra su video, como hasta ahora.
+- **No lo reemplaza el control de audio del 29/12** (dueño): ese escucha el video ya armado; esto mira el guion antes. Se complementan.
+- **Qué cambia:** el video entra a la cola apenas se arma, después de pasar ese control. La hoja de cuadros se sigue mirando en las corridas
+  de las 06:00 y las 14:00, con el video ya en la cola: si algo está mal, se corrige la pieza y se borra su video, como hasta ahora.
 
-## Pasaporte por barrios: definiciones del juego (27/12/2026; en diseño, nada aprobado para construir)
+## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
+
+- **Para retomar el proyecto, empezar por `docs/PASAPORCHE.md`** (dueño, 28/12). Acá quedan las decisiones con sus palabras.
+- **Tres barrios y avatar** (dueño, 29/12: «Cambia el concepto de foto por avatar porque sino parece que le exigimos al usuario una foto de él», «sumar 10 lugares
+  para Recoleta y 10 lugares para San Telmo»): hecho el mismo día. Una licencia por barrio, un solo check-in para los tres y una sola base de sellos.
+- **Onboarding rehecho** (dueño, 28/12: «La UX es muy floja», «tiene que ser básicamente un símil al pasaporte», «completas de una manera gaming el registro»; hecho
+  el 29/12): registrarse es sacar el pasaporte (foto, usuario y firma); adentro hay una hoja por barrio, sin listado aparte; al sellar se felicita y se dice
+  cuánto falta; cada lugar dice dónde queda y enlaza a su ficha. Pidió dos barrios más, turísticos; propuestos Recoleta y San Telmo. Los demás usos, de a uno.
 
 - **Nombre:** elegido por el dueño; se anota acá cuando se haga público.
 - **Objetivo** (dueño): interacción y que la gente vuelva. Para quienes viven en Buenos Aires y alrededores o vienen seguido; no para turistas.
@@ -44,12 +92,25 @@
   fecha; el día 91 se abren Museo Sívori, Hipódromo, Plaza Italia, Pasaje Santa Rosa y C3 (Centro Cultural de la Ciencia) (propuesta de Claude). Los 10 no se pierden.
 - **Beta** (dueño, 27/12 a la noche: «Lanzalo en Beta para que pueda probarlo»): tarjeta con link en /juegos, sin comunicación y todavía noindex. Los atajos de
   prueba solo se ven con `?prueba=1`.
-- **Entrada con Google y base en Cloudflare** (dueño, 27/12: «Avanzá con la entrada con Google y Cloudflare»): programa `infra/pasaporche`, sin mail ni
-  punto exacto guardados. Hasta que la abogada apruebe los términos, solo se ve con `?prueba=1` y hay un tope de 10 cuentas.
+- **Entrada con Google y base en Cloudflare** (dueño, 27/12: «Avanzá con la entrada con Google y Cloudflare»): programa `infra/pasaporche`, sin
+  punto exacto guardado (desde el 28/12 sí se guarda el mail). Hasta que la abogada apruebe los términos, solo se ve con `?prueba=1` y hay un tope de 10 cuentas.
   Cloudflare no ofrece Argentina: se elige la Unión Europea, que la norma argentina reconoce con protección adecuada (el dueño preguntó por qué, 27/12).
+- **Gasto topeado** (dueño, 28/12: «vamos a topear el gasto a $5 dólares por mes por ahora»): Cloudflare no tiene un tope único para toda la
+  cuenta, así que los mails se frenan en el programa (90 por día, dentro de los 3.000 incluidos) y las fotos de 10 cuentas no llegan a 1 GB.
+- **El juego trata del juego** (dueño, 28/12: «No mezclar con la agenda»): nada de planes dentro del Pasaporche. A lo sumo un botón, «Ver planes
+  cerca, en el mapa», que lleva a `/mapa#cerca`.
+- **Para qué existe el Pasaporche** (dueño, 28/12): 1) que la gente **vuelva** y sume sesiones, que es lo que permite vender publicidad; 2) tener
+  **fotos propias** para las guías, porque las gratuitas no alcanzan; 3) darle a la persona un **recuerdo** de la ciudad. Compartir es clave. Cada
+  cambio se mide contra eso: GA cuenta check-ins, fotos y compartidos (`juego` y `share`, `pasaporche`), nunca el lugar ni la persona. El recuerdo se cambia cuando quiera.
+- **Qué fotos se guardan** (dueño, 28/12): con 2 fotos el sello es dorado. Una queda de recuerdo en el pasaporte, en tamaño chico; las demás se
+  revisan **una vez por semana** (que muestren el lugar y no sean spam) y se borran, o pasan a la guía si son muy buenas: con 20 o 30 por lugar
+  alcanza. La finalidad es **compartir**: historias, reels y mensajes de Instagram, Facebook, TikTok y WhatsApp; la imagen se arma en el celular.
 - **Pensado para crecer:** reglas (`motor.ts`), lugares y guardado separados de las pantallas (`src/juegos/pasaporche/`), para usarlas en el servidor o en otra versión.
-- **Dónde viven los datos: Cloudflare** (dueño, 27/12, con los costos a la vista: a gran escala sale menos que Hostinger). Programa y base propios,
-  separados de la guía, en la Unión Europea y con una base por barrio desde el primer día. Hostinger queda solo para el dominio.
+- **Dónde viven los datos: Cloudflare** (dueño, 28/12: «Vamos a avanzar con Cloudflare»; el mismo día evaluó Hostinger y lo descartó por costo al crecer).
+  Empieza gratis; US$5 por mes al sumar mail y contraseña. Pasar de gratis a pago no muda la base. Hostinger queda solo para el dominio.
+- **Dos puertas de entrada** (dueño, 28/12): Google, o mail y contraseña; Facebook recién si escala. Mismo mail = un solo pasaporte.
+  **La Beta va con registro** (dueño, 28/12: «El beta tiene que considerar también el registro»): las dos puertas se activan con las claves y el plan del dueño.
+- **Fotos en binario y fuera de la base** (28/12): la foto achicada va a R2 y en la base queda la ficha; así los 5 GB no se gastan en fotos.
 - **Fotos:** sirven para viralizar (dueño). El uso en guías, redes y comercial va en los términos que se aceptan al entrar con Google, en el primer
   check-in (dueño), a la vista en esa pantalla. Sin rostros reconocibles y revisadas antes de publicarse. Datos y fotos de jugadores, nunca en este repo.
 - **Antes de construir** (dueño: «no quiero romper con chehagamos»): pantallas, textos legales y prueba en la calle; después QA. Es un MVP de hasta 500 personas: marca, dominios y premios esperan.
@@ -3580,3 +3641,9 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
 - Revisión rotativa: lote de 10 guías. Corregido en `free-things-to-do-in-buenos-aires` y `buenos-aires-nightlife-guide`: tranvía histórico de Caballito 16 a 19 h (antes 17 a 20; fuente turismo.buenosaires.gob.ar) y telescopios del Planetario "al anochecer" (sin hora fija confirmada). Sumé `updated` solo a las guías que cumplen el piso best-in-class; las que no llegan a 600 palabras (planes con amigos, navidad, chicos, verano, gratis) quedaron sin fecha nueva y vuelven al lote para reescribirse.
 - No se hicieron hoy: lugares nuevos (10 a 15), fotos, artículos nuevos ni propuestas del motor de crecimiento (sesión corta; sin verificación de fuentes a esa escala).
 - 👤 Para el dueño: sin propuestas nuevas hoy; no hay nada para elegir.
+
+## Mejora diaria (28/12/2026) — sesión acotada
+- `npm run check` en verde (2.474 páginas indexables, 0 avisos de SEO, seguridad ok). Sitio en producción responde 200.
+- Sin acceso a fuentes: `turismo.buenosaires.gob.ar` y `elateneo.com` no abren desde la nube, así que no se revisó a fondo el lote de 10 (7 guías y 3 lugares) ni se sumaron lugares, fotos o artículos: lo no verificable no se publica. Lote regenerado en `content/producto/revision.md`.
+- Propuestas del motor de crecimiento: no se agregaron nuevas; sigue sin haber aprobadas.
+- 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube (docs/AGENTES.md). Elegir propuesta (Aprobado el #N) entre las pendientes.

@@ -122,6 +122,10 @@ async function main() {
     a.links.forEach((l) => links.add(l));
     a.images.forEach((i) => images.add(i));
   });
+  // Cuentas del Pasaporche: que respondan. La consulta además dispara la limpieza de lo vencido (infra/pasaporche/worker.ts).
+  const cuentas = `${base}/api/pasaporche/yo`;
+  const estado = await status(cuentas);
+  if (estado !== 200) pageProblems.push({ url: cuentas, problems: [`status ${estado}`] });
   const known = new Set(urls.map((u) => u.replace(/\/$/, '')));
   const toCheck = [...links].filter((l) => !known.has(l.replace(/\/$/, '')));
   const brokenLinks = (await pool(toCheck, 3, async (u) => ({ url: u, status: await status(u) }))).filter((x) => x.status !== 200);

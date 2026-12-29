@@ -54,6 +54,11 @@ para sumar o sacar actividades.
       cine-libros y deportes, dom chicos y aire libre); (c) cargá 5 candidatos de la sección del 21/12 de
       `content/curaduria/huecos-cobertura.md` (y tachalos con la fecha). Sin Firecrawl para esto: navegador propio y
       WebFetch. Bitácora: "radar: N validadas, N nuevas, N candidatos cargados".
+   0. **Todos los días, entretenimiento pago** (dueño, 28/12/2026: «hay láser, hay paintball, hay kartings… antes había ferias
+      con asado»): 2 de las 12 búsquedas del modo descubrimiento van a planes pagos y distintos: ferias y festivales de asado
+      y comida, fiestas temáticas, bares nuevos o escondidos, experiencias que recién abren, competencias y torneos abiertos.
+      Lo gratis no tiene prioridad sobre esto. Huecos del 28/12: paintball (ningún lugar cargado) y boliches (solo 2): si
+      encontrás uno con web oficial, sumalo a `src/places/` con la skill `hagamos-lugares`. Bitácora: "pagos: N vistos, N sumados".
    0. **Los lunes, radar de fuentes** (dueño, 12/12/2026: "Que pueda encontrarlos sólo"): antes del barrido, buscá
       salas, ciclos y organizadores que no están en el catálogo (también cuentas de Instagram para las pistas), validalos y
       sumalos o proponé un robot. Firecrawl hasta 10 páginas por lunes. Paso a paso en

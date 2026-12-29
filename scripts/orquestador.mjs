@@ -18,6 +18,7 @@ import { gastoPorQuien, lecturasDe, leerLibro } from './lib/firecrawl-gasto.mjs'
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
 import { costoDe } from '../src/events/costo.ts';
 import { sinHora } from '../src/events/horario.ts';
+import { revisar } from './compromisos.mjs';
 import { ROBOTS_RELOJ, corridaAMedir, crones, evaluarAgendaPc, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
@@ -110,6 +111,24 @@ const relojes = ROBOTS_RELOJ.map((r) => {
   }
 });
 
+// 1b bis) Pistas de redes: que haya leído cuentas, no solo que haya corrido (28/12/2026: falló cuatro noches en silencio).
+const meta = leerJson('content/curaduria/pistas-estado.json')?.meta;
+if (meta?.ultimo) {
+  const leyo = meta.leidas ?? (meta.resultado === 'ok' ? 1 : 0);
+  const poco = meta.de && leyo < meta.de / 2;
+  relojes.push({
+    id: 'pistas-lectura', nombre: 'Pistas de Instagram: lectura real', estado: !leyo ? ROJO : poco ? AMARILLO : VERDE, atrasoMin: null,
+    nota: leyo ? `${meta.de ? `leyó ${leyo} de ${meta.de} cuentas` : 'leyó'} (${meta.ultimo})` : `no leyó ninguna (${meta.ultimo}): ${String(meta.resultado).slice(0, 110)}`,
+  });
+}
+
+const igApi = leerJson('content/social/datos/instagram-manual.json');
+const igVieja = !igApi?.apiAt || now - Date.parse(igApi.apiAt) > 8 * 864e5;
+relojes.push({
+  id: 'instagram-metricas', nombre: 'Métricas de @chehagamos.ba', estado: igApi?.apiError ? ROJO : igVieja ? AMARILLO : VERDE, atrasoMin: null,
+  nota: igApi?.apiError ?? (igVieja ? 'sin lectura por la API en más de 8 días (¿están IG_TOKEN e IG_USER_ID de la cuenta nueva?)' : `${Object.keys(igApi.piezas ?? {}).length} piezas; ${igApi.sinPieza?.length ?? 0} reels sin reconocer`),
+});
+
 // 1c) Agenda desde la PC del dueño (tarea de Windows, sin cron de Actions): por su último commit.
 try {
   const ultima = git('log', '-1', '-E', '--grep=^Agenda desde la PC: [0-9]+ de fuentes', '--format=%ct').trim();
@@ -117,6 +136,13 @@ try {
   relojes.push(evaluarAgendaPc({ ahoraMs: now, ultimaMs: ultima ? Number(ultima) * 1000 : null, copiaCorta }));
 } catch (e) {
   relojes.push({ id: 'agenda-pc', nombre: 'Agenda desde la PC (Teatrina)', estado: AMARILLO, atrasoMin: null, nota: `no se pudo medir (${e.message.slice(0, 80)})` });
+}
+
+// 1d) Lo prometido al dueño (28/12/2026): que el reporte diario y los de los lunes hayan salido de verdad, no solo el robot.
+if (hora >= '09:00') {
+  for (const c of await revisar(hoy)) {
+    relojes.push({ id: `prometido-${c.nombre}`, nombre: `Prometido: ${c.nombre}`, estado: { salió: VERDE, falta: ROJO }[c.estado] ?? AMARILLO, atrasoMin: null, nota: c.detalle });
+  }
 }
 
 // 2) Redes: lo que ya tenía que salir hoy y la cola de las próximas 24 h

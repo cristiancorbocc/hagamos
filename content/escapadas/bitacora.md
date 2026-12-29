@@ -378,3 +378,14 @@ Re-verificadas (en auto): Tomás Jofré (Canal 26, 26/05/2026: unos 100 km, cerc
 Posadas re-verificada: JetSMART vuela directo Aeroparque–Posadas, siete frecuencias semanales (nota de Promos Aéreas del 14/12/2026, abierta hoy; no la sumé a las fuentes porque el dominio frena la ortografía), y San Ignacio Miní confirmada en Wikipedia (Patrimonio de la Humanidad, 1984). verified 28/12. Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino, Del Carril, Vagues.
 
 👤 Para el dueño: Commons bloquea la nube con 429 hace días; bajar las fotos desde otra red para que entren escapadas nuevas.
+
+## 2026-12-29
+
+Sumé 2 escapadas en auto (las redactadas el 26/12): la API de Commons volvió a responder y las fotos entraron.
+- Suipacha y la Ruta del Queso: 136 km, 109 min OSRM (banda `dia`). Foto: `242 Iglesia de Suipacha.jpg` (CC BY-SA 4.0). Descarté `Estación Suipacha.jpg` por tener una persona y fecha impresa.
+- Salto: 214 km, 150 min OSRM (banda `finde`). Foto: `Salto(BA) Balneario 001.jpg` (CC0). Fotos miradas antes de dejarlas. `ESCAPADAS_COUNT` 72 → 74.
+
+Re-verificadas (en auto): Azcuénaga (Canal 26, 02/06/2026: ~120 km, pastas caseras, asado, estación, plaza, iglesia, emprendimientos; confirmado) y Villa Ruiz (Canal 26, 13/10/2026: +90 km, Tranway Rural 1889, Plaza del Sol, almacén 1918, capilla 1966, casona 1897, horno de leña 1914; confirmado). verified 29/12.
+
+### En avión
+Re-verificada Termas de Río Hondo (argentina.travel: centro termal más importante de América Latina, catorce napas, Dique Frontal, Tara Inti, Costanera, Autódromo, museos, golf, empanadas; todo confirmado). verified 29/12. No sumé destino nuevo: hoy priorizé las fotos pendientes. Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino, Del Carril, Vagues.

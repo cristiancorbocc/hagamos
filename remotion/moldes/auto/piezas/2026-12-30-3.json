@@ -10,9 +10,9 @@
  "rate": "+18%",
  "zonaAbajo": 420,
  "fuentes": [
-  "https://buenosaires.gob.ar/gcaba_historico/noticias/un-espacio-renovado-para-el-juego-y-el-deporte-en-plaza-nicolas-granada (oficial, Gobierno de la Ciudad, verificada por la curaduría el 14/12/2026: la Ciudad renovó por completo en marzo de 2025 la Plaza Nicolás Granada, en Zelarrayán y Murguiondo, Villa Lugano, con patio de juegos, estaciones de ejercicio al aire libre, cancha de básquet informal, nuevos caminos y más vegetación; plaza pública, gratis en nuestra ficha)",
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/plaza-clemente (oficial, verificada por la curaduría el 14/12/2026: Plaza Clemente, en Colegiales, lleva el nombre del personaje de Caloi, tiene forma de gota, anfiteatro, observatorio de mariposas, patio de juegos inclusivo y senda de vegetación educativa; plaza pública, gratis en nuestra ficha)",
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-roca (oficial, verificada por la curaduría el 14/12/2026: Parque Roca, en Villa Soldati, creado en 1978 sobre la vieja Quinta del Molino; canchas, pileta, pista de atletismo y el estadio Mary Terán de Weiss, inaugurado en 2006; parque público, gratis en nuestra ficha)"
+  "https://buenosaires.gob.ar/noticias/historias-de-mi-comuna-barrio-butteler-y-plaza-enrique-santos-discepolo (oficial, Gobierno de la Ciudad, leída 28/12/2026: calle Azucena Butteler en forma de X, entre Zelarrayán, Senillosa, avenida La Plata y avenida Cobo; 64 casas; en el centro, la plaza Enrique Santos Discépolo, que se llamó Plaza Escondida; Área de Protección Histórica 26 desde 2010; barrio Parque Chacabuco según el mapa oficial de barrios; es vía pública)",
+  "https://buenosaires.gob.ar/gcaba_historico/noticias/historias-de-mi-comuna-la-iglesia-transparente (oficial, Gobierno de la Ciudad, leída 28/12/2026: Tinogasta 5850, Villa Real; obra del arquitecto Murillo Luque, construida entre 1969 y 1970, hormigón a la vista y ventanales de acrílico de colores; los vecinos la llaman Transparente porque el interior se ve desde afuera; se mira desde la vereda)",
+  "https://buenosaires.gob.ar/noticias/historias-de-mi-comuna-el-palacio-de-los-bichos (oficial, Gobierno de la Ciudad, leída 28/12/2026: Campana 3220, esquina Tinogasta; cinco pisos con torreón y cúpula; los vecinos lo llaman así por las figuras de animales de sus paredes; barrio Villa del Parque según el mapa oficial de barrios; se mira desde la vereda; no se dice el año porque hay una foto anterior a la fecha de la nota)"
  ],
  "cierre": "Para que no falte plan. chehagamos punto com",
  "gancho": {
@@ -34,7 +34,7 @@
    "sábado",
    "domingo"
   ],
-  "tres": "Las",
+  "tres": "tres",
   "gratis": "gratis",
   "guarda": "Guardalo"
  },
@@ -50,20 +50,29 @@
  ],
  "icono": "guardar",
  "fotos": {
-  "cl1": {
-   "file": "GCBA Plaza Clemente 1.jpg"
+  "bu1": {
+   "file": "Butteler-Plaza Discépolo.jpg"
   },
-  "cl2": {
-   "file": "GCBA Plaza Clemente 2.jpg"
+  "bu2": {
+   "file": "Calle Butteler - Plaza Discépolo.jpg"
   },
-  "ro1": {
-   "file": "Cubierta Estadio Weiss (01).jpg"
+  "bu3": {
+   "file": "Barrio Azucena Butteler 02.jpg"
   },
-  "ro2": {
-   "file": "Cubierta Estadio Weiss (02).jpg"
+  "tr1": {
+   "file": "Iglesia Transparente, Villa Real 01.jpg"
   },
-  "gr1": {
-   "file": "GCBA Plaza Nicolás Granada DSC_7379.JPG"
+  "tr2": {
+   "file": "Iglesia Transparente, Villa Real 02.jpg"
+  },
+  "pb1": {
+   "file": "Palacio de los bichos 1.jpg"
+  },
+  "pb2": {
+   "file": "Palacio de los bichos 2.jpg"
+  },
+  "pb3": {
+   "file": "Palacio de los bichos 3.jpg"
   }
  },
  "dias": [
@@ -71,20 +80,20 @@
    "dia": "VIERNES",
    "corto": "VIE",
    "num": "1",
-   "lugar": "Plaza Nicolás Granada",
-   "barrio": "Villa Lugano",
-   "que": "Plaza renovada",
+   "lugar": "Calle / Butteler",
+   "barrio": "Parque Chacabuco",
+   "que": "Una calle en X",
    "punto": [
-    -34.6712,
-    -58.4682
+    -34.6352,
+    -58.4264
    ],
    "claves": [
-    "Granada",
-    "básquet"
+    "equis",
+    "plaza"
    ],
    "planos": [
     {
-     "foto": "gr1",
+     "foto": "bu1",
      "a": {
       "x": 0.5,
       "y": 0.4,
@@ -97,16 +106,29 @@
      }
     },
     {
-     "foto": "gr1",
+     "foto": "bu3",
      "a": {
-      "x": 0.6,
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
       "y": 0.45,
-      "w": 0.7
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "bu2",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
      },
      "b": {
       "x": 0.55,
       "y": 0.42,
-      "w": 0.6
+      "w": 0.62
      }
     }
    ]
@@ -115,20 +137,20 @@
    "dia": "SÁBADO",
    "corto": "SÁB",
    "num": "2",
-   "lugar": "Plaza Clemente",
-   "barrio": "Colegiales",
-   "que": "Observatorio de mariposas",
+   "lugar": "Iglesia / Transparente",
+   "barrio": "Villa Real",
+   "que": "Ventanales de colores",
    "punto": [
-    -34.58073,
-    -58.44557
+    -34.62169,
+    -58.52609
    ],
    "claves": [
-    "Caloi",
-    "mariposas"
+    "Transparente",
+    "colores"
    ],
    "planos": [
     {
-     "foto": "cl1",
+     "foto": "tr1",
      "a": {
       "x": 0.5,
       "y": 0.4,
@@ -141,7 +163,7 @@
      }
     },
     {
-     "foto": "cl2",
+     "foto": "tr2",
      "a": {
       "x": 0.5,
       "y": 0.4,
@@ -154,7 +176,7 @@
      }
     },
     {
-     "foto": "cl1",
+     "foto": "tr1",
      "a": {
       "x": 0.55,
       "y": 0.45,
@@ -172,20 +194,20 @@
    "dia": "DOMINGO",
    "corto": "DOM",
    "num": "3",
-   "lugar": "Parque Roca",
-   "barrio": "Villa Soldati",
-   "que": "Pista y estadio",
+   "lugar": "Palacio de / los Bichos",
+   "barrio": "Villa del Parque",
+   "que": "Torreón y animales",
    "punto": [
-    -34.67586,
-    -58.44246
+    -34.6033,
+    -58.4925
    ],
    "claves": [
-    "Weiss",
-    "atletismo"
+    "Bichos",
+    "animales"
    ],
    "planos": [
     {
-     "foto": "ro1",
+     "foto": "pb1",
      "a": {
       "x": 0.5,
       "y": 0.4,
@@ -198,7 +220,7 @@
      }
     },
     {
-     "foto": "ro2",
+     "foto": "pb3",
      "a": {
       "x": 0.5,
       "y": 0.4,
@@ -211,7 +233,7 @@
      }
     },
     {
-     "foto": "ro1",
+     "foto": "pb2",
      "a": {
       "x": 0.55,
       "y": 0.45,
@@ -229,23 +251,23 @@
  "segmentos": [
   {
    "k": "gancho",
-   "texto": "¿Tenés libre el viernes feriado? Acá van tres paseos gratis, uno por día, hasta el domingo."
+   "texto": "¿Querés ver tres rarezas porteñas sin pagar entrada? Acá van tres paseos gratis, uno por día."
   },
   {
    "k": "vie",
-   "texto": "El viernes uno, caminá por la Plaza Nicolás Granada, en Villa Lugano, que la Ciudad renovó en 2025 con patio de juegos, estaciones de ejercicio y una cancha de básquet."
+   "texto": "El viernes uno, feriado, caminá por la calle Butteler, en Parque Chacabuco, que tiene forma de equis y una plaza escondida en el medio."
   },
   {
    "k": "sab",
-   "texto": "El sábado, en la Plaza Clemente, en Colegiales, que lleva el nombre del personaje de Caloi, mirá el observatorio de mariposas y sentate en el anfiteatro."
+   "texto": "El sábado, en Villa Real, mirá desde la vereda la Iglesia Transparente, un templo de hormigón con ventanales de colores que dejan ver el interior."
   },
   {
    "k": "dom",
-   "texto": "Y el domingo, en el Parque Roca, en Villa Soldati, caminá hasta el estadio Mary Terán de Weiss y la pista de atletismo."
+   "texto": "Y el domingo, en Villa del Parque, buscá el Palacio de los Bichos, un edificio con torreón que los vecinos llaman así por los animales de sus paredes."
   },
   {
    "k": "tres",
-   "texto": "Las tres son gratis."
+   "texto": "Los tres son gratis."
   },
   {
    "k": "guarda",
@@ -258,27 +280,27 @@
    "segmentos": [
     {
      "k": "gancho",
-     "texto": "¿Tenés libre el viernes feriado? Te dejo tres paseos gratis, uno por día, hasta el domingo."
+     "texto": "¿Conocés estas tres rarezas de Buenos Aires? Te dejo tres paseos sin pagar entrada, uno por día."
     },
     {
      "k": "vie",
-     "texto": "El viernes uno, caminá por la Plaza Nicolás Granada, en Villa Lugano, que la Ciudad renovó en 2025 con patio de juegos, estaciones de ejercicio y una cancha de básquet."
+     "texto": "El viernes uno, feriado, caminá por la calle Butteler, en Parque Chacabuco, que tiene forma de equis y una plaza escondida en el medio."
     },
     {
      "k": "sab",
-     "texto": "El sábado, en la Plaza Clemente, en Colegiales, que lleva el nombre del personaje de Caloi, mirá el observatorio de mariposas y sentate en el anfiteatro."
+     "texto": "El sábado, en Villa Real, mirá desde la vereda la Iglesia Transparente, un templo de hormigón con ventanales de colores que dejan ver el interior."
     },
     {
      "k": "dom",
-     "texto": "Y el domingo, en el Parque Roca, en Villa Soldati, caminá hasta el estadio Mary Terán de Weiss y la pista de atletismo."
+     "texto": "Y el domingo, en Villa del Parque, buscá el Palacio de los Bichos, un edificio con torreón que los vecinos llaman así por los animales de sus paredes."
     },
     {
      "k": "tres",
-     "texto": "Las tres son gratis."
+     "texto": "Los tres son gratis."
     },
     {
      "k": "guarda",
-     "texto": "Guardalo y decime con cuál arrancás."
+     "texto": "Guardalo y decime cuál no conocías."
     }
    ]
   },
@@ -287,23 +309,23 @@
    "segmentos": [
     {
      "k": "gancho",
-     "texto": "¿Qué hacer gratis en Buenos Aires entre el viernes feriado y el domingo? Acá van tres paseos sin pagar entrada, uno por día."
+     "texto": "¿Qué lugares raros se pueden ver gratis en Buenos Aires? Acá van tres paseos sin pagar entrada, uno por día."
     },
     {
      "k": "vie",
-     "texto": "El viernes uno, caminá por la Plaza Nicolás Granada, en Zelarrayán y Murguiondo, en Villa Lugano, que la Ciudad renovó por completo en 2025, con patio de juegos, estaciones de ejercicio y una cancha de básquet."
+     "texto": "El viernes uno, feriado, caminá por la calle Butteler, en Parque Chacabuco, que tiene forma de equis, sesenta y cuatro casas y una plaza escondida en el medio."
     },
     {
      "k": "sab",
-     "texto": "El sábado, en la Plaza Clemente, en Colegiales, que lleva el nombre del personaje de Caloi, mirá el observatorio de mariposas y sentate en el anfiteatro."
+     "texto": "El sábado, en Tinogasta 5850, en Villa Real, mirá desde la vereda la Iglesia Transparente, un templo de hormigón que se terminó en 1970, con ventanales de colores que dejan ver el interior."
     },
     {
      "k": "dom",
-     "texto": "Y el domingo, en el Parque Roca, en Villa Soldati, que se creó en 1978, caminá hasta el estadio Mary Terán de Weiss y la pista de atletismo."
+     "texto": "Y el domingo, en Campana 3220, en Villa del Parque, buscá el Palacio de los Bichos, un edificio de cinco pisos con torreón que los vecinos llaman así por los animales de sus paredes."
     },
     {
      "k": "tres",
-     "texto": "Las tres son gratis."
+     "texto": "Los tres son gratis."
     },
     {
      "k": "guarda",
