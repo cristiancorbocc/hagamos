@@ -3,7 +3,8 @@ import sharp from 'sharp'; import {readFileSync,writeFileSync,mkdirSync} from 'n
 const fotos=JSON.parse(readFileSync('content/social/banco/commons.json','utf8')).fotos;
 const UA={'User-Agent':'chehagamos-media/1.0 (banco de fotos libres)'};
 const VIEJA=/\b(1[89]\d\d|19[0-9]\d)\b|panorama/i;
-const sel=fotos.filter(f=>f.apto===undefined&&!VIEJA.test(f.file)&&(f.calidad>0||f.lugar||(f.vertical&&Math.min(f.w,f.h)>=2000&&f.barrio))).slice(0,576);
+const lista=JSON.parse(readFileSync('.github/prueba/lista.json','utf8'));
+const sel=lista.length?lista.map(file=>({file})):fotos.filter(f=>f.apto===undefined&&!VIEJA.test(f.file)&&(f.calidad>0||f.lugar||(f.vertical&&Math.min(f.w,f.h)>=2000&&f.barrio))).slice(0,576);
 mkdirSync('sale',{recursive:true});
 const urls={};
 for(let i=0;i<sel.length;i+=50){const t=sel.slice(i,i+50).map(f=>'File:'+f.file).join('|');

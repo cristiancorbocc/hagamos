@@ -5,7 +5,7 @@ on:
     branches: [pruebas/redes-29-12]
     paths: ['.github/prueba/hojas.mjs']
 permissions:
-  contents: read
+  contents: write
 jobs:
   hojas:
     runs-on: ubuntu-latest
@@ -32,3 +32,10 @@ jobs:
           name: hojas
           path: sale
           retention-days: 3
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd sale && git init -q -b s && git add -A
+          git -c user.name=prueba -c user.email=prueba@users.noreply.github.com commit -qm "Salida de prueba hojas $GITHUB_RUN_ID"
+          git push -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" "s:refs/heads/pruebas/salida-hojas"
+

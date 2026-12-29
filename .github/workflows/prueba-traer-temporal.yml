@@ -12,7 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: /.github/prueba/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
       - id: r
         run: echo "run=$(jq -r .run .github/prueba/traer.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
