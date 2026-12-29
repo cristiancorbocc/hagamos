@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## El curador no se corta porque fallen las primeras páginas (29/12/2026)
+
+- **Qué pasó:** el 25, 27, 28 y 29/12 el curador de la 01:00 terminó con 0 planes nuevos y anotó «corrida corta». La del 29/12, leída paso por paso:
+  7 minutos y 8 páginas, sin `npm ci` ni el lector propio. Dos direcciones no están en el catálogo y no existen o no responden (`cck.gob.ar`,
+  `bsas.gob.ar`), dos sitios rechazan robots (Palacio Libertad, Niceto) y cuatro abrieron. No era la red: el entorno la tiene completa desde el 06/12.
+- **Tres causas:** (1) el lector gratis pide la versión exacta de Chromium de Playwright y la nube trae una más vieja: no arrancaba nunca; (2) el aviso de
+  WebFetch y el texto de la rutina empujan a cortar cuando un dominio no resuelve; (3) el barrido dependía de que el agente fuera página por página.
+- **Decisión:** el lector usa el Chromium que ya esté instalado. El barrido es un comando, `scripts/barrido-curador.mjs`: unas 50 fuentes, gratis primero, hasta 10
+  lecturas de Firecrawl y solo para páginas vacías. Un sitio que rechaza robots se anota y se deja. «El entorno está cerrado» vale solo si no abre ninguna.
+- **Control:** queda en `content/curaduria/barrido.json`; el parte del orquestador pasa a amarillo si un día falta o si abre menos de la mitad.
+- **Año Nuevo:** 15 planes para el 1, 2 y 3/1, cada uno con su página oficial abierta el 29/12. El 1/1 solo cuentan los que lo dicen por escrito (seis
+  caminatas en inglés). Afuera: diez fiestas que solo estaban en Passline (regla del 08/12) y lo que cierra según el cronograma de la Ciudad.
+
 ## Mejora diaria (29/12/2026)
 
 - **Revisión rotativa (10 ítems):** 7 guías y 3 lugares con fecha de hoy. "De noche" y "December" perdieron lo vencido (Milonga de campeones, Fuerza Bruta, Die Walküre, telescopio del Planetario); "Rain": túneles de la Manzana de las Luces cerrados por restauración; Bebop Club corregido ("casi todos los días"). Sin poder verificar (bloqueos): Parque Norte, Bomba de Tiempo, Microteatro, Teatro Ciego, Palacio Libertad, Palacio Barolo, Bellas Artes (quedaron como estaban; ver `learnings-log.md`).

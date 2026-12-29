@@ -157,6 +157,8 @@ que sirve a los demás.
    **17/12/2026:** si un sitio argentino "no abre desde la nube", NO es este paso (ya está en Completo): el sitio bloquea
    a los servidores de afuera. Se lee con `scripts/firecrawl-scrape.mjs`, que entra desde Argentina por 1 crédito.
    No anotar "👤 habilitar internet" en las bitácoras por eso.
+   **29/12/2026:** tampoco si un dominio «no resuelve»: es una dirección vieja o inventada (`cck.gob.ar`, `bsas.gob.ar`). El
+   entorno se da por cerrado solo si `node scripts/barrido-curador.mjs` termina con código 4 (no abrió ninguna de ~50).
 2. **Contraseña de aplicación de Gmail** (`GMAIL_APP_PASSWORD` en GitHub → Settings → Secrets → Actions) para que
    llegue el email de los lunes. Ver `docs/REPORTE_SEMANAL.md`.
 

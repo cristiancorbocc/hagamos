@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar (el parte del orquestador avisa si pasa de 130). Última actualización: **28/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar (el parte del orquestador avisa si pasa de 130). Última actualización: **29/12/2026**.
 
 ## Corre solo (100% automático, salvo TikTok: el robot deja cada video en la bandeja y el dueño lo publica desde la notificación)
 
@@ -11,7 +11,7 @@ Horas de Buenos Aires (UTC−3).
 |---|---|---|---|
 | 00:01 diario | **Día nuevo en la portada** (dueño 19/12): la Subida arma y publica aunque no haya nada nuevo; "Los 3 de hoy" y los números cambian a la medianoche (en el aire ~00:05–00:20) | `subida-cloudflare.yml` (cron `1 3 * * *` = `CRON_DIA_NUEVO`) | portada y `version.json` |
 | 00:20 | Pistas de redes: posts públicos de 91 cuentas de Instagram, 13 por noche (Meta; Firecrawl solo si no) para que el curador los confirme | Actions `pistas-redes.yml` | `content/curaduria/pistas-redes.md`, `pistas-estado.json` |
-| 01:00 | Curador de la agenda (publica si pasa el Quality Gate; barrido de salas y ticketeras obligatorio) | Rutina nube `trig_019HZoSK6NDm3bzkRHkDRW5t` | `content/curated-events.json`, `content/agenda/bitacora.md` |
+| 01:00 | Curador de la agenda (publica si pasa el Quality Gate; empieza con `scripts/barrido-curador.mjs`) | Rutina nube `trig_019HZoSK6NDm3bzkRHkDRW5t` | `content/curated-events.json`, `content/agenda/bitacora.md` |
 | 02:00 | Curador de escapadas | Rutina nube `trig_012wybdKFjxkCaNN2uPhX1Mu` | `src/escapadas/escapadas.ts` |
 | 03:30 | Agenda + Quality Gate: importa fuentes abiertas, descarta solo lo terminado, con fuente caída o >4 h (repetido se ve una vez), `test:agenda` + build, deploy e IndexNow; un 403 de fuente marcada `bloquea` es aviso, no rojo | Actions `agenda-diaria.yml` | `content/events.json`, `content/curaduria/descartes.md` |
 | 04:30 | Analytics diario | Actions `analytics-diario.yml` | `content/analytics/` |
@@ -44,6 +44,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (el detalle está en `DECISIONS.md`)
 
+- **29/12 (curador de la agenda; tarea que el dueño inició desde su página de Tareas):** el entorno de la nube tiene internet; no hay nada que habilitar. El 29/12 la corrida probó 8 páginas (dos en direcciones que no existen: `cck.gob.ar`, `bsas.gob.ar`), abrieron cuatro y cortó sin barrido. Además el lector gratis no arrancaba nunca en la nube (pide un Chromium más nuevo que el instalado). Ahora usa el que hay, y `scripts/barrido-curador.mjs` lee ~50 ticketeras y salas de una vez; la corrida solo se corta si no abre ninguna, y el parte avisa si un día no hubo barrido. Entraron 15 planes para el 1, 2 y 3/1. **Próximo:** mirar en `content/curaduria/barrido.json` la corrida del 30/12 a la 01:00 (cuántas abrieron) y cuántos planes sumó.
 - **28/12 noche (redes, videos del martes 29/12; dueño: «No me gustó el contenido del boliche de Roberto y Bar imperio. Cambialo por otro»):** 08:00 pasa a «¿Hielo o volante?» (Fantasy Skate contra IronDriver, mundo adrenalina); 15:30, el domingo es Plaza Clemente, en Colegiales, con fotos del lugar (antes prometía murales sin mostrarlos); 22:00, los tres datos de Casa Rosada van con fotos del museo (`desg.planos` en `Numeros.tsx`); 12:30, título «¿Martes y ya querés moverte?». Criterios nuevos en `docs/REDES_MOLDES.md` (puntos 15 a 17). **Los seis del 29/12, aprobados por el dueño el 29/12 («Aprobados todos») y en la cola: no tocarlos.** **Los siete del 30/12 (con el extra de las 23:00), también: audio controlado y aprobados el 29/12 («Quedaron perfecto los vídeos»): no rehacerlos.** **29/12: el robot controla el audio de cada video nuevo (dueño: «Agrega el control del audio al robot»):** compara lo que se oye con el guion, rearma si falta voz y deja `salida/<stem>.audio.json`. Próximo: mirar tras la primera semana cuántos «revisar» eran errores reales.
 - **28/12 (limpieza, dueño: «hagas una limpieza tanto en el Drive como en la pc»):** se borraron de la PC temporales viejos, descargas de git cortadas y cachés de video; el clon de la agenda (`HAGAMOS_agenda-pc`) ya no guarda el historial completo ni la etiqueta `videos-redes`. Lo que más llena la PC son las copias de trabajo de los chats (5 a 9 GB cada una). El dueño aprobó el 28/12 («borrá las copias viejas y los videos crudos») borrar 10 copias de chats viejos y los crudos de San Telmo, La Boca y los 5 planes gratis. Pendiente: vaciar la papelera del Drive (dueño) y los crudos de Palermo después del 31/12.
 - **28/12 (TikTok 12:30, dueño: «No veo el contenido en la bandeja de entrada de Tik tok»):** TikTok aceptó `2026-12-28` y a los 2 min seguía en `PROCESSING_DOWNLOAD`; el video publicado está sano. El robot no volvía a mirar: ahora cada corrida consulta por 24 h los envíos sin estado final (`ttSinConfirmar`, `publish.mjs`), anota si llegaron y pone en rojo los rechazados. No reenvía solo, para no repetir. Cerrado: lo subió el dueño a mano (13:06, uno solo en la cuenta) y quedó `PUBLICADO_A_MANO`. Próximo paso: ninguno.
