@@ -1,9 +1,12 @@
 {
   "fotos": [],
   "maxUpscale": 1.15,
-  "guion": "d330641c8a1b41cf",
-  "numeros": [],
-  "at": "2026-12-28T00:47:41.200Z",
+  "guion": "068a71e2095bb24b",
+  "numeros": [
+    1,
+    2
+  ],
+  "at": "2026-12-29T02:05:53.105Z",
   "zonas": "2026-12-11-maqueta",
   "zonaSegura": []
 }
