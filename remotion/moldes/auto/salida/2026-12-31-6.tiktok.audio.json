@@ -1,12 +1,10 @@
 {
- "estado": "revisar",
+ "estado": "bien",
  "coincide": 99,
  "graves": [],
- "revisar": [
-  "el guion dice «barra» y se oye «»"
- ],
- "segundos": 32.6,
- "volumen": -24.3,
- "pico": -5.9,
- "oye": "¿En qué barrio se crió Carlos Bianchi? ¿Se crió Envilla Real? ¿Y en qué barrio nació Titamerello? Nació en San Telmo, en 1904. ¿La última, en qué barrio nació Pepe Soriano? Nació en Colegiales, en 1929. El juego se llama famoso por barrio y es totalmente gratis para jugar en familia o con amigos. Hoy, con la familia reunida, jugaron Chagamos.com-juegos."
+ "revisar": [],
+ "segundos": 40.7,
+ "volumen": -24,
+ "pico": -6.8,
+ "oye": "¿Cuántos artistas suben al escenario de la ventana, en San Telmo? 32. Es una casa de tango, se nas y ves un show en vivo. Y esta noche hay un especial de año nuevo. Tres datos lo cuentan, el show reúne 32 artistas en escena, mezcla tango y folclore, y sirve una escena de tres pasos. ¿Y para despedir el año? El 31 de diciembre hay un especial de año nuevo, con escena y show, y se reserva. Tres detalles más, antes de la escena podéis sumar una clase de tango, hay una degustación de vinos en la caba, y todo se reserva. ¿Despedís el año en la ventana? Contame. Más planes así en chagamos.com"
 }

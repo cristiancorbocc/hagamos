@@ -1,0 +1,25 @@
+{
+  "guion": "35681774d655d424",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 1782487,
+  "seconds": 32.7,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-29",
+    "molde": "famoso-por-barrio",
+    "musica": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-29T17:45:32.393Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "99346bcded6afb810bacc4d1c94505f5efb77e05aef4b76ed259a8b7707fc947"
+}

@@ -3,22 +3,24 @@ import type { Post } from '../posts';
 // Guía de febrero de 2027: la ancla de las guías de fechas del mes (Carnaval lun 8 y mar 9, San Valentín dom 14;
 // content/feriados-ar.json). Reusa datos ya verificados en las guías de enero y Carnaval: Parque Norte con pileta
 // hasta el 28/02/2027, Carnaval del País en Gualeguaychú y la prohibición de bañarse en el Río de la Plata.
+// Verificado el 29/12/2026 en parquenorte.com (temporada 28/11/26 al 28/02/27) y carnavaldelpais.com.ar (noches de febrero).
 // Sin precios ni horarios, sin cifras de temperatura: se confirman en la fuente.
 const post: Post = {
   slug: 'que-hacer-en-buenos-aires-en-febrero',
   title: 'Qué hacer en Buenos Aires en febrero 2027: Carnaval y calor',
   description:
     'Qué hacer en Buenos Aires en febrero 2027: Carnaval el 8 y 9, San Valentín el 14, cómo esquivar el calor, piletas, museos y escapadas, con lugares reales.',
-  published: '2026-12-27',
-  verified: '2026-12-27',
+  published: '2026-12-29',
+  verified: '2026-12-29',
   sources: [
     { name: 'Argentina.gob.ar: feriados nacionales', url: 'https://www.argentina.gob.ar/feriados' },
     { name: 'Buenos Aires Ciudad: Carnaval Porteño', url: 'https://buenosaires.gob.ar/noticias/carnaval-porteno' },
-    { name: 'Parque Norte: temporada de piletas', url: 'https://parquenorte.com/tarifas/' },
-    { name: 'Municipalidad de Gualeguaychú: temporada 2026/2027 y Carnaval del País', url: 'https://gualeguaychu.gov.ar/noticia/32689-gualeguaychu-abrira-la-temporada-turistica-2026/2027-con-musica-y-carnaval' },
+    { name: 'Parque Norte: temporada de piletas', url: 'https://parquenorte.com/' },
+    { name: 'Carnaval del País, Gualeguaychú: fechas 2027', url: 'https://www.carnavaldelpais.com.ar/' },
+    { name: 'Meteored: por qué está prohibido bañarse en el Río de la Plata', url: 'https://www.meteored.com.ar/noticias/ciencia/por-que-esta-prohibido-banarse-rio-de-la-plata-costa-buenos-aires-san-isidro-quilmes-tigre-vicente-lopez.html' },
     { name: 'Servicio Meteorológico Nacional: pronóstico', url: 'https://www.smn.gob.ar/' },
   ],
-  status: 'draft',
+  status: 'published',
   query: 'qué hacer en buenos aires en febrero',
   cover: 'parque-norte',
   tags: ['temporada'],
@@ -40,12 +42,12 @@ const post: Post = {
         ['Sábado 6 al martes 9', 'Fin de semana largo de Carnaval (feriados lunes 8 y martes 9)', 'Cuatro días: corsos de barrio en la ciudad o escapada; confirmá el cronograma de corsos.'],
         ['Domingo 14', 'San Valentín', 'Cae domingo: reservá con tiempo cenas y paseos al atardecer.'],
         ['Todo el mes', 'Verano y vacaciones', 'Menos gente en la ciudad; algunos lugares chicos cierran unas semanas.'],
-        ['Hasta el 28', 'Temporada de piletas de Parque Norte (según su sitio al 11/12/2026)', 'Confirmá días y condiciones antes de ir.'],
+        ['Hasta el 28', 'Temporada de piletas de Parque Norte (según su sitio al 29/12/2026)', 'Confirmá días y condiciones antes de ir.'],
       ],
     },
     {
       type: 'p',
-      text: 'El feriado y el puente salen del calendario oficial de Argentina.gob.ar. Si el Gobierno suma algún día no laborable más, se confirma ahí.',
+      text: 'Los feriados salen del calendario oficial de Argentina.gob.ar. Si el Gobierno suma algún día no laborable más, se confirma ahí.',
     },
     { type: 'h2', text: '¿Qué hacer en el fin de semana largo de Carnaval?' },
     {
@@ -57,7 +59,7 @@ const post: Post = {
     { type: 'h2', text: '¿Dónde hay pileta y aire libre cuando aprieta el calor?' },
     {
       type: 'p',
-      text: 'Arrancá temprano, antes de que el sol pegue fuerte. Parque Norte tiene piletas y espacios verdes frente al río, el Rosedal y los Bosques de Palermo dan sombra y lagos, y el Parque Lezama sirve para una tarde tranquila. Ojo: en el Río de la Plata está prohibido bañarse, así que para nadar usá piletas.',
+      text: 'Arrancá temprano, antes de que el sol pegue fuerte. Parque Norte tiene piletas y espacios verdes frente al río, el Rosedal y los Bosques de Palermo dan sombra y lagos, y el Parque Lezama sirve para una tarde tranquila. Ojo: en la costa de la Ciudad está prohibido bañarse en el Río de la Plata, así que para nadar usá piletas.',
     },
     {
       type: 'places',
@@ -94,13 +96,13 @@ const post: Post = {
     { type: 'h2', text: '¿Qué escapadas convienen en febrero?' },
     {
       type: 'p',
-      text: 'Con el calor y el finde largo de Carnaval, rinden las escapadas con agua: Tigre y el Delta están a unos 30 minutos y se recorren en lancha o remando. Para ir más lejos, el Carnaval del País de Gualeguaychú empieza el 9 de enero; confirmá hasta cuándo dura. Reservá con tiempo.',
+      text: 'Con el calor y el finde largo de Carnaval, rinden las escapadas con agua: Tigre y el Delta están a una hora en tren desde Retiro y se recorren en lancha o remando. Más lejos, en Entre Ríos, el Carnaval del País de Gualeguaychú desfila el 6, 7, 8, 13, 20 y 27 de febrero.',
     },
     {
       type: 'places',
       ids: ['tigre', 'kayak-delta'],
       notes: {
-        tigre: 'Ríos e islas del Delta del Paraná a media hora de la ciudad, con paseos en lancha.',
+        tigre: 'Ríos e islas del Delta del Paraná a una hora en tren desde Retiro, con paseos en lancha.',
         'kayak-delta': 'Remar por los canales es una forma de escaparse sin viajar lejos.',
       },
     },
@@ -116,7 +118,7 @@ const post: Post = {
         },
         {
           q: '¿Qué hacer en Buenos Aires en febrero si hace mucho calor?',
-          a: 'Dejá el aire libre para la mañana, usá pileta o un museo con aire al mediodía y salí de nuevo al atardecer. En el Río de la Plata no se puede bañar: usá piletas.',
+          a: 'Dejá el aire libre para la mañana, usá pileta o un museo con aire al mediodía y salí de nuevo al atardecer. En la costa de la Ciudad está prohibido bañarse en el Río de la Plata: usá piletas.',
         },
         {
           q: '¿San Valentín 2027 cae en fin de semana?',

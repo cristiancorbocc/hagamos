@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 1697321,
+  "bitrate": 3281286,
   "seconds": 41.9,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "ciudad-numeros",
     "musica": "Música: «Deadly Roulette», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-28T14:34:14.562Z",
+  "at": "2026-12-29T19:59:52.642Z",
   "ok": true,
   "problems": [],
-  "sha256": "4578d5cd8bf175c9ca27c34715f4ffacf53f32ad2173bea4b46980fadfaf8cda"
+  "sha256": "6e840306ad0fc72f354a139c31105a8322b1d94bd7a3bb29413066759357fd45"
 }

@@ -1,14 +1,24 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-## Redes: portadas con caricaturas propias desde el 01/01/2027 (29/12/2026; dibujos pendientes de aprobación)
+## Redes: portadas con caricaturas propias desde el 01/01/2027 (29/12/2026; estilo aprobado, cada portada espera su sí)
 
-- **Dueño:** «hay que desarrollar algo medio caricaturesco, por lo menos para las portadas […] llévamelo a un nivel senior […] que pueda expresar y
-  comunicar la personalidad de la marca. No una templetización como veo en todos lados». Y: «Primero lo apruebo yo y después la idea es
-  comenzar con una nueva gráfica de portadas a partir del 1 de enero».
-- **Descartado el mismo día:** mezclar fotos con dibujos («tenés una mezcla de fotos reales con caricaturas») y la ilustración plana y geométrica.
-- **Propuesta:** humor gráfico porteño. Cada portada es un chiste del lugar, con personajes de manos y nariz enormes, tinta de pincel y remate en una
-  franja negra. Reglas en `docs/REDES_PORTADAS.md`. Albus no va: su manual no permite otro estilo de dibujo.
+- **Dueño:** «hay que desarrollar algo medio caricaturesco, por lo menos para las portadas […] No una templetización como veo en todos lados»;
+  «llévalo más a lo porteño»; «Primero lo apruebo yo y después la idea es comenzar con una nueva gráfica de portadas a partir del 1 de enero».
+- **Estilo aprobado (tercera versión), con una regla de tono:** «Me gusta esto satírico, irónico […] que no quede rastros de inocencia, sino
+  sátira, obviamente comedia […] ironía».
+- **Qué es:** humor gráfico porteño. Cada portada es un chiste del lugar, con personajes de manos y nariz enormes, tinta de pincel y remate en una
+  franja con guarda fileteada. Reglas en `docs/REDES_PORTADAS.md`. Albus no va: su manual no permite otro estilo de dibujo.
+- **Descartado el mismo día:** mezclar fotos con dibujos y la ilustración plana y geométrica.
 - **Regla:** ninguna portada nueva se publica sin que el dueño la apruebe. Hasta entonces el robot dibuja las de siempre.
+
+## Cuatro planes con foto que muestra el plan (29/12/2026, dueño: «Cambiarlas»)
+
+- **Qué pasaba:** cuatro elegidos del finde y de Reyes tenían su foto bien puesta según las reglas, pero no contaba el plan: El Zanjón, una calle
+  cualquiera; PatinDay, una pista de atletismo; Blow Up, La Rural vacía; los buzones de Reyes, unos títeres.
+- **Fotos del lugar:** El Zanjón, sus galerías de ladrillo (banco `sala-el-zanjon`); los buzones, la foto de la ficha de El Viejo Buzón, con el buzón rojo.
+- **Fotos de la actividad, con aviso «Foto ilustrativa»:** PatinDay, un encuentro nocturno de rollers en un puerto (`plan-rollers`); Blow Up, una pileta de
+  pelotas con esferas y luces (`plan-inflables`). Son de Commons y no de esos eventos.
+- **Regla nueva:** si un plan se entiende por lo que se hace y no por la sala, su foto va en `PLAN_POOLS` (`src/photos/eventPhoto.ts`), antes que la de la sala.
 
 ## Redes: las fotos del miércoles 30/12 se cambian antes de salir (29/12/2026, dueño: «doble chequea las fotos… tienen que ser las mejores»)
 
@@ -35,6 +45,12 @@
 - **Famoso por barrio** sigue siendo una por día, dentro de los turnos: en enero rota entre 12:30, 15:30, 18:30 y 20:30; desde febrero, 15:30 y 18:30.
 - **Falta:** pegar en la rutina del reel de las 12:30 y 20:30 el texto corregido de `docs/RUTINAS_NUBE.md` (hoy, si falta la pieza, se calla).
 - **Publicado** el 29/12 con el sí del dueño: «Publicalo» (PR 107).
+
+## Cambio de horarios del 31/12 y el 1/1 en redes (dueño, 29/12/2026)
+
+«Hacé el cambio.» La Ventana sale el jueves a las 15:30, para que se pueda reservar antes de su cena de las 20:00; Famoso por barrio,
+el jueves a las 20:30, con la familia reunida; y «A o B», el viernes 1 a las 15:30, un día antes de la función del sábado en Bar Mágico.
+Los videos ya armados se movieron tal cual; solo se arma La Ventana.
 
 ## Toda corrección de un video queda escrita y vale para todos los moldes (dueño, 29/12/2026)
 

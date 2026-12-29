@@ -3,7 +3,7 @@
 Dueño, 29/12/2026: «la portada también es la cara de la tienda», «tiene que haber cierta armonía entre todas», «algo medio
 caricaturesco […] que pueda expresar y comunicar la personalidad de la marca. No una templetización como veo en todos lados».
 Y al ver la segunda versión: «Me gustó bastante […] pero llévalo más a lo porteño».
-**Estado: propuesta. Ninguna se publica sin que el dueño la apruebe; la gráfica nueva arranca con las piezas del 01/01/2027.**
+**Estado: estilo aprobado el 29/12/2026. Cada portada se publica solo con el sí del dueño; arranca con las piezas del 01/01/2027.**
 
 ## Quién habla
 
@@ -18,6 +18,15 @@ Che, hagamos es esa amiga que conoce todo Buenos Aires y te lo cuenta con las ma
 3. **Personajes con manos y nariz enormes.** La mano cuenta la escena: el montoncito, los dedos cruzados, los que señalan para tres lados.
 4. **Tinta de pincel** de grosor desparejo, colores planos apenas corridos del trazo y papel con grano. Un color de fondo por portada.
 5. **Se entiende a 130 px**, el tamaño del perfil. Dos portadas pegadas no repiten fondo ni tipo de personaje.
+
+## El tono: sátira, nunca naif
+
+Dueño, 29/12/2026: «Me gusta esto satírico, irónico […] no quiero que sea un humor inocente o naif».
+
+1. **Cada chiste tiene una mirada:** señala una costumbre o una contradicción porteña que todos reconocemos. Si solo es simpático, no va.
+2. **Nos reímos de nosotros o de la situación.** Nunca de personas reales, de grupos ni del lugar que recomendamos.
+3. **Nada que ablande:** animalitos tiernos, cachetes rosados, sonrisas porque sí. Se quedan solo si cargan el chiste.
+4. **Cara seria, remate filoso.** El personaje no sabe que es gracioso.
 
 ## Que se note que es Buenos Aires
 

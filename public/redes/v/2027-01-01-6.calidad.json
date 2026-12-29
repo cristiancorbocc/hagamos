@@ -1,0 +1,25 @@
+{
+  "guion": "ba1d7f48e2487f49",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3406396,
+  "seconds": 42.8,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-29",
+    "molde": "a-o-b",
+    "musica": "Música: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-29T19:01:14.100Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "51241fa545913fb948a2dbaed28b0b9d1d62e1e550b5636b52b867ec0d10fa36"
+}

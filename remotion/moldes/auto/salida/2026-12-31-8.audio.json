@@ -1,10 +1,12 @@
 {
- "estado": "bien",
+ "estado": "revisar",
  "coincide": 99,
  "graves": [],
- "revisar": [],
- "segundos": 42.8,
- "volumen": -24.6,
- "pico": -5.8,
- "oye": "Empanadas en The Argentine Experience, en Palermo, o maje en bar mágico, en Constitución? Cintibios A. En The Argentine Experience armaste o empanada con repulgue y cenaz en una mesa compartida, con vinos argentinos B. En bar mágico ves magia de cerca, en una sala para 30 personas, con un trago entre show y show El sábado hay función Los dos son pagos Hacer reserva y cesena B. Va con entrada y te asombras ¿Qué porteño sos? Si te gusta meter las manos en la masa, sos A Si te gusta quedarte con la boca abierta, sos B Comenta A o B Más planes distintos Cheagamos.com"
+ "revisar": [
+  "el guion dice «barra» y se oye «»"
+ ],
+ "segundos": 32.6,
+ "volumen": -24.5,
+ "pico": -6.1,
+ "oye": "¿En qué barrio se crió Carlos Bianchi? ¿Se crió en Villa Real? ¿Y en qué barrio nació Tita Merello? Nació en San Telmo, en 1904. ¿La última, en qué barrio nació Pepe Soriano? Nació en Colegiales, en 1929. Así se juega a famoso por barrio. Es totalmente gratis y se juega en familia o con amigos. Con la familia reunida, jugaron Chagamos.com-juegos."
 }
