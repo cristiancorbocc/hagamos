@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## La foto de la guía de bowling (29/12/2026)
+
+- **Qué pasó:** la guía nueva de bowling entró a main con la foto de la ficha de Jobs Núñez y sin pasar por el banco de fotos. Los tests la frenaron y, con
+  ella, toda la subida del sitio desde las 12:37.
+- **Arreglo (dueño: «Sí […] tienen que ser las mejores»):** foto propia, `BowlingAlleys.jpg` de Commons (CC BY-SA 4.0), con las pistas y los pinos a la vista. Banco
+  `blog-bowling-en-buenos-aires` en `scripts/photo-pool.json`. La nube no llega a Commons: se bajó con una corrida temporal de Actions, ya borrada.
+- **De paso:** serigrafía, serigrafista, figurines y bioparque (en inglés, como nombre del lugar) están bien escritas y van al diccionario.
+- **Para la rutina de contenido:** antes de sumar una guía, correr `npm run check`; su foto entra por `photo-pool.json`, nunca copiada de una ficha.
+
 ## Reyes: la página del 6 de enero también nombra las vísperas (29/12/2026)
 
 - **Pedido:** de las prioridades de la semana, el dueño dijo «Armalos» a los elegidos del finde y los planes de Reyes.
@@ -7,6 +16,16 @@
 - **Decisión:** dos planes nuevos en la agenda, y el texto, la descripción y dos preguntas de esa página los nombran hasta el 5/1 (`src/events/reyes.ts`).
   Va por fecha: en 2028 no aparece nada hasta releer las fuentes. No se tocan los accesos de fin de año, que son de otra página.
 - **Lo que la fuente no dice, se dice:** la Ciudad no publicó hasta qué día se reciben las cartas ni si es gratis; la ficha lo aclara y no pone «gratis».
+
+## Famoso por barrio sale de Beta, pide opinión y tiene una pieza por día en redes (dueño, 29/12/2026)
+
+- **Pedido:** «Saca a "Famosos por Barrio" de Beta, y habla con el robot de contenido para que meta 1 vez por día contenido… que diga que el juego
+  es totalmente gratuito para jugar en familia y con amigos… Suma un botón de feedback… que la placa final sea chehagamos.com/juegos».
+- **Sitio:** la tarjeta dice «Gratis» en vez de «Beta». «Contanos cómo mejorarlo» está en el inicio y al terminar: nota de 1 a 5 y comentario
+  opcional, sin pedir datos. Usa el mismo camino que «¿Valió la pena?» (evento `opinion_1` a `opinion_5` y mail).
+- **Redes, desde el 01/01/2027:** una por día dentro de los 4 turnos, 15:30 y 18:30 alternando; el 30 y el 31/12 ya estaban escritos. No se
+  suma un quinto turno: la regla de 4 h entre piezas no da. La arma un comando con los datos ya verificados del juego, así no puede inventar.
+- **Sin fotos de los famosos:** se usan las tarjetas del juego, el mapa real y una captura (regla: nada con personas reconocibles).
 
 ## Páginas duplicadas en Google: las tres eran planes que pasaron o cambiaron de dirección (29/12/2026)
 
@@ -96,6 +115,9 @@
 
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
+- **Pasaporche, librito y menos vueltas** (dueño, 29/12, sobre el video): «no quiero ver más la palabra pasaporte, tiene que ser pasaporche»; los colores del sello
+  «hay que explicarlo después»; «hacés 1, 2 y 3, estás participando»; lo que no se guarda «va en términos y condiciones»; nada de pestañas («un coso de
+  Excel»): «cada hoja debería moverse como si fuera un librito». Hecho el mismo día. Reemplaza a «pasaporte porteño».
 - **Feedback del onboarding** (dueño, 29/12): «no hablemos de firma, hablemos de registro»; «pasaporte porteño»; Google solamente y después Facebook, «no vamos a
   agregar mails con contraseña»; avisos cortos; la hoja se mueve al abrir y los datos tienen «forma de hoja»; el pasaporte se puede editar; se empieza por cualquier barrio y
   se hacen varias licencias a la vez; los 10 primeros lugares, gratis y no comerciales, porque «la idea futura» es vender sellos a los comercios.

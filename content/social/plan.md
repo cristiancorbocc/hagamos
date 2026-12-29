@@ -19,9 +19,9 @@ Turnos escritos que siguieron el plan: **41 de 42**.
 
 | Turno | Archivo | Molde | Mundo | Para qué | Por qué |
 |---|---|---|---|---|---|
-| 08:00 | 2027-01-01-3 | sin-sufrir | **comer** `"mundo": "comer"` | rinde | rinde 1.36 (1 = promedio; 15 piezas) |
-| 15:30 | 2027-01-01-6 | ciudad-numeros | **adrenalina** `"mundo": "adrenalina"` | rinde | rinde 1.34 (1 = promedio; 16 piezas) |
-| 18:30 | 2027-01-01-7 | barrio-que-no | libre | rinde | rinde 1.49 (1 = promedio; 6 piezas) |
+| 08:00 | 2027-01-01-3 | ciudad-numeros | **adrenalina** `"mundo": "adrenalina"` | rinde | entra por la mitad de entretenimiento (rinde 1.34; 16 piezas) |
+| 15:30 | 2027-01-01-6 | famoso-por-barrio | libre | fijo | una por día (dueño, 29/12/2026): la arma `famoso-del-dia.mjs` |
+| 18:30 | 2027-01-01-7 | sin-sufrir | **noche** `"mundo": "noche"` | rinde | rinde 1.36 (1 = promedio; 15 piezas) |
 | 22:00 | 2027-01-01-4 | gratis-y-bueno | libre | prueba `"prueba": "gratis-finde-con-eventos"` | «Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día ("evento": "<id>"). |
 
 ## Mundos (la mitad de cada día es entretenimiento, aunque se pague)

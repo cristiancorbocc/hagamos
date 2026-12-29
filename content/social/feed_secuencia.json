@@ -1009,6 +1009,20 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-29T03:11:24.270Z"
+  },
+  {
+   "stem": "2027-01-01-6",
+   "date": "2027-01-01",
+   "publishAt": "15:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-29T15:12:59.279Z"
   }
  ]
 }

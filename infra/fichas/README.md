@@ -66,7 +66,7 @@ cada texto.
 ## Opiniones y agenda para asistentes (27/12/2026)
 
 - `/api/opinion` (`opinion.mjs`): puntaje de 1 a 5 y comentario opcional (500 caracteres). Solo POST desde el sitio, hasta 8 kB,
-  campo trampa y más de 2 segundos; la ficha tiene que ser `/agenda/<id>` o `/lugares/<id>`. Manda un mail de texto y no guarda nada.
+  campo trampa y más de 2 segundos; la ficha tiene que ser `/agenda/<id>`, `/lugares/<id>` o `/juegos/<id>` (29/12/2026). Manda un mail de texto y no guarda nada.
 - `/mcp` (`mcp.mjs`): servidor MCP de solo lectura, sin sesión ni claves, abierto a cualquier origen. Herramientas `buscar_planes` y
   `buscar_lugares` (hasta 20 resultados), sobre `/api/consulta.json` con 10 minutos de memoria. Pedidos de hasta 32 kB.
 

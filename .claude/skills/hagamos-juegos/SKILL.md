@@ -12,6 +12,9 @@ Para lo visual, sumar `hagamos-ux-ui` e `impeccable`; para el código, `web-dev`
 ## Reglas del dueño (no se negocian)
 - Juegos es sección propia del menú. Sin registro para jugar (las cuentas son futuro y piden OK del dueño), salvo
   el **Pasaporche**, que ya tiene cuentas y su propia guía: `docs/PASAPORCHE.md`.
+- **Famoso por barrio salió de Beta el 29/12/2026 (dueño).** Se presenta como gratis, para jugar en familia y con amigos, y tiene
+  «Contanos cómo mejorarlo» en el inicio y al terminar (`Opinar` con tipo `juego`: la nota va a GA4 y el comentario llega por mail).
+  Las redes hacen una pieza por día del juego (`scripts/social/famoso-del-dia.mjs`). El Pasaporche sigue en Beta.
 - Cada partida cambia: primero lo que ese navegador no vio (memoria en localStorage, sin datos personales).
 - Partidas largas de varias rondas: mínimo ~20 min (por defecto ≈35). Formatos cortos aparte (Desafío del día: 5
   preguntas en ~2 min, iguales para todos por fecha de Buenos Aires, racha con 1 día de gracia por semana).

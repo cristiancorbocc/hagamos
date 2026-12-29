@@ -18,7 +18,7 @@ import { sha256 } from './huella-video.mjs';
 import { problemaDeMp4 } from './mp4-sano.mjs';
 
 /** Los moldes aprobados por el dueño (13/12/2026). Un molde nuevo entra acá cuando el dueño lo aprueba. */
-export const MOLDES = ['se-termina', 'gratis-y-bueno', 'historia-detras', 'mito-o-verdad', 'de-que-barrio', 'plan-segun-el-cielo', 'arma-tu-salida', 'a-o-b', 'barrio-que-no','sin-sufrir','ciudad-numeros','escapada-sin-auto','marca'];
+export const MOLDES = ['se-termina', 'gratis-y-bueno', 'historia-detras', 'mito-o-verdad', 'de-que-barrio', 'plan-segun-el-cielo', 'arma-tu-salida', 'a-o-b', 'barrio-que-no','sin-sufrir','ciudad-numeros','escapada-sin-auto','famoso-por-barrio','marca'];
 
 /** Problemas de la pieza para entrar como molde (vacío = puede entrar). */
 export function problemasDeMolde(post) {

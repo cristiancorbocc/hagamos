@@ -3,7 +3,7 @@
 
 export type Punto = readonly [lat: number, lng: number];
 
-/** El orden es el de las hojas del pasaporte. Un barrio nuevo: sumarlo acá, su lista abajo y sus fichas en fichas.ts. */
+/** El orden es el de las hojas del Pasaporche. Un barrio nuevo: sumarlo acá, su lista abajo y sus fichas en fichas.ts. */
 export const BARRIOS = [
   { id: 'palermo', nombre: 'Palermo' },
   { id: 'recoleta', nombre: 'Recoleta' },

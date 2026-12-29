@@ -3,7 +3,7 @@ import { FOTO_BYTES, FOTO_LADO, RECUERDO_BYTES, RECUERDO_LADO } from './reglasCu
 
 const mal = new Error('No pudimos leer esa foto. Probá con otra.');
 
-/** La foto y su copia chica de recuerdo, que queda en el pasaporte. */
+/** La foto y su copia chica de recuerdo, que queda en el Pasaporche. */
 export async function achicar(archivo: File): Promise<{ foto: Blob; recuerdo: Blob }> {
   const imagen = await createImageBitmap(archivo, { imageOrientation: 'from-image' }).catch(() => {
     throw mal;
