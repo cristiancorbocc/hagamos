@@ -94,6 +94,8 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    - **Navidad y Año Nuevo (24, 25 y 31/12, 1/1):** «abre los feriados» no alcanza. Museos, reservas, jardines y parques con reja
      cierran esos días: buscá el cronograma oficial de servicios de la Ciudad (y el del año pasado si el nuevo no salió) y, sin
      confirmación, elegí un lugar de vía pública. El 25/12 casi sale la Reserva Costanera Sur, que en 2025 cerró (23/12/2026).
+   - **Con entrada o reserva:** mirá en la boletería que esa fecha esté a la venta («abre los viernes» no alcanza: Bar Mágico no abría el 1/1). Si el plan es
+     para ese mismo día, el video sale antes de que empiece, con tiempo para reservar (La Ventana, 31/12: cena a las 20:00).
    - **Cada paso muestra lo que nombra:** si dice «los carritos», la foto es de los carritos. Las fotos, en JPG: los PNG grandes
      de Commons pesan más del tope y frenan el armado (23/12/2026).
    - **Detalles que se miran siempre antes de publicar (dueño, 22/12/2026):** «mandáselo» dice a quién («a quien no te lo

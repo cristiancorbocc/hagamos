@@ -1,13 +1,13 @@
 {
   "date": "2026-12-31",
   "publishAt": "20:30",
-  "pillar": "Noche y música",
-  "molde": "ciudad-numeros",
+  "pillar": "Entretenimiento",
+  "molde": "a-o-b",
   "estilo": "papel",
   "music": "ninguna",
   "youtube": {
-    "title": "La Ventana, en San Telmo, en números: 32 artistas en escena #Shorts",
-    "description": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? Treinta y dos, en un show de tango y folclore. El 31 de diciembre tiene un Especial de Año Nuevo con cena y show; se paga y se reserva en su web. Para mayores de 18. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Dirt Rhodes», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #tango #nochevieja"
+    "title": "¿Cena con empanadas o magia? 2 planes distintos #Shorts",
+    "description": "Dos planes distintos en Buenos Aires: armar tu propia empanada en The Argentine Experience, en Palermo (una cena interactiva con vinos argentinos que abre el 31 de diciembre y el 1 de enero), o ver magia de cerca en Bar Mágico, en Constitución (este sábado 2 hay función, con una entrada por show). Los dos son con entrada paga. ¿A o B? https://www.chehagamos.com/lugares/the-argentine-experience\n\nMúsica: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de The Argentine Experience y de Bar Mágico; foto ilustrativa de Pexels\n\n#buenosaires #planes #quehacer"
   },
   "pinterest": {
     "skip": true
@@ -19,20 +19,34 @@
     "familia": "A",
     "variante": "foto-velo"
   },
-  "link": "https://www.chehagamos.com/agenda/fin-de-ano",
+  "link": "https://www.chehagamos.com/lugares/the-argentine-experience",
   "piezaDelDueno": {
     "aprobada": "2026-12-29",
-    "que": "Molde «La ciudad en números»: La Ventana, en San Telmo, con sus 32 artistas en escena, tango y folclore, cena de tres pasos y el Especial de Año Nuevo del 31 (se paga y se reserva).",
-    "musica": "Música: «Dirt Rhodes», Kevin MacLeod (incompetech.com), CC BY 4.0"
+    "que": "Molde «A o B» (duelo, mundo distinto): armar tu empanada en The Argentine Experience contra ver magia de cerca en Bar Mágico.",
+    "musica": "Música: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
   "sources": [
-    "https://laventanaweb.com/es"
+    "https://theargentineexperience.com/es/cena-menu-interactivo-maridaje-vinos-buenos-aires/",
+    "https://theargentineexperience.com/blog/christmas-new-years-buenos-aires/",
+    "https://barmagico.com.ar/preguntasfrecuentes",
+    "https://barmagico.com.ar/que-somos/",
+    "https://barmagico.com.ar/product/entrada-sabado-cerca/"
   ],
   "slides": [
     {
       "kind": "cover",
-      "title": "La Ventana en números",
-      "subtitle": "San Telmo"
+      "title": "¿Empanadas o magia?",
+      "subtitle": "The Argentine Experience o Bar Mágico"
+    },
+    {
+      "kind": "item",
+      "lugar": "the-argentine-experience",
+      "title": "The Argentine Experience"
+    },
+    {
+      "kind": "item",
+      "lugar": "bar-magico",
+      "title": "Bar Mágico"
     },
     {
       "kind": "closing",
@@ -42,22 +56,19 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? ¡Treinta y dos!\n\nEs un show de tango y folclore, con cena de tres pasos, y para despedir el año tiene un Especial de Año Nuevo el 31 de diciembre. Antes de la cena podés sumar una clase de tango o una degustación de vinos en la cava. Es con entrada paga y se reserva en su web. Para mayores de 18.\n\n¿Vas a despedir el año ahí? Contanos en los comentarios. Más planes así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Dirt Rhodes», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #tango #nochevieja"
+    "caption": "¿Empanadas en The Argentine Experience, en Palermo, o magia en Bar Mágico, en Constitución? Cero tibios.\n\nA: The Argentine Experience. Armás tu propia empanada con repulgue y cenás en una mesa compartida, con vinos argentinos. Se reserva en su web.\nB: Bar Mágico. Ves magia de cerca, en una sala para 30 personas, y entre show y show te tomás un trago. El sábado 2 hay función y cada show tiene su entrada.\n\nComentá A o B. Y bancate los comentarios.\n\nLos dos son con entrada paga: confirmá días y horarios en su web antes de ir. Más planes distintos: link en el perfil. Guardalo o mandáselo a quien siempre dice que no hay nada nuevo para hacer.\n\nMúsica: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de The Argentine Experience y de Bar Mágico; foto ilustrativa de Pexels\n\n#buenosaires #planes #quehacer"
   },
   "facebook": {
-    "text": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? ¡Treinta y dos, en un show de tango y folclore! Para despedir el año tiene un Especial de Año Nuevo con cena y show; se paga y se reserva. Más planes de noche: https://www.chehagamos.com/agenda/fin-de-ano"
+    "text": "¿Empanadas o magia? Dos planes distintos. The Argentine Experience, en Palermo, es una cena interactiva donde armás tu propia empanada y compartís la mesa. Bar Mágico, en Constitución, tiene magia de cerca en una sala para 30 personas, y el sábado 2 hay función. Los dos son con entrada paga. Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/the-argentine-experience\n\nMúsica: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de The Argentine Experience y de Bar Mágico; foto ilustrativa de Pexels"
   },
   "tiktok": {
     "format": "video",
-    "title": "La Ventana en números: 32 artistas",
-    "caption": "32 artistas en La Ventana, San Telmo. ¿Despedís el año ahí? Guardalo.\nEl 31 hay especial de Año Nuevo (se paga y se reserva). Más planes: link en el perfil. #buenosaires #tango #nochevieja\n\nMúsica: «Dirt Rhodes», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+    "title": "¿Empanadas o magia?",
+    "caption": "The Argentine Experience o Bar Mágico: dos planes distintos, un solo bando. ¿A o B? Comentá.\nMás planes en la guía: link en el perfil. #buenosaires #planes #quehacer\n\nMúsica: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de The Argentine Experience y de Bar Mágico; foto ilustrativa de Pexels"
   },
-  "hilo": {
-    "serie": "finde-en-caba",
-    "nombre": "Finde en CABA",
-    "posicion": 2,
-    "total": 3,
-    "rol": "sigue"
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-29"
   },
   "contexto": {
     "dia_semana": "jueves",
@@ -73,10 +84,13 @@
     "angulo": "Hoy es el último día hábil: arranca un finde largo de 3 días (viernes 1/1 al domingo 3/1). Planes para la primera noche y escapadas para aprovecharlo.",
     "serie": "finde-en-caba"
   },
-  "revision": {
-    "por": "robot",
-    "fecha": "2026-12-29"
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 2,
+    "total": 3,
+    "rol": "sigue"
   },
-  "mundo": "noche",
-  "nombre": "La Ventana"
+  "mundo": "distinto",
+  "cambioDePlan": "El plan pide «La ciudad en números» a las 20:30 y «A o B» a las 15:30. Se cruzan para que el video de La Ventana salga antes de su cena de Año Nuevo, que arranca a las 20:00."
 }
