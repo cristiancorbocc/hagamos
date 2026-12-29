@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-29T11:00:03.718Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1042599505324553",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-29-3",
     "texto_final": "Dos planes bajo techo para un día de calor en Buenos Aires: patinar sobre hielo en Fantasy Skate, en Villa Devoto (sin reserva y con los patines incluidos en la entrada), o correr en los simuladores de IronDriver, en Palermo (con turno). Los dos son con entrada paga. ¿A o B? https://www.chehagamos.com/lugares/fantasy-skate\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: prensa de Fantasy Skate y de IronDriver\n\n#buenosaires #planes #quehacer",
     "link_final": "https://www.chehagamos.com/lugares/fantasy-skate",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
