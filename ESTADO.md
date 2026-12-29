@@ -44,7 +44,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (el detalle está en `DECISIONS.md`)
 
-- **29/12 (foto de la guía de bowling, dueño: «Sí»):** repetía la de Jobs Núñez y frenaba la subida del sitio. Tiene foto propia, por `photo-pool.json`.
+- **29/12 (foto de la guía de bowling, dueño: «Sí»):** repetía la de Jobs Núñez y frenaba la subida del sitio. Tiene foto propia, por `photo-pool.json`. Verificado el 29/12: subida a Cloudflare en verde desde ese arreglo. Próximo paso: ninguno.
 - **29/12 (prioridades de la semana, dueño: «Armalos»):** elegidos del finde del 2 y 3/1 escritos y Reyes con planes propios (buzones rojos y noche de jugueterías del 5/1). Reporte del 21 al 27/12: 748 sesiones contra 194, y ChatGPT aportó 312 de las 554 de más. Diciembre no llega a 2.000: 1.396 al 28/12, cierre probable de 1.760 a 1.970. **Sigue:** corregir `cur-secreto-tango-society` (hay entradas hasta el 31/01, la ficha dice 06/01); 👤 pegar el texto al publicar en TikTok (31 de 43 salieron sin texto); el 02/01, cierre de diciembre y meta de enero (+20 %: 2.100 a 2.360).
 - 29/12/2026 · UX M-2912: `/agenda/este-finde` avisa bajo el título el feriado pegado al finde y enlaza su página.
 - **29/12 (Famoso por barrio, dueño: «Saca a "Famosos por Barrio" de Beta… 1 vez por día contenido»):** fuera de Beta, con «Contanos cómo mejorarlo»; desde el 01/01/2027 las redes sacan una pieza por día del juego (15:30 o 18:30), cierre `chehagamos.com/juegos`. La arma `scripts/social/famoso-del-dia.mjs`. Primera muestra: `2027-01-01-6`.
