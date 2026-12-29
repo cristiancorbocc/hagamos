@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: criterio de portadas y piezas propias (29/12/2026; estilo pendiente del dueño)
+
+- **Dueño:** «la portada también es la cara de la tienda»; «me gustaría es que vos tuvieras criterio, aesthetic», aprendido de las cuentas que
+  pasó; y si no hay foto, «podemos armar algo nosotros. En vez de una foto, podría ser algo que represente eso».
+- **Criterio:** `docs/REDES_PORTADAS.md`, sacado de unas 80 portadas de 9 cuentas. Una foto va si tiene un solo protagonista, linda luz y nada que
+  estorbe; si no, va una pieza propia: dibujo, número o mapa real. Está como función con test en `scripts/social/portada-criterio.mjs`.
+- **Lo que las une:** el globo del logo, siempre en el mismo lugar, como si hablara el lugar.
+- **Falta:** que el dueño apruebe la muestra. Hasta entonces el robot dibuja las portadas de siempre.
+
 ## Redes: las fotos del miércoles 30/12 se cambian antes de salir (29/12/2026, dueño: «doble chequea las fotos… tienen que ser las mejores»)
 
 - **Qué vio el dueño:** el video del 28/12 a las 12:30 (tres planes gratis) mostró la sala Casacuberta del Teatro San Martín en obra:
