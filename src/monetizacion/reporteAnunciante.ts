@@ -403,7 +403,7 @@ export function renderOnePager(d: DatosReporte, a: Anunciante, o: OpcionesHtml):
     `<tr>${td('<b>Total</b>')}${td(marcar('tabla-vistas', fmtNum(vistasU)), 'right', true)}${td(marcar('tabla-clics', fmtNum(clicsU)), 'right', true)}${td(marcar('tabla-ctr', fmtPct(ctrU)), 'right', true)}</tr></table>`;
   const nota =
     '"Vistas": veces que tu tarjeta estuvo al menos a la mitad en pantalla durante 1 segundo (estándar del mercado).' +
-    (d.medidoDesde && d.medidoDesde > a.inicio ? ` Las contamos desde el ${fechaLarga(d.medidoDesde)}. Las visitas a las páginas son otra medida: no están en este reporte ni se suman con las vistas.` : '');
+    (d.medidoDesde && d.medidoDesde > a.inicio ? ` Las contamos desde el ${fechaLarga(d.medidoDesde)}. El gráfico "Visitas semanales" de los primeros reportes contaba entradas a las páginas: es otra medida y no se suma con esta.` : '');
   const metodo =
     `Del ${fechaLarga(d.desde)} al ${fechaLarga(d.hasta)}, hora de Buenos Aires. ${nota} "Clics": toques en tu tarjeta, que lleva a tu sitio. CTR = clics ÷ vistas. ` +
     'Fuente: Google Analytics 4 de www.chehagamos.com, solo personas (sin robots ni pruebas internas) y sin datos personales. Tu link lleva UTM: lo ves también en tu propio Analytics.';

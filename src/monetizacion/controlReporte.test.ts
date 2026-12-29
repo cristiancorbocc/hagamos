@@ -34,7 +34,13 @@ describe('reporte del anunciante: una sola medida en todo el reporte (dueño, 29
     expect(problemas).toEqual([]);
     for (const clave of ['semana-vistas', 'mes-vistas', 'barra-0', 'barras-total', 'tabla-vistas', 'espacio-0-vistas']) expect(n(clave)).toBe('4');
     expect(html).toContain('Total del 21/12 al 27/12');
-    expect(html).not.toMatch(/Visitas semanales|vistas de las páginas|16\/12/);
+    expect(html).not.toMatch(/Visitas semanales a tus espacios|vistas de las páginas|16\/12/);
+  });
+
+  it('pasa los controles de la tarea de los lunes de la compu del dueño (che-hagamos-reporte-boardbuster)', () => {
+    const { html } = armar(real, '2026-12-21', '2026-12-27');
+    for (const t of ['Tus espacios hoy', 'En lo que va de', 'Visitas semanales']) expect(html).toContain(t);
+    for (const t of ['SEO', 'GEO', 'Search Console', 'IAs', 'otro período']) expect(html).not.toContain(t);
   });
 
   it('semana que cruza de mes: las barras suman el total y el mes lo explica', () => {
