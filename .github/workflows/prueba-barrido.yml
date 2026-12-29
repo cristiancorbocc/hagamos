@@ -35,4 +35,4 @@ jobs:
         run: time node scripts/barrido-curador.mjs --sin-firecrawl
       - run: cat content/curaduria/barrido.json
       - name: Curaduría en seco (no escribe)
-        run: node scripts/import-events.ts --solo-curaduria --dry-run | tail -60
+        run: node scripts/import-events.ts --solo-curaduria --dry-run > /tmp/seco.txt; grep -v 'queda oculta' /tmp/seco.txt | head -90

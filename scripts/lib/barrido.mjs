@@ -19,10 +19,13 @@ export const ESTADOS = {
 export const fuentesDelBarrido = (fuentes) =>
   fuentes.filter((f) => ['ticketeras', 'salas'].includes(f.vertical) && f.estado === 'ok' && f.acceso === 'libre' && !f.importador);
 
-const MURO = /request is being verified|verif(?:y|ying) (?:that )?you are (?:a )?human|just a moment|checking your browser|incapsula|captcha|attention required/i;
+const MURO = /request is being verified|verif(?:y|ying) (?:that )?you are (?:a )?human|just a moment|checking your browser|incapsula incident|(?:complet|resolv|solve)\S* (?:the |el |un )?captcha|attention required/i;
 
 /** Un muro anti-robot es una página corta que pide verificar que sos una persona; una cartelera larga no lo es. */
-export const esMuro = (texto) => String(texto ?? '').length < 3_000 && MURO.test(String(texto ?? ''));
+export const esMuro = (texto) => String(texto ?? '').length < 1_500 && MURO.test(String(texto ?? ''));
+
+/** Con menos que esto no hay cartelera: es el esqueleto de una página armada con JavaScript (prueba del 29/12: Picadero, 94). */
+export const MIN_TEXTO = 400;
 
 /** Qué pasó con una lectura: { estado, motivo }. `status` HTTP (0 si no hubo respuesta), `error` de red y texto útil. */
 export function clasificar({ status = 0, error = '', texto = '' } = {}) {
@@ -33,8 +36,8 @@ export function clasificar({ status = 0, error = '', texto = '' } = {}) {
   if (status === 404 || status === 410) return { estado: 'no-existe', motivo: `respondió ${status}` };
   if (status >= 500) return { estado: 'caida', motivo: `respondió ${status}` };
   if (esMuro(texto)) return { estado: 'rechaza', motivo: 'pide verificar que no sos un robot' };
-  if (texto) return { estado: 'abrio', motivo: '' };
-  if (status) return { estado: 'vacia', motivo: 'sin texto' };
+  if (texto.length >= MIN_TEXTO) return { estado: 'abrio', motivo: '' };
+  if (status) return { estado: 'vacia', motivo: texto ? `solo ${texto.length} caracteres` : 'sin texto' };
   return { estado: 'caida', motivo: e.slice(0, 80) || 'sin respuesta' };
 }
 

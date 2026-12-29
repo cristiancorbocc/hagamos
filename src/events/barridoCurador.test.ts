@@ -20,11 +20,13 @@ describe('barrido del curador (29/12/2026)', () => {
     expect(clasificar({ status: 503 }).estado).toBe('caida');
     expect(clasificar({ error: 'The operation was aborted due to timeout' }).estado).toBe('caida');
     expect(clasificar({ status: 200, texto: '' }).estado).toBe('vacia');
-    expect(clasificar({ status: 200, texto: 'Sábado 2 de enero, 21 h' }).estado).toBe('abrio');
+    expect(clasificar({ status: 200, texto: 'Sábado 2 de enero, 21 h' }).estado).toBe('vacia');
+    expect(clasificar({ status: 200, texto: 'Sábado 2 de enero, 21 h. '.repeat(20) }).estado).toBe('abrio');
   });
 
   it('una cartelera larga que nombra un captcha no es un muro', () => {
-    expect(esMuro(`${'Función sábado 21 h. '.repeat(300)} protegido con reCAPTCHA`)).toBe(false);
+    expect(esMuro(`${'Función sábado 21 h. '.repeat(300)} complete the captcha`)).toBe(false);
+    expect(esMuro('Toc Toc, viernes 21 h. Este formulario está protegido por reCAPTCHA')).toBe(false);
   });
 
   it('con una sola página abierta la red anda: no se corta la corrida', () => {
