@@ -128,7 +128,8 @@ export function armarFamoso({ fecha, hora, stem, usados = {}, musicaUsada = {}, 
     corte: { albus: 'gana', items, gratis: { t: '@gratis', chips: ['¡GRATIS!', 'EN FAMILIA', 'CON AMIGOS'], tChips: ['@gratis:gratis', '@gratis:familia', '@gratis:amigos'] },
       web: { voz: '', desde: '@desde', lineas: ['Famoso por barrio', 'Gratis, en familia y con amigos'], marca: '@marca', url: 'chehagamos.com/juegos' } },
     cortes: {
-      tiktok: { rate: '+18%', segmentos: cambios(G[(v + 1) % 3], variante === 'quien' ? '¿En qué pista lo sacaste? Hay más en chehagamos punto com barra juegos' : '¿Qué tanta cultura porteña tenés? Probate en chehagamos punto com barra juegos') },
+      // TikTok corta a los 45 s: cierre de una sola frase (la del 01/01 dio 45,4).
+      tiktok: { rate: '+18%', segmentos: cambios(G[(v + 1) % 3], variante === 'quien' ? 'Hay más pistas en chehagamos punto com barra juegos' : 'Probate en chehagamos punto com barra juegos') },
       youtube: { rate: '+14%', segmentos: cambios('Es una ronda de Famoso por barrio, un juego totalmente gratis para jugar en familia o con amigos. Son de dos a cuatro equipos, con una sola pantalla y sin registrarse.', 'Suscribite y jugalo en chehagamos punto com barra juegos') },
     },
   };
