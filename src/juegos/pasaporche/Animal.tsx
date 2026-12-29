@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Carpincho } from './Carpincho';
 import type { AnimalId } from './reglasCuenta';
 
-// La foto del pasaporte: un animal porteño, nunca la cara de la persona (dueño, 27/12/2026). Todos en un cuadro de 400 × 410,
+// La foto del Pasaporche: un animal porteño, nunca la cara de la persona (dueño, 27/12/2026). Todos en un cuadro de 400 × 410,
 // con el trazo del carpincho aprobado: gruesos, de frente, cejas inclinadas y párpado a media asta.
 const TINTA = '#121212';
 const TRAZO = { stroke: TINTA, strokeWidth: 8, strokeLinejoin: 'round', strokeLinecap: 'round' } as const;

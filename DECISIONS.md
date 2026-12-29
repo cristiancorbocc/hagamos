@@ -105,6 +105,9 @@
 
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
+- **Pasaporche, librito y menos vueltas** (dueño, 29/12, sobre el video): «no quiero ver más la palabra pasaporte, tiene que ser pasaporche»; los colores del sello
+  «hay que explicarlo después»; «hacés 1, 2 y 3, estás participando»; lo que no se guarda «va en términos y condiciones»; nada de pestañas («un coso de
+  Excel»): «cada hoja debería moverse como si fuera un librito». Hecho el mismo día. Reemplaza a «pasaporte porteño».
 - **Feedback del onboarding** (dueño, 29/12): «no hablemos de firma, hablemos de registro»; «pasaporte porteño»; Google solamente y después Facebook, «no vamos a
   agregar mails con contraseña»; avisos cortos; la hoja se mueve al abrir y los datos tienen «forma de hoja»; el pasaporte se puede editar; se empieza por cualquier barrio y
   se hacen varias licencias a la vez; los 10 primeros lugares, gratis y no comerciales, porque «la idea futura» es vender sellos a los comercios.

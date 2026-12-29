@@ -55,7 +55,7 @@ function pie(c: CanvasRenderingContext2D, renglones: readonly string[]) {
 const exportar = (lienzo: HTMLCanvasElement, tipo: string) =>
   new Promise<Blob>((ok, mal) => lienzo.toBlob((b) => (b ? ok(b) : mal(new Error('Sin imagen'))), tipo, 0.9));
 
-/** El pasaporte, la página de sellos o la licencia, copiados del dibujo que está en pantalla. Los textos se escriben aparte: un SVG suelto no puede usar la letra del sitio. */
+/** El Pasaporche, la página de sellos o la licencia, copiados del dibujo que está en pantalla. Los textos se escriben aparte: un SVG suelto no puede usar la letra del sitio. */
 export async function imagenDibujo(dibujo: SVGSVGElement, renglones: readonly string[]): Promise<Blob> {
   const [lienzo, c, pinta] = await abrirLienzo();
   const { x, y, width, height } = dibujo.viewBox.baseVal;

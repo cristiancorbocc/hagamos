@@ -236,13 +236,13 @@ function Privacy() {
           <strong>Cuentas del Pasaporche (prueba cerrada)</strong>: si creás una cuenta, guardamos tu mail, tu usuario, tu avatar (un animal dibujado) y tus sellos,
           con día, hora, distancia al lugar y cantidad de fotos, además de cuándo creaste la cuenta, qué versión de los términos
           aceptaste y cuántos check-ins probaste en el día. Guardamos además el código con el que Google identifica
-          esa cuenta; tu contraseña no la vemos nunca. Cuando el guardado de fotos está activo, las que subís quedan en tu cuenta, sin
+          esa cuenta; tu contraseña no la vemos nunca y tu nombre no lo guardamos. Cuando el guardado de fotos está activo, las que subís quedan en tu cuenta, sin
           el punto ni la fecha que el celular esconde en el archivo: Che, hagamos puede usarlas en sus guías, redes y publicidad,
-          sin caras reconocibles, y las podés borrar. Con cada una guardamos una copia chica: en tu pasaporte queda una por lugar, de
+          sin caras reconocibles, y las podés borrar. Con cada una guardamos una copia chica: en tu Pasaporche queda una por lugar, de
           recuerdo, la que vos elijas, y las demás se pueden borrar después de revisarlas o quedar para la guía, hasta que nos pidas borrarlas. De cada foto anotamos el lugar, el día, la hora en que la subiste y cuánto
           pesa. Para frenar abusos se guarda por hasta dos días una huella de tu conexión, no la dirección. Para dar el sello, tu ubicación va a nuestro servidor, se mide y se descarta. Los datos
           quedan en la Unión Europea, en Cloudflare. Una cookie propia te mantiene adentro hasta 90 días. Podés borrar la
-          cuenta, los sellos y las fotos desde «Editar mi pasaporte»; las copias de respaldo se borran solas en hasta 30 días.
+          cuenta, los sellos y las fotos desde «Editar mi Pasaporche»; las copias de respaldo se borran solas en hasta 30 días.
         </li>
         <li>
           <strong>Si nos mandás fotos</strong> (ver <Link to="/fotosbuenosaires">Mandanos tus fotos</Link>): guardamos tu

@@ -166,35 +166,41 @@ describe('recorrido', () => {
     Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { clearWatch: vi.fn(), watchPosition: (ok: PositionCallback) => (setTimeout(() => ok({ coords: { latitude: lat, longitude: lng, accuracy } } as GeolocationPosition), 0), 1) } });
   const abrir = () => render(<RouterProvider><PasaporchePage /></RouterProvider>);
 
-  const palermo = () => fireEvent.click(screen.getByRole('button', { name: /(Empezar|Seguir con|Ver) Palermo/ }));
+  /** Pasa las hojas del librito, de a una, hasta la que dice ese nombre. */
+  const hasta = (nombre: string) => {
+    for (let i = 0; i < 9 && !screen.queryByText(nombre, { selector: '.pas-pasar strong' }); i++) fireEvent.click(screen.getByRole('button', { name: /^(Abrir mi Pasaporche|Hoja siguiente)$/ }));
+  };
+  const palermo = () => (hasta('Palermo'), entrar());
+  const entrar = () => fireEvent.click(screen.getByRole('button', { name: /(Empezar|Seguir con|Ver) Palermo/ }));
   const abrirPalermo = () => (abrir(), palermo());
 
-  it('sin pasaporte: tapa, avatar, usuario, registro, entrega y práctica, que no suma ningún sello', async () => {
+  it('sin Pasaporche: tapa, avatar, usuario, registro, entrega y práctica, que no suma ningún sello', async () => {
     guardar(ESTADO_VACIO);
     abrir();
     expect(screen.queryByRole('button', { name: 'Hacer check-in' })).toBeNull();
     const toca = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
-    toca('Sacar mi pasaporte');
+    toca('Sacar mi Pasaporche');
     fireEvent.click(screen.getByRole('radio', { name: 'Tortuga' }));
     toca('Seguir');
     toca('Seguir'); // vacío: no avanza y dice por qué
     expect(screen.getByText(/Así no se puede/)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Tu usuario'), { target: { value: 'Caro Lina' } });
     toca('Seguir');
-    toca('Emitir mi pasaporte');
+    toca('Emitir mi Pasaporche');
     expect(leer().titular).toMatchObject({ usuario: 'caro_lina', animal: 'tortuga', desde: hoyBA() });
-    toca('Abrir mi pasaporte');
+    toca('Abrir mi Pasaporche');
     toca('Practicar mi primer sello');
     expect(screen.getByRole('button', { name: 'Hacer check-in' })).toBeDisabled();
-    for (const n of ['Acercarme al lugar', 'Hacer check-in', 'Probar con 2 fotos', '¿Y si junto los 10?', 'Ahora en serio: abrir mi pasaporte']) toca(n);
-    expect(screen.getByRole('heading', { name: 'Tu pasaporte porteño' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /Pasaporte porteño de caro_lina, nivel Sin estrenar, 0 sellos/ })).toBeInTheDocument();
+    for (const n of ['Acercarme al lugar', 'Hacer check-in', 'Seguir', 'Abrir mi Pasaporche']) toca(n);
+    expect(screen.getByRole('heading', { name: 'Tu Pasaporche' })).toBeInTheDocument();
+    hasta('Tus datos');
+    expect(screen.getByRole('img', { name: /Pasaporche de caro_lina, nivel Sin estrenar, 0 sellos/ })).toBeInTheDocument();
     expect(leer().sellos).toEqual({});
   });
-  it('quien ya tenía sellos sin pasaporte no los pierde al crearlo', () => {
+  it('quien ya tenía sellos sin Pasaporche no los pierde al crearlo', () => {
     guardar(sellar(ESTADO_VACIO, 'botanico', '2026-12-28'));
     abrir();
-    expect(screen.getByRole('button', { name: 'Sacar mi pasaporte y guardar mis sellos' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sacar mi Pasaporche y guardar mis sellos' })).toBeInTheDocument();
   });
   it('cada lugar se abre con el teclado y tiene cómo llegar y su link a la guía; Atrás vuelve a Palermo', async () => {
     abrirPalermo();
@@ -223,13 +229,40 @@ describe('recorrido', () => {
   it('se junta en varios barrios a la vez, empezando por cualquiera', () => {
     guardar(sellar(sellar(CON_PASAPORTE, 'mafalda', '2026-12-28'), 'floralis', '2026-12-29'));
     abrir();
-    expect(screen.getByRole('button', { name: /^San Telmo\s*1 de 10$/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Recoleta\s*1 de 10$/ })).toBeInTheDocument();
+    for (const [barrio, avance, boton] of [['Palermo', '0 de 10 sellos', 'Empezar Palermo'], ['Recoleta', '1 de 10 sellos', 'Seguir con Recoleta'], ['San Telmo', '1 de 10 sellos', 'Seguir con San Telmo']] as const) {
+      hasta(barrio);
+      expect(screen.getByText(avance)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: boton })).toBeInTheDocument();
+    }
+  });
+  it('el librito se abre solo, se pasa con el dedo y vuelve a la hoja en la que estaba', async () => {
+    abrir();
+    expect(await screen.findByText('Tus datos', undefined, { timeout: 2000 })).toBeInTheDocument();
+    const libro = screen.getByRole('list', { name: 'Tu Pasaporche' });
+    Object.defineProperty(libro, 'clientWidth', { value: 300 });
+    const desliza = (de: number, a: number) => (fireEvent.pointerDown(libro, { clientX: de, clientY: 50 }), fireEvent.pointerMove(libro, { clientX: a, clientY: 52 }), fireEvent.pointerUp(libro, { clientX: a, clientY: 52 }));
+    desliza(250, 235); // apenas: la hoja vuelve
+    expect(screen.getByText('Tus datos')).toBeInTheDocument();
+    desliza(250, 60);
+    desliza(250, 60);
+    expect(screen.getByRole('button', { name: 'Empezar Recoleta' })).toBeInTheDocument();
+    desliza(60, 250);
     expect(screen.getByRole('button', { name: 'Empezar Palermo' })).toBeInTheDocument();
+    entrar();
+    fireEvent.click(screen.getByRole('button', { name: 'Mi Pasaporche' }));
+    expect(await screen.findByRole('button', { name: 'Empezar Palermo' })).toBeInTheDocument();
+  });
+  it('en el juego nunca se dice «pasaporte» (dueño, 29/12/2026)', () => {
+    guardar(ESTADO_VACIO);
+    const { container } = abrir();
+    expect(container.textContent + container.innerHTML).not.toMatch(/pasaporte/i);
+    act(() => guardar(CON_PASAPORTE));
+    expect(container.innerHTML).not.toMatch(/pasaporte/i);
   });
   it('sin cuenta, el usuario se edita en el celular', () => {
     abrir();
-    fireEvent.click(screen.getByRole('button', { name: 'Editar mi pasaporte' }));
+    hasta('Tus datos');
+    fireEvent.click(screen.getByRole('button', { name: 'Editar mi Pasaporche' }));
     fireEvent.change(screen.getByLabelText('Tu usuario'), { target: { value: '1mal' } });
     fireEvent.click(screen.getByRole('button', { name: 'Guardar usuario' }));
     expect(leer().titular?.usuario).toBe('cris');
@@ -240,7 +273,7 @@ describe('recorrido', () => {
   it('Recoleta y San Telmo se juegan: hoja propia, check-in, festejo con su nombre y vuelta a su hoja', async () => {
     gps(-34.61596, -58.37169);
     abrir();
-    expect(screen.getByRole('button', { name: 'Empezar Recoleta' })).toBeInTheDocument();
+    hasta('San Telmo');
     fireEvent.click(screen.getByRole('button', { name: 'Empezar San Telmo' }));
     expect(screen.getByRole('heading', { name: 'Licencia San Telmo' })).toBeInTheDocument();
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
@@ -329,15 +362,15 @@ describe('recorrido', () => {
       vi.unstubAllGlobals();
       window.history.replaceState(null, '', '/');
     });
-    it('al volver de Google, el registro va directo a la entrega: el pasaporte no se ve antes', async () => {
+    it('al volver de Google, el registro va directo a la entrega: el Pasaporche no se ve antes', async () => {
       guardar(ESTADO_VACIO);
       window.sessionStorage.setItem('hagamos.pasaporche.alta', JSON.stringify({ usuario: 'cris', animal: 'perro' }));
       servidor({ yo: () => json({ cuenta: null, alta: true, hay: { fotos: true } }), crear: () => json({ ok: true }) });
       await act(async () => void abrir());
       fireEvent.click(await screen.findByRole('checkbox'));
-      await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Emitir mi pasaporte' })));
-      expect(screen.queryByRole('heading', { name: 'Tu pasaporte porteño' })).toBeNull();
-      expect(await screen.findByRole('heading', { name: 'Acá está tu pasaporte porteño' })).toBeInTheDocument();
+      await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Emitir mi Pasaporche' })));
+      expect(screen.queryByRole('heading', { name: 'Tu Pasaporche' })).toBeNull();
+      expect(await screen.findByRole('heading', { name: 'Acá está tu Pasaporche' })).toBeInTheDocument();
     });
     it('vuelve de Google sin terminar: sigue el alta con lo que ya había elegido, y puede volver a la guía', async () => {
       window.sessionStorage.setItem('hagamos.pasaporche.alta', JSON.stringify({ usuario: 'cris', animal: 'perro' }));
@@ -347,12 +380,12 @@ describe('recorrido', () => {
       expect(screen.getByRole('checkbox')).toBeRequired();
       expect(screen.getByRole('link', { name: 'Volver a la guía' })).toHaveAttribute('href', '/');
     });
-    it('con Google abierto, sin registrarse no hay pasaporte', async () => {
+    it('con Google abierto, sin registrarse no hay Pasaporche', async () => {
       guardar(ESTADO_VACIO);
       window.sessionStorage.setItem('hagamos.pasaporche.alta', JSON.stringify({ usuario: 'cris', animal: 'perro' }));
       servidor({ yo: () => json({ cuenta: null }) });
       await act(async () => void abrir());
-      for (const n of ['Sacar mi pasaporte', 'Seguir', 'Seguir']) fireEvent.click(await screen.findByRole('button', { name: n }));
+      for (const n of ['Sacar mi Pasaporche', 'Seguir', 'Seguir']) fireEvent.click(await screen.findByRole('button', { name: n }));
       expect(screen.getByRole('link', { name: 'Registrarme con Google' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /sin cuenta|Emitir/ })).toBeNull();
     });
@@ -360,7 +393,7 @@ describe('recorrido', () => {
       let tomado = true;
       servidor({ yo: () => json(cuenta({})), usuario: () => (tomado ? json({ error: 'ocupado' }, 409) : json({ usuario: 'cristi' })) });
       abrir();
-      fireEvent.click(await screen.findByRole('button', { name: 'Editar mi pasaporte' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Editar mi Pasaporche' }, { timeout: 2000 }));
       expect(screen.getByRole('button', { name: 'Guardar usuario' })).toBeDisabled();
       fireEvent.change(screen.getByLabelText('Tu usuario'), { target: { value: 'cristi' } });
       await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Guardar usuario' })));
@@ -368,9 +401,9 @@ describe('recorrido', () => {
       tomado = false;
       await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Guardar usuario' })));
       expect(screen.getByText('Listo: tu usuario ya cambió.')).toBeInTheDocument();
-      expect(screen.getByRole('img', { name: /Pasaporte porteño de cristi,/ })).toBeInTheDocument();
+      expect(screen.getByRole('img', { name: /Pasaporche de cristi,/ })).toBeInTheDocument();
     });
-    it('si el servidor no contesta y ya tenía cuenta, no muestra un pasaporte vacío: deja reintentar', async () => {
+    it('si el servidor no contesta y ya tenía cuenta, no muestra un Pasaporche vacío: deja reintentar', async () => {
       servidor({ yo: () => json({ error: 'servidor' }, 500) });
       window.localStorage.setItem(TUVO_CUENTA, '1');
       abrir();
@@ -378,7 +411,9 @@ describe('recorrido', () => {
       expect(screen.queryByRole('button', { name: 'Hacer check-in' })).toBeNull();
       servidor({ yo: () => json(cuenta({ botanico: { fecha: '2027-01-09', fotos: 0 } })) });
       await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Reintentar' })));
-      expect(await screen.findByRole('button', { name: /(Empezar|Seguir con|Ver) Palermo/ })).toBeInTheDocument();
+      await screen.findByRole('heading', { name: 'Tu Pasaporche' });
+      hasta('Palermo');
+      expect(screen.getByRole('button', { name: 'Seguir con Palermo' })).toBeInTheDocument();
     });
     it('si la foto no sube, lo dice y la reintenta sin sacarla de nuevo', async () => {
       let anda = false;
@@ -387,7 +422,7 @@ describe('recorrido', () => {
         foto: () => (anda ? json({ sellos: { botanico: { fecha: '2027-01-09', fotos: 1 } } }) : Promise.reject(new Error('sin red'))),
       });
       abrir();
-      fireEvent.click((await screen.findByRole('button', { name: /(Empezar|Seguir con|Ver) Palermo/ }), palermo(), screen.getByRole('button', { name: 'Botánico: sello plateado' })));
+      fireEvent.click((await screen.findByRole('heading', { name: 'Tu Pasaporche' }), palermo(), screen.getByRole('button', { name: 'Botánico: sello plateado' })));
       await act(async () => void fireEvent.change(screen.getByLabelText('Sacar una foto'), { target: { files: [new File(['x'], 'a.jpg')] } }));
       expect(await screen.findByText(/No pudimos guardar/)).toBeInTheDocument();
       anda = true;

@@ -1,4 +1,4 @@
-// El nivel del pasaporte: sale solo de cuántos sellos hay, sin puntos aparte (dueño: «sellos en vez de puntos»).
+// El nivel del Pasaporche: sale solo de cuántos sellos hay, sin puntos aparte (dueño: «sellos en vez de puntos»).
 export const NIVELES = [
   { sellos: 0, nombre: 'Sin estrenar' },
   { sellos: 1, nombre: 'Primeros pasos' },
