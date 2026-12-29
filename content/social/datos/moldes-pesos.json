@@ -93,7 +93,7 @@
   "Historia y datos": {
    "n": 25,
    "seguidores": 25.5,
-   "indice": 1.07
+   "indice": 1.06
   },
   "Agenda": {
    "n": 7,
@@ -107,7 +107,7 @@
   },
   "Barrios": {
    "n": 5,
-   "seguidores": 8,
+   "seguidores": 8.1,
    "indice": 1.43
   },
   "Paseos": {
@@ -165,7 +165,7 @@
   "tarde": {
    "n": 30,
    "seguidores": 31.8,
-   "indice": 1.1
+   "indice": 1.11
   },
   "mañana": {
    "n": 19,

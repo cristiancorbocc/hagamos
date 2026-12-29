@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-29T21:30:24.048Z",
+  "fetchedAt": "2026-12-29T21:44:02.378Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122115082743566504",
+      "createdAt": "2026-12-29T21:30:32+0000",
+      "url": "https://www.facebook.com/reel/1214842481003327/",
+      "text": "¿En qué barrio está el Museo Casa Carlos Gardel? ¿Y el Museo Monte de Piedad? ¿Y el Museo del Automóvil?\nJugá las tres rondas. Mandáselo a quien va a errar en t",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122115057279566504",
       "createdAt": "2026-12-29T18:30:39+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-26T21:30:32+0000",
       "url": "https://www.facebook.com/reel/2077186332996402/",
       "text": "Tres muestras gratis para cerrar el año:\nel homenaje a Renata Schussheim en el Centro Cultural Recoleta (domingo 27), Vivir la muerte en el Centro Cultural de l",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122114172417566504",
-      "createdAt": "2026-12-26T18:30:36+0000",
-      "url": "https://www.facebook.com/reel/1723153696032409/",
-      "text": "¿En qué barrio está la Casa Rosada? En Monserrat. ¿Y el Palacio de Justicia, los Tribunales? En San Nicolás. ¿Y el Congreso?\nEn Balvanera, porque Congreso es un",
       "reactions": 0,
       "comments": 0,
       "shares": 0

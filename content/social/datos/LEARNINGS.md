@@ -68,7 +68,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 28 · score 18.36
+- voz elena · ALWAYS_ON · pruebas 27 · score 19.04
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -105,6 +105,6 @@
 
 - 94 piezas con 24 h o más, por alcance, envíos, guardados y vistas. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
 - Moldes (peso para elegir el próximo): barrio-que-no 21 % ↑ · sin-sufrir 20 % ↑ · a-o-b 19 % ↑ · ciudad-numeros 19 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · escapada-sin-auto 2 % · famoso-por-barrio 2 % · marca 2 %.
-- Temas que más rinden: Paseos (índice 1.55, n=18) · Barrios (índice 1.43, n=5) · Historia y datos (índice 1.07, n=25).
-- Turnos que más rinden: tarde (índice 1.1, n=30) · noche (índice 1.02, n=45) · mañana (índice 0.79, n=19).
+- Temas que más rinden: Paseos (índice 1.55, n=18) · Barrios (índice 1.43, n=5) · Historia y datos (índice 1.06, n=25).
+- Turnos que más rinden: tarde (índice 1.11, n=30) · noche (índice 1.02, n=45) · mañana (índice 0.79, n=19).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).
