@@ -120,6 +120,19 @@ export function rutasARegex(rutas: string[]): string {
   return `^(${partes.join('|')})$`;
 }
 
+/**
+ * Rutas que cuentan en cada parte del período: una ubicación suma visitas desde el día en que se puso la tarjeta
+ * (`desde`), nunca las de antes (29/12/2026: Este finde ya tenía muchas visitas sin la tarjeta).
+ */
+export function tramosDeRutas(a: Pick<Anunciante, 'rutas' | 'ubicaciones'>, desde: string, hasta: string): { desde: string; hasta: string; rutas: string[] }[] {
+  const ubic = a.ubicaciones ?? [];
+  const cortes = [...new Set([desde, ...ubic.map((u) => u.desde ?? '').filter((d) => d > desde && d <= hasta)])].sort();
+  return cortes.map((d, i) => {
+    const sigue = cortes[i + 1];
+    return { desde: d, hasta: sigue ? sumarDias(sigue, -1) : hasta, rutas: a.rutas.filter((r) => !ubic.some((u) => u.desde && u.desde > d && u.rutas.includes(r))) };
+  });
+}
+
 /** Completa los días sin datos con ceros y ordena, para que el gráfico no tenga huecos. */
 export function completarDias(desde: string, hasta: string, filas: DiaReporte[]): DiaReporte[] {
   const por = new Map(filas.map((f) => [f.fecha, f]));

@@ -63,5 +63,7 @@ números de la semana, el acumulado del mes (desde el 1 o el inicio de la campa�
 (hasta 8 semanas). Sin análisis, sin estrategia y **sin SEO/GEO** (con Boardbuster compite con la suya); no invita a
 pedir otros períodos. Período por defecto: los 7 días que terminan ayer (para mandarlo el lunes), nunca antes del inicio.
 "Vistas" de la tarjeta de patrocinio = `anuncio_visible` (≥50 % en pantalla 1 s, `item_id` = marca, `label` = ubicación)
-desde el 21/12/2026; antes, visitas a las páginas. Material de venta y modelos: Drive, carpeta Comercial
+desde el 21/12/2026; antes, visitas a las páginas.
+Una ubicación nueva cuenta desde su `desde` (29/12/2026): en `--plan`, el mes y cada semana traen `tramos` (fechas y
+`regexRutas`); se consulta cada tramo y se suman. Material de venta y modelos: Drive, carpeta Comercial
 (01 Para vender, 02 Reportes a anunciantes, 03 Anunciantes) y la "Guía comercial (INTERNA)".

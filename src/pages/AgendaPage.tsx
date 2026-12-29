@@ -996,6 +996,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                   </ul>
                 </section>
                 {gi === tarjetaEn && <EspacioPublicitario espacio="listado-tarjeta" seccion="agenda" />}
+                {gi === tarjetaEn && landing?.path === '/agenda/este-finde' && when === 'weekend' && !narrowed && (
+                  <Suspense fallback={null}>
+                    <Resumen landing={landing} events={events} today={today} parte="patrocinio" />
+                  </Suspense>
+                )}
                 {gi === bannerEn && <EspacioPublicitario espacio="listado-banner" seccion="agenda" />}
                 {gi === grupos.length - 1 && <EspacioPublicitario espacio="listado-final" seccion="agenda" />}
                 </Fragment>

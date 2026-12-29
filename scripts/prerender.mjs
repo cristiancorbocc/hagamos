@@ -55,6 +55,8 @@ const PAGE_CSS = [
   ['/agenda/hoy', bySelector('.por-hora')],
   // Los 5 elegidos del finde (26/12/2026).
   ['/agenda/este-finde', bySelector('.elegidos')],
+  // La tarjeta de patrocinio en Este finde (29/12/2026).
+  ['/agenda/este-finde', bySelector('.patro-fuera')],
   // Y los del mes, en las páginas de mes que los tienen (26/12/2026).
   ...JSON.parse(readFileSync('content/agenda/elegidos.json', 'utf8')).meses.map(({ mes }) => [
     `/agenda/${new Date(`${mes}-15T12:00:00Z`).toLocaleDateString('es-AR', { month: 'long', timeZone: 'UTC' })}-${mes.slice(0, 4)}`,

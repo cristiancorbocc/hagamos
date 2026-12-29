@@ -96,8 +96,9 @@ export const ETIQUETA_PATROCINADO = 'Patrocinado';
  * sin ticket para copiar. Sin patrocinio no dibuja nada.
  */
 /** Dónde está la tarjeta: va en utm_content (lo ve el anunciante en su GA4) y en el evento (nuestro reporte por
- * ubicación). Dueño 20/12/2026: además de /juegos, en Planes caseros y en la guía de alquiler de juegos. */
-export type UbicacionPatrocinio = 'juegos' | 'en_casa' | 'guia_alquiler';
+ * ubicación). Dueño 20/12/2026: además de /juegos, en Planes caseros y en la guía de alquiler de juegos. Desde el
+ * 29/12/2026, también en Este finde (/agenda/este-finde). */
+export type UbicacionPatrocinio = 'juegos' | 'en_casa' | 'guia_alquiler' | 'este_finde';
 
 export function PatrocinioJuegosCard({ p, ubicacion = 'juegos' }: { p: PatrocinioJuegos | null; ubicacion?: UbicacionPatrocinio }) {
   // Vistas reales de la tarjeta (≥50 % en pantalla 1 s), por ubicación: el reporte semanal al anunciante las usa.
