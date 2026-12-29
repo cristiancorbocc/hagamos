@@ -784,6 +784,20 @@
    "host": "complejoteatral.gob.ar",
    "ruta": "/agenda/",
    "c": 0
+  },
+  {
+   "at": "2026-12-29T12:09:53.759Z",
+   "quien": "curador",
+   "host": "infogastronomica.com.ar",
+   "ruta": "/la-noche-de-los-bares-notables-cuales-son-los-62-cafes-historicos-que-participa",
+   "c": 1
+  },
+  {
+   "at": "2026-12-29T12:10:24.660Z",
+   "quien": "curador",
+   "host": "avispados.com.ar",
+   "ruta": "/2026/09/el-bar-del-glorias-participara-de-la-noche-de-los-bares-notables/",
+   "c": 1
   }
  ]
 }
