@@ -20,8 +20,8 @@ Turnos escritos que siguieron el plan: **41 de 42**.
 | Turno | Archivo | Molde | Mundo | Para qué | Por qué |
 |---|---|---|---|---|---|
 | 08:00 | 2027-01-01-3 | sin-sufrir | **comer** `"mundo": "comer"` | rinde | rinde 1.36 (1 = promedio; 15 piezas) |
-| 15:30 | 2027-01-01-6 | ciudad-numeros | **adrenalina** `"mundo": "adrenalina"` | rinde | rinde 1.33 (1 = promedio; 16 piezas) |
-| 18:30 | 2027-01-01-7 | barrio-que-no | libre | rinde | rinde 1.48 (1 = promedio; 6 piezas) |
+| 15:30 | 2027-01-01-6 | ciudad-numeros | **adrenalina** `"mundo": "adrenalina"` | rinde | rinde 1.34 (1 = promedio; 16 piezas) |
+| 18:30 | 2027-01-01-7 | barrio-que-no | libre | rinde | rinde 1.49 (1 = promedio; 6 piezas) |
 | 22:00 | 2027-01-01-4 | gratis-y-bueno | libre | prueba `"prueba": "gratis-finde-con-eventos"` | «Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día ("evento": "<id>"). |
 
 ## Mundos (la mitad de cada día es entretenimiento, aunque se pague)

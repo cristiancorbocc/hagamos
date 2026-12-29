@@ -7,21 +7,22 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | al día | 2026-12-28 18:30 | 28 piezas de @chehagamos.ba, solo lectura, los lunes; 4 sin reconocer |
-| TikTok | al día | 2026-12-29 11:00 | hace 4 h |
-| YouTube | al día | 2026-12-29 15:03 | hace 0 h |
-| Facebook | al día | 2026-12-29 15:03 | hace 0 h |
-| Threads | al día | 2026-12-29 15:03 | hace 0 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2026-12-29 15:30 | hace 0 h |
+| YouTube | al día | 2026-12-29 15:31 | hace 0 h |
+| Facebook | al día | 2026-12-29 15:31 | hace 0 h |
+| Threads | al día | 2026-12-29 15:31 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-29 12:30 | Parque Sarmiento sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-29 08:00 | ¿Hielo o volante? | – | – | – | – | – | – | – |
 | 2026-12-28 22:00 | 3 planes que se terminan | – | – | – | – | – | – | – |
 | 2026-12-28 20:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
-| 2026-12-28 19:33 |  | – | – | – | – | 448 | 14 / 0 / 0 | 3.1 % |
+| 2026-12-28 19:33 |  | – | – | – | – | 452 | 14 / 0 / 0 | 3.1 % |
 | 2026-12-28 19:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 18:30 | La Basílica del Pilar en números | – | – | – | – | – | – | – |
-| 2026-12-28 15:30 | ¿La Casa Viacava está en Milán? | – | – | – | – | 255 | 2 / 0 / 0 | 0.8 % |
-| 2026-12-28 12:30 | 3 planes gratis esta semana | – | – | – | – | 72 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-28 15:30 | ¿La Casa Viacava está en Milán? | – | – | – | – | 273 | 2 / 1 / 0 | 1.1 % |
+| 2026-12-28 12:30 | 3 planes gratis esta semana | – | – | – | – | 73 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-28 11:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 08:00 | Parque de los Niños sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-27 22:00 | 3 planes gratis para la semana | – | – | – | – | – | – | – |
@@ -30,7 +31,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | 2026-12-27 15:30 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
 | 2026-12-27 12:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-27 08:00 | El Puente Transbordador en números | – | – | – | – | – | – | – |
-| 2026-12-26 22:00 | ¿Esto es una catedral europea? | – | – | – | – | 530 | 32 / 3 / 0 | 6.6 % |
+| 2026-12-26 22:00 | ¿Esto es una catedral europea? | – | – | – | – | 531 | 32 / 3 / 0 | 6.6 % |
 | 2026-12-26 20:30 | El Monumento de los Españoles en números | – | – | – | – | 356 | 7 / 0 / 1 | 2.2 % |
 | 2026-12-26 18:30 | 3 muestras gratis para cerrar el año | – | – | – | – | – | – | – |
 | 2026-12-26 15:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
@@ -70,7 +71,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | 2026-12-21 12:30 | ¿Fragata o Corbeta? | – | 112 | 0 / 0 / 0 | 1.8 % | – | – | – |
 | 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 276 | 2 / 2 / 0 | 4.3 % | – | – | – |
 | 2026-12-20 22:00 | La Rivadavia: 35 km | – | – | – | – | – | – | – |
-| 2026-12-20 20:30 | 3 planes gratis esta semana | – | – | – | – | 72 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-20 20:30 | 3 planes gratis esta semana | – | – | – | – | 73 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-20 18:30 | El Planetario sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-20 15:30 | El Puente de la Mujer en números | – | – | – | – | – | – | – |
 | 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | – | – | – | – | – | – |
