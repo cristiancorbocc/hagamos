@@ -1,30 +1,30 @@
 {
-  "generadoEn": "2026-12-29T07:47:00.678Z",
+  "generadoEn": "2026-12-29T15:55:04.137Z",
   "mes": "2026-12",
-  "total": 31687,
-  "corridas": 4250,
-  "proyeccionMes": 33872,
+  "total": 32688,
+  "corridas": 4348,
+  "proyeccionMes": 34942,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 10854,
-      "corridas": 1169
+      "minutos": 11368,
+      "corridas": 1209
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 7859,
-      "corridas": 1223
+      "minutos": 8054,
+      "corridas": 1245
     },
     {
       "nombre": "Redes",
-      "minutos": 4092,
-      "corridas": 676
+      "minutos": 4207,
+      "corridas": 685
     },
     {
       "nombre": "Moldes automáticos",
-      "minutos": 3724,
-      "corridas": 212
+      "minutos": 3840,
+      "corridas": 221
     },
     {
       "nombre": "Banco de Commons",
@@ -33,8 +33,8 @@
     },
     {
       "nombre": "Voces",
-      "minutos": 1000,
-      "corridas": 193
+      "minutos": 1004,
+      "corridas": 195
     },
     {
       "nombre": "Avisar a buscadores",
@@ -43,28 +43,28 @@
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 652,
-      "corridas": 44
+      "minutos": 668,
+      "corridas": 45
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 510,
-      "corridas": 44
+      "minutos": 525,
+      "corridas": 45
     },
     {
       "nombre": "Alarma de robots",
-      "minutos": 273,
-      "corridas": 233
+      "minutos": 280,
+      "corridas": 240
     },
     {
       "nombre": "Pistas de redes",
-      "minutos": 121,
-      "corridas": 34
+      "minutos": 123,
+      "corridas": 35
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 116,
-      "corridas": 49
+      "minutos": 119,
+      "corridas": 50
     },
     {
       "nombre": "Prueba de video",
@@ -78,8 +78,8 @@
     },
     {
       "nombre": "Reporte diario",
-      "minutos": 41,
-      "corridas": 25
+      "minutos": 42,
+      "corridas": 26
     },
     {
       "nombre": "Resumen semanal",
@@ -87,19 +87,24 @@
       "corridas": 7
     },
     {
+      "nombre": "Worker del Pasaporche",
+      "minutos": 18,
+      "corridas": 10
+    },
+    {
       "nombre": "Banco sin créditos",
       "minutos": 17,
       "corridas": 5
     },
     {
-      "nombre": "Worker del Pasaporche",
-      "minutos": 16,
-      "corridas": 9
-    },
-    {
       "nombre": "Reporte semanal",
       "minutos": 13,
       "corridas": 7
+    },
+    {
+      "nombre": "Prueba barrido",
+      "minutos": 11,
+      "corridas": 3
     },
     {
       "nombre": "Fotos de escena (temporal)",

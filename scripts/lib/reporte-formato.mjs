@@ -67,7 +67,8 @@ export function armarReporte(d) {
     const sem = d.eventos.semana[id] ?? { actual: 0, previo: 0 };
     l.push(`| ${nombre} | ${variacion(dia.actual, dia.previo)} | ${variacion(sem.actual, sem.previo)} |`);
   }
-  // Patrocinio de /juegos (dueño, 16/12/2026): clicks en la tarjeta, personas y porcentaje sobre las vistas.
+  // Patrocinio de /juegos (dueño, 16/12/2026): clicks en la tarjeta, personas y porcentaje sobre las visitas a la página. «Vistas» queda
+  // para la tarjeta en pantalla, que es lo que recibe el anunciante (29/12/2026).
   if (d.patrocinio) {
     const p = d.patrocinio;
     const tasa = (x) => (x.vistas.actual ? `${pct1((x.clicks.actual / x.vistas.actual) * 100)} %` : '—');
@@ -77,8 +78,18 @@ export function armarReporte(d) {
     l.push('|---|---|---|');
     l.push(`| Clicks en la tarjeta | ${variacion(p.dia.clicks.actual, p.dia.clicks.previo)} | ${variacion(p.semana.clicks.actual, p.semana.clicks.previo)} |`);
     l.push(`| Personas que tocaron | ${variacion(p.dia.personas.actual, p.dia.personas.previo)} | ${variacion(p.semana.personas.actual, p.semana.personas.previo)} |`);
-    l.push(`| Vistas de /juegos | ${variacion(p.dia.vistas.actual, p.dia.vistas.previo)} | ${variacion(p.semana.vistas.actual, p.semana.vistas.previo)} |`);
-    l.push(`| Clicks cada 100 vistas | ${tasa(p.dia)} | ${tasa(p.semana)} |`);
+    l.push(`| Visitas a /juegos | ${variacion(p.dia.vistas.actual, p.dia.vistas.previo)} | ${variacion(p.semana.vistas.actual, p.semana.vistas.previo)} |`);
+    l.push(`| Clicks cada 100 visitas | ${tasa(p.dia)} | ${tasa(p.semana)} |`);
+    // Control del reporte que recibe el anunciante: los lunes dice siempre cómo dio; otro día, solo si algo no cierra.
+    const c = d.controlAnunciante;
+    if (c?.problemas?.length) {
+      l.push('');
+      l.push(`**❌ El reporte de ${p.marca} está frenado: los números no cierran.** No sale hasta que se arregle.`);
+      for (const x of c.problemas) l.push(`- ${x}`);
+    } else if (c?.lunes) {
+      l.push('');
+      l.push(`**✅ Reporte de ${p.marca} (${c.semana}):** los números cierran entre sí y con Analytics.`);
+    }
   }
   // Clics por partner (dueño, 28/12/2026: «que midamos el clic en cada uno de los partners»). Con cero también se ve.
   if (d.partners?.length) {
