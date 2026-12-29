@@ -369,6 +369,13 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
    mueve eso, nunca se sacan.
 12. Música rock distinta en cada pieza del día, sin Content ID, con crédito si es CC BY.
 
+15. **Si el texto promete algo, la foto lo muestra** (28/12: «arte urbano» con dos casas sin murales). Ninguna escena larga
+   de solo texto: en `ciudad-numeros`, `corte.desg.planos` pone fotos de fondo en los tres datos.
+16. **El audio se controla** (dueño, 28/12: «¿Por qué no escuchas el audio?»): Claude no oye, pero transcribe la voz con un
+    programa (faster-whisper, modelo small), la compara con el guion y mide volumen, saturación y silencios. Diferencias de
+    ortografía o números en cifras no cuentan. La entonación y el gusto los juzga el dueño.
+17. A o B: dos cosas para **hacer** esta semana, no dos bares por su historia (28/12: no gustó Roberto o Imperio).
+
 **Salida**
 13. Peso del video menor a 25 MiB (el robot recomprime solo).
 14. El archivo de la cola y el video entran juntos (hasta el 20/12, con el ok del dueño); si se rearma un video ya aprobado, se borra
