@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-29T21:30:03.015Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1214842481003327",
@@ -29,6 +29,12 @@
     "huella": "chehagamos-2026-12-29-7",
     "texto_final": "Tres museos porteños que casi todos ubican mal: el Museo Casa Carlos Gardel (Balvanera), el Museo Monte de Piedad (Boedo) y el Museo del Automóvil (Villa Real). Mandáselo a quien va a errar en todas. https://www.chehagamos.com/juegos\n\nMúsica: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video).\n\n#buenosaires #barriosporteños #museos",
     "link_final": "https://www.chehagamos.com/juegos",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-25-7 (2026-12-25)",
+    "at": "2026-12-29T21:30:23.236Z"
   }
 }
