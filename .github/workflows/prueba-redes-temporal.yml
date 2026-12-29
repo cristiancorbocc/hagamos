@@ -1,0 +1,68 @@
+# TEMPORAL (29/12/2026): arma piezas de prueba en esta rama para mirarlas antes de pedir el sí. No sube nada a main ni publica.
+name: Prueba redes temporal
+on:
+  push:
+    branches: [pruebas/redes-29-12]
+permissions:
+  contents: read
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    outputs:
+      stems: ${{ steps.s.outputs.stems }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - id: s
+        run: echo "stems=$(tr -d '\n' < .github/prueba-stems.json)" >> "$GITHUB_OUTPUT"
+  armar:
+    needs: ver
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        stem: ${{ fromJSON(needs.ver.outputs.stems) }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/remotion/moldes/auto/salida/*.mp4
+            !/public/redes/v/*.mp4
+            !/content/youtube/*.mp4
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            remotion/package-lock.json
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm ci --no-audit --no-fund
+          npm ci --prefix remotion --no-audit --no-fund
+          npm install --prefix remotion --no-save --no-audit --no-fund @remotion/motion-blur@4.0.549
+          pip install -q --require-hashes -r scripts/social/requirements-tts.txt
+      - name: Armar
+        env:
+          STEM: ${{ matrix.stem }}
+        run: |
+          mkdir -p sale
+          node remotion/moldes/herramientas/auto-pieza.mjs "remotion/moldes/auto/piezas/$STEM.json"
+          cp remotion/moldes/public/auto/creditos.json "sale/$STEM.creditos.json"
+          cp remotion/moldes/public/auto/corte.json "sale/$STEM.corte.json"
+          mkdir -p "sale/fotos-$STEM"; find remotion/moldes/public/auto -maxdepth 2 \( -name '*.jpg' -o -name '*.png' \) -exec cp {} "sale/fotos-$STEM/" \;
+          (cd remotion && npx remotion render moldes/src/auto.ts auto "../sale/$STEM.mp4" --public-dir moldes/public --concurrency 2 --log warn)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: prueba-${{ matrix.stem }}
+          path: sale
+          retention-days: 3
