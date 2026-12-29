@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AGENDA_REDIRECCIONES_PATH, AGENDA_TERMINADAS, BLOG_REDIRECCIONES, canonicalRedirect, copiaVisible, eventoTerminado, guiaFusionada, BIO_DE_FIESTAS, LINKS_BIO, linkDeBio, paginaDeFiestas, linkDePost, onRequest, UTM_POSTS, type ContextoPages } from '../../functions/_middleware';
+import { AGENDA_REDIRECCIONES_PATH, AGENDA_TERMINADAS, BLOG_REDIRECCIONES, canonicalRedirect, copiaVisible, eventoTerminado, guiaFusionada, BIO_DE_FIESTAS, LINKS_BIO, linkDeBio, paginaDeFiestas, linkDePost, LUGARES_UNIDOS, lugarUnido, onRequest, UTM_POSTS, type ContextoPages } from '../../functions/_middleware';
 import { SITE_URL } from '../config/site';
+import { PLACES } from '../places/places';
 
 // Links cortos de las bios (dueño, 09/12/2026: «quedan horribles las utms en el link de las bios»).
 describe('links cortos de las bios: 302 a la portada con la UTM de cada red', () => {
@@ -245,6 +246,46 @@ describe('copia oculta de un plan repetido: 301 a la que se ve', () => {
       expect(res.headers.get('Location')).toBe(`${SITIO}/agenda/tba-frida`);
       expect(leidas).toEqual([]);
     });
+  });
+});
+
+// Un lugar con dos fichas (El Gato Negro y Don Victoriano, 29/12/2026): queda una y la dirección vieja va a la que queda.
+describe('lugares unidos: la ficha vieja va con 301 a la que queda', () => {
+  const SITIO = 'https://www.chehagamos.com';
+
+  it('conserva los parámetros, con o sin barra final, y en una vista previa se queda ahí', () => {
+    expect(lugarUnido(`${SITIO}/lugares/don-victoriano`)).toBe(`${SITIO}/lugares/el-gato-negro`);
+    expect(lugarUnido(`${SITIO}/lugares/don-victoriano/?utm_source=whatsapp`)).toBe(`${SITIO}/lugares/el-gato-negro?utm_source=whatsapp`);
+    expect(lugarUnido('https://abc123.hagamos.pages.dev/lugares/don-victoriano')).toBe('https://abc123.hagamos.pages.dev/lugares/el-gato-negro');
+  });
+
+  it('cada id viejo ya no está en la guía y el nuevo sí', () => {
+    const ids = new Set(PLACES.map((p) => p.id));
+    for (const [viejo, nuevo] of Object.entries(LUGARES_UNIDOS)) {
+      expect(ids.has(viejo), viejo).toBe(false);
+      expect(ids.has(nuevo), nuevo).toBe(true);
+    }
+  });
+
+  it('solo fichas de la lista, y sin redirección abierta', () => {
+    for (const ruta of ['/lugares', '/lugares/el-gato-negro', '/lugares/tipo/don-victoriano', '/agenda/don-victoriano', '/lugares/Don-Victoriano', '/lugares/don%2Dvictoriano', '/lugares/don-victoriano.webp', '/lugares/__proto__', '/lugares/constructor']) {
+      expect(lugarUnido(`${SITIO}${ruta}`), ruta).toBeNull();
+    }
+    for (const malo of ['//evil.example', 'https://evil.example/x', '../x', 'a/b', 'Mal', '', 42, null, 'viejo']) expect(lugarUnido(`${SITIO}/lugares/viejo`, { viejo: malo }), String(malo)).toBeNull();
+  });
+
+  it('onRequest: GET y HEAD van con 301 aunque Cloudflare guarde una copia vieja; un POST sigue de largo', async () => {
+    const contexto = (method: string): ContextoPages => ({
+      request: new Request(`${SITIO}/lugares/don-victoriano`, { method }),
+      next: async () => new Response('ficha vieja', { status: 200, headers: { Age: '27520' } }),
+    });
+    for (const method of ['GET', 'HEAD']) {
+      const res = await onRequest(contexto(method));
+      expect(res.status, method).toBe(301);
+      expect(res.headers.get('Location')).toBe(`${SITIO}/lugares/el-gato-negro`);
+      expect(res.headers.get('Cache-Control')).toBe('public, max-age=3600');
+    }
+    expect((await onRequest(contexto('POST'))).status).toBe(200);
   });
 });
 
