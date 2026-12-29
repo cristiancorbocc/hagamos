@@ -1,0 +1,36 @@
+# Temporal: baja la foto de cuatro planes desde Actions (la nube no llega a Commons). Se borra antes de sumar la rama.
+name: Foto de cuatro planes (temporal)
+on:
+  push:
+    branches: [fotos/cuatro-planes]
+    paths: [scripts/photo-pool.json]
+permissions:
+  contents: write
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/remotion/moldes/auto/salida/*.mp4
+            !/public/redes/v/*.mp4
+            !/content/youtube/*.mp4
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node scripts/photo-pool.mjs --solo=plan- && node scripts/photo-pool.mjs --solo=sala-el-zanjon
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git add -A -- public/fotos/pool scripts/.pool-credits.json src/photos
+          git config user.name "hagamos-fotos-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fotos nuevas para cuatro planes"
+          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:fotos/cuatro-planes

@@ -24,6 +24,14 @@ describe('fotos de la agenda: relacionadas y nunca repetidas', () => {
     expect(map.has('c')).toBe(false);
   });
 
+  it('un plan que se entiende por lo que se hace lleva la foto de su actividad, con aviso de ilustrativa (29/12/2026)', () => {
+    const banco = { 'plan-rollers': ['01'], 'plan-inflables': ['01'], 'sala-la-rural': ['01'] };
+    const map = allocateEventPhotos([ev('linda-patinday-de-blanco', 'Deporte', 'Puerto Madero'), ev('cur-blow-up-reloaded', 'Exposición', 'La Rural'), ev('z', 'Feria', 'La Rural')], banco);
+    expect(map.get('linda-patinday-de-blanco')).toEqual({ src: poolSrc('plan-rollers', '01'), illustrative: true });
+    expect(map.get('cur-blow-up-reloaded')).toEqual({ src: poolSrc('plan-inflables', '01'), illustrative: true });
+    expect(map.get('z')).toMatchObject({ src: poolSrc('sala-la-rural', '01'), illustrative: false });
+  });
+
   it('con la agenda real: cada foto existe y ninguna propia se repite', () => {
     const srcs = [...allocateEventPhotos(AGENDA_EVENTS).values()].filter((p) => !p.opciones).map((p) => p.src);
     expect(new Set(srcs).size).toBe(srcs.length);
