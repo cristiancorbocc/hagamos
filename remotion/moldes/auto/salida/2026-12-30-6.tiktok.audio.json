@@ -1,0 +1,12 @@
+{
+ "estado": "revisar",
+ "coincide": 100,
+ "graves": [],
+ "revisar": [
+  "el guion dice «edad» y se oye «D»"
+ ],
+ "segundos": 43.5,
+ "volumen": -23.4,
+ "pico": -5.8,
+ "oye": "¿Teatro Regio, en la Avenida Córdoba, o Teatro Avenida, en la Avenida de Mayo? Cintibios, elegí uno. Si vas por la A, el Teatro Regio abrió en 1929 en la Avenida Córdoba, con estilo barroco español y un techo corredizo. Si vas por la B, el Teatro Avenida, en la Avenida de Mayo, abrió en 1908, tiene una sala en herradura y hoy casi todo es ópera. Ojo con la D, el Regio es de 1929, pero la Avenida abrió en 1908. ¿Qué porteño sos? Si te gusta descubrir una joya de barrio, sos A. Si preferís una noche de gala, sos B. Comenta A o B y defendelo. Teatro Regio o Teatro Avenida, cheagamos.com"
+}
