@@ -574,6 +574,19 @@ export function MapPage({ now }: { now?: Date }) {
     );
   };
 
+  // /mapa#cerca (el botón del Pasaporche): la persona ya pidió ver qué hay cerca, así que la lista se arma sin otro toque.
+  const cerca = useRef<HTMLElement>(null);
+  const alLlegar = useRef(cercaMio);
+  useEffect(() => {
+    if (window.location.hash !== '#cerca') return;
+    const reloj = window.setTimeout(() => {
+      cerca.current?.scrollIntoView({ block: 'start' });
+      trackEvent('cerca', { label: 'pasaporche' });
+      alLlegar.current();
+    });
+    return () => window.clearTimeout(reloj);
+  }, []);
+
   const wrap = useRef<HTMLDivElement>(null);
   const pick = (p: Pin) => {
     setSelected(p);
@@ -717,7 +730,7 @@ export function MapPage({ now }: { now?: Date }) {
       </p>
 
       {/* Planes a menos de 2 km (dueño 11/12; en el Mapa desde el 15/12/2026). El navegador pide permiso recién al tocar. */}
-      <section className="cerca" aria-labelledby="cerca-title">
+      <section ref={cerca} id="cerca" className="cerca" aria-labelledby="cerca-title">
         <h2 id="cerca-title" className="section-title">
           Planes a menos de 2 km
         </h2>

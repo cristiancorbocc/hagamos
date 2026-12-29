@@ -2,6 +2,7 @@ import './PasaporchePage.css';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { trackEvent } from '../analytics/analytics';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { Link } from '../router';
 import { hoyBA } from '../juegos/desafio';
 import {
   ENTRAR,
@@ -688,6 +689,14 @@ export function PasaporchePage() {
                 Cómo llegar
               </a>
             )}
+          </div>
+        ) : null}
+        {/* El juego no muestra la agenda (dueño, 28/12): solo este botón, que lleva al Mapa. */}
+        {p.nuevo ? (
+          <div className="pas-botones">
+            <Link className="btn btn--quiet" to="/mapa#cerca">
+              Ver planes cerca, en el mapa
+            </Link>
           </div>
         ) : null}
         {mias.length ? (

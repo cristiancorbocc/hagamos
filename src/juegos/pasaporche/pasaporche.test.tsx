@@ -163,6 +163,8 @@ describe('recorrido', () => {
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
     await act(async () => fireEvent.click(await screen.findByRole('button', { name: 'Sellar Rosedal' })));
     expect(await screen.findByText(/^Te queda cerca:|^También estás en:/)).toBeInTheDocument();
+    // La agenda no entra en el juego: solo un botón al Mapa.
+    expect(screen.getByRole('link', { name: 'Ver planes cerca, en el mapa' })).toHaveAttribute('href', '/mapa#cerca');
     fireEvent.click(screen.getByRole('button', { name: 'Ver mi pasaporte' }));
     fireEvent.click(screen.getByRole('button', { name: /^Rosedal.*Plateado/ }));
     expect(screen.queryByText(/^Te queda cerca:|^También estás en:/)).toBeNull();
