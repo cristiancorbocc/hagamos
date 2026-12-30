@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-30T08:05:23.137Z",
+  "fetchedAt": "2026-12-30T11:01:24.052Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122115241695566504",
+      "createdAt": "2026-12-30T11:00:45+0000",
+      "url": "https://www.facebook.com/reel/30197537366550438/",
+      "text": "Tres rarezas porteñas para ver gratis de viernes a domingo:\nla calle Butteler, con forma de X, en Parque Chacabuco (viernes 1), la Iglesia Transparente en Villa",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122115131985566504",
       "createdAt": "2026-12-30T01:00:38+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-27T11:00:38+0000",
       "url": "https://www.facebook.com/reel/1752421596456206/",
       "text": "¿Cuántos años tiene el Puente Transbordador Nicolás Avellaneda, en La Boca? ¡Ciento doce años!\nLo inauguraron en 1914, dejó de funcionar en 1960 y en 2023 volvi",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122114239095566504",
-      "createdAt": "2026-12-27T01:00:47+0000",
-      "url": "https://www.facebook.com/reel/1187258393791139/",
-      "text": "¿Esto es una catedral europea? No: es la Basílica de San Carlos y María Auxiliadora, en Almagro (Hipólito Yrigoyen 3999).\nSe terminó en 1910 y ahí bautizaron, e",
       "reactions": 0,
       "comments": 0,
       "shares": 0
