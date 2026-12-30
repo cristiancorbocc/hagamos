@@ -25,8 +25,7 @@ Desde el 30/12/2026:
 - La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027); queda oculta `tba-la-casa-de-bluey-2qb6sd` (hasta el 31/12/2026).
 - Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-viva-frida-sbvwk` (hasta el 31/12/2026).
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-mafalda-inmersiva-3crjrh` (hasta el 03/01/2027).
-- San Silvestre Buenos Aires: se ve `cur-san-silvestre-obelisco` (hasta el 31/12/2026); queda oculta `tba-san-silvestre-1fey229` (hasta el 31/12/2026).
-- Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-blow-up-reloaded-fcrhyi` (hasta el 31/12/2026).
+- Blow Up Reloaded: se ve `linda-blow-up-reloaded-1u20lzg` (hasta el 19/01/2027); queda oculta `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027).
 - 113.º Salón Nacional de Artes Visuales: se ve `cur-113-salon-nacional-artes-visuales-palacio-libertad` (hasta el 11/04/2027); queda oculta `pl-fok2p9` (hasta el 23/01/2027).
 - Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `pl-14afqi3` (hasta el 28/03/2027).
 - Visita guiada al edificio de AMIA: se ve `cur-visita-guiada-amia` (hasta el 08/01/2027); queda oculta `cur-visita-guiada-amia-balvanera` (hasta el 31/12/2026).
@@ -49,8 +48,9 @@ Desde el 30/12/2026:
 - Tangótica: se ve `teatrina-tangotica-h0m0gf` (hasta el 26/01/2027); queda oculta `cur-milonga-tangotica-milonga` (hasta el 20/01/2027).
 - Milonga Cachirulo: se ve `cur-milonga-milonga-cachirulo` (hasta el 20/01/2027); queda oculta `hoymilonga-j3ty4s` (hasta el 05/01/2027).
 - Río de Tango: se ve `cur-milonga-rio-de-tango` (hasta el 20/01/2027); queda oculta `hoymilonga-12myk03` (hasta el 05/01/2027).
+- La Cachivachería Milonga: se ve `cur-milonga-la-cachivacheria-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-la-cachivacheria-ckah6t` (hasta el 06/01/2027).
 - Tango Bar: se ve `cur-milonga-tango-bar-zorzal` (hasta el 20/01/2027); queda oculta `hoymilonga-1sndl91` (hasta el 30/12/2026).
-- Barajando: se ve `cur-milonga-barajando-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-barajando-w9vgym` (hasta el 30/12/2026).
+- Barajando: se ve `cur-milonga-barajando-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-barajando-w9vgym` (hasta el 06/01/2027).
 - Milonga en Lo de Balmaceda: se ve `cur-milonga-milonga-lo-de-balmaceda` (hasta el 20/01/2027); queda oculta `hoymilonga-ptay77` (hasta el 30/12/2026).
 - La Glorieta de Versailles: se ve `cur-milonga-la-glorieta-de-versailles` (hasta el 20/01/2027); queda oculta `hoymilonga-milonga-en-la-glorieta-de-versailles-qjlv6j` (hasta el 03/01/2027).
 - La Porteña Milonga: se ve `cur-milonga-la-portena-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-1s5qlrq` (hasta el 03/01/2027).
