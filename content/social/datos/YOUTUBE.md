@@ -1,48 +1,48 @@
-# YOUTUBE — qué funciona en Shorts (2026-12-29)
+# YOUTUBE — qué funciona en Shorts (2026-12-30)
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 14 Shorts; promedio de la cuenta **36 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 14 Shorts; promedio de la cuenta **23 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (62 vistas, n=5); menos **26 a 40 s** (23, n=7).
-- Cómo arranca el título: más **pregunta** (52 vistas, n=6); menos **otro** (29, n=6).
+- Duración: más **más de 40 s** (28 vistas, n=4); menos **26 a 40 s** (22, n=8).
+- Cómo arranca el título: más **otro** (30 vistas, n=6); menos **pregunta** (23, n=5).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 201 | 7 | placas | más de 40 s | ¿Esto es Europa? No, es Almagro: la Basílica de María Auxiliadora #Shorts |
-| 62 | 1 | placas | 26 a 40 s | ¿La Casa Viacava está en Milán? No, está en Almagro #Shorts |
+| 63 | 1 | placas | 26 a 40 s | ¿La Casa Viacava está en Milán? No, está en Almagro #Shorts |
 | 51 | 3 | placas | más de 40 s | Basílica del Pilar, en Recoleta, en números: 294 años #Shorts |
-| 36 | 0 | placas | más de 40 s | Puente Transbordador de La Boca en números: 112 años #Shorts |
-| 34 | 0 | placas | sin dato | La Boca: la historia del barrio y 5 planes para hacer |
+| 37 | 0 | placas | más de 40 s | Puente Transbordador de La Boca en números: 112 años #Shorts |
+| 35 | 0 | placas | sin dato | La Boca: la historia del barrio y 5 planes para hacer |
+| 26 | 0 | placas | 26 a 40 s | Parque de los Niños, Núñez: paseo, bicisendas y picnic #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 14 | 36 | 0.9 |
+| placas | 14 | 23 | 0.5 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| más de 40 s | 5 | 62 | 2.2 |
-| 26 a 40 s | 7 | 23 | 0.3 |
-| sin dato | 2 (poco) | 17 | 0 |
+| más de 40 s | 4 | 28 | 1 |
+| 26 a 40 s | 8 | 22 | 0.4 |
+| sin dato | 2 (poco) | 18 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| pregunta | 6 | 52 | 1.5 |
-| otro | 6 | 29 | 0.7 |
-| número + categoría ("3 mercados…") | 1 (poco) | 12 | 0 |
+| otro | 6 | 30 | 0.7 |
+| pregunta | 5 | 23 | 0.4 |
+| número + categoría ("3 mercados…") | 2 (poco) | 9 | 0.5 |
 | "Qué hacer…" | 1 (poco) | 8 | 0 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 14 | 36 | 0.9 |
+| sin momento | 14 | 23 | 0.5 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 14 | 36 | 0.9 |
+| sin voz | 14 | 23 | 0.5 |

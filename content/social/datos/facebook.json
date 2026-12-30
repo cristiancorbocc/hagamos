@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-29T23:44:09.876Z",
+  "fetchedAt": "2026-12-30T01:01:18.642Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122115131985566504",
+      "createdAt": "2026-12-30T01:00:38+0000",
+      "url": "https://www.facebook.com/reel/1781723706854758/",
+      "text": "¿Cuántos años de historia argentina recorre el Museo de la Casa Rosada, en Monserrat? ¡Unos doscientos, desde 1810!\n¿Ya fuiste? Monserrat en el sitio: https://w",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122115114639566504",
       "createdAt": "2026-12-29T23:30:32+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-27T01:00:47+0000",
       "url": "https://www.facebook.com/reel/1187258393791139/",
       "text": "¿Esto es una catedral europea? No: es la Basílica de San Carlos y María Auxiliadora, en Almagro (Hipólito Yrigoyen 3999).\nSe terminó en 1910 y ahí bautizaron, e",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122114224593566504",
-      "createdAt": "2026-12-26T23:30:45+0000",
-      "url": "https://www.facebook.com/reel/1178153328135210/",
-      "text": "¿Cuánto mide el Monumento de los Españoles, en Palermo? ¡Más de veinticuatro metros!\nLo regaló la colectividad española en 1910, la República de arriba es de má",
       "reactions": 0,
       "comments": 0,
       "shares": 0
