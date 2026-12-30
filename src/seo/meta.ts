@@ -499,7 +499,7 @@ function descripcionFicha(e: AgendaEvent, today: string, repetido: boolean): str
   if (!repetido) return eventMetaDescription(e, today) ?? clip(eventSummary(e, today).text);
   const fecha = ` Función del ${fechaCorta(e.start)}.`;
   const base = eventMetaDescription(e, today, 160 - fecha.length);
-  return base ? base.replace(/ Datos y fuente oficial en Che, hagamos\.$/, '') + fecha : clip(eventSummary(e, today).text);
+  return base ? base.replace(/ Datos y fuente oficial en Che, hagamos\.$/, '') + fecha : clip(eventSummary(e, today).text, 160 - fecha.length) + fecha;
 }
 
 export function eventSeoTitles(e: AgendaEvent, conFecha = false): string[] {
