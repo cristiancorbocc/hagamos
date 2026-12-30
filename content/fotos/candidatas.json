@@ -1210,5 +1210,175 @@
         "alto": 4032
       }
     ]
+  },
+  {
+    "id": "dona-cocina-almagro",
+    "nombre": "Doña Cocina",
+    "candidatas": [
+      {
+        "archivo": "Propaganda enrejada - panoramio.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Propaganda_enrejada_-_panoramio.jpg",
+        "autor": "Aleksandrs Timofejev…",
+        "licencia": "CC BY 3.0",
+        "ancho": 1757,
+        "alto": 1234
+      }
+    ]
+  },
+  {
+    "id": "carmen-boedo",
+    "nombre": "Carmen",
+    "candidatas": [
+      {
+        "archivo": "WLM2013 EsquinaSJyBoedo (2).JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:WLM2013_EsquinaSJyBoedo_(2).JPG",
+        "autor": "Mauricio V. Genta",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 2592
+      },
+      {
+        "archivo": "WLM2013 EsquinaSJyBoedo (3).JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:WLM2013_EsquinaSJyBoedo_(3).JPG",
+        "autor": "Mauricio V. Genta",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 2592
+      },
+      {
+        "archivo": "WLM2013 EsquinaSJyBoedo (1).JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:WLM2013_EsquinaSJyBoedo_(1).JPG",
+        "autor": "Mauricio V. Genta",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 2592
+      }
+    ]
+  },
+  {
+    "id": "el-antojo-villa-del-parque",
+    "nombre": "El Antojo",
+    "candidatas": [
+      {
+        "archivo": "Villa del Parque train station, Buenos Aires, Argentina.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Villa_del_Parque_train_station,_Buenos_Aires,_Argentina.jpg",
+        "autor": "Aleposta",
+        "licencia": "Public domain",
+        "ancho": 3072,
+        "alto": 2304
+      },
+      {
+        "archivo": "Paso a Nivel, calle Cuenca con FC San Martín, Buenos Aires.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Paso_a_Nivel,_calle_Cuenca_con_FC_San_Mart%C3%ADn,_Buenos_Aires.jpg",
+        "autor": "Aleposta",
+        "licencia": "Public domain",
+        "ancho": 2304,
+        "alto": 3072
+      },
+      {
+        "archivo": "Obras y bar en estación Villa del Parque 04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Obras_y_bar_en_estaci%C3%B3n_Villa_del_Parque_04.jpg",
+        "autor": "JonySniuk",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4128,
+        "alto": 2322
+      }
+    ]
+  },
+  {
+    "id": "boulder-caba-parque-chas",
+    "nombre": "Boulder Parque Chas (Centro Andino)",
+    "candidatas": [
+      {
+        "archivo": "Alfajor Nutri Raw relleno de chocolate Sin Tacc 100% vegetal vegano.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Alfajor_Nutri_Raw_relleno_de_chocolate_Sin_Tacc_100%25_vegetal_vegano.jpg",
+        "autor": "WILLYWOSTER",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3072,
+        "alto": 4080
+      }
+    ]
+  },
+  {
+    "id": "kamay-casa-gardel",
+    "nombre": "Kamay Casa Gardel",
+    "candidatas": [
+      {
+        "archivo": "WLM2013 PasajeCGardel (1).JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:WLM2013_PasajeCGardel_(1).JPG",
+        "autor": "Mauricio V. Genta",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 2592
+      },
+      {
+        "archivo": "WLM2013 RestoEsquinaCarlosGardel (1).JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:WLM2013_RestoEsquinaCarlosGardel_(1).JPG",
+        "autor": "Mauricio V. Genta",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 2592
+      }
+    ]
+  },
+  {
+    "id": "silvino-chacarita",
+    "nombre": "Silvino",
+    "candidatas": [
+      {
+        "archivo": "Vitrina de exposicion.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Vitrina_de_exposicion.jpg",
+        "autor": "Kaled Naya",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4928,
+        "alto": 2521
+      },
+      {
+        "archivo": "Fachada del Museo Fotográfico Simik.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Fachada_del_Museo_Fotogr%C3%A1fico_Simik.jpg",
+        "autor": "Kaled Naya",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4928,
+        "alto": 3264
+      },
+      {
+        "archivo": "Bolso con cámara, filtros y flash.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Bolso_con_c%C3%A1mara,_filtros_y_flash.jpg",
+        "autor": "Kaled Naya",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4734,
+        "alto": 2930
+      }
+    ]
+  },
+  {
+    "id": "abreboca-chacarita",
+    "nombre": "Abreboca",
+    "candidatas": [
+      {
+        "archivo": "Vitrina de exposicion.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Vitrina_de_exposicion.jpg",
+        "autor": "Kaled Naya",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4928,
+        "alto": 2521
+      },
+      {
+        "archivo": "Fachada del Museo Fotográfico Simik.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Fachada_del_Museo_Fotogr%C3%A1fico_Simik.jpg",
+        "autor": "Kaled Naya",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4928,
+        "alto": 3264
+      },
+      {
+        "archivo": "Bolso con cámara, filtros y flash.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Bolso_con_c%C3%A1mara,_filtros_y_flash.jpg",
+        "autor": "Kaled Naya",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4734,
+        "alto": 2930
+      }
+    ]
   }
 ]
