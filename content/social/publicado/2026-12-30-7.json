@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-30T21:30:03.507Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1656390552234099",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-30-7",
     "texto_final": "Qué hacer a pie en el Parque Carlos Thays, en Recoleta, después del trabajo: el ex Italpark, las esculturas de Marta Minujín, Fernando Botero y Néstor Basterretxea y la torre de agua de 1915, según la Ciudad. Confirmá horarios antes de ir. https://www.chehagamos.com/lugares/parque-carlos-thays\n\nMúsica: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #recoleta #paseo",
     "link_final": "https://www.chehagamos.com/lugares/parque-carlos-thays",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
