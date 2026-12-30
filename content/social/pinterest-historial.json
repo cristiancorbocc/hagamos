@@ -898,5 +898,17 @@
     "url": "https://www.pinterest.com/pin/222787512814043672/",
     "sandbox": true,
     "at": "2026-12-29T23:31:52.138Z"
+  },
+  {
+    "clave": "/lugares/la-brigada#a",
+    "path": "/lugares/la-brigada",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "comer",
+    "id": "222787512814051548",
+    "url": "https://www.pinterest.com/pin/222787512814051548/",
+    "sandbox": true,
+    "at": "2026-12-30T12:07:04.182Z"
   }
 ]
