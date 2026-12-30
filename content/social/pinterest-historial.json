@@ -910,5 +910,17 @@
     "url": "https://www.pinterest.com/pin/222787512814051548/",
     "sandbox": true,
     "at": "2026-12-30T12:07:04.182Z"
+  },
+  {
+    "clave": "/barrios/villa-real#a",
+    "path": "/barrios/villa-real",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512814053593",
+    "url": "https://www.pinterest.com/pin/222787512814053593/",
+    "sandbox": true,
+    "at": "2026-12-30T15:32:25.927Z"
   }
 ]

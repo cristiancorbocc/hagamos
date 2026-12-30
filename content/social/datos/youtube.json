@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-30T13:44:13.261Z",
+  "fetchedAt": "2026-12-30T15:31:36.903Z",
   "account": {
-    "viewCount": "17741",
-    "subscriberCount": "27",
+    "viewCount": "17871",
+    "subscriberCount": "28",
     "hiddenSubscriberCount": false,
-    "videoCount": "171"
+    "videoCount": "173"
   },
   "videos": [
+    {
+      "id": "a-4TWUE_-s0",
+      "title": "¿La Catedral Anglicana está en Londres? No, está en San Nicolás #Shorts",
+      "publishedAt": "2026-12-30T15:30:49Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "37YuKwCPtqg",
       "title": "3 rarezas de Buenos Aires para ver gratis del 1 al 3 de enero #Shorts",
       "publishedAt": "2026-12-30T11:01:00Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "3",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -23,7 +34,7 @@
       "title": "Museo de la Casa Rosada, en Monserrat, en números: 200 años #Shorts",
       "publishedAt": "2026-12-30T01:00:50Z",
       "privacy": "public",
-      "viewCount": "5",
+      "viewCount": "8",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -34,7 +45,7 @@
       "title": "¿La Casa de los Lirios está en Barcelona? No, está en Balvanera #Shorts",
       "publishedAt": "2026-12-29T23:30:35Z",
       "privacy": "public",
-      "viewCount": "24",
+      "viewCount": "29",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "3 paseos gratis en Buenos Aires del 1 al 3 de enero #Shorts",
       "publishedAt": "2026-12-29T18:30:37Z",
       "privacy": "public",
-      "viewCount": "18",
+      "viewCount": "19",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -79,7 +90,7 @@
       "publishedAt": "2026-12-29T11:01:01Z",
       "privacy": "public",
       "viewCount": "27",
-      "likeCount": "1",
+      "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -211,17 +222,6 @@
       "publishedAt": "2026-12-27T18:30:44Z",
       "privacy": "public",
       "viewCount": "9",
-      "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "077fWJ3Smmo",
-      "title": "¿De qué barrio es el Gran Rex? 3 lugares que casi todos erran #Shorts",
-      "publishedAt": "2026-12-27T15:30:37Z",
-      "privacy": "public",
-      "viewCount": "20",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",

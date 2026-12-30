@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-30",
  "metrica": "rendimiento por pieza",
- "observaciones": 97,
+ "observaciones": 98,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -25,7 +25,7 @@
   "mito-o-verdad": {
    "peso": 0.021,
    "n": 5,
-   "indice": 0.8,
+   "indice": 0.81,
    "estado": "explorar (rinde menos)"
   },
   "de-que-barrio": {
@@ -47,25 +47,25 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.183,
+   "peso": 0.185,
    "n": 12,
-   "indice": 1.28,
+   "indice": 1.29,
    "estado": "explotar"
   },
   "barrio-que-no": {
-   "peso": 0.213,
+   "peso": 0.215,
    "n": 7,
-   "indice": 1.51,
+   "indice": 1.52,
    "estado": "explotar"
   },
   "sin-sufrir": {
-   "peso": 0.199,
-   "n": 15,
-   "indice": 1.4,
+   "peso": 0.194,
+   "n": 16,
+   "indice": 1.36,
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.191,
+   "peso": 0.192,
    "n": 17,
    "indice": 1.34,
    "estado": "explotar"
@@ -92,13 +92,13 @@
  "temas": {
   "Historia y datos": {
    "n": 26,
-   "seguidores": 26.2,
-   "indice": 1.06
+   "seguidores": 26.3,
+   "indice": 1.07
   },
   "Agenda": {
    "n": 8,
    "seguidores": 3,
-   "indice": 0.56
+   "indice": 0.57
   },
   "San Telmo": {
    "n": 1,
@@ -107,13 +107,13 @@
   },
   "Barrios": {
    "n": 5,
-   "seguidores": 8.3,
-   "indice": 1.48
+   "seguidores": 8.4,
+   "indice": 1.49
   },
   "Paseos": {
-   "n": 18,
-   "seguidores": 28.4,
-   "indice": 1.58
+   "n": 19,
+   "seguidores": 29.1,
+   "indice": 1.54
   },
   "Cultura": {
    "n": 2,
@@ -152,7 +152,7 @@
   },
   "Comer y beber": {
    "n": 4,
-   "seguidores": 3.8,
+   "seguidores": 3.9,
    "indice": 1.01
   },
   "Entretenimiento": {
@@ -164,18 +164,18 @@
  "turnos": {
   "noche": {
    "n": 47,
-   "seguidores": 45.1,
+   "seguidores": 45.3,
    "indice": 1.02
   },
   "tarde": {
-   "n": 30,
-   "seguidores": 32.1,
-   "indice": 1.13
+   "n": 31,
+   "seguidores": 32.8,
+   "indice": 1.11
   },
   "mañana": {
    "n": 20,
    "seguidores": 14.2,
-   "indice": 0.78
+   "indice": 0.79
   }
  }
 }
