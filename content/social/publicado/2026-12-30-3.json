@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-30T11:00:03.631Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "30197537366550438",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-30-3",
     "texto_final": "Viernes 1: calle Butteler, en Parque Chacabuco, con forma de X. Sábado 2: Iglesia Transparente (Tinogasta 5850), en Villa Real. Domingo 3: Palacio de los Bichos (Campana 3220), en Villa del Parque. Los tres se miran desde la calle. Confirmalo en la fuente. ¿Y el 31? Más de 60 planes del 31, por hora: https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Club Diver», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes",
     "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
