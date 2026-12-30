@@ -258,7 +258,7 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
     ],
     coords: [-25.5991, -54.5736],
     fuentes: ['https://www.argentina.gob.ar/parquesnacionales/iguazu', 'https://www.iguazuargentina.com', VUELOS_AEROLINEAS, FRECUENCIAS_VERANO],
-    verified: '2026-12-11',
+    verified: '2026-12-30',
   },
   {
     slug: 'mendoza',

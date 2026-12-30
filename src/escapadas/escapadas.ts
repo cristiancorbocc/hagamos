@@ -896,7 +896,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['Si vas a pescar, confirmá qué permisos o licencias se piden antes de ir.', 'Si vas en tren, mirá los horarios de ida y vuelta: no tiene tantos servicios como un suburbano.'],
     coords: [-35.87388, -57.89547],
     fuentes: ['https://www.canal26.com/turismo/2026/08/02/el-pueblo-bonaerense-que-esconde-lagunas-historia-ferroviaria-y-el-plan-perfecto-para-desconectar-a-dos-horas-de-caba/'],
-    verified: '2026-12-11',
+    verified: '2026-12-30',
   },
   {
     slug: 'san-vicente',
@@ -943,7 +943,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['Las excursiones y la pesca se contratan con operadores locales: confirmá condiciones antes de ir.', 'Cruzás a Entre Ríos por el puente Zárate-Brazo Largo: contá el tiempo del cruce.'],
     coords: [-33.7164, -58.66203],
     fuentes: ['https://www.canal26.com/turismo/2026/07/13/como-en-venecia-pero-en-argentina-el-paraiso-isleno-escondido-ideal-para-una-escapada-de-invierno-cerca-de-caba/'],
-    verified: '2026-12-11',
+    verified: '2026-12-30',
   },
   {
     slug: 'concepcion-del-uruguay',
