@@ -583,3 +583,8 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - Parte 🔴 (3 en rojo). Redes: 6 turnos vencidos; Threads sin publicar (08:00 y 12:30) por token invalidado, las otras 4 redes salieron; Pinterest 5/5, TikTok 18 publicados, 0 perdidos. Puntualidad semanal 83 % (Threads 65 %).
 - Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Sin despachos posibles: el token es un secreto (tarea del dueño). Rojo extra: pistas de Instagram sin lectura (Meta 100, objeto 17841440453287173 no carga).
 - Pendiente para el dueño: renovar `THREADS_ACCESS_TOKEN` (ya en pendientes-dueno.md).
+
+## Orquestador (29/12/2026 23:30)
+- Parte 🔴 (2 en rojo: puntualidad semanal 81 % —Threads 62 %— y resumen semanal del lunes con 183 min de atraso por cron de GitHub). Redes: 6 turnos vencidos, todos salieron en las 5 redes; Pinterest 5/5; TikTok 18 publicados, 0 perdidos; sin fallos sin recuperar.
+- Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Agenda de mañana: nada vencido. Sin despachos.
+- Amarillos: agenda desde la PC (Teatrina) sin subir hace 37 h; meta del mes fuera de ritmo (proyección 1756 de 2000); redes sociales ▼41 %. Sin pendientes nuevos para el dueño.
