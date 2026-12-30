@@ -1,0 +1,113 @@
+{
+  "fecha": "2026-12-30",
+  "actualizado": "08:15",
+  "piezas": {
+    "2026-12-30": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      }
+    },
+    "2026-12-30-3": {
+      "instagram": {
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "08:00"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "08:00"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "08:00"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "08:00"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "08:01"
+      }
+    },
+    "2026-12-30-4": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      }
+    },
+    "2026-12-30-6": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      }
+    },
+    "2026-12-30-7": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      }
+    },
+    "2026-12-30-8": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      }
+    },
+    "2026-12-30-9": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "05:05"
+      }
+    }
+  }
+}

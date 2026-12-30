@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-30) — miércoles (nube)
+- Reporte del robot (29/12): 2000 páginas, 0 problemas; 6 fuentes sin responder (virasoro-bar timeout, 5 de movistararena TypeError repetidas): red, no 404; no se saca nada.
+- `npm run check` fallaba por 4 palabras de la agenda importada (háptico, videotape, cianotipia, icónica): son palabras válidas, sumadas a `.cspell/palabras.txt`. Ahora en verde. Miércoles JSON-LD: 9327 bloques en 2756 páginas, sin errores.
+- Volátiles: no se re-verificaron hoy (tiempo dedicado al check); siguen al 03/12, tope 45 días = 16/01.
+- 👤 Para el dueño: igual que ayer, antes del 16/01 alguien con red debería mirar a mano V_ONCE, The Argentine Experience (¿Gorriti o Fitz Roy?) y La Ópera (¿Bar Notable?).
+
 ## Guardián (2026-12-29) — martes (nube)
 - Reporte del robot (28/12): 2000 páginas, 0 problemas; 7 fuentes sin responder (virasoro-bar y chela timeout, 5 de movistararena TypeError repetidas): red, no 404; no se saca nada.
 - Volátiles: sin cambios de `verified` (tope 45 días = 16/01). Probado hoy con WebSearch: V_ONCE (solo resultados de México, nada del local), The Argentine Experience (En Primeur Club dice Gorriti 4832, Trip.com dice Fitz Roy 2110: sin confirmar cuál es la actual), La Ópera (BAE 2022 + PDF del Gobierno porteño de 08/2026 la lista activa; ojo: ninguna fuente que vi confirma "Bar Notable en 2026", y BAE 2022 dice que no lo era; la nota de iProfesional 2026 es de La Academia, otro bar).

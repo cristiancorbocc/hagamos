@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29",
+ "generado": "2026-12-30",
  "nota": "Pesos por red (dueño 20/12/2026). Métrica por red en \"metrica\"; índice 1 = promedio de ESA red; sin datos = reparto parejo. El molde y el tema del día los fija el principal: el corte de cada red adapta gancho, largo y cierre con estos pesos.",
  "redes": {
   "instagram": {
@@ -345,7 +345,7 @@
     "de-que-barrio": {
      "peso": 0.021,
      "n": 2,
-     "indice": 0.99,
+     "indice": 0.98,
      "estado": "explorar (pocos datos)"
     },
     "plan-segun-el-cielo": {
@@ -357,31 +357,31 @@
     "arma-tu-salida": {
      "peso": 0.021,
      "n": 1,
-     "indice": 1.02,
+     "indice": 1.01,
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.181,
+     "peso": 0.18,
      "n": 11,
      "indice": 1.08,
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.228,
+     "peso": 0.232,
      "n": 7,
-     "indice": 1.4,
+     "indice": 1.43,
      "estado": "explotar"
     },
     "sin-sufrir": {
-     "peso": 0.175,
+     "peso": 0.173,
      "n": 13,
-     "indice": 1.04,
+     "indice": 1.03,
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.203,
+     "peso": 0.201,
      "n": 15,
-     "indice": 1.23,
+     "indice": 1.22,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
@@ -417,7 +417,7 @@
     "Experiencia distinta": {
      "n": 2,
      "seguidores": 1084,
-     "indice": 1.7
+     "indice": 1.69
     },
     "Barrio en 1 minuto": {
      "n": 2,
@@ -432,7 +432,7 @@
     "Plan para hoy": {
      "n": 12,
      "seguidores": 2506,
-     "indice": 1.05
+     "indice": 1.04
     },
     "El finde": {
      "n": 1,
@@ -487,7 +487,7 @@
     "Plan para mañana": {
      "n": 2,
      "seguidores": 272,
-     "indice": 0.88
+     "indice": 0.87
     },
     "Parque Chas": {
      "n": 1,
@@ -527,7 +527,7 @@
     "San Nicolás": {
      "n": 3,
      "seguidores": 374,
-     "indice": 0.82
+     "indice": 0.81
     },
     "Belgrano": {
      "n": 2,
@@ -616,8 +616,8 @@
     },
     "Historia y datos": {
      "n": 21,
-     "seguidores": 5411,
-     "indice": 1.27
+     "seguidores": 5412,
+     "indice": 1.26
     },
     "Paseos": {
      "n": 16,
@@ -626,20 +626,20 @@
     },
     "Barrios": {
      "n": 5,
-     "seguidores": 1852,
-     "indice": 1.55
+     "seguidores": 1929,
+     "indice": 1.59
     },
     "Agenda": {
      "n": 6,
      "seguidores": 946,
-     "indice": 0.87
+     "indice": 0.86
     }
    },
    "turnos": {
     "noche": {
      "n": 78,
-     "seguidores": 14839,
-     "indice": 0.96
+     "seguidores": 14917,
+     "indice": 0.97
     },
     "tarde": {
      "n": 54,
@@ -666,7 +666,7 @@
     "sin-molde × Experiencia distinta": {
      "n": 2,
      "seguidores": 1084,
-     "indice": 1.7
+     "indice": 1.69
     },
     "sin-molde × Barrio en 1 minuto": {
      "n": 2,
@@ -736,7 +736,7 @@
     "sin-molde × Plan para mañana": {
      "n": 2,
      "seguidores": 272,
-     "indice": 0.88
+     "indice": 0.87
     },
     "sin-molde × Parque Chas": {
      "n": 1,
@@ -776,7 +776,7 @@
     "sin-molde × San Nicolás": {
      "n": 3,
      "seguidores": 374,
-     "indice": 0.82
+     "indice": 0.81
     },
     "sin-molde × Belgrano": {
      "n": 2,
@@ -866,7 +866,7 @@
     "escapada-sin-auto × Escapadas": {
      "n": 5,
      "seguidores": 1077,
-     "indice": 1.06
+     "indice": 1.05
     },
     "historia-detras × Historia": {
      "n": 1,
@@ -906,7 +906,7 @@
     "mito-o-verdad × Historia y datos": {
      "n": 5,
      "seguidores": 1092,
-     "indice": 1.07
+     "indice": 1.06
     },
     "de-que-barrio × Historia y datos": {
      "n": 2,
@@ -920,23 +920,23 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 14,
-     "seguidores": 3882,
+     "seguidores": 3883,
      "indice": 1.33
     },
     "sin-sufrir × Paseos": {
      "n": 11,
      "seguidores": 2635,
-     "indice": 1.17
+     "indice": 1.16
     },
     "barrio-que-no × Barrios": {
      "n": 5,
-     "seguidores": 1852,
-     "indice": 1.55
+     "seguidores": 1929,
+     "indice": 1.59
     },
     "a-o-b × Paseos": {
      "n": 5,
      "seguidores": 1328,
-     "indice": 1.22
+     "indice": 1.21
     },
     "se-termina × Agenda": {
      "n": 5,
@@ -946,7 +946,7 @@
     "a-o-b × Cultura": {
      "n": 2,
      "seguidores": 381,
-     "indice": 0.99
+     "indice": 0.98
     },
     "arma-tu-salida × Agenda": {
      "n": 1,
@@ -962,18 +962,18 @@
   },
   "youtube": {
    "metrica": "vistas",
-   "observaciones": 161,
+   "observaciones": 164,
    "moldes": {
     "se-termina": {
      "peso": 0.021,
-     "n": 7,
-     "indice": 0.44,
+     "n": 8,
+     "indice": 0.41,
      "estado": "explorar (rinde menos)"
     },
     "gratis-y-bueno": {
      "peso": 0.021,
      "n": 11,
-     "indice": 0.49,
+     "indice": 0.5,
      "estado": "explorar (rinde menos)"
     },
     "historia-detras": {
@@ -985,19 +985,19 @@
     "mito-o-verdad": {
      "peso": 0.021,
      "n": 5,
-     "indice": 0.67,
+     "indice": 0.68,
      "estado": "explorar (rinde menos)"
     },
     "de-que-barrio": {
      "peso": 0.021,
-     "n": 4,
-     "indice": 0.6,
+     "n": 5,
+     "indice": 0.55,
      "estado": "explorar (rinde menos)"
     },
     "plan-segun-el-cielo": {
      "peso": 0.021,
      "n": 1,
-     "indice": 0.97,
+     "indice": 0.98,
      "estado": "explorar (pocos datos)"
     },
     "arma-tu-salida": {
@@ -1007,33 +1007,33 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.184,
-     "n": 11,
-     "indice": 1.4,
+     "peso": 0.177,
+     "n": 12,
+     "indice": 1.36,
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.244,
+     "peso": 0.246,
      "n": 7,
-     "indice": 1.92,
+     "indice": 1.96,
      "estado": "explotar"
     },
     "sin-sufrir": {
      "peso": 0.177,
      "n": 15,
-     "indice": 1.34,
+     "indice": 1.36,
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.181,
+     "peso": 0.184,
      "n": 17,
-     "indice": 1.38,
+     "indice": 1.42,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
      "peso": 0.021,
      "n": 5,
-     "indice": 0.67,
+     "indice": 0.68,
      "estado": "explorar (rinde menos)"
     },
     "famoso-por-barrio": {
@@ -1068,7 +1068,7 @@
     "Lugar con historia": {
      "n": 1,
      "seguidores": 328,
-     "indice": 1.56
+     "indice": 1.57
     },
     "¿Esto o esto?": {
      "n": 1,
@@ -1078,27 +1078,27 @@
     "Noche": {
      "n": 2,
      "seguidores": 432,
-     "indice": 1.45
+     "indice": 1.46
     },
     "Gratis": {
      "n": 16,
-     "seguidores": 1667,
-     "indice": 1.02
+     "seguidores": 1668,
+     "indice": 1.03
     },
     "¿Adiviná dónde es?": {
      "n": 2,
      "seguidores": 385,
-     "indice": 1.36
+     "indice": 1.37
     },
     "Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 2.05
+     "indice": 2.07
     },
     "Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.24
+     "indice": 3.27
     },
     "Hoy": {
      "n": 1,
@@ -1108,7 +1108,7 @@
     "Salir": {
      "n": 2,
      "seguidores": 537,
-     "indice": 1.66
+     "indice": 1.67
     },
     "Cultura": {
      "n": 3,
@@ -1118,7 +1118,7 @@
     "Escapadas": {
      "n": 7,
      "seguidores": 457,
-     "indice": 0.75
+     "indice": 0.76
     },
     "Plan para hoy": {
      "n": 8,
@@ -1158,7 +1158,7 @@
     "San Telmo": {
      "n": 6,
      "seguidores": 582,
-     "indice": 0.97
+     "indice": 0.98
     },
     "Palermo": {
      "n": 6,
@@ -1178,7 +1178,7 @@
     "Recoleta": {
      "n": 2,
      "seguidores": 78,
-     "indice": 0.75
+     "indice": 0.76
     },
     "Villa Urquiza": {
      "n": 1,
@@ -1188,7 +1188,7 @@
     "La Boca": {
      "n": 2,
      "seguidores": 148,
-     "indice": 0.89
+     "indice": 0.9
     },
     "Chacarita": {
      "n": 2,
@@ -1203,12 +1203,12 @@
     "Monserrat": {
      "n": 3,
      "seguidores": 106,
-     "indice": 0.67
+     "indice": 0.68
     },
     "Núñez": {
      "n": 1,
      "seguidores": 319,
-     "indice": 1.54
+     "indice": 1.55
     },
     "Puerto Madero": {
      "n": 1,
@@ -1258,43 +1258,48 @@
     "Comer y beber": {
      "n": 4,
      "seguidores": 260,
-     "indice": 0.79
+     "indice": 0.8
     },
     "Historia y datos": {
-     "n": 25,
-     "seguidores": 2341,
-     "indice": 0.93
+     "n": 26,
+     "seguidores": 2380,
+     "indice": 0.92
     },
     "Paseos": {
      "n": 18,
-     "seguidores": 2710,
-     "indice": 1.42
+     "seguidores": 2713,
+     "indice": 1.43
     },
     "Barrios": {
      "n": 7,
-     "seguidores": 1116,
-     "indice": 1.4
+     "seguidores": 1141,
+     "indice": 1.44
     },
     "Agenda": {
-     "n": 7,
-     "seguidores": 106,
-     "indice": 0.4
+     "n": 8,
+     "seguidores": 113,
+     "indice": 0.38
+    },
+    "Entretenimiento": {
+     "n": 1,
+     "seguidores": 27,
+     "indice": 0.82
     }
    },
    "turnos": {
     "noche": {
-     "n": 73,
-     "seguidores": 7133,
-     "indice": 0.97
+     "n": 75,
+     "seguidores": 7179,
+     "indice": 0.96
     },
     "tarde": {
      "n": 53,
-     "seguidores": 5673,
-     "indice": 1.05
+     "seguidores": 5677,
+     "indice": 1.07
     },
     "mañana": {
-     "n": 35,
-     "seguidores": 3515,
+     "n": 36,
+     "seguidores": 3567,
      "indice": 0.99
     }
    },
@@ -1317,7 +1322,7 @@
     "sin-molde × Lugar con historia": {
      "n": 1,
      "seguidores": 328,
-     "indice": 1.56
+     "indice": 1.57
     },
     "sin-molde × ¿Esto o esto?": {
      "n": 1,
@@ -1327,27 +1332,27 @@
     "sin-molde × Noche": {
      "n": 2,
      "seguidores": 432,
-     "indice": 1.45
+     "indice": 1.46
     },
     "sin-molde × Gratis": {
      "n": 4,
      "seguidores": 1313,
-     "indice": 2.28
+     "indice": 2.3
     },
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
      "seguidores": 385,
-     "indice": 1.36
+     "indice": 1.37
     },
     "sin-molde × Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 2.05
+     "indice": 2.07
     },
     "sin-molde × Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.24
+     "indice": 3.27
     },
     "sin-molde × Hoy": {
      "n": 1,
@@ -1357,22 +1362,22 @@
     "sin-molde × Salir": {
      "n": 2,
      "seguidores": 537,
-     "indice": 1.66
+     "indice": 1.67
     },
     "sin-molde × Cultura": {
      "n": 1,
      "seguidores": 229,
-     "indice": 1.31
+     "indice": 1.32
     },
     "sin-molde × Escapadas": {
      "n": 2,
      "seguidores": 255,
-     "indice": 1.1
+     "indice": 1.11
     },
     "sin-molde × Plan para hoy": {
      "n": 3,
      "seguidores": 256,
-     "indice": 0.92
+     "indice": 0.93
     },
     "sin-molde × Plan para mañana": {
      "n": 1,
@@ -1427,7 +1432,7 @@
     "sin-molde × Recoleta": {
      "n": 2,
      "seguidores": 78,
-     "indice": 0.75
+     "indice": 0.76
     },
     "sin-molde × Villa Urquiza": {
      "n": 1,
@@ -1437,7 +1442,7 @@
     "sin-molde × La Boca": {
      "n": 2,
      "seguidores": 148,
-     "indice": 0.89
+     "indice": 0.9
     },
     "sin-molde × Chacarita": {
      "n": 2,
@@ -1452,12 +1457,12 @@
     "sin-molde × Monserrat": {
      "n": 3,
      "seguidores": 106,
-     "indice": 0.67
+     "indice": 0.68
     },
     "sin-molde × Núñez": {
      "n": 1,
      "seguidores": 319,
-     "indice": 1.54
+     "indice": 1.55
     },
     "sin-molde × Puerto Madero": {
      "n": 1,
@@ -1507,7 +1512,7 @@
     "escapada-sin-auto × Escapadas": {
      "n": 5,
      "seguidores": 202,
-     "indice": 0.62
+     "indice": 0.63
     },
     "historia-detras × Historia": {
      "n": 1,
@@ -1522,7 +1527,7 @@
     "plan-segun-el-cielo × Plan para hoy": {
      "n": 1,
      "seguidores": 75,
-     "indice": 0.93
+     "indice": 0.94
     },
     "se-termina × Plan para hoy": {
      "n": 1,
@@ -1542,22 +1547,22 @@
     "a-o-b × Comer y beber": {
      "n": 4,
      "seguidores": 260,
-     "indice": 0.79
+     "indice": 0.8
     },
     "gratis-y-bueno × Gratis": {
      "n": 11,
-     "seguidores": 332,
+     "seguidores": 333,
      "indice": 0.45
     },
     "mito-o-verdad × Historia y datos": {
      "n": 5,
      "seguidores": 202,
-     "indice": 0.62
+     "indice": 0.63
     },
     "de-que-barrio × Historia y datos": {
-     "n": 4,
-     "seguidores": 101,
-     "indice": 0.57
+     "n": 5,
+     "seguidores": 118,
+     "indice": 0.52
     },
     "sin-sufrir × Gratis": {
      "n": 1,
@@ -1566,33 +1571,33 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 16,
-     "seguidores": 2038,
-     "indice": 1.22
+     "seguidores": 2060,
+     "indice": 1.24
     },
     "sin-sufrir × Paseos": {
      "n": 13,
-     "seguidores": 1608,
-     "indice": 1.18
+     "seguidores": 1611,
+     "indice": 1.19
     },
     "barrio-que-no × Barrios": {
      "n": 5,
-     "seguidores": 960,
-     "indice": 1.56
+     "seguidores": 964,
+     "indice": 1.58
     },
     "a-o-b × Paseos": {
      "n": 5,
      "seguidores": 1102,
-     "indice": 1.73
+     "indice": 1.75
     },
     "se-termina × Agenda": {
-     "n": 6,
-     "seguidores": 94,
-     "indice": 0.44
+     "n": 7,
+     "seguidores": 101,
+     "indice": 0.4
     },
     "a-o-b × Cultura": {
      "n": 2,
      "seguidores": 48,
-     "indice": 0.69
+     "indice": 0.7
     },
     "arma-tu-salida × Agenda": {
      "n": 1,
@@ -1602,12 +1607,17 @@
     "barrio-que-no × San Telmo": {
      "n": 1,
      "seguidores": 375,
-     "indice": 1.67
+     "indice": 1.69
     },
     "sin-molde × Barrios": {
      "n": 2,
-     "seguidores": 156,
-     "indice": 0.91
+     "seguidores": 177,
+     "indice": 0.95
+    },
+    "a-o-b × Entretenimiento": {
+     "n": 1,
+     "seguidores": 27,
+     "indice": 0.82
     }
    }
   },

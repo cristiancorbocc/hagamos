@@ -1,66 +1,7 @@
 {
- "actualizado": "2026-12-29",
+ "actualizado": "2026-12-30",
  "ventanaDias": 14,
  "posts": {
-  "Dg_JdS1AYe7": {
-   "handle": "jazzvoyeurba",
-   "fecha": "2026-12-15",
-   "interacciones": 8,
-   "ids": [
-    "teatrina-1kk1iih"
-   ]
-  },
-  "Dg_LELcN--i": {
-   "handle": "elmercadodepulgas",
-   "fecha": "2026-12-15",
-   "interacciones": 121,
-   "ids": [
-    "cur-mercado-de-pulgas"
-   ]
-  },
-  "Dg-EDhmm3MR": {
-   "handle": "yirayiramilonga",
-   "fecha": "2026-12-15",
-   "interacciones": 31,
-   "ids": [
-    "hoymilonga-htsyrw"
-   ]
-  },
-  "Dg-ICCyESfX": {
-   "handle": "elrecoleta",
-   "fecha": "2026-12-15",
-   "interacciones": 119,
-   "ids": [
-    "cur-ccr-si-no-llega-la-muerte-o-algo-parecido"
-   ]
-  },
-  "Dg-QB3WRQSD": {
-   "handle": "camaraturista",
-   "fecha": "2026-12-15",
-   "interacciones": 4847,
-   "ids": [
-    "tba-1a36w6l",
-    "tba-182vmgv",
-    "cur-un-sueno-navideno-colon-2026"
-   ]
-  },
-  "Dg-uZOZDGoC": {
-   "handle": "museomalba",
-   "fecha": "2026-12-15",
-   "interacciones": 1775,
-   "ids": [
-    "tba-xc19h6",
-    "cur-viva-frida-malba-2026"
-   ]
-  },
-  "Dg-XlDikcPM": {
-   "handle": "bellasartesargentina",
-   "fecha": "2026-12-15",
-   "interacciones": 265,
-   "ids": [
-    "cur-leandro-katz-mnba-2026"
-   ]
-  },
   "DhBA-0LRled": {
    "handle": "museomalba",
    "fecha": "2026-12-16",
@@ -85,14 +26,6 @@
    "interacciones": 68,
    "ids": [
     "cur-coleccion-amalita-museo-puerto-madero"
-   ]
-  },
-  "DhBQ256E36P": {
-   "handle": "feriademataderos",
-   "fecha": "2026-12-16",
-   "interacciones": 237,
-   "ids": [
-    "cur-feria-de-mataderos-27-dic-2026"
    ]
   },
   "DhBU5-6JFUT": {
@@ -146,6 +79,14 @@
     "teatrina-11dp5dk"
    ]
   },
+  "DhcgXnAsQ7D": {
+   "handle": "lavirutatangoclub",
+   "fecha": "2026-12-27",
+   "interacciones": 89,
+   "ids": [
+    "teatrina-14m6wvm"
+   ]
+  },
   "DhDabXyESv2": {
    "handle": "elrecoleta",
    "fecha": "2026-12-17",
@@ -154,12 +95,37 @@
     "cur-ccr-antes-que-se-pudra-el-corazon"
    ]
   },
+  "Dhdbs9tszav": {
+   "handle": "lavirutatangoclub",
+   "fecha": "2026-12-27",
+   "interacciones": 99,
+   "ids": [
+    "hoymilonga-jcp1r5"
+   ]
+  },
+  "DhdjjNeh8ec": {
+   "handle": "elmercadodepulgas",
+   "fecha": "2026-12-27",
+   "interacciones": 671,
+   "ids": [
+    "cur-mercado-de-pulgas"
+   ]
+  },
   "DhDMhf7uJnl": {
    "handle": "yirayiramilonga",
    "fecha": "2026-12-17",
    "interacciones": 16,
    "ids": [
     "hoymilonga-htsyrw"
+   ]
+  },
+  "DhdvWIPo_nc": {
+   "handle": "la.milonga.de.lucy",
+   "fecha": "2026-12-27",
+   "interacciones": 4,
+   "ids": [
+    "hoymilonga-1c5oieq",
+    "cur-milonga-milonga-de-lucy"
    ]
   },
   "DhEayAUEYOR": {
@@ -173,9 +139,18 @@
   "DhEIBkBBHGm": {
    "handle": "elmercadodepulgas",
    "fecha": "2026-12-17",
-   "interacciones": 62,
+   "interacciones": 66,
    "ids": [
     "cur-mercado-de-pulgas"
+   ]
+  },
+  "Dhf1UAtlgFA": {
+   "handle": "la.milonga.de.lucy",
+   "fecha": "2026-12-28",
+   "interacciones": 4,
+   "ids": [
+    "hoymilonga-1c5oieq",
+    "cur-milonga-milonga-de-lucy"
    ]
   },
   "DhFe4_0SWd3": {
@@ -210,6 +185,14 @@
    "interacciones": 322,
    "ids": [
     "hoymilonga-jcp1r5"
+   ]
+  },
+  "Dhgg_-JG6bw": {
+   "handle": "yirayiramilonga",
+   "fecha": "2026-12-28",
+   "interacciones": 39,
+   "ids": [
+    "hoymilonga-htsyrw"
    ]
   },
   "DhGqyO5kfjh": {
@@ -353,7 +336,7 @@
   "DhLFKEuBTy1": {
    "handle": "elmercadodepulgas",
    "fecha": "2026-12-20",
-   "interacciones": 176,
+   "interacciones": 222,
    "ids": [
     "cur-mercado-de-pulgas"
    ]
@@ -370,7 +353,7 @@
   "DhLTtKPM7vD": {
    "handle": "lavirutatangoclub",
    "fecha": "2026-12-20",
-   "interacciones": 43,
+   "interacciones": 59,
    "ids": [
     "hoymilonga-jcp1r5"
    ]
@@ -411,7 +394,7 @@
   "DhOCAYFMKgg": {
    "handle": "lavirutatangoclub",
    "fecha": "2026-12-21",
-   "interacciones": 67,
+   "interacciones": 92,
    "ids": [
     "hoymilonga-jcp1r5"
    ]
@@ -620,7 +603,7 @@
   "DhRJzYjhH-7": {
    "handle": "elmercadodepulgas",
    "fecha": "2026-12-22",
-   "interacciones": 119,
+   "interacciones": 146,
    "ids": [
     "cur-mercado-de-pulgas"
    ]
@@ -638,7 +621,7 @@
   "DhSysF0s0PX": {
    "handle": "lavirutatangoclub",
    "fecha": "2026-12-23",
-   "interacciones": 190,
+   "interacciones": 253,
    "ids": [
     "hoymilonga-jcp1r5"
    ]
@@ -649,6 +632,14 @@
    "interacciones": 52,
    "ids": [
     "tba-gce70f"
+   ]
+  },
+  "DhVZldlG6ml": {
+   "handle": "elmercadodepulgas",
+   "fecha": "2026-12-24",
+   "interacciones": 414,
+   "ids": [
+    "cur-mercado-de-pulgas"
    ]
   }
  }

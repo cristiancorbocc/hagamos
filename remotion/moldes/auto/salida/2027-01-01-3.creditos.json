@@ -1,0 +1,97 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    2560,
+    1920
+   ],
+   "autor": "prensa de la Ciudad de Buenos Aires",
+   "lic": "foto de prensa",
+   "archivo": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%201.jpeg",
+   "fuente": "prensa",
+   "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para"
+  },
+  "n2": {
+   "medida": [
+    2560,
+    1706
+   ],
+   "autor": "prensa de la Ciudad de Buenos Aires",
+   "lic": "foto de prensa",
+   "archivo": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%204.jpeg",
+   "fuente": "prensa",
+   "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para"
+  },
+  "m1": {
+   "medida": [
+    6000,
+    4000
+   ],
+   "autor": "prensa de la Ciudad de Buenos Aires",
+   "lic": "foto de prensa",
+   "archivo": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%205.jpg",
+   "fuente": "prensa",
+   "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para"
+  },
+  "m2": {
+   "medida": [
+    2560,
+    1920
+   ],
+   "autor": "prensa de la Ciudad de Buenos Aires",
+   "lic": "foto de prensa",
+   "archivo": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%201.jpeg",
+   "fuente": "prensa",
+   "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para"
+  },
+  "m3": {
+   "medida": [
+    2560,
+    1706
+   ],
+   "autor": "prensa de la Ciudad de Buenos Aires",
+   "lic": "foto de prensa",
+   "archivo": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%204.jpeg",
+   "fuente": "prensa",
+   "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para"
+  },
+  "n3": {
+   "medida": [
+    6000,
+    4000
+   ],
+   "autor": "prensa de la Ciudad de Buenos Aires",
+   "lic": "foto de prensa",
+   "archivo": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%205.jpg",
+   "fuente": "prensa",
+   "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para"
+  },
+  "n4": {
+   "medida": [
+    2560,
+    1920
+   ],
+   "autor": "prensa de la Ciudad de Buenos Aires",
+   "lic": "foto de prensa",
+   "archivo": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%201.jpeg",
+   "fuente": "prensa",
+   "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para"
+  },
+  "n5": {
+   "medida": [
+    2560,
+    1706
+   ],
+   "autor": "prensa de la Ciudad de Buenos Aires",
+   "lic": "foto de prensa",
+   "archivo": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%204.jpeg",
+   "fuente": "prensa",
+   "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Killers",
+  "credito": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

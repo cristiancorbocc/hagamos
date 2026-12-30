@@ -1,0 +1,77 @@
+{
+  "date": "2027-01-01",
+  "publishAt": "20:30",
+  "pillar": "Salir",
+  "molde": "sin-sufrir",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Año Nuevo en Buenos Aires: 3 planes distintos de noche #Shorts",
+    "description": "¿Primera noche del año y nada abierto? Hoy, 1 de enero, hay tres planes distintos en Buenos Aires: vermut con soda de sifón en Sifón, en Chacarita; tapas españolas con mesas en la vereda en Bilbao, en Palermo; y el piso 11 del Bestial Fly Bar, en Palermo, con jardines verticales y vista de 360 grados. Los tres abren hoy, según La Nación. Se paga lo que pedís, y el Bestial se reserva en su web. Confirmá el horario antes de salir. https://www.chehagamos.com/arma-tu-salida\n\nMúsica: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Pexels (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #añonuevo #salir"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/arma-tu-salida",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-29",
+    "que": "Molde «Sin sufrir» (mundo distinto): tres planes de la noche del 1/1 que abren ese día, según La Nación: vermut con soda en Sifón (Chacarita), tapas en Bilbao (Palermo) y el piso 11 del Bestial Fly Bar (Palermo).",
+    "musica": "Música: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.lanacion.com.ar/que-sale/restaurantes-abiertos-navidad-ano-nuevo-25-diciembre-1-enero-buenos-aires-nid22122026/",
+    "https://www.ambito.com/lifestyle/ano-nuevo-que-restaurantes-estaran-abiertos-recibir-sus-clientes-n6358677",
+    "https://www.eldestapeweb.com/atr/guia-restaurantes-abren-1-enero-2027-buenos-aires-ano-nuevo-donde-ir-comer-20261222085029",
+    "https://bestialflybar.com.ar/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Primera noche del año: 3 planes distintos",
+      "subtitle": "Chacarita y Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Primera noche del año y nada abierto? Tres planes distintos en Buenos Aires.\n\n1. Vermut con soda de sifón en Sifón, un bar de Chacarita inspirado en las casas porteñas de los años cuarenta.\n2. Tapas españolas en Bilbao, en Palermo, con mesas en la vereda.\n3. El piso 11 del Bestial Fly Bar, en Palermo: jardines verticales y vista de 360 grados.\nDe yapa: los tres abren hoy, 1 de enero, según La Nación.\n\nSe paga lo que pedís, y el Bestial se reserva en su web. Confirmá el horario, guardalo y mandáselo a quien nunca sabe adónde ir. Más planes: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Pexels (créditos en el video)\n\n#buenosaires #añonuevo #salir"
+  },
+  "facebook": {
+    "text": "¿Primera noche del año y nada abierto? Hoy, 1 de enero, hay tres planes distintos en Buenos Aires: vermut con soda de sifón en Sifón (Chacarita), tapas españolas con mesas en la vereda en Bilbao (Palermo) y el piso 11 del Bestial Fly Bar (Palermo), con jardines verticales y vista de 360 grados. Los tres abren hoy, según La Nación. Se paga lo que pedís, y el Bestial se reserva en su web. Confirmá el horario antes de salir. ¿Cuál elegís? https://www.chehagamos.com/arma-tu-salida\n\nMúsica: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Pexels (créditos en el video). Fotos ilustrativas."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Primera noche del año: 3 planes distintos",
+    "caption": "¿Primera noche del año y nada abierto? Tres planes distintos para hoy.\nVermut con soda en Sifón, en Chacarita. Tapas en Bilbao, en Palermo. Y el piso 11 del Bestial Fly Bar, con vista de 360 grados.\nSegún La Nación, los tres abren hoy. ¿A cuál vas?\nMás planes: link en el perfil. #buenosaires #añonuevo #salir\n\nMúsica: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Pexels (créditos en el video). Fotos ilustrativas."
+  },
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "noche",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 2,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 1/1 al domingo 3/1): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-30"
+  },
+  "mundo": "distinto"
+}

@@ -1,6 +1,6 @@
 # Qué busca la gente en el sitio
 
-Del 2026-12-01 al 2026-12-28 (últimos 28 días, solo personas). Lo arma `scripts/busquedas.mjs` todos los días.
+Del 2026-12-02 al 2026-12-29 (últimos 28 días, solo personas). Lo arma `scripts/busquedas.mjs` todos los días.
 
 **Muestra: TODAVÍA NO ALCANZA** (7 de 400 personas). Nada de este reporte se usa para armar guías ni páginas hasta llegar a 400.
 

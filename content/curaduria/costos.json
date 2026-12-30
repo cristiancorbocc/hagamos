@@ -23,6 +23,10 @@
   "costo": null,
   "leida": "2026-12-26"
  },
+ "https://buenosaires.gob.ar/noticias/reyes-magos-los-chicos-pueden-dejar-sus-deseos-en-los-historicos-buzones-rojos-de-la": {
+  "costo": null,
+  "leida": "2026-12-30"
+ },
  "https://centroanafrank.com.ar/": {
   "costo": null,
   "leida": "2026-12-29"
@@ -110,6 +114,10 @@
  "https://linda.buenosaires.gob.ar/eventos/la-casa-de-bluey": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://linda.buenosaires.gob.ar/eventos/la-ruta-de-las-jugueterias": {
+  "costo": null,
+  "leida": "2026-12-30"
  },
  "https://linda.buenosaires.gob.ar/eventos/mundo-gea": {
   "costo": null,
@@ -635,10 +643,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/cierre-de-ano-de-la-filtrada": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/collision-course": {
   "costo": "entrada",
   "leida": "2026-12-27"
@@ -1095,10 +1099,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/hechizo-bienvenidos-a-hexe": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/hedwig-y-la-pulgada-furiosa": {
   "costo": "entrada",
   "leida": "2026-12-27"
@@ -1225,10 +1225,6 @@
  },
  "https://teatrina.com/obras/jose-y-el-toro": {
   "costo": "entrada",
-  "leida": "2026-12-27"
- },
- "https://teatrina.com/obras/josi-dias-y-juan-nevani-samba-em-preludio": {
-  "costo": null,
   "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/juan-salinas-sunday-funday": {
@@ -1679,10 +1675,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/musica-popular-de-brasil": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/my-hero-academia-in-concert": {
   "costo": "entrada",
   "leida": "2026-12-27"
@@ -1907,10 +1899,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/rea-milonga": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/reik-tour-2027": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -1993,10 +1981,6 @@
  },
  "https://teatrina.com/obras/santiago-garcia-presenta-psicosis": {
   "costo": null,
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/say-no-more-30-aniversario": {
-  "costo": "entrada",
   "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/sebastian-loiacono-quartet-toca-a-cannonball-adderley": {
@@ -2215,10 +2199,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/the-sound-of-sarah-vaughan-o-dalila-galeano-jazz-quintet-o-martinez-carpena-avaca-perez": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/thelonious-club-quintet": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -2238,10 +2218,6 @@
  "https://teatrina.com/obras/todo-para-abajo-quilmes-verano-ladron-estafador-y-los-totales": {
   "costo": "entrada",
   "leida": "2026-12-27"
- },
- "https://teatrina.com/obras/tom-jobim-100-anos": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/too-hot-show-en-buenos-aires": {
   "costo": "entrada",
@@ -2407,6 +2383,10 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
+ "https://ticketera.bebopclub.com.ar/evento/183cf463-f1f4-4ea6-9519-22269fb83163": {
+  "costo": "entrada",
+  "leida": "2026-12-30"
+ },
  "https://ticketera.bebopclub.com.ar/evento/1bf7d57f-8b45-47d5-b370-cb0440fbac4e": {
   "costo": "entrada",
   "leida": "2026-12-28"
@@ -2447,10 +2427,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://ticketera.bebopclub.com.ar/evento/5b204eba-c1df-445e-a383-c41a7364a4b4": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
  "https://ticketera.bebopclub.com.ar/evento/63caed83-1017-4859-a246-778d836ca635": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -2466,6 +2442,10 @@
  "https://ticketera.bebopclub.com.ar/evento/87c6bc30-7731-4ebf-a1d6-4110d3cf09c2": {
   "costo": "entrada",
   "leida": "2026-12-26"
+ },
+ "https://ticketera.bebopclub.com.ar/evento/9bf0e425-770f-49b7-a691-ede29b0ec84a": {
+  "costo": "entrada",
+  "leida": "2026-12-30"
  },
  "https://ticketera.bebopclub.com.ar/evento/a1326c38-0b37-43ec-aca6-7bf903cf20db": {
   "costo": "entrada",
@@ -2496,10 +2476,6 @@
   "leida": "2026-12-26"
  },
  "https://ticketera.bebopclub.com.ar/evento/c9eb211c-7aa0-461c-bbc8-e4628db84350": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://ticketera.bebopclub.com.ar/evento/d30b6ee5-a835-4073-bb15-cafba87f7c67": {
   "costo": "entrada",
   "leida": "2026-12-26"
  },
@@ -2679,6 +2655,10 @@
   "costo": null,
   "leida": "2026-12-29"
  },
+ "https://venti.live/evento/el-ltimo-baile-hihatdancer-may-mclaren": {
+  "costo": null,
+  "leida": "2026-12-30"
+ },
  "https://venti.live/evento/feli-colina-niceto-club-18-a-os": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -2822,6 +2802,10 @@
  "https://www.atrapalo.com.ar/entradas/ataque-de-risa-paseo-la-plaza_e4951859/": {
   "costo": null,
   "leida": "2026-12-26"
+ },
+ "https://www.atrapalo.com.ar/entradas/sirenita-una-historia-bajo-el-mar_e4891867/": {
+  "costo": null,
+  "leida": "2026-12-30"
  },
  "https://www.bellasartes.gob.ar/exhibiciones/leandro-katz/": {
   "costo": null,

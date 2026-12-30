@@ -1,0 +1,340 @@
+{
+ "stem": "2027-01-01-4",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Killers",
+  "credito": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/tranvia-historico-de-caballito (oficial, Ente de Turismo de la Ciudad, leída 30/12/2026: Tranvía Histórico de Buenos Aires, Emilio Mitre 500, en Caballito; «Sábados y feriados, de 17 a 20 h. Domingos, de 10 a 13 y de 17 a 20 h»; salidas cada 25 minutos; «El servicio es gratuito»; «Se suspende por lluvia»)",
+  "https://lanempla.com/evento/noche-de-jazz-3-2/2027-01-02/ (oficial, agenda de la propia NEMPLA, leída 30/12/2026: Noche de Jazz, sábado 2 de enero de 2027, 23:00, Jorge Newbery 3907; «Todos los sábados a las 23 h. Cada sábado, un proyecto distinto del universo del jazz sube al escenario»; figura «Gratuito»; escuela de música de Chacarita según la agenda importada)",
+  "https://malba.org.ar/evento/lo-que-mas-me-gusta-de-mi/ (oficial, MALBA, leída 30/12/2026: recorrido + taller «Lo que más me gusta de mí», a cargo de Malba Educación; domingos a las 11:00, con inscripción abierta para el 3/1; «Actividad gratuita con inscripción previa. Cupos limitados»; niñas y niños de 5 a 12 años acompañados por una persona adulta; 75 minutos; recorrido por la muestra «Viva Frida» y taller con hoja espejada)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES GRATIS",
+   "SÁBADO Y DOMINGO"
+  ],
+  "en": [
+   "tres",
+   "planes"
+  ],
+  "sello": "SIN GASTAR",
+  "enSello": "gastar",
+  "fecha": "2 Y 3 DE ENERO"
+ },
+ "anclas": {
+  "dias": [
+   "sábado",
+   "noche",
+   "domingo"
+  ],
+  "tres": "tres",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / con cuál arrancás."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "tv1": {
+   "file": "Tranvía Histórico de Buenos Aires 01.jpg"
+  },
+  "tv3": {
+   "file": "Tranvía Histórico de Buenos Aires 03.jpg"
+  },
+  "tv4": {
+   "file": "Tranvía Histórico de Buenos Aires 04.jpg"
+  },
+  "jz1": {
+   "pexels": 359995
+  },
+  "jz2": {
+   "pexels": 3984797
+  },
+  "ma1": {
+   "file": "Fachada del Museo de Arte Latinoamericano de Buenos Aires (MALBA).jpg"
+  },
+  "ma2": {
+   "file": "MALBA-interior-TM.jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "2",
+   "lugar": "Tranvía / Histórico",
+   "barrio": "Caballito",
+   "que": "Paseo en tranvía de época",
+   "nota": "DE TARDE",
+   "punto": [
+    -34.6279,
+    -58.443
+   ],
+   "claves": [
+    "Tranvía",
+    "época"
+   ],
+   "planos": [
+    {
+     "foto": "tv1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "tv3",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "tv4",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ],
+   "evento": "tba-tranvia-historico-de-buenos-aires-a02hf1"
+  },
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "2",
+   "lugar": "Noche de / Jazz",
+   "barrio": "Chacarita",
+   "que": "Jazz en vivo",
+   "nota": "DE NOCHE",
+   "punto": [
+    -34.589,
+    -58.456
+   ],
+   "claves": [
+    "Jazz",
+    "NEMPLA"
+   ],
+   "planos": [
+    {
+     "foto": "jz1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "jz2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "jz1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ],
+   "evento": "teatrina-noche-de-jazz-1aestup"
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "3",
+   "lugar": "MALBA / para chicos",
+   "barrio": "Palermo",
+   "que": "Recorrido y taller",
+   "punto": [
+    -34.5772,
+    -58.4036
+   ],
+   "claves": [
+    "MALBA",
+    "chicos"
+   ],
+   "planos": [
+    {
+     "foto": "ma1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ma2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ma1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ],
+   "evento": "cur-lo-que-mas-me-gusta-de-mi-malba-2027"
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Qué hacemos este finde largo sin gastar? Tres planes gratis para lo que queda."
+  },
+  {
+   "k": "sab",
+   "texto": "El sábado dos, de cinco a ocho de la tarde, subite al Tranvía Histórico de Caballito: un tranvía de época que recorre el barrio, si no llueve."
+  },
+  {
+   "k": "noc",
+   "texto": "Esa misma noche, a las once, hay Noche de Jazz en NEMPLA, la escuela de música de Chacarita, con un proyecto distinto en el escenario."
+  },
+  {
+   "k": "dom",
+   "texto": "Y el domingo, a las once de la mañana, el MALBA, el museo de arte latinoamericano de Palermo, tiene un recorrido y un taller para chicos de cinco a doce años, con inscripción previa."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres son gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos con cuál arrancás."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Cómo pasás este finde largo sin gastar? Te dejo tres planes gratis para lo que queda."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado dos, de cinco a ocho de la tarde, subite al Tranvía Histórico de Caballito, un tranvía de época que recorre el barrio, si no llueve."
+    },
+    {
+     "k": "noc",
+     "texto": "Y esa misma noche, a las once, hay Noche de Jazz en NEMPLA, la escuela de música de Chacarita, con un proyecto distinto cada sábado."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo, a las once de la mañana, el MALBA, el museo de arte latinoamericano de Palermo, tiene un recorrido y un taller para chicos de cinco a doce años, con inscripción previa."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y decime con cuál arrancás."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires este finde largo? Acá van tres planes para lo que queda, sin gastar."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado dos, de cinco a ocho de la tarde, subite al Tranvía Histórico de Caballito, que sale de Emilio Mitre quinientos: es un tranvía de época que recorre el barrio, con salidas cada veinticinco minutos, y se suspende si llueve."
+    },
+    {
+     "k": "noc",
+     "texto": "Esa misma noche, a las once, hay Noche de Jazz en NEMPLA, la escuela de música de Chacarita, en Jorge Newbery tres mil novecientos siete: cada sábado sube al escenario un proyecto distinto del universo del jazz."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo, a las once de la mañana, el MALBA, el museo de arte latinoamericano de Palermo, hace un recorrido por la muestra de Frida Kahlo y un taller para chicos de cinco a doce años, con un adulto. Dura setenta y cinco minutos y es con inscripción previa."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo para el finde y suscribite."
+    }
+   ]
+  }
+ },
+ "remate": "LOS 3, GRATIS"
+}

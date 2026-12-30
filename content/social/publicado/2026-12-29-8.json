@@ -1,0 +1,45 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-29T23:30:00.607Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7724872074912843828",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-29T23:30:03.305Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1525907296162313",
+    "url": "https://www.facebook.com/reel/1525907296162313",
+    "format": "reel",
+    "at": "2026-12-29T23:30:14.777Z",
+    "texto_final": "¿La Casa de los Lirios está en Barcelona? No: está en Balvanera (avenida Rivadavia 2031).\nTiene una fachada ondulada cubierta de flores de lirio que recuerda a Gaudí; la proyectó el ingeniero Eduardo Rodríguez Ortega y la Ciudad la protege de forma integral. ¿La conocías? ¿Y el 31? Más de 60 planes del 31, por hora: https://www.chehagamos.com/fb/agenda/fin-de-ano",
+    "link_final": "https://www.chehagamos.com/fb/agenda/fin-de-ano"
+  },
+  "youtube": {
+    "id": "zSUUIkB1BcI",
+    "url": "https://www.youtube.com/shorts/zSUUIkB1BcI",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-29T23:30:18.704Z",
+    "titulo": "¿La Casa de los Lirios está en Barcelona? No, está en Balvanera #Shorts",
+    "huella": "chehagamos-2026-12-29-8",
+    "texto_final": "La Casa de los Lirios (avenida Rivadavia 2031, Balvanera) tiene la fachada ondulada y cubierta de flores de lirio, como en una obra de Gaudí. La proyectó el ingeniero Eduardo Rodríguez Ortega y la Ciudad la protege de forma integral. ¿Y el 31? Más de 60 planes del 31, por hora: https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors.\n\n#buenosaires #balvanera #gaudi",
+    "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "id": "17960269428035843",
+    "permalink": "https://www.threads.com/@chehagamos/post/DhjQv1IS_C2",
+    "mode": "video",
+    "clave": "texto:b5a34fb16ec61295",
+    "at": "2026-12-29T23:31:01.831Z",
+    "texto_final": "¿La Casa de los Lirios está en Barcelona? No: está en Balvanera (avenida Rivadavia 2031). Tiene una fachada ondulada cubierta de flores de lirio que recuerda a Gaudí; la proyectó el ingeniero Eduardo Rodríguez Ortega y la Ciudad la protege de forma integral. ¿La conocías? ¿Y el 31?\n\nhttps://www.chehagamos.com/th/agenda/fin-de-ano",
+    "link_final": "https://www.chehagamos.com/th/agenda/fin-de-ano"
+  }
+}

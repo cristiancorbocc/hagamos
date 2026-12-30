@@ -886,5 +886,17 @@
     "url": "https://www.pinterest.com/pin/222787512814042055/",
     "sandbox": true,
     "at": "2026-12-29T21:01:31.221Z"
+  },
+  {
+    "clave": "/escapadas/azcuenaga#b",
+    "path": "/escapadas/azcuenaga",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512814043672",
+    "url": "https://www.pinterest.com/pin/222787512814043672/",
+    "sandbox": true,
+    "at": "2026-12-29T23:31:52.138Z"
   }
 ]

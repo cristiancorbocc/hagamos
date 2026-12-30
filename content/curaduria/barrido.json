@@ -1,0 +1,256 @@
+{
+ "nota": "Último barrido de ticketeras y salas del curador. Lo escribe scripts/barrido-curador.mjs; lo mira el parte del orquestador.",
+ "fecha": "2026-12-30",
+ "abrieron": 41,
+ "total": 49,
+ "fuentes": [
+  {
+   "id": "fever",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "ticketek",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "tuentrada",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "plateanet",
+   "estado": "abrio",
+   "via": "firecrawl"
+  },
+  {
+   "id": "alpogo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "entradauno",
+   "estado": "vacia",
+   "motivo": "solo 18 caracteres",
+   "via": "firecrawl"
+  },
+  {
+   "id": "atrapalo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "cc-recoleta",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "malba",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "proa",
+   "estado": "abrio",
+   "via": "firecrawl"
+  },
+  {
+   "id": "museo-moderno",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "bellas-artes",
+   "estado": "rechaza",
+   "motivo": "respondió 403"
+  },
+  {
+   "id": "niceto",
+   "estado": "abrio",
+   "via": "firecrawl"
+  },
+  {
+   "id": "teatro-colon",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-cervantes",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "ccc",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "la-trastienda",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "cafe-vinilo",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "microteatro",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "movistar-arena",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "paseo-la-plaza",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "gran-rex",
+   "estado": "vacia",
+   "motivo": "solo 18 caracteres",
+   "via": "firecrawl"
+  },
+  {
+   "id": "vorterix",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "timbre4",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-ciego",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "teatro-astral",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "multiteatro",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-coliseo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "museo-evita",
+   "estado": "caida",
+   "motivo": "respondió 503"
+  },
+  {
+   "id": "the-roxy",
+   "estado": "rechaza",
+   "motivo": "respondió 403"
+  },
+  {
+   "id": "paseo-la-plaza-terraza",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "estadio-obras",
+   "estado": "abrio",
+   "via": "firecrawl"
+  },
+  {
+   "id": "la-rural-ticket",
+   "estado": "rechaza",
+   "motivo": "respondió 403"
+  },
+  {
+   "id": "movistar-arena-shows",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "tuentrada-gran-rex",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "allaccess-vorterix",
+   "estado": "rechaza",
+   "motivo": "respondió 403"
+  },
+  {
+   "id": "venti-niceto",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "galpon-de-guevara",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "teatro-picadero",
+   "estado": "abrio",
+   "via": "firecrawl"
+  },
+  {
+   "id": "teatro-el-extranjero",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "patio-de-actores",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-el-tinglado",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "tadron-teatro",
+   "estado": "vacia",
+   "motivo": "solo 223 caracteres",
+   "via": "firecrawl"
+  },
+  {
+   "id": "la-pausa-teatral",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "chacarerean-teatre",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "hasta-trilce",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "el-camarin-de-las-musas",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "auditorio-belgrano",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "uniclub",
+   "estado": "abrio",
+   "via": "directo"
+  }
+ ]
+}
