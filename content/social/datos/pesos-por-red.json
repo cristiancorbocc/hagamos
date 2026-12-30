@@ -1007,7 +1007,7 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.184,
+     "peso": 0.183,
      "n": 11,
      "indice": 1.42,
      "estado": "explotar"
@@ -1021,7 +1021,7 @@
     "sin-sufrir": {
      "peso": 0.176,
      "n": 15,
-     "indice": 1.35,
+     "indice": 1.36,
      "estado": "explotar"
     },
     "ciudad-numeros": {
@@ -1082,7 +1082,7 @@
     },
     "Gratis": {
      "n": 16,
-     "seguidores": 1667,
+     "seguidores": 1668,
      "indice": 1.03
     },
     "¿Adiviná dónde es?": {
@@ -1262,40 +1262,40 @@
     },
     "Historia y datos": {
      "n": 26,
-     "seguidores": 2378,
+     "seguidores": 2380,
      "indice": 0.92
     },
     "Paseos": {
      "n": 18,
-     "seguidores": 2710,
+     "seguidores": 2713,
      "indice": 1.43
     },
     "Barrios": {
      "n": 7,
-     "seguidores": 1125,
-     "indice": 1.42
+     "seguidores": 1141,
+     "indice": 1.43
     },
     "Agenda": {
      "n": 8,
-     "seguidores": 112,
+     "seguidores": 113,
      "indice": 0.37
     }
    },
    "turnos": {
     "noche": {
      "n": 75,
-     "seguidores": 7175,
+     "seguidores": 7179,
      "indice": 0.95
     },
     "tarde": {
      "n": 53,
-     "seguidores": 5674,
+     "seguidores": 5677,
      "indice": 1.06
     },
     "mañana": {
      "n": 35,
-     "seguidores": 3524,
-     "indice": 1
+     "seguidores": 3540,
+     "indice": 1.01
     }
    },
    "moldeTema": {
@@ -1332,7 +1332,7 @@
     "sin-molde × Gratis": {
      "n": 4,
      "seguidores": 1313,
-     "indice": 2.3
+     "indice": 2.29
     },
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
@@ -1546,7 +1546,7 @@
     },
     "gratis-y-bueno × Gratis": {
      "n": 11,
-     "seguidores": 332,
+     "seguidores": 333,
      "indice": 0.45
     },
     "mito-o-verdad × Historia y datos": {
@@ -1566,27 +1566,27 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 16,
-     "seguidores": 2058,
+     "seguidores": 2060,
      "indice": 1.24
     },
     "sin-sufrir × Paseos": {
      "n": 13,
-     "seguidores": 1608,
+     "seguidores": 1611,
      "indice": 1.19
     },
     "barrio-que-no × Barrios": {
      "n": 5,
-     "seguidores": 961,
+     "seguidores": 964,
      "indice": 1.57
     },
     "a-o-b × Paseos": {
      "n": 5,
      "seguidores": 1102,
-     "indice": 1.75
+     "indice": 1.74
     },
     "se-termina × Agenda": {
      "n": 7,
-     "seguidores": 100,
+     "seguidores": 101,
      "indice": 0.4
     },
     "a-o-b × Cultura": {
@@ -1606,8 +1606,8 @@
     },
     "sin-molde × Barrios": {
      "n": 2,
-     "seguidores": 164,
-     "indice": 0.93
+     "seguidores": 177,
+     "indice": 0.95
     }
    }
   },

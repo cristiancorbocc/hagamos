@@ -9,7 +9,7 @@
 ## Personas al sitio por pieza (GA4, últimos 28 días, hasta ayer; personas = sesiones desde Argentina)
 - 2026-12-06-8 · 1 persona (Threads 1; por página y día) · /lugares/tipo/coctelerias
 - Por destino: /lugares/tipo/… 1 persona.
-- Sin pieza: 48 personas (bio o perfil de Instagram 41, WhatsApp 5, sin pieza que coincida 2). Total desde redes: 49 personas.
+- Sin pieza: 51 personas (bio o perfil de Instagram 44, WhatsApp 5, sin pieza que coincida 2). Total desde redes: 52 personas.
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 39 (antes 47).
@@ -90,7 +90,7 @@
   - Rinde: moldes barrio-que-no (1.43, n=7) · ciudad-numeros (1.22, n=15) · a-o-b (1.08, n=11); temas Experiencia distinta (1.69, n=2) · Barrios (1.59, n=5) · Historia y datos (1.26, n=21); turnos tarde (1.08, n=54); gancho brecha de curiosidad (~269).
   - Cambiar: moldes marca (0.59, n=5) · gratis-y-bueno (0.74, n=9) · se-termina (0.74, n=6); temas Marca (0.65, n=3) · Presentación (0.71, n=3) · San Telmo (0.72, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=163
-  - Rinde: moldes barrio-que-no (1.95, n=7) · a-o-b (1.42, n=11) · ciudad-numeros (1.41, n=17); temas Comer (2.06, n=2) · Salir (1.67, n=2) · Noche (1.46, n=2); turnos tarde (1.06, n=53); gancho brecha de curiosidad (~133).
+  - Rinde: moldes barrio-que-no (1.95, n=7) · a-o-b (1.42, n=11) · ciudad-numeros (1.41, n=17); temas Comer (2.06, n=2) · Salir (1.67, n=2) · Noche (1.46, n=2); turnos tarde (1.06, n=53) · mañana (1.01, n=35); gancho brecha de curiosidad (~133).
   - Cambiar: moldes se-termina (0.41, n=8) · marca (0.43, n=8) · gratis-y-bueno (0.5, n=11); temas Agenda (0.37, n=8) · Marca (0.42, n=7) · Palermo (0.65, n=6); molde × tema a evitar se-termina × Agenda (0.4, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
