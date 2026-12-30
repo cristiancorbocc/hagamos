@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-30",
  "metrica": "rendimiento por pieza",
- "observaciones": 100,
+ "observaciones": 101,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -47,27 +47,27 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.185,
+   "peso": 0.188,
    "n": 12,
    "indice": 1.31,
    "estado": "explotar"
   },
   "barrio-que-no": {
-   "peso": 0.214,
-   "n": 7,
-   "indice": 1.54,
+   "peso": 0.207,
+   "n": 8,
+   "indice": 1.46,
    "estado": "explotar"
   },
   "sin-sufrir": {
-   "peso": 0.194,
+   "peso": 0.196,
    "n": 16,
    "indice": 1.38,
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.192,
+   "peso": 0.195,
    "n": 17,
-   "indice": 1.36,
+   "indice": 1.37,
    "estado": "explotar"
   },
   "escapada-sin-auto": {
@@ -92,7 +92,7 @@
  "temas": {
   "Historia y datos": {
    "n": 27,
-   "seguidores": 26.6,
+   "seguidores": 26.8,
    "indice": 1.05
   },
   "Agenda": {
@@ -103,17 +103,17 @@
   "San Telmo": {
    "n": 1,
    "seguidores": 1.8,
-   "indice": 1.23
+   "indice": 1.24
   },
   "Barrios": {
-   "n": 5,
-   "seguidores": 8.5,
-   "indice": 1.51
+   "n": 6,
+   "seguidores": 9.1,
+   "indice": 1.41
   },
   "Paseos": {
    "n": 19,
-   "seguidores": 29.4,
-   "indice": 1.56
+   "seguidores": 29.5,
+   "indice": 1.57
   },
   "Cultura": {
    "n": 2,
@@ -123,7 +123,7 @@
   "Gratis": {
    "n": 13,
    "seguidores": 6.7,
-   "indice": 0.63
+   "indice": 0.64
   },
   "Plan para hoy": {
    "n": 6,
@@ -148,12 +148,12 @@
   "Caballito": {
    "n": 1,
    "seguidores": 1.3,
-   "indice": 1.1
+   "indice": 1.11
   },
   "Comer y beber": {
    "n": 4,
    "seguidores": 3.9,
-   "indice": 1.02
+   "indice": 1.03
   },
   "Entretenimiento": {
    "n": 1,
@@ -163,13 +163,13 @@
  },
  "turnos": {
   "noche": {
-   "n": 48,
-   "seguidores": 45.8,
-   "indice": 1.02
+   "n": 49,
+   "seguidores": 46.5,
+   "indice": 1.01
   },
   "tarde": {
    "n": 32,
-   "seguidores": 33.4,
+   "seguidores": 33.5,
    "indice": 1.11
   },
   "mañana": {

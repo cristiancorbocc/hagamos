@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T21:31:27.959Z",
+ "fetchedAt": "2026-12-30T23:31:53.004Z",
  "dias": {
   "2026-12-24": {
    "generado": "2026-12-22",
@@ -417,7 +417,7 @@
      "stem": "2027-01-02-7",
      "molde": "ciudad-numeros",
      "rol": "rinde",
-     "motivo": "rinde 1.36 (1 = promedio; 17 piezas)",
+     "motivo": "rinde 1.37 (1 = promedio; 17 piezas)",
      "mundo": "comer"
     },
     {
@@ -433,7 +433,7 @@
      "stem": "2027-01-02-4",
      "molde": "barrio-que-no",
      "rol": "rinde",
-     "motivo": "rinde 1.54 (1 = promedio; 7 piezas)"
+     "motivo": "rinde 1.46 (1 = promedio; 8 piezas)"
     }
    ]
   }

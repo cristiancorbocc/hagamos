@@ -946,5 +946,17 @@
     "url": "https://www.pinterest.com/pin/222787512814057427/",
     "sandbox": true,
     "at": "2026-12-30T20:30:02.275Z"
+  },
+  {
+    "clave": "/escapadas/salto#a",
+    "path": "/escapadas/salto",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512814059538",
+    "url": "https://www.pinterest.com/pin/222787512814059538/",
+    "sandbox": true,
+    "at": "2026-12-30T23:31:52.212Z"
   }
 ]

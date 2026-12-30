@@ -1,81 +1,91 @@
 {
-  "fetchedAt": "2026-12-30T21:30:06.388Z",
+  "fetchedAt": "2026-12-30T23:30:05.758Z",
   "account": {
-    "likes_count": 618,
-    "video_count": 173,
     "follower_count": 54,
-    "following_count": 1
+    "following_count": 1,
+    "likes_count": 620,
+    "video_count": 174
   },
   "videos": [
     {
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7725218334978919687?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Mito o verdad? El Teatro Ópera, en Corrientes, fue el primer teatro porteño con luz de gas. Mirá el video, contá cuántas acertás y mandáselo a quien siempre dice «vamos a ver un musical». #buenosaires #corrientes #mitooverdad #teatro ",
+      "view_count": 26,
       "comment_count": 0,
-      "create_time": 1798656594,
-      "id": "7725171187281693959",
+      "create_time": 1798667566,
+      "id": "7725218334978919687",
+      "like_count": 1,
+      "share_count": 0
+    },
+    {
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7725171187281693959?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Teatro Regio o Teatro Avenida? Uno en la avenida Córdoba, desde 1929, con estilo barroco español. El otro en la Avenida de Mayo, desde 1908, con sala en herradura. Comentá A o B, y bancate los comentarios. #buenosaires #teatro #quehacer #avenidademayo ",
-      "view_count": 43
+      "view_count": 61,
+      "comment_count": 0,
+      "create_time": 1798656594,
+      "id": "7725171187281693959"
     },
     {
+      "comment_count": 0,
+      "create_time": 1798645990,
+      "id": "7725125670111612178",
       "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7725125670111612178?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿La Catedral Anglicana está en Londres? No: está en San Nicolás, en 25 de Mayo 276. Se inauguró en 1831 y es el templo protestante más antiguo de América Latina. Mandáselo a quien no te lo va a creer. Fotos ilustrativas. #buenosaires #sannicolas #catedralanglicana #monumentohistorico ",
-      "view_count": 70,
-      "comment_count": 0,
-      "create_time": 1798645990,
-      "id": "7725125670111612178"
+      "view_count": 77
     },
     {
+      "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7725056782510591239?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Querés ver tres rarezas porteñas sin pagar entrada? Tres paseos gratis, uno por día. Viernes 1: la calle Butteler, en Parque Chacabuco, con forma de X y una plaza en el medio. Sábado 2: la Iglesia Transparente (Tinogasta 5850), en Villa Real, con ventanales de colores. Domingo 3: el Palacio de los Bichos (Campana 3220), en Villa del Parque, con animales en sus paredes. Los tres se miran desde la calle. Guardalo y contanos con cuál arrancás. ¿Y el 31? Más de 60 planes del 31, por hora: link en el perfil. #buenosaires #gratis #planes ",
-      "view_count": 71,
+      "view_count": 79,
       "comment_count": 0,
       "create_time": 1798629958,
-      "id": "7725056782510591239",
-      "like_count": 1
+      "id": "7725056782510591239"
     },
     {
-      "id": "7724913915368606994",
-      "like_count": 5,
-      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724913915368606994?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Cuántos años de historia argentina recorre el Museo de la Casa Rosada, en Monserrat? ¡Unos doscientos! Va de la Revolución de Mayo de 1810 a la actualidad. Ocupa el sitio del fuerte de Buenos Aires del siglo XVIII y de la Aduana Taylor, conserva muros de ladrillo de 1855 y exhibe el mural Ejercicio Plástico de David Alfaro Siqueiros. ¿Ya fuiste? Contanos en los comentarios. Más datos así: link en el perfil.",
       "view_count": 135,
       "comment_count": 0,
-      "create_time": 1798596693
+      "create_time": 1798596693,
+      "id": "7724913915368606994",
+      "like_count": 5,
+      "share_count": 0
     },
     {
-      "view_count": 151,
-      "comment_count": 0,
-      "create_time": 1798589103,
-      "id": "7724881334270807314",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724881334270807314?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿La Casa de los Lirios está en Barcelona? No: está en Balvanera, en Rivadavia 2031, con una fachada ondulada cubierta de flores de lirio que recuerda a las obras de Gaudí. Guardalo y mandáselo a quien no te lo va a creer. #buenosaires #balvanera #gaudi #casadeloslirios "
+      "title": "¿La Casa de los Lirios está en Barcelona? No: está en Balvanera, en Rivadavia 2031, con una fachada ondulada cubierta de flores de lirio que recuerda a las obras de Gaudí. Guardalo y mandáselo a quien no te lo va a creer. #buenosaires #balvanera #gaudi #casadeloslirios ",
+      "view_count": 152,
+      "comment_count": 0,
+      "create_time": 1798589103,
+      "id": "7724881334270807314"
     },
     {
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724844365927025928?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿En qué barrio está el Museo Casa Carlos Gardel? ¿Y el Monte de Piedad? ¿Y el del Automóvil? Mandáselo a quien va a errar en todas. #buenosaires #barriosporteños #museos #carlosgardel ",
       "view_count": 149,
       "comment_count": 0,
       "create_time": 1798580522,
       "id": "7724844365927025928",
-      "like_count": 1,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724844365927025928?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿En qué barrio está el Museo Casa Carlos Gardel? ¿Y el Monte de Piedad? ¿Y el del Automóvil? Mandáselo a quien va a errar en todas. #buenosaires #barriosporteños #museos #carlosgardel "
+      "like_count": 1
     },
     {
+      "comment_count": 0,
+      "create_time": 1798569688,
       "id": "7724797907710266632",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724797907710266632?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Querés arrancar el año paseando gratis? Viernes 1 (feriado), Villa Devoto; sábado 2, Pasaje Lanín, en Barracas; domingo 3, Plaza Clemente, en Colegiales. Confirmalo en la fuente antes de ir. #buenosaires #gratis #planes #paseos ",
-      "view_count": 2,
-      "comment_count": 0,
-      "create_time": 1798569688
+      "view_count": 2
     },
     {
       "like_count": 1,
@@ -88,42 +98,42 @@
       "id": "7724754383069629703"
     },
     {
+      "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724695413021838610?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Hielo en pleno verano en Fantasy Skate (Villa Devoto) o volante de carrera en IronDriver (Palermo)? Comentá A o B y bancate los comentarios. Los dos son con entrada paga: confirmá días y turnos en la fuente. #buenosaires #planes #quehacer #palermo ",
       "view_count": 107,
       "comment_count": 0,
       "create_time": 1798545813,
-      "id": "7724695413021838610",
-      "like_count": 0
+      "id": "7724695413021838610"
     },
     {
+      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724526208507055367?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Se te acaba diciembre y no hiciste nada? El cascanueces se despide del Teatro Colón el martes 29 a las 20 h, Bebop Club cierra su ciclo de soul el miércoles 30 a las 22.30 h y Blow Up Reloaded termina el domingo 3 de enero en La Rural. Confirmalo en la fuente antes de ir. #buenosaires #planes #agenda #teatrocolon",
       "view_count": 12,
       "comment_count": 0,
       "create_time": 1798506452,
       "id": "7724526208507055367",
-      "like_count": 1,
-      "share_count": 0
+      "like_count": 1
     },
     {
-      "comment_count": 0,
-      "create_time": 1798501040,
       "id": "7724503020913937671",
       "like_count": 3,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724503020913937671?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿En qué barrio está el Abasto Shopping? ¿Y las Galerías Pacífico? ¿Y el Movistar Arena? Jugá las tres rondas y contanos cuántas acertaste. #buenosaires #barriosporteños #porteños #movistararena ",
-      "view_count": 234
+      "view_count": 234,
+      "comment_count": 0,
+      "create_time": 1798501040
     },
     {
       "title": "¿Cuántos años tiene la Basílica de Nuestra Señora del Pilar, en Recoleta? ¡Doscientos noventa y cuatro! Se inauguró en 1732 y su altar mayor tiene ornamentación inca del Alto Perú, muy ricamente trabajado en plata. ¿La viste de cerca alguna vez? #buenosaires #recoleta #datos #basilicadelpilar ",
-      "view_count": 160,
+      "view_count": 172,
       "comment_count": 0,
       "create_time": 1798494394,
       "id": "7724474540650220806",
-      "like_count": 4,
+      "like_count": 5,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724474540650220806?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
@@ -138,54 +148,54 @@
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724436825795726600?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
+      "title": "3 planes gratis esta semana. Guardalo. Más planes gratis: link en el perfil. #buenosaires #gratis #planes ",
       "view_count": 73,
       "comment_count": 0,
       "create_time": 1798473995,
       "id": "7724386932817546503",
       "like_count": 0,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724386932817546503?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "3 planes gratis esta semana. Guardalo. Más planes gratis: link en el perfil. #buenosaires #gratis #planes "
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724386932817546503?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
+      "id": "7724386140827962631",
+      "like_count": 14,
+      "share_count": 1,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724386140827962631?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Quién pintó La Boca de todos los colores? La historia empieza con los inmigrantes del puerto y sigue con un chico que llegó con medio pañuelo: Benito Quinquela Martín. ¿Y vos, qué conocés de La Boca? #laboca #historia  #caminito #historia",
       "view_count": 456,
       "comment_count": 0,
-      "create_time": 1798473812,
-      "id": "7724386140827962631",
-      "like_count": 14,
-      "share_count": 1
+      "create_time": 1798473812
     },
     {
-      "create_time": 1798458594,
       "id": "7724320743600786695",
       "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724320743600786695?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Lunes y ya necesitás aire? Tres planes en el Parque de los Niños, en Núñez, sobre el Río de la Plata. 1. Caminá el paseo junto al agua. 2. Según la Ciudad, tiene bicisendas: llevá la bici o los rollers. 3. Armá un picnic: hay mesas para eso. De yapa: una pasarela lo conecta con la costa de Vicente López. Confirmá el horario antes de ir. Guardalo y mandáselo a quien siempre dice que en la ciudad no hay verde. Más planes: link en el perfil. Fotos ilustrativas.",
-      "view_count": 226,
-      "comment_count": 0
+      "view_count": 228,
+      "comment_count": 0,
+      "create_time": 1798458594
     },
     {
+      "like_count": 2,
+      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724154884282404103?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Querés arrancar la semana sin gastar en entrada? Lunes, las fotos de árboles de Ángela Copello en la Casa de la Cultura. Martes, Estado de Asamblea en ArtHaus. Miércoles, recorrido por las fotos de José Luis Perotta en el Museo de la Ciudad. Confirmalo en la fuente antes de ir. #buenosaires #gratis #planes #cultura",
       "view_count": 155,
       "comment_count": 0,
       "create_time": 1798419974,
-      "id": "7724154884282404103",
-      "like_count": 2,
-      "share_count": 0
+      "id": "7724154884282404103"
     },
     {
-      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724132098323287304?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Domingo a la noche y mañana se labura? Cerrá el finde en la Plaza Lavalle, en San Nicolás, frente a Tribunales: fútbol tenis, teqball, calistenia al aire libre y hamacas con forma de bailarinas. Confirmá el horario antes de ir. #buenosaires #sannicolas #paseos #plazalavalle ",
       "view_count": 11,
       "comment_count": 0,
       "create_time": 1798414658,
       "id": "7724132098323287304",
-      "like_count": 0
+      "like_count": 0,
+      "share_count": 0
     },
     {
       "share_count": 1,
@@ -196,16 +206,6 @@
       "create_time": 1798412796,
       "id": "7724124035214347528",
       "like_count": 12
-    },
-    {
-      "comment_count": 0,
-      "create_time": 1798396739,
-      "id": "7724055066851806482",
-      "like_count": 2,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724055066851806482?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Se te termina el finde largo y no sabés adónde ir? Van tres planes gratis que se terminan en diciembre: cine africano hoy domingo 27 en el Museo del Cine, milonga con clase de tango el lunes 28 y taller de escritura el martes 29 en la Casa de la Cultura, siempre a las 18 h. Confirmalo en la fuente antes de ir. #buenosaires #gratis #planes #milonga",
-      "view_count": 285
     }
   ]
 }
