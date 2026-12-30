@@ -2353,7 +2353,7 @@
       "barrio": "Varios",
       "tipo": "boleteria",
       "estado": "ok",
-      "nota": "Boletería de música electrónica. De 12 eventos de portada, 5 son en CABA (Acceso Punta Carrasco y Vox); el resto es Mar del Plata, La Plata y Mendoza: hay que filtrar por ciudad. Solo Ultra escribe el año; en los demás lo deduje. El 30/12 mostraba 5 y faltaban 5.",
+      "nota": "Boletería de música electrónica. De 12 eventos de portada, 5 son en CABA (Acceso Punta Carrasco y Vox); el resto es Mar del Plata, La Plata y Mendoza: hay que filtrar por ciudad. Solo Ultra escribe el año; en los demás se deduce. Leerla en https://wearebombo.com/eventos/ar (fecha, lugar y ciudad, sin hora); las fichas piden una verificación de seguridad: no forzar. El 30/12 mostraba 5 y faltaban 5.",
       "vertical": "ticketeras",
       "acceso": "libre",
       "revisado": "2026-12-30",
