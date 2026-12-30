@@ -69,7 +69,8 @@ para sumar o sacar actividades.
    0. **Los lunes, radar de fuentes** (dueño, 12/12/2026: "Que pueda encontrarlos sólo"): antes del barrido, buscá
       salas, ciclos y organizadores que no están en el catálogo (también cuentas de Instagram para las pistas), validalos y
       sumalos o proponé un robot. Firecrawl hasta 10 páginas por lunes. Paso a paso en
-      `docs/PROTOCOLO_CURADURIA.md`, "Radar semanal de fuentes"; lo anotás en `content/curaduria/radar-fuentes.md`;
+      `docs/PROTOCOLO_CURADURIA.md`, "Radar semanal de fuentes"; lo anotás en `content/curaduria/radar-fuentes.md` (leelo antes
+      de buscar: dice qué se descartó, qué vuelve este mes y qué quedó sin comprobar);
    3. **Auto-aprendizaje:** cada fuente oficial nueva que te dio un plan válido (sala, centro cultural, organizador,
       ticketera) se suma al catálogo con `vertical`, `acceso`, `estado`, `alta` y `origen: "descubrimiento"`.
       Medios, blogs, agregadores y redes no entran como fuente;

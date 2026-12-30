@@ -1,5 +1,20 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Fuentes de la agenda: de 156 a 246, y por qué el radar no sumaba (30/12/2026, dueño)
+
+- **Dueño:** «me gustaría entender si nosotros tenemos todas las fuentes confiables habidas y por haber» y «tenemos que hacer un research al menos cada una
+  semana sobre nuevas fuentes oficiales y lugares donde nosotros podamos sacar información con alta veracidad […] No puede ser que no tengamos todas las
+  fuentes y solamente tengamos 156».
+- **Respuesta:** no están todas, y no se puede probar que estén: no hay una lista oficial completa y mucho se anuncia solo en redes.
+- **Qué entra:** 67 fuentes oficiales nuevas (la sala, el organizador, la boletería o el Estado), abiertas y con planes vigentes, y 37 en receso con el mes para volver. De las 47
+  pendientes, 10 pasan a `ok` y 14 salen: medios, agregadores, repetidas y dominios que no existen. Quedan 246.
+- **Qué no:** los planes de esas fuentes todavía no están cargados. Se vieron unos 170 que faltan, además de 109 puestos de ferias barriales.
+- **Por qué el radar sumó 4 en 18 días:** iba al final de la corrida de las 01:00, que se corta por cupo, y esa rutina no tiene permiso para escribir el catálogo.
+  Detalle y arreglo en `docs/PROTOCOLO_CURADURIA.md`, «Radar semanal de fuentes».
+- **Firecrawl y Meta (dueño, 30/12):** «me gustaría que Firecrawl sirva para la web solamente. Si podemos hacerlo con Meta, hagámoslo con Meta», con «cuidado de no usar la
+  API muchas veces». Esta búsqueda no usó ninguno de los dos y las cuentas de Instagram por noche no cambian.
+- **Registro:** `content/curaduria/radar-fuentes.md` (sumadas, en receso, descartadas y sin comprobar) y `radar-busquedas.md` (621 búsquedas hechas).
+
 ## Redes: portadas con caricaturas propias desde el 01/01/2027 (29 y 30/12/2026; estilo y seis primeras aprobadas)
 
 - **Dueño:** «hay que desarrollar algo medio caricaturesco, por lo menos para las portadas […] No una templetización como veo en todos lados»;
