@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Mejora diaria (30/12/2026)
+
+- **Revisión rotativa:** 10 lugares del lote con `verified` 30/12 (Café Berlin, Untertürkheim, Chascomús, Gricel, Sunderland, Villa Malcolm, Fortabat, Crobar, Crystal Bar, Cuervo Café). Sunderland: fuentes discrepan 3151/3161, se dejó 3161 (ver learnings-log). Crobar y Crystal Bar: web oficial sin dirección o bloqueada; confirmado por búsqueda.
+- **Lugares nuevos:** 10 (Lula, Pantón, Carmen, Abreboca, Silvino, Kamay Casa Gardel, Boulder Parque Chas, El Antojo, Bodegón Sahores, Doña Cocina), barrios Villa Ortúzar, Villa Urquiza, Boedo, Chacarita, Balvanera, Villa del Parque, Almagro. Total 871. Sin foto real (placa/referencia). Coordenadas de Silvino, Kamay y Carmen aproximadas: revisar. Meta 10x: 871 de 750 de base contada en lugares; sigue la cuenta de experiencias.
+- **Blog:** guía nueva `escape-rooms-en-buenos-aires` (6 salas, fuentes secundarias porque los sitios oficiales no abrían).
+- **Prioridades del analista:** tarea fija 7 (entretenimiento pago) atendida con la guía de escape rooms.
+- **Propuestas aprobadas:** ninguna; no hubo mejora de UX extra hoy.
+- **Propuestas nuevas:** #56 "Después de medianoche" en fin de año, #57 piletas con respuesta directa y FAQ, #58 plan de Reyes por WhatsApp.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
 ## Reporte de Boardbuster: el gráfico semanal es una línea desde que salió la tarjeta (29/12/2026, dueño)
 
 - **Dueño:** «Me gustaría que el gráfico semanal sea una timeline. El resto ok» y, al ver la primera versión (puntos sobre una raya): «debería ser

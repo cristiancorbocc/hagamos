@@ -5333,5 +5333,12 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:El_Zanj%C3%B3n.jpg"
+ },
+ "blog-escape-rooms-en-buenos-aires-01": {
+  "file": "Escape Room - \"The Expedition\" (Escape Quest Bethesda).jpg",
+  "author": "Hudson Bloom",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Escape_Room_-_%22The_Expedition%22_(Escape_Quest_Bethesda).jpg"
  }
 };
