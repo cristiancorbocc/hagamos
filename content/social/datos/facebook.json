@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-30T20:44:27.182Z",
+  "fetchedAt": "2026-12-30T21:31:18.018Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122115371565566504",
+      "createdAt": "2026-12-30T21:30:40+0000",
+      "url": "https://www.facebook.com/reel/1656390552234099/",
+      "text": "¿Miércoles, saliste del laburo y querés caminar?\nEl Parque Carlos Thays, en Recoleta, tiene más de cuatro hectáreas, esculturas de Marta Minujín, Fernando Boter",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122115342969566504",
       "createdAt": "2026-12-30T18:30:42+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-27T22:58:14+0000",
       "url": "https://www.facebook.com/reel/1750372426684374/",
       "text": "¿Borges laburó en la Biblioteca Miguel Cané? Sí.\nQueda en Boedo (Carlos Calvo 4319) y es la primera biblioteca municipal de la Ciudad. Entre 1937 y 1946 trabajó",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122114465481566504",
-      "createdAt": "2026-12-27T18:31:00+0000",
-      "url": "https://www.facebook.com/reel/2397059047714209/",
-      "text": "Tres planes gratis que se terminan en diciembre:\nLe Wazzou polygame en el Museo del Cine (domingo 27, 18 h), la Milonga de Campeones en la Casa de la Cultura (l",
       "reactions": 0,
       "comments": 0,
       "shares": 0
