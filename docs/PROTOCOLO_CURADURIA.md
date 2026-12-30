@@ -146,11 +146,13 @@ fuentes en 18 días y cómo se corrige.
   (`docs/RUTINAS_NUBE.md`), no el catálogo ni el registro.
 - **El barrido diario mira solo `ticketeras` y `salas`.** Las otras verticales (agenda pública, cine, ferias, experiencias, gastronomía) no las lee
   ningún robot: una fuente nueva de esos rubros no trae planes hasta que alguien la abre.
-- **Cómo se hace:** la búsqueda semanal va en una corrida propia, con permiso para `content/fuentes-curaduria.json` y `content/curaduria/`. Primero se
-  lee `radar-fuentes.md` (lo descartado, lo que vuelve este mes y lo que quedó sin comprobar) y `radar-busquedas.md`; después se busca por rubro y por
-  barrio, y en la misma corrida se cargan los planes de las fuentes que no son `ticketeras` ni `salas`.
-- **Robots de IA vedados por nombre:** si el robots.txt deja pasar a `*` pero prohíbe a ClaudeBot (Andreani, Hipódromo de Palermo, Liga de Básquet,
-  URBA, Open House), los curadores no abren el sitio: `acceso: "solo-busqueda"`.
+- **Quién la hace, desde el 04/01/2027:** una rutina aparte, los lunes a las 14:13, fuera de la corrida de la noche. Lee este registro, busca y deja un informe
+  para el dueño; **no escribe en el repo**. Con su sí, las fuentes se suman en un PR. **El curador de la noche no repite el radar de los lunes:** usa ese tiempo en el
+  barrido y en cargar planes. Los pasos 1 a 5 de arriba quedan como guía de esa búsqueda.
+- **Cómo se hace:** primero se lee `radar-fuentes.md` (lo descartado, lo que vuelve este mes y lo que quedó sin comprobar) y `radar-busquedas.md`; después se busca por rubro y por
+  barrio, y con el PR de las fuentes se cargan los planes de las fuentes que no son `ticketeras` ni `salas`.
+- **Robots de IA vedados por nombre:** si el robots.txt deja pasar a `*` pero prohíbe a ClaudeBot (Andreani, Fantasy Skate, Hipódromo de Palermo, Liga de Básquet,
+  URBA, Open House), los curadores no abren el sitio: `acceso: "solo-busqueda"`, y `estado: "bloquea"` si el lugar está activo.
 
 ## Agenda anual de la Ciudad: fecha y lugar (dueño, 11/12/2026)
 La agenda anual de la Ciudad (`linda.buenosaires.gob.ar/agenda-anual/<año>?mes=<mes>`, fuente `linda-agenda-anual`)

@@ -6,7 +6,7 @@ ya hechas, literales, están en `radar-busquedas.md`. Una sección por corrida, 
 
 ## 30/12/2026: búsqueda por rubro y por barrio (dueño: «No puede ser que no tengamos todas las fuentes y solamente tengamos 156»)
 
-- **Sumadas 67 fuentes oficiales**, abiertas una por una (algunas en copia guardada del 28 al 30/12), con planes vigentes. **37 más quedan en receso** (`dormida`), con el mes para volver.
+- **Sumadas 65 fuentes oficiales**, abiertas una por una (algunas en copia guardada del 28 al 30/12), con planes vigentes. **Otras 2, Andreani y Fantasy Skate, quedan en `bloquea`:** su robots.txt prohíbe por nombre a ClaudeBot (revisado en los 88 sitios del lote). **37 más quedan en receso** (`dormida`), con el mes para volver.
 - **Verificadas las 47 pendientes** (41 `por-verificar`, 3 `caida`, 3 `js`): 10 pasan a `ok`; 14 salen del catálogo (medios, agregadores, repetidas y dominios que no existen).
 - **Qué se puede medir:** cuántos planes muestra cada fuente y cuántos faltan en la guía. **Qué no:** cuántos planes hay en toda la Ciudad. No existe una lista oficial
   completa, y mucho del off, las peñas, los clubes de barrio y las milongas se anuncia solo en redes. Nunca escribir que están todas.
@@ -51,7 +51,7 @@ En los otros no apareció una web propia con agenda.
 | [Border](https://www.border.com.ar/programacion) | Palermo | teatro | 12 | 3 | Tornado Day (sin fecha en el listado) |
 | [Crobar (Club, Studio y El Jardín)](https://www.crobar.com.ar/fechas) | Palermo | noche | 4 | 3 | Tomas Station & Gulp (El Jardín) (2027-01-02) |
 | [Palacio Barolo Tours](https://palaciobarolotours.com.ar/category/visitas-guiadas/) | Monserrat | paseos | 3 | 3 | Tour nocturno al Palacio Barolo (fijo: miércoles a lunes, hora según reserva) |
-| [Fundación Andreani](https://www.fundacionandreani.org.ar/actuales-%28e419%29) | La Boca | museos y muestras | 3 | 3 | Los y las inocentes (Sylvie Blocher) (fijo: miércoles a domingos 12 a 19 h) |
+| [Fundación Andreani](https://www.fundacionandreani.org.ar/actuales-%28e419%29) | La Boca | museos y muestras | 3 | 3 | Los y las inocentes (Sylvie Blocher) (fijo: miércoles a domingos 12 a 19 h). **Bloquea a ClaudeBot: no abrir** |
 | [La Biblioteca Café](https://www.labibliotecacafe.com.ar/) | Retiro | música | 12 | 2 | Analía Goldberg / Piano y voz (2027-01-03) |
 | [Sala Orsai (Entradas Orsai)](https://entradas.orsai.org/) | San Nicolás | humor | 6 | 2 | Flor Sichel - Todas las exigencias del mundo (2027-01-15 20:00) |
 | [Museo Xul Solar](https://www.xulsolar.org.ar/) | Recoleta | museos y muestras | 2 | 2 | Museo Xul Solar: colección permanente (fijo: martes a viernes 12 a 20 h, sábados 12 a 19 h) |
@@ -85,7 +85,7 @@ En los otros no apareció una web propia con agenda.
 | [Colón Fábrica](https://teatrocolon.org.ar/colon-fabrica/) | La Boca | museos y muestras | 1 | 1 | Visita a Colón Fábrica (fijo: todos los días, feriados incluidos, 10 a 18 h; martes gratis en dos turnos) |
 | [MotoGP Gran Premio Ciudad de Buenos Aires (Fantix)](https://motogp.fantixtickets.com/) | Villa Riachuelo | deporte | 1 | 1 | MotoGP Gran Premio Ciudad de Buenos Aires 2027 (2027-04-09 al 2027-04-11) |
 | [La Casa de D10S (primera casa de Maradona)](https://lacasaded10s.com/) | La Paternal | museos y muestras | 1 | 1 | Visita a La Casa de D10S (fijo: martes, jueves y sábado 11 a 18 h; miércoles y viernes 13 a 18 h) |
-| [Fantasy Skate, pista de hielo techada](https://fantasyskate.com.ar/) | Villa Devoto | deporte | 1 | 1 | Patinaje recreativo sobre hielo (fijo: lunes 10 a 21 h; martes 11 a 20 h; miércoles y jueves 10 a 20 h; viernes 10 a 1 h; sábados 13 a 1 h; domingos 12 a 20 h) |
+| [Fantasy Skate, pista de hielo techada](https://fantasyskate.com.ar/) | Villa Devoto | deporte | 1 | 1 | Patinaje recreativo sobre hielo (fijo: lunes 10 a 21 h; martes 11 a 20 h; miércoles y jueves 10 a 20 h; viernes 10 a 1 h; sábados 13 a 1 h; domingos 12 a 20 h). **Bloquea a ClaudeBot: no abrir** |
 | [Maratón de Buenos Aires (42K y 21K)](https://www.maratondebuenosaires.com/) | Palermo | deporte | 1 | 1 | 42K de Buenos Aires (2027-09-19) |
 | [Buenos Aires Street Art](https://buenosairesstreetart.com/street-art-tours/) | Varios | paseos | 1 | 1 | Regular Walking Tours (BA Street Art Tour) (fijo: martes, jueves y sábados 14 h) |
 | [Lumiverse](https://lumiverse.com.ar/) | Villa Crespo | experiencias | 1 | 1 | Lumiverse: juegos interactivos de 1 hora (El piso es lava, Misión láser, Basket Flow) (fijo: mar y mié 16-22, jue 16-23, vie 16-00, sáb 13-00, dom y feriados 13-22) |
