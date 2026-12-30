@@ -155,14 +155,27 @@
     "tarea": "Turista que solo lee inglés: encontrar qué hacer esta semana",
     "desde": "/en",
     "logro": "una actividad de esta semana en inglés, sin caer en español sin aviso",
-    "toques": 3
+    "toques": 3,
+    "ultima": {
+      "fecha": "2026-12-30",
+      "resultado": "ok",
+      "toques": 3,
+      "pantallas": 0
+    }
   },
   {
     "id": "jugar-entre-amigos",
     "tarea": "Empezar un juego con amigos",
     "desde": "/",
     "logro": "primera pregunta o turno en pantalla",
-    "toques": 4
+    "toques": 4,
+    "ultima": {
+      "fecha": "2026-12-30",
+      "resultado": "con-trabas",
+      "toques": 6,
+      "pantallas": 0,
+      "traba": "6 toques contra meta 4: entre armar la partida y la primera pregunta hay dos pantallas de explicación (Antes de empezar y Ronda 1) con un botón cada una"
+    }
   },
   {
     "id": "publicar-evento",

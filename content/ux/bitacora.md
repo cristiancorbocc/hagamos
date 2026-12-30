@@ -3,6 +3,14 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (30/12/2026) · las dos tareas de una persona real
+
+- Producción (6:00): `visual.json` y `flujos.json` sin problemas. Local: `build` y `qa:flujos` 22 de 22 en verde. Sin cambios de código hoy: no se corrió `check` ni `qa:visual`.
+- **Tarea 1 · turista que solo lee inglés: encontrar qué hacer esta semana (meta 3): ok, 3 toques, 0 pantallas bajadas.** Pasos: "What’s on" → "Live music" → "Bruno Castiglioni" → ficha con día, hora y lugar. La lista avisa que los títulos y la ficha están en español; la ficha trae "EN, read in English" arriba. Sin trabas; probada en claro (oscuro y lento quedan para otro día).
+- **Tarea 2 · empezar un juego con amigos (meta 4): con trabas, 6 toques, 0 pantallas bajadas.** Pasos: "Juegos" → "FAMOSO POR BARRIO" → "ARMAR LA PARTIDA" → "Seguir" → "Entendido, empezamos" → "Empezar ronda" → primera pregunta. Traba: tras elegir equipos hay dos pantallas de explicación seguidas («Antes de empezar» y «Ronda 1 de 6») con un botón cada una. Cada toque respondió en menos de 110 ms.
+- Sin arreglos hoy: la traba cambia el flujo del juego y lo decide el dueño.
+- 👤 Para el dueño: propuesta (cambia el flujo del juego): juntar «Antes de empezar» y la explicación de la ronda 1 en una sola pantalla, para llegar a la primera pregunta en 5 toques o menos.
+
 ## Guardián UX (29/12/2026) · M-2912: el feriado en /agenda/este-finde
 
 El 1/1 es viernes feriado y la página decía solo «2 y 3 de enero»; el feriado estaba en la FAQ del pie. Ahora, bajo el
