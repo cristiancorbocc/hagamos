@@ -7,7 +7,15 @@ const post: Post = {
   description:
     'Bares temáticos y ocultos en Buenos Aires: speakeasies detrás de una florería o un vagón, un bar vikingo, cafés con gatos y cenas distintas, por barrio.',
   published: '2026-12-22',
-  updated: '2026-12-22',
+  updated: '2026-12-30',
+  verified: '2026-12-30',
+  sources: [
+    { name: 'Time Out Buenos Aires: los mejores bares', url: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares' },
+    { name: 'Forbes Argentina: bares argentinos entre los 50 mejores del mundo', url: 'https://www.forbesargentina.com/lifestyle/dos-bares-argentinos-50-mejores-mundo-n99748' },
+    { name: 'Buenos Aires Ciudad: Doppelgänger', url: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/doppelg%C3%A4nger' },
+    { name: 'Buenos Aires Ciudad: Sky Bar del Hotel Pulitzer', url: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/sky-bar-%E2%80%93-hotel-pulitzer' },
+    { name: 'Presidente Bar (sitio oficial)', url: 'https://www.presidentebar.com.ar/' },
+  ],
   status: 'published',
   query: 'bares tematicos en buenos aires',
   cover: 'puerta-uno',
@@ -71,6 +79,17 @@ const post: Post = {
       text: 'Bocabajo se esconde detrás de una lavandería del Centro y sirve un menú por pasos a la luz de las velas. Albur es una cena con tango y jazz en un teatro subterráneo sobre Callao. En Puerto Madero, Frenessi rodea la mesa con proyecciones, y en Constitución, Bar Mágico combina tragos y magia.',
     },
     { type: 'places', ids: ['bocabajo', 'albur', 'frenessi', 'bar-magico', 'arte-de-mafia', 'peron-peron'] },
+    { type: 'h2', text: '¿Dónde tomar buena coctelería sin buscar un bar escondido?' },
+    {
+      type: 'p',
+      text: 'No hace falta un bar con clave para tomar un buen trago. Tres Monos, en Palermo, quedó en el puesto 21 de The World\'s 50 Best Bars 2026 según Forbes Argentina. Doppelgänger, en San Telmo, sirve solo cócteles. Cochinchina, en Palermo, y Kōnā Corner, en Belgrano, figuran en la lista de bares de Time Out; Kōnā ofrece un omakase de siete cócteles. Presidente Bar, en Recoleta, es de salón clásico, y el Sky Bar del Pulitzer, en Retiro, tiene vista desde el piso 13.',
+    },
+    { type: 'places', ids: ['tres-monos', 'doppelganger', 'cochinchina', 'kona-corner', 'presidente-bar', 'sky-bar-pulitzer'] },
+    {
+      type: 'p',
+      text: 'Si lo tuyo es el aperitivo y no la coctelería, mirá la guía de vermuterías: vermut de la casa con tapas, en Chacarita, Belgrano o Almagro.',
+    },
+    { type: 'cta', to: '/blog/vermuterias-en-buenos-aires', label: 'Vermuterías: dónde tomar vermut con picada' },
     { type: 'h2', text: 'Cómo armar la noche' },
     {
       type: 'list',
@@ -90,6 +109,10 @@ const post: Post = {
       type: 'faq',
       items: [
         {
+          q: '¿Cuál es el mejor bar de Buenos Aires según los rankings?',
+          a: 'Tres Monos, en Palermo, quedó en el puesto 21 de The World\'s 50 Best Bars 2026, según Forbes Argentina. Time Out suma Cochinchina y Kōnā Corner en su lista de mejores bares de la ciudad. Los rankings cambian cada año: confirmá la lista vigente.',
+        },
+        {
           q: '¿Qué es un speakeasy?',
           a: 'Es un bar escondido, inspirado en los que vendían alcohol a escondidas durante la Ley Seca de Estados Unidos, en los años 20. Hoy es un juego: la entrada se disimula detrás de otro local, sin cartel o con una clave.',
         },
@@ -100,10 +123,6 @@ const post: Post = {
         {
           q: '¿Hay que reservar para ir a un bar oculto?',
           a: 'Conviene, sobre todo de jueves a sábado. Uptown es de los más buscados y suele haber espera. Cat Café, Momo Manga y Bocabajo funcionan directamente con reserva. Confirmá días y condiciones en la fuente de cada lugar.',
-        },
-        {
-          q: '¿Qué bar temático sirve para un cumpleaños?',
-          a: 'Para un grupo, La Uat tiene karaoke, The Hole está ambientado en una cárcel y Airport Bar te recibe con check-in. Sigue al Conejo Blanco también festeja cumpleaños. Consultá en cada lugar cómo reservar para muchos.',
         },
         {
           q: '¿Hay bares temáticos fuera de Palermo?',
