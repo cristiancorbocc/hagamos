@@ -1013,9 +1013,9 @@
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.237,
+     "peso": 0.238,
      "n": 8,
-     "indice": 1.87,
+     "indice": 1.88,
      "estado": "explotar"
     },
     "sin-sufrir": {
@@ -1163,7 +1163,7 @@
     "Palermo": {
      "n": 6,
      "seguidores": 285,
-     "indice": 0.66
+     "indice": 0.65
     },
     "San Nicolás": {
      "n": 3,
@@ -1272,8 +1272,8 @@
     },
     "Barrios": {
      "n": 8,
-     "seguidores": 1190,
-     "indice": 1.37
+     "seguidores": 1195,
+     "indice": 1.38
     },
     "Agenda": {
      "n": 8,
@@ -1289,7 +1289,7 @@
    "turnos": {
     "noche": {
      "n": 77,
-     "seguidores": 7221,
+     "seguidores": 7226,
      "indice": 0.95
     },
     "tarde": {
@@ -1417,7 +1417,7 @@
     "sin-molde × Palermo": {
      "n": 6,
      "seguidores": 285,
-     "indice": 0.66
+     "indice": 0.65
     },
     "sin-molde × San Nicolás": {
      "n": 3,
@@ -1581,8 +1581,8 @@
     },
     "barrio-que-no × Barrios": {
      "n": 6,
-     "seguidores": 1002,
-     "indice": 1.46
+     "seguidores": 1007,
+     "indice": 1.47
     },
     "a-o-b × Paseos": {
      "n": 5,

@@ -108,7 +108,7 @@
   "Barrios": {
    "n": 6,
    "seguidores": 9.1,
-   "indice": 1.41
+   "indice": 1.42
   },
   "Paseos": {
    "n": 19,
@@ -164,7 +164,7 @@
  "turnos": {
   "noche": {
    "n": 49,
-   "seguidores": 46.5,
+   "seguidores": 46.6,
    "indice": 1.01
   },
   "tarde": {
