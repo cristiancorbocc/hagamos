@@ -3,6 +3,21 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (30/12/2026 11:30) · corrida completa (miércoles: SEO/GEO/AEO)
+
+**Estado: 🟡** (el parte da 2 rojos, pero los dos son de ventanas pasadas: Threads 62 % en hora del 23 al 29/12 y el resumen semanal del lunes, guardado 183 min tarde. Hay 0 alarmas abiertas).
+
+- **Verificado de ayer:** los videos del 31/12 están en la cola: `validate 2026-12-31` da 7 de 7 sin ✗, y el PR #100 sigue abierto pero no hizo falta el plan B. **Threads volvió:** el turno de las 08:00 de hoy salió a las 08:01 (`turnos/2026-12-30.json`), así que el token ya está renovado. Lo saqué de `pendientes-dueno.md`, y el 62 % de la semana se va a ir solo. Las fotos de Escapadas: Commons anda a ratos. El 29/12 entraron Suipacha y Salto, y hoy da 429 de nuevo (también desde acá). No lo escalo: no hay ninguna escapada redactada esperando foto.
+- **🟡 Año Nuevo flojo en la cola → `social-media-manager`:** el 1/1 tenía 1 de 6 piezas a `/agenda/ano-nuevo`. Cambió el link, los textos y el cierre de `2027-01-01-8` sin tocar el video (8aadfe56). **Verificado:** `validate 2027-01-01` da 6 ✓, sin aviso. Además arregló `motivo-fecha.mjs`, que tenía un import circular con `threads.mjs`, y le sumó un test.
+- **Control del miércoles · SEO/GEO/AEO → `analista-seo-geo`:** «memphis bowling» y «orno» llegan por nombre a sus fichas y no se tocan (SA-09). «bib gourmand» lleva a su guía y «31 de diciembre» a fin-de-ano (pos 2,9, CTR 15,9 %). Con búsqueda web: en «qué hacer el 31 de diciembre» salimos 6.º. En «qué hacer hoy» y en «gratis esta semana» **no salimos**: aparecen Eventbrite, Quevibra, actividadesbsas, Bairessecreta y El Economista. Las dos consultas quedaron en `content/seo/prioridades.md`.
+- **🟡 anotados:** la agenda desde la PC (Teatrina) lleva 49 h sin subir, porque la PC del dueño está apagada en las fiestas. Pasa a rojo a los 4 días: si el 01/01 sigue igual, va al dueño. El reporte diario de las 08:00 figura como «GitHub no contestó» (se mira a las 23:30). `ESTADO.md` bajó de 132 a 116 líneas: salieron los cambios del 21 y el 22/12, que siguen en `DECISIONS.md`.
+
+**Mejora del día (M-3012):** «eventos locales gratuitos esta semana» tiene 128 impresiones en pos 10,1 y CTR 0,8 %. Para que `/agenda/gratis` responda eso, el título, el h1, la descripción, el primer párrafo y la FAQ ahora dicen «esta semana», con las fechas que se calculan en cada build. Antes decían «finde del 2 y 3 de enero» (5b59a5c9). **Verificado en el diff:** el título no queda fijo. Meta: pos ≤ 7 y CTR ≥ 3 % del 31/12 al 13/01 (`M-3012-gratis-esta-semana`). Esta medición absorbe la de la descripción del 25/12.
+
+**A verificar (23:30 y mañana):** los turnos del 31/12 en las 5 redes; que Threads siga publicando; que la agenda desde la PC vuelva a subir; el reporte diario de las 08:00; que `/agenda/gratis` en producción diga «esta semana».
+
+Nada nuevo para el dueño.
+
 ## Orquestador (29/12/2026 11:30) · corrida completa (martes: UX/UI)
 
 **Estado: 🟡** (1 rojo en el parte: Threads 62 % en hora del 22 al 28/12, por el token invalidado que ya está pedido al dueño; 0 alarmas abiertas).
