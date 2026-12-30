@@ -3,7 +3,7 @@
 ## Agenda: 104 planes de las fuentes nuevas y 15 fuentes más (30/12/2026, espera el sí del dueño)
 
 - **Pedido (dueño, 30/12):** «buscar nuevas fuentes para seguir alimentando los planes en la guía».
-- **Qué entra:** 104 planes que no estaban y 7 que la guía cortaba antes de tiempo, leídos en la página de la sala, el organizador o la boletería. 40 se pueden hacer entre el 1 y el 3 de enero y 79 en algún momento de enero. Abren deporte
+- **Qué entra:** 104 planes que no estaban y 7 que la guía cortaba antes de tiempo, leídos en la página de la sala, el organizador o la boletería. 41 se pueden hacer entre el 31/12 y el 3/1 y 79 en algún momento de enero. Abren deporte
   (vóley en Ferro, River contra Inter Miami), chicos (La Galera), ferias barriales y visitas guiadas, los rubros más flojos.
 - **Correcciones:** la Casa de Bluey sigue hasta el 24/01 y Blow Up Reloaded hasta el 31/01, según La Rural.
 - **Reglas usadas:** solo planes que empiezan hasta el 31/03/2027 (los de abril en adelante quedan anotados). Si la fuente no da la hora, el plan lo dice. Sin precios. «Gratis» solo si la
