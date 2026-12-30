@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { datedLanding, dayLabel, landingFromPath, LANDINGS, nextFullWeekendLabel, weekendLabel } from '../events/landings';
+import { datedLanding, dayLabel, landingFromPath, LANDINGS, weekendLabel } from '../events/landings';
 import { matchRoute } from '../router';
 import { seoPages } from '../seo/meta';
 import { glanceTable } from '../blog/glance';
@@ -37,7 +37,6 @@ describe('agenda con la fecha real en el título', () => {
     expect(dayLabel('2026-12-06')).toBe('domingo 6 de diciembre');
     expect(weekendLabel('2026-12-09')).toBe('12 y 13 de diciembre');
     expect(weekendLabel('2026-12-06')).toBe('domingo 6 de diciembre');
-    expect(nextFullWeekendLabel('2026-12-06')).toBe('12 y 13 de diciembre');
     expect(weekendLabel('2027-01-27')).toBe('30 y 31 de enero');
     expect(weekendLabel('2027-07-28')).toBe('31 de julio y 1 de agosto');
   });
@@ -46,7 +45,7 @@ describe('agenda con la fecha real en el título', () => {
     const [hoy, finde, gratis, zona] = LANDINGS.map((l) => datedLanding(l, '2026-12-09'));
     expect(hoy!.title).toBe('Qué hacer hoy en Buenos Aires: miércoles 9 de diciembre');
     expect(finde!.title).toBe('Qué hacer este finde en Buenos Aires: 12 y 13 de diciembre');
-    expect(gratis!.seoTitle).toBe('Planes gratis en Buenos Aires: finde del 12 y 13 de diciembre');
+    expect(gratis!.seoTitle).toBe('Eventos gratis en Buenos Aires esta semana (9/12 al 15/12)');
     expect(zona).toBe(LANDINGS[3]);
   });
 
