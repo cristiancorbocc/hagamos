@@ -5,16 +5,16 @@
 - Muestra: 14 Shorts; promedio de la cuenta **23 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (28 vistas, n=4); menos **26 a 40 s** (22, n=8).
+- Duración: más **más de 40 s** (29 vistas, n=4); menos **26 a 40 s** (22, n=8).
 - Cómo arranca el título: más **otro** (30 vistas, n=6); menos **pregunta** (23, n=5).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 63 | 1 | placas | 26 a 40 s | ¿La Casa Viacava está en Milán? No, está en Almagro #Shorts |
+| 62 | 1 | placas | 26 a 40 s | ¿La Casa Viacava está en Milán? No, está en Almagro #Shorts |
 | 51 | 3 | placas | más de 40 s | Basílica del Pilar, en Recoleta, en números: 294 años #Shorts |
 | 37 | 0 | placas | más de 40 s | Puente Transbordador de La Boca en números: 112 años #Shorts |
-| 35 | 0 | placas | sin dato | La Boca: la historia del barrio y 5 planes para hacer |
+| 34 | 0 | placas | sin dato | La Boca: la historia del barrio y 5 planes para hacer |
 | 26 | 0 | placas | 26 a 40 s | Parque de los Niños, Núñez: paseo, bicisendas y picnic #Shorts |
 
 ## Render del video
@@ -25,9 +25,9 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| más de 40 s | 4 | 28 | 1 |
+| más de 40 s | 4 | 29 | 1 |
 | 26 a 40 s | 8 | 22 | 0.4 |
-| sin dato | 2 (poco) | 18 | 0 |
+| sin dato | 2 (poco) | 17 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
