@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-30T23:30:03.027Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1592186039379367",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-30-8",
     "texto_final": "El Teatro Ópera, sobre la avenida Corrientes, en San Nicolás: qué es verdad y qué es mito. https://www.chehagamos.com/lugares/teatro-opera\n\nMúsica: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons y Pexels (créditos en el video)",
     "link_final": "https://www.chehagamos.com/lugares/teatro-opera",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
