@@ -16,8 +16,10 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "caricatura": {
+      "fondo": "naranja",
+      "encuadre": "dos"
+    }
   },
   "link": "https://www.chehagamos.com/agenda/ano-nuevo",
   "piezaDelDueno": {

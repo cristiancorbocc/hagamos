@@ -1,6 +1,6 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-## Redes: portadas con caricaturas propias desde el 01/01/2027 (29/12/2026; estilo aprobado, cada portada espera su sí)
+## Redes: portadas con caricaturas propias desde el 01/01/2027 (29 y 30/12/2026; estilo y seis primeras aprobadas)
 
 - **Dueño:** «hay que desarrollar algo medio caricaturesco, por lo menos para las portadas […] No una templetización como veo en todos lados»;
   «llévalo más a lo porteño»; «Primero lo apruebo yo y después la idea es comenzar con una nueva gráfica de portadas a partir del 1 de enero».
@@ -11,7 +11,9 @@
 - **La grilla (dueño):** «necesito que tengan correlación […] que se vea lindo el feed, no como portadas aisladas». Paleta cerrada de seis fondos,
   franja siempre a la misma altura y regla de vecinas que mira las últimas publicadas (`feed-armonia.mjs`, control en su test).
 - **Descartado el mismo día:** mezclar fotos con dibujos y la ilustración plana y geométrica.
-- **Regla:** ninguna portada nueva se publica sin que el dueño la apruebe. Hasta entonces el robot dibuja las de siempre.
+- **Seis portadas del 01/01, aprobadas el 30/12:** «Sí, las dos». En la de la mezquita la broma es con el turista, nunca con la religión.
+- **El robot no las pisa:** ni al armar la pieza (vacía la carpeta y las repone) ni al cuidar la grilla. El video no se rearma: la portada va aparte.
+- **Regla:** ninguna portada nueva se publica sin que el dueño la apruebe. Sin dibujo aprobado, el robot hace la de siempre.
 
 ## Reporte de Boardbuster: el gráfico semanal es una línea desde que salió la tarjeta (29/12/2026, dueño)
 

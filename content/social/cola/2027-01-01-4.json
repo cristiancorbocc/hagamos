@@ -16,8 +16,10 @@
   "skip": true
  },
  "portada": {
-  "familia": "C",
-  "variante": "contraste-noche"
+  "caricatura": {
+   "fondo": "papel",
+   "encuadre": "dos"
+  }
  },
  "link": "https://www.chehagamos.com/agenda/findes-largos",
  "piezaDelDueno": {

@@ -16,8 +16,10 @@
     "skip": true
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "caricatura": {
+      "fondo": "petroleo",
+      "encuadre": "manos"
+    }
   },
   "link": "https://www.chehagamos.com/lugares/the-argentine-experience",
   "piezaDelDueno": {

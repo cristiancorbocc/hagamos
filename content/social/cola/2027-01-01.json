@@ -67,8 +67,10 @@
     "fecha": "2026-12-29"
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "caricatura": {
+      "fondo": "sol",
+      "encuadre": "dos"
+    }
   },
   "hilo": {
     "serie": "finde-en-caba",

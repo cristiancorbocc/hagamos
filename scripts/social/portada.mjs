@@ -157,7 +157,10 @@ export async function hacerPortada(stem, { root = 'public', escribir = true } = 
   if (esCaricatura(original)) {
     const hecha = archivoPortada(stem, root);
     if (existsSync(hecha)) {
-      if (escribir) guardarPortada(stem, readFileSync(hecha), original, root);
+      if (escribir) {
+        guardarPortada(stem, readFileSync(hecha), original, root);
+        if ((original.date ?? '') >= FEED_DESDE) anotarSecuencia(original, stem, 'planificada', { root });
+      }
       return { file: hecha, cambios: [], post: original };
     }
     console.log(`::warning::${stem}: falta el dibujo de la caricatura; va la portada de siempre`);

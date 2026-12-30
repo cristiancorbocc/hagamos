@@ -1,6 +1,8 @@
 // Armonía de feed y coherencia de perfil (dueño, 06/12/2026): familias de portada, guardia, hilo narrativo, bitácora
 // de Threads, grilla maestra de portadas (sharp y Remotion) y portada como primer cuadro del video.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 // El registro real de podas (content/social) cambia cada noche: los tests no dependen de él (13/12/2026).
 vi.mock('../../scripts/social/podar-medios.mjs', async (orig) => ({ ...(await orig()), estaPodada: () => false }));
@@ -348,6 +350,18 @@ describe('caricaturas en la grilla (dueño, 29/12/2026: «que se vea lindo el fe
   it('marca el fondo repetido y el encuadre pegado', () => {
     const q = grillaProblems(cara('n', 'sol', 'dos'), [cara('a', 'agua', 'dos'), cara('b', 'sol', 'uno')]);
     expect(q.map((x: { que: string }) => x.que)).toEqual(['encuadre dos', 'fondo sol']);
+  });
+
+  it('redibujar las placas no borra la caricatura; una portada del robot, sí', async () => {
+    const { sinPerderCaricatura } = await import('../../scripts/social/render.mjs');
+    const dir = mkdtempSync(join(tmpdir(), 'caricatura-'));
+    const archivo = join(dir, 'portada.jpg');
+    const vaciar = async () => rmSync(archivo, { force: true });
+    writeFileSync(archivo, 'dibujo');
+    await sinPerderCaricatura({ portada: { caricatura: { fondo: 'sol', encuadre: 'dos' } } }, archivo, vaciar);
+    expect(readFileSync(archivo, 'utf8')).toBe('dibujo');
+    await sinPerderCaricatura({ portada: { familia: 'B', variante: 'tipo-papel' } }, archivo, vaciar);
+    expect(existsSync(archivo)).toBe(false);
   });
 
   it('la guardia no toca una caricatura dibujada y controla que la ficha esté bien', () => {

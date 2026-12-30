@@ -78,4 +78,4 @@ libres para el contador de vistas.
 **TikTok.** El video llega a la bandeja sin portada: si no se elige la imagen en «Portada» al publicar, TikTok muestra un cuadro del video.
 
 **En la pieza:** `"portada": { "caricatura": { "fondo": "sol", "encuadre": "dos" } }` y el dibujo en `public/redes/p/<stem>/portada.jpg`. El robot lo usa
-tal cual y no lo pisa; si falta el archivo, sale la portada de siempre.
+tal cual y no lo pisa, tampoco cuando redibuja las placas; si falta el archivo, sale la portada de siempre.
