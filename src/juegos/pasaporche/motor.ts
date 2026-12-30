@@ -63,6 +63,16 @@ export function sumarDias(iso: string, dias: number): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** Desde cuántos días seguidos se festeja la racha (dueño, 30/12/2026: «3, 4, 5 en fila, que lo pueda compartir»). */
+export const RACHA_MINIMA = 3;
+/** Cuántos días seguidos, hasta hoy, sumó al menos un sello. */
+export function racha(sellos: Estado['sellos'], hoy: string): number {
+  const dias = new Set(Object.values(sellos).map((s) => s.fecha));
+  let n = 0;
+  while (dias.has(sumarDias(hoy, -n))) n++;
+  return n;
+}
+
 export const diasEntre = (desde: string, hasta: string) =>
   Math.round((Date.parse(`${hasta}T12:00:00Z`) - Date.parse(`${desde}T12:00:00Z`)) / 86_400_000);
 

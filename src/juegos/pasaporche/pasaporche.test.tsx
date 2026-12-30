@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PasaporchePage } from '../../pages/PasaporchePage';
 import { RouterProvider, matchRoute } from '../../router';
@@ -13,7 +13,7 @@ import { festejo, nivel } from './niveles';
 import { USUARIO, ANIMALES } from './reglasCuenta';
 import { sugerir } from './Alta';
 import { PLACES, inGroup } from '../../places/places';
-import { ESTADO_VACIO, activosHoy, distancia, informe, licencias, proximo, sellar, sumarDias, sumarFoto, ubicar, vista, type Estado } from './motor';
+import { ESTADO_VACIO, activosHoy, distancia, informe, licencias, proximo, racha, sellar, sumarDias, sumarFoto, ubicar, vista, type Estado } from './motor';
 
 const TITULAR = { usuario: 'cris', animal: 'albus', desde: '2026-12-28' } as const;
 const CON_PASAPORTE: Estado = { ...ESTADO_VACIO, titular: TITULAR };
@@ -82,6 +82,16 @@ describe('licencias y los 5 lugares que siguen', () => {
   it('sellar dos veces no cambia la fecha', () => {
     const e = sellar(ESTADO_VACIO, 'malba', dia);
     expect(sellar(e, 'malba', '2027-02-01')).toBe(e);
+  });
+});
+
+describe('racha', () => {
+  it('cuenta los días seguidos hasta hoy y se corta si falta uno', () => {
+    const en = (...dias: string[]) => dias.reduce((e, d, i) => sellar(e, LUGARES[i]!.id, d), ESTADO_VACIO).sellos;
+    expect(racha(en('2027-01-08', '2027-01-09', '2027-01-09', '2027-01-10'), '2027-01-10')).toBe(3);
+    expect(racha(en('2027-01-07', '2027-01-09', '2027-01-10'), '2027-01-10')).toBe(2);
+    expect(racha(en('2027-01-08', '2027-01-09'), '2027-01-10')).toBe(0);
+    expect(racha(en('2026-12-31', '2027-01-01', '2026-12-30'), '2027-01-01')).toBe(3);
   });
 });
 
@@ -217,13 +227,13 @@ describe('recorrido', () => {
     abrirPalermo();
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
     expect(await screen.findByRole('heading', { name: '¡Felicitaciones!' })).toHaveFocus();
-    expect(screen.getByRole('button', { name: 'Compartir mi sello' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Compartí tu sello' })).toBeInTheDocument();
     expect(screen.getByText('Tus sellos quedan en este celular.')).toBeInTheDocument();
     expect(screen.getByText(/Te quedan 9 lugares para completar la Licencia Palermo/)).toBeInTheDocument();
     for (const n of ['Sacar una foto', 'Sacar la segunda foto']) fireEvent.change(screen.getByLabelText(n), { target: { files: [new File(['x'], 'a.jpg')] } });
     expect(screen.getByRole('heading', { name: '¡Sello dorado!' })).toBeInTheDocument();
     expect(leer().sellos.rosedal?.fotos).toBe(2);
-    expect(screen.getByRole('button', { name: 'Compartir mi foto' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Compartí tu foto' })).toBeInTheDocument();
     expect(window.localStorage.getItem(PASAPORCHE_KEY)).not.toMatch(/34\.5|58\.4/);
     expect(informe(leer())).toContain('Rosedal | a 0 m | precisión 8 m | valió');
   });
@@ -321,6 +331,33 @@ describe('recorrido', () => {
     await toca('Hacer check-in');
     expect(await screen.findByRole('heading', { name: '¿Dónde estás?' })).toBeInTheDocument();
     expect(leer().sellos).toEqual({});
+  });
+  const grupo = (name: string) => within(screen.getByRole('group', { name }));
+  it('comparte por WhatsApp directo y por Instagram con el menú del celular, sin pedir cuenta', async () => {
+    const abre = vi.fn();
+    vi.stubGlobal('open', abre);
+    gps(-34.61596, -58.37169);
+    abrir();
+    await toca('Hacer check-in');
+    await screen.findByRole('heading', { name: '¡Felicitaciones!' });
+    fireEvent.click(grupo('Compartí tu sello').getByRole('button', { name: 'WhatsApp' }));
+    const link = new URL(abre.mock.calls[0]![0] as string);
+    expect(link.origin).toBe('https://wa.me');
+    expect(link.searchParams.get('text')).toContain('utm_source=whatsapp');
+    expect(link.searchParams.get('text')!.replace(/[?]utm.*/, '')).toBe('Gané el sello plateado de Mafalda en mi Pasaporche: 1 de 10 para la Licencia San Telmo. ¿Sacás el tuyo? https://www.chehagamos.com/juegos/pasaporche');
+    expect(grupo('Compartí tu sello').getByRole('button', { name: 'Instagram' })).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Compartí tu racha' })).toBeNull();
+  });
+  it('al tercer día seguido festeja la racha; con el sello 10, la licencia', async () => {
+    const otros = lugaresDe('san-telmo').filter((l) => l.id !== 'mafalda');
+    guardar(otros.reduce((e, l, i) => sellar(e, l.id, sumarDias(hoyBA(), -1 - (i % 2))), CON_PASAPORTE));
+    gps(-34.61596, -58.37169);
+    abrir();
+    await toca('Hacer check-in');
+    expect(await screen.findByRole('img', { name: 'Racha: 3 días seguidos sumando sellos' })).toBeInTheDocument();
+    expect(grupo('Compartí tu racha').getByRole('button', { name: 'Instagram' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /^Licencia San Telmo plateada/ })).toBeInTheDocument();
+    expect(grupo('Compartí tu licencia').getByRole('button', { name: 'WhatsApp' })).toBeInTheDocument();
   });
   it('un lugar ya sellado no se sella de nuevo: lo dice', async () => {
     guardar(sellar(CON_PASAPORTE, 'mafalda', '2026-12-28'));
@@ -432,9 +469,9 @@ describe('recorrido', () => {
     const diez = (fecha: string) => LUGARES.slice(0, 10).reduce((e, l) => sellar(e, l.id, fecha), CON_PASAPORTE);
     guardar(diez(hoyBA()));
     abrirPalermo();
-    expect(screen.getByRole('button', { name: 'Compartir mi licencia' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Compartí tu licencia' })).toBeInTheDocument();
     act(() => guardar(diez(sumarDias(hoyBA(), -400))));
-    expect(screen.queryByRole('button', { name: 'Compartir mi licencia' })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Compartí tu licencia' })).toBeNull();
   });
 
   describe('con el servidor prendido', () => {

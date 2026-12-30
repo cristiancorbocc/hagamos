@@ -22,10 +22,10 @@ Desde el 30/12/2026:
 - Especial Año Nuevo en La Ventana: cena y show de tango y folklore: se ve `cur-ano-nuevo-la-ventana-2026` (hasta el 31/12/2026); queda oculta `teatrina-13zpqcl` (hasta el 31/12/2026).
 - Gala de fin de año en El Querandí: se ve `cur-gala-fin-de-ano-el-querandi-2026` (hasta el 31/12/2026); queda oculta `teatrina-fin-de-ano-en-el-querandi-z80ma8` (hasta el 31/12/2026).
 - The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
-- La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027); queda oculta `tba-la-casa-de-bluey-2qb6sd` (hasta el 31/12/2026).
+- La Casa de Bluey: se ve `linda-la-casa-de-bluey-1ov7ypo` (hasta el 24/01/2027); queda oculta `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027).
 - Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-viva-frida-sbvwk` (hasta el 31/12/2026).
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-mafalda-inmersiva-3crjrh` (hasta el 03/01/2027).
-- Blow Up Reloaded: se ve `linda-blow-up-reloaded-1u20lzg` (hasta el 19/01/2027); queda oculta `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027).
+- Blow Up Reloaded: se ve `linda-blow-up-reloaded-1u20lzg` (hasta el 31/01/2027); queda oculta `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027).
 - 113.º Salón Nacional de Artes Visuales: se ve `cur-113-salon-nacional-artes-visuales-palacio-libertad` (hasta el 11/04/2027); queda oculta `pl-fok2p9` (hasta el 23/01/2027).
 - Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `pl-14afqi3` (hasta el 28/03/2027).
 - Visita guiada al edificio de AMIA: se ve `cur-visita-guiada-amia` (hasta el 08/01/2027); queda oculta `cur-visita-guiada-amia-balvanera` (hasta el 31/12/2026).
