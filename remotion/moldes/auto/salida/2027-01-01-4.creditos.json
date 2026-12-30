@@ -1,0 +1,76 @@
+{
+ "fotos": {
+  "tv1": {
+   "medida": [
+    3840,
+    2060
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Tranvía Histórico de Buenos Aires 01.jpg"
+  },
+  "tv3": {
+   "medida": [
+    2400,
+    1779
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Tranvía Histórico de Buenos Aires 03.jpg"
+  },
+  "tv4": {
+   "medida": [
+    2400,
+    1773
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Tranvía Histórico de Buenos Aires 04.jpg"
+  },
+  "jz1": {
+   "medida": [
+    2400,
+    1526
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-359995",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "jz2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-3984797",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "ma1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "B.jars",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Fachada del Museo de Arte Latinoamericano de Buenos Aires (MALBA).jpg"
+  },
+  "ma2": {
+   "medida": [
+    2400,
+    1598
+   ],
+   "autor": "HalloweenHJB",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "MALBA-interior-TM.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Killers",
+  "credito": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
