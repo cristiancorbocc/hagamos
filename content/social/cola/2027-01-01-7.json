@@ -3,7 +3,7 @@
   "publishAt": "18:30",
   "pillar": "Barrios",
   "molde": "barrio-que-no",
-  "estilo": "naranja",
+  "estilo": "papel",
   "music": "ninguna",
   "youtube": {
     "title": "¿La Mezquita Al Ahmad está en Estambul? No, está en San Cristóbal #Shorts",
@@ -72,5 +72,12 @@
   "revision": {
     "por": "robot",
     "fecha": "2026-12-30"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
   }
 }

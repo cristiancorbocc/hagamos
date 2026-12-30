@@ -3,7 +3,7 @@
   "publishAt": "20:30",
   "pillar": "Salir",
   "molde": "sin-sufrir",
-  "estilo": "noche",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "Año Nuevo en Buenos Aires: 3 planes distintos de noche #Shorts",
@@ -75,5 +75,12 @@
     "por": "robot",
     "fecha": "2026-12-30"
   },
-  "mundo": "distinto"
+  "mundo": "distinto",
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  }
 }

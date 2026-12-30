@@ -910,7 +910,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-30T11:15:04.516Z"
+   "at": "2026-12-30T12:06:15.450Z"
   },
   {
    "stem": "2026-12-31-6",
@@ -938,7 +938,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-30T11:48:22.314Z"
+   "at": "2026-12-30T12:12:09.085Z"
   },
   {
    "stem": "2027-01-01",
@@ -952,7 +952,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-30T11:48:22.408Z"
+   "at": "2026-12-30T12:12:09.095Z"
   },
   {
    "stem": "2027-01-01-6",
@@ -966,7 +966,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-30T11:48:22.516Z"
+   "at": "2026-12-30T12:12:09.098Z"
   },
   {
    "stem": "2027-01-01-7",
@@ -978,9 +978,9 @@
    "densidad": "media",
    "encuadre": "dos",
    "barrio": null,
-   "serie": null,
+   "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-30T11:48:22.616Z"
+   "at": "2026-12-30T12:12:09.101Z"
   },
   {
    "stem": "2027-01-01-8",
@@ -992,9 +992,9 @@
    "densidad": "media",
    "encuadre": "uno",
    "barrio": null,
-   "serie": null,
+   "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-30T11:48:22.793Z"
+   "at": "2026-12-30T12:12:09.105Z"
   },
   {
    "stem": "2027-01-01-4",
@@ -1008,7 +1008,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-30T11:48:22.896Z"
+   "at": "2026-12-30T12:12:09.110Z"
   }
  ]
 }

@@ -1,0 +1,25 @@
+{
+  "guion": "99076cb3fa9e22fd",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3521876,
+  "seconds": 44.2,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-30",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-30T12:02:46.305Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "b2d657e8d60ef470adcd6001f61761af8d1337f2d24f8a28421e213e0610c4c1"
+}
