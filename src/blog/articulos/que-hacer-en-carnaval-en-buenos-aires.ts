@@ -77,13 +77,13 @@ const post: Post = {
     { type: 'h2', text: '¿Hay escapadas para el finde largo de Carnaval?' },
     {
       type: 'p',
-      text: 'Sí. Gualeguaychú, en Entre Ríos, tiene el Carnaval del País: comparsas en el Corsódromo todos los sábados de enero y febrero, con una edición 2027 que va del 9 de enero al 27 de febrero, según la municipalidad. Queda a menos de tres horas por el puente Zárate-Brazo Largo. Para algo más cerca, Tigre y el Delta están a media hora.',
+      text: 'Sí. Gualeguaychú, en Entre Ríos, tiene el Carnaval del País: comparsas en el Corsódromo todos los sábados de enero y febrero, con una edición 2027 que va del 9 de enero al 27 de febrero, según la municipalidad. Queda a menos de tres horas por el puente Zárate-Brazo Largo. Para algo más cerca, Tigre y el Delta están a media hora en auto o una hora en tren.',
     },
     {
       type: 'places',
       ids: ['tigre', 'kayak-delta'],
       notes: {
-        tigre: 'Ríos e islas del Delta del Paraná a media hora de la ciudad, con paseos en lancha.',
+        tigre: 'Ríos e islas del Delta del Paraná a media hora en auto o una hora en tren, con paseos en lancha.',
         'kayak-delta': 'Remar por los canales es una forma de escaparse sin viajar lejos.',
       },
     },

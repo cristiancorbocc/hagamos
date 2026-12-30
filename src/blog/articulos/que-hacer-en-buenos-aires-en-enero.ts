@@ -105,13 +105,13 @@ const post: Post = {
     { type: 'h2', text: '¿A dónde escaparse por el día en pleno verano?' },
     {
       type: 'p',
-      text: 'Enero es buen mes para salir de la ciudad. Tigre y el Delta quedan a media hora, con paseos en lancha, kayak y almuerzos en las islas; San Isidro tiene un casco histórico sobre el río. Para un fin de semana, Gualeguaychú arranca su Carnaval del País el 9 de enero. Confirmá fechas y cómo llegar en cada fuente oficial.',
+      text: 'Enero es buen mes para salir de la ciudad. Tigre y el Delta quedan a media hora en auto o una hora en tren, con paseos en lancha, kayak y almuerzos en las islas; San Isidro tiene un casco histórico sobre el río. Para un fin de semana, Gualeguaychú arranca su Carnaval del País el 9 de enero. Confirmá fechas y cómo llegar en cada fuente oficial.',
     },
     {
       type: 'places',
       ids: ['tigre', 'kayak-delta', 'san-isidro', 'chascomus'],
       notes: {
-        tigre: 'Ríos e islas del Delta del Paraná a media hora de la ciudad: conviene hacer un paseo en lancha.',
+        tigre: 'Ríos e islas del Delta del Paraná a media hora en auto o una hora en tren: conviene hacer un paseo en lancha.',
         'kayak-delta': 'Remar por los canales del Delta, una forma más fresca de pasar la mañana.',
         'san-isidro': 'Casco histórico en lo alto, sobre el río, con una costanera larga para caminar.',
         chascomus: 'Una laguna grande a más o menos una hora y media: kayak, pesca y una tarde junto al agua.',

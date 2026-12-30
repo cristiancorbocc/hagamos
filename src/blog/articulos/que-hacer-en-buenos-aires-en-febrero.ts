@@ -96,13 +96,13 @@ const post: Post = {
     { type: 'h2', text: '¿Qué escapadas convienen en febrero?' },
     {
       type: 'p',
-      text: 'Con el calor y el finde largo de Carnaval, rinden las escapadas con agua: Tigre y el Delta están a una hora en tren desde Retiro y se recorren en lancha o remando. Más lejos, en Entre Ríos, el Carnaval del País de Gualeguaychú desfila el 6, 7, 8, 13, 20 y 27 de febrero.',
+      text: 'Con el calor y el finde largo de Carnaval, rinden las escapadas con agua: Tigre y el Delta están a media hora en auto o una hora en tren y se recorren en lancha o remando. Más lejos, en Entre Ríos, el Carnaval del País de Gualeguaychú desfila el 6, 7, 8, 13, 20 y 27 de febrero.',
     },
     {
       type: 'places',
       ids: ['tigre', 'kayak-delta'],
       notes: {
-        tigre: 'Ríos e islas del Delta del Paraná a una hora en tren desde Retiro, con paseos en lancha.',
+        tigre: 'Ríos e islas del Delta del Paraná a media hora en auto o una hora en tren, con paseos en lancha.',
         'kayak-delta': 'Remar por los canales es una forma de escaparse sin viajar lejos.',
       },
     },

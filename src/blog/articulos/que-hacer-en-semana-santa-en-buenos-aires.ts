@@ -81,13 +81,13 @@ const post: Post = {
     { type: 'h2', text: '¿Qué escapadas convienen para Semana Santa?' },
     {
       type: 'p',
-      text: 'Con cinco días de descanso, las escapadas rinden más. Tigre y el Delta están a unos 30 minutos y sirven para el día; San Antonio de Areco y La Plata son salidas clásicas por tierra; Colonia del Sacramento, en Uruguay, pide cruzar el río. En fines de semana largos las rutas y los barcos se llenan: reservá con tiempo.',
+      text: 'Con cinco días de descanso, las escapadas rinden más. Tigre y el Delta están a media hora en auto o una hora en tren y sirven para el día; San Antonio de Areco y La Plata son salidas clásicas por tierra; Colonia del Sacramento, en Uruguay, pide cruzar el río. En fines de semana largos las rutas y los barcos se llenan: reservá con tiempo.',
     },
     {
       type: 'places',
       ids: ['tigre', 'kayak-delta', 'colonia'],
       notes: {
-        tigre: 'Ríos e islas del Delta del Paraná a media hora de la ciudad, con paseos en lancha.',
+        tigre: 'Ríos e islas del Delta del Paraná a media hora en auto o una hora en tren, con paseos en lancha.',
         'kayak-delta': 'Remar por los canales es una forma de escaparse sin viajar lejos.',
         colonia: 'Ciudad histórica de Uruguay: confirmá los documentos de viaje y los horarios del barco.',
       },

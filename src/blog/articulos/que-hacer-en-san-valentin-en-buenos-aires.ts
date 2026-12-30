@@ -83,12 +83,12 @@ const post: Post = {
     { type: 'h2', text: '¿Qué escapada corta conviene en pareja?' },
     {
       type: 'p',
-      text: 'Si querés cambiar de aire, Tigre y el Delta quedan a media hora de la ciudad y ofrecen paseos en lancha, islas y comidas junto al agua. Para pasar una noche, sumá una escapada de fin de semana: la agenda de Escapadas tiene destinos a menos de cuatro horas en auto.',
+      text: 'Si querés cambiar de aire, Tigre y el Delta quedan a media hora en auto o una hora en tren y ofrecen paseos en lancha, islas y comidas junto al agua. Para pasar una noche, sumá una escapada de fin de semana: la agenda de Escapadas tiene destinos a menos de cuatro horas en auto.',
     },
     {
       type: 'places',
       ids: ['tigre'],
-      notes: { tigre: 'Ríos e islas del Delta del Paraná a media hora de la ciudad, con paseos en lancha.' },
+      notes: { tigre: 'Ríos e islas del Delta del Paraná a media hora en auto o una hora en tren, con paseos en lancha.' },
     },
     { type: 'cta', to: '/escapadas', label: 'Ver todas las escapadas' },
     { type: 'h2', text: '¿Qué hacer si llueve o hace mucho calor?' },

@@ -81,7 +81,7 @@ const post: Post = {
     },
     {
       type: 'p',
-      text: 'Free and always open, the Costanera Sur Ecological Reserve, the Palermo Woods and the Puerto Madero docks are the classic summer walks. On weekends, the historic tramway in Caballito offers free rides on Saturdays and holidays from 17 to 20 h. For a day trip, the Tigre Delta is less than an hour away by train.',
+      text: 'Free and always open, the Costanera Sur Ecological Reserve, the Palermo Woods and the Puerto Madero docks are the classic summer walks. On weekends, the historic tramway in Caballito offers free rides on Saturdays and holidays from 17 to 20 h. For a day trip, the Tigre Delta is about half an hour away by car or an hour by train.',
     },
     {
       type: 'places',
@@ -90,7 +90,7 @@ const post: Post = {
         'reserva-costanera-sur': 'A riverside nature reserve a few blocks from the skyscrapers; free, ideal by bike.',
         rosedal: 'Lakes, rose gardens and the biggest park in the city, perfect for a picnic.',
         'puerto-madero': 'Old docks turned into a waterfront promenade; go at sunset to see the Puente de la Mujer.',
-        tigre: 'Islands and canals of the Paraná Delta by boat, under an hour from the city.',
+        tigre: 'Islands and canals of the Paraná Delta by boat, about half an hour by car or an hour by train.',
       },
     },
     { type: 'h2', text: 'Where can you go out at night in December?' },
