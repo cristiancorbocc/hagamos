@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Agenda: 8 planes y 8 fuentes más, con prioridad para los barrios sin planes (30/12/2026, espera el sí del dueño)
+
+- **Qué entra:** colonias gratis en los polideportivos Santojanni (Liniers) y Dorrego (Mataderos), el museo y estadio de Argentinos Juniors (Villa General Mitre), taller de pintura, dibujo en
+  Recoleta, clase de prueba de cerámica en Caballito, tour en bici por el sur y noche de danza en Belgrano. El catálogo pasa a 278.
+- **Barrios:** Liniers y Villa General Mitre dejan de estar en cero. Siete siguen sin nada: Monte Castro, Parque Chas, Villa del Parque, Villa Lugano, Villa Pueyrredón, Villa Real y Villa
+  Santa Rita. No se inventa ni se carga una feria de alimentos como si fuera una salida.
+- **Próximo:** a mediados de enero, corsos del Carnaval 2027 y partidos de local con día y hora, que es lo que puede llenar esos barrios.
+
 ## Agenda: 104 planes de las fuentes nuevas y 15 fuentes más (30/12/2026, dueño: «Sí, publicalos»)
 
 - **Pedido (dueño, 30/12):** «buscar nuevas fuentes para seguir alimentando los planes en la guía».

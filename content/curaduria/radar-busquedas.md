@@ -652,3 +652,108 @@ Literales, para no repetirlas. Rubros y barrios de cada tanda en `radar-fuentes.
 - ballet danza flamenco folklore escuela teatro propio funciones Belgrano Palermo Caballito enero febrero 2027 sitio oficial tablao
 - Centro cultural teatro Mataderos Liniers Villa Luro Floresta sala obras shows sitio web propio cartelera enero 2027
 - Factoría Club Social Caballito OR "Un Lugar Aparte" OR "El Emergente" OR "Lalalá Ortúzar" sitio web agenda shows entradas
+
+## 30/12/2026 · barrios oeste, tercera pasada (46)
+
+- Cine Teatro El Plata Mataderos complejo teatral enero febrero 2027 ciclo música teatro entradas
+- Carnaval porteño 2027 corsos barrios cronograma febrero Mataderos Liniers Villa Lugano comisión de carnaval
+- piletas públicas polideportivos Santojanni Avellaneda Parque Sarmiento Parque Roca temporada verano 2026-2027 días horarios aranceles buenosaires.gob.ar
+- Atlas Cines Liniers Ramón Falcón dirección funciones cartelera
+- Estadio Vélez Amalfitani recital 2027 febrero marzo entradas
+- Feria itinerante de abastecimiento barrial OR "Ferias de la Ciudad" Mataderos Liniers Villa Lugano días horarios ubicación buenosaires.gob.ar
+- Teatro Gran Rivadavia cartelera febrero marzo 2027 Av. Rivadavia 8636
+- buenosaires.gob.ar piletas parques polideportivos verano 2027 cómo ir horarios martes a domingo turno Parque Roca Santojanni
+- "Parque de la Ciudad" OR "Estadio Mary Terán de Weiss" OR "Parque Roca Arena" Villa Soldati 2027 entradas show Copa Davis torneo
+- trackday Autódromo Oscar y Juan Gálvez 2027 inscripción fechas enero febrero marzo motos autos
+- Hawaiian Love Villa Luro bailable enero 2027 entradas
+- Polideportivo Dorrego Mataderos pileta Lisandro de la Torre buenosaires.gob.ar horarios
+- Buenos Aires Premier Padel P1 2027 Parque Roca fechas entradas venta oficial
+- bibliotecas públicas de la Ciudad verano 2027 actividades gratuitas enero cine lectura taller Mataderos Liniers Villa Luro Versalles Lugano biblioteca
+- Santuario San Cayetano Liniers horarios misas templo Cuzco 150 sitio oficial
+- Feria de Mataderos temporada verano enero 2027 sábado 18 horas Lisandro de la Torre y Av. de los Corrales
+- milonga Versalles OR Mataderos OR "Villa Luro" OR Liniers club social milonga semanal 2026 dirección días horario hoy-milonga
+- Cultura de Verano 2027 Buenos Aires programación centros culturales barriales "Cultura en Barrios" enero 2027 Lugano Mataderos Soldati Versalles
+- Ciudad de Buenos Aires carnaval 2027 corsos fechas 6 febrero murgas barrios programación oficial
+- barrio Monte Castro OR Versalles OR "Villa Real" OR "Villa Luro" CABA restaurante show en vivo cena show enero 2027 reservas web oficial
+- Fútbol Liga Profesional Vélez Sarsfield fixture 2027 fecha 1 local estadio Amalfitani enero febrero entradas socios no socios
+- Nueva Chicago Primera Nacional 2027 fixture local estadio República de Mataderos fecha febrero
+- BA Playa OR "Buenos Aires Playa" 2027 Parque de la Ciudad OR "Parque Indoamericano" OR "Parque de las Victorias" Villa Lugano Soldati enero 2027 gratis
+- recital "Autódromo de Buenos Aires" OR "Villa Riachuelo" OR "Parque de la Ciudad" febrero marzo 2027 festival entradas venta
+- "Lisandro de la Torre" OR "Av. de los Corrales" Mataderos evento 2027 entradas teatro taller peña alternativa teatral passline
+- club de ajedrez OR observatorio OR aeromodelismo OR ferromodelismo Villa Lugano OR Mataderos OR Liniers OR Versalles visitas abierto al público sábados web oficial
+- golf Villa Soldati José Jurado OR "Golf Club Lugano" OR "campo de golf" Ciudad Buenos Aires green fee días horarios abierto al público Av. Coronel Roca
+- Vecchia República Av. Larrazábal 1251 Mataderos bar música en vivo agenda entradas
+- Estadio Guillermo Laza Deportivo Riestra dirección Villa Soldati sitio oficial club
+- Estadio José Amalfitani dirección Av. Juan B. Justo 9200 velez.com.ar estadio Liniers entradas partido no socios 2027
+- buzón rojo Reyes Magos 2027 Ciudad de Buenos Aires barrios Mataderos Liniers Versalles Lugano postal comunas
+- Colonia Deportiva de Verano 2027 Polideportivo Dorrego Santojanni preinscripción buenosaires.gob.ar jefatura-de-gabinete deportes
+- Colonias de verano 2027 gratuitas Ciudad de Buenos Aires sedes Dorrego Santojanni Jorge Newbery Lugano polideportivos 4 al 29 de enero
+- visitas guiadas gratuitas Ciudad Buenos Aires enero 2027 Mataderos Liniers Villa Lugano Villa Soldati recorrido turismo.buenosaires.gob.ar
+- Club Nueva Chicago temporada de pileta 2026-2027 no socios precios polideportivo Mataderos sitio oficial
+- velez.com.ar estadio José Amalfitani dirección club Vélez Sarsfield entradas partidos plateas
+- Museo del Cine OR museo OR taller abierto Villa Luro OR Versalles OR "Monte Castro" OR "Villa Real" visita taller cerámica cocina clase 2027 fecha inscripción CABA
+- Deportivo Riestra dirección estadio Guillermo Laza Ana María Janer 2651 Villa Soldati deportivoriestra.com.ar afa.com.ar
+- atlascines.com.ar complejo Liniers cartelera estrenos enero 2027 Atlas Liniers dirección
+- Linda revista Ciudad de Buenos Aires LINDA 760 WEB pdf enero 2027 agenda Comuna 8 Comuna 9 Comuna 10
+- Autódromo Gálvez 2027 evento electrónica festival marzo febrero entradas Venti "Autódromo de Buenos Aires"
+- "Villa Luro" OR "Versalles" CABA stand up OR recital OR tributo enero 2027 "Av. Rivadavia" entradas passline OR eventbrite OR alpogo OR tuentrada
+- Vélez Sarsfield básquet OR vóley OR futsal microestadio Polideportivo 2027 partido local enero febrero fixture Liga Argentina
+- caminata OR carrera OR 10K Villa Lugano OR Mataderos OR Liniers OR Soldati OR "Parque Roca" 2027 inscripción febrero marzo running CABA
+- Estaciones Saludables clases gratuitas plazas Buenos Aires Mataderos Liniers Lugano Monte Castro Versalles días horarios yoga zumba verano 2027 buenosaires.gob.ar
+- Ultra Buenos Aires 2027 fechas sede "Parque de la Ciudad" OR "Autódromo" OR "Costanera" entradas sitio oficial ultrabuenosaires.com
+
+## 30/12/2026 · barrios norte, tercera pasada (53)
+
+- milonga Sunderland Club Villa Urquiza Sin Rumbo práctica sitio web horarios enero 2027
+- milongas Buenos Aires lista por día barrio Villa Pueyrredón Flores Floresta Barracas Villa del Parque club milonga 2026 2027
+- Cine Teatro Taricco La Paternal programación web oficial 2026 2027
+- FAUBA Feria del Productor al Consumidor calendario 2027 fechas agro.uba.ar
+- buenosaires.gob.ar polideportivos piletas verano 2027 inscripción Pomar Santa Rita Costa Rica Martín Fierro pileta libre
+- Museo Casa Carnacini Villa del Parque exposición horarios visita Pedro Lozano 4467 actividades verano 2027
+- Teatro La Mueca Villa del Parque Cuenca obras cartelera 2027 entradas
+- Usina del Arte OR "Centro Metropolitano de Diseño" OR "Central Park" Barracas actividades enero 2027 visitas agenda oficial
+- corsos carnaval porteño 2027 fechas febrero buenosaires.gob.ar corsos barriales Villa del Parque Villa Pueyrredón La Paternal
+- bibliotecas públicas Ciudad de Buenos Aires actividades enero 2027 vacaciones de verano biblioteca Villa Pueyrredón Flores Barracas La Paternal
+- hoy milonga Buenos Aires Sin Rumbo Tamborini 6157 Sunderland Lugones 3161 Glorias Argentinas Círculo Trovador milonga viernes sábado domingo
+- All Boys estadio Islas Malvinas Floresta fixture 2027 Primera Nacional primera fecha; Argentinos Juniors fixture Torneo Apertura 2027 local fecha
+- visitas guiadas gratuitas Ciudad de Buenos Aires enero 2027 Barracas Flores Agronomía Parque Chas recorrido turismo.buenosaires.gob.ar
+- Cultura en Barrios centros culturales verano 2027 programación Piana Resurgimiento Elena Frondizi Marcó del Pont Carnacini buenosaires.gob.ar
+- circo carpa Buenos Aires enero 2027 funciones Flores OR Agronomía OR Barracas OR "Villa del Parque" OR "Parque Chas" entradas circo
+- hoy-milonga.com Buenos Aires milongas hoy semana Flores Barracas Villa Urquiza Los Laureles Gente Amiga
+- Disfrutemos BA revista DBA enero 2027 buenosaires.gob.ar sites default files 2026-12 DBA WEB pdf agenda cultural
+- Cultura de Verano 2027 Buenos Aires programación espacios culturales barrios museos enero febrero 2027
+- Argentinos Juniors sitio oficial entradas próximo partido estadio Diego Armando Maradona enero 2027 socios
+- Festival de verano club parque Villa del Parque show enero 2027 tango teatro "Villa del Parque" entradas Alternativa Teatral sala
+- LINDA revista Buenos Aires 760 OR 761 OR 762 WEB pdf buenosaires.gob.ar enero 2027 agenda
+- piletas públicas porteñas temporada verano 2027 buenosaires.gob.ar natatorios polideportivos enero febrero 2027 horarios sedes oficial
+- Bar Los Laureles Barracas Iriarte 2290 milonga viernes peña tango show horarios bar notable 2026 programación
+- taller show escuela de circo varieté Buenos Aires "La Paternal" OR "Villa General Mitre" OR "Villa Santa Rita" OR Coghlan 2027 espacio circo web
+- Eventbrite Buenos Aires enero 2027 Villa Pueyrredón OR "Parque Chas" OR "Villa Santa Rita" OR "Villa General Mitre" OR Coghlan evento taller entradas dirección
+- Estadio Diego Armando Maradona Argentinos Juniors Gavilán 2151 "Villa General Mitre" barrio dirección
+- Barracas Central sitio oficial estadio Claudio Chiqui Tapia Olavarría 3400 Barracas entradas partido local
+- Microestadio Malvinas Argentinas Gutenberg 350 show 2027 entradas febrero marzo abril
+- Arena Sur Nueva Pompeya Av. Sáenz show entradas 2027 cartelera
+- Primera Nacional 2027 fixture AFA oficial All Boys Racing de Córdoba fecha 1 febrero afa.com.ar
+- juegos de mesa encuentro torneo tienda local "Villa del Parque" OR "Villa Santa Rita" OR "Villa Pueyrredón" Buenos Aires calendario eventos semanales Magic Pokémon
+- estudio de grabación "Villa Pueyrredón" OR "Villa del Parque" OR "Parque Chas" shows íntimos sala jazz folklore 2027 reserva entradas Buenos Aires
+- Observatorio OR taller cerámica OR cata OR fábrica visita guiada Barracas Buenos Aires 2027 reservar horario "Barracas" experiencia
+- bailes de carnaval 2027 club Comunicaciones OR "All Boys" OR "Club Imperio" OR Ferro febrero 2027 Buenos Aires entradas
+- Gimnasia y Esgrima de Villa del Parque básquet Liga Argentina 2026/27 fixture local Tinogasta enero febrero 2027
+- Club Comunicaciones Primera B Metropolitana 2027 fixture local Agronomía estadio Alfredo Ramos afa
+- feria FAUBA Agronomía próxima feria del productor segundo fin de semana mes Av. San Martín 4453 enero febrero 2027
+- mezquita At-Tauhid Floresta OR basílica San José de Flores OR templo visitas guiadas días horarios sitio oficial Buenos Aires barrio Flores
+- Teatro El Alambique Villa Pueyrredón Griveo 2350 obra funciones 2027
+- Bar notable Café de García OR "Bar El Faro" OR "La Farmacia" OR "El Tokio" show en vivo viernes Villa Santa Rita Villa Pueyrredón Flores tango peña 2026 2027
+- argentinosjuniors.com.ar museo "El Templo del Fútbol" visitas horarios entradas tour estadio
+- turismo.buenosaires.gob.ar barrios Villa del Parque OR "Villa Santa Rita" OR "Villa Pueyrredón" OR "Parque Chas" atractivo museo horarios visita
+- museo Villa Pueyrredón OR "Villa Santa Rita" OR "Villa del Parque" OR Agronomía Buenos Aires museo barrial colección visitas sábado entrada libre sitio web
+- Unidos de Pompeya OR "Casa de la Cultura" OR "Museo Manoblanca" OR "Bar El Chino" Nueva Pompeya milonga tango show visitas horario 2026 2027
+- aventura "Villa Pueyrredón" OR "Villa del Parque" OR "Parque Chas" OR "Villa General Mitre" palestra escalada OR patinaje OR "escape room" OR karaoke OR "laser tag" horarios sitio oficial Buenos Aires
+- feria del productor al consumidor FAUBA enero edición receso "enero" Agronomía fechas de todo el año segundo sábado y domingo
+- feverup Buenos Aires Barracas OR Flores OR Floresta OR "Villa del Parque" OR "Villa Pueyrredón" experiencia taller visita entradas fever 2027
+- BA Market 2027 enero ubicaciones ferias plazas Villa del Parque Plaza Aristóbulo del Valle Plaza Irlanda Flores buenosaires.gob.ar
+- feria de artesanos OR manualistas OR libros plaza Villa del Parque OR Flores OR "Villa Pueyrredón" OR Floresta sábados domingos horario Plaza Pueyrredón Plaza Arenales feria oficial Ciudad
+- Argentinos Juniors museo visitas guiadas estadio argentinosjuniors.com.ar museo martes jueves sábados 2026
+- "Villa Santa Rita" Buenos Aires club milonga OR peña OR teatro OR feria OR taller 2027 "Álvarez Jonte" OR "Cuenca" OR "Nazca" agenda
+- Club Imperio Juniors OR "Club Arquitectura" OR "Club El Trébol" OR "Club Pacífico" Villa Santa Rita Villa General Mitre Villa del Parque milonga show eventos sitio web
+- cervecería artesanal fábrica Buenos Aires La Paternal OR "Villa General Mitre" OR Barracas OR "Villa Pueyrredón" visita guiada degustación fábrica reservas sitio oficial
