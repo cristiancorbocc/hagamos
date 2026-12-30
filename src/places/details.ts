@@ -4297,6 +4297,56 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Conviene ir con ganas de compartir: los platos se disfrutan más si cada uno elige uno distinto.',
     source: 'https://www.instagram.com/ronconcon.ba/',
   },
+  'lula-villa-ortuzar': {
+    about: 'Lula ocupa una esquina de Villa Ortúzar donde antes había otro restaurante, y la reconvirtió en un salón íntimo de pocos cubiertos con cocina a la vista. La carta cambia según el mercado y la estación: pastas frescas, pescados y verduras, con un sector en la vereda.',
+    tip: 'Es chico y se llena: reservá por su Instagram. Confirmá días y horarios en la fuente, porque abre solo algunas noches.',
+    source: 'https://www.canal26.com/turismo/2026/06/06/el-restaurante-de-villa-ortuzar-que-conquista-con-pastas-frescas-cocina-a-la-vista-y-un-clima-intimo/',
+  },
+  'panton-villa-urquiza': {
+    about: 'Pantón abrió en 2024 en una esquina de Villa Urquiza y toma su nombre de un pueblo de Galicia. Es un bodegón de platos generosos para compartir, con chorizo a la sidra, tortilla, rabas y postres como la tarta de Santiago, atendido por sus dueños.',
+    tip: 'Para ir con grupo: los platos rinden para compartir. Después podés caminar hasta la zona de Donado y Holmberg, a pocas cuadras. Confirmá días y horarios en su Instagram.',
+    source: 'https://www.iprofesional.com/recreo/436760-caba-suma-un-bodegon-con-platos-generosos-precios-accesibles-y-espiritu-gallego',
+  },
+  'abreboca-chacarita': {
+    about: 'Abreboca se define como una neopulpería: reversiona el almacén de ramos generales del interior en una casa de 1920 de Chacarita. Esconde un patio de estilo andaluz, cura sus propios embutidos en una cava y arma una carta de vinos que recorre las regiones del país.',
+    tip: 'Pedí platos para compartir y mirá la cava de embutidos. Está en el circuito gastronómico de la avenida Newbery. Reservá y confirmá horarios en la fuente.',
+    source: 'https://www.iprofesional.com/actualidad/472762-abreboca-la-pulperia-con-patio-andaluz-escondida-en-chacarita',
+  },
+  'silvino-chacarita': {
+    about: 'Silvino es un bistró de barrio en Chacarita, del chef Gaspar Natiello, instalado donde antes funcionaba un bar. Tiene pisos de mosaico, muebles de madera antigua y luz cálida, con una carta corta y rotativa de cocina de mar y clásicos reinterpretados.',
+    tip: 'Funciona sobre todo de noche y suele llenarse: reservá o llegá temprano. Confirmá días y horarios en su Instagram.',
+    source: 'https://www.cronista.com/clase/gourmet/silvino-y-su-cocina-disloca-el-nuevo-imperdible-gastronomico-de-chacarita/',
+  },
+  'kamay-casa-gardel': {
+    about: 'Kamay Casa Gardel es el salón del chef peruano Raúl Zorrilla en el pasaje Carlos Gardel, a metros del Abasto. Sirve cocina criolla y nikkei: anticuchos, causas, chicharrones y rolls, en un espacio amplio con música en vivo algunos días.',
+    tip: 'Combinalo con el Museo Casa Carlos Gardel, a pocas cuadras. Para la música en vivo y los horarios, consultá su Instagram.',
+    source: 'https://www.c5n.com/lifestyle/raul-zorrilla-impulsa-la-alta-cocina-peruana-el-abasto-platos-tecnica-precios-competitivos-n234085',
+  },
+  'boulder-caba-parque-chas': {
+    about: 'Es la sala de boulder del Centro Andino Buenos Aires en Parque Chas, sobre la calle Bucarelli. En el boulder se escala a baja altura, sin cuerdas, sobre colchonetas. Los turnos, pases y abonos se sacan por la tienda online del club.',
+    tip: 'Reservá turno online antes de ir. Llevá ropa cómoda y preguntá por las clases para quienes nunca escalaron. Confirmá días y horarios en la fuente.',
+    source: 'https://www.caba.org.ar/boulder/boulder-parque-chas/',
+  },
+  'el-antojo-villa-del-parque': {
+    about: 'El Antojo es un bodegón de Villa del Parque que se hizo conocido por las rabas, la provoleta y las milanesas de tamaño enorme. Las porciones son para compartir y el salón es de barrio. Tiene otras sedes en la ciudad, pero esta es la de Villa del Parque.',
+    tip: 'Pedí de a dos o tres platos para compartir. Se llena en horarios fuertes: reservá por teléfono o por sus redes y confirmá días y horarios.',
+    source: 'https://www.iprofesional.com/recreo/446966-uno-por-uno-los-10-mejores-bodegones-de-buenos-aires',
+  },
+  'carmen-boedo': {
+    about: 'Carmen es un restaurante familiar de Boedo, en una casa de la calle Castro, con aire de bodegón y fama de hacer de los mejores sándwiches de la ciudad. La carta mezcla panes y rellenos elaborados con platos caseros de cocina porteña.',
+    tip: 'Es un lugar chico: reservá. Después podés seguir por Boedo hasta el Café Margot, a unas cuadras. Confirmá días y horarios en su Instagram.',
+    source: 'https://www.cronista.com/clase/gourmet/dia-del-sandwich-el-acogedor-restaurante-de-boedo-que-prepara-los-mejores-sandwiches-de-caba',
+  },
+  'bodegon-sahores-villa-del-parque': {
+    about: 'El Bodegón Sahores funciona en un club de barrio de Villa del Parque fundado en 1931. Es cocina de club: platos abundantes y caseros en un salón sencillo, pensado para los vecinos y los socios.',
+    tip: 'Es de los bodegones de club que tienen su circuito propio: llamá antes para confirmar días y horarios, porque pueden cambiar según la actividad del club.',
+    source: 'https://www.canal26.com/general/2025/09/10/el-bodegon-de-villa-del-parque-con-un-sinfin-de-platos-abundantes-por-menos-de-20000/',
+  },
+  'dona-cocina-almagro': {
+    about: 'Doña Cocina es una cantina de esquina en Almagro, sobre Bulnes y Humahuaca, famosa por sus pastas caseras al estilo de la casa de la abuela. Hay sorrentinos, ñoquis y salsas de la casa, y la chocotorta es el postre clásico del lugar.',
+    tip: 'Queda cerca de la estación Medrano de la línea B. Se llena de noche: reservá y confirmá días y horarios en su Instagram.',
+    source: 'https://www.c5n.com/lifestyle/el-bodegon-buenos-aires-que-hace-unas-pastas-excelentes-y-tiene-precios-modo-ahorro-n230094',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
