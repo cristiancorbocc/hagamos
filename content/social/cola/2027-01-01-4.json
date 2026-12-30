@@ -1,84 +1,84 @@
 {
- "date": "2027-01-01",
- "publishAt": "22:00",
- "pillar": "Gratis",
- "molde": "gratis-y-bueno",
- "estilo": "noche",
- "music": "ninguna",
- "youtube": {
-  "title": "3 planes gratis para el finde largo en Buenos Aires #Shorts",
-  "description": "Sábado 2: Tranvía Histórico de Caballito, de tarde (se suspende por lluvia). Sábado 2 a la noche: Noche de Jazz en NEMPLA, la escuela de música de Chacarita. Domingo 3: recorrido y taller para chicos de 5 a 12 años en el MALBA, en Palermo, con inscripción previa. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/findes-largos\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #gratis #planes"
- },
- "pinterest": {
-  "skip": true
- },
- "x": {
-  "skip": true
- },
- "portada": {
-  "familia": "C",
-  "variante": "contraste-noche"
- },
- "link": "https://www.chehagamos.com/agenda/findes-largos",
- "piezaDelDueno": {
-  "aprobada": "2026-12-30",
-  "que": "Molde «Gratis y bueno», prueba «gratis-finde-con-eventos»: 3 planes gratis de la agenda para lo que queda del finde largo (Tranvía Histórico de Caballito el sábado 2; Noche de Jazz en NEMPLA, en Chacarita, el sábado a la noche; recorrido y taller para chicos en el MALBA, en Palermo, el domingo 3).",
-  "musica": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "sources": [
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/tranvia-historico-de-caballito",
-  "https://lanempla.com/evento/noche-de-jazz-3-2/2027-01-02/",
-  "https://malba.org.ar/evento/lo-que-mas-me-gusta-de-mi/"
- ],
- "slides": [
-  {
-   "kind": "cover",
-   "title": "¿Qué hacemos este finde largo sin gastar?",
-   "subtitle": "Sábado 2 y domingo 3 de enero"
+  "date": "2027-01-01",
+  "publishAt": "22:00",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes gratis para el finde largo en Buenos Aires #Shorts",
+    "description": "Sábado 2: Tranvía Histórico de Caballito, de tarde (se suspende por lluvia). Sábado 2 a la noche: Noche de Jazz en NEMPLA, la escuela de música de Chacarita. Domingo 3: recorrido y taller para chicos de 5 a 12 años en el MALBA, en Palermo, con inscripción previa. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/findes-largos\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #gratis #planes"
   },
-  {
-   "kind": "closing",
-   "title": "Che, hagamos",
-   "subtitle": "chehagamos.com"
-  }
- ],
- "instagram": {
-  "format": "reel",
-  "caption": "¿Qué hacemos este finde largo sin gastar? Tres planes gratis para lo que queda.\n\nSábado 2: el Tranvía Histórico de Caballito, de tarde, un tranvía de época que recorre el barrio (se suspende si llueve).\nSábado 2, de noche: Noche de Jazz en NEMPLA, la escuela de música de Chacarita.\nDomingo 3: recorrido y taller para chicos de 5 a 12 años en el MALBA, en Palermo, con inscripción previa.\n\nGuardalo y contanos con cuál arrancás. Confirmalo en la fuente antes de ir. Más planes gratis: link en el perfil.\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #gratis #planes"
- },
- "facebook": {
-  "text": "Tres planes gratis para lo que queda del finde largo: el Tranvía Histórico de Caballito (sábado 2, de tarde), Noche de Jazz en NEMPLA, en Chacarita (sábado 2, de noche) y un recorrido con taller para chicos en el MALBA, en Palermo (domingo 3, con inscripción previa). ¿Con cuál arrancás? https://www.chehagamos.com/agenda/findes-largos"
- },
- "tiktok": {
-  "format": "video",
-  "title": "3 planes gratis para el finde largo",
-  "caption": "3 planes gratis para lo que queda del finde largo. Guardalo. Más planes gratis: link en el perfil. #buenosaires #gratis #planes\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas."
- },
- "hilo": {
-  "serie": "finde-en-caba",
-  "nombre": "Finde en CABA",
-  "posicion": 4,
-  "total": 4,
-  "rol": "cierra"
- },
- "contexto": {
-  "dia_semana": "viernes",
-  "franja": "noche",
-  "es_feriado": true,
-  "vispera_feriado": false,
-  "finde_largo": true,
-  "finde_xl": false,
-  "dias_libres_restantes": 2,
-  "after_office_ok": false,
-  "clima_caba": null,
-  "mood_calendario": "finde-largo",
-  "angulo": "Finde largo (viernes 1/1 al domingo 3/1): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
-  "serie": "finde-en-caba"
- },
- "revision": {
-  "por": "robot",
-  "fecha": "2026-12-30"
- },
- "cambioDePlan": "Prueba «gratis-finde-con-eventos»: gancho «este finde» con un evento gratis de la agenda por día (sábado 2: tba-tranvia-historico-de-buenos-aires-a02hf1; sábado 2 a la noche: teatrina-noche-de-jazz-1aestup; domingo 3: cur-lo-que-mas-me-gusta-de-mi-malba-2027). El viernes 1 se saca: el video sale a las 22:00 y lo único que queda esa noche es la Noche de Jam de NEMPLA, que ya salió el 31/12; el Tranvía (17 a 20 h el feriado) ya terminó. Por eso el sábado lleva dos planes (tarde y noche). Jazz: la agenda de NEMPLA lo da gratuito, Teatrina pide confirmar.",
- "prueba": "gratis-finde-con-eventos"
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/findes-largos",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-30",
+    "que": "Molde «Gratis y bueno», prueba «gratis-finde-con-eventos»: 3 planes gratis de la agenda para lo que queda del finde largo (Tranvía Histórico de Caballito el sábado 2; Noche de Jazz en NEMPLA, en Chacarita, el sábado a la noche; recorrido y taller para chicos en el MALBA, en Palermo, el domingo 3).",
+    "musica": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/tranvia-historico-de-caballito",
+    "https://lanempla.com/evento/noche-de-jazz-3-2/2027-01-02/",
+    "https://malba.org.ar/evento/lo-que-mas-me-gusta-de-mi/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Qué hacemos este finde largo sin gastar?",
+      "subtitle": "Sábado 2 y domingo 3 de enero"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Qué hacemos este finde largo sin gastar? Tres planes gratis para lo que queda.\n\nSábado 2: el Tranvía Histórico de Caballito, de tarde, un tranvía de época que recorre el barrio (se suspende si llueve).\nSábado 2, de noche: Noche de Jazz en NEMPLA, la escuela de música de Chacarita.\nDomingo 3: recorrido y taller para chicos de 5 a 12 años en el MALBA, en Palermo, con inscripción previa.\n\nGuardalo y contanos con cuál arrancás. Confirmalo en la fuente antes de ir. Más planes gratis: link en el perfil.\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #gratis #planes"
+  },
+  "facebook": {
+    "text": "Tres planes gratis para lo que queda del finde largo: el Tranvía Histórico de Caballito (sábado 2, de tarde), Noche de Jazz en NEMPLA, en Chacarita (sábado 2, de noche) y un recorrido con taller para chicos en el MALBA, en Palermo (domingo 3, con inscripción previa). ¿Con cuál arrancás? https://www.chehagamos.com/agenda/findes-largos"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis para el finde largo",
+    "caption": "3 planes gratis para lo que queda del finde largo. Guardalo. Más planes gratis: link en el perfil. #buenosaires #gratis #planes\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra"
+  },
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "noche",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 2,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 1/1 al domingo 3/1): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-30"
+  },
+  "cambioDePlan": "Prueba «gratis-finde-con-eventos»: gancho «este finde» con un evento gratis de la agenda por día (sábado 2: tba-tranvia-historico-de-buenos-aires-a02hf1; sábado 2 a la noche: teatrina-noche-de-jazz-1aestup; domingo 3: cur-lo-que-mas-me-gusta-de-mi-malba-2027). El viernes 1 se saca: el video sale a las 22:00 y lo único que queda esa noche es la Noche de Jam de NEMPLA, que ya salió el 31/12; el Tranvía (17 a 20 h el feriado) ya terminó. Por eso el sábado lleva dos planes (tarde y noche). Jazz: la agenda de NEMPLA lo da gratuito, Teatrina pide confirmar.",
+  "prueba": "gratis-finde-con-eventos"
 }

@@ -1,0 +1,25 @@
+{
+  "guion": "ec8c1b620763745e",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2909082,
+  "seconds": 40.7,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-30",
+    "molde": "gratis-y-bueno",
+    "musica": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-30T12:01:24.677Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "08cff7709e44512297820a0406ce3ef0b666664be1fd3992e490643ea4068ef3"
+}
