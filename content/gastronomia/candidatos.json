@@ -179,18 +179,6 @@
       "falta": "29/12: está en el catálogo de Bares Notables (El Observador, 18/09/2026) pero ninguna fuente de 2026 prueba que sigue abierto (goargentina.travel no lo trae). Falta: segunda fuente reciente y una foto propia en Commons."
     },
     {
-      "id": "cafe-nostalgia",
-      "nombre": "Café Nostalgia",
-      "rubro": "bares",
-      "barrio": "Palermo",
-      "direccion": "Soler 3599",
-      "sello": "notable",
-      "fuentes": [
-        "https://www.elobservador.com/argentina/sociedad/la-noche-los-bares-notables-2026-el-mapa-los-sitios-y-emblemas-portenos-que-participaran-del-evento-gastronomico-n6057693"
-      ],
-      "falta": "29/12: está en el catálogo de Bares Notables (El Observador, 18/09/2026) pero ninguna fuente de 2026 prueba que sigue abierto. Falta: segunda fuente reciente y una foto propia en Commons."
-    },
-    {
       "id": "bar-los-andes",
       "nombre": "Bar Los Andes",
       "rubro": "bares",
@@ -200,19 +188,7 @@
       "fuentes": [
         "https://www.elobservador.com/argentina/sociedad/la-noche-los-bares-notables-2026-el-mapa-los-sitios-y-emblemas-portenos-que-participaran-del-evento-gastronomico-n6057693"
       ],
-      "falta": "29/12: está en el catálogo de Bares Notables (El Observador, 18/09/2026) pero ninguna fuente de 2026 prueba que sigue abierto. Falta: segunda fuente reciente y una foto propia en Commons."
-    },
-    {
-      "id": "confiteria-richmond",
-      "nombre": "Confitería Richmond",
-      "rubro": "bares",
-      "barrio": "San Nicolás",
-      "direccion": "Florida 468",
-      "sello": "notable",
-      "fuentes": [
-        "https://www.elobservador.com/argentina/sociedad/la-noche-los-bares-notables-2026-el-mapa-los-sitios-y-emblemas-portenos-que-participaran-del-evento-gastronomico-n6057693"
-      ],
-      "falta": "29/12: está en el catálogo de Bares Notables (El Observador, 18/09/2026) pero ninguna fuente de 2026 prueba que sigue abierto. Falta: segunda fuente reciente y una foto propia en Commons."
+      "falta": "29/12: está en el catálogo de Bares Notables (El Observador, 18/09/2026) pero ninguna fuente de 2026 prueba que sigue abierto. Falta: segunda fuente reciente y una foto propia en Commons. 30/12: Wikipedia (Anexo de bares notables) lo ubica en Palermo (n.º 22, 1924); la página de Facebook no muestra nada de 2026. Falta una fuente de 2026 y confirmar el barrio por OSM."
     },
     {
       "id": "la-nueva-andaluza",
@@ -226,6 +202,33 @@
         "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-nueva-andaluza"
       ],
       "falta": "29/12: la ficha de Turismo BA da Camarones 1412 y el catálogo (El Observador, 18/09/2026) Avenida San Martín 2462: confirmar la dirección. Falta una fuente de 2026 que pruebe que sigue abierto."
+    },
+    {
+      "id": "rapanui",
+      "nombre": "Rapanui",
+      "rubro": "heladerias",
+      "fuentes": [
+        "https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias"
+      ],
+      "falta": "30/12: Time Out (19/08/2026) la lista entre las 21 heladerías de la Ciudad, sin dirección (remite a su sitio). Falta: dirección de un local en un barrio con pocos lugares, una segunda fuente y 2 años o más abierta."
+    },
+    {
+      "id": "lucciano-s",
+      "nombre": "Lucciano's",
+      "rubro": "heladerias",
+      "fuentes": [
+        "https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias"
+      ],
+      "falta": "30/12: Time Out (19/08/2026) la lista entre las 21 heladerías de la Ciudad, sin dirección (remite a su sitio). Falta: dirección de un local en un barrio con pocos lugares, una segunda fuente y 2 años o más abierta."
+    },
+    {
+      "id": "antiche-tentazione",
+      "nombre": "Antiche Tentazione",
+      "rubro": "heladerias",
+      "fuentes": [
+        "https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias"
+      ],
+      "falta": "30/12: Time Out (19/08/2026) la lista entre las 21 heladerías de la Ciudad, sin dirección (remite a su sitio). Falta: dirección de un local en un barrio con pocos lugares, una segunda fuente y 2 años o más abierta."
     }
   ],
   "sellosPorConfirmar": [
