@@ -134,9 +134,25 @@ la sección del lunes cuántas usaste. Instagram no se lee acá: lo lee el robot
      `alta` de hoy (handle en minúsculas, sin @). Más cuentas no gastan más: el robot lee 2 por noche y rota.
 4. **Control de huecos (porcentaje):** se toman 20 planes al azar de las candidatas y de las guías de la semana y se
    cuenta cuántos ya están en la agenda. El porcentaje que falta es el número a bajar semana a semana.
-5. **Dónde queda:** `content/curaduria/radar-fuentes.md`, una sección por lunes con las búsquedas, las candidatas
+5. **Dónde queda:** `content/curaduria/radar-fuentes.md`, una sección por corrida con las búsquedas, las candidatas
    (sumadas, para revisar, descartadas y por qué) y el control de huecos. Una línea en la bitácora de la agenda y en
    el resumen de los lunes: "Radar: N fuentes nuevas, N para revisar, huecos X %".
+
+**30/12/2026 (dueño: "tenemos que hacer un research al menos cada una semana sobre nuevas fuentes oficiales"):** por qué el radar sumó solo 4
+fuentes en 18 días y cómo se corrige.
+- **No se hacía.** Iba al final de la corrida de las 01:00, que se corta por cupo: la bitácora dice "No hecho hoy: radar" casi todos los días del 22
+  al 30/12. `radar-fuentes.md` no existió hasta el 30/12.
+- **Aunque se hiciera, no se podía guardar:** la rutina de la nube solo tiene permiso para tocar `content/curated-events.json` y `content/agenda/`
+  (`docs/RUTINAS_NUBE.md`), no el catálogo ni el registro.
+- **El barrido diario mira solo `ticketeras` y `salas`.** Las otras verticales (agenda pública, cine, ferias, experiencias, gastronomía) no las lee
+  ningún robot: una fuente nueva de esos rubros no trae planes hasta que alguien la abre.
+- **Quién la hace, desde el 04/01/2027:** una rutina aparte, los lunes a las 14:13, fuera de la corrida de la noche. Lee este registro, busca y deja un informe
+  para el dueño; **no escribe en el repo**. Con su sí, las fuentes se suman en un PR. **El curador de la noche no repite el radar de los lunes:** usa ese tiempo en el
+  barrido y en cargar planes. Los pasos 1 a 5 de arriba quedan como guía de esa búsqueda.
+- **Cómo se hace:** primero se lee `radar-fuentes.md` (lo descartado, lo que vuelve este mes y lo que quedó sin comprobar) y `radar-busquedas.md`; después se busca por rubro y por
+  barrio, y con el PR de las fuentes se cargan los planes de las fuentes que no son `ticketeras` ni `salas`.
+- **Robots de IA vedados por nombre:** si el robots.txt deja pasar a `*` pero prohíbe a ClaudeBot (Andreani, Fantasy Skate, Hipódromo de Palermo, Liga de Básquet,
+  URBA, Open House), los curadores no abren el sitio: `acceso: "solo-busqueda"`, y `estado: "bloquea"` si el lugar está activo.
 
 ## Agenda anual de la Ciudad: fecha y lugar (dueño, 11/12/2026)
 La agenda anual de la Ciudad (`linda.buenosaires.gob.ar/agenda-anual/<año>?mes=<mes>`, fuente `linda-agenda-anual`)

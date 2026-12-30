@@ -1,0 +1,654 @@
+# Búsquedas de fuentes ya hechas
+
+Literales, para no repetirlas. Rubros y barrios de cada tanda en `radar-fuentes.md`. Cambiar palabras, barrio o nombre propio antes de volver a buscar.
+
+## 30/12/2026 · barrios-norte-centro (135)
+
+- centros culturales barriales Ciudad de Buenos Aires programación enero 2027 verano
+- Cultural Morán Agronomía centro cultural agenda
+- Centro Cultural 25 de Mayo Villa Urquiza programación entradas
+- Facultad de Agronomía UBA feria del productor al consumidor enero 2027 fechas
+- Jardín Botánico Lucien Hauman visitas guiadas Facultad de Agronomía horarios
+- Vuela el Pez club cultural Villa Crespo Córdoba 4379 agenda entradas
+- Casa Brandon Villa Crespo programación sitio oficial brandon.org.ar
+- MU Trinchera Boutique lavaca Riobamba 143 agenda actividades
+- Tierra Violeta centro cultural Tacuarí 538 agenda
+- Club Cultural Matienzo agenda programación enero 2027
+- Centro Cultural Oliverio Girondo OR "Espacio Oliverio Girondo" Vera 574 cartelera
+- biblioteca popular Villa Pueyrredón OR "Parque Chas" OR "Villa Ortúzar" actividades culturales agenda sitio
+- milonga Sunderland Club Villa Urquiza sábados horario sitio oficial club
+- buenosaires.gob.ar cultura independiente barrio espacios culturales Chacarita Colegiales Almagro San Telmo
+- Centros Culturales de la Ciudad verano 2027 talleres clases abiertas programación enero febrero
+- Museo Fotográfico Simik Chacarita horarios jazz visitas museo Federico Lacroze 3901
+- Planta Inclán OR "Santos 4040" OR "Moscú Teatro" OR "Galpón Multicultural" Villa Crespo Chacarita teatro cartelera sitio oficial
+- teatro Villa Urquiza sala independiente cartelera enero 2027
+- Saavedra Buenos Aires centro cultural autogestivo agenda "Ciudad de Buenos Aires" recitales teatro barrio Saavedra 2027
+- Colegio de observadores Asociación Argentina Amigos de la Astronomía observatorio Parque Centenario visitas viernes horario
+- Museo Argentino de Ciencias Naturales Bernardino Rivadavia horarios visitas entradas verano 2027
+- Manzana de las Luces visitas guiadas horarios programación enero 2027
+- Barrio Chino Belgrano museo templo feria horarios actividades
+- Cementerio de la Chacarita visitas guiadas horarios inscripción
+- ferias de la Ciudad artesanos manualistas Parque Centenario Parque Saavedra Barrancas de Belgrano días y horarios
+- Mercado de Belgrano Mercado del Progreso Caballito horarios
+- museo Buenos Aires Balvanera Monserrat San Telmo visitas horarios entrada gratuita museo nacional 2026
+- Palacio de Aguas Corrientes museo AySA visitas guiadas días horarios Riobamba 750
+- Buque museo Fragata Sarmiento Corbeta Uruguay Puerto Madero horarios entrada
+- Museo de la Inmigración Hotel de Inmigrantes Muntref Retiro horarios muestras enero 2027
+- Colección Fortabat OR "Pabellón de las Bellas Artes UCA" Puerto Madero exposición horarios
+- Reserva Ecológica Costanera Sur visitas guiadas luna llena enero 2027 horarios
+- Yacht Club Buenos Aires OR "Club de Regatas" Puerto Madero OR Núñez paseo en velero bautismo navegación horarios reservas
+- Museo Etnográfico Juan B. Ambrosetti Moreno 350 horarios visitas verano
+- Museo Judío de Buenos Aires Libertad 769 visitas horarios agenda
+- Museo del Holocausto Buenos Aires Montevideo 919 horarios visitas enero 2027
+- club inglés Buenos Aires Hurling OR "The English Cultural" OR "Centro Vasco Laurak Bat" OR "Centro Gallego" actividades agenda Monserrat
+- Unione e Benevolenza Buenos Aires agenda actividades sitio oficial
+- Museo Beatle OR "Museo de la Deuda Externa" OR "Museo Houssay" OR "Museo de Ciencia y Técnica" Buenos Aires Balvanera horarios oficial
+- feria itinerante de abastecimiento barrial FIAB ubicaciones días Villa Pueyrredón Villa Urquiza Coghlan La Paternal Agronomía
+- feria de artesanos plazas ubicación horarios Plaza Manuel Belgrano Plazoleta Primera Junta Parque Rivadavia feria libros
+- Museo Saavedra agenda enero 2027 actividades horarios
+- Reserva Ecológica Costanera Sur visitas guiadas 2026 fines de semana 9.30 16 h agenda
+- comuna 12 Villa Pueyrredón Coghlan Saavedra Villa Urquiza actividades enero 2027 plaza cine al aire libre
+- La Paternal Buenos Aires museo Argentinos Juniors visita estadio Maradona santuario horarios sitio oficial club
+- Museo River Plate tour estadio Monumental horarios entradas sitio oficial
+- Museo River entradas tour Monumental museoriver.com
+- Villa Crespo teatro sala "Villa Crespo" programación entradas obras verano 2027 sitio de la sala
+- bar con jazz en vivo Villa Crespo Chacarita Colegiales agenda enero 2027 reservas sitio
+- San Telmo teatro independiente cartelera enero 2027 sala entradas
+- peña folklórica Buenos Aires enero 2027 La Peña del Colorado OR "Los Cardones" OR "La Resentida" agenda
+- Villa Ortúzar bar cultural música en vivo agenda entradas
+- Villa Pueyrredón centro cultural club teatro agenda actividades CABA
+- Parque Chas espacio cultural teatro bar agenda Buenos Aires
+- Coghlan teatro sala centro cultural agenda Buenos Aires programación
+- La Paternal espacio cultural galería abierta teatro música agenda CABA programación
+- Facultad de Agronomía UBA feria del productor sábado domingo próxima fecha agro.uba.ar feria
+- Saavedra Núñez teatro centro cultural sala programación entradas enero 2027
+- Villa Urquiza teatro centro cultural bar shows en vivo agenda enero 2027
+- Colegiales teatro sala programación entradas enero 2027 "Colegiales"
+- Caballito teatro centro cultural programación entradas enero 2027
+- Constitución Monserrat centro cultural autogestivo agenda enero 2027 Buenos Aires
+- Belgrano Buenos Aires sala teatro música en vivo programación enero 2027 entradas sitio oficial
+- Jazz blues bar Almagro club cultural agenda propia enero 2027 reservas shows
+- Colectividad japonesa Asociación Japonesa Argentina OR "Centro Okinawense" Buenos Aires San Telmo actividades verano bon odori enero 2027
+- Centro Vasco Laurak Bat Buenos Aires agenda actividades 2027 Belgrano 1144
+- templo Fo Guang Shan OR "Templo Tzong Kuan" Belgrano Barrio Chino meditación visitas horarios Buenos Aires
+- Tramway Histórico de Buenos Aires Caballito paseos horarios enero 2027
+- conciertos de órgano parroquia Buenos Aires ciclo gratuito enero febrero 2027 iglesia San Telmo Monserrat Belgrano
+- El Restaurador club de jazz Almagro agenda shows sitio web entradas
+- teatros independientes Almagro Abasto Balvanera cartelera sitio propio obras enero febrero 2027 funciones entradas
+- centro cultural Chacarita agenda talleres eventos enero 2027 sitio web entradas milonga recital
+- Centro Cultural CEPAS Villa Urquiza OR El Alambique teatro Griveo programación
+- Naesqui librería Villa Ortúzar agenda actividades presentaciones club de lectura
+- escape room Buenos Aires Villa Crespo Colegiales Belgrano Caballito Núñez reservas precios sala de escape
+- Laurak Bat centro vasco Buenos Aires sitio oficial calendario pelota romería clases danza socios
+- Museo Histórico Judío OR "Museo Armenio" OR "Museo de Armenia" OR "Museo del Pueblo Gallego" MEGA Buenos Aires horarios visitas sitio oficial
+- Palacio Barolo visitas guiadas horarios entradas sitio oficial
+- El Zanjón de Granados Casa Mínima visitas guiadas San Telmo horarios sitio oficial
+- club de barrio Villa Pueyrredón OR Agronomía OR "La Paternal" pileta verano 2027 temporada día no socios aranceles
+- Museo Conventillo OR "Farmacia La Estrella" OR "Casa Mínima" OR "Museo Penitenciario" San Telmo Monserrat museo horarios página oficial 2026
+- Museo Xul Solar horarios visitas guiadas enero febrero 2027 Recoleta
+- Museo Mitre OR "Museo Roca" OR "Museo Casa de Yrurtia" Belgrano horarios verano 2027
+- bar de juegos de mesa Buenos Aires Villa Crespo Caballito Belgrano Almagro ludoteca horarios reservas
+- Espacio Callejón Humahuaca 3759 OR "Teatro Estación Almagro" OR "Fandango Teatro" OR "Nün Teatro Bar" OR "Teatro Azul" sitio oficial programación 2027
+- galería de arte Villa Crespo Chacarita La Paternal muestra abierta enero 2027 horarios visita
+- Board Game House Villa Crespo sitio oficial horarios torneos eventos
+- clases abiertas baile salsa bachata swing forró Villa Crespo Almagro Chacarita noche social todos los jueves sitio oficial 2027
+- Los Laureles OR "El Boliche de Roberto" OR "La Casa del Árbol" OR "La Catedral Club" Almagro milonga clases horario sitio oficial
+- paseo en kayak OR velero OR remo Puerto Madero Costanera Núñez Buenos Aires salidas enero 2027 reservas oficial
+- visitas guiadas Buenos Aires iglesia Santo Domingo OR "San Francisco" OR "Basílica del Socorro" OR "Nuestra Señora del Pilar" claustros museo horarios Monserrat Recoleta
+- Casapuente Parque Chas centro cultural sitio web talleres agenda
+- Oi Hoy casa abierta Villa Ortúzar espacio cultural web agenda
+- Club Comunicaciones pileta temporada verano 2027 horarios valores Agronomía sitio oficial
+- Cultural Morán Pedro Morán 2147 cine de verano enero 2027
+- La Paternal cervecería OR milonga OR peña OR taller abierto "La Paternal" enero 2027 evento sitio web entradas club Imperio OR "Club Social y Deportivo"
+- cementerio Chacarita visitas guiadas teatralizadas nocturnas entradas enero 2027 recorrido
+- Centro Cultural Coreano Buenos Aires exposición horarios enero 2027 Maipú
+- centro cultural Villa Crespo CABA "agenda" sitio web espacio autogestivo talleres recitales teatro Casa Brandon La Quince Cooperativa Cultural
+- Centro Cultural Coreano en Argentina visitas horarios exposición permanente K-pop clases enero 2027
+- centros culturales en Almagro Buenos Aires sitio web agenda eventos espacio cultural Boedo Balvanera listado
+- La Fragua Almagro OR "El Batacazo Cultural" OR "Portal Rojo" OR "Waki Toki" centro cultural agenda enero 2027
+- Núñez Belgrano centro cultural bar música en vivo agenda propia enero 2027 "Núñez" shows cena reservas Buenos Aires
+- Puerto Madero agenda enero 2027 eventos crucero cena show museo Casino Buenos Aires programación sitio oficial
+- Edificio del Molino visitas guiadas inscripción 2026 2027 sitio oficial Confitería del Molino
+- Palacio Paz Círculo Militar visitas guiadas horarios Retiro Museo de Armas
+- Espacio Memoria y Derechos Humanos ex ESMA visitas recorridos agenda enero 2027 Núñez
+- bodega degustación OR taller cerámica OR clase de cocina Colegiales Villa Crespo Chacarita experiencia fechas enero 2027 reservar
+- Museo Beatle Buenos Aires horarios entradas sitio oficial The Cavern Paseo La Plaza
+- Palacio San Martín Cancillería visitas guiadas días horarios inscripción Retiro
+- Biblioteca del Congreso agenda cultural enero 2027 Balvanera actividades gratuitas
+- Edificio del Molino próximas visitas inscripción delmolino.gob.ar comisión bicameral
+- club loopa juegos de mesa Parque Chas OR "El Laberinto de Chas" sitio web horarios encuentros
+- Coghlan OR "Villa Pueyrredón" restaurante bar show en vivo stand up club social noche enero 2027 reservas sitio oficial Buenos Aires
+- Caballito Buenos Aires club ferro peña centro cultural Marcó del Pont "El Eternauta" OR "La Vieja Guarida" OR "Teatro El Piso" agenda sitio espacio cultural Caballito
+- La Casa del Árbol Almagro OR "Feliza" OR "Espacio Tucumán" OR "La Paz Arriba" OR "Club Atlético Fernández Fierro" agenda web propia 2027 Buenos Aires entradas ciclo
+- Centro Ana Frank Argentina visitas guiadas horarios Coghlan Superí 2647 reservar
+- Parque de la Memoria Buenos Aires visitas guiadas horarios sala PAyS muestra enero 2027
+- Casal de Catalunya Buenos Aires OR "Club Español" OR "Centro Asturiano" OR "Casa de Galicia" agenda cultural actividades enero 2027 sitio oficial Monserrat
+- Fundación Santander OR "Fundación Klemm" OR "Fundación Andreani" OR "Colección Balanz" OR "Centro Cultural Rojas" muestra enero 2027 horarios Retiro San Telmo entrada gratis
+- Caras y Caretas centro cultural Sarmiento OR Venezuela 330 programación enero 2027 teatro entradas
+- Museo de la Pasión Boquense no; Museo del Bandoneón OR "Museo del Cine" OR "Museo Botica del Ángel" visitas guiadas Monserrat Luis Sáenz Peña 541 horarios
+- Año Nuevo Chino 2027 Barrio Chino Belgrano fecha festejo organizador asociación
+- patinaje sobre hielo OR trampolines OR bowling OR karting OR escalada indoor Caballito Belgrano Núñez Villa Crespo horarios precios sitio oficial 2027
+- carnaval porteño 2027 corsos murgas Villa Urquiza Saavedra Villa Pueyrredón Villa Crespo Boedo ubicaciones fechas
+- Fundación Klemm Marcelo T. de Alvear 626 horarios muestra sitio oficial fundacionfjklemm.org
+- Universidad del Salvador Botica del Ángel visitas guiadas usal.edu.ar días horarios 2026
+- Fundación Santander arte Paseo Colón 1380 San Telmo muestra horarios fundacionsantander
+- escuela circo OR clown OR impro teatro sala Villa Crespo Chacarita Colegiales sitio oficial funciones fechas 2027 "Villa Crespo"
+- visita guiada barrio Chacarita OR Villa Crespo OR Colegiales OR Saavedra OR "Villa Urquiza" caminata recorrido enero 2027 reservá lugar guía
+- Observatorio OR planetario OR "Exactas UBA" Ciudad Universitaria visitas observación noche enero 2027 Museo de Ciencia público general
+- vivero OR huerta OR "Reserva Ciudad Universitaria" OR "Lago Regatas" OR "Parque Saavedra" taller gratuito enero 2027 comuna 12 comuna 13 comuna 15 agenda oficial
+- casa de té OR vermutería OR club de vinos Villa Ortúzar OR Coghlan OR "Parque Chas" OR "Villa Pueyrredón" música en vivo viernes sitio web
+- Museo del Agua y de la Historia Sanitaria AySA visitas guiadas enero 2027 horarios
+- Corbeta Uruguay buque museo horario de verano argentina.gob.ar armada museos
+
+## 30/12/2026 · barrios-sur-oeste (112)
+
+- Programa Cultural en Barrios centros culturales programación enero 2027 Buenos Aires Ciudad
+- Verano 2027 Buenos Aires Ciudad actividades gratuitas barrios agenda enero Parque Avellaneda Lugano Mataderos
+- Distrito del Vino Villa Devoto bodegas visitas degustación agenda enero 2027
+- teatro Boedo cartelera enero 2027 sala independiente entradas
+- Cine El Plata Mataderos programación enero 2027 complejo teatral
+- Museo Benito Quinquela Martín La Boca horarios visitas entrada sitio oficial
+- Circuito Cultural Barracas funciones "El casamiento de Anita y Mirko" 2026 2027 entradas
+- Museo Criollo de los Corrales Mataderos horarios domingos sitio oficial
+- Catalinas Sur teatro comunitario La Boca funciones entradas "Galpón de Catalinas"
+- visita guiada estadio Boca Juniors La Bombonera Museo de la Pasión Boquense entradas horarios 2027
+- San Lorenzo club ciudad deportiva actividades abiertas visita Nuevo Gasómetro museo Boedo
+- Huracán Palacio Ducó visitas guiadas Parque Patricios 2026
+- Trencito Parque Avellaneda horarios Antigua Casona de los Olivera muestras 2026 centro de arte contemporáneo
+- centro cultural Villa Luro Floresta Vélez Sarsfield agenda shows entradas enero 2027
+- Museo del Cine Pablo Ducrós Hicken La Boca enero 2027 funciones muestras
+- Autódromo de Buenos Aires calendario 2027 carreras entradas Villa Riachuelo sitio oficial
+- milonga San Cristóbal Boedo Parque Patricios Club Gricel horarios 2026 sitio
+- Ex CCDTyE Olimpo Floresta visitas guiadas días horarios espacio para la memoria
+- Automotores Orletti Floresta visitas guiadas horarios sitio de memoria
+- Teatro Boedo "Av. Boedo" OR "Boedo" sala teatro independiente sitio web programación Teatro El Popular Gargantúa Artefacto
+- Parque Patricios teatro Constitución sala teatral "Barracas" "San Cristóbal" obras funciones enero febrero 2027
+- El Teatro Flores cartelera shows 2027 Av. Rivadavia 7806 entradas
+- Villa Devoto Villa del Parque teatro sala shows música en vivo agenda sitio oficial entradas
+- Escuela Argentina de Vinos Devoto bodega urbana cata reservas "Villa Devoto" vinos degustación guiada
+- LINDA agenda semanal enero 2027 buenosaires.gob.ar pdf
+- BA Playa Parque Roca Parque de los Niños verano 2027 pileta gratis inscripción polideportivos Ciudad
+- carnaval porteño 2027 corsos barrios Ciudad de Buenos Aires febrero 2027 fechas
+- buenosaires.gob.ar cultura independiente barrio Villa Devoto Flores Mataderos Barracas espacios culturales listado
+- fiestas eventos Villa Devoto Flores Mataderos Barracas entradas enero 2027 Eventbrite Alpogo Passline
+- bodega distrito del vino Villa Devoto winery "Devoto" cata wine bar sitio web reservas experiencia
+- Santa Felicitas Barracas visitas guiadas complejo histórico túneles horarios entradas
+- Feria de Mataderos temporada verano 2027 sábados noche fecha inicio enero
+- Los Pompapetriyasos teatro comunitario Parque Patricios funciones 2026 2027 sitio
+- club de trapecistas OR circo OR "espacio cultural" Parque Patricios Constitución San Cristóbal varieté agenda enero 2027
+- peña folclórica Mataderos Liniers Flores Parque Patricios sábados 2026 entradas sede peña
+- Señor Tango Barracas show tango horarios precios 2026 2027 sitio oficial
+- planetario OR observatorio OR museo Parque Patricios Boedo San Cristóbal museo horarios visita Bernasconi museo de la ciudad
+- tour La Boca Barracas arte urbano graffiti tour horarios 2027 caminata guiada
+- karting Autódromo Villa Riachuelo Lugano precios horarios kartódromo Buenos Aires ciudad
+- Ferias itinerantes de abastecimiento barrial Ciudad de Buenos Aires días ubicaciones cronograma diciembre 2026 enero 2027
+- Archivo General de la Nación Parque Patricios visitas guiadas actividades muestra enero 2027
+- bar cultural Villa del Parque Villa Santa Rita Villa General Mitre Monte Castro música en vivo jazz agenda enero 2027
+- polideportivos Ciudad de Buenos Aires pileta temporada de verano 2027 horarios público general Avellaneda Chacabuco Dorrego Pomar Patricios
+- carnaval 2027 programación corsos murgas comunas
+- visitas guiadas cementerio de Flores Chacarita Parque Avellaneda recorridos gratuitos enero 2027
+- Cine teatro El Plata Mataderos Av. Alberdi programación
+- Atlas Flores Atlas Liniers cine cartelera
+- centro cultural autogestivo Flores Floresta Mataderos Lugano fecha show enero 2027 "entradas" recital fiesta
+- Teatro Verdi La Boca Almirante Brown 736 programación 2026
+- Teatro del Artefacto OR "Teatro Gargantúa" OR "El Método Kairós" OR "Teatro Boedo XXI" Boedo Parque Patricios sitio funciones 2026
+- Año Nuevo Lunar 2027 Flores Bajo Flores comunidad coreana Corea Gasa agenda Buenos Aires
+- escape room OR bowling OR parque de trampolines Flores Floresta Liniers Mataderos Villa Devoto Villa del Parque horarios precios sitio oficial
+- MotoGP Argentina 2027 Buenos Aires entradas venta oficial Autódromo Gálvez 9 al 11 abril ticketera
+- "Teatro Devoto" OR "Auditorio Devoto" OR "Teatro Bernasconi" shows 2027 entradas Buenos Aires
+- noches de verano Villa Devoto Plaza Arenales música cine enero 2027
+- Rutas Barracas Lugano Autódromo TC 2000 Turismo Carretera calendario 2027 "Buenos Aires" Autódromo Gálvez fecha marzo
+- galerías de arte La Boca Distrito de las Artes muestras abiertas enero febrero 2027 horarios galería
+- tour La Boca Buenos Aires Free Walks horario caminata La Boca diaria sitio
+- Barracas Fiesta música en vivo sala conciertos Barracas "Barracas" shows enero 2027 club recitales Galpón
+- Parque Avellaneda actividades programación Casona Tambo grupo La Runfla teatro callejero 2027
+- Mercado de Villa Devoto OR "Mercado de Liniers" OR "Patio de los Lecheros" OR "Patio Parque Patricios" patio gastronómico horarios 2026 Ciudad
+- Villa Devoto vinoteca wine bar catas semanales enero 2027 reservas "Devoto" Lo de Vicente OR "Devoto Vid" OR Ecowine OR "Casa Ceci"
+- teatro independiente Boedo Parque Patricios Barracas Constitución función sábado enero 2027 obra sala entradas "Boedo"
+- centro cultural Mataderos OR Liniers OR Lugano OR Pompeya OR Floresta OR "Villa Luro" programación 2026 sitio web propio espacio cultural
+- teatro sala Flores Floresta Buenos Aires cartelera sitio web propio teatro independiente Flores CABA
+- teatro San Cristóbal Constitución CABA sala independiente cartelera web oficial obras
+- teatro Villa del Parque Villa Devoto Monte Castro CABA sala cartelera web oficial obras
+- teatro Barracas Parque Patricios Pompeya CABA sala cartelera web oficial centro cultural
+- visita guiada iglesia Santa Felicitas Barracas museo días horarios web oficial complejo
+- Circuito Cultural Barracas teatro comunitario web oficial reservas funciones Iriarte 2165
+- Virgilio Expósito OR "club social" Mataderos Liniers Villa Luro bar cultural tango folklore viernes en vivo web oficial
+- escape room Flores Devoto Villa del Parque Boedo juego de escape web oficial reservas CABA
+- bowling OR karting OR paintball OR "laser" Mataderos Lugano Floresta Flores Liniers Villa Devoto CABA web oficial horarios precios
+- espacio cultural Boedo San Cristóbal música en vivo agenda enero 2027 bar cultural web entradas
+- espacio cultural La Boca Barracas muestras teatro agenda enero 2027 web oficial
+- Teatro Flores web oficial entradas shows enero febrero 2027 passline livepass
+- centro cultural Villa Lugano Villa Soldati Parque Roca Parque de la Ciudad actividades verano 2027 oficial
+- Juegos Mentales escape room Devoto Lope de Vega web oficial salas horarios precio
+- Páramo Cultural Boedo web oficial programación
+- Museo Santa Felicitas Barracas visitas guiadas diciembre 2026 enero 2027
+- tren histórico Parque Avellaneda OR "Museo Argentino del Títere" OR "museo" Villa Devoto Villa del Parque Flores museo barrio horarios visitas gratis
+- visitas guiadas gratis Comuna 9 Comuna 10 Comuna 11 enero 2027 junta de estudios históricos caminata barrio
+- centro cultural independiente Villa del Parque OR "Villa Santa Rita" OR "Villa General Mitre" OR "Monte Castro" OR Versalles varieté folklore peña enero 2027
+- feria americana OR feria de emprendedores OR mercado Parque Patricios Boedo Flores Devoto enero 2027 todos los sábados domingos
+- La Termomecánica Villa del Parque web oficial programación entradas
+- El Popular teatro OR "Teatro Pan y Arte" OR "Teatro Tuñón" OR "La Casona" Boedo Flores Parque Chacabuco sala web oficial obras enero febrero 2027
+- Club San José de Flores OR "Club Italiano" OR "Centro Gallego" OR "Sociedad Italiana" peña baile milonga sábados Flores Parque Chacabuco Mataderos web oficial actividades
+- Barrio Parque Patricios Distrito Tecnológico bar cervecería stand up música jueves viernes programación web oficial
+- Parque Olímpico Villa Soldati Villa Lugano eventos 2027 entradas recital festival enero febrero marzo
+- agenda cultural enero 2027 La Boca Barracas Parque Patricios Pompeya Boedo sur capitalino espacios
+- agenda cultural enero 2027 Mataderos Liniers Parque Avellaneda Villa Luro Floresta Flores barrios oeste espacios
+- Cine El Plata Mataderos funciones enero 2027 entradas
+- biblioteca popular Parque Patricios OR Barracas OR Flores OR Devoto OR Versalles cine club gratis actividades 2026 web propia
+- programación enero 2027 Espacio Cultural Julián Centeya OR "Adán Buenosayres" OR Resurgimiento OR "Marcó del Pont" OR "Del Sur" Circuito de Espacios Culturales
+- Santa Felicitas visitas con Felicitas entradas enero 2027 venta oficial
+- aqui Mataderos agenda enero 2027 Liniers Villa Luro actividades gratis cine teatro peña
+- Museo MARCO La Boca arte contemporáneo Mauro Koliva web oficial horarios Almirante Brown 1031
+- Museo del Cine enero en nuestro auditorio 2027 Copacabana mon amour Bajo dos banderas Eddie Muller
+- Chacra de los Remedios programación enero 2027 buenosaires.gob.ar Parque Avellaneda Tambo gratis
+- El Estaño 1880 La Boca milonga miércoles web oficial shows
+- Café Berlín Villa Devoto shows enero febrero 2027 web oficial entradas Av. San Martín 6656
+- Cementerio San José de Flores visitas guiadas gratis sábado 2 enero 2027 11 h inscripción
+- Palacio Ceci Villa Devoto visitas guiadas talleres web oficial actividades verano 2027
+- Casa de D10S museo Maradona Lascano 2257 visitas horarios entradas web oficial
+- Argentinos Juniors museo El Templo del Fútbol estadio Diego Maradona tour visita guiada web oficial
+- espacio cultural Constitución San Cristóbal CABA shows teatro fiesta enero 2027 web entradas "San Cristóbal"
+- Parque Chacabuco centro cultural teatro música enero 2027 web oficial sala
+- planes zona sur CABA tour bodegones Barracas Parque Patricios recorrido guiado enero 2027 operador
+- cancha de paddle OR kartódromo techado OR pista de hielo OR trampolines Barracas OR Flores OR Liniers OR Devoto Buenos Aires web oficial turnos horarios
+- Peña folclórica Flores OR Mataderos OR Liniers OR Boedo OR "Parque Patricios" sábado enero 2027 peña entradas web
+- pista de hielo Villa Devoto web oficial horarios sesiones precios patinaje "Devoto" ice rink reservas
+- Buenos Aires visita guiada Casa Boca de Quinquela "Boca Juniors" OR "San Lorenzo" OR "Vélez" OR "Huracán" museo club visita estadio 2026 horarios web oficial
+
+## 30/12/2026 · boleterias-deporte (22)
+
+- boletería online entradas Buenos Aires enero 2027 eventos comprar entradas ticketera
+- Edén Entradas Autoentrada TicketPass Ticketing Norteticket ticketeras argentinas eventos CABA enero 2027
+- calendario carreras de calle 2027 Buenos Aires Ciudad running fechas inscripción
+- Argentina Open 2027 tenis Buenos Aires Lawn Tennis Club entradas fechas febrero
+- Buenos Aires Playa verano 2027 Ciudad parques actividades piletas polideportivos colonias
+- eventos entradas CABA [limitada a dominios de ticketeras]
+- carreras 2027 inscripción Buenos Aires [limitada a dominios de organizadores]
+- "venta de entradas" web boletería teatro independiente CABA plataforma "comprar entradas" ticketera nueva argentina 2026 productores
+- sitio oficial Argentina Open ATP Buenos Aires tickets 2027 [limitada a dominios]
+- Museo River tour Monumental horarios entradas sitio oficial
+- San Lorenzo fixture Ciclón 2027 agenda [limitada a dominios de clubes]
+- vóley handball hockey patinaje calendario 2027 Ciudad de Buenos Aires partidos fixture enero febrero [limitada a federaciones]
+- boxeo velada enero 2027 Buenos Aires Federación Argentina de Box Castro Barros cartelera entradas
+- ajedrez torneo abierto enero 2027 Buenos Aires Club Argentino de Ajedrez Torre Blanca calendario
+- autódromo Oscar y Juan Gálvez Buenos Aires 2027 calendario carreras TC2000 reapertura MotoGP fecha
+- piletas públicas verano 2027 polideportivos horarios enero [limitada a buenosaires.gob.ar]
+- carrera 10K enero febrero marzo 2027 Palermo Puerto Madero inscripción organizador oficial
+- Buenos Aires actividades deportivas enero febrero 2027 Ciudad verano parques clases gratuitas [limitada a la Ciudad]
+- club CABA básquet Liga Nacional entradas fixture enero 2027 Obras Ferro Boca San Lorenzo Atlanta
+- Yacht Club Argentino regatas calendario 2027 Puerto Madero Dársena Norte bautismo de vela
+- organizador carreras running CABA marzo abril 2027 inscripción abierta "2027" 10K 15K Palermo Costanera TMX Sportsfacilities
+- Sportivo Barracas Nueva Chicago estadio AFA femenino futsal fixture 2027 fecha inicio torneo
+
+## 30/12/2026 · chicos-experiencias (51)
+
+- Museo de los Niños Abasto vacaciones de verano enero 2027 actividades horarios
+- visitas guiadas Buenos Aires calendario enero 2027 caminatas barrios reservas
+- escape room Buenos Aires Palermo reservas horarios sala
+- free walking tour Buenos Aires horarios todos los días reserva sitio oficial
+- visitas guiadas teatralizadas Buenos Aires misterios fantasmas cementerio Recoleta nocturna próximas fechas
+- Sociedad Central de Arquitectos agenda enero 2027 visitas guiadas
+- Museo de los Niños Abasto museoabasto.org.ar entradas horarios
+- El Zanjón de Granados visitas guiadas horarios entradas
+- Tranvía Histórico de Buenos Aires Asociación Amigos del Tranvía horarios paseos Caballito enero
+- navegación en velero Puerto Madero paseo reservas salidas horarios Buenos Aires
+- taller de cerámica una sola clase Buenos Aires reservar fecha enero 2027
+- clases de cocina Buenos Aires calendario enero 2027 Palermo inscripción
+- Aves Argentinas salidas observación de aves Reserva Costanera Sur enero 2027
+- visita guiada horarios entradas [limitada a dominios oficiales]
+- tours calendario fechas reservar Buenos Aires [limitada a dominios oficiales]
+- agenda actividades visitas arquitectura Buenos Aires 2027 [limitada a dominios oficiales]
+- reservas salas horarios escape [limitada a dominios oficiales]
+- actividades eventos agenda shopping enero vacaciones chicos [limitada a dominios oficiales]
+- horarios precios pista bowling trampolines rocódromo Buenos Aires [limitada a dominios oficiales]
+- Planetario Galileo Galilei funciones horarios enero 2027 [limitada a dominios oficiales]
+- Ecoparque Buenos Aires actividades verano 2027 reserva [limitada a buenosaires.gob.ar]
+- Buenos Aires tours schedule daily departure [limitada a dominios oficiales]
+- paseo en barco o velero desde Puerto Madero y Costanera Norte, empresa, días y horarios de salida
+- Buque Museo Fragata Presidente Sarmiento Corbeta Uruguay horarios visita entrada Armada Argentina
+- Palacio Barolo visitas guiadas nocturnas horarios reservar entradas
+- cata de vinos Buenos Aires Palermo todos los días horario reservar degustación wine tasting
+- escuela de tango Buenos Aires clases grupales principiantes horarios semanales sin pareja
+- circo Buenos Aires enero 2027 carpa funciones entradas
+- pista de patinaje sobre hielo Ciudad de Buenos Aires horarios precios
+- palestra escalada indoor Buenos Aires Villa Crespo Colegiales horarios pase diario boulder
+- pintura y vino Buenos Aires próximos encuentros enero 2027 Palermo
+- karting Ciudad de Buenos Aires indoor horarios reservas turnos
+- centro de escalada Buenos Aires web oficial tarifas horarios muro boulder CABA
+- escuela de cocina CABA clases por única vez cronograma verano enero febrero 2027 workshops
+- workshop cerámica torno clase única Palermo Colegiales CABA reservar turno estudio
+- caminatas historiador visita guiada barrio Buenos Aires inscripción próximas salidas enero febrero 2027 Eternautas
+- Club de Observadores de Aves COA CABA salidas calendario Reserva Costanera Sur Parque Tres de Febrero
+- títeres funciones enero 2027 Buenos Aires teatro infantil vacaciones de verano cartelera
+- tiro con arco Buenos Aires clase inicial CABA paintball laser tag horarios reservar
+- clase de coctelería Buenos Aires taller por un día fechas enero 2027
+- simulador de vuelo Buenos Aires CABA turnos reservar experiencia piloto
+- Ciudad de Buenos Aires vuelo parque aéreo trampolines Palermo entradas turnos horarios sitio oficial
+- paseo en velero Costanera Norte Puerto Norte Buenos Aires escuela náutica navegación por el día reservar
+- Sturla Viajes navegación Puerto Madero La Boca horarios [limitada a dominios oficiales]
+- tour nocturno leyendas fantasmas crímenes Buenos Aires reservá próximas funciones recorrido teatral
+- food tour Buenos Aires Palermo San Telmo small group daily schedule book official
+- clase de cocina argentina empanadas asado cooking class Buenos Aires official website schedule
+- Asociación Amigos del Jardín Botánico visitas guiadas talleres enero 2027 Jardín Botánico Carlos Thays
+- Prohibido No Tocar museo horarios verano enero 2027 [limitada a dominios oficiales]
+- DOT Baires Shopping Paseo Alcorta Devoto Shopping eventos chicos verano 2027 taller gratuito
+- realidad virtual arena CABA reservar turno experiencia free roam Buenos Aires
+
+## 30/12/2026 · cine-libros-ferias-gastro (26)
+
+- Cine Gaumont cartelera programación enero 2027
+- Cine Cosmos UBA cartelera semana funciones
+- ferias enero 2027 Buenos Aires feria de diseño fecha organizador
+- calendario ferias exposiciones 2027 La Rural Predio Ferial Palermo
+- Feria de Editores FED 2027 fechas sitio oficial
+- Argentina Comic-Con 2027 fecha Costa Salguero entradas sitio oficial
+- Ferias Itinerantes de Abastecimiento Barrial FIAB cronograma ubicaciones días buenosaires.gob.ar
+- BA Ferial calendario eventos 2027 Costa Salguero Buenos Aires Ferial
+- feria de vinos Buenos Aires 2027 entradas marzo organizador
+- Argentina Comic Con sitio oficial entradas próxima edición 2027
+- librería Buenos Aires agenda presentaciones enero 2027 taller club de lectura Palermo Villa Crespo Colegiales
+- cineclub Buenos Aires programación enero 2027 funciones
+- cine al aire libre verano 2027 Ciudad de Buenos Aires programación gratis parque
+- feria vintage americana Palermo Villa Crespo enero 2027 fecha
+- festival gastronómico Buenos Aires enero febrero 2027
+- patios gastronómicos Ciudad de Buenos Aires Patio de los Lecheros Parque Patricios Costanera horarios buenosaires.gob.ar
+- feria artesanos manualistas plazas días horarios ferias de la Ciudad
+- Enero 2027 en el Museo del Cine programación auditorio
+- bibliotecas de la Ciudad actividades enero 2027 verano club de lectura Casa de la Lectura
+- The Cinema Club Company Buenos Aires rooftop cine entradas enero
+- Morfilm cine y comida Buenos Aires 30 de enero 14 de febrero 2027 entradas
+- microcine salas independientes Buenos Aires cartelera web cine arte cacodelphia lorca "El Cairo" bama cine york cineclub sitio oficial programación
+- bar de juegos de mesa Buenos Aires Palermo agenda torneos reservas web
+- convención anime manga Buenos Aires 2027 fecha entradas
+- Distrito del Vino Buenos Aires actividades bodegas urbanas agenda catas web oficial
+- catas de vino Buenos Aires calendario enero 2027 reservar degustación Palermo
+
+## 30/12/2026 · museos-culturales (28)
+
+- museos ciudad de Buenos Aires enero 2027 agenda actividades visitas guiadas
+- centro cultural embajada Buenos Aires agenda enero 2027 muestra
+- museos nacionales Secretaría de Cultura agenda enero 2027 Museo Nacional de Arte Oriental Museo Mitre Museo Casa de Yrurtia Cabildo
+- Museo Histórico Nacional exhibiciones actividades verano 2027 visitas guiadas horarios museohistoriconacional.cultura.gob.ar
+- Museo Nacional de Arte Decorativo exhibiciones diciembre 2026 enero 2027
+- Cabildo Museo Nacional visitas guiadas diciembre 2026 enero 2027 horarios
+- argentina.gob.ar "Agenda de Cultura para el fin de semana" diciembre 2026
+- MARCO La Boca museo de arte contemporáneo muestra verano 2027 horarios
+- MACBA Buenos Aires museo San Telmo exposiciones actuales diciembre 2026
+- Palacio Barolo visitas guiadas horarios precio 2026 reservas sitio oficial
+- Arthaus Central Buenos Aires agenda enero 2027
+- Fundación Larivière fotografía muestra Buenos Aires La Boca 2026 2027 horarios
+- Fundación Andreani La Boca muestras agenda diciembre 2026 enero 2027
+- Fundación Santander Buenos Aires muestra Garay 1 2026 2027
+- arthaus.ar programación exposiciones Bartolomé Mitre 434
+- palaciobarolotours.com.ar visitas guiadas diurnas nocturnas días y horarios
+- Centro Cultural Coreano en América Latina Buenos Aires actividades enero 2027
+- Museo Etnográfico Ambrosetti UBA muestras horarios visitas guiadas Moreno 350
+- Museo Argentino de Ciencias Naturales Bernardino Rivadavia horarios entradas 2026 actividades vacaciones de verano
+- Museo del Holocausto Buenos Aires visitas entradas horarios Montevideo 919
+- Museo Judío de Buenos Aires visitas guiadas Templo Libertad horarios sitio oficial
+- MUNTREF Museo de la Inmigración Hotel de Inmigrantes muestras horarios 2026
+- Palacio Paz Círculo Militar visitas guiadas días horarios
+- Edificio del Molino visitas guiadas inscripción enero 2027 delmolino.gob.ar
+- Palacio de Aguas Corrientes museo del agua AySA visitas guiadas horarios
+- Museo Xul Solar Fundación Pan Klub horarios visitas guiadas 2026
+- Meridiano cámara galerías de arte Buenos Aires agenda exposiciones Gallery recorrido 2026 2027
+- Museo Beatle Buenos Aires Paseo La Plaza horarios entradas
+
+## 30/12/2026 · musica-noche (27)
+
+- Thelonious Club jazz Buenos Aires agenda enero 2027
+- Café Berlín Buenos Aires agenda shows entradas sitio oficial
+- Torquato Tasso San Telmo agenda shows tango entradas sitio oficial
+- Virasoro Bar jazz Palermo programación enero 2027
+- La Viruta Tango Club Armenia milonga clases horarios sitio oficial
+- Mozarteum Argentino temporada 2027 conciertos Teatro Colón
+- DF Entertainment próximos shows 2027 Buenos Aires
+- Peña folklórica Palermo Buenos Aires La Peña del Colorado agenda
+- Thelonious Club shows entradas
+- La Viruta milonga clases tango salsa rock horarios
+- Café Berlín shows entradas
+- boliches y clubes de música electrónica Buenos Aires listado 2026 Palermo Costanera San Telmo
+- cena show tango Buenos Aires Rojo Tango Señor Tango Esquina Carlos Gardel Tango Porteño El Viejo Almacén web oficial reservas
+- Buenos Aires Lírica temporada 2027 ópera Teatro Avenida
+- Nuova Harmonia temporada 2027 Teatro Coliseo conciertos abono
+- esquinacarlosgardel.com.ar cena show tango horario Carlos Gardel 3200
+- Swing City jazz club programación enero shows
+- próximos shows Buenos Aires 2027
+- milonga clases tango horarios Buenos Aires agenda
+- cena show tango horarios todos los días
+- conciertos música clásica temporada 2027 entradas Buenos Aires
+- peña folklórica cronograma música en vivo CABA peñas porteñas web oficial La Resentida Los Cardones La Señalada El Boliche de Roberto
+- Orquesta Sinfónica Nacional Coro Polifónico Nacional conciertos gratis enero febrero 2027 Buenos Aires programación
+- boliche Buenos Aires fiestas entradas próximas fechas enero 2027 Under Club Deseo Amerika Rheo Avant Garten Mandarine Park
+- karaoke bar Buenos Aires Palermo San Telmo noches de karaoke horarios sala privada sitio oficial
+- agenda shows programación entradas enero
+- próximos eventos entradas dirección Buenos Aires club
+
+## 30/12/2026 · pendientes (36)
+
+- Congreso de la Nación visitas guiadas Palacio días horarios 2026 sitio oficial
+- BA Milonga mapa milonguero Ciudad de Buenos Aires buenosaires.gob.ar PDF
+- hcdn.gob.ar visitas guiadas Palacio del Congreso "visitas guiadas" lunes martes jueves viernes horarios inscripción Cámara de Diputados
+- Casa Rosada visitas guiadas sábados turnos visitas.casarosada.gob.ar 2026
+- Centro Cultural Borges programación enero 2027 sitio oficial centroculturalborges.gob.ar
+- Espacio de Arte Fundación OSDE Suipacha 658 muestra diciembre 2026 enero 2027 artefundacionosde.com.ar
+- Asociación Argentina Amigos de la Astronomía Parque Centenario observaciones público visitas viernes sábado sitio oficial asaramas 2026
+- Catedral Metropolitana de Buenos Aires sitio oficial conciertos visitas guiadas horarios 2026
+- Buenos Aires Celebra 2027 colectividades calendario buenosaires.gob.ar Celebra enero febrero marzo
+- Colección de Arte Amalia Lacroze de Fortabat sitio oficial muestra 2026 2027 coleccionfortabat.org.ar
+- Blue Note Buenos Aires jazz club sitio oficial shows enero 2027
+- C Art Media Complejo Buenos Aires Corrientes 6271 sitio oficial agenda shows 2027
+- Eventim Argentina eventim.com.ar entradas Buenos Aires
+- Vivamos Cultura Buenos Aires Ciudad agenda cultural vivamoscultura.buenosaires.gob.ar 2026
+- Colección AMALITA museo Puerto Madero coleccionamalita sitio web exposición horarios entradas 2026
+- "Buenos Aires Celebra" calendario 2027 Año Nuevo Chino Barrio Chino Belgrano fecha oficial Ciudad
+- "Centro Cultural Borges" "centroculturalborges.gob.ar" muestras Viamonte 525
+- Senado de la Nación visitas guiadas Palacio Legislativo inscripción horarios senado.gob.ar
+- Liga Profesional de Fútbol Argentina fixture 2027 Torneo Apertura fecha 1 días horarios ligaprofesional.ar
+- Hipódromo de Palermo calendario de carreras enero 2027 reuniones
+- LINDA Buenos Aires agenda semanal PDF edición 760 OR 761 diciembre 2026 enero 2027 buenosaires.gob.ar
+- Fiesta Plop Buenos Aires viernes enero 2027 entradas Teatro Vorterix OR "Club" fiestaplop
+- visita guiada Congreso de la Nación gratis cómo reservar turno diciembre 2026 Palacio del Congreso visitas permanentes senado.gob.ar
+- Museo Casa Rosada horarios visita 2026 público general miércoles a domingo entrada gratis argentina.gob.ar
+- HELL Experiment teatro inmersivo terror Sarmiento 1666 Buenos Aires entradas funciones 2027
+- Blue Note Buenos Aires club de jazz Palermo abre OR cierra OR inauguración 2026
+- Observatorio Parque Centenario Amigos de la Astronomía amigosdelaastronomia.org visitas públicas viernes sábados domingos 2026 entrada
+- Legislatura porteña visitas guiadas gratuitas lunes a viernes horarios Perú 160 2026
+- Goethe-Institut Buenos Aires agenda enero febrero 2027 cine Berlinale Sala Lugones evento
+- "cartmedia.com.ar" OR "ccomplejoartmedia.com" C Complejo Art Media web oficial próximos shows
+- Navarro provincia de Buenos Aires agenda turismo enero 2027 municipalidad fiesta corso carnaval
+- Liga Nacional de Básquet fixture enero 2027 Boca Ferro San Lorenzo Obras local fecha horario
+- Songkick Buenos Aires concerts metro area Argentina 32911
+- Joinnus Argentina eventos Buenos Aires entradas joinnus.com
+- Tickethoy entradas teatro Buenos Aires tickethoy.com evento
+- Colección Amalita exposición enero 2027 Puerto Madero coleccionamalita.org.ar
+
+## 30/12/2026 · teatro-1 (67)
+
+- Ítaca Complejo Teatral Humahuaca 4027 cartelera sitio oficial
+- La Carpintería Teatro Jean Jaures 858 cartelera enero 2027
+- ARTEI salas teatro independiente listado salas asociadas Buenos Aires
+- Teatro Metropolitan Corrientes 1343 cartelera sitio oficial
+- Multiescena CPM Corrientes 1764 cartelera sitio oficial
+- cartelera entradas teatro [limitada a dominios de Ítaca, La Carpintería, Macedonia, Riobamba, Metropolitan, CPM]
+- cartelera entradas teatro Buenos Aires [limitada a dominios de Teatro del Pueblo, Regina, Picadilly, ND, Empire, Andamio 90, Abasto]
+- cartelera entradas teatro Buenos Aires [limitada a dominios de Área 623, Portón de Sánchez, Beckett, Orsai, Avenida, Astros, Broadway, El Nacional, Politeama, SHA, Border]
+- teatro cartelera Buenos Aires [limitada a dominios de UNA, SHA, Broadway, El Nacional, Politeama, Astros, Picadilly]
+- espectáculos cartelera sala teatro independiente [limitada a dominios de salas del Abasto y Almagro]
+- sala teatro San Telmo Monserrat Boedo programación espectáculos [limitada a dominios de salas]
+- Teatro Avenida Buenos Aires programación ópera temporada 2027
+- Teatro Regina Santa Fe 1235 cartelera obras entradas
+- Teatro Avenida Avenida de Mayo 1222 sitio oficial programación
+- Teatro Broadway Corrientes 1155 cartelera oficial
+- Teatro El Nacional Sancor Seguros cartelera oficial Corrientes 960
+- Teatro Politeama Buenos Aires Paraná 353 cartelera entradas sitio oficial
+- Teatro Regina Buenos Aires web oficial teatroregina programación 2027
+- Multiescena CPM Corrientes 1764 web oficial obras en cartel
+- Ítaca Complejo Teatral Almagro web oficial programación obras
+- La Carpintería Teatro Abasto Buenos Aires web oficial programación
+- Centro Cultural Macedonia Sarmiento 3632 programación teatro web
+- Espacio Riobamba teatro Buenos Aires programación web oficial
+- Teatro Picadilly Corrientes 1524 cartelera web oficial
+- Teatro Astros Corrientes 746 cartelera web oficial
+- Teatro Empire Hipólito Yrigoyen 1934 cartelera web oficial
+- Área 623 teatro Pasco 623 programación web
+- Beckett Teatro Guardia Vieja 3556 programación web oficial
+- Teatro SHA Sarmiento 2255 auditorio programación Hebraica entradas
+- EMAD Escuela Metropolitana de Arte Dramático funciones muestras entrada gratuita web
+- Sala Alejandro Casona Centro Asturiano de Buenos Aires Solís 475 cartelera web oficial
+- Teatro Margarita Xirgu Espacio UNTREF Chacabuco 875 programación web oficial 2027
+- espacio teatral Boedo San Cristóbal sala independiente programación enero 2027 web oficial
+- teatro de títeres Buenos Aires sala propia funciones vacaciones verano 2027
+- escuela de circo Buenos Aires espectáculos varieté sala circo Boedo Constitución San Cristóbal web
+- sala danza contemporánea Almagro Abasto Balvanera programación funciones espacio danza web oficial
+- teatro San Telmo sala independiente cartelera web oficial reservas funciones sábados
+- Espacio Callejón Humahuaca 3759 programación 2027 web
+- NoAvestruz Moscú Teatro Teatro del Abasto Nün Teatro Bar programación web sala
+- Teatro La Carbonera Balcarce San Telmo programación web
+- teatros fanz.com.ar sala teatro Buenos Aires eventos
+- Teatro Colonial Paseo Colón 413 San Telmo cartelera web oficial
+- El Método Kairós Teatro Ozono teatro Boedo Teatro del Artefacto Pan y Arte web cartelera
+- Teatro Buenos Aires Corrientes 1699 cartelera web oficial
+- Teatro Premier Corrientes 1565 cartelera web oficial
+- Teatro Ópera Buenos Aires Corrientes 860 cartelera web oficial 2027
+- Teatro Astor Piazzolla Buenos Aires Galería Güemes programación web oficial
+- El Piso Cultura Escénica Abasto teatro web programación
+- Espacio Tole Tole Teatro Pasteur 683 web programación
+- Teatro Puerta 3 Teatro El Grito La Pianería Unione e Benevolenza teatro web programación oficial
+- Auditorio CENDAS teatro Bulnes 1350 programación entradas web
+- centro cultural teatro Monserrat Congreso sala funciones enero 2027 comprar entradas "nuestra sala"
+- Teatro Santa María Montevideo 842 cartelera web oficial
+- Teatro Payró San Martín 766 cartelera web oficial
+- Actors Studio Teatro Díaz Vélez 3842 cartelera web
+- La Scala de San Telmo Pasaje Giuffra programación conciertos teatro web
+- Circuito Cultural Barracas, Teatro Catalinas Sur, La Galera, Teatro Belisario, Teatro del Artefacto, Teatro La Máscara sitio web cartelera
+- Teatro La Máscara Piedras 736 programación web
+- Teatro El Ópalo Junín 380, Teatro El Vitral Rodríguez Peña 344, Teatro La Comedia Rodríguez Peña 1062 cartelera web
+- Auditorio Fundación Beethoven Santa Fe 1452 conciertos agenda web; Teatro Verdi; Casa Víctor Jara; Cultural Morán
+- Teatro Azul Corrientes 5965 Teatro Border improvisación match teatro impro Abasto sala LPI web cartelera verano 2027
+- Apacheta Sala Estudio Pasco 623 / Teatro Fray Mocho Tte. Gral. Perón 3644 / Teatro IFT Boulogne Sur Mer 549 programación web
+- Instituto Nacional del Teatro listado salas independientes CABA registro nacional web de cada sala
+- Belisario Club de Cultura, Teatro del Artefacto, Pan y Arte, Teatro Pan y Arte Boedo web programación
+- Teatro Verdi La Boca; Teatro Brown; Museo Argentino del Títere Piedras 905 funciones web
+- teatro independiente Almagro Abasto sala web propia "programación" "reservas" Mario Bravo Gascón Guardia Vieja teatro escuela 2027
+- centro cultural teatro Constitución San Cristóbal Buenos Aires sala funciones danza circo web oficial programación
+
+## 30/12/2026 · teatro-2 (117)
+
+- club de comedia stand up Palermo Buenos Aires cartelera enero 2027 sitio oficial entradas
+- Taburete Club de Comedia Palermo programación shows sitio oficial
+- Border Teatro Palermo cartelera Godoy Cruz 1838 web oficial
+- El Método Kairós Teatro Palermo cartelera web oficial
+- grupo de teatro comunitario Catalinas Sur Galpón La Boca funciones enero 2027
+- catalinasur.com.ar Grupo de Teatro Catalinas Sur El Galpón de Catalinas
+- Circuito Cultural Barracas "El casamiento de Anita y Mirko" funciones web oficial ccbarracas
+- Artei asociación salas de teatro independiente Buenos Aires listado de salas socias direcciones web
+- red nacional de teatro comunitario grupos de la Ciudad de Buenos Aires listado web Matemurga Villurqueros Res o no Res Pompapetriyasos
+- teatro de títeres Buenos Aires sala web oficial funciones enero 2027 Museo Argentino del Títere Pan y Arte Puddu Varieté
+- espacio de circo Buenos Aires varieté funciones La Arena Circo El Coreto Trivenchi Club de Trapecistas web oficial
+- match de improvisación teatral Buenos Aires liga impro funciones sábados sala Palermo 2027 LPI Sucesos Argentinos
+- Rie Palermo stand up entradas web oficial Villa Crespo Palermo programación
+- La Silla Comedy Club Chacarita stand up entradas
+- Artlab Centro Cultural Chacarita Roseti agenda entradas artlab.com.ar
+- Gorriti Art Center teatro Palermo cartelera entradas gorritiartcenter
+- Galpón Artístico Danza Buenos Aires sala danza contemporánea Palermo Villa Crespo programación verano 2027 funciones
+- teatro independiente cartelera enero 2027 Buenos Aires salas Palermo Villa Crespo Chacarita obras reponen verano
+- Cultural Morán Agronomía teatro programación sitio web Pedro Morán 2147
+- Experiencia Misterio teatro Villa Urquiza entradas sitio oficial
+- teatro en Belgrano Núñez Saavedra sala independiente cartelera web "Saavedra" teatro CABA obras sábados
+- Catalinas Sur teatro funciones entradas [solo en: catalinasur.com.ar, ccbarracas.com.ar, matemurga.com.ar, losvillurqueros.com.ar, teatrocomunitario.com.ar]
+- teatro Palermo cartelera obras [solo en: metodokairos.com.ar, border.com.ar, noavestruz.com.ar, elportondesanchez.com.ar, teatroelgrito.com.ar y variantes]
+- agenda cartelera teatro danza música espacio cultural [solo en: artlab.com.ar, gorritiartcenter.com, espaciolacroze.com, elpiso.com.ar, polocultural.com.ar, culturalmoran.com.ar, dumont4040.com.ar y variantes]
+- stand up comedia Buenos Aires shows entradas [solo en: riepalermo.com, lasillacomedyclub.com, clubdecomedia.com.ar, standupclubarg.com, mediocrudo.com.ar y variantes]
+- Portón de Sánchez teatro, Moscú Teatro, Teatro del Perro, Espacio Callejón, Nün Teatro Bar, Beckett web cartelera 2027 comprar entradas
+- "Moscú Teatro" Villa Crespo cartelera sitio web Ramírez de Velasco
+- "Nün Teatro Bar" Villa Crespo Ramírez de Velasco 419 programación
+- "Dumont 4040" teatro Santos Dumont Chacarita obras cartelera web
+- teatro obras funciones cartelera [solo en: moscuteatro.com.ar, metodokairos.com, nunteatrobar.com.ar, dumont4040.com, teatrodelperro.com.ar y variantes]
+- espectáculos funciones circo varieté escuela [solo en: laarenacirco.com, clubdetrapecistas.com.ar, redesclubdecirco.com.ar, circodelaire.com.ar, trivenchi.com.ar y otros]
+- títeres teatro infantil funciones vacaciones entradas [solo en: lagaleraencantada.com.ar, lanube.org.ar, museoargdeltitere.com.ar, libertablas.com.ar y otros]
+- centro cultural agenda enero entradas Buenos Aires [solo en: culturalthames.com.ar, ccmatienzo.com.ar, brandon.org.ar, elemergente.com.ar, pandarojo.com.ar, congoclubcultural.com.ar y otros]
+- improvisación teatral show funciones Buenos Aires entradas [solo en: improcrash.com, lpi.com.ar, impro.com.ar, festivalimproba.com y otros]
+- teatro Belgrano Núñez Villa Urquiza funciones cartelera [solo en: crisol.org.ar, entretelonesteatro.com.ar, salalucida.com.ar, experienciamisterio.com, casamacacha.com.ar y otros]
+- teatro La Boca Barracas funciones cartelera [solo en: elbardoteatro.com.ar, manufacturapapelera.com.ar, teatroverdi.com.ar, senortango.com.ar y otros]
+- teatro Caballito Flores Paternal funciones cartelera [solo en: teatroflores.com, elpisoculturaescenica.com, teatrocaraacara.com.ar, elgarrick.com.ar y otros]
+- teatro danza Palermo Villa Crespo sala funciones agenda [solo en: elexcentricodela18.com, elmuererioteatro.com.ar, salasiranush.com.ar, teatroelduende.com y otros]
+- programación cartelera [solo en: border.com.ar]
+- Cultural Thames eventos enero 2027 [solo en: culturalthames.com.ar]
+- Noavestruz agenda funciones [solo en: noavestruz.com.ar]
+- casa Brandon agenda enero 2027 [solo en: brandon.org.ar]
+- tango danza teatro espacio cultural Chacarita Colegiales Villa Ortúzar agenda [solo en: plantainclan.com, galpondeguevara.com, espacioaguirre.com.ar y otros]
+- Café Müller Club de Danza funciones danza contemporánea Buenos Aires Lavalleja
+- teatro comunitario barrio espectáculo vecinos funciones próxima temporada 2027 Villa Crespo Parque Patricios Mataderos Flores Pompeya
+- grupo teatro comunitario vecinos espectáculos funciones [solo en: pompapetriyasos.com.ar, matemurga.com y otros]
+- stand up open mic Buenos Aires club shows semanales [solo en: lasillacomedy.com, rie.com.ar, bacomedylab.com y otros]
+- Señor Tango Barracas show cena horarios todos los días [solo en: senortango.com.ar]
+- obras en cartel teatro El Método Kairós El Salvador 4530 Palermo entradas
+- El Piso Cultura Escénica Caballito Hidalgo 878 obras entradas
+- Ríe stand up shows cartelera Palermo [solo en: rie.com.ar]
+- Todos los teatros y espacios en Palermo Villa Crespo Chacarita Belgrano CABA con sitio web propio sala teatral 2026
+- teatro sala cartelera entradas [solo en: elpiso878.blogspot.com, teatromandril.com, vuelanlasplumas.com.ar y otros]
+- Eventbrite organizador La Silla Comedy Club Buenos Aires stand up enero 2027 [solo en: eventbrite]
+- stand up comedia Palermo Belgrano enero 2027 entradas bar club de comedia [solo en: eventbrite, venti.live, alpogo, livepass]
+- Artlab enero 2027 Summer Camp Conciertos Mariano Godoy entradas
+- Gorriti Art Center SEX La Bumm entradas enero 2027 web oficial Gorriti 5741
+- Espacio Lacroze Chacarita "El Mamut" enero 2027 entradas sala Federico Lacroze
+- Glück Bodegón Microteatro Villa Urquiza obras reservas web
+- Casa Macacha Belgrano centro cultural agenda entradas enero 2027
+- sitio oficial venta de entradas centro cultural teatro Buenos Aires Palermo "Sitio Oficial de Venta de Entradas"
+- Cotidiano Club de Comedia stand up Palermo Hollywood organizador enero 2027
+- teatro El Grito Costa Rica 5459 Palermo cartelera sitio web escuela obras
+- circo Buenos Aires carpa temporada enero 2027 entradas Circo del Ánima Circo Rodas Servian Costanera Parque
+- El Galpón de Catalinas marzo 2027 teatro comunitario Buenos Aires temporada enero febrero carnaval murga vecinos función
+- teatro Caballito obras enero 2027 sala web propia cartelera "Caballito"
+- Artlab Chacarita dirección Roseti 93 agenda conciertos escuchas HiFi [solo en: artlabpro.net]
+- organizador stand up impro teatro clown varieté Palermo Villa Crespo Chacarita próximos eventos [solo en: eventbrite.com.ar]
+- varieté circo clown impro Buenos Aires enero 2027 función Villa Crespo Chacarita La Paternal
+- Sala Siranush eventos 2027 [solo en: salasiranush.com.ar]
+- "Noche de Varietales" Villa Crespo 19 enero 2027
+- Circuito Cultural Barracas teatro comunitario Iriarte 2165 sitio web temporada 2027
+- Matemurga Villa Crespo teatro comunitario web oficial "Matemurga"
+- Los Villurqueros teatro comunitario Villa Urquiza web
+- "Res o no Res" teatro comunitario Mataderos web funciones
+- Cultural Morán centro cultural Agronomía Pedro Morán entradas agenda "Morán" sitio oficial 2027
+- Portón de Sánchez teatro Palermo sitio oficial cartelera 2027
+- Dumont 4040 teatro sitio oficial funciones 2027 Santos Dumont 4040
+- Teatro Polonia, Área 623, Espacio Callejón, Teatro del Abasto, Nün, Roseti Espacio, Planta Inclán sala teatro sitio oficial funciones enero 2027
+- teatro Villa Devoto Villa del Parque Monte Castro Liniers sala teatro independiente web cartelera obras 2026 2027
+- teatro Flores Floresta Parque Chacabuco La Paternal sala teatro independiente sitio web programación 2027
+- escuela de danza teatro Saavedra Núñez Coghlan sala teatro centro cultural independiente web agenda funciones 2027
+- teatro cartelera Buenos Aires funciones entradas [solo en: chicle.ar]
+- Cultural Morán agenda teatro música cine programación [solo en: culturalmoran.com]
+- Congo Club Cultural entradas próximos eventos [solo en: congoclubcultural.com.ar]
+- teatro musical escuela sala Buenos Aires cartelera funciones febrero 2027 niños
+- Teatro Verdi La Boca entradas programación sitio web Almirante Brown 736
+- La Casa de Lolita Palermo sala shows entradas sitio web
+- Fuerza Bruta Buenos Aires Sala SinPiso Palermo entradas febrero marzo 2027 sitio oficial
+- escuela de stand up Buenos Aires muestra shows sala propia Belgrano Colegiales Caballito web agenda enero 2027
+- Belgrano Colegiales Núñez teatro sala shows entradas agenda [solo en: belgranostudio.com, teatrodevoto.com.ar, factoriaclubsocial.com y otros]
+- Buenos Aires teatro para bebés niños marionetas sala propia Villa Crespo Palermo Belgrano web funciones febrero 2027
+- danza aérea espectáculo sala Buenos Aires temporada 2027 Brenda Angiel sitio oficial funciones
+- teatro Villa Ortúzar Parque Chas Paternal espacio teatral web "La Paternal" sala obras temporada 2027 sitio
+- espacio cultural Parque Patricios Pompeya Barracas teatro sala independiente sitio web agenda enero 2027
+- ticketflash.com.ar eventos teatro Buenos Aires entradas 2027 [solo en: ticketflash.com.ar]
+- "Mala Madre" "Miodrama" "Claun en chancleta" teatro Villa Crespo sala enero febrero 2027 entradas
+- sala teatral Buenos Aires Villa Crespo teatro bar cartelera verano 2027 comprar entradas web de la sala NÜN Beckett Excéntrico Área623 Ítaca La Gloria Espacio Teatral
+- cartelera funciones obras teatro bar [solo en: area623.com.ar, elexcentricodela18.com, patiodeactores.com, nunteatro.com.ar y otros]
+- clown escuela sala funciones enero febrero 2027 Buenos Aires Villa Crespo Chacarita Almagro "Espacio Aguirre" "La Farsa de los Artistas"
+- El Excéntrico de la 18 cartelera obras 2027 [solo en: elexcentricodela18.com]
+- teatro Colegiales Belgrano sala cartelera enero 2027 "Vorterix" "Teatro Belgrano" "La Sodería" "Chela" "Santos" sitio de la sala obras
+- centro cultural teatro obras talleres agenda [solo en: teatroelalambique.com, museobarriodeflores.com.ar, sociedadluz.org.ar y otros]
+- teatro El Alambique Griveo Villa Pueyrredón cartelera funciones 2027
+- Simulacro Stand up 22 enero 2027 Buenos Aires organizador [solo en: eventbrite]
+- Venti organizadores teatro comedia Palermo Belgrano shows enero 2027 [solo en: venti.live]
+- teatro obra sala Palermo Villa Crespo Chacarita enero febrero 2027 entradas [solo en: alpogo, livepass, entradauno, ticketflash, dogma, plateanet]
+- Buenos Aires organizador teatro comedia impro próximos eventos Palermo [solo en: eventbrite.com.ar]
+- El Duende Teatro Palermo Aráoz, Teatro Payró, Vivitopalermo, Espacio Experimental, "teatro" Palermo Soho sitio propio reservas obras verano 2027
+- teatro inmersivo experiencia obra Palermo Belgrano Chacarita Buenos Aires enero 2027 sitio oficial entradas
+- magia show teatro bar mágico Buenos Aires enero 2027 funciones sitio oficial Villa Crespo Palermo Caballito
+- Planta Inclán Parque Patricios danza funciones 2027 [solo en: plantainclan.com]
+- SEX Muscari Gorriti Art Center comprar entradas ticketera enero 2027 [solo en: plateanet, entradauno, tuentrada, ticketek, livepass y otros]
+- Club Social Cultural Villa Urquiza Saavedra Coghlan teatro shows "Glück" OR "Sala Lúcida" OR "El Quetzal" OR "Casa Macacha" web entradas
+- ballet danza flamenco folklore escuela teatro propio funciones Belgrano Palermo Caballito enero febrero 2027 sitio oficial tablao
+- Centro cultural teatro Mataderos Liniers Villa Luro Floresta sala obras shows sitio web propio cartelera enero 2027
+- Factoría Club Social Caballito OR "Un Lugar Aparte" OR "El Emergente" OR "Lalalá Ortúzar" sitio web agenda shows entradas

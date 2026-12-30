@@ -48,6 +48,10 @@ Sirve para renderizar, no para saltar bloqueos: lo marcado ⛔ sigue afuera, y t
 `content/fuentes-curaduria.json`, y cómo se usa en `docs/PROTOCOLO_CURADURIA.md` (barrido, descubrimiento,
 auto-aprendizaje y triangulación).
 
+**Búsqueda del 30/12/2026:** 65 fuentes oficiales nuevas, 2 bloqueadas y 37 en receso, por rubro y por barrio, con lo descartado y lo que falta comprobar, en
+`content/curaduria/radar-fuentes.md`. Más de la mitad de la agenda sigue entrando por Teatrina, que bloquea al robot de GitHub: por eso se suman las webs propias de las
+salas (Metropolitan, Border, Jazz Voyeur, Taburete, Xirgu, La Biblioteca Café).
+
 ## Acuerdos a pedir (los gestiona el dueño)
 
 Prioridad por cobertura: 1) Alternativa Teatral, 2) Ticketek, 3) AllAccess, 4) Passline, 5) Plateanet, 6) salas grandes

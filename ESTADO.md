@@ -44,6 +44,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (el detalle está en `DECISIONS.md`)
 
+- **30/12 (fuentes de la agenda, dueño: «No puede ser que […] solamente tengamos 156»):** el catálogo pasa de 156 a 246: 65 oficiales nuevas con planes vigentes, 2 que no dejan leer a Claude (Andreani y Fantasy Skate, en `bloquea`), 37 en receso con el mes para volver y 14 que salen. Registro de lo buscado y lo descartado en `content/curaduria/radar-fuentes.md`. **Próximo:** cargar los planes de las fuentes nuevas y comprobar las que quedaron sin abrir. La búsqueda semanal corre aparte, los lunes a las 14:13 desde el 04/01: deja un informe y no escribe en el repo.
 - **30/12 (redes, portadas):** el dueño aprobó las seis caricaturas del 01/01/2027 y están cargadas en sus piezas; el robot las usa tal cual. En TikTok la portada se elige a mano al publicar. Desde el 02/01, cada portada nueva espera su sí; sin dibujo aprobado sale la de siempre.
 - **30/12 (mejora diaria):** 10 lugares revisados, 10 lugares nuevos (871), guía de escape rooms, propuestas #56 a #58 esperan "Aprobado el #N". Próximo paso: elegir propuesta.
 - **29/12 (redes, dueño: «doble chequea las fotos»):** cambiadas las fotos de tres videos del miércoles 30/12 (Teatro Liceo, Parque Thays, Regio o Avenida); se rearman solos al sumar el cambio. Detalle en `DECISIONS.md`.
