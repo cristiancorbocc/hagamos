@@ -28,14 +28,6 @@
     "cur-coleccion-amalita-museo-puerto-madero"
    ]
   },
-  "DhBQ256E36P": {
-   "handle": "feriademataderos",
-   "fecha": "2026-12-16",
-   "interacciones": 237,
-   "ids": [
-    "cur-feria-de-mataderos-27-dic-2026"
-   ]
-  },
   "DhBU5-6JFUT": {
    "handle": "bebopclub",
    "fecha": "2026-12-16",
@@ -111,6 +103,14 @@
     "hoymilonga-jcp1r5"
    ]
   },
+  "DhdjjNeh8ec": {
+   "handle": "elmercadodepulgas",
+   "fecha": "2026-12-27",
+   "interacciones": 671,
+   "ids": [
+    "cur-mercado-de-pulgas"
+   ]
+  },
   "DhDMhf7uJnl": {
    "handle": "yirayiramilonga",
    "fecha": "2026-12-17",
@@ -139,7 +139,7 @@
   "DhEIBkBBHGm": {
    "handle": "elmercadodepulgas",
    "fecha": "2026-12-17",
-   "interacciones": 62,
+   "interacciones": 66,
    "ids": [
     "cur-mercado-de-pulgas"
    ]
@@ -336,7 +336,7 @@
   "DhLFKEuBTy1": {
    "handle": "elmercadodepulgas",
    "fecha": "2026-12-20",
-   "interacciones": 176,
+   "interacciones": 222,
    "ids": [
     "cur-mercado-de-pulgas"
    ]
@@ -603,7 +603,7 @@
   "DhRJzYjhH-7": {
    "handle": "elmercadodepulgas",
    "fecha": "2026-12-22",
-   "interacciones": 119,
+   "interacciones": 146,
    "ids": [
     "cur-mercado-de-pulgas"
    ]
@@ -632,6 +632,14 @@
    "interacciones": 52,
    "ids": [
     "tba-gce70f"
+   ]
+  },
+  "DhVZldlG6ml": {
+   "handle": "elmercadodepulgas",
+   "fecha": "2026-12-24",
+   "interacciones": 414,
+   "ids": [
+    "cur-mercado-de-pulgas"
    ]
   }
  }

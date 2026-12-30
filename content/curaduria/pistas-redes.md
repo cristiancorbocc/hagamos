@@ -9,246 +9,206 @@ pista y se vuelve a mirar. No se copian textos ni fotos. Detalle: `docs/PROTOCOL
 
 No se pudo leer.
 
-## @recorre.ba (Meta)
+## @feriadesantelmo (Meta)
 
-### 2026-12-27 · https://www.instagram.com/reel/DheKhzqtFP0/
-- Lugares: Av. Figueroa Alcorta y La Pampa.
-
-> Oasis en medio de la ciudad.
-> .
-> 👉🏻Senderos arbolados, lagos que reflejan el paisaje, puentes, rincones escondidos y una naturaleza que invita a bajar el ritmo y desconectarse del ruido de la ciudad.
-> .
-> 👉🏻Los Bosques de Palermo es uno de los espacios verdes más emblemáticos de Buenos Aires, ideal para caminar, andar en bicicleta, hacer deporte o simplemente disfrutar de una tarde al aire libre.
-> .
-> 👉🏻Un lugar donde la ciudad queda en segundo plano y la naturaleza se convierte en protagonista.
-> .
-> 📍 Av. Figueroa Alcorta y La Pampa.
-> .
-> #ba #buenosaires #recorreba #rba
-
-### 2026-12-24 · https://www.instagram.com/reel/DhVVkJaN_Zl/
-
-> Feliz Noche Buena y Feliz Navidad!!
-> .
-> En recorre.ba les deseamos una Feliz Noche Buena y Feliz Navidad!!! 🎄🎅
-> .
-> Imágenes del 2025.
-> #ba #buenosaires #recorreba
-
-## @adri.descubre (Meta)
-
-### 2026-12-29 · https://www.instagram.com/reel/DhjQB9wMXSD/
-- Lugares: Hotel Victoria, Luján, Buenos Aires.
-
-> ¿Vale la pena hospedarse al lado de la Basílica de Luján? ⛪
-> Durante mi visita me quedé en el Hotel Victoria hotelvictoria_lujan y te cuento que su ubicación es ideal: a pocos pasos de la Basílica, la plaza principal y varios comercios.
-> Una opción cómoda si quieres conocer Luján y disfrutar de la ciudad sin apuros. ❤️
-> 📍 Hotel Victoria, Luján, Buenos Aires.
-> ¿Te quedarías una noche aquí?
-> #buenosaires #argentina #turismo #luján #basilicadelujan
-
-## @comemos.ba (Meta)
-
-Sin posts nuevos.
-
-## @hoymilonga (Meta)
-
-Sin posts nuevos.
-
-## @la.milonga.de.lucy (Meta)
-
-### 2026-12-28 · https://www.instagram.com/p/DhgBBdhiTGL/
-
-> La milonga del Lunes 21 en fotos parte 2
-> ¡La vida es una milonga!
-> #tango #milonga #folklore #lunesfeliz #lamilongadelucy
-
-### 2026-12-28 · https://www.instagram.com/p/Dhf1UAtlgFA/
-- Fechas que menciona: 28 de diciembre, hoy
-
-> 🥂✨ ¡HOY despedimos el año bailando en La Milonga de Lucy! ✨🥂
-> Llegó el día de la última milonga del año y queremos celebrarla a lo grande con vos. Esta tarde vení a levantar la copa, abrazar a los amigos de la pista y cerrar este 2026 a puro tango, emoción y alegría en nuestra casa porteña de siempre. 🎶❤️
-> 🗓️ Cuándo: HOY, lunes 28 de diciembre
-> ⏰ Horario: A partir de las 18:00 hs
-> 🎶 Musicaliza: Brian Mujica
-> 📌 Lugar: Club Gricel (La Rioja 1180, CABA)
-> ¡No faltes a este último brindis milonguero del año! Te esperamos en un rato para bailar hasta la última tanda. 💃🕺🍾
-> #tango #milonga #folklore…
-
-### 2026-12-27 · https://www.instagram.com/p/DhdvWIPo_nc/
-- Fechas que menciona: 28 de diciembre
-
-> 🥂✨ ¡Despedimos el año bailando en La Milonga de Lucy! ✨🥂
-> Llegó la última milonga del año y queremos celebrarla a lo grande con vos. Vení a levantar la copa, abrazar a los amigos de la pista y cerrar este 2026 a puro tango, emoción y alegría en nuestra casa porteña de siempre. 🎶❤️
-> 🗓️ Cuándo: Lunes 28 de diciembre
-> ⏰ Horario: A partir de las 18:00 hs
-> 🎶 Musicaliza: Brian Mujica
-> 📌 Lugar: Club Gricel (La Rioja 1180, CABA)
-> ¡No faltes a este último brindis milonguero del año! Te esperamos para bailar hasta la última tanda. 💃🕺🍾
-> #tango #milonga #folklore #lunesfeliz #lamilongadelucy
-
-### 2026-12-27 · https://www.instagram.com/p/DhdNbomkbvS/
-
-> La milonga del Lunes 21 en fotos parte 1
-> ¡La vida es una milonga!
-> #tango #milonga #folklore #lunesfeliz #lamilongadelucy
-
-### 2026-12-26 · https://www.instagram.com/reel/Dhb0g_nhtmf/
-
-> Felicidades!!!
-> #tango #milonga #folklore #lunesfeliz #lamilongadelucy
-
-## @yirayiramilonga (Meta)
-
-### 2026-12-28 · https://www.instagram.com/p/Dhgg_-JG6bw/
-- Fechas que menciona: 1 de enero
-
-> VIERNES 1 DE ENERO EN Yira Yira milonga AnaDani Yira ‼️🎊🥂✨️
-> ARRANCA EL 2026 A PURA MILONGA!!😍
-> ✨️19.30 hs comienza la excelente clase del Maestro Demián García junto a Elizaveta Tavrovskaya , después te quedás a milonguear!!
-> ✨️ 21 hs la pista es tuya y vas a disfrutar con las tandas exclusivas del Pitu Carlos Moreira !!🎶
-> ✨️ a medianoche recibimos a los queridos amigos Julio Bassan y Majo Caballero !!!❤️👏
-> Hace tu reserva con tiempo!!
-> Te esperamos!🤗
-> VIERNES: Clase 19.30 hs, Milonga de 21 a 3 hs
-> La Rioja 1180 CABA Club Gricel
-> RESERVAS: 11-30674076
-> yirayiramilonga@gmail.com
-> www.yirayiramilong…
-
-## @lavirutatangoclub (Meta)
-
-### 2026-12-29 · https://www.instagram.com/p/DhiSAmhsLlG/
-
-> 🚩TODOS LOS MIÉRCOLES CLASES DE ROCK Y TANGO EN TIEEEEEEERRA VIRUTERA!
-> ⚠️ EL QUE LLEGA TEMPRANO TIENE PREMIO (MIRA NUESTRA HISTORIA O BUSCA LA PROMO EN NUESTRO FEED 👀)
-> 🔥 8:30 PM CLASE ROCK PARA TODOS LOS NIVELES CON POLY Y LEAN!!!!!!
-> polypatocchi
-> le__blues
-> swingporlosbarrios
-> 🔥 10 PM CLASE DE TANGO PARA TODOS LOS NIVELES CON Pablo, Noe, Solcito, Marina, Rodrigo, y muchos profes más!!!!!
-> noe.coletti
-> pablogiorgini_
-> solalzamoratango
-> 🛍️👗
-> Ropa para brillar en cada tanda de silmolinaboutique
-> VENITE SIN RESERVA!!!! TE ESPERAMOS!!!!!!
-> ✨️Armenia 1366- Palermo!!!
-> 🔥🔥🔥🔥
-> En el link de la bio está n…
-
-### 2026-12-29 · https://www.instagram.com/p/Dhgpc5OsQPf/
-- Lugares: ¿Dónde? Armenia 1366, Palermo.
-- Fechas que menciona: 1 de enero, este viernes, hoy, mañana
-
-> 🎉🥂BIENVENIDO 2027!
-> ESTE VIERNES 1 DE ENERO ARRANCAMOS EL AÑO BAILANDO Y BRINDANDO CON ENTRE MUNDOS EN VIVO EN TIEEEERRA VIRUTERA!
-> entremundosmusica
-> alejandroabbonizio
-> marisolcanessa
-> franferreropiano
-> joaquimdiazvarela
-> ✨¡RESERVÁ TU MESA DESDE HOY MISMO PARA DISFRUTAR DE UN VIERNES CON CLASES DE SALSA, DE TANGO, ACCESO AL BAR Y RESTAURANTE, Y BAILE HASTA LAS 4 DE LA MAÑANA POR UN PRECIO NACIONAL Y POPULAR!
-> 🕣20:30 hs: Clase de Salsa para todos los niveles.
-> 🕤21:45 hs: Clase de Tango para todos los niveles.
-> 🕚00:00 hs: ORQUESTA EN VIVO
-> 🕧00:30 hs: SHOW DE BAILE CICLO "2 TANGOS 2"
-> ❄️☀️ Salón tota…
-
-### 2026-12-27 · https://www.instagram.com/p/Dhdbs9tszav/
-- Lugares: La Viruta Tango Club Armenia 1366, CABA
+### 2026-12-28 · https://www.instagram.com/p/DhgxjmtGFeO/
 - Fechas que menciona: hoy
 
-> YA CASI TERMINA EL AÑO, PERO NOSOTROS SEGUIMOS CON LAS ACTIVIDADES COMO SIEMPRE
-> HOY DOMINGO!
-> Horacio Pebete Godoy & Maricel Giacomini
-> Clases todos los domingo de noviembre a fines de marzo!!!
-> maricel_giacomini
-> 🕖Práctica 19.00 Música en vivo.
-> 🕢Música en vivo 19.30.
-> 🕣Clase de Milonga 20.30
-> 🕙Clase de Tango 22.00
-> 🕚Milonga 23.00 hasta 04.30.
-> 📍La Viruta Tango Club Armenia 1366, CABA
+> Lukas lukas.birk y Nora nora.jaccaud están viajando por Argentina realizando una investigación y un filme sobre la historia de los «minuteros».
+> Ayer estuvieron en la feria de antigüedades seleccionando material.
+> 📷 Que era un fotógrafo minutero?📷
+> Los fotógrafos minuteros eran retratistas callejeros que trabajaban con una cámara-laboratorio portátil (a menudo con forma de cajón o acordeón) para tomar, revelar y entregar fotografías en pocos minutos. Muy populares en plazas, ferias y paseos. Se popularizaron a principios del siglo XX. Hoy en dia éste movimiento artístico callejero ha resurgido.…
 
-### 2026-12-27 · https://www.instagram.com/p/Dhb7CI0sC7k/
-- Lugares: Armenia 1366, Palermo.
-- Fechas que menciona: 27 de diciembre, hoy
+### 2026-12-27 · https://www.instagram.com/p/DhdZ9NuT62G/
 
-> HOY DOMINGO 27 DE DICIEMBRE LO DISFRUTAMOS DESDE TEMPRANO CON ANTO ALFONSO Y LA TANGO ROUGE EN TIEEEEEEEEERRA VIRUTERA!
-> antonelalfonso
-> hugoapiano
-> latangorouge
-> antohugo.ah
-> VENITE A PASAR LA TARDE DE DOMINGO ESCUCHANDO UNA ORQUESTA EN VIVO MIENTRAS BAILAS O MERENDÁS!
-> LUEGO PUEDES QUEDARTE A NUESTRAS CLASES, ... NO IMPORTA EL NIVEL QUE TENGAS, PODÉS ARRANCAR DESDE CERO!
-> 🕖 19 hs Abrimos
-> 🕚 19:30 HS ORQUESTA EN VIVO
-> 🕣20:30 hs: Clase de Milonga para todos los niveles.
-> 🕙22 hs: Clase de Tango para todos los niveles
-> ❄️Aire acondicionado.
-> 🍝🍕🥐🥂Barra completa y un menú riquísimo.
-> 📍 Armenia 1366, P…
+> Se va la última feria de 2026! Hasta las 17 hs! Plaza Dorrego (Defensa y Humberto Primo) más continuación desde la plaza por calle Defensa hasta Av San Juan San Telmo ❤️🇦🇷
+> #feriadeantiguedades #feriadesantelmo #santelmo #antiques #turismoenbuenosaires
 
-### 2026-12-27 · https://www.instagram.com/reel/DhcgXnAsQ7D/
-- Lugares: Teatro Santa María – Montevideo 842, CABA.
-- Fechas que menciona: 9 de enero
+### 2026-12-26 · https://www.instagram.com/p/DhbCrgeTWuL/
 
-> ✨ GRAN ESTRENO “LAGO PORTEÑO TANGO”
-> Una mirada tanguera sobre una de las obras más emblemáticas de la danza, la trágica historia de Odette y el Príncipe Sigfrido atravesada por la pasión, la sensualidad y la intensidad del Tango.
-> La nueva creación coreográfica de Leonardo Cuello, una propuesta que lleva la música sinfónica de Tchaikovsky al encuentro con el sonido sagrado del bandoneón, 16 bailarines en escena y una puesta inspirada en el glamour de los años 20 y 30.
-> 🦢 GRAN ESTRENO
-> 📅 Sábado 9 de enero | 18 hs
-> 📍 Teatro Santa María – Montevideo 842, CABA.
-> Un ciclo de 8 funciones para descubri…
+> Última feria de 2026!
+> Domingo de 10 a 17 hs. Plaza Dorrego (Defensa y Humberto Primo) más continuación desde la plaza por calle Defensa hasta Av San Juan San Telmo ❤️🇦🇷
+> #feriadeantiguedades #feriadesantelmo #santelmo #antiques  #turismoenbuenosaires
 
-### 2026-12-25 · https://www.instagram.com/reel/DhZQr-nDJtv/
+### 2026-12-24 · https://www.instagram.com/reel/DhWPJn1z0FN/
 
-> Feliz Navidad!!!!🎄🫶
-> Hemoso tango64oficial
-> Con nosotros y toda la Viru bailando 🫶🫶🫶🫶🫶🫶🫶🫶🫶🫶🫶🎄
+> Feliz Navidad! Les desea la Feria de Antigüedadades de San Telmo ❤️
+> #feriadeantiguedades #feriadesantelmo #santelmo #antiques #turismoenbuenosaires
 
-## @laglorietamilongaabierta (Meta)
+## @sabelatierraok (Meta)
 
-### 2026-12-26 · https://www.instagram.com/p/Dhavr3QmgSg/
+### 2026-12-29 · https://www.instagram.com/reel/DhlkYsTBve7/
 
-> Gracias por tu amistad y todo lo que nos dejaste.
->  QEPD querido Julio .😢
+> Mirar 16 años atrás y observar el recorrido…
+> Sentir que la convicción sigue intacta, el deseo latente y el compromiso motoriza la misión.
+> Gracias a todas las personas que acompañaron el recorrido de Sabe La Tierra durante estos 16 años❤️
 
-## @ladelcentromilonga (Meta)
+### 2026-12-29 · https://www.instagram.com/p/DhiuQM7mpXo/
 
-Sin posts nuevos.
+> Esta es gran parte del equipo que está detrás del armado de cada mercado.❤️
+> De lunes a lunes, las distintas áreas de Sabe se encuentran en acción: Un equipo 100% femenino liderando la dirección, coordinación y comunicación. Y el team masculino que desarrolla la logística, levantándose antes que el sol, para dejar todo listo para la llegada de los productores al día de mercado.
+> Queremos agradecerles el compromiso de este 2026 y desearles un gran 2027✨
+> #HayEquipo #Equipazo
 
-## @champagnetango (Meta)
+### 2026-12-28 · https://www.instagram.com/p/DhfpBsuiGSv/
+- Fechas que menciona: 10 de enero
 
-### 2026-12-28 · https://www.instagram.com/reel/Dhfem7ECi1B/
+> Nuestros mercados se toman descanso!
+> Volvemos el domingo 10 de enero a Plaza Irlanda y Parque Saavedra.
+> Si estás en Necochea ¡Encontrá nuestros mercados de verano! En Neco todos los sábados y en Quequén todos los jueves!
+> Más info sabelatierra_necochea
+> #Verano2027 #MercadosSaludables
 
-> 🤩Un poquito de lo que fueron nuestros encuentros VIP del 2026.
-> ✨️💃🕺190 prácticas este año...
-> ❤️Gracias a todos los que nos acompañaron; milongueros y milongueras, bailarines y bailarinas, muchas gracias!!!
-> destacar
+### 2026-12-24 · https://www.instagram.com/p/DhVC5zLj85y/
 
-### 2026-12-28 · https://www.instagram.com/p/DhfK9YVGdGN/
-- Fechas que menciona: hoy
+> ¡Feliz Navidad para toda nuestra comunidad! 💚
+> Que estas fiestas nos encuentren compartiendo, agradeciendo y celebrando los vínculos que construimos día a día.
+> Felices fiestas!✨
 
-> Les recordamos que hoy no hay milonga...
-> destacar
+## @feriademataderos (Meta)
 
-### 2026-12-26 · https://www.instagram.com/p/DhaXcKcmXTQ/
+### 2026-12-30 · https://www.instagram.com/reel/DhkebSHTC22/
 
-> El próximo lunes 28 no realizaremos la milonga Champagne...
-> destacar
-> Espacio Riobamba
+> MUCHAS GRACIAS A TODAS Y A TODOS!!!
+> Por ser parte de estos 40 años de nuestra Feria de Mataderos.
+> Todas y todos somos Feria de Mataderos, el lugar de nuestras raíces, de nuestra cultura popular, del encuentro, de las artesanías argentinas, de las comidas y productos argentinos, de nuestras danzas, de nuestra música, de nuestras identidades.
+> Un gran brindis por todas y todos, por nuestra Feria de Mataderos!
+> Vamos por más!? 🥂 Feliz 2027!!!🥂
 
-### 2026-12-25 · https://www.instagram.com/p/DhX2q76mp7A/
+### 2026-12-24 · https://www.instagram.com/p/DhWIJdqTxrX/
 
-> El próximo lunes 28 no realizaremos la milonga Champagne...
-> todos
+> 🎄FELICIDADES PARA TODA LA GRAN FAMILIA DE LA FERIA DE MATADEROS!!!
+> 💫Nos reencontramos en el 2027! 🥂
 
-## @clubgricel (Meta)
+## @bsasmarket (Meta)
 
 Sin posts nuevos.
 
-## @lacatedralclub (Meta)
+## @elmercadodepulgas (Meta)
+
+### 2026-12-27 · https://www.instagram.com/reel/DhdjjNeh8ec/
+- Lugares: En este reel participaron: · Mercado de Pulgas | Av. Dorrego 1620, CABA
+
+> Esta vez les hicimos una pregunta diferente a nuestros puesteros y nos mostraron esas piezas que, a pesar del paso del tiempo, todavía siguen esperando encontrar un nuevo hogar. 🕰
+> Porque en el Mercado  de Pulgas cada objeto tiene su historia y, quizás, solo sea cuestión de encontrar a la persona indicada. ❤
+> ¿Y si esa persona sos vos? 🤭
+> 📍 En este reel participaron:
+> • Local 157B marcellaantiguedades
+> • Local 157 dartagnanantiguedades
+> • Local 149 gabrielantiques
+> • Local 24 puestomelange
+> 📍 Mercado de Pulgas | Av. Dorrego 1620, CABA
+
+### 2026-12-24 · https://www.instagram.com/p/DhVZldlG6ml/
+- Lugares: En este carrusel participaron: · Mercado de Pulgas | Av. Dorrego 1620, CABA.
+
+> 🎅🏻🎁 Los juguetes que antes le pedíamos a Papá Noel…
+> Recorrimos el Mercado de Pulgas y encontramos verdaderos tesoros que nos transportaron directamente a nuestra infancia.
+> Porque hay juguetes que, aunque pasen los años, nunca dejamos de recordar con cariño. ✨
+> 📍 En este carrusel participaron:
+> • Local 166 brokantier
+> • Local 51 antiguedadesbennu
+> • Local 37 kuriosity2
+> • Local 31 antiguedadesdunkel
+> 📍 Mercado de Pulgas | Av. Dorrego 1620, CABA.
+> 👇 ¿Cuál de estos juguetes tuviste? ¿Qué juguete le pedías a Papá Noel cuando eras chico? 🎄❤️
+
+## @feriadeeditores (Meta)
 
 Sin posts nuevos.
+
+## @mercatvillacrespo (Meta)
+
+### 2026-12-29 · https://www.instagram.com/p/Dhi_k9kn1PU/
+
+> Otro año más en familia! 🫂💓
+> Esperamos que terminen hermoso su año y vamos por un 2027 juntos 🤝✨
+> #familia #comunidad
+
+### 2026-12-26 · https://www.instagram.com/reel/DhbsoeEhuTn/
+
+> 🎉 ¡Gracias, TN Tecno, por elegir Mercat Villa Crespo para celebrar su evento de cierre de año!
+> Nos encantó ser parte de esta experiencia y compartir una noche llena de música, encuentro y buena energía. 🔊✨
+> 👀 ¡Muy pronto se viene el lanzamiento oficial del evento!
+> En Mercat siempre pasan cosas. ❤️
+
+### 2026-12-25 · https://www.instagram.com/reel/DhYmlmpSypR/
+
+> 🎄Feliz Navidad de parte de toda la familia de Mercat!
+> En esta fecha tan especial, todos los que formamos parte de Mercat queremos desearles una Navidad llena de amor, alegría y momentos compartidos con sus seres queridos.
+> Gracias por acompañarnos, por elegirnos y por ser parte de esta gran comunidad que construimos día a día.
+> Deseamos que el próximo año nos siga encontrando juntos, compartiendo nuevas experiencias, creando recuerdos y creciendo como la gran familia que somos.
+> ¡Los esperamos siempre con los brazos abiertos!
+> Con mucho cariño,
+> Todo el equipo de Mercat. ✨
+
+## @juntasferiaok (Meta)
+
+### 2026-12-28 · https://www.instagram.com/p/DhgRBKPFpe2/
+
+> el 23 cerramos un año MUY intenso de la mejor manera: con un brindis para agasajar a los proyectos que nos acompañaron durante el 2026, con vinos frescos de las chicas de joyeriayvino, delicias de truppigolosinas y una mesa navideña decorada con bellezas de soulistudio , nadis.tierraycuerpo y byflorecer 💖✨
+> nos sentimos muy afortunadas de poder seguir haciendo lo que más nos gusta en compañía del grupo humano más cálido ❤️ ojalá 2027 venga con un poco más de tranquilidad y trabajo para todxs, desde acá ya lo estamos esperando!
+> gracias angelesbadino por las fotos soñadas 💖✨
+
+## @bio.feria (Meta)
+
+### 2026-12-28 · https://www.instagram.com/reel/DhglArAIwxR/
+
+> Otro año demostrando que el cambio se disfruta mucho más cuando lo hacemos juntos. 🌱
+> Gracias por ser parte de esta comunidad que no para de crecer.
+> ¡Ya estamos más que listos para 2027!
+> ¡Feliz año a todos! 💚
+> #felizaño #añonuevo #festival  #bioferia2027
+
+## @festiva__ (Meta)
+
+### 2026-12-28 · https://www.instagram.com/reel/DhfkgShh5vj/
+
+> Un año lleno de plazas, emprendedores, encuentros y momentos compartidos. 💖
+> Gracias a quienes nos visitaron, a quienes eligieron comprar local y a cada emprendedor que confió en Festiva.
+> En 2027 queremos volver a encontrarnos en cada una de estas plazas y sumar muchos barrios más.
+> ¡Por un año con más ferias, más emprendimientos y más momentos juntos!
+> Gracias por ser parte de Festiva. ✨
+
+### 2026-12-24 · https://www.instagram.com/p/DhVQpsmE0cW/
+
+> Nuestros deseos para el 2027 ✨
+> Más ferias, más plazas, más emprendedores, más trabajo y, sobre todo, más encuentros compartidos. 💖
+> Gracias a todos los que fueron parte de Festiva este año, a quienes nos visitaron y a quienes eligieron crecer junto a nosotros.
+> ¡Brindemos por un 2027 lleno de nuevas oportunidades y mucho más diseño independiente!
+> ¡Feliz Navidad! ⭐️
+
+## @roomiedesign (Meta)
+
+### 2026-12-26 · https://www.instagram.com/p/Dhbb1oqkcUN/
+
+> ANTESALA ARTY 🧊💍
+> Seguimos compartiéndoles registros del último fds.
+> Las fotos son de wanderphot con obras de laurabenech marinalizr elfluxor bebarizzaro y las perfos de hada___________ wadu_wadu_ & aimelopez.ok
+> La curaduría y dirección de arte estuvo a cargo de popecerimedo & dani.golden__
+
+### 2026-12-24 · https://www.instagram.com/p/DhVzr0hkUwb/
+
+> Te presentamos a sakkkkti
+> Ella es artista, compositora, productora & DJ.
+> El sábado cantó en vivo y nos hizo bailar.
+> Armamos su styling inspiradas en su personalidad y su estilo.
+> Un lookazo industria nacional 🇦🇷 x valentinaschuchner y deminnett.
+> Estos registros tan hermosos son de wanderphot
+> Make Up x solmumkp & hair x giobellatin
+> Todo sucedió durante la primera edición de la antesala de HIGHLIFE X ROOMIE.
+> Se viene más en el 2027 ⚔️
+
+## @mediocrudo.standup (Meta)
+
+### 2026-12-29 · https://www.instagram.com/p/DhivB09oNLk/
+- Fechas que menciona: 2 de enero
+
+> ¿Otro sábado scrolleando? Hay más comedia para ver.
+> Arranca la temporada 2027 de Medio Crudo: todos los sábados desde el 2 de enero, tres shows de comedia arriba de un bar en San Telmo.
+> 22 h · findelmundo.standup: comedia picante con uno del conurbano, aguspolve
+> 23 h · muymalaslenguas: humor negro con un viejo, una mujer y un discapacitado. pablitonotok, soyagustinaelin y rodricasiblanco
+> 00 h · singarantia.standup: público salvaje con una reventada y un irrespetuoso, nutacion y tomibogo
+> Vení a uno o quedate a los tres.
+> A la gorra. Bolívar 624, 1er piso, San Telmo.
+> 🎟️ Reservá en Eventbrite: li…
