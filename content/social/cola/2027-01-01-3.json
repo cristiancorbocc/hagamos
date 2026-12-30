@@ -16,8 +16,10 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-papel"
+    "caricatura": {
+      "fondo": "rosa",
+      "encuadre": "uno"
+    }
   },
   "link": "https://www.chehagamos.com/lugares/circuito-ex-velodromo-bowl",
   "piezaDelDueno": {

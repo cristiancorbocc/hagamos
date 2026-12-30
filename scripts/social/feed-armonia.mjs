@@ -53,6 +53,50 @@ export const REGLAS = [
 ];
 export const MAX_PALABRAS_GANCHO = 6;
 
+/**
+ * Caricaturas (dueño, 29/12/2026: "que se vea lindo el feed, no como portadas aisladas"). Las dibuja una persona o Claude,
+ * no el robot: la pieza lleva "portada": { "caricatura": { "fondo", "encuadre" } } y su portada.jpg ya hecha. Paleta
+ * cerrada de seis fondos, en tres grupos. Reglas y dibujo: docs/REDES_PORTADAS.md.
+ */
+export const FONDOS = { naranja: 'fuerte', sol: 'fuerte', papel: 'claro', rosa: 'claro', agua: 'frio', petroleo: 'frio' };
+export const ENCUADRES = ['uno', 'dos', 'manos'];
+/** Vecinas en una grilla de tres por fila, contando publicaciones hacia atrás: 1 al lado, 3 arriba o abajo, 2 y 4 en diagonal. */
+const VECINAS = 4;
+const PEGADAS = [1, 3];
+export const esCaricatura = (/** @type {any} */ post) => Boolean(post?.portada?.caricatura);
+const grupoDeFondo = (/** @type {any} */ f) => /** @type {Record<string, string>} */ (FONDOS)[f] ?? f;
+
+const grupoValido = (/** @type {any} */ f) => Object.hasOwn(FONDOS, f ?? '');
+
+/** Qué se repite en la grilla si esta caricatura sale después de `prev` (la más nueva primero). Mira distancias, no
+ * posiciones: si un día sale una de menos o en otro orden, la cuenta se hace igual con lo que salió.
+ * @param {any} perfil
+ * @param {any} prev
+ */
+export function grillaProblems(perfil, prev) {
+  const out = [];
+  for (const [i, p] of prev.slice(0, VECINAS).entries()) {
+    const pegada = PEGADAS.includes(i + 1);
+    if (p.dominante === perfil.dominante) out.push({ stem: p.stem, que: `fondo ${perfil.dominante}`, peso: 10 });
+    else if (pegada && grupoDeFondo(p.dominante) === grupoDeFondo(perfil.dominante)) out.push({ stem: p.stem, que: `grupo de color ${grupoDeFondo(perfil.dominante)}`, peso: 1 });
+    if (pegada && p.encuadre === perfil.encuadre) out.push({ stem: p.stem, que: `encuadre ${perfil.encuadre}`, peso: 1 });
+  }
+  return out;
+}
+
+/** El fondo que mejor le queda a la próxima caricatura; si empatan, el que hace más que no sale.
+ * @param {any} encuadre
+ * @param {any} prev
+ */
+export function elegirFondo(encuadre, prev) {
+  const hace = (/** @type {any} */ f) => {
+    const i = prev.findIndex((/** @type {any} */ p) => p.dominante === f);
+    return i < 0 ? 99 : i;
+  };
+  const costo = (/** @type {any} */ f) => grillaProblems({ dominante: f, encuadre }, prev).reduce((/** @type {number} */ s, /** @type {any} */ x) => s + x.peso, 0);
+  return Object.keys(FONDOS).sort((a, b) => costo(a) - costo(b) || hace(b) - hace(a))[0];
+}
+
 /** Familia que le sale natural a un formato del registro (campo familia_visual o, si falta, por plantilla).
  * @param {any} f
  */
@@ -136,7 +180,7 @@ export function ganchoPortada(post) {
  */
 export const huellaPortada = (post, root = 'public') =>
   createHash('sha256')
-    .update(JSON.stringify([perfilVisual(post, root).variante, etiquetaPortada(post), ganchoPortada(post), post.hilo?.nombre ?? null, fotoDePortada(post, root)]))
+    .update(JSON.stringify(esCaricatura(post) ? ['caricatura', post.portada.caricatura.fondo, post.portada.caricatura.encuadre] : [perfilVisual(post, root).variante, etiquetaPortada(post), ganchoPortada(post), post.hilo?.nombre ?? null, fotoDePortada(post, root)]))
     .digest('hex')
     .slice(0, 16);
 /**
@@ -166,6 +210,7 @@ export function portadaVieja(post, stem, root = 'public') {
  * @param {any} [root]
  */
 export function perfilVisual(post, root = 'public') {
+  if (esCaricatura(post)) return { familia: 'D', variante: 'caricatura', dominante: post.portada.caricatura.fondo, densidad: 'media', encuadre: post.portada.caricatura.encuadre };
   let variante = VARIANTES[post.portada?.variante] ? post.portada.variante : null;
   if (!variante && esCarrusel(post)) variante = ESTILO_A_VARIANTE[post.estilo ?? 'naranja'];
   if (!variante) {
@@ -240,6 +285,7 @@ const hace = (usadas, v) => (usadas.includes(v) ? usadas.indexOf(v) : 99);
  * @param {any} prev
  */
 export function armoniaProblems(perfil, prev) {
+  if (perfil.familia === 'D') return grillaProblems(perfil, prev).map((x) => `repite con ${x.stem} ${x.que}: la grilla del perfil se ve repetida`);
   return prev
     .map((/** @type {any} */ p, /** @type {any} */ i) => ({ p, campos: REGLAS.filter((r) => i < r.ventana && p[r.campo] && p[r.campo] === perfil[r.campo]).map((r) => `${r.que} (${perfil[r.campo]})`) }))
     .filter((/** @type {any} */ x) => x.campos.length)
@@ -414,6 +460,11 @@ export function portadaProblems(post, root = 'public') {
   const p = post.portada;
   if (!p) return [];
   const e = [];
+  if (p.caricatura) {
+    if (!grupoValido(p.caricatura.fondo)) e.push(`portada.caricatura.fondo: ${Object.keys(FONDOS).join(', ')}`);
+    if (!ENCUADRES.includes(p.caricatura.encuadre)) e.push(`portada.caricatura.encuadre: ${ENCUADRES.join(', ')}`);
+    return e;
+  }
   if (!VARIANTES[p.variante]) e.push(`portada.variante: ${Object.keys(VARIANTES).join(', ')}`);
   else if (p.familia && p.familia !== VARIANTES[p.variante].familia) e.push(`portada: la variante ${p.variante} es de la familia ${VARIANTES[p.variante].familia}`);
   if (VARIANTES[p.variante]?.familia === 'A' && !fotoDePortada(post, root)) e.push('portada A (foto limpia) sin foto local: usá B o C');
@@ -436,8 +487,9 @@ export function guardiaArmonia(post, stem, { secuencia = secuenciaFeed(), cola =
   const prev = previas(out, stem, secuencia);
   const actual = perfilVisual(out, root);
   // sinFoto: la foto existe pero no aguanta 1080×1920 sin estirarse (portada.mjs lo descubre al dibujar).
-  const roto = armoniaProblems(actual, prev).length > 0 || portadaProblems(out, root).some((x) => /sin foto local/.test(x)) || (sinFoto && actual.familia === 'A');
-  if (roto || !out.portada?.variante) {
+  // Una caricatura ya está dibujada: la guardia no la cambia por otra (el orden se controla antes de dibujarla).
+  const roto = esCaricatura(out) ? false : armoniaProblems(actual, prev).length > 0 || portadaProblems(out, root).some((x) => /sin foto local/.test(x)) || (sinFoto && actual.familia === 'A');
+  if (!esCaricatura(out) && (roto || !out.portada?.variante)) {
     const elegida = roto ? elegirVariante(out, prev, root, { sinFoto, recientes: previas(out, stem, secuencia, 6) }) : { variante: actual.variante, perfil: actual };
     // Si ninguna variante evita la repetición, elegirVariante devuelve la misma: eso no es un cambio. Antes se anotaba
     // "portada X → X" y la portada quedaba pendiente y se redibujaba igual en cada turno (09/12/2026).
@@ -480,7 +532,7 @@ export function anotarSecuencia(post, stem, estado = 'planificada', { file = SEC
 export function quiebres(secuencia) {
   const out = [];
   secuencia.forEach((/** @type {any} */ e, /** @type {any} */ i) => {
-    const prev = secuencia.slice(Math.max(0, i - 2), i).reverse();
+    const prev = secuencia.slice(Math.max(0, i - (e.familia === 'D' ? VECINAS : 2)), i).reverse();
     const q = armoniaProblems(e, prev);
     if (q.length) out.push({ stem: e.stem, problemas: q });
   });
@@ -530,6 +582,11 @@ if (process.argv[1]?.endsWith('feed-armonia.mjs') && process.argv[2] === '--pend
   const arg = process.argv[3] ?? 'hoy';
   const dia = arg === 'hoy' ? fechaBA() : arg;
   console.log(portadasPendientes(dia).length ? 'si' : 'no');
+} else if (process.argv[1]?.endsWith('feed-armonia.mjs') && process.argv[2] === '--fondo') {
+  // node scripts/social/feed-armonia.mjs --fondo AAAA-MM-DD HH:MM uno|dos|manos → el fondo que le toca a esa caricatura.
+  const [date, publishAt, encuadre] = process.argv.slice(3);
+  if (!date || !publishAt || !ENCUADRES.includes(encuadre)) throw new Error(`Uso: --fondo AAAA-MM-DD HH:MM ${ENCUADRES.join('|')}`);
+  console.log(elegirFondo(encuadre, previas({ date, publishAt }, '', secuenciaFeed(), 12)));
 } else if (process.argv[1]?.endsWith('feed-armonia.mjs')) {
   const fecha = process.argv[2] ?? fechaBA();
   const desde = secuenciaFeed().filter((e) => e.date >= fecha);

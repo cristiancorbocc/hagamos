@@ -1,5 +1,20 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: portadas con caricaturas propias desde el 01/01/2027 (29 y 30/12/2026; estilo y seis primeras aprobadas)
+
+- **Dueño:** «hay que desarrollar algo medio caricaturesco, por lo menos para las portadas […] No una templetización como veo en todos lados»;
+  «llévalo más a lo porteño»; «Primero lo apruebo yo y después la idea es comenzar con una nueva gráfica de portadas a partir del 1 de enero».
+- **Estilo aprobado (tercera versión), con una regla de tono:** «Me gusta esto satírico, irónico […] que no quede rastros de inocencia, sino
+  sátira, obviamente comedia […] ironía».
+- **Qué es:** humor gráfico porteño. Cada portada es un chiste del lugar, con personajes de manos y nariz enormes, tinta de pincel y remate en una
+  franja con guarda fileteada. Reglas en `docs/REDES_PORTADAS.md`. Albus no va: su manual no permite otro estilo de dibujo.
+- **La grilla (dueño):** «necesito que tengan correlación […] que se vea lindo el feed, no como portadas aisladas». Paleta cerrada de seis fondos,
+  franja siempre a la misma altura y regla de vecinas que mira las últimas publicadas (`feed-armonia.mjs`, control en su test).
+- **Descartado el mismo día:** mezclar fotos con dibujos y la ilustración plana y geométrica.
+- **Seis portadas del 01/01, aprobadas el 30/12:** «Sí, las dos». En la de la mezquita la broma es con el turista, nunca con la religión.
+- **El robot no las pisa:** ni al armar la pieza (vacía la carpeta y las repone) ni al cuidar la grilla. El video no se rearma: la portada va aparte.
+- **Regla:** ninguna portada nueva se publica sin que el dueño la apruebe. Sin dibujo aprobado, el robot hace la de siempre.
+
 ## Mejora diaria (30/12/2026)
 
 - **Revisión rotativa:** 10 lugares del lote con `verified` 30/12 (Café Berlin, Untertürkheim, Chascomús, Gricel, Sunderland, Villa Malcolm, Fortabat, Crobar, Crystal Bar, Cuervo Café). Sunderland: fuentes discrepan 3151/3161, se dejó 3161 (ver learnings-log). Crobar y Crystal Bar: web oficial sin dirección o bloqueada; confirmado por búsqueda.

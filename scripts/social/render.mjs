@@ -342,6 +342,19 @@ export async function renderStories(stem, slides, outRoot = 'public/redes/p') {
   return out;
 }
 
+/**
+ * renderSlides vacía la carpeta de la pieza. Una caricatura no la dibuja el robot: se guarda antes y se repone (30/12/2026).
+ * @param {any} post
+ * @param {string} archivo la portada de la pieza
+ * @param {() => Promise<any>} dibujar
+ */
+export async function sinPerderCaricatura(post, archivo, dibujar) {
+  const dibujo = post?.portada?.caricatura && existsSync(archivo) ? readFileSync(archivo) : null;
+  const out = await dibujar();
+  if (dibujo) writeFileSync(archivo, dibujo);
+  return out;
+}
+
 export function pruneOld(today, days = 21, root = 'public/redes/p') {
   if (!existsSync(root)) return;
   const limit = new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10);
@@ -366,7 +379,7 @@ async function cli() {
   }
   const post = guardia.post;
   const estilo = post.estilo ?? 'naranja';
-  const files = await renderSlides(stem, post.slides, 'public/redes/p', { estilo });
+  const files = await sinPerderCaricatura(post, `public/redes/p/${stem}/portada.jpg`, () => renderSlides(stem, post.slides, 'public/redes/p', { estilo }));
   // La portada va después de las placas (renderSlides vacía la carpeta).
   const { hacerPortada } = await import('./portada.mjs');
   files.push((await hacerPortada(stem)).file);
