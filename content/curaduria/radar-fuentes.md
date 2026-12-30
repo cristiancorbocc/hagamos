@@ -4,6 +4,76 @@ Lo lee y lo completa quien corra la búsqueda semanal de fuentes (`docs/PROTOCOL
 (`grep -i` del nombre o del dominio): lo descartado no se vuelve a mirar en 8 semanas y lo que está en receso vuelve en el mes que dice. Las búsquedas
 ya hechas, literales, están en `radar-busquedas.md`. Una sección por corrida, la más nueva arriba.
 
+## 30/12/2026, segunda pasada: las direcciones que habían quedado sin abrir
+
+- **Abiertas unas 65 de las 129.** Suman 15 fuentes y quedan 9 en receso. El catálogo pasa a 270.
+- Sin Firecrawl, sin navegador y sin Instagram. La Viruta también prohíbe por nombre a ClaudeBot: no abrir.
+- **Nada legible sobre piletas y programación de verano de la Ciudad:** esas páginas dieron error dos veces. Volver a probar.
+
+| Fuente | Barrio | Rubro | Veía | Faltaban |
+|---|---|---|---|---|
+| [Teatro Astros](https://elastros.com.ar/cartelera/) | San Nicolás | teatro | 3 | 2 |
+| [Move Concerts Argentina](https://moveconcerts.com/es-ar/inicio/) | Varios | música | 5 | 1 |
+| [Ake Music](https://akemusic.com/category/proximos-eventos/) | Varios | música | 3 | 2 |
+| [Palermo Wine Club](https://www.palermowineclub.com/) | Palermo | gastronomía | 4 | 4 |
+| [Pain et Vin](https://pain-et-vin.com/) | Palermo | gastronomía | 2 | 2 |
+| [Museo Participativo de Ciencias Prohibido No Tocar](https://www.mpc.org.ar/info/) | Recoleta | chicos | 1 | 0 |
+| [ACLAV, Liga Argentina de Vóley: calendario 2026-27](https://aclav.com/public/web/calendario/100) | Caballito | deporte | 15 | 15 |
+| [Liga Profesional de Fútbol, fixture Apertura 2027](https://www.ligaprofesional.ar/notas/primera/2026/12/22/se-conocio-el-fixture-2027/) | Varios | deporte | 20 | 20 |
+| [Museo Argentino de Ciencias Naturales Bernardino Rivadavia](https://www.macnconicet.gob.ar/visitas-reapertura/) | Caballito | museos y muestras | 1 | 1 |
+| [Museo Larreta, visitas guiadas](https://buenosaires.gob.ar/cultura/museos/museo-larreta/visitas-guiadas-0) | Belgrano | museos y muestras | 2 | 2 |
+| [Casa Fernández Blanco](https://buenosaires.gob.ar/cultura/museos/casa-fernandez-blanco) | Monserrat | museos y muestras | 2 | 2 |
+| [Museo Fernández Blanco, Palacio Noel](https://buenosaires.gob.ar/cultura/museos/palacio-noel) | Retiro | museos y muestras | 1 | 1 |
+| [Museo Benito Quinquela Martín, agenda de actividades](https://buenosaires.gob.ar/cultura/museos/museo-benito-quinquela-martin/agenda-de-actividades-del-museo-benito-quinquela) | La Boca | paseos | 1 | 1 |
+| [Museo Perlotti, exposiciones](https://buenosaires.gob.ar/cultura/museos/museo-de-esculturas-luis-perlotti/exposiciones-en-el-museo-perlotti) | Caballito | museos y muestras | 3 | 1 |
+| [ATP Tour, Argentina Open](https://www.atptour.com/en/tournaments/buenos-aires/506/overview) | Palermo | deporte | 1 | 1 |
+
+**En receso:** Actors Studio Teatro (volver en 2027-03) · MARQ, Sociedad Central de Arquitectos (volver en 2027-03) · Club San Lorenzo (volver en 2027-01) · Metro Vóley (volver en 2027-03) · Museo del Cine, programación del mes (noticias de la Ciudad) (volver en 2027-01) · Agenda gastronómica de la Ciudad (volver en 2027-02) · Sabe la Tierra (página de la Ciudad) (volver en 2027-01) · Buenos Aires Market (página de la Ciudad) (volver en 2027-02) · Museo Larreta, programas públicos 2026 (volver en 2027-03).
+
+**No sirven hoy:**
+
+- La Viruta Tango Club: https://lavirutatangoclub.com/ · robots prohíbe a ClaudeBot
+- El Nacional Sancor Seguros: https://elnacionalsancorseguros.com/ · abre y robots permite, pero lista 7 obras sin fechas ni horas; la venta es de Plateanet, ya en el catálogo. Pistas que no están en la guía (hay que ver la fecha en Plateanet): Sottovoce, Somos Las Chicas de la Culpa, Alejandra (Martín Rechimuzzi), El Equilibrista, The Hollow Symphony. Inestable figura como 'especial Navidad' y Navidad en Películas ya habría pasado.
+- Torquato Tasso: https://torquatotasso.com.ar/ · abre y robots permite, pero ni la portada ni la ficha que abrí muestran la fecha en texto: solo puertas 20 h y show 22 h. Las direcciones son de entradas de 2019/2020 recicladas (una que dice 'julieta-laso' es Rita Cortese). Vende por Passline, que bloquea.
+- Teatro Flores: https://teatroflores.com/ · la portada abre con la cartelera vacía y https://teatroflores.com/cartelera.php da error del sitio; la dirección robots.txt devuelve la portada, no hay reglas
+- Teatro Ópera: http://teatroopera.com.ar/calendario · no abre: no se pudo leer robots.txt (dos intentos)
+- Teatro Regina / Casa del Teatro: https://casadelteatro.org.ar/teatro-regina/ · solo historia de la sala, sin cartelera (copia guardada; robots.txt no se pudo leer)
+- Multiescena CPM: https://cpmmultiescena.com/cpm-cines/ · no abre: no se pudo leer robots.txt (dos intentos)
+- Espacio Tole Tole: https://espaciotoletole.com.ar/programacion/ · sin cartelera propia: remite a Alternativa Teatral, que bloquea. Dice que programa de marzo a diciembre, viernes a domingo
+- Sociedad Hebraica (Teatro SHA): https://hebraica.org.ar/sarmiento/ · página institucional sin agenda; lo único con horario es la pileta
+- Swing City: https://www.swingcity.com.ar/jazz-club/ · sin lista de shows (solo 'jueves a domingo'); remite a Passline, que bloquea
+- Teatro Buenos Aires: https://teatrobsas.com.ar/cartelera · vacía sin JavaScript ('cargando…'). robots permite /cartelera pero prohíbe /agenda, /compania, /companias y /d
+- Teatro Colonial: https://colonialteatro.com.ar/programacion.html · vacía sin JavaScript: la programación es un calendario de Google incrustado. robots permite
+- Sala Alejandro Casona / Centro Asturiano: https://centroasturianobsas.org.ar/events/lista/ · error del servidor al abrir; robots permite /events/. Conviene reintentar otro día (la guía tenía 15 planes suyos por Teatrina)
+- Popart Music: https://www.popartmusic.com/ · solo muestra el mes, sin día ni sala; robots.txt da error. Pistas que no están en la guía: Quilmes Rock (abril 2027, Enigma Tickets) y Beth Gibbons (mayo 2027, Passline)
+- Distrito Arcos, Distrito Cultura: https://www.distritoarcos.com/cultura · agenda vieja: actividades sin fecha ni hora, 'hasta mitad de noviembre' sin año y pie de 2021. robots.txt dio error
+- Eternautas: https://www.eternautas.tur.ar/es/agenda/ · la agenda de fin de semana enlaza 16 recorridos sin fecha, hora ni punto de encuentro; la página de cursos solo trae uno virtual en marzo. Robots permite: volver a mirar en marzo
+- Turistearte: https://turistearte.com.ar/ · la portada no muestra salidas (puede armarse con JavaScript) y la ficha /event/759 está finalizada, parece de 2024. robots.txt dio error
+- Neverland: https://www.neverland.com.ar/ · sin JavaScript no muestra sucursales de la Ciudad, direcciones ni horarios. robots.txt dio error
+- MetaPark: https://metapark.com.ar/ · dice 'de lunes a lunes' pero no da horarios, direcciones ni eventos. Almagro y Villa Urquiza ya son lugares de la guía. robots.txt dio error
+- Re-Saltar: https://resaltar.com.ar/ · ya es lugar de la guía y no muestra planes con fecha; horario especial viejo (lunes 15/7 a viernes 26/7, coincide con 2024). Horario habitual: dom a jue 12 a 21, vie 12 a 22, sáb 10.30 a 22. Robots permite
+- Escape Games: https://www.escapegames.com.ar/reservar-salas-de-escape/ · sin días ni horarios: se ven recién en la grilla de reserva de cada sala. Robots permite. Sirve como dato: 8 sedes en la Ciudad (Núñez, San Telmo, Studios en Sarmiento 1666, Palermo, Saavedra, Almagro, Villa Urquiza y Caballito); la guía solo dice Palermo
+- Club del Escape: https://www.clubdelescape.com/es/buenosaires · sin días ni horarios: están en la reserva. Robots permite. Sirve como dato: Recoleta (Marcelo T. de Alvear 961), Caballito (Lezica 4480), Colegiales (Giribone 1041) y Palermo (Av. Córdoba 4265); la guía dice diez salas entre Palermo y Colegiales
+- Sturla Viajes, navegación Puerto Madero-La Boca: https://www.sturlaviajes.tur.ar/paquete.php?p=320 · la página no abre (error del sitio); robots la permite. Navegación por el Riachuelo ya está en la guía por Turismo BA hasta el 3/1
+- Buenos Aires Bus: https://www.buenosairesbus.com/en · vacía sin JavaScript. robots.txt dio error. Bus Turístico ya está en la guía por Turismo BA hasta el 3/1
+- Centro Andino Buenos Aires, boulder: https://www.caba.org.ar/boulder/horarios · no abre (error del sitio, también su robots.txt). El boulder de Parque Chas ya es lugar de la guía
+- Elemento Cinco, cerámica: https://elementocinco.com.ar/ · son clases regulares; no muestra taller suelto, días ni horarios, y el pie es de 2025. Robots permite
+- Verano en Buenos Aires: https://buenosaires.gob.ar/gobierno/verano-en-buenos-aires · no abre: error del sitio en los dos intentos
+- Verano en bibliotecas y espacios culturales: https://buenosaires.gob.ar/Descubrir%20BA/programacion-de-verano-en-bibliotecas-y-eecc · no abre: error del sitio
+- Museo del Cine, página vieja: https://buenosaires.gob.ar/cultura/museos/museodelcine · no abre: error del sitio; el museo ya está sumado con otra dirección
+- Disfrutemos BA, natatorios: https://disfrutemosba.buenosaires.gob.ar/actividades/temporada-de-natatorios · no se pudo leer robots.txt, no la abrí
+- Deportes de la Ciudad, Parque Sarmiento: https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/parque-sarmiento · repetida: trae solo la colonia de enero, que ya está en la guía; no habla de piletas
+- Distrito del Vino: https://buenosaires.gob.ar/desarrolloeconomico/distrito-del-vino · sin eventos ni actividades: es para inversores
+- TicketPass: https://ticketpass.com.ar/ · ningún plan comprobable en la Ciudad: 6 eventos, entre ellos Florianópolis, Villaguay, y Republik sobre la Ruta 148; el resto sin localidad
+- Articket: https://articket.com.ar/ · portada sin fechas ni lugares y volcada a la costa: los dos que abrí son en Mar del Plata (el Vorterix que nombra es el de allá), otros en Necochea. Sin abrir: Las Lindas También Leen y Operación Rosa Rosa
+- Libros del Pasaje: https://www.librosdelpasaje.com.ar/ · la portada nombra Presentaciones pero no muestra ninguna ni su enlace; robots no se pudo leer
+- Museo del Holocausto (ficha de Turismo BA): https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-del-holocausto · ficha de octubre de 2024, no sirve como fuente vigente; falta abrir su web museodelholocausto.org.ar. No está en la guía como plan
+- ArtHaus (ficha de Turismo BA): https://turismo.buenosaires.gob.ar/es/otros-establecimientos/arthaus · repetida: la guía ya usa la fuente ArtHaus
+- Fundación Larivière (ficha de Turismo BA): https://turismo.buenosaires.gob.ar/es/otros-establecimientos/fundacion-lariviere · ficha de septiembre de 2025, sin dirección ni muestra; falta abrir su web fundacionlariviere.org
+- Centro Cultural Macedonia: https://centroculturalmacedonia.fanz.com.ar/ · su robots.txt da error; reintentar antes de sumarla.
+
+**Siguen sin abrir:** Juventus Lyrica https://juventuslyrica.ar/ · Esquina Homero Manzi https://www.esquinahomeromanzi.com.ar/el-show · Comunidad Amijai https://www.amijai.org/ · La Esquina de Carlos Gardel https://esquinacarlosgardel.com.ar/project/carlos-gardel-tango/ · Rojo Tango https://www.rojotango.com/en/home/ · La Ventana Tango https://laventanaweb.com/es · El Beso https://elbeso.com.ar/milongas/ · Teatro Payró http://www.teatropayro.com.ar/espectaculos/ · Teatro La Máscara https://teatrolamascara.com/programacion/ · Museo Argentino del Títere https://www.museodeltitere.ar/programacion · Área 623 https://area623.com.ar/entre-mundos/ · Teatro Empire http://www.teatroempire.com/ · La Carpintería https://lacarpinteriateatro.wordpress.com/ · La Scala de San Telmo https://lascaladsantelmo.wordpress.com/programacion/ · La Carbonera https://www.lacarbonerasantelmo.com/ · Cuatro Elementos https://www.espaciocuatroelementos.com/ · Circo Espacial https://circoespacial.com.ar/ · Club de Trapecistas https://clubdetrapecistas.com.ar/club.html · UNA Artes Dramáticas https://dramaticas.una.edu.ar/agenda/la-intemperie_21133 · UNA Artes Musicales https://musicalesysonoras.una.edu.ar/agenda/ · EMAD, muestras https://buenosaires.gob.ar/cultura/ensenanza-artistica/muestras-y-proyectos-curriculares · Teatro El Vitral http://www.teatroelvitral.com/plantilla_ficha.php?opc=2&id_obra=375 · Teatro El Ópalo http://elopaloteatro.blogspot.com/ · Sala Insular de Teatro https://salainsulardeteatro.com/ · Teatro El Grito https://teatrogrito.com/ · Teatro Puerta 3 https://www.teatropuerta3.com/ubicacion/ · VR Parque, Club VR https://vrparque.ar/en/club-vr/ · Luaa Estudio https://www.luaaestudio.com/clase-suelta-de-torno · Catas https://www.catas.ar/en/ · Bailaba https://www.bailaba.com.ar/clases-de-tango/ · La Bicicleta Naranja https://www.labicicletanaranja.com.ar/en/home-en/ · Biking Buenos Aires https://bikingbuenosaires.com/tour/heart-of-the-city/ · Espacio Náutico https://www.espacionautico.com.ar/paseos-en-velero-buenos-aires/ · Escuela Náutica DSerra https://www.escuelanauticads.com.ar/travesias-y-practicas/paseos-en-velero/ · The Argentine Experience https://theargentineexperience.com/ · Parrilla Tour https://parrillatour.com/ · Sherpa Food Tours https://www.sherpafoodtours.com/city/buenos-aires/ · Verne Club http://vernecocktailclub.com/clases-de-cocteleria-palermo/ · Sommeliers https://sommeliers.com.ar/taller-de-cocteleria/ · La Morochia Tango https://www.lamorochiatango.com.ar/ · La Escuela del Tango https://www.laescueladeltango.com.ar/category/buenos-aires-argentina/ · Las Meninas https://www.lasmeninasgaleria.com/ · Chicle https://chicle.ar/events/pintura-y-vino-cuadros · Centro Asturiano, palestra https://centroasturianobsas.org.ar/palestra/ · Artesana del Barro https://artesanadelbarro.com.ar/planes.html · Alto Palermo https://www.altopalermo.com.ar/category/uncategorized/ · Patio Bullrich https://www.patiobullrich.com.ar/ · Carrera Consejo https://www.consejo.org.ar/carrera-consejo · MARCO La Boca https://turismo.buenosaires.gob.ar/es/otros-establecimientos/marco-museo-de-arte-contemporaneo-de-la-boca · Patio de los Lecheros https://turismo.buenosaires.gob.ar/es/otros-establecimientos/patio-de-los-lecheros · Descubrir Buenos Aires, verano https://descubrir.buenosaires.gob.ar/home/766-verano_en_la_ciudad/contenido/51599-pileta-del-polideportivo-avellaneda · FeVA https://feva.org.ar/aranceles-2024.htm · Torre Blanca (ajedrez) https://s2.chess-results.com/tnr1425104.aspx · Museo Judío (ficha de Turismo BA) https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-judio-buenos-aires · Palacio de Aguas Corrientes (ficha de Turismo BA) https://turismo.buenosaires.gob.ar/es/otros-establecimientos/palacio-de-las-aguas-corrientes · Museo del Holocausto, web propia https://museodelholocausto.org.ar/ · Fundación Larivière, web propia http://www.fundacionlariviere.org/ · Ani-Con, web propia https://animeconar.com/ · Argentina Open, otra web oficial https://iebmasargentinaopen.com/.
+
 ## 30/12/2026: búsqueda por rubro y por barrio (dueño: «No puede ser que no tengamos todas las fuentes y solamente tengamos 156»)
 
 - **Sumadas 65 fuentes oficiales**, abiertas una por una (algunas en copia guardada del 28 al 30/12), con planes vigentes. **Otras 2, Andreani y Fantasy Skate, quedan en `bloquea`:** su robots.txt prohíbe por nombre a ClaudeBot (revisado en los 88 sitios del lote). **37 más quedan en receso** (`dormida`), con el mes para volver.
@@ -390,7 +460,9 @@ Los medios y las guías (Time Out, La Nación, Buenos Aires Secreta, INPUT) sigu
 | Matemurga | teatro | sin web propia encontrada en las búsquedas |
 | Res o no Res | teatro | sin web propia encontrada en las búsquedas |
 
-### Encontradas y sin comprobar todavía: por acá sigue la próxima corrida
+### Encontradas en la primera pasada
+
+La segunda pasada, arriba, dice cuáles ya se abrieron y cuáles siguen pendientes.
 
 Ninguna está en el catálogo. Las halló un buscador y nadie abrió su página.
 

@@ -112,6 +112,15 @@ Desde el 30/12/2026:
 <!-- /repetidos -->
 
 
+## 2026-12-30: planes de las fuentes oficiales nuevas (pedido del dueño)
+
+- **Sumados 104** de 37 sitios oficiales: fiestas (Artlab, Crobar, Deseo, Acceso Punta Carrasco), teatro y humor (Metropolitan, Astros, Taburete, La Galera), ferias barriales, visitas guiadas, muestras y
+  deporte (vóley en Ferro, River contra Inter Miami).
+- **Completados 7** que Teatrina o Turismo BA traían con una sola fecha: Laugh For Me, TabuFest, Semillero de Stand Up, Piazzolla Atmósferas, Casi Humana, Festival Latente y Boom Play.
+- **Corregidos:** La Casa de Bluey hasta el 24/01 y Blow Up Reloaded hasta el 31/01 (La Rural).
+- **Afuera por no poder confirmarlos en enero:** Club Gricel, El Emergente, Portal Rojo, Buenos Aires Street Art y el recorrido histórico de la ex ESMA. Liga Profesional: sin día ni hora todavía.
+- **Para revisar en la guía:** Ríe Palermo (21 o 20.30 h), Rea Milonga y La Marshall (20 h según Macedonia), la dirección de la Fragata Sarmiento (Alicia Moreau de Justo 980 según la Armada).
+
 ## 2026-12-25 — comparación del finde con otra cartelera (pedido del dueño)
 
 - Se comparó el 26 y 27/12 con una cartelera de la competencia, usada solo como pista. Cada plan se confirmó en la agenda oficial de la Ciudad (LINDA), el museo, la sala o la boletería.
