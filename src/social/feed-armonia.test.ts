@@ -353,6 +353,7 @@ describe('caricaturas en la grilla (dueño, 29/12/2026: «que se vea lindo el fe
   });
 
   it('redibujar las placas no borra la caricatura; una portada del robot, sí', async () => {
+    // @ts-expect-error módulo .mjs sin tipos
     const { sinPerderCaricatura } = await import('../../scripts/social/render.mjs');
     const dir = mkdtempSync(join(tmpdir(), 'caricatura-'));
     const archivo = join(dir, 'portada.jpg');
