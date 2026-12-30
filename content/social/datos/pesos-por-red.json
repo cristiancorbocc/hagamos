@@ -1282,8 +1282,8 @@
     },
     "Entretenimiento": {
      "n": 1,
-     "seguidores": 26,
-     "indice": 0.81
+     "seguidores": 27,
+     "indice": 0.82
     }
    },
    "turnos": {
@@ -1299,7 +1299,7 @@
     },
     "mañana": {
      "n": 36,
-     "seguidores": 3566,
+     "seguidores": 3567,
      "indice": 0.99
     }
    },
@@ -1616,8 +1616,8 @@
     },
     "a-o-b × Entretenimiento": {
      "n": 1,
-     "seguidores": 26,
-     "indice": 0.81
+     "seguidores": 27,
+     "indice": 0.82
     }
    }
   },

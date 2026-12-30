@@ -158,7 +158,7 @@
   "Entretenimiento": {
    "n": 1,
    "seguidores": 0.3,
-   "indice": 0.83
+   "indice": 0.84
   }
  },
  "turnos": {
@@ -174,7 +174,7 @@
   },
   "mañana": {
    "n": 20,
-   "seguidores": 14.1,
+   "seguidores": 14.2,
    "indice": 0.78
   }
  }
