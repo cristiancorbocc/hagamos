@@ -819,6 +819,209 @@
    "host": "parquenorte.com",
    "ruta": "/piletas/",
    "c": 1
+  },
+  {
+   "at": "2026-12-30T04:01:50.479Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:01:51.018Z",
+   "quien": "navegador",
+   "host": "centroculturalrecoleta.org",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:01:52.408Z",
+   "quien": "navegador",
+   "host": "proa.org",
+   "ruta": "/esp/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:01:58.593Z",
+   "quien": "navegador",
+   "host": "museomoderno.org",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:01.484Z",
+   "quien": "navegador",
+   "host": "microteatro.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:03.176Z",
+   "quien": "navegador",
+   "host": "movistararena.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:07.050Z",
+   "quien": "navegador",
+   "host": "cafevinilo.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:07.516Z",
+   "quien": "navegador",
+   "host": "paseolaplaza.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:15.666Z",
+   "quien": "navegador",
+   "host": "vorterix.com",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:21.988Z",
+   "quien": "navegador",
+   "host": "teatrociego.org",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:22.042Z",
+   "quien": "navegador",
+   "host": "estadioobras.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:23.571Z",
+   "quien": "navegador",
+   "host": "movistararena.com.ar",
+   "ruta": "/shows",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:26.923Z",
+   "quien": "navegador",
+   "host": "venti.live",
+   "ruta": "/organizadores/niceto",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:28.049Z",
+   "quien": "navegador",
+   "host": "tuentrada.com",
+   "ruta": "/teatro-gran-rex",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:29.543Z",
+   "quien": "navegador",
+   "host": "galpondeguevara.com",
+   "ruta": "/la-cartelera",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:34.475Z",
+   "quien": "navegador",
+   "host": "teatroeltinglado.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:36.007Z",
+   "quien": "navegador",
+   "host": "tadronteatro.com.ar",
+   "ruta": "/espectaculos",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:38.448Z",
+   "quien": "navegador",
+   "host": "teatropicadero.com.ar",
+   "ruta": "/cartelera/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:39.353Z",
+   "quien": "navegador",
+   "host": "lapausateatral.com.ar",
+   "ruta": "/p/programacion.html",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:46.019Z",
+   "quien": "navegador",
+   "host": "auditoriobelgrano.com.ar",
+   "ruta": "/cartelera",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:02:48.177Z",
+   "quien": "navegador",
+   "host": "hastatrilce.com.ar",
+   "ruta": "/programacion/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-30T04:03:10.538Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-30T04:03:15.617Z",
+   "quien": "curador",
+   "host": "entradauno.com",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-30T04:03:20.868Z",
+   "quien": "curador",
+   "host": "proa.org",
+   "ruta": "/esp/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-30T04:03:25.788Z",
+   "quien": "curador",
+   "host": "nicetoclub.com",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-30T04:03:31.841Z",
+   "quien": "curador",
+   "host": "teatrogranrex.com.ar",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-30T04:03:37.785Z",
+   "quien": "curador",
+   "host": "estadioobras.com.ar",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-30T04:03:44.259Z",
+   "quien": "curador",
+   "host": "teatropicadero.com.ar",
+   "ruta": "/cartelera/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-30T04:03:49.618Z",
+   "quien": "curador",
+   "host": "tadronteatro.com.ar",
+   "ruta": "/espectaculos",
+   "c": 1
   }
  ]
 }
