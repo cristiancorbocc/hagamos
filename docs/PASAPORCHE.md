@@ -5,6 +5,10 @@ Lo técnico del servidor está en `infra/pasaporche/README.md`; las palabras del
 (sección «Pasaporte por barrios»). Si algo se contradice, gana lo más nuevo. El repo es público: acá no van datos, fotos ni
 mails de jugadores, claves ni links privados.
 
+**Se prepara como proyecto aparte** (dueño, 30/12). Hasta que el dueño pida separarlo, **todo se corrige acá**: la copia independiente se rearma desde este
+repositorio con `armar.mjs` (en la compu del dueño, `HAGAMOS_fuentes/pasaporche/separacion`). Ese programa avisa si un cambio de acá lo rompe. Una vez separado,
+manda el proyecto nuevo y de acá se saca el juego y queda un link.
+
 ## En dos líneas
 
 Un juego dentro de chehagamos.com: la persona va a un lugar del barrio, hace check-in con la ubicación del celular y junta sellos en

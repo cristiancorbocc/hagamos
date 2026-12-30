@@ -343,7 +343,8 @@ describe('recorrido', () => {
     fireEvent.click(grupo('Compartí tu sello').getByRole('button', { name: 'WhatsApp' }));
     const link = new URL(abre.mock.calls[0]![0] as string);
     expect(link.origin).toBe('https://wa.me');
-    expect(link.searchParams.get('text')).toBe('Gané el sello plateado de Mafalda en mi Pasaporche: 1 de 10 para la Licencia San Telmo. ¿Sacás el tuyo? https://www.chehagamos.com/juegos/pasaporche');
+    expect(link.searchParams.get('text')).toContain('utm_source=whatsapp');
+    expect(link.searchParams.get('text')!.replace(/[?]utm.*/, '')).toBe('Gané el sello plateado de Mafalda en mi Pasaporche: 1 de 10 para la Licencia San Telmo. ¿Sacás el tuyo? https://www.chehagamos.com/juegos/pasaporche');
     expect(grupo('Compartí tu sello').getByRole('button', { name: 'Instagram' })).toBeInTheDocument();
     expect(screen.queryByRole('group', { name: 'Compartí tu racha' })).toBeNull();
   });

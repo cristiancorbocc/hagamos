@@ -2,6 +2,7 @@ import './PasaporchePage.css';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { trackEvent } from '../analytics/analytics';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { whatsappHref } from '../domain/shareLinks';
 import { Link } from '../router';
 import { hoyBA } from '../juegos/desafio';
 import {
@@ -450,7 +451,7 @@ export function PasaporchePage() {
   const mandar = async (red: Red, nombre: string, texto: string, label: string, armar: (dibujar: typeof import('../juegos/pasaporche/imagen')) => Promise<Blob>) => {
     const compartido = () => trackEvent('share', { content_type: 'juego', item_id: 'pasaporche', label: `${label}_${red}` });
     if (red === 'whatsapp') {
-      window.open(`https://wa.me/?text=${encodeURIComponent(`${texto} ${JUEGO}`)}`, '_blank', 'noopener');
+      window.open(whatsappHref(`${texto} ${JUEGO}`, label), '_blank', 'noopener');
       return compartido();
     }
     setAviso('Preparando la imagen…');

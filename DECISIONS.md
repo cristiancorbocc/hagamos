@@ -200,6 +200,8 @@ si se puede medir lleva un control que frena la pieza. Las cinco de hoy son las 
 
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
+- **Pasaporche va a ser un proyecto aparte** (dueño, 30/12: «separar absolutamente todo en otro lugar»): código, servidor, cuentas y mail propios, y después Android y iPhone.
+  Hagamos queda como está y los dos se siguen mandando gente con links. Queda preparado; no se separa hasta que el dueño lo pida.
 - **Pasaporche: registrarse es obligatorio** (dueño, 30/12: «No, no. Es obligatorio registrarse»). Compartir usa la sesión que la persona ya tiene.
 - **Pasaporche, todo logro se comparte** (dueño, 30/12: «todo lo que el usuario gana tiene que ser viralizado… que abra la aplicación que ya tiene logueada»):
   Instagram y WhatsApp en cada hito, sin cuenta, y rachas desde 3 días seguidos.
