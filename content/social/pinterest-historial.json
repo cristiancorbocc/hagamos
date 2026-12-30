@@ -922,5 +922,17 @@
     "url": "https://www.pinterest.com/pin/222787512814053593/",
     "sandbox": true,
     "at": "2026-12-30T15:32:25.927Z"
+  },
+  {
+    "clave": "/lugares/museo-nacional-ferroviario#a",
+    "path": "/lugares/museo-nacional-ferroviario",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "museos",
+    "id": "222787512814056258",
+    "url": "https://www.pinterest.com/pin/222787512814056258/",
+    "sandbox": true,
+    "at": "2026-12-30T18:31:55.033Z"
   }
 ]

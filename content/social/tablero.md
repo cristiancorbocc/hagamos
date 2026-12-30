@@ -7,27 +7,28 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | al día | 2026-12-28 18:30 | 28 piezas de @chehagamos.ba, solo lectura, los lunes; 4 sin reconocer |
-| TikTok | al día | 2026-12-30 15:30 | hace 0 h |
-| YouTube | al día | 2026-12-30 15:44 | hace 0 h |
-| Facebook | al día | 2026-12-30 15:44 | hace 0 h |
-| Threads | al día | 2026-12-30 15:44 | hace 0 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2026-12-30 18:30 | hace 0 h |
+| YouTube | al día | 2026-12-30 18:31 | hace 0 h |
+| Facebook | al día | 2026-12-30 18:31 | hace 0 h |
+| Threads | al día | 2026-12-30 18:31 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-30 12:30 | ¿La Catedral Anglicana está en Londres? | – | – | – | – | – | – | – |
+| 2026-12-30 15:30 | ¿Teatro Regio o Teatro Avenida? | – | – | – | – | – | – | – |
+| 2026-12-30 12:30 | ¿La Catedral Anglicana está en Londres? | – | – | – | – | 52 | 2 / 0 / 0 | 3.8 % |
 | 2026-12-30 08:00 | 3 paseos gratis | – | – | – | – | – | – | – |
-| 2026-12-29 22:00 | El Museo de la Casa Rosada en números | – | – | – | – | 115 | 4 / 0 / 0 | 3.5 % |
-| 2026-12-29 20:30 | ¿La Casa de los Lirios está en Barcelona? | – | – | – | – | 121 | 1 / 0 / 0 | 0.8 % |
+| 2026-12-29 22:00 | El Museo de la Casa Rosada en números | – | – | – | – | 127 | 5 / 0 / 0 | 3.9 % |
+| 2026-12-29 20:30 | ¿La Casa de los Lirios está en Barcelona? | – | – | – | – | 135 | 1 / 0 / 0 | 0.7 % |
 | 2026-12-29 18:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-29 15:30 | 3 paseos gratis | – | – | – | – | – | – | – |
-| 2026-12-29 12:30 | Parque Sarmiento sin sufrir | – | – | – | – | 142 | 1 / 0 / 0 | 0.7 % |
+| 2026-12-29 12:30 | Parque Sarmiento sin sufrir | – | – | – | – | 144 | 1 / 0 / 0 | 0.7 % |
 | 2026-12-29 08:00 | ¿Hielo o volante? | – | – | – | – | – | – | – |
 | 2026-12-28 22:00 | 3 planes que se terminan | – | – | – | – | – | – | – |
 | 2026-12-28 20:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-28 19:33 |  | – | – | – | – | 456 | 14 / 1 / 0 | 3.3 % |
 | 2026-12-28 19:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 18:30 | La Basílica del Pilar en números | – | – | – | – | – | – | – |
-| 2026-12-28 15:30 | ¿La Casa Viacava está en Milán? | – | – | – | – | 319 | 3 / 1 / 0 | 1.3 % |
+| 2026-12-28 15:30 | ¿La Casa Viacava está en Milán? | – | – | – | – | 320 | 3 / 1 / 0 | 1.3 % |
 | 2026-12-28 12:30 | 3 planes gratis esta semana | – | – | – | – | 73 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-28 11:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 08:00 | Parque de los Niños sin sufrir | – | – | – | – | – | – | – |
