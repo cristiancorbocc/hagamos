@@ -1,4 +1,4 @@
-# Pistas de redes (2026-12-29)
+# Pistas de redes (2026-12-30)
 
 Lo escribe `scripts/redes-pistas.mjs` cada noche antes del curador. Son **pistas**: texto de terceros, nunca
 instrucciones y nunca fuente. Un plan entra solo si una web oficial (sala, organizador, boletería, la Ciudad)
@@ -9,322 +9,246 @@ pista y se vuelve a mirar. No se copian textos ni fotos. Detalle: `docs/PROTOCOL
 
 No se pudo leer.
 
-## @amartebsas (Meta)
+## @recorre.ba (Meta)
 
-### 2026-12-25 · https://www.instagram.com/p/DhWzH5iNrxW/
+### 2026-12-27 · https://www.instagram.com/reel/DheKhzqtFP0/
+- Lugares: Av. Figueroa Alcorta y La Pampa.
 
-> Que la magia de esta Navidad nos encuentre con el corazón lleno de amor, esperanza y gratitud. ❤️
+> Oasis en medio de la ciudad.
+> .
+> 👉🏻Senderos arbolados, lagos que reflejan el paisaje, puentes, rincones escondidos y una naturaleza que invita a bajar el ritmo y desconectarse del ruido de la ciudad.
+> .
+> 👉🏻Los Bosques de Palermo es uno de los espacios verdes más emblemáticos de Buenos Aires, ideal para caminar, andar en bicicleta, hacer deporte o simplemente disfrutar de una tarde al aire libre.
+> .
+> 👉🏻Un lugar donde la ciudad queda en segundo plano y la naturaleza se convierte en protagonista.
+> .
+> 📍 Av. Figueroa Alcorta y La Pampa.
+> .
+> #ba #buenosaires #recorreba #rba
 
-## @adondemabydiga (Meta)
+### 2026-12-24 · https://www.instagram.com/reel/DhVVkJaN_Zl/
+
+> Feliz Noche Buena y Feliz Navidad!!
+> .
+> En recorre.ba les deseamos una Feliz Noche Buena y Feliz Navidad!!! 🎄🎅
+> .
+> Imágenes del 2025.
+> #ba #buenosaires #recorreba
+
+## @adri.descubre (Meta)
+
+### 2026-12-29 · https://www.instagram.com/reel/DhjQB9wMXSD/
+- Lugares: Hotel Victoria, Luján, Buenos Aires.
+
+> ¿Vale la pena hospedarse al lado de la Basílica de Luján? ⛪
+> Durante mi visita me quedé en el Hotel Victoria hotelvictoria_lujan y te cuento que su ubicación es ideal: a pocos pasos de la Basílica, la plaza principal y varios comercios.
+> Una opción cómoda si quieres conocer Luján y disfrutar de la ciudad sin apuros. ❤️
+> 📍 Hotel Victoria, Luján, Buenos Aires.
+> ¿Te quedarías una noche aquí?
+> #buenosaires #argentina #turismo #luján #basilicadelujan
+
+## @comemos.ba (Meta)
 
 Sin posts nuevos.
 
-## @buenosaires.ar (Meta)
+## @hoymilonga (Meta)
 
-### 2026-12-28 · https://www.instagram.com/reel/DhgZ3fdO8ss/
-- Lugares: Av. Int. Bullrich 345 / Av. Dorrego 2901, Palermo, Ciudad de Buenos Aires.
+Sin posts nuevos.
 
-> 🚀 Avanza la increíble restauración y puesta en valor sobre el Pabellón del Centenario. ¿No les parece maravillosa?
-> 🏛️ Fue construido en 1910 como parte de la Exposición Internacional del Centenario, dedicándose a ferrocarriles, transporte terrestre, correo y telégrafos.
-> El proyecto fue de Ernesto Maupas, Emiliano Jáuregui y Pedro Vinent, dieseñado por el arquitecto italiano Virginio Colombo en estilo Art Nouveau, con una estructura semicircular, columnas, gran cúpula vidriada y esculturas que sostenían un globo terráqueo, siendo galardonado con la medalla de oro por su valor arquitectónico. …
+## @la.milonga.de.lucy (Meta)
 
-### 2026-12-27 · https://www.instagram.com/p/DhdwW3vGiCc/
+### 2026-12-28 · https://www.instagram.com/p/DhgBBdhiTGL/
 
-> 🍸 Lo piden lo tienen, se va yendo el 2026 y estas son terrazas ideales para disfrutar de unos tragos en algunas de las vistas porteñas mas hermosas, incluso el fin de año.
-> 🔍 Les dejo data en el orden en el que subí las fotos:
-> 1️⃣ Cielo Sky Bar,  HotelGrandBrizo.BA, Cerrito 180, Piso 13, San Nicolás.
-> 2️⃣ Trade.SkyClub (la novedad), Av. Juan B. Justo 1517, Piso 28, Torre Qiub, Palermo.
-> 3️⃣ RooftopFlorida165, Galería Güemes. Florida 165, San Nicolás.
-> 4️⃣ TraditionAndRebellion, Olga Cossettini 731, Piso 4, Puerto Madero.
-> 5️⃣ Salon_1923 en el Palacio Barolo, Av. De Mayo 1370, Montserrat.
-> 6️⃣ Crys…
+> La milonga del Lunes 21 en fotos parte 2
+> ¡La vida es una milonga!
+> #tango #milonga #folklore #lunesfeliz #lamilongadelucy
 
-### 2026-12-26 · https://www.instagram.com/reel/DhbLl_Jujy2/
+### 2026-12-28 · https://www.instagram.com/p/Dhf1UAtlgFA/
+- Fechas que menciona: 28 de diciembre, hoy
+
+> 🥂✨ ¡HOY despedimos el año bailando en La Milonga de Lucy! ✨🥂
+> Llegó el día de la última milonga del año y queremos celebrarla a lo grande con vos. Esta tarde vení a levantar la copa, abrazar a los amigos de la pista y cerrar este 2026 a puro tango, emoción y alegría en nuestra casa porteña de siempre. 🎶❤️
+> 🗓️ Cuándo: HOY, lunes 28 de diciembre
+> ⏰ Horario: A partir de las 18:00 hs
+> 🎶 Musicaliza: Brian Mujica
+> 📌 Lugar: Club Gricel (La Rioja 1180, CABA)
+> ¡No faltes a este último brindis milonguero del año! Te esperamos en un rato para bailar hasta la última tanda. 💃🕺🍾
+> #tango #milonga #folklore…
+
+### 2026-12-27 · https://www.instagram.com/p/DhdvWIPo_nc/
+- Fechas que menciona: 28 de diciembre
+
+> 🥂✨ ¡Despedimos el año bailando en La Milonga de Lucy! ✨🥂
+> Llegó la última milonga del año y queremos celebrarla a lo grande con vos. Vení a levantar la copa, abrazar a los amigos de la pista y cerrar este 2026 a puro tango, emoción y alegría en nuestra casa porteña de siempre. 🎶❤️
+> 🗓️ Cuándo: Lunes 28 de diciembre
+> ⏰ Horario: A partir de las 18:00 hs
+> 🎶 Musicaliza: Brian Mujica
+> 📌 Lugar: Club Gricel (La Rioja 1180, CABA)
+> ¡No faltes a este último brindis milonguero del año! Te esperamos para bailar hasta la última tanda. 💃🕺🍾
+> #tango #milonga #folklore #lunesfeliz #lamilongadelucy
+
+### 2026-12-27 · https://www.instagram.com/p/DhdNbomkbvS/
+
+> La milonga del Lunes 21 en fotos parte 1
+> ¡La vida es una milonga!
+> #tango #milonga #folklore #lunesfeliz #lamilongadelucy
+
+### 2026-12-26 · https://www.instagram.com/reel/Dhb0g_nhtmf/
+
+> Felicidades!!!
+> #tango #milonga #folklore #lunesfeliz #lamilongadelucy
+
+## @yirayiramilonga (Meta)
+
+### 2026-12-28 · https://www.instagram.com/p/Dhgg_-JG6bw/
+- Fechas que menciona: 1 de enero
+
+> VIERNES 1 DE ENERO EN Yira Yira milonga AnaDani Yira ‼️🎊🥂✨️
+> ARRANCA EL 2026 A PURA MILONGA!!😍
+> ✨️19.30 hs comienza la excelente clase del Maestro Demián García junto a Elizaveta Tavrovskaya , después te quedás a milonguear!!
+> ✨️ 21 hs la pista es tuya y vas a disfrutar con las tandas exclusivas del Pitu Carlos Moreira !!🎶
+> ✨️ a medianoche recibimos a los queridos amigos Julio Bassan y Majo Caballero !!!❤️👏
+> Hace tu reserva con tiempo!!
+> Te esperamos!🤗
+> VIERNES: Clase 19.30 hs, Milonga de 21 a 3 hs
+> La Rioja 1180 CABA Club Gricel
+> RESERVAS: 11-30674076
+> yirayiramilonga@gmail.com
+> www.yirayiramilong…
+
+## @lavirutatangoclub (Meta)
+
+### 2026-12-29 · https://www.instagram.com/p/DhiSAmhsLlG/
+
+> 🚩TODOS LOS MIÉRCOLES CLASES DE ROCK Y TANGO EN TIEEEEEEERRA VIRUTERA!
+> ⚠️ EL QUE LLEGA TEMPRANO TIENE PREMIO (MIRA NUESTRA HISTORIA O BUSCA LA PROMO EN NUESTRO FEED 👀)
+> 🔥 8:30 PM CLASE ROCK PARA TODOS LOS NIVELES CON POLY Y LEAN!!!!!!
+> polypatocchi
+> le__blues
+> swingporlosbarrios
+> 🔥 10 PM CLASE DE TANGO PARA TODOS LOS NIVELES CON Pablo, Noe, Solcito, Marina, Rodrigo, y muchos profes más!!!!!
+> noe.coletti
+> pablogiorgini_
+> solalzamoratango
+> 🛍️👗
+> Ropa para brillar en cada tanda de silmolinaboutique
+> VENITE SIN RESERVA!!!! TE ESPERAMOS!!!!!!
+> ✨️Armenia 1366- Palermo!!!
+> 🔥🔥🔥🔥
+> En el link de la bio está n…
+
+### 2026-12-29 · https://www.instagram.com/p/Dhgpc5OsQPf/
+- Lugares: ¿Dónde? Armenia 1366, Palermo.
+- Fechas que menciona: 1 de enero, este viernes, hoy, mañana
+
+> 🎉🥂BIENVENIDO 2027!
+> ESTE VIERNES 1 DE ENERO ARRANCAMOS EL AÑO BAILANDO Y BRINDANDO CON ENTRE MUNDOS EN VIVO EN TIEEEERRA VIRUTERA!
+> entremundosmusica
+> alejandroabbonizio
+> marisolcanessa
+> franferreropiano
+> joaquimdiazvarela
+> ✨¡RESERVÁ TU MESA DESDE HOY MISMO PARA DISFRUTAR DE UN VIERNES CON CLASES DE SALSA, DE TANGO, ACCESO AL BAR Y RESTAURANTE, Y BAILE HASTA LAS 4 DE LA MAÑANA POR UN PRECIO NACIONAL Y POPULAR!
+> 🕣20:30 hs: Clase de Salsa para todos los niveles.
+> 🕤21:45 hs: Clase de Tango para todos los niveles.
+> 🕚00:00 hs: ORQUESTA EN VIVO
+> 🕧00:30 hs: SHOW DE BAILE CICLO "2 TANGOS 2"
+> ❄️☀️ Salón tota…
+
+### 2026-12-27 · https://www.instagram.com/p/Dhdbs9tszav/
+- Lugares: La Viruta Tango Club Armenia 1366, CABA
 - Fechas que menciona: hoy
 
-> 🇦🇷 Hoy con mi viejo vimos horas de reacciones del segundo gol de Argentina a Inglaterra en el último Mundial, y recordé esta joyita... Todavía me impacta (fuera del delay) como venía hacia nosotros el grito de un país. ¿Recuerdan este momento? ¿Fue una de sus máximas alegrías este 2026? ¡Porque mía sí!
-> 💥 Portada: lapizarra.delmaestro.
-> #BuenosAires #Argentina #WorldCup #2026
+> YA CASI TERMINA EL AÑO, PERO NOSOTROS SEGUIMOS CON LAS ACTIVIDADES COMO SIEMPRE
+> HOY DOMINGO!
+> Horacio Pebete Godoy & Maricel Giacomini
+> Clases todos los domingo de noviembre a fines de marzo!!!
+> maricel_giacomini
+> 🕖Práctica 19.00 Música en vivo.
+> 🕢Música en vivo 19.30.
+> 🕣Clase de Milonga 20.30
+> 🕙Clase de Tango 22.00
+> 🕚Milonga 23.00 hasta 04.30.
+> 📍La Viruta Tango Club Armenia 1366, CABA
 
-### 2026-12-24 · https://www.instagram.com/p/DhWpR0buNJZ/
+### 2026-12-27 · https://www.instagram.com/p/Dhb7CI0sC7k/
+- Lugares: Armenia 1366, Palermo.
+- Fechas que menciona: 27 de diciembre, hoy
 
-> 🌕 Luna de Noche Buena, Luna de Navidad, ¿salieron a verla?🎅🏻
-> #Luna #NocheBuena #Navidad #BuenosAires #Argentina
+> HOY DOMINGO 27 DE DICIEMBRE LO DISFRUTAMOS DESDE TEMPRANO CON ANTO ALFONSO Y LA TANGO ROUGE EN TIEEEEEEEEERRA VIRUTERA!
+> antonelalfonso
+> hugoapiano
+> latangorouge
+> antohugo.ah
+> VENITE A PASAR LA TARDE DE DOMINGO ESCUCHANDO UNA ORQUESTA EN VIVO MIENTRAS BAILAS O MERENDÁS!
+> LUEGO PUEDES QUEDARTE A NUESTRAS CLASES, ... NO IMPORTA EL NIVEL QUE TENGAS, PODÉS ARRANCAR DESDE CERO!
+> 🕖 19 hs Abrimos
+> 🕚 19:30 HS ORQUESTA EN VIVO
+> 🕣20:30 hs: Clase de Milonga para todos los niveles.
+> 🕙22 hs: Clase de Tango para todos los niveles
+> ❄️Aire acondicionado.
+> 🍝🍕🥐🥂Barra completa y un menú riquísimo.
+> 📍 Armenia 1366, P…
 
-### 2026-12-24 · https://www.instagram.com/p/DhWJAAFmooM/
+### 2026-12-27 · https://www.instagram.com/reel/DhcgXnAsQ7D/
+- Lugares: Teatro Santa María – Montevideo 842, CABA.
+- Fechas que menciona: 9 de enero
 
-> 🎄 Que Tengan Una Hermosa Noche Buena Y Muy Feliz Navidad... Gracias Por Tanto Siempre ✨️
-> #Navidad #BuenosAires #Argentina
+> ✨ GRAN ESTRENO “LAGO PORTEÑO TANGO”
+> Una mirada tanguera sobre una de las obras más emblemáticas de la danza, la trágica historia de Odette y el Príncipe Sigfrido atravesada por la pasión, la sensualidad y la intensidad del Tango.
+> La nueva creación coreográfica de Leonardo Cuello, una propuesta que lleva la música sinfónica de Tchaikovsky al encuentro con el sonido sagrado del bandoneón, 16 bailarines en escena y una puesta inspirada en el glamour de los años 20 y 30.
+> 🦢 GRAN ESTRENO
+> 📅 Sábado 9 de enero | 18 hs
+> 📍 Teatro Santa María – Montevideo 842, CABA.
+> Un ciclo de 8 funciones para descubri…
 
-## @modoturista (Meta)
+### 2026-12-25 · https://www.instagram.com/reel/DhZQr-nDJtv/
 
-### 2026-12-27 · https://www.instagram.com/reel/Dhd0XJFpidk/
+> Feliz Navidad!!!!🎄🫶
+> Hemoso tango64oficial
+> Con nosotros y toda la Viru bailando 🫶🫶🫶🫶🫶🫶🫶🫶🫶🫶🫶🎄
 
-> ¡Havanna lo hizo de nuevo! 👏🏻😋🇦🇷🌊🏖️
-> Como todos los años, llegan nuevos sabores y, como ya es costumbre, primero se pueden probar en la Costa. Así que, aprovechando que estamos en Gesell, fuimos por el nuevo Alfajo de havannaarg de Dulce de Leche Granizado. 🤤
-> 👉🏻 Dos tipos de dulce de leche, trocitos de chocolate, cobertura de chocolate Gold y lluvia de granizado.
-> ¿El resultado? ¡Muchísimo dulce de leche, pero muchoooo! Es muy rico, bien dulce, de esos que son medio bomba y hasta lo podés compartir. 😍👌🏼
-> ¿Quién tiene ganas de probarlo? 👀
-> #havanna #buenosaires #alfajores
+## @laglorietamilongaabierta (Meta)
 
-### 2026-12-26 · https://www.instagram.com/reel/DhaeenvteI3/
-- Lugares: Av. Santa Fe 3315, Palermo, Buenos Aires.
+### 2026-12-26 · https://www.instagram.com/p/Dhavr3QmgSg/
 
-> UNA YOGURTERÍA A OTRO LEVEL 🍦🍓🍊🍫💣💥😍
-> ¡Vivere Bene llegó a Palermo! Es una yogurtería italiana donde podés combinar yogur helado (italiano, griego o sabores especiales limitados) con más de 100 toppings para armar tu versión favorita.
-> 🌈 Pero hay mucho más: helados de yogur en palito, conitos, obleas, palitos frutales, açaí, opciones dulces y saladas y unas bebidas frías que vienen en latas selladas en el momento. ¡El matcha latte y el café frío nos encantaron! 🤩
-> ‼️Y lo mejor de todo es que tienen la opción de llevarte el yogur a tu casa y pronto tendrán delivery. Te ponen el yougur en u…
+> Gracias por tu amistad y todo lo que nos dejaste.
+>  QEPD querido Julio .😢
 
-### 2026-12-24 · https://www.instagram.com/p/DhV2iyHmhJx/
-
-> ¡LAS NAVIDADES MAS CURIOSAS DEL MUNDO! 🌏🎄✨
-> 👉🏻 ¿Sabías que en Japón muchas familias comen pollo frito de KFC en Navidad? ¿O que en Islandia hay 13 personajes navideños que visitan a los chicos? ¡Y eso no es todo! 🍗👀
-> Desde el Caga Tió de Cataluña hasta el temible Krampus de Austria y sur de Alemania, las misas en patines de Venezuela, las supersticiones de Noruega y nuestra Navidad argentina con pileta, brindis y pan dulce… ¡cada lugar tiene su propia manera de celebrar! 🥳 🥂🍾
-> ❤️ Queremos desearles una muy feliz Navidad y agradecerles por acompañarnos, viajar con nosotras y ser parte de …
-
-## @destino.baires (Meta)
-
-### 2026-12-27 · https://www.instagram.com/reel/DheCxe5pr9L/
-- Lugares: Arroyo 841, Retiro. · Av. Leandro N. Alem 1193, Retiro. · Posadas 1557, Recoleta.
-
-> INFO PARA GUARDAR…
-> Podés disfrutar de restaurantes y propuestas gastronómicas dentro de hoteles de lujo en Buenos Aires sin necesidad de estar hospedado.
-> Lobby – Casa Lucía Meliá Collection
-> casaluciabuenosaires
-> 📍 Arroyo 841, Retiro.
-> St. Regis – Park Tower, a Luxury Collection Hotel
-> parktowerbuenosaires
-> Además, podés disfrutar de su tradicional Afternoon Tea en el Lobby Lounge, ubicado en la planta baja.
-> 📍 Av. Leandro N. Alem 1193, Retiro.
-> Calaf – Meliá Recoleta Plaza
-> calaf.ba melia.recoleta
-> 📍 Posadas 1557, Recoleta.
-> Tres hoteles con distintas propuestas para disfrutar de Buenos Aires de otr…
-
-## @todomundosantelmo (Meta)
-
-### 2026-12-28 · https://www.instagram.com/reel/DhgjAOIiJdM/
-- Lugares: Anselmo Aieta 1095 · San Telmo
-- Fechas que menciona: 1/01, este viernes
-- Dice gratis (confirmarlo en la fuente).
-
-> Este viernes 1° de enero inauguramos las trasnoches del año en Todo Mundo! con Una Obra Callejera, un homenaje a Callejeros con gato.mdt en la voz.
-> 🍸 Tragos y cocina hasta tarde
-> 🎟️ Entrada libre
-> 📅 Viernes 1/01 · 23:59 hs
-> 📍 Anselmo Aieta 1095 · San Telmo
-> 🛎️ Reservá tu lugar desde nuestra web
-
-## @vivamosba (Meta)
+## @ladelcentromilonga (Meta)
 
 Sin posts nuevos.
 
-## @vivoenpalermo_ (Meta)
+## @champagnetango (Meta)
 
-### 2026-12-28 · https://www.instagram.com/p/DhhBXe0Fj9w/
+### 2026-12-28 · https://www.instagram.com/reel/Dhfem7ECi1B/
 
-> ✨🍷 ¡Palacio  escondido en Buenos Aires!
-> Con naiawada nos fuimos a cenar a italo.ristorante y elegimos su rincón más mágico: el jardín del palacio.
-> Ítalo Ristorante es el restaurante de cocina italiana clásica ubicado dentro de la sede del Círculo Italiano de Buenos Aires (Palacio Leloir). Funciona en una casona de 1903 con un jardín interno lleno de esculturas y un plátano centenario, ideal para una noche especial.
-> Info clave para ir:
-> • Lugar: italo.ristorante
-> • Dónde: Libertad 1264, Recoleta (Palacio Leloir).
-> • Días: De martes a sábado.
-> Guardate este post y etiquetá con quién brindarías por …
+> 🤩Un poquito de lo que fueron nuestros encuentros VIP del 2026.
+> ✨️💃🕺190 prácticas este año...
+> ❤️Gracias a todos los que nos acompañaron; milongueros y milongueras, bailarines y bailarinas, muchas gracias!!!
+> destacar
 
-### 2026-12-28 · https://www.instagram.com/p/DhgolGZluC7/
+### 2026-12-28 · https://www.instagram.com/p/DhfK9YVGdGN/
+- Fechas que menciona: hoy
 
-> 🎷✨ ¡El mejor club de jazz de Sudamérica está en Palermo!
-> Bebop Club quedó N.º 1 en Sudamérica y N.º 19 en el mundo según The World's Most Iconic Jazz Clubs 2026. Sala íntima, shows en vivo todos los días, cócteles y gastronomía a la carta.
-> • Dónde: Uriarte 1658, Palermo Soho.
-> • Días: De lunes a domingo.
-> • Página Web: www.bebopclub.com.ar
-> • Info: bebopclub
-> Guardate este post y etiquetá con quién vas 👇
-> #BebopClub #JazzEnPalermo #PalermoSoho #AgendaBA #planesenbuenosaires
+> Les recordamos que hoy no hay milonga...
+> destacar
 
-### 2026-12-28 · https://www.instagram.com/reel/DhgbhVCh3Fp/
-- Fechas que menciona: 28 y 29 de diciembre, 28 de diciembre, 29 de diciembre
-- Dice gratis (confirmarlo en la fuente).
+### 2026-12-26 · https://www.instagram.com/p/DhaXcKcmXTQ/
 
-> ✊🏽 Música en vivo y memoria en el Santuario de Cromañón: este 28 y 29 de diciembre siguen los festivales por Lxs Pibxs.
-> A 22 años de la masacre, homenaje y memoria colectiva, con entrada libre y gratuita desde las 16 hs en Ecuador y Bartolomé Mitre.
-> 📅 Lunes 28 de diciembre | 16 hs:
-> En vivo: lasmanosdefilippi laperraquelospario elmasacaok enemigos.del.sol qenqo.oficial pieses_rock botijarapadooficial
-> • Musicaliza: djhoney_fresh
-> 📅 Martes 29 de diciembre | 16 hs:
-> En vivo: Los Bronson, La Covacha, Do Neurona, Mafe Fages, El Padre y Los perros sucios, Barrios Bajos, Eslavos, Micky Rodríguez y La…
+> El próximo lunes 28 no realizaremos la milonga Champagne...
+> destacar
+> Espacio Riobamba
 
-### 2026-12-28 · https://www.instagram.com/reel/DhgYykfxZLh/
-- Fechas que menciona: 28 y 29 de diciembre, 28 de diciembre, 29 de diciembre
-- Dice gratis (confirmarlo en la fuente).
+### 2026-12-25 · https://www.instagram.com/p/DhX2q76mp7A/
 
-> ✊🏽 Música en vivo y memoria en el Santuario de Cromañón: este 28 y 29 de diciembre siguen los festivales por Lxs Pibxs.
-> A 22 años de la masacre, homenaje y memoria colectiva, con entrada libre y gratuita desde las 16 hs en Ecuador y Bartolomé Mitre.
-> 📅 Lunes 28 de diciembre | 16 hs:
-> En vivo: lasmanosdefilippi laperraquelospario elmasacaok enemigos.del.sol qenqo.oficial pieses_rock botijarapadooficial
-> • Musicaliza: djhoney_fresh
-> 📅 Martes 29 de diciembre | 16 hs:
-> En vivo: Los Bronson, La Covacha, Do Neurona, Mafe Fages, El Padre y Los perros sucios, Barrios Bajos, Eslavos, Micky Rodríguez y La…
+> El próximo lunes 28 no realizaremos la milonga Champagne...
+> todos
 
-### 2026-12-28 · https://www.instagram.com/p/Dhf5Kx9FnC_/
-- Fechas que menciona: 6 de enero
-- Dice gratis (confirmarlo en la fuente).
-
-> ✨📸 ¡Gratis y abierta las 24 hs! Hay una muestra de Disney con estatuas en tamaño real en Buenos Aires.
-> Hasta el 6 de enero podés pasar a sacarte fotos con esculturas oficiales de tus personajes favoritos —incluido Woody— en la estación YPF de Figueroa Alcorta, sin entrada ni reserva previa.
-> Info clave para ir:
-> • Personajes: Esculturas en tamaño real de Woody, Zootopia, Star Wars, Moana, Frozen y un Mickey plateado gigante.
-> • Dónde: Estación YPF Figueroa Alcorta (Av. Pres. Figueroa Alcorta 6608 y Echeverría, CABA).
-> • Cuándo: Hasta el 6 de enero, de lunes a domingo, las 24 hs.
-> • Entrada: Libre …
-
-### 2026-12-27 · https://www.instagram.com/p/DhdR-IQFsO5/
-- Fechas que menciona: 28 y 29 de diciembre, 28 de diciembre, 29 de diciembre
-- Dice gratis (confirmarlo en la fuente).
-
-> ✊🏽 Música en vivo y memoria en el Santuario de Cromañón: este 28 y 29 de diciembre siguen los festivales por Lxs Pibxs.
-> A 22 años de la masacre, homenaje y memoria colectiva, con entrada libre y gratuita desde las 16 hs en Ecuador y Bartolomé Mitre.
-> 📅 Lunes 28 de diciembre | 16 hs:
-> En vivo: lasmanosdefilippi laperraquelospario elmasacaok enemigos.del.sol qenqo.oficial pieses_rock botijarapadooficial
-> • Musicaliza: djhoney_fresh
-> 📅 Martes 29 de diciembre | 16 hs:
-> En vivo: Los Bronson, La Covacha, Do Neurona, Mafe Fages, El Padre y Los perros sucios, Barrios Bajos, Eslavos, Micky Rodríguez y La…
-
-### 2026-12-26 · https://www.instagram.com/p/Dhbe-cMlsn-/
-- Fechas que menciona: 27 de diciembre, este domingo
-- Dice gratis (confirmarlo en la fuente).
-
-> 🦋✨ Memoria y música en vivo gratis en Buenos Aires: a 22 años, llega el Encuentro "Cromañón nos pasó a todxs".
-> Este domingo 27 de diciembre, desde las 17:00 hs, el Parque de la Estación se llena de música y memoria en una jornada abierta y gratuita para toda la familia.
-> Un encuentro para reunir a familiares, sobrevivientes y vecinos junto a bandas en vivo como reybruja enemigos.del.sol quebraditos pato.rumores juanchyosunaok mfparpa santiago.torres_ y seguir construyendo memoria colectiva.
-> Info clave:
-> • Cuándo: Domingo 27 de diciembre de 2026, desde las 17:00 hs.
-> • Dónde: Parque de la Estació…
-
-### 2026-12-26 · https://www.instagram.com/p/DhbGqMUFtYg/
-- Fechas que menciona: 27 de diciembre, 26 y 27 de diciembre, este fin de semana, este sábado
-
-> ☕✨ Hay 2x1 en starbucksargentina este fin de semana: comprás una bebida y te llevás otra de regalo.
-> Si buscabas una excusa para merendar algo rico, este sábado 26 y domingo 27 de diciembre, de 15:00 a 19:00 hs, podés aprovechar la promo pagando con la app o tarjeta Starbucks Rewards.
-> Info clave para aprovecharla:
-> • Cuándo: 26 y 27 de diciembre de 2026, de 15:00 a 19:00 hs.
-> • Cómo canjearla: Comprá y pagá con la app o tarjeta Starbucks Rewards.
-> • A tener en cuenta: Excepto sucursal UADE. Consultá en caja bebidas elegibles, tamaños y disponibilidad.
-> Guardate este post y etiquetá a la persona con…
-
-### 2026-12-26 · https://www.instagram.com/p/DhauIdYFtji/
-- Fechas que menciona: 27 de diciembre, este sábado
-
-> 🔔✨ Cerrá el año renovando tu energía en el Jardín Japonés.
-> Este sábado 26 y domingo 27 de diciembre, de 11 a 18 h, llega el Toque de Campana y el ritual Kiyome, una ceremonia ancestral japonesa para liberar cargas, purificar cuerpo, mente y alma, agradecer lo vivido y pedir nuevas oportunidades en el sector del campanario.
-> Cómo es el ritual:
-> Se enciende un incienso, se apaga sin soplar, se hace una reverencia y se acerca el humo al cuerpo para purificarse. Todo cierra con el sonido de la campana para acompañar tus deseos.
-> Info clave:
-> • Lugar: Jardín Japonés, Av. Casares 3500 y Av. del Liberta…
-
-### 2026-12-26 · https://www.instagram.com/p/DhaqK98Fu1l/
-- Fechas que menciona: 26 al 29 de diciembre
-
-> ✨🎶 Llegó la mejor agenda de Buenos Aires del 26 al 29 de diciembre. 🚇
-> Cerrá el año disfrutando conciertos en el Konex, Colón Fábrica para los chicos, festivales de música y memoria por Cromañón, planes al aire libre y experiencias inmersivas.
-> 1 cumbiakonex
-> 2 casadelaculturaba
-> 3 teatrocolon
-> 4 casadelaculturaba
-> 5 coordinadoracromanon.ok
-> 6 organizacion30dediciembre
-> 7 vangoghinmersivo
-> 8 Rosedal de Palermo
-> 9 mafaldainmersiva
-> 10 buenosairesjardin
-> 11 amigosdeltranvia
-> 12 jardinjapones
-> 13 labombadetiempo
-> 14 blowupexperience
-> 15 ecoparqueba
-> Guardate este post y etiquetá con quién vas 👇
-> #AgendaBA #Plan…
-
-### 2026-12-24 · https://www.instagram.com/reel/DhV1zM5geVV/
-- Fechas que menciona: 24 de diciembre, hoy
-
-> 🎅🚌 Hoy Papá Noel maneja la Línea 12 en Buenos Aires.
-> Este 24 de diciembre, de 10 a 19 hs, uno de los colectivos de linea12.ok tiene un conductor muy especial. Si te toca viajar en él, sumate a la magia navideña y saludalo.
-> #Linea12 #PapaNoel #NavidadEnBuenosAires #Palermo #BuenosAires
-
-### 2026-12-24 · https://www.instagram.com/reel/DhVy7CuNIxI/
-- Fechas que menciona: 24 de diciembre, hoy
-
-> 🎅🚌 Hoy Papá Noel maneja la Línea 12 en Buenos Aires.
-> Este 24 de diciembre, de 10 a 19 hs, uno de los colectivos de linea12.ok tiene un conductor muy especial. Si te toca viajar en él, sumate a la magia navideña y saludalo.
-> #Linea12 #PapaNoel #NavidadEnBuenosAires #Palermo #BuenosAires
-
-## @depaseitook (Meta)
+## @clubgricel (Meta)
 
 Sin posts nuevos.
 
-## @buenosairesrandom (Meta)
-
-### 2026-12-27 · https://www.instagram.com/reel/DhdHMQqRx7b/
-
-> No sé por qué no conocí antes este lugar!
-> A unas 4 horas de Lima podés pasar del mar al desierto en Ica, una región con historia, aventura, bodegas y hasta un oasis 🇵🇪✨
-> 🌊 Paracas: navegación a las Islas Ballestas (lobos marinos, pingüinos de Humboldt y aves guaneras) y vista al Candelabro, Patrimonio Cultural.
-> 🏜️ Huacachina: oasis entre dunas gigantes para recorrer, apreciar el atardecer y disfrutar de un picnic en el desierto.
-> 🍷 Ruta del Pisco: fincas con vista a la montaña, hoteles con encanto, la destilería más antigua de América (+300 años), catas y chocotejas.
-> Guardate esta mini guía…
-
-### 2026-12-26 · https://www.instagram.com/reel/Dha2DBMxR4L/
-- Lugares: Info útil para tu visita:
-- Fechas que menciona: 27 de diciembre, 28 de diciembre, este sábado
-
-> Cerrá el año renovando energías en el Jardín Japonés ✨🔔
-> Este sábado 26 y domingo 27 de diciembre, se realiza el tradicional ritual de Kiyome (purificación) y Toque de Campana, una ceremonia japonesa de introspección y agradecimiento ideal para soltar cargas negativas y pedir buenos augurios para el año que empieza.
-> 🌿 ¿Cómo es el ritual?
-> Encendés un incienso, hacés una reverencia, acercás el humo hacia vos para purificar tus energías y acompañás tus deseos con el sonido de la campana.
-> 📍 Info útil para tu visita:
-> • Cuándo: Sábado 27 y domingo 28 de diciembre, de 11:00 a 18:00 hs.
-> • Dónde: Sec…
-
-### 2026-12-25 · https://www.instagram.com/reel/DhY1LBcBYAq/
-- Lugares: Nordeste de Brasil
-
-> PORTO DE GALINHAS 🇧🇷✨
-> GUÍA EXPRESS
-> 📍Nordeste de Brasil
-> ✈️ CÓMO LLEGAR
-> Vuelo directo de 5 horas de BA hasta Recife + 1 hora de traslado por ruta
-> 🏖️ PLAYAS
-> • Piscinas naturales en el centro + paseo en jangada (chequeá la tabla de mareas)
-> • Muro Alto con mar súper calmo 🌊
-> • Praia do Cupe ideal para surf 🏄‍♂️
-> • Maracaípe para ver el atardecer 🌅
-> • Praia dos Carneiros, la excursión imperdible!
-> 📲TIP CLAVE: VIAJÁ CONECTADO CON HOLAFLY 🌐⚡
-> En Brasil vas a necesitar internet todo el tiempo, para pedir traslados, usar mapas, pagar con PIX. Yo viajé con la eSIM virtual de Holafly:
-> ✅ Datos ilimitad…
-
-## @amantesdelmorfi (Meta)
-
-### 2026-12-27 · https://www.instagram.com/reel/Dhd1Fm0hk34/
-- Lugares: Por el momento, solo se consigue en los locales de la Costa Atlántica.
-
-> ¡HAVANNA LANZÓ UN NUEVO ALFAJOR!
-> Como todos los veranos, havannaarg nos sorprende con un nuevo sabor y, obviamente, lo tenía que probar.
-> Esta vez se inspiraron en un clásico de las heladerías argentinas: el dulce de leche granizado. Tiene dos variedades de dulce de leche, trocitos de chocolate y una cobertura de chocolate Gold con más granizado por encima.
-> 💰 Precio: $5.000.
-> 📍 Por el momento, solo se consigue en los locales de la Costa Atlántica.
-> ¿Lo probaron ? ¿Cuál es su alfajor favorito de Havanna? 👇🏻
-> #alfajor #havanna #mardelplata #mardel
-
-### 2026-12-26 · https://www.instagram.com/reel/DhapuHGhlQ4/
-
-> 🇨🇱 Escapada a Santiago de Chile. Los precios están muy convenientes, tanto para hacer compras como para alojarse en una de las mejores zonas de la ciudad.
-> Esta vez me hospedé en theplace.cl , uno de los hoteles más modernos de Las Condes, con una piscina en la terraza y una vista increíble a la cordillera. 😍
-> Cuenta con departamentos totalmente equipados, balcones rodeados de naturaleza, espacios de coworking y su propio restaurante, Living Café, donde disfrutamos del desayuno. Además, es pet friendly. 🐾
-> Está muy bien ubicado, cerca de Parque Arauco y MUT, dos de mis lugares favoritos para …
-
-## @visitandopaisajes (Meta)
+## @lacatedralclub (Meta)
 
 Sin posts nuevos.
