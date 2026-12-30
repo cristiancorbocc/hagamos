@@ -323,6 +323,29 @@ export function Tapa() {
 }
 
 /** Un tramo por sello: se ve de un vistazo cuánto hay y cuánto falta. */
+/** La racha: una tira con un sello por día. Hasta siete; con más, el número lo dice. */
+export function Racha({ dias }: { dias: number }) {
+  const n = Math.min(dias, 7);
+  return (
+    <svg className="pas-racha" viewBox="-4 -4 648 368" role="img" aria-label={`Racha: ${dias} días seguidos sumando sellos`}>
+      <rect width="640" height="360" rx="24" fill="#ffd25e" stroke={TINTA} strokeWidth="6" />
+      <g fill={TINTA}>
+        <text x="320" y="170" fontSize="170" fontWeight="900" textAnchor="middle">{dias}</text>
+        <text x="320" y="226" fontSize="46" fontWeight="900" textAnchor="middle">días seguidos</text>
+      </g>
+      {Array.from({ length: n }, (_, i) => {
+        const x = 320 + (i - (n - 1) / 2) * 80;
+        return (
+          <g key={i}>
+            <circle cx={x} cy="292" r="30" fill="#ff4a1c" stroke={TINTA} strokeWidth="5" />
+            <path d={`M${x - 13} 293l9 10 17-20`} fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export function Tramos({ hechos, total, nuevo }: { hechos: number; total: number; nuevo?: boolean | 'todos' }) {
   return (
     <div className="pas-tramos" role="img" aria-label={`${hechos} de ${total} sellos`}>

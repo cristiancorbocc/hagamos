@@ -26,7 +26,7 @@ import {
   type FotoGuardada,
 } from '../juegos/pasaporche/cuenta';
 import { Alta, CampoUsuario, ElegirAnimal, guardarBorrador, leerBorrador, type Borrador, type Paso } from '../juegos/pasaporche/Alta';
-import { Apertura, FiltroTinta, HojaDatos, LicenciaBarrio, Mira, Pagina, SelloSuelto, Tapa, Tramos } from '../juegos/pasaporche/dibujos';
+import { Apertura, FiltroTinta, HojaDatos, LicenciaBarrio, Mira, Pagina, Racha, SelloSuelto, Tapa, Tramos } from '../juegos/pasaporche/dibujos';
 import { FICHAS } from '../juegos/pasaporche/fichas';
 import { Librito, type Hoja } from '../juegos/pasaporche/Librito';
 import { guardar, leer, suscribir } from '../juegos/pasaporche/guardado';
@@ -44,6 +44,8 @@ import {
   fechaCorta,
   informe,
   proximo,
+  racha,
+  RACHA_MINIMA,
   sellar,
   sumarDias,
   sumarFoto,
@@ -179,6 +181,31 @@ const Papelitos = () => (
   </div>
 );
 
+/** Por dónde se comparte. WhatsApp se abre directo; a Instagram se llega por el menú del celular: Meta no deja abrir una historia desde una página. */
+type Red = 'instagram' | 'whatsapp';
+const JUEGO = 'https://www.chehagamos.com/juegos/pasaporche';
+/** Los dos botones de cada logro (dueño, 30/12/2026: «todo lo que el usuario gana tiene que ser viralizado»). */
+const Compartilo = ({ titulo, alTocar }: { titulo: string; alTocar: (red: Red) => void }) => (
+  <div className="pas-compartir" role="group" aria-label={titulo}>
+    <p>{titulo}</p>
+    <button type="button" className="btn btn--secondary" onClick={() => alTocar('instagram')}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+      Instagram
+    </button>
+    <button type="button" className="btn btn--secondary" onClick={() => alTocar('whatsapp')}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6Z" />
+        <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-2-2.2-1-1 1c-1.2-.5-2-1.3-2.5-2.5l1-1-1-2.2Z" />
+      </svg>
+      WhatsApp
+    </button>
+  </div>
+);
+
 const LogoGoogle = () => (
   <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
     <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
@@ -233,6 +260,8 @@ export function PasaporchePage() {
   const [pendiente, setPendiente] = useState<File | null>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
   const marco = useRef<HTMLDivElement>(null);
+  /** La última imagen armada para compartir. */
+  const lista = useRef<{ clave: string; archivo: File } | null>(null);
   const [copiado, setCopiado] = useState('');
   const primera = useRef(true);
   const cancelar = useRef<() => void>(() => {});
@@ -417,37 +446,48 @@ export function PasaporchePage() {
     }
   };
   const repetir = () => void (pedido.para === 'cerca' ? queTengoCerca(pedido.desde) : checkIn(pedido.lugar, pedido.desde));
-  /** Arma la imagen en el celular y abre el menú para compartir; donde no existe, la guarda. */
-  const mandar = async (nombre: string, texto: string, label: string, armar: (dibujar: typeof import('../juegos/pasaporche/imagen')) => Promise<Blob>) => {
+  /** Comparte un logro. Por WhatsApp va el texto con el link; por Instagram, la imagen, que se arma en el celular. Donde no hay menú para compartir, la guarda. */
+  const mandar = async (red: Red, nombre: string, texto: string, label: string, armar: (dibujar: typeof import('../juegos/pasaporche/imagen')) => Promise<Blob>) => {
+    const compartido = () => trackEvent('share', { content_type: 'juego', item_id: 'pasaporche', label: `${label}_${red}` });
+    if (red === 'whatsapp') {
+      window.open(`https://wa.me/?text=${encodeURIComponent(`${texto} ${JUEGO}`)}`, '_blank', 'noopener');
+      return compartido();
+    }
     setAviso('Preparando la imagen…');
-    const compartido = () => trackEvent('share', { content_type: 'juego', item_id: 'pasaporche', label });
+    const clave = `${label}|${nombre}|${texto}`;
     try {
-      const blob = await armar(await import('../juegos/pasaporche/imagen'));
-      const archivo = new File([blob], `pasaporche-${nombre}.${blob.type === 'image/jpeg' ? 'jpg' : 'png'}`, { type: blob.type });
+      // Si el celular tardó y pidió tocar de nuevo, la imagen ya está: se comparte al instante.
+      let archivo = lista.current?.clave === clave ? lista.current.archivo : null;
+      if (!archivo) {
+        const blob = await armar(await import('../juegos/pasaporche/imagen'));
+        archivo = new File([blob], `pasaporche-${nombre}.${blob.type === 'image/jpeg' ? 'jpg' : 'png'}`, { type: blob.type });
+        lista.current = { clave, archivo };
+      }
       if (navigator.canShare?.({ files: [archivo] })) {
-        await navigator.share({ files: [archivo], text: `${texto} https://www.chehagamos.com/juegos/pasaporche` });
+        await navigator.share({ files: [archivo] });
         compartido();
         setAviso('');
         return;
       }
-      const url = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(archivo);
       const a = document.createElement('a');
       a.href = url;
       a.download = archivo.name;
       a.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      setAviso('Imagen guardada.');
+      setAviso('Imagen guardada: subila a tu historia.');
       compartido();
     } catch (e) {
-      setAviso(e instanceof DOMException && e.name === 'AbortError' ? '' : 'No se pudo armar la imagen. Probá de nuevo.');
+      const que = e instanceof DOMException ? e.name : '';
+      setAviso(que === 'AbortError' ? '' : que === 'NotAllowedError' ? 'La imagen ya está lista: tocá Instagram otra vez.' : 'No se pudo armar la imagen. Probá de nuevo.');
     }
   };
-  const compartir = async (l: Lugar, id?: string) => {
+  const compartir = async (red: Red, l: Lugar, id?: string) => {
     const s = estado.sellos[l.id];
     if (!s) return;
     const propia = ultima?.lugar === l.id;
     const avance = `${v.hechos} de ${v.activos.length}`;
-    await mandar(l.id, `Sumé ${l.nombre} a mi Pasaporche: ${avance} sellos de la ${licencia}.`, id || propia ? 'pasaporche_foto' : 'pasaporche_sello', async ({ imagenSello }) => {
+    await mandar(red, `${l.id}-${s.fotos}${id ? `-${id.slice(0, 8)}` : ''}`, `Gané el sello ${esDorado(s) ? 'dorado' : 'plateado'} de ${l.nombre} en mi Pasaporche: ${avance} para la ${licencia}. ¿Sacás el tuyo?`, id || propia ? 'pasaporche_foto' : 'pasaporche_sello', async ({ imagenSello }) => {
       let foto = !id && propia ? ultima.foto : undefined;
       if (id) {
         const r = await fetch(rutaFoto(id));
@@ -457,19 +497,22 @@ export function PasaporchePage() {
       return imagenSello(l, s, `${nombre}: ${avance}`, foto);
     });
   };
-  /** Lo que está dibujado en pantalla (el Pasaporche, la página de sellos o la licencia) sale igual en la imagen. */
-  const compartirDibujo = async (clase: string, nombre: string, texto: string, label: string, renglones: readonly string[]) => {
-    const dibujo = marco.current?.querySelector<SVGSVGElement>(clase);
-    if (dibujo) await mandar(nombre, texto, label, ({ imagenDibujo }) => imagenDibujo(dibujo, renglones));
+  /** Lo que está dibujado en pantalla (el Pasaporche, la página de sellos, la racha o la licencia) sale igual en la imagen. */
+  const compartirDibujo = async (red: Red, clase: string, nombre: string, texto: string, label: string, renglones: readonly string[]) => {
+    const dibujo = (marco.current ?? titulo.current?.closest('.pas'))?.querySelector<SVGSVGElement>(clase);
+    if (dibujo) await mandar(red, nombre, texto, label, ({ imagenDibujo }) => imagenDibujo(dibujo, renglones));
   };
-  const compartirPasaporte = () =>
-    compartirDibujo('.pas-datos', 'pasaporche', juntados ? `Este es mi Pasaporche: ya tengo ${juntados} ${juntados === 1 ? 'sello' : 'sellos'}. ¿Sacás el tuyo?` : 'Saqué mi Pasaporche para juntar sellos por Buenos Aires. ¿Sacás el tuyo?', 'pasaporche_pasaporte', [
+  const redes = (tituloRedes: string, accion: (red: Red) => Promise<void>) => <Compartilo titulo={tituloRedes} alTocar={(red) => void accion(red)} />;
+  const compartirPasaporte = (red: Red) =>
+    compartirDibujo(red, '.pas-datos', 'pasaporche', juntados ? `Este es mi Pasaporche: ya tengo ${juntados} ${juntados === 1 ? 'sello' : 'sellos'}. ¿Sacás el tuyo?` : 'Saqué mi Pasaporche para juntar sellos por Buenos Aires. ¿Sacás el tuyo?', 'pasaporche_pasaporte', [
       `Nivel: ${nivel(juntados).nombre}`,
       'Un sello por cada lugar que piso',
     ]);
-  const compartirBarrio = () => compartirDibujo('.pas-pagina', barrio, `Voy por la ${licencia}: ${v.hechos} de ${total} sellos en mi Pasaporche.`, 'pasaporche_barrio', [licencia, `${v.hechos} de ${total} sellos`]);
-  const compartirLicencia = ({ clase, sellos }: Licencia) =>
-    compartirDibujo('.pas-licencia', `licencia-${barrio}`, `Gané la ${licencia} clase ${clase} en el Pasaporche: sellé ${sellos} lugares del barrio.`, 'pasaporche_licencia', [`${licencia} clase ${clase}`, `Sellé ${sellos} lugares de ${nombre}`]);
+  const compartirBarrio = (red: Red) => compartirDibujo(red, '.pas-pagina', barrio, `Voy por la ${licencia}: ${v.hechos} de ${total} sellos en mi Pasaporche. ¿Sacás el tuyo?`, 'pasaporche_barrio', [licencia, `${v.hechos} de ${total} sellos`]);
+  const compartirLicencia = (red: Red, { clase, sellos, dorada }: Licencia) =>
+    compartirDibujo(red, '.pas-licencia', `licencia-${barrio}`, `Gané la ${licencia} ${dorada ? 'dorada' : 'plateada'} en el Pasaporche: sellé ${sellos} lugares del barrio. ¿Sacás el tuyo?`, 'pasaporche_licencia', [`${licencia} clase ${clase}`, `Sellé ${sellos} lugares de ${nombre}`]);
+  const compartirRacha = (red: Red, dias: number) =>
+    compartirDibujo(red, '.pas-racha', `racha-${dias}`, `Llevo ${dias} días seguidos sumando sellos en mi Pasaporche. ¿Me seguís el ritmo?`, 'pasaporche_racha', [`${dias} días seguidos`, 'Un sello nuevo por día']);
   const h1 = (t: string) => (
     <h1 ref={titulo} tabIndex={-1}>
       {t}
@@ -530,7 +573,7 @@ export function PasaporchePage() {
     cuerpo = (
       <>
         {h1('Viendo dónde estás')}
-        <p role="status">Tarda hasta 10 segundos. Si estás bajo techo, acercate a la calle.</p>
+        <p role="status">Si tu celular te pregunta, tocá <strong>Permitir</strong>. Tarda hasta 10 segundos.</p>
         <progress className="pas-avance" aria-label="Buscando tu ubicación" />
         <div className="pas-botones">
           <button type="button" className="btn btn--secondary" onClick={volverA}>
@@ -709,7 +752,7 @@ export function PasaporchePage() {
           {p.abierto ? (
             <>
               {boton('Practicar mi primer sello', () => setP({ tipo: 'practica', paso: 0 }), 'primary')}
-              {boton('Compartir mi Pasaporche', () => void compartirPasaporte())}
+              {redes('Compartí tu Pasaporche', compartirPasaporte)}
             </>
           ) : (
             boton('Abrir mi Pasaporche', () => setP({ tipo: 'emitido', abierto: true }), 'primary')
@@ -840,6 +883,10 @@ export function PasaporchePage() {
     const mias = suben ? fotos.filter((f) => f.lugar === l.id).slice(0, s.fotos) : [];
     const conFoto = ultima?.lugar === l.id;
     const gano = p.nuevo && v.licencia?.desde === hoy && v.hechos === v.licencia.sellos ? v.licencia : null;
+    // Con la última foto, la licencia plateada puede pasar a dorada: es otro logro.
+    const dorada = !gano && oro && conFoto && v.licencia?.vigente && v.licencia.dorada ? v.licencia : null;
+    const logro = gano ?? dorada;
+    const seguidos = p.nuevo && Object.values(estado.sellos).filter((x) => x.fecha === hoy).length === 1 ? racha(estado.sellos, hoy) : 0;
     const subiendo = ocupado && !!pendiente;
     const sigue = p.nuevo && p.desde ? proximo(p.desde, activosHoy(estado, hoy), estado.sellos) : null;
     const sacar = (
@@ -867,14 +914,14 @@ export function PasaporchePage() {
     cuerpo = (
       <>
         {p.nuevo ? null : atras('barrio')}
-        {h1(oro && ultima?.lugar === l.id ? '¡Sello dorado!' : p.nuevo ? '¡Felicitaciones!' : l.nombre)}
+        {h1(dorada ? '¡Licencia dorada!' : oro && ultima?.lugar === l.id ? '¡Sello dorado!' : p.nuevo ? '¡Felicitaciones!' : l.nombre)}
         {p.nuevo ? (
           <p>
             Sellaste <strong>{l.nombre}</strong>.
           </p>
         ) : null}
         <div className={p.nuevo ? 'pas-golpe' : undefined} key={String(oro)}>
-          <SelloSuelto lugar={l} sello={s} />
+          {logro ? <LicenciaBarrio barrio={nombre} licencia={logro} titular={titular!} hechos={v.hechos} total={total} /> : <SelloSuelto lugar={l} sello={s} />}
           {p.nuevo ? <Papelitos /> : null}
         </div>
         <Tramos hechos={v.hechos} total={total} nuevo={p.nuevo} />
@@ -886,19 +933,23 @@ export function PasaporchePage() {
         ) : null}
         {oro ? null : <p className="pas-centro">{s.fotos ? 'Una foto más y tu sello pasa a dorado.' : 'Con 2 fotos del lugar, tu sello plateado pasa a dorado.'}</p>}
         <p role="status">{aviso}</p>
-        <div className={`pas-botones${p.nuevo && !oro && !pendiente ? ' pas-botones--dos' : ''}`}>
+        {logro ? redes('Compartí tu licencia', (red) => compartirLicencia(red, logro)) : redes(conFoto || mias.length ? 'Compartí tu foto' : 'Compartí tu sello', (red) => compartir(red, l, conFoto ? undefined : mias[0]?.id))}
+        <div className="pas-botones">
           {pendiente && !ocupado ? (
             <button type="button" className="btn btn--primary" onClick={() => void subirFoto(l, pendiente)}>
               Reintentar con la misma foto
             </button>
           ) : null}
-          <button type="button" className="btn btn--secondary" onClick={() => void compartir(l, conFoto ? undefined : mias[0]?.id)}>
-            {conFoto || mias.length ? 'Compartir mi foto' : 'Compartir mi sello'}
-          </button>
           {oro ? null : sacar}
           {oro && suben && s.fotos < FOTOS_POR_LUGAR ? sacar : null}
         </div>
         {p.nuevo ? <div className="pas-fija">{boton(gano ? 'Ver mi licencia' : 'Seguir', () => (setVerMapa(false), ir({ tipo: 'barrio', id: barrio })), 'primary')}</div> : null}
+        {seguidos >= RACHA_MINIMA ? (
+          <div className="pas-proximo">
+            <Racha dias={seguidos} />
+            {redes('Compartí tu racha', (red) => compartirRacha(red, seguidos))}
+          </div>
+        ) : null}
         {p.nuevo && !cuenta && juntados === 1 ? (
           <div className="pas-proximo">
             <p>
@@ -946,7 +997,7 @@ export function PasaporchePage() {
                   <strong className="pas-elegida">Tu recuerdo</strong>
                 )}
                 {mias.length > 1 ? (
-                  <button type="button" className="btn btn--secondary" aria-label={`Compartir la foto ${i + 1}`} onClick={() => void compartir(l, f.id)}>
+                  <button type="button" className="btn btn--secondary" aria-label={`Compartir la foto ${i + 1}`} onClick={() => void compartir('instagram', l, f.id)}>
                     Compartir
                   </button>
                 ) : null}
@@ -1021,7 +1072,7 @@ export function PasaporchePage() {
             <div ref={marco}>
               <LicenciaBarrio barrio={nombre} licencia={v.licencia} titular={titular} hechos={v.hechos} total={total} />
             </div>
-            {v.licencia.vigente ? <div className="pas-botones">{boton('Compartir mi licencia', () => void compartirLicencia(v.licencia!), v.hechos < total ? 'secondary' : 'primary')}</div> : null}
+            {v.licencia.vigente ? redes('Compartí tu licencia', (red) => compartirLicencia(red, v.licencia!)) : null}
             {v.licencia.clase === 'A' && v.segunda === 'abierta' ? (
               <p>
                 <strong>Sumá los 5 nuevos y pasás a clase B, por 120 días.</strong>
@@ -1059,7 +1110,7 @@ export function PasaporchePage() {
         )}
         {v.hechos ? <p className="pas-chico">¿Querés un sello dorado? Sacale 2 fotos al lugar.</p> : null}
         <p role="status">{aviso}</p>
-        {v.licencia || !v.hechos || verMapa ? null : <div className="pas-botones">{boton('Compartir mis sellos', () => void compartirBarrio())}</div>}
+        {v.licencia || !v.hechos || verMapa ? null : redes('Compartí tus sellos', compartirBarrio)}
         {v.hechos < total ? <div className="pas-fija">{boton('Hacer check-in', () => void checkIn(undefined, 'barrio'), 'primary')}</div> : null}
         {recuerdos.length ? (
           <>
@@ -1088,7 +1139,7 @@ export function PasaporchePage() {
         accion: (
           <div className="pas-botones">
             {boton('Editar mi Pasaporche', () => ir({ tipo: 'cuenta' }))}
-            {boton('Compartir mi Pasaporche', () => void compartirPasaporte())}
+            {redes('Compartí tu Pasaporche', compartirPasaporte)}
           </div>
         ),
       },

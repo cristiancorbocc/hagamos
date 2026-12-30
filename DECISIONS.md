@@ -200,6 +200,9 @@ si se puede medir lleva un control que frena la pieza. Las cinco de hoy son las 
 
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
+- **Pasaporche: registrarse es obligatorio** (dueño, 30/12: «No, no. Es obligatorio registrarse»). Compartir usa la sesión que la persona ya tiene.
+- **Pasaporche, todo logro se comparte** (dueño, 30/12: «todo lo que el usuario gana tiene que ser viralizado… que abra la aplicación que ya tiene logueada»):
+  Instagram y WhatsApp en cada hito, sin cuenta, y rachas desde 3 días seguidos.
 - **Pasaporche, el check-in primero** (dueño, 30/12: «Avanza con todo. Sólo que cuando obtenés el sello da la posibilidad de compartir… La idea es hacer
   check-in para generar la sesión»): check-in apenas se abre, sella de una, contesta sobre el lugar elegido, «¿Qué tengo cerca?» con mapa, festejo con
   compartir a la vista, aviso de sellos sin cuenta y aviso en el navegador de Instagram.
