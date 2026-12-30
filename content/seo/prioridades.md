@@ -26,6 +26,16 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
    ferias de comida. Mismo control de siempre: demanda real, 6 lugares o más con fuente, y nada que repita
    `planes-distintos-en-buenos-aires` ni `bares-tematicos-y-ocultos-en-buenos-aires` (esas se mejoran, no se duplican).
 
+## 2026-12-30 (miércoles): control de calidad y mejora de /agenda/gratis
+
+**Las 5 búsquedas con más impresiones** (30/11 a 28/12): «memphis bowling» 499 (pos. 10,6) → `/lugares/memphis-social-bowling`; «orno» 189 (8,5) → `/lugares/orno-pizzeria`; «eventos locales gratuitos esta semana» 128 (10,1, CTR 0,8 %) → `/agenda/gratis` (inferido); «bib gourmand buenos aires» 69 (6,6) → `/blog/bib-gourmand-buenos-aires`; «que hacer el 31 de diciembre en buenos aires» 63 (2,9, CTR 15,9 %) → `/agenda/fin-de-ano`. Las dos fichas se buscan por el nombre del lugar: no se tocan (SA-09).
+
+**Preguntas tipo IA (WebSearch, 30/12).** Pendientes, por prioridad:
+
+1. «planes gratis en Buenos Aires esta semana»: no nos citan; salen El Economista, Bairessecreta, actividadesbsas, Quevibra, eqradio y Vamos Eventos (todos con las fechas de la semana o "hoy" en la página). Hecho hoy: `/agenda/gratis` pasa a "Eventos gratis en Buenos Aires esta semana (30/12 al 5/01)"; experimento M-3012, lectura 13/01.
+2. «qué hacer hoy en Buenos Aires»: no nos citan; salen Eventbrite, Quevibra (la que usa la respuesta: planes de hoy con hora y "Gratis"), actividadesbsas, festscanner, vamosplan, plansobrio, planazo y Vamos Eventos. Pendiente: que `/agenda/hoy` muestre en las primeras líneas 3 planes de hoy con hora y lugar (hoy `searchConsole`: "que hacer hoy en buenos aires" 29 impr., pos. 14).
+3. «qué hacer el 31 de diciembre en Buenos Aires 2026»: nos citan (`/agenda/fin-de-ano`, 6º enlace). Delante: Página12, Time Out, El Destape, argentina4u y buenosairesconnect. Nada que hacer antes del 31.
+
 ## 2026-12-30 (miércoles): ronda diaria
 
 **Meta:** 1.535 sesiones en diciembre al 29/12 (695 orgánicas de Google/Bing, 426 de asistentes de IA, 326 directas, 63 de redes, 25 sin asignar). Ritmo de 7 días: 133 por día (sube desde 122); proyección 1.801 contra la meta de 2.000; faltan unas 233 por día y quedan 2 días: no llega, cerca del 90 %. Las IAs ya son 28 % del mes. Search Console (30/11 a 28/12), clics / impr. / pos.: feriado-8-de-diciembre 70 / 1.250 / 8,5; fin-de-ano 53 / 801 / 5,1 (CTR 6,6 %; "que hacer el 31 de diciembre en buenos aires" 10 clics, pos. 2,9); este-finde 52 / 898 / 8,6 (se mide el 10/01); piletas 23 / 1.001 / 8,8 (07/01); gratis 20 / 521 / 10,4 (08/01); enero-2027 16 / 290 / 6,2; diciembre-2026 14 / 727 / 1,9 % (06/01); finde-2-y-3-de-enero 14 / 148 / 9,5 % (pos. 4,6). **Bing:** `bing.json` generado hoy, al día; volumen mínimo (18 clics, 502 impr. en 28 días).
@@ -36,7 +46,7 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
 
 **Cerré hoy:** técnica: `descripcionFicha` (`src/seo/meta.ts`) ahora suma "Función del dd/mm" también cuando el título es largo (clip a 160 menos la fecha); 0 descripciones repetidas. Datos: medición de los títulos de fechas (todos dentro de sus 14 días, ninguno se toca) y GEO del 1 de enero; sin cambios de títulos porque lo que se podía medir ya sube solo.
 
-**Próximas 3:** (1) 03/01 y 04/01: medir `/agenda/ano-nuevo`, fin-de-ano y el blog de Carnaval; 06/01 diciembre-2026 (1,9 %); 07/01 piletas; (2) 08/01 `/agenda/gratis` con "esta semana" en el título; (3) fechas: Reyes (5/01, ya con planes), Carnaval 8 y 9/02 y San Valentín con fuente.
+**Próximas 3:** (1) 03/01 y 04/01: medir `/agenda/ano-nuevo`, fin-de-ano y el blog de Carnaval; 06/01 diciembre-2026 (1,9 %); 07/01 piletas; (2) 13/01 `/agenda/gratis` con "esta semana" (M-3012, hecho el 30/12); (3) fechas: Reyes (5/01, ya con planes), Carnaval 8 y 9/02 y San Valentín con fuente.
 
 **Bitácora:** el ritmo de 7 días pasó de 122 a 133 y las IAs de 378 a 426 sesiones en el mes. `/agenda/fin-de-ano` sumó 13 clics en un día (40 a 53) con pos. 5,1: la víspera concentra la demanda. Un título largo de actividad con funciones repetidas era la causa de las descripciones duplicadas: ahora se desambigua con la fecha.
 

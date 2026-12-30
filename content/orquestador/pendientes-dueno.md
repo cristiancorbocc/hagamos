@@ -14,10 +14,3 @@ copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la 
   ponele el nombre; 2) mantené apretada la destacada y tocá **Editar destacada**; 3) tocá **Editar portada** y elegí
   la tapa. Sale bien si en el perfil se ven las seis, cada una con su palabra.
 
-
-- 👤 **Che, falta renovar el token de Threads** (pedido el 27/12/2026; sigue el 29/12: Threads 62 % en hora en la semana). Threads no publica desde que cambiaste la contraseña
-  de la cuenta (error "session has been invalidated"); los turnos 08:00 y 12:30 del 28/12 quedaron sin salir en esa red.
-  Lo que propongo: generar un token nuevo y reemplazar el secreto. Paso a paso: 1) entrá a developers.facebook.com →
-  tu app de Threads → **Casos de uso / Threads API** → **Generar token de acceso** para @chehagamos y copialo; 2) en
-  GitHub → repo `hagamos` → **Settings** → **Secrets and variables** → **Actions** → `THREADS_ACCESS_TOKEN` →
-  **Update secret**, pegalo y **Update secret**; 3) no me lo pases por chat. Sale bien si el próximo turno aparece en Threads.

@@ -114,12 +114,6 @@ export function weekendLabel(today: string): string {
   return from === to ? dayLabel(from) : pairLabel(from, to);
 }
 
-/** El próximo finde entero (sábado y domingo): el domingo ya mira al de la semana que viene. */
-export function nextFullWeekendLabel(today: string): string {
-  const [from, to] = whenRange('weekend', today);
-  return from === to ? pairLabel(addDays(from, 6), addDays(from, 7)) : pairLabel(from, to);
-}
-
 /**
  * Hoy, finde y gratis con la fecha real en el título y el h1 (se recalcula en cada build y en el navegador):
  * "Qué hacer hoy en Buenos Aires: domingo 6 de diciembre". Las demás páginas quedan igual.
@@ -134,9 +128,15 @@ export function datedLanding(l: Landing, today: string = todayInBuenosAires()): 
     const w = weekendLabel(today);
     return { ...l, title: `Qué hacer este finde en Buenos Aires: ${w}`, seoTitle: `Planes para este finde en Buenos Aires: ${w}` };
   }
+  // Gratis habla de «esta semana», los próximos 7 días (M-3012, 30/12/2026: «eventos locales gratuitos esta semana»).
   if (l.free) {
-    const w = nextFullWeekendLabel(today);
-    return { ...l, title: `Qué hacer gratis en Buenos Aires: el finde del ${w} y más`, seoTitle: `Planes gratis en Buenos Aires: finde del ${w}` };
+    const fin = addDays(today, 6);
+    const corta = (iso: string) => `${Number(iso.slice(8, 10))}/${iso.slice(5, 7)}`;
+    return {
+      ...l,
+      title: `Qué hacer gratis en Buenos Aires esta semana: del ${DIA_MES.format(at(today))} al ${DIA_MES.format(at(fin))}`,
+      seoTitle: `Eventos gratis en Buenos Aires esta semana (${corta(today)} al ${corta(fin)})`,
+    };
   }
   return l;
 }

@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-30T02:41:18.020Z",
-  "fecha": "2026-12-29",
-  "hora": "23:41",
+  "generadoEn": "2026-12-30T15:05:11.115Z",
+  "fecha": "2026-12-30",
+  "hora": "12:05",
   "general": "🔴",
   "senales": [
     {
@@ -119,12 +119,12 @@
   ],
   "turnos": {
     "estado": "🟢",
-    "vencidos": 6,
+    "vencidos": 1,
     "problemas": []
   },
   "puntualidad": {
     "estado": "🔴",
-    "nota": "22/12 al 28/12: 81 % en hora (156 de 193; Instagram 86 %, Facebook 86 %, TikTok (bandeja) 84 %, YouTube 89 %, Threads 62 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 1. Detalle: `node scripts/social/puntualidad.mjs`."
+    "nota": "23/12 al 29/12: 81 % en hora (151 de 187; Instagram 75 %, Facebook 86 %, TikTok (bandeja) 86 %, YouTube 89 %, Threads 62 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 1. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
     "estado": "🟢",
@@ -137,18 +137,18 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 309 ms) · 2185 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 375 ms) · 2209 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "843 (▲ 281 %)"
+        "920 (▲ 297 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "636 (▲ 298 %)"
+        "689 (▲ 310 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
@@ -156,74 +156,73 @@
       ],
       [
         "Permanencia promedio",
-        "138 s (▼ 31 %)"
+        "133 s (▼ 26 %)"
       ],
       [
         "Meta del mes",
-        "1396 de 2000 (69.8 %) · ritmo 7 d 120/día · hace falta 202/día"
+        "1535 de 2000 (76.8 %) · ritmo 7 d 133/día · hace falta 233/día"
       ],
       [
         "↳ Google",
-        "304 sesiones (▲ 116 %) · 76 s · rebote 15 %"
+        "328 sesiones (▲ 128 %) · 89 s · rebote 16 %"
       ],
       [
         "↳ Bing",
-        "7 sesiones (=) · 57 s · rebote 57 %"
+        "7 sesiones (▼ 12 %) · 57 s · rebote 57 %"
       ],
       [
         "↳ Otros buscadores",
-        "4 sesiones (▲ 100 %) · 36 s · rebote 0 %"
+        "2 sesiones (▼ 50 %) · 13 s · rebote 0 %"
       ],
       [
         "↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude)",
-        "378 sesiones (▲ 12500 %) · 51 s · rebote 29 %"
+        "421 sesiones (▲ 4110 %) · 53 s · rebote 29 %"
       ],
       [
         "↳ Redes sociales",
-        "16 sesiones (▼ 41 %) · 91 s · rebote 38 %"
+        "18 sesiones (=) · 94 s · rebote 33 %"
       ],
       [
         "↳ Directo",
-        "132 sesiones (▲ 222 %) · 66 s · rebote 32 %"
+        "155 sesiones (▲ 223 %) · 69 s · rebote 37 %"
       ],
       [
         "↳ Las IAs mandan a",
-        "/agenda/hoy (62) · /agenda/este-finde (56) · /agenda/fin-de-ano (37) · /agenda/navidad (27) · /agenda/diciembre-2026 (12) · 60 % a páginas de fecha"
+        "/agenda/hoy (75) · /agenda/este-finde (57) · /agenda/fin-de-ano (46) · /agenda/navidad (27) · /agenda/gratis (12) · 60 % a páginas de fecha"
       ],
       [
         "↳ Qué hace esa gente",
-        "45 fueron a entradas o a la fuente · 3 compartieron · 3 guardaron"
+        "49 fueron a entradas o a la fuente · 4 compartieron · 3 guardaron"
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 1756 contra 2000.",
-      "Redes sociales cayó 41 % contra la semana anterior.",
-      "Posible robot en Analytics: pantalla 432x984, Spanish, Argentina (San Nicolas de los Arroyos): 3 sesiones, 0 % con interacción, 0 s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md)."
+      "Meta del mes fuera de ritmo: proyección 1801 contra 2000."
     ]
   },
   "agenda": {
     "estado": "🟢",
-    "nota": "1368 planes vigentes · próximos 14 días: 93 % con hora (meta 90) y 60 % con costo confirmado (meta 80) · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, AllAccess · Firecrawl: quedan 436 de 1000 hasta el 06/01 (56 por día) · gasto del período por quién: curador 51, import-events 6, navegador 0 · lecturas gratis por el navegador propio: 60",
+    "nota": "1392 planes vigentes · próximos 14 días: 92 % con hora (meta 90) y 60 % con costo confirmado (meta 80) · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, AllAccess · barrido de hoy: 41 de 49 fuentes abrieron · Firecrawl: quedan 427 de 1000 hasta el 06/01 (59 por día) · gasto del período por quién: curador 59, import-events 7, navegador 0 · lecturas gratis por el navegador propio: 83",
     "cuenta": {
-      "total": 1368,
-      "stand-up": 39,
-      "Exposición": 82,
-      "Teatro": 298,
+      "total": 1392,
+      "stand-up": 38,
+      "Exposición": 92,
+      "Teatro": 282,
       "Paseo": 40,
-      "Música": 770,
+      "Música": 774,
       "Deporte": 4,
-      "Cine": 10,
-      "Otros": 35,
+      "Danza": 10,
+      "Cine": 9,
+      "Otros": 59,
       "Infantil": 20,
-      "Danza": 11,
-      "Fiesta": 72,
+      "Fiesta": 76,
       "Gastronomía": 15,
       "Feria": 11
     }
   },
   "pedidos": [
-    "👤 Para el dueño: permitir cck.gob.ar y los dominios que no resuelven en la red del entorno de la nube (docs/AGENTES.md). _(content/agenda/bitacora.md)_",
-    "👤 Para el dueño: antes del 16/01 alguien con red debería mirar a mano V_ONCE, The Argentine Experience (¿Gorriti o Fitz Roy?) y si La Ópera es de verdad Bar Notable (ficha dice 2026; sin respaldo hallado). _(content/guardian/bitacora.md)_"
+    "👤 Para el dueño: Commons bloquea la nube con 429 hace días; bajar las fotos desde otra red para que entren escapadas nuevas. _(content/escapadas/bitacora.md)_",
+    "👤 Para el dueño: igual que ayer, antes del 16/01 alguien con red debería mirar a mano V_ONCE, The Argentine Experience (¿Gorriti o Fitz Roy?) y La Ópera (¿Bar Notable?). _(content/guardian/bitacora.md)_",
+    "👤 Para el dueño: propuesta (cambia el flujo del juego): juntar «Antes de empezar» y la explicación de la ronda 1 en una sola pantalla, para llegar a la primera pregunta en 5 toques o menos. _(content/ux/bitacora.md)_"
   ],
   "avisos": [],
   "relojes": [
@@ -231,29 +230,29 @@
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
       "estado": "🟢",
-      "atrasoMin": 18,
-      "nota": "tocaba 12-29 03:30 ART; guardó 12-29 04:00, atraso 18 min"
+      "atrasoMin": 19,
+      "nota": "tocaba 12-30 03:30 ART; guardó 12-30 04:00, atraso 19 min"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
       "estado": "🟢",
       "atrasoMin": 15,
-      "nota": "tocaba 12-29 04:30 ART; guardó 12-29 04:48, atraso 15 min"
+      "nota": "tocaba 12-30 04:30 ART; guardó 12-30 04:48, atraso 15 min"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟢",
-      "atrasoMin": 49,
-      "nota": "tocaba 12-29 06:00 ART; guardó 12-29 07:01, atraso 49 min"
+      "atrasoMin": 50,
+      "nota": "tocaba 12-30 06:00 ART; guardó 12-30 07:02, atraso 50 min"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🟢",
       "atrasoMin": 26,
-      "nota": "tocaba 12-29 00:20 ART; guardó 12-29 00:46, atraso 26 min"
+      "nota": "tocaba 12-30 00:20 ART; guardó 12-30 00:46, atraso 26 min"
     },
     {
       "id": "semanal",
@@ -267,7 +266,7 @@
       "nombre": "Pistas de Instagram: lectura real",
       "estado": "🟢",
       "atrasoMin": null,
-      "nota": "leyó 12 de 13 cuentas (2026-12-29)"
+      "nota": "leyó 12 de 13 cuentas (2026-12-30)"
     },
     {
       "id": "instagram-metricas",
@@ -280,8 +279,8 @@
       "id": "agenda-pc",
       "nombre": "Agenda desde la PC (Teatrina)",
       "estado": "🟡",
-      "atrasoMin": 780,
-      "nota": "no sube hace 37 h: prender la PC o mirar C:\\Users\\ACER\\HAGAMOS_agenda-pc\\agenda-pc.log"
+      "atrasoMin": 1560,
+      "nota": "no sube hace 50 h: prender la PC o mirar C:\\Users\\ACER\\HAGAMOS_agenda-pc\\agenda-pc.log"
     },
     {
       "id": "prometido-Reporte diario (08:00)",
@@ -297,10 +296,10 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 5/5 (tocaban 5 a las 23:41), último pin 2026-12-29 20:31.",
-    "hoy": 5,
-    "esperados": 5,
-    "ultimo": "2026-12-29 20:31",
+    "nota": "hoy 1/5 (tocaban 1 a las 12:05), último pin 2026-12-30 09:07.",
+    "hoy": 1,
+    "esperados": 1,
+    "ultimo": "2026-12-30 09:07",
     "errorsSeguidos": 0
   },
   "mediciones": {
@@ -315,11 +314,11 @@
   },
   "estadoMd": {
     "estado": "🟢",
-    "lineas": 130,
-    "nota": "130 líneas, dentro de la regla."
+    "lineas": 116,
+    "nota": "116 líneas, dentro de la regla."
   },
   "indexacion": {
-    "estado": "🟢",
-    "nota": "30 páginas clave aparecen bien"
+    "estado": "🟡",
+    "nota": "1 de 30 páginas clave para mirar: 🟡 `/agenda/finde-13-y-14-de-febrero`: Google no la tiene indexada (Google no reconoce esta URL). Qué hacer: docs/SEO_GEO.md § Alarma de indexación"
   }
 }

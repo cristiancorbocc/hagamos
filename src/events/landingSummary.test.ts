@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { landingFromPath } from './landings';
+import { datedLanding, landingFromPath } from './landings';
 import { landingSummary } from './landingSummary';
 import type { AgendaEvent } from './importer';
 
@@ -36,6 +36,14 @@ describe('respuesta primero en /agenda/hoy y /agenda/este-finde', () => {
       expect(s.faq.length).toBeGreaterThanOrEqual(3);
     }
     expect(landingSummary(landingFromPath('/agenda/gratis')!, [], TODAY)).toBeNull();
+  });
+
+  it('gratis responde «esta semana» con las fechas reales y cuenta solo esos 7 días', () => {
+    const s = landingSummary(landingFromPath('/agenda/gratis')!, events, TODAY)!;
+    expect(s.text).toMatch(/^Esta semana, del miércoles 2 de diciembre al martes 8 de diciembre, hay 2 eventos gratis/);
+    expect(s.description!.length).toBeLessThanOrEqual(160);
+    expect(s.faq[0]!.q).toBe('¿Qué eventos gratis hay esta semana en Buenos Aires?');
+    expect(datedLanding(landingFromPath('/agenda/gratis')!, TODAY).seoTitle).toBe('Eventos gratis en Buenos Aires esta semana (2/12 al 8/12)');
   });
 
   it('no aplica a zonas ni sin actividades', () => {

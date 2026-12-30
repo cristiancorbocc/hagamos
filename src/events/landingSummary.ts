@@ -5,7 +5,7 @@
 import { displayTitle, filterEvents, formatLongDay, sortByNext, whenRange } from './agenda';
 import { barrioOf } from './zones';
 import { CATEGORY_INFO } from './categories';
-import type { AgendaEvent, Category } from './importer';
+import { addDays, type AgendaEvent, type Category } from './importer';
 import { FECHAS, FERIADOS_FUENTE } from './fechas';
 import type { Landing } from './landings';
 
@@ -37,8 +37,17 @@ function gratisSummary(events: readonly AgendaEvent[], today: string): LandingSu
   const top = [...byCat.entries()].filter(([c]) => specific(c)).sort((a, b) => b[1] - a[1]).slice(0, 3);
   const cats = join(top.map(([c, n]) => `${n} de ${(CATEGORY_INFO[c]?.label ?? c).toLowerCase()}`));
   const hoy = filterEvents(events, 'today', today).filter((e) => e.free === true);
-  const text = `Hay ${plural(free.length, 'actividad gratis', 'actividades gratis')} en la Ciudad de Buenos Aires para los próximos 90 días${cats ? `, entre ellas ${cats}` : ''} (al ${formatLongDay(today)} de ${today.slice(0, 4)}). Gratis es lo que su fuente oficial informa sin costo de entrada. Abajo están todas, con fecha, lugar y enlace a la fuente.`;
+  // «Esta semana» = hoy y los 6 días que siguen, con las fechas escritas.
+  const fin = addDays(today, 6);
+  const semana = filterEvents(events, `${today}..${fin}`, today).filter((e) => e.free === true);
+  const rango = `del ${formatLongDay(today)} al ${formatLongDay(fin)}`;
+  const enLaSemana = semana.length > 0 ? `${plural(semana.length, 'evento gratis', 'eventos gratis')} en la Ciudad de Buenos Aires` : 'sin eventos gratis cargados todavía en la Ciudad de Buenos Aires';
+  const text = `Esta semana, ${rango}, hay ${enLaSemana}. En los próximos 90 días son ${plural(free.length, 'actividad gratis', 'actividades gratis')}${cats ? `, entre ellas ${cats}` : ''}. Gratis es lo que su fuente oficial informa sin costo de entrada. Abajo están todas, con fecha, lugar y enlace a la fuente.`;
   const faq: LandingSummary['faq'] = [
+    {
+      q: '¿Qué eventos gratis hay esta semana en Buenos Aires?',
+      a: semana.length > 0 ? `${rango.charAt(0).toUpperCase()}${rango.slice(1)} hay ${plural(semana.length, 'evento gratis', 'eventos gratis')}, entre ellos ${join(sortByNext(semana, today).slice(0, 5).map(label))}.` : `${rango.charAt(0).toUpperCase()}${rango.slice(1)} todavía no hay eventos gratis cargados; mirá los que siguen en esta misma página.`,
+    },
     {
       q: '¿Qué hay gratis hoy en Buenos Aires?',
       a: hoy.length > 0 ? `${plural(hoy.length, 'actividad gratis', 'actividades gratis')} hoy, entre ellas ${join(hoy.slice(0, 5).map(label))}.` : 'Hoy no hay actividades gratis cargadas; mirá las de los próximos días en esta misma página.',
@@ -52,7 +61,8 @@ function gratisSummary(events: readonly AgendaEvent[], today: string): LandingSu
       a: 'Cubre los próximos 90 días y se actualiza todos los días con las fuentes oficiales (Turismo BA, el Complejo Teatral de Buenos Aires y el Palacio Libertad, entre otras).',
     },
   ];
-  return { text, faq };
+  const description = semana.length > 0 ? `${plural(semana.length, 'evento gratis', 'eventos gratis')} en Buenos Aires esta semana, ${rango}. Con fecha, lugar y enlace a la fuente oficial de cada uno.` : undefined;
+  return { text, faq, ...(description ? { description } : {}) };
 }
 
 /** Nombre de la sala sin el salón ("Palacio Libertad · Sala 505" y "The Cavern Club (Paseo La Plaza)" valen por el lugar). */
