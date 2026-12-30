@@ -1,4 +1,4 @@
-# Informe de datos de redes, 30/12/2026 (redes-datos)
+# Informe de datos de redes, 2026-12-30 (miércoles)
 
 ## Frescura por red
 | Red | Estado | Corte |
