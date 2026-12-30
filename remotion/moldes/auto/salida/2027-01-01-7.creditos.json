@@ -1,0 +1,64 @@
+{
+ "fotos": {
+  "i1": {
+   "medida": [
+    1736,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Mezquita Al Ahmad 10.jpg"
+  },
+  "i2": {
+   "medida": [
+    1735,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Mezquita Al Ahmad 11.jpg"
+  },
+  "i3": {
+   "medida": [
+    1733,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Mezquita Al Ahmad 12.jpg"
+  },
+  "i4": {
+   "medida": [
+    2400,
+    1732
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Mezquita Al Ahmad 08.jpg"
+  },
+  "i5": {
+   "medida": [
+    2400,
+    1715
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Mezquita Al Ahmad 01.jpg"
+  },
+  "i6": {
+   "medida": [
+    2400,
+    1731
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Mezquita Al Ahmad 02.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Rocket Power",
+  "bpm": 120,
+  "credito": "Música: «Rocket Power», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
