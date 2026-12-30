@@ -7169,7 +7169,7 @@
       "2027-01-30"
     ],
     "pago": true,
-    "schedule": "Jueves 7, 14, 21 y 28 de enero, con turnos a las 19 y a las 21 h. Sábados 9, 16, 23 y 30 de enero, a las 20 y a las 22 h. Confirmá en la ficha el disco y la hora de cada turno.",
+    "schedule": "Jueves 7, 14, 21 y 28 de enero a las 19 y 21 h. Sábados 9, 16, 23 y 30 de enero, a las 20 y 22 h. Confirmá en la ficha el disco y la hora de cada turno.",
     "sourceUrl": "https://tickets.artlabpro.net/?locale=en",
     "sourceName": "Artlab",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -8404,7 +8404,7 @@
       5,
       6
     ],
-    "schedule": "Domingos, desde las 9 o las 10 h y hasta las 19 o las 20 h según la cuadra (Defensa del 100 al 1300). En Plaza Dorrego también hay puestos jueves, viernes, sábados y feriados, de 10 a 20 h. Confirmá en la fuente si abre el 31 y el 1.",
+    "schedule": "Domingos de 10 a 19 h, por Defensa del 100 al 1300 y Plaza Dorrego; algunas cuadras empiezan antes o cierran más tarde. Jueves, viernes, sábados y feriados de 10 a 20 h, solo en Plaza Dorrego. Confirmá en la fuente si abre el 31 y el 1.",
     "sourceUrl": "https://buenosaires.gob.ar/jefatura-de-gabinete/ordenamiento-urbano/ferias-de-manualistas",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires - Ferias",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -8691,7 +8691,7 @@
       3,
       6
     ],
-    "schedule": "Miércoles y sábados a las 16 h. El museo cierra el 31 de diciembre y el 1 de enero; el sábado 2 abre de 12 a 19 h.",
+    "schedule": "Miércoles y sábados a las 16 h. Cerrado el 31 de diciembre y el 1 de enero.",
     "sourceUrl": "https://www.xulsolar.org.ar/",
     "sourceName": "Museo Xul Solar",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -8721,7 +8721,7 @@
       5,
       6
     ],
-    "schedule": "Lunes a viernes a las 12 h. Sábados, domingos y feriados a las 14 y a las 15 h. Confirmá en la fuente si abre el 31 y el 1.",
+    "schedule": "Lunes a viernes a las 12 h. Sábados, domingos y feriados a las 14 y 15 h. Confirmá en la fuente si abre el 31 y el 1.",
     "sourceUrl": "https://elzanjon.com.ar/es-ar/visita/",
     "sourceName": "El Zanjón",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -8776,7 +8776,7 @@
       2,
       4
     ],
-    "schedule": "Martes y jueves a las 11 y a las 15 h. Confirmá en la fuente si abre el 31 y el 1.",
+    "schedule": "Martes y jueves a las 11 y 15 h. Confirmá en la fuente si abre el 31 y el 1.",
     "sourceUrl": "https://museojudio.org.ar/",
     "sourceName": "Museo Judío de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -8799,7 +8799,7 @@
     "weekdays": [
       6
     ],
-    "schedule": "Sábados a las 11 y a las 14 h. El museo abre de miércoles a sábados, de 10 a 17 h. La fuente no aclara si cambia algo en enero.",
+    "schedule": "Sábados a las 11 y 14 h. La fuente no aclara si cambia algo en enero.",
     "sourceUrl": "https://www.espaciomemoria.ar/visitanos/",
     "sourceName": "Espacio Memoria y Derechos Humanos",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -9057,7 +9057,7 @@
       "2027-04-03",
       "2027-04-04"
     ],
-    "schedule": "Del martes 30 de marzo al domingo 4 de abril, de 10 a 21 h.",
+    "schedule": "Todos los días de 10 a 21 h, del martes 30 de marzo al domingo 4 de abril.",
     "sourceUrl": "https://larural.com.ar/evento/nuestros-caballos/",
     "sourceName": "La Rural",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -9403,7 +9403,7 @@
       "2027-01-21",
       "2027-01-28"
     ],
-    "schedule": "Jueves 7, 14 y 28 de enero a las 22 h, y jueves 21 a las 20.30 h.",
+    "schedule": "Jueves 7 de enero a las 22 h. Jueves 14 de enero a las 22 h. Jueves 21 de enero a las 20.30 h. Jueves 28 de enero a las 22 h.",
     "sourceUrl": "https://taburetecomedia.com.ar/funcion/semillero-de-stand-up-2895",
     "ticketUrl": "https://taburetecomedia.com.ar/funcion/semillero-de-stand-up-2895",
     "category": "Teatro",
@@ -9488,7 +9488,7 @@
       "2027-02-06",
       "2027-02-07"
     ],
-    "schedule": "Jueves 4 a las 20 h, viernes 5 a las 20 y a las 22.30 h, sábado 6 a las 22.30 h y domingo 7 de febrero a las 20.30 h.",
+    "schedule": "Jueves 4 de febrero a las 20 h. Viernes 5 de febrero a las 20 y 22.30 h. Sábado 6 de febrero a las 22.30 h. Domingo 7 de febrero a las 20.30 h.",
     "sourceUrl": "https://www.border.com.ar/programacion",
     "sourceName": "Border"
   },
@@ -9632,7 +9632,7 @@
       5,
       6
     ],
-    "schedule": "Lunes, miércoles, jueves y viernes a las 15 h. Sábados, domingos y feriados a las 15 y a las 17 h. Sin inscripción.",
+    "schedule": "Lunes, miércoles, jueves y viernes a las 15 h. Sábados, domingos y feriados a las 15 y 17 h. Sin inscripción.",
     "sourceUrl": "https://buenosaires.gob.ar/cultura/museos/museo-larreta/publico-general",
     "sourceName": "Museo Larreta"
   },
@@ -9680,7 +9680,7 @@
       0,
       6
     ],
-    "schedule": "Sábados y domingos a las 14 y a las 18.30 h. Sin reserva.",
+    "schedule": "Sábados y domingos a las 14 y 18.30 h. Sin reserva.",
     "sourceUrl": "https://buenosaires.gob.ar/cultura/museos/casa-fernandez-blanco/visitas-guiadas-en-la-casa-fernandez-blanco",
     "sourceName": "Casa Fernández Blanco"
   },
@@ -9732,7 +9732,7 @@
       6
     ],
     "pago": true,
-    "schedule": "Martes a domingo a las 16 y a las 18 h, con reserva. El idioma cambia según el turno: elegilo al reservar.",
+    "schedule": "Martes a domingo a las 16 y 18 h, con reserva. El idioma cambia según el turno: elegilo al reservar.",
     "sourceUrl": "https://pain-et-vin.com/",
     "sourceName": "Pain et Vin"
   },
@@ -9889,7 +9889,7 @@
       4,
       5
     ],
-    "schedule": "De lunes a viernes, en distintos turnos: el modelado es a la tarde y el torno, lunes a las 16 y viernes a las 14 h. Los cupos cambian: elegí el turno en la fuente y reservá.",
+    "schedule": "De lunes a viernes, en distintos turnos de modelado y de torno. Los cupos cambian: elegí el turno en la fuente y reservá.",
     "sourceUrl": "https://artesanadelbarro.com.ar/servicios/clases-de-ceramica/clase-de-prueba/",
     "sourceName": "Artesana del Barro"
   },

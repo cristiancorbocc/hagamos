@@ -4,6 +4,8 @@
 
 - **Qué entra:** colonias gratis en los polideportivos Santojanni (Liniers) y Dorrego (Mataderos), el museo y estadio de Argentinos Juniors (Villa General Mitre), taller de pintura, dibujo en
   Recoleta, clase de prueba de cerámica en Caballito, tour en bici por el sur y noche de danza en Belgrano. El catálogo pasa a 278.
+- **Horarios corregidos (12 fichas publicadas el mismo día):** la lista «Próximas funciones» sale sola del texto del horario. Con «a las 14 y a las 18.30 h» mostraba solo la segunda hora, y en el
+  Museo Xul Solar tomó el horario del museo en vez del de la visita. Se escribe «a las 14 y 18.30 h», una frase por día, y sin sumar el horario general del lugar.
 - **Barrios:** Liniers y Villa General Mitre dejan de estar en cero. Siete siguen sin nada: Monte Castro, Parque Chas, Villa del Parque, Villa Lugano, Villa Pueyrredón, Villa Real y Villa
   Santa Rita. No se inventa ni se carga una feria de alimentos como si fuera una salida.
 - **Próximo:** a mediados de enero, corsos del Carnaval 2027 y partidos de local con día y hora, que es lo que puede llenar esos barrios.
