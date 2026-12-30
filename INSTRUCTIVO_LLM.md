@@ -173,6 +173,7 @@ Cada paso termina con `npm run check` en verde antes de seguir.
 3. Recuperar el historial, en PowerShell y adentro de esa carpeta: `git clone --no-checkout <url del repo> tmp-git`,
    `Move-Item tmp-git\.git .git`, `git reset`. Después, lo que no estaba en GitHub (carpeta `sin-github` del respaldo):
    `git fetch <ruta>\commits-sin-subir.bundle "refs/heads/*:refs/heads/recuperado/*"` y, si hace falta, cada
-   `stash-N.patch` con `git apply`. Al final, `npm ci` y `npm run check`.
+   `stash-N.patch` con `git apply`. Desde el 30/12/2026 tampoco trae los videos de redes
+   que están en GitHub: `git checkout -- remotion/moldes/auto/salida public/redes/v`. Al final, `npm ci` y `npm run check`.
 4. `memoria-claude` va a `C:\Users\<usuario>\.claude\projects\C--HAGAMOS-Paquete-Claude-v1-4\memory`.
 5. Volver a programar el respaldo: ver el encabezado de `scripts/respaldo/respaldo-drive.ps1`.

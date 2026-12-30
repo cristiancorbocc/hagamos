@@ -4,6 +4,7 @@
 # 22/12/2026: ya no copia .git (pesaba 10,6 GB y llenó los 15 GB del Drive; el historial está en GitHub). En su lugar
 # sin-github.mjs guarda lo que todavía no se subió. Tampoco copia temporales de video. Además rehace el ZIP para
 # replicar el proyecto en otra provincia (paquete-provincias.mjs) y avisa en pantalla si el Drive se llena.
+# 30/12/2026: los videos de redes que ya están en GitHub ($conVideos) no se copian: eran 4,4 GB y llenaban el Drive.
 # Uso: powershell -ExecutionPolicy Bypass -File respaldo-drive.ps1 [-Destino "G:\Mi unidad"] [-ConSecretos]
 
 param(
@@ -66,11 +67,15 @@ $base = Join-Path $raiz "HAGAMOS_Paquete_Claude_v1.4"
 New-Item -ItemType Directory -Force -Path $base | Out-Null
 Escribir "Empieza el respaldo a $raiz"
 
+# Carpetas con videos de redes: van aparte, sin los .mp4 que git ya tiene
+$conVideos = @("remotion\moldes\auto\salida", "public\redes\v")
+
 # 2) Copia espejo de la carpeta, sin .git (robocopy sube solo lo que cambió; no se copia lo que se regenera solo)
 $fuera = @(
   "$origen\.git", "$origen\node_modules", "$origen\dist", "$origen\.cache", "$origen\.claude\worktrees",
   "node_modules", ".cache", ".remotion", ".vite", ".wrangler", "__pycache__", "qa-capturas", ".lighthouseci", "test-results", "playwright-report"
 )
+$fuera += $conVideos | ForEach-Object { "$origen\$_"; "$base\$_" }   # origen y copia, para que /MIR no las toque
 $archivosFuera = @("*.tmp", "*.tsbuildinfo", "*.lock", "tmp_pack_*", "tmp_idx_*")
 if (-not $ConSecretos) { $archivosFuera += ".env", ".env.local", ".env.*.local", ".*_token.tmp", ".*_refresh.tmp" }
 
@@ -79,6 +84,20 @@ $salida = & robocopy @parametros
 $codigo = $LASTEXITCODE
 if ($Prueba) { $salida | Where-Object { $_ -match '\S' } | Select-Object -Last 6; exit 0 }
 if ($codigo -lt 8) { Escribir "Carpeta del proyecto: ok (robocopy $codigo)" } else { Escribir "Carpeta del proyecto: FALLÓ (robocopy $codigo)" }
+
+# 2 bis) Carpetas con videos: se copia todo menos los .mp4 que ya están en git (uno nuevo sin guardar sí se copia)
+foreach ($sub in $conVideos) {
+  if (-not (Test-Path "$origen\$sub")) { continue }
+  $enGit = @(& git -C $origen ls-files -- ($sub -replace '\\', '/') | Where-Object { $_ -like "*.mp4" } | ForEach-Object { Split-Path -Leaf $_ })
+  if ($LASTEXITCODE -ne 0) { Escribir "$sub`: FALLÓ (git)"; $codigo = 8; continue }
+  $xf = $archivosFuera + $enGit
+  & robocopy "$origen\$sub" "$base\$sub" /MIR /R:2 /W:5 /FFT /NP /NFL /NDL /NJH /XJ /XF $xf | Out-Null
+  if ($LASTEXITCODE -ge 8) { Escribir "$sub`: FALLÓ ($LASTEXITCODE)"; $codigo = 8; continue }
+  $sobran = @(Get-ChildItem -LiteralPath "$base\$sub" -File -Filter *.mp4 | Where-Object { $enGit -contains $_.Name })
+  $mb = ($sobran | Measure-Object Length -Sum).Sum / 1MB
+  $sobran | Remove-Item -Force -Confirm:$false
+  Escribir ("{0}: ok ({1} videos en GitHub sin copiar; {2} sacados del Drive, {3:N0} MB)" -f $sub, $enGit.Count, $sobran.Count, $mb)
+}
 
 # 3) Memoria de Claude y fuentes de videos
 foreach ($nombre in $extras.Keys) {
