@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-30T13:44:12.558Z",
+  "fetchedAt": "2026-12-30T15:31:36.546Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122115302775566504",
+      "createdAt": "2026-12-30T15:30:40+0000",
+      "url": "https://www.facebook.com/reel/939892025814209/",
+      "text": "¿La Catedral Anglicana está en Londres? No: está en San Nicolás (25 de Mayo 276).\nTiene un pórtico de seis columnas de estilo neodórico, es el templo protestant",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122115241695566504",
       "createdAt": "2026-12-30T11:00:45+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-27T15:30:41+0000",
       "url": "https://www.facebook.com/reel/1232067339519639/",
       "text": "¿En qué barrio está el Gran Rex? En San Nicolás. ¿Y el Parque de Innovación? En Núñez. ¿Y la Bombonera? En La Boca.\nÚltimo domingo del finde largo: mandáselo a ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122114348895566504",
-      "createdAt": "2026-12-27T11:00:38+0000",
-      "url": "https://www.facebook.com/reel/1752421596456206/",
-      "text": "¿Cuántos años tiene el Puente Transbordador Nicolás Avellaneda, en La Boca? ¡Ciento doce años!\nLo inauguraron en 1914, dejó de funcionar en 1960 y en 2023 volvi",
       "reactions": 0,
       "comments": 0,
       "shares": 0

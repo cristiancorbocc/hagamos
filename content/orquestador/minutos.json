@@ -1,30 +1,30 @@
 {
-  "generadoEn": "2026-12-30T07:46:53.539Z",
+  "generadoEn": "2026-12-30T15:25:42.567Z",
   "mes": "2026-12",
-  "total": 33912,
-  "corridas": 4489,
-  "proyeccionMes": 35042,
+  "total": 34516,
+  "corridas": 4572,
+  "proyeccionMes": 35667,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 11832,
-      "corridas": 1245
+      "minutos": 12109,
+      "corridas": 1271
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 8330,
-      "corridas": 1279
+      "minutos": 8482,
+      "corridas": 1302
     },
     {
       "nombre": "Redes",
-      "minutos": 4285,
-      "corridas": 702
+      "minutos": 4318,
+      "corridas": 709
     },
     {
       "nombre": "Moldes automáticos",
-      "minutos": 4096,
-      "corridas": 229
+      "minutos": 4166,
+      "corridas": 237
     },
     {
       "nombre": "Banco de Commons",
@@ -33,8 +33,8 @@
     },
     {
       "nombre": "Voces",
-      "minutos": 1021,
-      "corridas": 202
+      "minutos": 1036,
+      "corridas": 208
     },
     {
       "nombre": "Avisar a buscadores",
@@ -43,28 +43,28 @@
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 687,
-      "corridas": 46
+      "minutos": 704,
+      "corridas": 47
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 541,
-      "corridas": 46
+      "minutos": 557,
+      "corridas": 47
     },
     {
       "nombre": "Alarma de robots",
-      "minutos": 293,
-      "corridas": 253
+      "minutos": 298,
+      "corridas": 258
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 125,
-      "corridas": 52
+      "minutos": 128,
+      "corridas": 53
     },
     {
       "nombre": "Pistas de redes",
-      "minutos": 125,
-      "corridas": 36
+      "minutos": 127,
+      "corridas": 37
     },
     {
       "nombre": "Prueba de video",
@@ -78,8 +78,8 @@
     },
     {
       "nombre": "Reporte diario",
-      "minutos": 43,
-      "corridas": 27
+      "minutos": 44,
+      "corridas": 28
     },
     {
       "nombre": "Prueba redes temporal",
@@ -88,8 +88,8 @@
     },
     {
       "nombre": "Worker del Pasaporche",
-      "minutos": 22,
-      "corridas": 12
+      "minutos": 24,
+      "corridas": 13
     },
     {
       "nombre": "Resumen semanal",
@@ -157,12 +157,22 @@
       "corridas": 1
     },
     {
+      "nombre": "npm_and_yarn in /remotion for minimatch - Update #1837935300",
+      "minutos": 6,
+      "corridas": 1
+    },
+    {
       "nombre": "Agenda (lun, mié, vie)",
       "minutos": 5,
       "corridas": 2
     },
     {
       "nombre": "Graph Update: pip in /scripts/social #1832699856",
+      "minutos": 5,
+      "corridas": 1
+    },
+    {
+      "nombre": "npm_and_yarn in /. for minimatch - Update #1837935301",
       "minutos": 5,
       "corridas": 1
     },
