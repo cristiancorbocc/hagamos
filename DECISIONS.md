@@ -185,6 +185,9 @@ si se puede medir lleva un control que frena la pieza. Las cinco de hoy son las 
 
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
+- **Pasaporche, el check-in primero** (dueño, 30/12: «Avanza con todo. Sólo que cuando obtenés el sello da la posibilidad de compartir… La idea es hacer
+  check-in para generar la sesión»): check-in apenas se abre, sella de una, contesta sobre el lugar elegido, «¿Qué tengo cerca?» con mapa, festejo con
+  compartir a la vista, aviso de sellos sin cuenta y aviso en el navegador de Instagram.
 - **Pasaporche, check-in en la calle** (dueño, 29/12, sobre el video: «Hacé las dos»): sin permiso de ubicación se explican los pasos para iPhone y
   Android; «Te queda cerca» se dice solo hasta 1 km.
 - **Pasaporche, librito y menos vueltas** (dueño, 29/12, sobre el video): «no quiero ver más la palabra pasaporte, tiene que ser pasaporche»; los colores del sello

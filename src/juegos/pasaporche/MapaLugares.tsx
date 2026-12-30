@@ -1,11 +1,14 @@
 import 'leaflet/dist/leaflet.css';
 import type { Map as Mapa } from 'leaflet';
 import { useEffect, useRef } from 'react';
-import { FORMAS, type Lugar } from './lugares';
-import { esDorado, type Sello } from './motor';
+import { FORMAS, type Lugar, type Punto } from './lugares';
+import { distancia, esDorado, type Sello } from './motor';
+
+/** Más lejos que esto, sumar a la persona achicaría tanto el mapa que no se verían los lugares. */
+const ENTRA_METROS = 3000;
 
 /** Dónde queda cada lugar, en el mapa de verdad. Con uno solo, marca su contorno; con varios, se toca un punto para abrirlo. */
-export function MapaLugares({ lugares, sellos, alTocar, nombre }: { lugares: readonly Lugar[]; sellos: Record<string, Sello>; alTocar?: (id: string) => void; nombre: string }) {
+export function MapaLugares({ lugares, sellos, yo, alTocar, nombre }: { lugares: readonly Lugar[]; sellos: Record<string, Sello>; /** Dónde está la persona, si lo pidió. */ yo?: Punto | null; alTocar?: (id: string) => void; nombre: string }) {
   const caja = useRef<HTMLDivElement>(null);
   const tocar = useRef(alTocar);
   useEffect(() => {
@@ -22,7 +25,15 @@ export function MapaLugares({ lugares, sellos, alTocar, nombre }: { lugares: rea
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>' }).addTo(m);
       m.attributionControl.setPrefix(false);
       const puntos = lugares.flatMap((l) => l.contorno.map((p) => [p[0], p[1]] as [number, number]));
-      m.fitBounds(L.latLngBounds(puntos), { padding: [28, 28], maxZoom: 16 });
+      const porCerca = yo ? [...lugares].sort((a, b) => distancia(yo, a.contorno) - distancia(yo, b.contorno)).slice(0, 3) : [];
+      const entra = yo && porCerca[0] && distancia(yo, porCerca[0].contorno) <= ENTRA_METROS;
+      if (entra)
+        L.marker([yo[0], yo[1]], { icon: L.divIcon({ className: 'pas-aca', iconSize: [24, 24] }), interactive: false, keyboard: false, zIndexOffset: 1000, alt: 'Vos' })
+          .bindTooltip('Vos', { permanent: true, direction: 'bottom', offset: [0, 10] })
+          .addTo(m);
+      // Con la persona en el mapa, se encuadra lo que tiene cerca; si no, el barrio entero.
+      const encuadre = entra ? [[yo[0], yo[1]] as [number, number], ...porCerca.map((l) => L.latLngBounds(l.contorno.map((p) => [p[0], p[1]] as [number, number])).getCenter())] : puntos;
+      m.fitBounds(L.latLngBounds(encuadre), { padding: [44, 44], maxZoom: 16 });
       for (const l of lugares) {
         const borde = l.contorno.map((p) => [p[0], p[1]] as [number, number]);
         if (uno && borde.length > 1) (borde.length > 3 ? L.polygon(borde) : L.polyline(borde)).setStyle({ color: '#ff4a1c', weight: 4, fillOpacity: 0.2 }).addTo(m);
@@ -45,6 +56,6 @@ export function MapaLugares({ lugares, sellos, alTocar, nombre }: { lugares: rea
       vivo = false;
       m?.remove();
     };
-  }, [lugares, sellos]);
+  }, [lugares, sellos, yo]);
   return <div ref={caja} className={`pas-mapa${lugares.length === 1 ? ' pas-mapa--uno' : ''}`} role="region" aria-label={nombre} />;
 }
