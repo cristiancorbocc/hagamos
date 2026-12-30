@@ -64,6 +64,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'The founding square of Buenos Aires and the stage of its political history. Around it stand the Casa Rosada, the Cabildo, the Metropolitan Cathedral and the start of Avenida de Mayo, so a single walk covers four centuries.',
     tip: 'Walk on along Avenida de Mayo to the Congress: Café Tortoni and Palacio Barolo are on the way.',
   },
+  'nueva-pompeya': {
+    section: 'Sights and walks',
+    why: 'The neighborhood the poet Homero Manzi called the tango barrio, with a neo-Gothic sanctuary and the Alsina Bridge.',
+    about:
+      'The poet Homero Manzi called Nueva Pompeya a tango barrio, and the City presents it as the most tango-minded in Buenos Aires. Its icon is the neo-Gothic sanctuary of Nuestra Señora de Pompeya, at Esquiú and Sáenz, and another of its symbols is the Alsina Bridge over the Riachuelo.',
+    tip: 'Listen to the tango “Sur”, by Homero Manzi, before you go: the neighborhood feels different on foot. The sanctuary can be visited freely during its opening hours.',
+  },
+  'hipodromo-argentino-de-palermo': {
+    section: 'Sights and walks',
+    why: 'The historic Palermo racetrack, which turned 150 in 2026, for a classic day of horse racing.',
+    about:
+      'The Hipódromo Argentino de Palermo turned 150 in 2026. For the anniversary there were open days with live music, activities for children and food stalls during the Gran Premio República Argentina on May 1, with the grandstands full. It is a city classic for watching horse races up close.',
+    tip: 'Check the race calendar before you go and wear comfortable clothes for the grandstands; confirm the days and hours at the source.',
+  },
+  'la-estancia-asador-criollo': {
+    section: 'Where to eat',
+    why: 'A 1962 criollo grill on Lavalle with lamb and suckling pig turning on the spit; an Iconic Restaurant of the City.',
+    about:
+      'A criollo grill on Calle Lavalle, steps from the Obelisco, opened in November 1962 by Spanish immigrants. In the window you can see the lamb and the suckling pig turning on the criollo spit and, on the other side, the grill with short ribs, flank steak and offal. The City recognized it as an Iconic Restaurant.',
+    tip: 'It is on the pedestrian street Lavalle, a good place for grilled meat before or after a show downtown. Confirm days and hours at the source.',
+  },
+  'fogon-asado': {
+    section: 'Where to eat',
+    why: 'A Palermo Soho grill that serves asado as a tasting menu with wine pairing; recommended by the 2026 Michelin Guide.',
+    about:
+      'A grill in Palermo Soho that turns Argentine asado into a tasting menu, with a sommelier pairing each course. The Michelin Guide included it among the recommended restaurants in its 2026 Buenos Aires edition.',
+    tip: 'It is a tasting menu: book ahead and mention any dietary restrictions; confirm days, hours and the current menu at the source before you go.',
+  },
+  'marco-museo-arte-contemporaneo-la-boca': {
+    section: 'Museums',
+    why: 'A contemporary art museum in a protected 1913 art nouveau building in La Boca, with about 800 works.',
+    about:
+      'Founded in 2014 by the Fundación Tres Pinos, MARCO brings together about 800 works of contemporary art in two exhibition rooms of 700 m² in total. The building is a protected 1913 construction in art nouveau style with art deco elements, on Avenida Almirante Brown, in La Boca.',
+    tip: 'Combine it with Fundación Proa and the Vuelta de Rocha in the same afternoon. Confirm days and hours at the source.',
+  },
   'teatro-colon': {
     section: 'Theaters',
     why: 'One of the world’s great opera houses. Besides the performances, it offers guided tours.',
