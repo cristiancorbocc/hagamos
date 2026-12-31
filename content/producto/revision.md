@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-30. 1000 ítems: 84 planes, 871 lugares y 45 guías. Con 10 por día, el ciclo completo es de 100 días.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-31. 1001 ítems: 84 planes, 871 lugares y 46 guías. Con 10 por día, el ciclo completo es de 101 días.
 
 Lo más viejo: 2026-12-03. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -8,16 +8,16 @@ Lo más viejo: 2026-12-03. Cada ítem revisado lleva la fecha de hoy y baja al f
 
 | # | Tipo | Ítem | Última revisión | Dónde se edita |
 |---|---|---|---|---|
-| 1 | lugar | [Desarmadero](https://www.chehagamos.com/lugares/desarmadero) (`desarmadero`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
-| 2 | lugar | [El Beso](https://www.chehagamos.com/lugares/el-beso) (`el-beso`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
-| 3 | lugar | [El Piave](https://www.chehagamos.com/lugares/el-piave) (`el-piave`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
-| 4 | lugar | [Feria Artesanal de Plaza Francia](https://www.chehagamos.com/lugares/feria-plaza-francia) (`feria-plaza-francia`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
-| 5 | lugar | [Geppetto Bar](https://www.chehagamos.com/lugares/geppetto-bar) (`geppetto-bar`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
-| 6 | lugar | [Grau Cebichería](https://www.chehagamos.com/lugares/grau-cebicheria) (`grau-cebicheria`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
-| 7 | lugar | [Hormiga Negra (Almagro)](https://www.chehagamos.com/lugares/hormiga-negra-almagro) (`hormiga-negra-almagro`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
-| 8 | lugar | [Isla Martín García](https://www.chehagamos.com/lugares/isla-martin-garcia) (`isla-martin-garcia`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
-| 9 | lugar | [Jazz Voyeur Club](https://www.chehagamos.com/lugares/jazz-voyeur) (`jazz-voyeur`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
-| 10 | lugar | [Kuro Kuma](https://www.chehagamos.com/lugares/kuro-kuma) (`kuro-kuma`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
+| 1 | lugar | [El Beso](https://www.chehagamos.com/lugares/el-beso) (`el-beso`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
+| 2 | lugar | [Feria Artesanal de Plaza Francia](https://www.chehagamos.com/lugares/feria-plaza-francia) (`feria-plaza-francia`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
+| 3 | lugar | [Geppetto Bar](https://www.chehagamos.com/lugares/geppetto-bar) (`geppetto-bar`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
+| 4 | lugar | [Hormiga Negra (Almagro)](https://www.chehagamos.com/lugares/hormiga-negra-almagro) (`hormiga-negra-almagro`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
+| 5 | lugar | [Jazz Voyeur Club](https://www.chehagamos.com/lugares/jazz-voyeur) (`jazz-voyeur`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
+| 6 | lugar | [La Ópera](https://www.chehagamos.com/lugares/la-opera-corrientes) (`la-opera-corrientes`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
+| 7 | lugar | [La Paila](https://www.chehagamos.com/lugares/la-paila) (`la-paila`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
+| 8 | lugar | [La Trastienda Club](https://www.chehagamos.com/lugares/la-trastienda) (`la-trastienda`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
+| 9 | lugar | [La Veneziana dal 1930](https://www.chehagamos.com/lugares/la-veneziana-caballito) (`la-veneziana-caballito`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
+| 10 | lugar | [Los Laureles](https://www.chehagamos.com/lugares/los-laureles) (`los-laureles`) | 2026-12-03 | src/places/places.ts y src/places/details.ts |
 
 ## Qué se revisa en cada uno
 
@@ -29,12 +29,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
-- lugar · La Morena (2026-12-03)
-- lugar · La Ópera (2026-12-03)
-- lugar · La Paila (2026-12-03)
-- lugar · La Trastienda Club (2026-12-03)
-- lugar · La Veneziana dal 1930 (2026-12-03)
-- lugar · Los Laureles (2026-12-03)
 - lugar · Basílica y museos de Luján (2026-12-03)
 - lugar · Mandarine Park (2026-12-03)
 - lugar · Museo Nacional de Arte Decorativo (2026-12-03)
@@ -59,3 +53,9 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - lugar · Paseo de la Historieta (2026-12-03)
 - lugar · Paseo La Plaza (2026-12-03)
 - lugar · Peña de la Casa de la Cultura (2026-12-03)
+- lugar · Peñón del Águila (Puerto Madero) (2026-12-03)
+- lugar · Pirilo (2026-12-03)
+- lugar · Presidente Bar (2026-12-03)
+- lugar · Prez Jazz & Music Club (2026-12-03)
+- lugar · Museo Participativo de Ciencias Prohibido No Tocar (2026-12-03)
+- lugar · Puerta Uno (2026-12-03)
