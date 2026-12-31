@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-31T11:01:27.840Z",
+  "fetchedAt": "2026-12-31T11:14:16.661Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122115511665566504",
+      "createdAt": "2026-12-31T11:01:43+0000",
+      "url": "https://www.facebook.com/reel/1048218707707325/",
+      "text": "¿Salís después del brindis de Año Nuevo?\nPara la madrugada del 1 de enero hay Club 69 en Niceto Club, The Factory en Saldías Arena, Matador en vivo en Bali y Ch",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122115511425566504",
       "createdAt": "2026-12-31T11:00:40+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-28T15:30:56+0000",
       "url": "https://www.facebook.com/reel/1683601626790907/",
       "text": "Tres planes gratis esta semana:\nArte Mutante en el Centro Cultural de la Cooperación (lunes 28), las fotos inéditas de Alicia D'Amico en el Teatro San Martín (m",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122114660229566504",
-      "createdAt": "2026-12-28T11:00:38+0000",
-      "url": "https://www.facebook.com/reel/1930945868323929/",
-      "text": "¿Lunes y ya necesitás aire?\nEl Parque de los Niños, en Núñez, sobre el Río de la Plata, tiene paseo junto al agua, bicisendas, mesas para picnic y una pasarela ",
       "reactions": 0,
       "comments": 0,
       "shares": 0
