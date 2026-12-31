@@ -1,10 +1,10 @@
 import { Fragment } from 'react';
 import { PageHeading } from '../components/PageHeading';
-import { AGENDA_EVENTS } from '../events/agenda';
+import { AGENDA_EVENTS, filterEvents } from '../events/agenda';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { FINDES_LARGOS_TITLE, fechasDelFinde, findesLargos, plural, rangoLargo } from '../events/findesLargos';
 import { actividadesDelFinde, findesLargosResumen } from '../events/findesLargosResumen';
-import { fechaChip } from '../events/fechas';
+import { fechaChip, findesEntre } from '../events/fechas';
 import { Link } from '../router';
 
 const MAX_VISIBLES = 8;
@@ -28,7 +28,8 @@ export function FindesLargosPage({ events = AGENDA_EVENTS, now }: { events?: rea
         <ul className="card-list">
           {lista.map((f) => {
             const n = actividadesDelFinde(f, events, today);
-            const fechas = fechasDelFinde(f, today);
+            const findes = findesEntre(f.from, f.to, today, (cuando) => filterEvents(events, cuando, today).length);
+            const fechas = [...findes.map((x) => x.fecha), ...fechasDelFinde(f, today)];
             return (
               <li key={f.from} className="detail-section">
                 <h3>{rangoLargo(f)} de {f.to.slice(0, 4)}</h3>

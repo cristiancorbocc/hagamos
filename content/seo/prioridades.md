@@ -26,6 +26,10 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
    ferias de comida. Mismo control de siempre: demanda real, 6 lugares o más con fuente, y nada que repita
    `planes-distintos-en-buenos-aires` ni `bares-tematicos-y-ocultos-en-buenos-aires` (esas se mejoran, no se duplican).
 
+## 2026-12-31: alarma de indexación `/agenda/finde-6-y-7-de-febrero`
+
+"Rastreada: actualmente sin indexar" (último rastreo 24/12). En producción: 200, canónica propia, index/follow, 96 planes y en el sitemap. `/agenda/finde-13-y-14-de-febrero`, con los mismos enlaces (febrero-2027 y 48 fichas cada una), está indexada: es decisión de Google sobre una página a 37 días, no un error técnico. Faltaba el enlace natural (es el finde de Carnaval): sumado desde `/agenda/carnaval` y `/agenda/findes-largos`. No se pidió indexación (necesita el OK del dueño). Volver a mirar el 07/01 en `indexacion.json`.
+
 ## 2026-12-31 (jueves): ronda diaria
 
 **Meta:** 1.689 sesiones en diciembre al 30/12 (765 orgánicas de Google/Bing, 475 de asistentes de IA, 353 directas, 65 de redes, 31 sin asignar). Ritmo de 7 días: 148 por día (sube desde 133); proyección 1.837 contra 2.000; hoy es el último día: no llega, cierra cerca del 90 %. Las IAs son 28 % del mes. Search Console (01/12 a 29/12), clics / impr. / pos.: feriado-8-de-diciembre 70 / 1.251 / 8,5; fin-de-ano 65 / 987 / 5,1 (CTR 6,6 %; "que hacer el 31 de diciembre en buenos aires" 11 clics, 88 impr., pos. 2,6); este-finde 54 / 938 / 8,5 (se mide el 10/01); piletas 24 / 1.016 / 8,8 (07/01); gratis 20 / 534 / 10,4 (08/01); finde-2-y-3-de-enero 19 / 219 / 5,3 (CTR 8,7 %); enero-2027 16 / 290 / 6,2; diciembre-2026 15 / 743 / 2 % (06/01); ano-nuevo 12 / 188 / 9,5. **Bing:** `bing.json` generado hoy, al día; volumen mínimo. Búsquedas internas: muestra 8 de 400 personas, no se usa.
