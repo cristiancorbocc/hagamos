@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar (el parte del orquestador avisa si pasa de 130). Última actualización: **31/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar (el parte del orquestador avisa si pasa de 130). Última actualización: **31/12/2026** (mejora diaria: peso del JS a 148,9 kB; propuestas #59–#61 esperan elección del dueño).
 
 ## Corre solo (100% automático, salvo TikTok: el robot deja cada video en la bandeja y el dueño lo publica desde la notificación)
 

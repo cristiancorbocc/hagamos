@@ -8,13 +8,20 @@
   Museo Xul Solar tomó el horario del museo en vez del de la visita. Se escribe «a las 14 y 18.30 h», una frase por día, y sin sumar el horario general del lugar.
 - **Control en rojo del 31/12:** el paso `seguridad` frenaba main desde las 0:54 por avisos nuevos de npm en dos paquetes que usan las herramientas, no el sitio: `js-yaml` (pasa a 4.3.3) y `ws`
   en `remotion/` (pasa a 8.23.4 con `overrides`, porque la última versión de Remotion todavía trae la 8.23.0; sacarlo cuando la suba). La subida del sitio no depende de ese paso.
-- **Peso de la primera visita:** main estaba justo en el tope (150,0 de 150 kB) y el cambio lo pasaba por 0,1. De las visitas que usa «Los 3 de hoy» salen las páginas de fecha o rubro y las
-  actividades que ya no están: nunca se contaban. El resultado es el mismo.
 - **Foto repetida en la portada:** «Boom Play» salía en «Los 3 de hoy» y otra vez en «Últimos días». Se aplica el arreglo que la revisión de UX del 31/12 dejó probado y que no entraba por el
   peso: «Últimos días» no repite lo que ya está arriba.
 - **Barrios:** Liniers y Villa General Mitre dejan de estar en cero. Siete siguen sin nada: Monte Castro, Parque Chas, Villa del Parque, Villa Lugano, Villa Pueyrredón, Villa Real y Villa
   Santa Rita. No se inventa ni se carga una feria de alimentos como si fuera una salida.
 - **Próximo:** a mediados de enero, corsos del Carnaval 2027 y partidos de local con día y hora, que es lo que puede llenar esos barrios.
+
+## Mejora diaria (31/12/2026)
+
+- **Bug:** `npm run check` fallaba por peso (JS inicial 150,1 kB, límite 150) por los datos diarios de interés en redes y vistas. Ahora el armado deja solo los posts y páginas de actividades que existen en la agenda (`datosPortada.ts`, `vite.config.ts`, con test): 148,9 kB. Margen 1,1 kB.
+- **Revisión rotativa (lote de 10, del 03/12):** verificados con fuente de 2026 y fecha de hoy: Desarmadero, Isla Martín García, La Morena. Sin fuente 2026 (quedan como estaban, ver `content/learnings-log.md`): Hormiga Negra (Almagro: la búsqueda solo ubica Belgrano), Jazz Voyeur, Feria Plaza Francia, El Beso, Geppetto Bar, La Ópera, La Paila.
+- **No se hizo hoy:** lugares/experiencias nuevos, fotos y guías del blog (el día se fue en el bug de peso y la verificación). Meta 10x sin avance hoy.
+- **Prioridades del analista:** ninguna tomada hoy.
+- **Propuestas nuevas:** #59 «Para el 1 de enero» en `/agenda/ano-nuevo`; #60 subir la ficha Open Park Land al podio; #61 «El plan de hoy» en imagen para WhatsApp.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
 
 ## Agenda: 104 planes de las fuentes nuevas y 15 fuentes más (30/12/2026, dueño: «Sí, publicalos»)
 
