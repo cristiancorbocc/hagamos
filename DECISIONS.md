@@ -6,6 +6,8 @@
   Recoleta, clase de prueba de cerámica en Caballito, tour en bici por el sur y noche de danza en Belgrano. El catálogo pasa a 278.
 - **Horarios corregidos (12 fichas publicadas el mismo día):** la lista «Próximas funciones» sale sola del texto del horario. Con «a las 14 y a las 18.30 h» mostraba solo la segunda hora, y en el
   Museo Xul Solar tomó el horario del museo en vez del de la visita. Se escribe «a las 14 y 18.30 h», una frase por día, y sin sumar el horario general del lugar.
+- **Control en rojo del 31/12:** el paso `seguridad` frenaba main desde las 0:54 por avisos nuevos de npm en dos paquetes que usan las herramientas, no el sitio: `js-yaml` (pasa a 4.3.3) y `ws`
+  en `remotion/` (pasa a 8.23.4 con `overrides`, porque la última versión de Remotion todavía trae la 8.23.0; sacarlo cuando la suba). La subida del sitio no depende de ese paso.
 - **Barrios:** Liniers y Villa General Mitre dejan de estar en cero. Siete siguen sin nada: Monte Castro, Parque Chas, Villa del Parque, Villa Lugano, Villa Pueyrredón, Villa Real y Villa
   Santa Rita. No se inventa ni se carga una feria de alimentos como si fuera una salida.
 - **Próximo:** a mediados de enero, corsos del Carnaval 2027 y partidos de local con día y hora, que es lo que puede llenar esos barrios.
