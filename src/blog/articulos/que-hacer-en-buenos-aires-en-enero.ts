@@ -10,8 +10,8 @@ const post: Post = {
   description:
     'Qué hacer en Buenos Aires en enero 2027: qué abre, cómo esquivar el calor, piletas, museos con aire, escapadas y tres días armados con lugares reales.',
   published: '2026-12-20',
-  updated: '2026-12-29',
-  verified: '2026-12-20',
+  updated: '2026-12-31',
+  verified: '2026-12-31',
   alternate: 'things-to-do-in-buenos-aires-in-january',
   sources: [
     { name: 'Argentina.gob.ar: feriados nacionales', url: 'https://www.argentina.gob.ar/feriados' },
@@ -19,6 +19,11 @@ const post: Post = {
     { name: 'Municipalidad de Gualeguaychú: temporada 2026/2027 y Carnaval del País', url: 'https://gualeguaychu.gov.ar/noticia/32689-gualeguaychu-abrira-la-temporada-turistica-2026/2027-con-musica-y-carnaval' },
     { name: 'Meteored: por qué está prohibido bañarse en el Río de la Plata', url: 'https://www.meteored.com.ar/noticias/ciencia/por-que-esta-prohibido-banarse-rio-de-la-plata-costa-buenos-aires-san-isidro-quilmes-tigre-vicente-lopez.html' },
     { name: 'Servicio Meteorológico Nacional: pronóstico', url: 'https://www.smn.gob.ar/' },
+    { name: 'Movistar Arena: Rush, 15 de enero de 2027', url: 'https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf' },
+    { name: 'Movistar Arena: Chapeaux, 21 de enero de 2027', url: 'https://www.movistararena.com.ar/show/0c6b0624-7278-425a-bc94-7eabb23a8f14' },
+    { name: 'AllAccess: Geoff Tate en el Teatro Vorterix', url: 'https://www.allaccess.com.ar/event/geoff-tate--operation-mindcrime--the-final-chapter-tour' },
+    { name: 'Bebop Club: agenda de enero', url: 'https://ticketera.bebopclub.com.ar/evento/b34a656c-4045-489a-9263-c58213742951' },
+    { name: 'Gobierno de la Ciudad: Colonia Deportiva de Verano, Parque Roca', url: 'https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/parque-roca' },
   ],
   status: 'published',
   query: 'qué hacer en buenos aires en enero',
@@ -118,6 +123,30 @@ const post: Post = {
       },
     },
     { type: 'cta', to: '/escapadas', label: 'Ver todas las escapadas' },
+    { type: 'h2', text: '¿Qué recitales y shows hay en Buenos Aires en enero de 2027?' },
+    {
+      type: 'p',
+      text: 'En enero de 2027 hay recitales grandes en el Movistar Arena, con Rush el 15 y Chapeaux el 21, Geoff Tate en el Teatro Vorterix el 14, jazz en Bebop Club en casi todas las fechas y stand up en Paseo La Plaza y La Silla. Para los chicos, la Colonia Deportiva de Verano de la Ciudad arranca el 4 de enero.',
+    },
+    {
+      type: 'table',
+      caption: 'Fechas de enero 2027 con fuente oficial (confirmá entradas y horarios en cada fuente)',
+      head: ['Fecha', 'Qué es', 'Dónde'],
+      rows: [
+        ['Lunes 4 al viernes 29 de enero', 'Colonia Deportiva de Verano 2027 (Gobierno de la Ciudad)', 'Parque Roca y otros polideportivos'],
+        ['Jueves 7 al lunes 25 de enero', 'Dominic Miller presenta DIANA, su disco para ECM', 'Bebop Club, Palermo'],
+        ['Jueves 14 de enero', 'Geoff Tate: Operation Mindcrime, The Final Chapter', 'Teatro Vorterix, Colegiales'],
+        ['Viernes 15 de enero', 'Rush: Fifty Something Tour', 'Movistar Arena, Villa Crespo'],
+        ['Viernes 15 y sábado 16 de enero', 'Stanley Jordan en solitario: Magic Touch', 'Bebop Club, Palermo'],
+        ['Jueves 21 de enero', 'Chapeaux: primer show en vivo', 'Movistar Arena, Villa Crespo'],
+      ],
+    },
+    {
+      type: 'p',
+      text: 'Si vas al Movistar Arena, mirá antes cómo llegar, qué ingresos hay y qué objetos están prohibidos. Para ver todo lo que hay día por día, la agenda de enero se actualiza todos los días.',
+    },
+    { type: 'cta', to: '/blog/como-ir-a-un-recital-en-el-movistar-arena', label: 'Cómo ir a un recital en el Movistar Arena' },
+    { type: 'cta', to: '/blog/jazz-en-vivo-en-buenos-aires', label: 'Jazz en vivo en Buenos Aires' },
     { type: 'h2', text: 'Tres días de enero armados' },
     {
       type: 'table',
@@ -155,6 +184,10 @@ const post: Post = {
         {
           q: '¿Qué escapadas se pueden hacer en enero desde Buenos Aires?',
           a: 'Tigre y el Delta, San Isidro y Chascomús para el día, y Gualeguaychú para un fin de semana durante el Carnaval del País, que va del 9 de enero al 27 de febrero de 2027.',
+        },
+        {
+          q: '¿Qué recitales hay en Buenos Aires en enero de 2027?',
+          a: 'Rush toca el 15 de enero y Chapeaux el 21 en el Movistar Arena, y Geoff Tate el 14 en el Teatro Vorterix. Además, Bebop Club tiene jazz y blues casi todos los días. Confirmá entradas y horarios en la fuente de cada show.',
         },
       ],
     },
