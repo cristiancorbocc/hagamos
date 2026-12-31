@@ -1,21 +1,21 @@
 {
-  "fetchedAt": "2026-12-31T21:30:05.720Z",
+  "fetchedAt": "2026-12-31T21:35:51.333Z",
   "account": {
+    "video_count": 180,
     "follower_count": 54,
     "following_count": 1,
-    "likes_count": 627,
-    "video_count": 180
+    "likes_count": 627
   },
   "videos": [
     {
+      "comment_count": 0,
+      "create_time": 1798744941,
       "id": "7725550651723222280",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7725550651723222280?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? ¡Treinta y dos! Esta noche despide el año con cena a las 20 y show de tango y folclore a las 22: es con entrada paga y se reserva en su web. #buenosaires #tango #nochevieja #santelmo ",
-      "view_count": 0,
-      "comment_count": 0,
-      "create_time": 1798744941
+      "view_count": 0
     },
     {
       "id": "7725494648797498642",
@@ -28,154 +28,154 @@
       "create_time": 1798731901
     },
     {
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7725494433369656594?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Adónde ir a bailar después del brindis? Cuatro fiestas para la madrugada del 1 de enero: Club 69 en Niceto (+18), The Factory en Saldías Arena (+18), Matador en Bali y Chana Club en Puerto Madero. Son con entrada: confirmá horario y edad mínima en la fuente. Si tomás, no manejes. #buenosaires #fiestas #planes #añonuevo",
       "view_count": 76,
       "comment_count": 0,
       "create_time": 1798731850,
       "id": "7725494433369656594",
       "like_count": 1,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7725494433369656594?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Adónde ir a bailar después del brindis? Cuatro fiestas para la madrugada del 1 de enero: Club 69 en Niceto (+18), The Factory en Saldías Arena (+18), Matador en Bali y Chana Club en Puerto Madero. Son con entrada: confirmá horario y edad mínima en la fuente. Si tomás, no manejes. #buenosaires #fiestas #planes #añonuevo"
+      "share_count": 0
     },
     {
-      "view_count": 84,
       "comment_count": 0,
       "create_time": 1798723077,
       "id": "7725456693903117620",
       "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7725456693903117620?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿El Edificio Otto Wulff está en Viena? No. Está en Monserrat, en avenida Belgrano y Perú: ocho gigantes de cinco metros parecen sostenerlo y en la fachada hay más de 680 ojos, según la Ciudad. Se mira gratis, desde la vereda: guardalo y mandáselo a quien nunca mira para arriba. #buenosaires #monserrat #arquitectura #ottowulff "
+      "title": "¿El Edificio Otto Wulff está en Viena? No. Está en Monserrat, en avenida Belgrano y Perú: ocho gigantes de cinco metros parecen sostenerlo y en la fachada hay más de 680 ojos, según la Ciudad. Se mira gratis, desde la vereda: guardalo y mandáselo a quien nunca mira para arriba. #buenosaires #monserrat #arquitectura #ottowulff ",
+      "view_count": 84
     },
     {
+      "comment_count": 0,
+      "create_time": 1798682258,
       "id": "7725281402215828744",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7725281402215828744?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Cuántos años tiene el Teatro Liceo, en San Nicolás? ¡Más de ciento cincuenta! Abrió en 1872 como El Dorado y es la sala teatral más antigua de la ciudad que sigue en pie. #buenosaires #teatro #datos #teatroliceo ",
-      "view_count": 85,
-      "comment_count": 0,
-      "create_time": 1798682258
+      "view_count": 85
     },
     {
-      "comment_count": 0,
-      "create_time": 1798674465,
-      "id": "7725247912745340167",
-      "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7725247912745340167?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Saliste del laburo y querés caminar? En el Parque Carlos Thays, en Recoleta, tenés tres planes a pie: donde estuvo el Italpark, las esculturas y la torre de agua de 1915. Confirmá horarios antes de ir. #buenosaires #recoleta #paseo #italpark",
-      "view_count": 4
+      "view_count": 4,
+      "comment_count": 0,
+      "create_time": 1798674465,
+      "id": "7725247912745340167",
+      "like_count": 0
     },
     {
+      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7725245494829632775?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Un teatro con luz de gas en 1872? Es el Teatro Ópera, en Corrientes: tres datos, ¿mito o verdad? Mirá el video y contanos cuántas acertaste. #buenosaires #corrientes #mitooverdad #teatro ",
       "view_count": 89,
       "comment_count": 0,
       "create_time": 1798673933,
       "id": "7725245494829632775",
-      "like_count": 0,
-      "share_count": 0
+      "like_count": 0
     },
     {
-      "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7725171187281693959?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Teatro Regio o Teatro Avenida? Uno en la avenida Córdoba, desde 1929, con estilo barroco español. El otro en la Avenida de Mayo, desde 1908, con sala en herradura. Comentá A o B, y bancate los comentarios. #buenosaires #teatro #quehacer #avenidademayo ",
       "view_count": 112,
       "comment_count": 0,
       "create_time": 1798656594,
-      "id": "7725171187281693959"
+      "id": "7725171187281693959",
+      "like_count": 1
     },
     {
-      "view_count": 127,
-      "comment_count": 0,
-      "create_time": 1798645990,
       "id": "7725125670111612178",
       "like_count": 2,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7725125670111612178?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿La Catedral Anglicana está en Londres? No: está en San Nicolás, en 25 de Mayo 276. Se inauguró en 1831 y es el templo protestante más antiguo de América Latina. Mandáselo a quien no te lo va a creer. Fotos ilustrativas. #buenosaires #sannicolas #catedralanglicana #monumentohistorico "
+      "title": "¿La Catedral Anglicana está en Londres? No: está en San Nicolás, en 25 de Mayo 276. Se inauguró en 1831 y es el templo protestante más antiguo de América Latina. Mandáselo a quien no te lo va a creer. Fotos ilustrativas. #buenosaires #sannicolas #catedralanglicana #monumentohistorico ",
+      "view_count": 127,
+      "comment_count": 0,
+      "create_time": 1798645990
     },
     {
-      "comment_count": 0,
-      "create_time": 1798629958,
-      "id": "7725056782510591239",
       "like_count": 1,
       "share_count": 3,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7725056782510591239?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Querés ver tres rarezas porteñas sin pagar entrada? Tres paseos gratis, uno por día. Viernes 1: la calle Butteler, en Parque Chacabuco, con forma de X y una plaza en el medio. Sábado 2: la Iglesia Transparente (Tinogasta 5850), en Villa Real, con ventanales de colores. Domingo 3: el Palacio de los Bichos (Campana 3220), en Villa del Parque, con animales en sus paredes. Los tres se miran desde la calle. Guardalo y contanos con cuál arrancás. ¿Y el 31? Más de 60 planes del 31, por hora: link en el perfil. #buenosaires #gratis #planes ",
-      "view_count": 123
+      "view_count": 123,
+      "comment_count": 0,
+      "create_time": 1798629958,
+      "id": "7725056782510591239"
     },
     {
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724913915368606994?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Cuántos años de historia argentina recorre el Museo de la Casa Rosada, en Monserrat? ¡Unos doscientos! Va de la Revolución de Mayo de 1810 a la actualidad. Ocupa el sitio del fuerte de Buenos Aires del siglo XVIII y de la Aduana Taylor, conserva muros de ladrillo de 1855 y exhibe el mural Ejercicio Plástico de David Alfaro Siqueiros. ¿Ya fuiste? Contanos en los comentarios. Más datos así: link en el perfil.",
       "view_count": 135,
       "comment_count": 0,
       "create_time": 1798596693,
       "id": "7724913915368606994",
-      "like_count": 5,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724913915368606994?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "like_count": 5
     },
     {
+      "view_count": 153,
       "comment_count": 0,
       "create_time": 1798589103,
       "id": "7724881334270807314",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724881334270807314?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿La Casa de los Lirios está en Barcelona? No: está en Balvanera, en Rivadavia 2031, con una fachada ondulada cubierta de flores de lirio que recuerda a las obras de Gaudí. Guardalo y mandáselo a quien no te lo va a creer. #buenosaires #balvanera #gaudi #casadeloslirios ",
-      "view_count": 153
+      "title": "¿La Casa de los Lirios está en Barcelona? No: está en Balvanera, en Rivadavia 2031, con una fachada ondulada cubierta de flores de lirio que recuerda a las obras de Gaudí. Guardalo y mandáselo a quien no te lo va a creer. #buenosaires #balvanera #gaudi #casadeloslirios "
     },
     {
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724844365927025928?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿En qué barrio está el Museo Casa Carlos Gardel? ¿Y el Monte de Piedad? ¿Y el del Automóvil? Mandáselo a quien va a errar en todas. #buenosaires #barriosporteños #museos #carlosgardel ",
       "view_count": 149,
       "comment_count": 0,
       "create_time": 1798580522,
       "id": "7724844365927025928",
-      "like_count": 1,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724844365927025928?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "like_count": 1
     },
     {
-      "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724797907710266632?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Querés arrancar el año paseando gratis? Viernes 1 (feriado), Villa Devoto; sábado 2, Pasaje Lanín, en Barracas; domingo 3, Plaza Clemente, en Colegiales. Confirmalo en la fuente antes de ir. #buenosaires #gratis #planes #paseos ",
       "view_count": 2,
       "comment_count": 0,
       "create_time": 1798569688,
-      "id": "7724797907710266632"
+      "id": "7724797907710266632",
+      "like_count": 0
     },
     {
-      "view_count": 157,
-      "comment_count": 0,
       "create_time": 1798559552,
       "id": "7724754383069629703",
       "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724754383069629703?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿Martes al mediodía y ya querés moverte? En el Parque Sarmiento, en Saavedra, tenés setenta hectáreas para correr en la pista de atletismo, salir en bici o en patines y armar tu rutina en el circuito aeróbico. Confirmá horarios y entrada antes de ir. #buenosaires #saavedra #deporte #planes"
+      "title": "¿Martes al mediodía y ya querés moverte? En el Parque Sarmiento, en Saavedra, tenés setenta hectáreas para correr en la pista de atletismo, salir en bici o en patines y armar tu rutina en el circuito aeróbico. Confirmá horarios y entrada antes de ir. #buenosaires #saavedra #deporte #planes",
+      "view_count": 157,
+      "comment_count": 0
     },
     {
-      "like_count": 0,
-      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724695413021838610?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Hielo en pleno verano en Fantasy Skate (Villa Devoto) o volante de carrera en IronDriver (Palermo)? Comentá A o B y bancate los comentarios. Los dos son con entrada paga: confirmá días y turnos en la fuente. #buenosaires #planes #quehacer #palermo ",
       "view_count": 110,
       "comment_count": 0,
       "create_time": 1798545813,
-      "id": "7724695413021838610"
+      "id": "7724695413021838610",
+      "like_count": 0,
+      "share_count": 0
     },
     {
-      "title": "¿Se te acaba diciembre y no hiciste nada? El cascanueces se despide del Teatro Colón el martes 29 a las 20 h, Bebop Club cierra su ciclo de soul el miércoles 30 a las 22.30 h y Blow Up Reloaded termina el domingo 3 de enero en La Rural. Confirmalo en la fuente antes de ir. #buenosaires #planes #agenda #teatrocolon",
       "view_count": 12,
       "comment_count": 0,
       "create_time": 1798506452,
       "id": "7724526208507055367",
       "like_count": 1,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724526208507055367?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724526208507055367?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿Se te acaba diciembre y no hiciste nada? El cascanueces se despide del Teatro Colón el martes 29 a las 20 h, Bebop Club cierra su ciclo de soul el miércoles 30 a las 22.30 h y Blow Up Reloaded termina el domingo 3 de enero en La Rural. Confirmalo en la fuente antes de ir. #buenosaires #planes #agenda #teatrocolon"
     },
     {
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724503020913937671?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
@@ -188,24 +188,24 @@
       "share_count": 0
     },
     {
-      "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7724474540650220806?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "¿Cuántos años tiene la Basílica de Nuestra Señora del Pilar, en Recoleta? ¡Doscientos noventa y cuatro! Se inauguró en 1732 y su altar mayor tiene ornamentación inca del Alto Perú, muy ricamente trabajado en plata. ¿La viste de cerca alguna vez? #buenosaires #recoleta #datos #basilicadelpilar ",
       "view_count": 182,
       "comment_count": 0,
       "create_time": 1798494394,
       "id": "7724474540650220806",
-      "like_count": 6
+      "like_count": 6,
+      "share_count": 0
     },
     {
-      "share_count": 1,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7724436825795726600?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "¿La Casa Viacava está en Milán? No. Está en Almagro: Rivadavia 3667, una obra de 1917 del italiano Virginio Colombo, con fachada art nouveau y restaurada en 2022. Guardalo y mandáselo a quien ama el art nouveau. #buenosaires #almagro #artnouveau #virginiocolombo",
-      "view_count": 480,
       "comment_count": 0,
       "create_time": 1798485625,
       "id": "7724436825795726600",
-      "like_count": 6
+      "like_count": 6,
+      "share_count": 1,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7724436825795726600?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "¿La Casa Viacava está en Milán? No. Está en Almagro: Rivadavia 3667, una obra de 1917 del italiano Virginio Colombo, con fachada art nouveau y restaurada en 2022. Guardalo y mandáselo a quien ama el art nouveau. #buenosaires #almagro #artnouveau #virginiocolombo",
+      "view_count": 481
     }
   ]
 }

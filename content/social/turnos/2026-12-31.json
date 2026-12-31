@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-31",
-  "actualizado": "18:33",
+  "actualizado": "18:35",
   "piezas": {
     "2026-12-31": {
       "instagram": {
@@ -163,22 +163,18 @@
       }
     },
     "2026-12-31-2": {
-      "general": {
-        "estado": "fallo",
-        "motivo": "las placas no tienen sello de calidad (dibujadas antes del control): volver a correr render.mjs",
-        "hora": "18:33"
-      },
       "instagram": {
-        "estado": "pendiente",
-        "hora": "18:30"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "18:35"
       },
       "facebook": {
         "estado": "pendiente",
         "hora": "18:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "18:30"
+        "estado": "bandeja",
+        "hora": "18:35"
       }
     }
   }
