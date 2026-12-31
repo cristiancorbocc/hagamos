@@ -9,5 +9,13 @@
     "format": "video",
     "at": "2026-12-31T18:30:03.131Z",
     "corte": "tiktok"
+  },
+  "facebook": {
+    "id": "3750280498474110",
+    "url": "https://www.facebook.com/reel/3750280498474110",
+    "format": "reel",
+    "at": "2026-12-31T18:30:14.390Z",
+    "texto_final": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? ¡Treinta y dos, en un show de tango y folclore!\nEs una casa de tango: cenás y ves el show en vivo. Para despedir el año tiene un Especial de Año Nuevo, con cena a las 20 y show a las 22; se paga y se reserva. Más planes de noche: https://www.chehagamos.com/fb/agenda/fin-de-ano",
+    "link_final": "https://www.chehagamos.com/fb/agenda/fin-de-ano"
   }
 }
