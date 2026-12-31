@@ -30,12 +30,12 @@ Turnos escritos que siguieron el plan: **52 de 54**.
 
 | Turno | Archivo | Molde | Mundo | Para qué | Por qué |
 |---|---|---|---|---|---|
-| 08:00 | 2027-01-03-3 | a-o-b | **comer** `"mundo": "comer"` | rinde | rinde 1.27 (1 = promedio; 13 piezas) |
-| 12:30 | 2027-01-03 | sin-sufrir | **distinto** `"mundo": "distinto"` | rinde | rinde 1.4 (1 = promedio; 16 piezas) |
+| 08:00 | 2027-01-03-3 | a-o-b | **adrenalina** `"mundo": "adrenalina"` | rinde | rinde 1.28 (1 = promedio; 13 piezas) |
+| 12:30 | 2027-01-03 | ciudad-numeros | **comer** `"mundo": "comer"` | rinde | rinde 1.35 (1 = promedio; 18 piezas) |
 | 15:30 | 2027-01-03-6 | gratis-y-bueno | libre | prueba `"prueba": "gratis-finde-con-eventos"` | «Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día ("evento": "<id>"). |
 | 18:30 | 2027-01-03-7 | famoso-por-barrio | libre | fijo | una por día (dueño, 29/12/2026): la arma `famoso-del-dia.mjs` |
-| 20:30 | 2027-01-03-8 | ciudad-numeros | **noche** `"mundo": "noche"` | rinde | rinde 1.34 (1 = promedio; 18 piezas) |
-| 22:00 | 2027-01-03-4 | barrio-que-no | libre | rinde | rinde 1.47 (1 = promedio; 9 piezas) |
+| 20:30 | 2027-01-03-8 | sin-sufrir | **distinto** `"mundo": "distinto"` | rinde | rinde 1.35 (1 = promedio; 17 piezas) |
+| 22:00 | 2027-01-03-4 | barrio-que-no | libre | rinde | rinde 1.49 (1 = promedio; 9 piezas) |
 
 ## Mundos (la mitad de cada día es entretenimiento, aunque se pague)
 

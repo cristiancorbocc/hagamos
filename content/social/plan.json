@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-31T18:31:58.801Z",
+ "fetchedAt": "2026-12-31T21:32:06.884Z",
  "dias": {
   "2026-12-24": {
    "generado": "2026-12-22",
@@ -445,16 +445,16 @@
      "stem": "2027-01-03-3",
      "molde": "a-o-b",
      "rol": "rinde",
-     "motivo": "rinde 1.27 (1 = promedio; 13 piezas)",
-     "mundo": "comer"
+     "motivo": "rinde 1.28 (1 = promedio; 13 piezas)",
+     "mundo": "adrenalina"
     },
     {
      "hora": "12:30",
      "stem": "2027-01-03",
-     "molde": "sin-sufrir",
+     "molde": "ciudad-numeros",
      "rol": "rinde",
-     "motivo": "rinde 1.4 (1 = promedio; 16 piezas)",
-     "mundo": "distinto"
+     "motivo": "rinde 1.35 (1 = promedio; 18 piezas)",
+     "mundo": "comer"
     },
     {
      "hora": "15:30",
@@ -474,17 +474,17 @@
     {
      "hora": "20:30",
      "stem": "2027-01-03-8",
-     "molde": "ciudad-numeros",
+     "molde": "sin-sufrir",
      "rol": "rinde",
-     "motivo": "rinde 1.34 (1 = promedio; 18 piezas)",
-     "mundo": "noche"
+     "motivo": "rinde 1.35 (1 = promedio; 17 piezas)",
+     "mundo": "distinto"
     },
     {
      "hora": "22:00",
      "stem": "2027-01-03-4",
      "molde": "barrio-que-no",
      "rol": "rinde",
-     "motivo": "rinde 1.47 (1 = promedio; 9 piezas)"
+     "motivo": "rinde 1.49 (1 = promedio; 9 piezas)"
     }
    ]
   }

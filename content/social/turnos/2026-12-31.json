@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-31",
-  "actualizado": "17:45",
+  "actualizado": "18:30",
   "piezas": {
     "2026-12-31": {
       "instagram": {
@@ -87,16 +87,25 @@
     },
     "2026-12-31-7": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "05:06"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "18:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "05:06"
+        "estado": "publicado",
+        "hora": "18:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "05:06"
+        "estado": "bandeja",
+        "hora": "18:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "18:30"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "18:31"
       }
     },
     "2026-12-31-8": {
@@ -147,6 +156,29 @@
       "youtube": {
         "estado": "publicado",
         "hora": "15:31"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "18:31"
+      }
+    },
+    "2026-12-31-2": {
+      "general": {
+        "estado": "fallo",
+        "motivo": "las placas no tienen sello de calidad (dibujadas antes del control): volver a correr render.mjs",
+        "hora": "18:30"
+      },
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "18:30"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "18:30"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "18:30"
       }
     }
   }

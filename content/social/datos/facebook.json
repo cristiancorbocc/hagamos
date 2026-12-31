@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-31T20:45:45.164Z",
+  "fetchedAt": "2026-12-31T21:31:58.016Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122115661581566504",
+      "createdAt": "2026-12-31T21:30:31+0000",
+      "url": "https://www.facebook.com/reel/1635527171935738/",
+      "text": "Tres planes gratis este finde largo:\nNoche de Jam en NEMPLA, en Chacarita (viernes 1), PatinDay de Blanco en Puerto Madero (sábado 2) y telescopios en el Planet",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122115629091566504",
       "createdAt": "2026-12-31T18:30:38+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-28T21:31:23+0000",
       "url": "https://www.facebook.com/reel/1222732613421250/",
       "text": "¿Cuántos años tiene la Basílica de Nuestra Señora del Pilar, en Recoleta? ¡Doscientos noventa y cuatro!\nSe inauguró en 1732 y en 1942 la declararon Monumento Hi",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122114767071566504",
-      "createdAt": "2026-12-28T18:30:53+0000",
-      "url": "https://www.facebook.com/reel/1155560863910345/",
-      "text": "¿La Casa Viacava está en Milán? No: está en Almagro (avenida Rivadavia 3667).\nEs una obra de 1917 del arquitecto italiano Virginio Colombo, con fachada art nouv",
       "reactions": 0,
       "comments": 0,
       "shares": 0

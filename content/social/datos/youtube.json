@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2026-12-31T20:45:45.592Z",
+  "fetchedAt": "2026-12-31T21:31:58.346Z",
   "account": {
     "viewCount": "18128",
     "subscriberCount": "28",
     "hiddenSubscriberCount": false,
-    "videoCount": "181"
+    "videoCount": "183"
   },
   "videos": [
     {
-      "id": "Bgn_Ioj42bg",
-      "title": "4 fiestas en Buenos Aires para la madrugada de Año Nuevo #Shorts",
-      "publishedAt": "2026-12-31T18:32:04Z",
+      "id": "KwtGpEhasHk",
+      "title": "3 planes gratis este finde largo en Buenos Aires #Shorts",
+      "publishedAt": "2026-12-31T21:30:41Z",
       "privacy": "public",
       "viewCount": "0",
       "likeCount": "0",
@@ -21,10 +21,21 @@
     {
       "id": "P-OTqORPsVE",
       "title": "Palermo: la historia del barrio y 5 planes para hacer",
-      "publishedAt": "2026-12-31T18:31:28Z",
-      "privacy": "private",
+      "publishedAt": "2026-12-31T21:00:20Z",
+      "privacy": "public",
       "viewCount": "0",
       "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
+    {
+      "id": "Bgn_Ioj42bg",
+      "title": "4 fiestas en Buenos Aires para la madrugada de Año Nuevo #Shorts",
+      "publishedAt": "2026-12-31T18:32:04Z",
+      "privacy": "public",
+      "viewCount": "7",
+      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -111,7 +122,7 @@
       "title": "¿La Catedral Anglicana está en Londres? No, está en San Nicolás #Shorts",
       "publishedAt": "2026-12-30T15:30:49Z",
       "privacy": "public",
-      "viewCount": "110",
+      "viewCount": "127",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "16",
       "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "qNMjooofMAM",
-      "title": "Basílica del Pilar, en Recoleta, en números: 294 años #Shorts",
-      "publishedAt": "2026-12-28T21:31:30Z",
-      "privacy": "public",
-      "viewCount": "54",
-      "likeCount": "3",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
