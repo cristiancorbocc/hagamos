@@ -11,5 +11,12 @@
     "omitido": "se quedó sin YouTube: venció su ventana (6 h desde las 23:00, nunca de otro día) sin subir",
     "recuperable": true,
     "at": "2026-12-31T11:01:27.111Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7725491184222668801",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-31T15:31:38.230Z",
+    "corte": "tiktok"
   }
 }
