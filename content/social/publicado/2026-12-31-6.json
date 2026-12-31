@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-31T18:30:03.131Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "3750280498474110",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-31-6",
     "texto_final": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? Treinta y dos, en un show de tango y folclore. Es una casa de tango: cenás y ves el show en vivo. El 31 de diciembre tiene un Especial de Año Nuevo con cena a las 20 y show a las 22; se paga y se reserva en su web. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Dirt Rhodes», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: prensa de La Ventana y Pexels (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #tango #nochevieja",
     "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
