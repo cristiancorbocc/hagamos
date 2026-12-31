@@ -29,7 +29,7 @@
   "DhDabXyESv2": {
    "handle": "elrecoleta",
    "fecha": "2026-12-17",
-   "interacciones": 159,
+   "interacciones": 188,
    "ids": [
     "cur-ccr-antes-que-se-pudra-el-corazon"
    ]
@@ -114,6 +114,14 @@
    "interacciones": 3,
    "ids": [
     "teatrina-11dp5dk"
+   ]
+  },
+  "DhfzPCKkRai": {
+   "handle": "elrecoleta",
+   "fecha": "2026-12-28",
+   "interacciones": 574,
+   "ids": [
+    "cur-homenaje-renata-schussheim-recoleta-2026"
    ]
   },
   "DhG2ABkPQwr": {
@@ -296,12 +304,28 @@
     "cur-un-sueno-navideno-colon-2026"
    ]
   },
+  "DhjWJFmnwHs": {
+   "handle": "teatrociego",
+   "fecha": "2026-12-29",
+   "interacciones": 15,
+   "ids": [
+    "cur-chakras-teatro-ciego-2027"
+   ]
+  },
   "DhJYrjpGMXc": {
    "handle": "bebopclub",
    "fecha": "2026-12-19",
    "interacciones": 35,
    "ids": [
     "bebop-club-ku86k9"
+   ]
+  },
+  "DhldeyaFCeO": {
+   "handle": "deseobsas",
+   "fecha": "2026-12-30",
+   "interacciones": 1278,
+   "ids": [
+    "teatrina-mq8h7o"
    ]
   },
   "DhLFKEuBTy1": {
@@ -423,6 +447,14 @@
     "cur-viva-frida-malba-2026"
    ]
   },
+  "DhlQN26n8_8": {
+   "handle": "cckonex",
+   "fecha": "2026-12-30",
+   "interacciones": 999,
+   "ids": [
+    "konex-una-noche-de-cristal-biodrama-ricotero-infhuc"
+   ]
+  },
   "DhLTtKPM7vD": {
    "handle": "lavirutatangoclub",
    "fecha": "2026-12-20",
@@ -467,7 +499,7 @@
   "DhNzoMTkcwK": {
    "handle": "elrecoleta",
    "fecha": "2026-12-21",
-   "interacciones": 126,
+   "interacciones": 161,
    "ids": [
     "cur-ccr-el-siglo-de-los-hombres-pequenos"
    ]
@@ -705,14 +737,6 @@
    "interacciones": 253,
    "ids": [
     "hoymilonga-jcp1r5"
-   ]
-  },
-  "DhT3XLbpYO0": {
-   "handle": "teatrociego",
-   "fecha": "2026-12-23",
-   "interacciones": 52,
-   "ids": [
-    "tba-gce70f"
    ]
   },
   "DhVmXOah9UL": {

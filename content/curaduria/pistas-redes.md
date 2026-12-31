@@ -9,540 +9,349 @@ pista y se vuelve a mirar. No se copian textos ni fotos. Detalle: `docs/PROTOCOL
 
 No se pudo leer.
 
-## @rie.palermo (Meta)
+## @deseobsas (Meta)
 
-### 2026-12-28 · https://www.instagram.com/reel/DhgYqn0gyGn/
-- Lugares: ¿Dónde?: Aguirre 700, Villa Crespo
-- Dice gratis (confirmarlo en la fuente).
+### 2026-12-30 · https://www.instagram.com/p/DhldeyaFCeO/
 
-> Hay que verle el lado bueno a todo. 🤷🏻‍♀️ Vos vele el lado bueno a los lunes viniendo a nuestros shows de stand up 😎✨
-> 📅Todos los lunes a las 20.30hs con entrada GRATIS
-> 📍¿Dónde?: Aguirre 700, Villa Crespo
-> Reservá ya por DM o en link que está en la bio 🎟️🙌🏻
-> #buenosaires #standupbuenosaires #humorcomedia #quehacerenbuenosaires #quehacerunlunesenbuenosaires
+> ⋆｡°✩ MARIA DANIELA Y SU SONIDO LASSER EN DESEO 28.01 ✩°｡⋆
 
-### 2026-12-26 · https://www.instagram.com/p/DharuKihMO-/
-- Lugares: Lugar: Aguirre 700, CABA
-- Dice gratis (confirmarlo en la fuente).
+### 2026-12-28 · https://www.instagram.com/p/Dhgck7klB3P/
 
-> ¡Último show del año! 🖤✨ Y es nuestro BLACK MONDAY
-> Por qué nada como cerrar el año riendonos de las desgracias ajenas 😎
-> ¡Vení a disfrutar de este show completamente GRATIS!
-> 🎙️ Comediantes:
-> mpiva13 ramiroberda rodricasiblanco soyagustinaelin
-> 🎤 MC: unadanyahi
-> 📍 Lugar: Aguirre 700, CABA
-> Reservá ya por DM o en el link que está en la bio 👆🏻🎟️
-> #humornegro #standupbuenosaires #standupshow #buenosaires #humor
+> ⋆｡°✩ ANUARIO 2026 ✩°｡⋆
+> Se termina el año y nos es imposible no estar agradecidos con todo lo que vivimos en la pista.
+> Gracias a lxs artistas que pasaron por acá, al equipo que hace posible cada fecha y a ustedes, que vinieron, bailaron y volvieron. Este mes cumplimos cuatro años y los festejamos como más nos gusta, con la pista llena.
+> Les dejamos algunos highlights de lo que fue nuestro año ˖ ࣪⊹
 
-### 2026-12-25 · https://www.instagram.com/reel/DhYpuZWR-cn/
-- Lugares: Lugar: Aguirre 700, CABA
-- Dice gratis (confirmarlo en la fuente).
+## @teatrobuenosaires (Meta)
 
-> La única pregunta que te hacemos es: ¿Que hacés este lunes? 🤔 Y si tu respuesta es: "No sé" ¡Te tenemos la solución!
-> Show de Stand Up con entrada GRATIS 🙌🏻✨
-> 📅¿Cuándo?: Todos los lunes
-> ⏰Horario: 20.30hs
-> 📍Lugar: Aguirre 700, CABA
-> Ya podés reservar por DM o por el link que está en la bio 🎟️👆🏻
-> #buenosaires #standupbuenosaires #humorcomedia #quehacerunlunesenbuenosaires #standupshow
+### 2026-12-29 · https://www.instagram.com/reel/DhjI14NhvWG/
 
-### 2026-12-24 · https://www.instagram.com/reel/DhWPEIGA5Qf/
-- Lugares: Lugar: Aguirre 700, CABA
-- Dice gratis (confirmarlo en la fuente).
+> Cerramos el 2026 con el agradecimiento a las compañías, los equipos técnicos, los docentes, los alumnos y, sobre todo, a cada espectador que eligió nuestra sala para compartir el hecho teatral.
+> Próximamente el gran estreno de 2027 con nuevas funciones, proyectos y encuentros en escena.
+> ¡Feliz año nuevo! Nos vemos en el teatro.
+> 🎭 Conocé la programación en teatrobsas.com.ar (link en el perfil).
+> #teatrobuenosaires #teatroargentino  #teatroindependiente #callecorrientes
 
-> La única pregunta que te hacemos es: ¿Que hacés este lunes? 🤔 Y si tu respuesta es: "No sé" ¡Te tenemos la solución!
-> Show de Stand Up con entrada GRATIS 🙌🏻✨
-> 📅¿Cuándo?: Todos los lunes
-> ⏰Horario: 20.30hs
-> 📍Lugar: Aguirre 700, CABA
-> Ya podés reservar por DM o por el link que está en la bio 🎟️👆🏻
-
-### 2026-12-24 · https://www.instagram.com/p/DhVigLOGzuI/
-
-> Una semana más, otro bello show ✨💅🏻
-> Gracias a todos por venir 🫂
-> ¡Se viene el último show del año! No podés faltar 👀
-> 🎤 Comediantes - La Previa:
-> nico_ruizbj soyenzomartin joseka.standup
-> 🎙️ Comediantes - Menos Lunes:
-> soyagustinaelin _sopitaparaguaya
-> ✨MC: unadanyahi
-> ¡Ya podés reservar para el próximo show! 💅🏻
-> Por el link de la bio o por DM 🎟️👆🏻
-> #quehacerunlunesenbuenosaires
-> #quehacerenbuenosaires #buenosaires #standupbuenosaires #standupshow
-
-## @prez.jazz (Meta)
-
-### 2026-12-24 · https://www.instagram.com/p/DhVC7g-uO8q/
-
-> federico.olschansky
-> arturopuertas
-> germanboco
-
-### 2026-12-24 · https://www.instagram.com/p/DhVCtxTNoed/
-
-> aboiarsky
-> abel.rogantini
-> flavio_a_romero
-> fermorenou
-
-### 2026-12-24 · https://www.instagram.com/p/DhVCg8OhEGQ/
-
-> julia.moscardini.musica
-> ernestojodos
-> ph: mariano.salomon
-
-### 2026-12-24 · https://www.instagram.com/p/DhVBSEHvE6F/
-
-> fidemakon
-> cruisewithpaula
-> wendyfloresrain
-> maia.korosec
-> sebastianloaizagarcia
-
-## @bebopclub (Meta)
-
-### 2026-12-30 · https://www.instagram.com/p/Dhlkzwdkp7T/
-
-> #BRAZIL | UN VIAJE MUSICAL POR BRASIL | BA JAZZ EXPERIENCE PRESENTA A IVÁN BURASCHI 4TET
-> 🔻entradas en bebopclub.com.ar
-> ¡Un viaje por los ritmos, las melodías y las grandes canciones de Brasil!
-> De Río de Janeiro a Bahía, de los botecos a los clásicos inolvidables del cancionero brasileño, BA Jazz Experience nos invita a recorrer la obra de Chico Buarque, Gilberto Gil, Caetano Veloso, Djavan y Milton Nascimento, entre otros grandes referentes.
-> Desde la bossa nova hasta el samba y la MPB, el cuarteto liderado por Iván Buraschi Bernasconi propone un encuentro con la riqueza musical de Brasil y su…
-
-### 2026-12-30 · https://www.instagram.com/p/DhlkvxSEgZh/
-- Fechas que menciona: 9 y 10 de enero
-
-> JOY BROWN SEXTET
-> 9 y 10 de enero | Cuatro funciones
-> 🔻entradas en bebopclub.com.ar
-> ¡Una destacada voz de la escena jazzística de Nueva York llega a Bebop Club!
-> En el marco de Summertime 2027, Joy Brown se presenta junto a cinco grandes músicos argentinos para ofrecer cuatro conciertos que celebran la tradición del jazz vocal.
-> Criada entre las sonoridades del gospel e influenciada por figuras como Nina Simone, Sarah Vaughan y Billie Holiday, Brown desarrolló una identidad artística propia que profundizó junto al legendario pianista y maestro Barry Harris.
-> En su encuentro con la escena argentina…
-
-### 2026-12-30 · https://www.instagram.com/p/Dhlkp-rEqAI/
-
-> MALOSETTI TRIO | ADELANTA NEXUS
-> 🔻entradas en bebopclub.com.ar
-> ¡Javier Malosetti regresa a Bebop Club para adelantar NEXUS, su nuevo trabajo discográfico!
-> Uno de los grandes referentes del jazz y la fusión en Argentina presenta su nuevo proyecto en formato de power trío, acompañado por Bruno Di Lorenzo y Mateo Ottonello.
-> Con el jazz, el blues y la fusión como ejes musicales, la formación combina nuevas composiciones con reversiones de temas de su extensa discografía, explorando las posibilidades sonoras de la guitarra, el bajo y la batería.
-> Con una trayectoria que incluye colaboraciones con Lu…
-
-### 2026-12-30 · https://www.instagram.com/p/DhlkbJ8kjNF/
-
-> DEBORAH DIXON & LUCIANA PALACIOS | JUNTAS
-> 🔻entradas en bebopclub.com.ar
-> ¡Dos grandes voces se encuentran en el escenario de Bebop Club!
-> Deborah Dixon y Luciana Palacios se conocieron en las filas del Indio Solari y, desde entonces, comparten música y escenarios como integrantes de Los Fundamentalistas del Aire Acondicionado.
-> Con la potencia del blues y el jazz de Deborah y la sensibilidad del soul de Luciana, ambas artistas se reúnen por primera vez en un espectáculo propio, entrelazando sus estilos y recorriendo clásicos de distintos géneros y de todos los tiempos.
-> Una noche para disfrutar d…
-
-### 2026-12-30 · https://www.instagram.com/p/DhlkT6BEvSz/
-- Fechas que menciona: 14 y 25 de enero
-
-> DOMINIC MILLER | SUMMERTIME 2027
-> 7, 14 y 25 de enero
-> 🔻entradas en bebopclub.com.ar
-> ¡Dominic Miller regresa a Bebop Club en el marco de Summertime 2027!
-> El reconocido guitarrista y compositor, mundialmente conocido por su extensa colaboración con Sting, presentará DIANA, su nuevo álbum para el prestigioso sello alemán ECM Records, junto a un cuarteto internacional.
-> Con una extraordinaria trayectoria como solista, Miller ha desarrollado un lenguaje musical propio en el que confluyen el jazz, la música de cámara y distintas tradiciones musicales.
-> DIANA, su cuarto álbum para ECM, está dedicado a …
-
-### 2026-12-30 · https://www.instagram.com/p/DhlkJpQkkzv/
-- Fechas que menciona: 6 de enero, 13 de enero, 20 de enero, 27 de enero
-
-> BEBOP R&B COLLECTIVE | TODOS LOS MIÉRCOLES DE ENERO
-> 22:30 h
-> 🔻entradas en bebopclub.com.ar
-> ¡Seis grandes voces, dos formaciones y todo el universo del R&B y el soul en Bebop Club!
-> Bajo la dirección artística de Lolita Fiamma, Bebop R&B Collective propone un recorrido por el legado de los grandes arquitectos del género: Michael Jackson, Stevie Wonder, Anita Baker, Sade, Brandy, D’Angelo, Erykah Badu, Chaka Khan, Meshell Ndegeocello y Kim Burrell, entre otros.
-> Acompañadas por una banda residente, dos formaciones de cantantes se alternarán a lo largo del mes, con repertorios especialmente diseñad…
-
-### 2026-12-30 · https://www.instagram.com/p/DhlkFuIkrsx/
-
-> THE ELLA FITZGERALD SONGBOOK | BARBIE MARTÍNEZ + ROMÁN OSTROWSKI TRÍO | CON EZEQUIEL DUTIL Y BRUNO VARELA
-> 🔻entradas en bebopclub.com.ar
-> ¡Vuelve el ciclo Great American Singers a Bebop Club!
-> Cada miércoles de enero, Barbie Martínez nos invita a recorrer el repertorio de las grandes voces que marcaron la historia del jazz.
-> En esta oportunidad, la cantante rinde homenaje a la inigualable Ella Fitzgerald, una de las intérpretes más emblemáticas del género, reconocida por su extraordinaria capacidad de improvisación, su virtuosismo vocal y su inconfundible swing.
-> Acompañada por el trío de Román Os…
-
-### 2026-12-30 · https://www.instagram.com/p/DhlkA1IksqO/
-
-> 1950 CHICAGO BLUES | BEBOP SUMMER BLUES SESSIONS | HOSTED BY BLUES CREW
-> 🔻entradas en bebopclub.com.ar
-> ¡Un viaje a la época dorada del blues eléctrico de Chicago!
-> En el marco de Bebop Summer Blues Sessions, Blues Crew presenta The Real Chicago Blues Experience, un espectáculo que recrea el sonido, la estética y la energía del blues de los años 50.
-> Con un repertorio dedicado a grandes referentes como Muddy Waters, Little Walter, Jimmy Rogers y Willie Dixon, la agrupación recupera el espíritu de las legendarias grabaciones de Chess Records.
-> Liderada por Junior Binzugna, Blues Crew es una de las …
-
-### 2026-12-30 · https://www.instagram.com/p/DhljrohEthq/
-
-> WAYNE KRANTZ | CON MARTÍN VARELA Y TOMY SAINZ
-> 🔻entradas en bebopclub.com.ar
-> ¡Uno de los guitarristas más singulares e innovadores de la escena instrumental contemporánea llega a Bebop Club!
-> Con una extensa trayectoria internacional y colaboraciones con figuras como Steely Dan, Michael Brecker, Billy Cobham y Donald Fagen, Wayne Krantz ha desarrollado un lenguaje musical propio en el que confluyen el jazz, el rock y el funk.
-> En esta oportunidad, el guitarrista estadounidense compartirá escenario con dos destacados músicos argentinos: Martín Varela y Tomy Sainz.
-> En formato de trío, sus composic…
-
-### 2026-12-30 · https://www.instagram.com/p/DhljbyMkvgt/
-
-> BEBOP BIG BAND | LUNES DE ENERO
-> 🔻entradas en bebopclub.com.ar
-> ¡Los lunes son de orquesta en Bebop Club!
-> 16 músicos en escena y toda la potencia de la Era Dorada del Swing.
-> Bajo la dirección de Mariano Loiácono, la Bebop Big Band reúne a destacados solistas de la escena local para revivir el espíritu de las grandes orquestas que marcaron la historia del jazz.
-> Desde Duke Ellington y Count Basie hasta la tradición contemporánea de las big bands, la formación propone un recorrido por clásicos inmortales, recuperando la energía, la elegancia y el swing de estas grandes orquestas.
-> Todos los lunes d…
-
-### 2026-12-30 · https://www.instagram.com/p/DhljTPAkl5e/
-
-> SEBASTIÁN LOIÁCONO / SEBASTIÁN CHAMES | THE MUSIC OF THELONIOUS MONK
-> 🔻entradas en bebopclub.com.ar
-> ¡Celebramos la música de uno de los compositores más originales e influyentes de la historia del jazz!
-> Tras su encuentro musical en Madrid y una gira por España en 2024, el saxofonista Sebastián Loiácono y el pianista Sebastián Chames vuelven a compartir escenario para rendir homenaje a Thelonious Monk.
-> Con un repertorio dedicado a su extraordinaria obra, el cuarteto propone explorar la riqueza armónica, la singularidad rítmica y la libertad creativa que caracterizaron el lenguaje musical de Mon…
-
-### 2026-12-30 · https://www.instagram.com/p/DhljNw2krBy/
-
-> SAMURAI | LA MÚSICA DE DJAVAN | MASTROSTÉFANO – RODRÍGUEZ – CIMINELLI – FARES – ROTUNNO
-> 🔻entradas en bebopclub.com.ar
-> ¡Celebramos la música de uno de los grandes referentes de la canción brasileña!
-> Cinco músicos argentinos se reúnen en Bebop Club para rendir homenaje a Djavan, artista que supo construir un lenguaje musical propio combinando la MPB, la bossa nova, el samba, el jazz y el pop.
-> Samurai propone un recorrido por las distintas etapas de su trayectoria, explorando la riqueza melódica, la sofisticación armónica y la sensibilidad que distinguen sus composiciones.
-> Una noche para disfrut…
-
-## @theloniousbuenosaires (Meta)
-
-### 2026-12-28 · https://www.instagram.com/p/Dhf35iOzcdV/
-
-> SWINGIN’ SESSIONS NYC
-> ft. Jacob Artved (USA)
-> Entradas disponibles en entradasonline.com.ar
-> Thelonious Club · Nicaragua 5549 · Palermo
-> Domingo, 10 enero · Doble función
-> Primera función
-> Show 19:00 hs · Puerta 18:30 hs
-> Segunda función
-> Show 21:30 hs · Puerta 21:00 hs
-> El guitarrista danés Jacob Artved llega a Thelonious para compartir dos funciones junto a Tomás Martínez en saxo, Federico Avaca en contrabajo y Teo Pérez en batería. Un encuentro dedicado al swing y al lenguaje del jazz, con una formación de saxo, guitarra, contrabajo y batería.
-> Nacido en Copenhague y radicado en Nueva York, Artved t…
-
-## @jazzvoyeurba (Meta)
-
-### 2026-12-30 · https://www.instagram.com/p/DhlxYqWilaD/
-- Fechas que menciona: 6 de enero
-
-> 📅 MIE 6 de ENERO ☆ MARTIN NEVIN TRIO
-> DISCOVERING NEW MUSIC
-> Miércoles — 🎟️ Promo 2x1 en tickets
-> MARTIN NEVIN TRIO – NEVIN, LEIBSON, CAVA
-> DISCOVERING NEW MUSIC
-> Desde Brooklyn, Nueva York, llega a Jazz Voyeur Club el contrabajista y compositor Martin Nevin, protagonista de nuestro primer miércoles de Discovering New Music del año.
-> Con una trayectoria internacional que incluye colaboraciones con figuras de la talla de Albert «Tootie» Heath, Billy Hart, Ethan Iverson, Greg Osby, Aaron Parks y Sam Gendel, Nevin desarrolla una singular faceta como compositor en la que confluyen el jazz, el blues y …
-
-### 2026-12-30 · https://www.instagram.com/reel/DhlrI0ATjQr/
-
-> ÚLTIMAS HORAS!  Votá que los ganadores serán los más votados por Uds.
-> 📸 Concurso de fotografía JAZZ VOYEUR
-> votá en nuestra web 👉 jazzvoyeur.com.ar
-> #jazzvoyeurclub #concursofotografía
-
-### 2026-12-30 · https://www.instagram.com/reel/DhlG6rmOv-5/
-
-> Jugo de 🍅 frío??? En el #JazzVoyeurClub.?
-> Homenaje al Rock Nacional, incognitabigband
-> El rock argentino toma otra dimensión con Incognita Big Band. Bajo la dirección de Luis Sirimarco, la banda presentó su nuevo show con arreglos originales para gran formación sobre la música de Spinetta, García, Cerati, Bertoldi y más.
-> Dirección: Luis Sirimarco.
-> Saxos: Exquiel Brito, Lorenzo Lobozco, Catriel Rodríguez, Elías Domingues y Pablo de la Cruz Martínez Roca.
-> Trombones: Luciana Bustamante y Héctor Páez.
-> Trompetas: Emiliano Acuña, Joan Scotto y Matías Gassman.
-> Flauta: Gabriel Bertoldi.
-> Guitarras: Fab…
-
-### 2026-12-29 · https://www.instagram.com/p/DhjaTJYuGSy/
-- Fechas que menciona: 5/5
-
-> "NY en Baires. Excelentes músicos internacionales y rica comida y buenos tragos."
-> Food: 5/5 |  Service: 5/5 |  Atmosphere: 5/5
-> ★★★★★ Google Review
-> Live music and beyond 🎶
-> #LUXURYJAZZYDINNERS
-> 👉 Jazzvoyeur.com.ar
-> #jazzclub #soulmatters #meliarecoleta
-
-### 2026-12-29 · https://www.instagram.com/p/DhjMli8jHEU/
-- Fechas que menciona: 5 de enero
-
-> 📅 MAR 5 de ENERO  ALWAYS COOL ☆ SADE & JAZZ
-> Martes: el día más cool de la semana
-> 2x1 en 🍸 Dry Martini toda la noche
-> SADE & JAZZ — ALWAYS COOL
-> Martes: el día más cool de la semana.
-> 2×1 en Dry Martini durante toda la noche. 🍸
-> Sade & Jazz vuelve a traer al Jazz Voyeur  las canciones de Sade en versiones que ponen en primer plano el jazz, la sutileza y el pulso de su música. «Smooth Operator» y «Paradise» forman parte de un repertorio que el grupo lleva a su propio lenguaje, con invitados especiales para esta presentación.
-> Darinka en voz y flauta traversa, Wendy Flores en teclado y coros, Maia …
-
-### 2026-12-28 · https://www.instagram.com/reel/Dhgr8XtOZP9/
-
-> LUNES ON 🔥
-> CHAPLIN
-> Cine mudo con música en vivo por Juan Nevani
-> El humor, la ternura y la mirada humanista del inolvidable Carlitos llegan a Jazz Voyeur Club en una función de cine mudo con música en vivo. El pianista, compositor y cantante Juan Nevani acompaña al piano la proyección de “A Dog’s Life” (Vida de perros), recuperando la tradición de las primeras salas de cine, donde cada escena encontraba su pulso en la interpretación de un músico.
-> La gestualidad de Chaplin y su manera de contar grandes historias sin palabras se encuentran con la música tocada en el momento: una invitación a red…
-
-### 2026-12-28 · https://www.instagram.com/p/DhgnytsiJOt/
-- Fechas que menciona: 4 de enero
-
-> 📅 LUN 4 DE ENERO ☆ JAZZ N’ BEATLES
-> LUNES ON 🔥
-> SHOW ESPECIAL
-> Un clásico de Jazz Voyeur regresa en una edición especial de LUNES ON
-> Desde hace varios años, Jazz N’ Beatles forma parte de la historia del club, conquistando al público con una propuesta tan delicada como original: redescubrir las canciones de The Beatles desde la libertad, la improvisación y la sensibilidad del jazz.
-> Profundos admiradores del universo Beatle, Camila Buch y Juan Nevani transforman sus canciones favoritas a través de arreglos propios, juegos vocales y un diálogo íntimo entre guitarra y piano. Melodías inolvidables …
-
-### 2026-12-27 · https://www.instagram.com/p/DheGyANF1ic/
-
-> Llega el 2027!!! Un año mas compartiendo LIVE MUSIC & BEYOND en el #JazzVoyeurClub ✨🥂
-> si te suscribís al NEWSLETTER, podes recibir la programación por mail, junto con #PROMOS especiales (solo para suscriptores).
-> Visita: ☞ JAZZVOYEUR.COM.AR y no te pierdas ninguna de nuestras noches de Live music & Beyond! 🎶
-> since 2006
-> #LUXURYJAZZYDINNERS 🍸🍴🎺
-> Open:
-> 📆 ☆TODOS LAS NOCHES☆.
-> ver carta completa & tickets:
-> 👉 jazzvoyeur.com.ar
-> en .Melia Recoleta Plaza
-> 🏆 WorldTravelAwards 2025 & 2026
-> "Argentina's Leading Boutique Hotel".
-> distritobafa fmblackie
-> #soulmatters #jazzvoyeurclub #luxurylifestyle
-
-### 2026-12-27 · https://www.instagram.com/p/DheGi5lpZ0f/
-
-> Llega el 2027!!! Un año mas compartiendo LIVE MUSIC & BEYOND en el #JazzVoyeurClub ✨🥂
-> si te suscribís al NEWSLETTER, podes recibir la programación por mail, junto con #PROMOS especiales (solo para suscriptores).
-> Visita: ☞ JAZZVOYEUR.COM.AR y no te pierdas ninguna de nuestras noches de Live music & Beyond! 🎶
-> since 2006
-> #LUXURYJAZZYDINNERS 🍸🍴🎺
-> Open:
-> 📆 ☆TODOS LAS NOCHES☆.
-> ver carta completa & tickets:
-> 👉 jazzvoyeur.com.ar
-> en .Melia Recoleta Plaza
-> 🏆 WorldTravelAwards 2025 & 2026
-> "Argentina's Leading Boutique Hotel".
-> distritobafa fmblackie
-> #soulmatters #jazzvoyeurclub #luxurylifestyle
-
-### 2026-12-27 · https://www.instagram.com/reel/DheE9N0jrf2/
-
-> LIVE MUSIC & BEYOND 🥂
-> si te suscribís al NEWSLETTER, podes recibir la programación por mail, junto con #PROMOS especiales (solo para suscriptores).
-> Visita: ☞ JAZZVOYEUR.COM.AR y no te pierdas ninguna de nuestras noches de Live music & Beyond! 🎶
-> since 2006
-> #LUXURYJAZZYDINNERS 🍸🍴🎺
-> Open:
-> 📆 ☆TODOS LAS NOCHES☆.
-> ver carta completa & tickets:
-> 👉 jazzvoyeur.com.ar
-> en .Melia Recoleta Plaza
-> 🏆 WorldTravelAwards 2025 & 2026
-> "Argentina's Leading Boutique Hotel".
-> distritobafa fmblackie
-> #soulmatters #jazzvoyeurclub #luxurylifestyle
-
-### 2026-12-27 · https://www.instagram.com/p/DheC_xoCZe0/
-- Fechas que menciona: 3 de enero
-
-> 📅 DOM 3 de ENERO ☆ LA MÚSICA DE WAYNE SHORTER ☆  Dourge · Michelini · Rogantini · Alejandro
-> SUNDAY FUNDAY 🌞
-> LA MÚSICA DE WAYNE SHORTER
-> Dourge · Michelini · Rogantini · Alejandro
-> La música de uno de los compositores más importantes de la historia del jazz en el Jazz Voyeur Club. Carlos Michelini, Abel Rogantini, Diego Alejandro y Paul Dourge se reúnen para celebrar el universo de Wayne Shorter, con un repertorio que recorre distintas etapas de su obra.
-> Desde su aporte decisivo al célebre quinteto de Miles Davis y sus discos como líder hasta la aventura eléctrica de Weather Report, grupo que c…
-
-### 2026-12-26 · https://www.instagram.com/p/DhbyWGcEqfs/
-- Fechas que menciona: 2 de enero
-
-> 📅 SAB 2 DE ENERO 2330 hs  TRASNOCHE · NEW ORLEANS PARTY . Lucho Pellegrini
-> TRASNOCHE! Round About Midnight 🌙:
-> Round about Midnight, nuestra trasnoche de sábados en Jazz Voyeur Club se enciende con “New Orleans Party”, una celebración colectiva donde el swing, la improvisación y la interacción con el público son parte esencial de la experiencia.
-> Con su energía arrolladora y su gran capacidad para conectar con la audiencia, Lucho Pellegrini lidera una propuesta vibrante que recupera el espíritu festivo de Nueva Orleans y lo trae al formato íntimo y eléctrico del club. Una noche pensada tanto p…
-
-## @virasoro_bar (Meta)
-
-### 2026-12-28 · https://www.instagram.com/p/DhgSqDph0Cp/
-- Fechas que menciona: 2 de enero
-
-> 👉 DOBLE FUNCION Puertas 20 hs y 22:30 hs – Espectaculos 20:30 hs y 23 hs
-> 📅 Sabado 2 de enero
-> ▪️CARLOS MICHELINI▪️
-> 🎷 Carlos Michelini: saxo
-> 🎹 Cirilo Fernandez: piano
-> 🎻 Flavio Romero: contrabajo
-> 🥁 Juan Martin Rodriguez: bateria
-> Entrada $21000
-> 📲Reservas de localidades: 11 3577 6807 (WhatsApp)
-> 💺Las ubicaciones son por orden de llegada.
-> 🍷Consumo minimo.
-> #jazztodoelaño #virasorobardejazz #jazzargentino #virasoroendirecto #jazzendirecto LiveShow
-
-### 2026-12-27 · https://www.instagram.com/p/DhdlWQxTgIL/
-- Fechas que menciona: 30 de diciembre
-
-> 👉 DOBLE FUNCION Puertas 19:30 hs y 22 hs – Espectaculos 20 hs y 22:30 hs
-> 📅 Miercoles 30 de diciembre
-> ▪️NDEZ TRIO▪️
-> 🥁 Pipi Piazzolla: bateria
-> 🎹 Cirilo Fernandez: piano
-> 🎻 Mariano Sivori: contrabajo
-> Entrada $21000
-> 📲Reservas de localidades: 11 3577 6807 (WhatsApp)
-> 💺Las ubicaciones son por orden de llegada.
-> 🍷Consumo minimo.
-> #jazztodoelaño #virasorobardejazz #jazzargentino #virasoroendirecto #jazzendirecto LiveShow
-
-## @swingcity.ba (Meta)
-
-### 2026-12-28 · https://www.instagram.com/p/DhgJYFus5bv/
-- Lugares: Av. Scalabrini Ortiz 103, CABA
-- Fechas que menciona: 11/1, 18/1, 25/1, 1/2
-
-> Este verano, los lunes se apagan las luces y se enciende La Moviola 🎞️, el ciclo de cine clásico de Swing City.
-> Cuatro lunes para viajar a la época dorada de los musicales. Antes de cada peli, Betania Vidal nos cuenta lo que hay que saber para disfrutarla todavía más.
-> 🎥 Programación
-> 11/1 · Stormy Weather
-> 18/1 · Carefree, con Fred y Ginger
-> 25/1 · On the Town, con Gene Kelly en los años 40
-> 1/2 · An American in Paris, el mega musical de los 50
-> 🕗 20 h intro · 20.30 h proyección
-> 🎟️ Entrada: $ 7 mil
-> 📍 Av. Scalabrini Ortiz 103, CABA
-> Coordina: Lu Castro
-> Abierto a todxs: no hace falta bailar ni sa…
-
-### 2026-12-26 · https://www.instagram.com/reel/Dhapkppyv7w/
-- Lugares: Av. Scalabrini Ortiz 103, Villa Crespo. ¡Y los jueves también en Belgrano!
-
-> ☀️ ¡SÚPER PROMO DE VERANO: 30% OFF en tu primer pack de clases! 💃
-> ¿Todavía no viniste a bailar a Swing City? ¡Esta es tu oportunidad!
-> Si nunca tomaste clases con nosotrxs, tenés un 30% de descuento en tu primer pack de clases.
-> No necesitás experiencia previa ni venir con pareja. ¡Solo ganas de bailar!
-> 📍 Av. Scalabrini Ortiz 103, Villa Crespo. ¡Y los jueves también en Belgrano!
-> 💌 Escribinos ¡y aprovechá la promo!
-
-## @borges1975.espacio.cultural (Meta)
-
-### 2026-12-28 · https://www.instagram.com/p/DhgJjMaFdAH/
-
-> ¿Un libro más antes de que termine el año? 📚
-> Todavía hay tiempo. Elegimos lecturas cortas para empezar y terminar antes del brindis:
-> 💙 Estuve aquí y me acordé de nosotros, Anna Pacheco. Lo que no se ve del turismo: quiénes trabajan para que otros descansen.
-> 💛 Limbos terrestres, Esteban Feune de Colombi. Dejar la ciudad y aprender a mirar una montaña.
-> 🖤 Tan temprano, Florencia Gattari. Una hermana escribe para reconstruir un vínculo. Íntimo y conmovedor.
-> 🧡 Doce pasos hacia mí, Sofía Balbuena. Noches, excesos y lecturas, contados con total lucidez.
-> 🌵 Cuentos andinos, latinoamericanos y sor…
-
-## @zazu.jazz (Meta)
-
-### 2026-12-29 · https://www.instagram.com/p/DhjHdVBH5dO/
-- Lugares: Av. del Libertador 16118, San Isidro.
-
-> Un encuentro con tu propia música.
-> ¿Estás pensando en un encuentro privado en San Isidro? En Zazu te ofrecemos un espacio íntimo y cálido para compartir con tu gente. Contanos la fecha, la cantidad estimada de invitados y qué te gustaría organizar para conversar sobre disponibilidad y presupuesto.
-> 📍 Av. del Libertador 16118, San Isidro.
-> Consultá por tu evento: www.zazujazz.ar/eventos-privados
-> Consultas por WhatsApp: 11 5880-3360.
-> #ZazuJazz #SanIsidro #ZonaNorte
-
-### 2026-12-27 · https://www.instagram.com/p/DhdGwuIHJ_W/
-- Lugares: Av. del Libertador 16118, San Isidro.
-- Fechas que menciona: 27 de diciembre, hoy
-
-> Hoy nos encontramos en el jardín.
-> Hoy, domingo 27 de diciembre a las 19 h: Groove Up Jazz Band + Amada Little Band, con el Dúo Dío Dudik como anfitrión de las bandas. Un encuentro para despedir el año con música en Zazu Jazz. No se suspende por lluvia.
-> 📍 Av. del Libertador 16118, San Isidro.
-> Información del encuentro: www.zazujazz.ar/agenda/ensambles-diciembre-2026
-> Consultas por WhatsApp: 11 5880-3360.
-> #ZazuJazz #SanIsidro #ZonaNorte
-
-### 2026-12-26 · https://www.instagram.com/p/DhbYq32G-Bt/
-- Lugares: Av. del Libertador 16118, San Isidro.
-
-> Animate a cantar lo que te gusta.
-> Tu repertorio, tu expresión y una clase pensada para vos. En Zazu trabajamos canto de manera individual, con acompañamiento de piano real. Técnica vocal, respiración e interpretación. Consultá días y disponibilidad; los horarios de clases van de 10 a 20 h, sujetos a disponibilidad.
-> 📍 Av. del Libertador 16118, San Isidro.
-> Conocé las clases de canto: www.zazujazz.ar/clases/canto
-> Consultas por WhatsApp: 11 5880-3360.
-> #ZazuJazz #SanIsidro #ZonaNorte
-
-### 2026-12-24 · https://www.instagram.com/reel/DhWVDO4BD8S/
-
-> (sin texto)
-
-## @technobuenosaires (Meta)
+## @elsanmartinctba (Meta)
 
 Sin posts nuevos.
 
-## @crobarclub (Meta)
+## @clubatleticofernandezfierro (Meta)
 
-### 2026-12-30 · https://www.instagram.com/p/DhlvankI38L/
+Sin posts nuevos.
 
-> Así vivimos un sábado que se ganó su lugar entre las noches más top del año.
-> Qué linda fiesta nos regalaron alejandrosergi, erikahalliday y e.tt.a ⭐️
+## @palacioalsina.ba (Meta)
 
-### 2026-12-29 · https://www.instagram.com/p/DhieZDio_bl/
+Sin posts nuevos.
 
-> Se va otro año en el Club, pero qué año! ⭐️ Recibimos a algunos de nuestros artistas favoritos en la cabina.
-> Deslizá para revivir las mejores noches de este año y contanos, ¿cuál fue tu favorita?
-> Un domingo no tan domingo con charlottedewittemusic post ultrabsas.
-> El lunes de Carnaval bailamos con indirapaganotto.
-> 5 horas junto a panpotofficial. Una visita que nunca falla.
-> Qué bien la pasamos con ilario_alicante, cómo nos hizo bailar.
-> La primera vez de kettama en Crobar con toda la esencia de la cultura rave.
-> El primer All Night Long de un amigo de la casa: sampaganini.
-> La magia de los vinilos …
+## @teatrociego (Meta)
 
-### 2026-12-28 · https://www.instagram.com/reel/DhgasW5MWNk/
+### 2026-12-29 · https://www.instagram.com/p/DhjWJFmnwHs/
+- Lugares: Borges 1974, Palermo.
 
-> THE LAST DANCE IS COMING 🪩
-> Si así vamos a arrancar el 2027, que sea 31 de una vez.
-> Últimos tickets en Bombo.
+> En enero abrimos el Parador Teatro Ciego: un lugar en Palermo para parar un rato, bajar un cambio y dejar que la oscuridad haga lo suyo.
+> Este mes, no te pierdas nuestros estrenos:
+> 🎧 Música Sinestésica · Pink Floyd, The Dark Side of the Moon: sábado 9
+> 🖤 Chakras Obsidiana: domingo 31
+> Las mejores vacaciones se viven con los ojos cerrados.
+> 📍 Borges 1974, Palermo.
+> 🎟️ Conseguí tus entradas en teatrociego.org
 
-### 2026-12-28 · https://www.instagram.com/reel/Dhf772kM74_/
+## @cckonex (Meta)
 
-> Si tenías alguna duda sobre cómo iba a sonar alejandrosergi en el Club, acá tenés la respuesta 💿
-> Parece que vamos a tener que repetirlo :)
+### 2026-12-30 · https://www.instagram.com/p/DhlQN26n8_8/
+- Fechas que menciona: 13 de enero, 14 de enero, 16 de enero, 17 de enero
 
-### 2026-12-24 · https://www.instagram.com/reel/DhVmXOah9UL/
-- Fechas que menciona: 29 de diciembre
+> ¡FINDE REDONDO EN EL KONEX! Un festejo ricotero para celebrar el cumple del Indio y descuentos para disfrutar todos los eventos 💖🇦🇷 Mira el día x día:
+> 📆 UNA NOCHE DE CRISTAL 👉🏽 Miércoles 13 de enero -  20 hs
+> 📌 El espectáculo cruza periodismo, investigación, memoria y teatro para recuperar el valor del testimonio y del documento sonoro. Una propuesta que invita a escuchar, revisar y reconstruir los hechos desde la mirada de quienes estuvieron allí, cuando todavía nadie imaginaba que aquella sería la última noche de Los Redondos. (laultimanochedepatriciorey)
+> 📆 FUTUROCK PRESENTA EL KARAOK…
 
-> El último baile del año junto a dj_carlos_willengton viene con sorpresa :)
-> PARTICIPÁ POR:
-> ✷ 1° premio: 1 vinilo + 2 accesos backstage
-> ✷ 2° premio: 2 accesos backstage
-> ✷ 3° premio: 2 entradas generales
-> Los tres comentarios con más likes se llevarán los premios.
-> Anunciamos a los ganadores el martes 29 de diciembre.
+### 2026-12-29 · https://www.instagram.com/p/DhjFu50CDb4/
+- Fechas que menciona: 13 al 17 de enero, 16 de enero, este finde
 
-## @mauer.ba (Meta)
+> SE VIENE UNA NOCHE RICOTERA 💎
+> La Nac & Rock (lafiestanr_) junto a Etiqueta Negra (etiquetanegratributo) en una fecha única 😉
+> La noche arranca con la fiesta de rocanrol 100% nacional a puro pogo, amigos y los clásicos infaltables, y seguimos con el tributo a Patricio Rey y sus Redonditos de Ricota de la mano de Etiqueta Negra 😈
+> Vení a vivir este finde redondo para festejar al Indio como se merece 👑 mirá todos los eventos que tenemos en homenaje del 13 al 17 de enero en nuestras historias destacadas 😉
+> 📆 Sábado 16 de enero - 22 hs
+> 🔞 Evento apto para mayores de 18 años
+> 🎫 Más info  y ticket…
 
-### 2026-12-29 · https://www.instagram.com/reel/DhiWcOfRHDo/
+### 2026-12-29 · https://www.instagram.com/reel/DhicY-vij2s/
 
-> Cada noche fue un ladrillo.
-> Rompimos lo que había para construir lo que viene.
-> 2027: es acá, es ahora.
+> Ta largo porque pasaron muchas cosasssssssssssss 🤩
+> ¡Gracias por acompañarnos con tanto amor! Felices fiestas amigossssssss 💕🫂
 
-### 2026-12-27 · https://www.instagram.com/reel/Dhd2BbsR-Fe/
+### 2026-12-27 · https://www.instagram.com/reel/DheCPbICpYj/
 
-> La charla, los amigos y la sobremesa es lo de siempre.
-> Lo único que renovamos son los platos.
+> “AÑOS DE SOLEDAD” YA DISPONIBLE COMPLETO EN YOUTUBE
+> Escalandrum (escalandrum) en #ExperienciaPiazzolla 2026
+> 👉🏽 El multipremiado sexteto Escalandrum interpretó su nuevo trabajo Piazzolla 74 que celebra los 50 años de dos álbumes fundamentales de Astor Piazzolla lanzados en 1974: “Reunión
+> Cumbre” y “Libertango”.
+> Integrantes: Daniel “Pipi” Piazzolla en batería, Nicolás Guerschberg en teclados, Mariano Sívori en bajo eléctrico, Gustavo Musso en EWI y saxo alto, Damián Fogiel en saxo tenor y Martín
+> Pantyrer en clarinete bajo y saxo barítono.
 
-### 2026-12-24 · https://www.instagram.com/p/DhVe9zaEee-/
+### 2026-12-24 · https://www.instagram.com/p/DhVIl5xH5wE/
 
-> La familia que elegimos es la que importa.
+> ¡Felices fiestasssss! Gracias por llenar este espacio cada año ❤️‍🔥
+> Esperamos que lo pasen igual de increíble que nosotrxs cuando ustedes nos acompañan 🎄
+
+## @libertadpalacio (Meta)
+
+### 2026-12-29 · https://www.instagram.com/reel/DhioLeZqbXh/
+
+> ▶️✨¡Así disfrutamos el 2️⃣0️⃣2️⃣6️⃣!
+> Del teatro a la danza, de la música barroca a la experimentación sonora, del arte contemporáneo al cine clásico, el Palacio fue escenario de una programación única en la que convivieron tradición e innovación.
+> Fue un año intenso de trabajo en el que compartimos 5.400 actividades, convocamos a 12.000 artistas y recibimos a más de 1.500.000 visitantes.
+> 🙌 Gracias por acompañarnos un año más. ¡Los esperamos en el 2027 para comenzar una nueva temporada juntos!
+
+### 2026-12-26 · https://www.instagram.com/reel/DhbBW0EKAh4/
+- Fechas que menciona: hoy
+
+> 🏖️ Hoy sábado 22:10 por Canal 7 vuelven a sonar esos hits que musicalizaron nuestros veranos. ¡Subí el volumen, se viene Tormentones de verano!
+
+### 2026-12-24 · https://www.instagram.com/reel/DhVy3waqxfE/
+- Fechas que menciona: 24 de diciembre, hoy
+
+> 📺 Hoy 24 de diciembre, a las 22 h, no te pierdas en Canal 7 el concierto “Entre la tierra y el cielo” con Athenas y Patricia Sosa.
+
+## @elrecoleta (Meta)
+
+### 2026-12-30 · https://www.instagram.com/reel/Dhk2vsQx7qQ/
+
+> Gracias por acompañarnos durante todo este 2026, un año que cerramos celebrando el récord más alto de asistencia del siglo XXI: ¡más de 800.000 visitantes!
+> ¡Los esperamos para seguir disfrutando más momentos juntos! ✨
+> Agradecemos también a nuestros sponsors y aliados estratégicos.
+
+### 2026-12-29 · https://www.instagram.com/p/DhiIn5AGU_f/
+- Lugares: Junín 1930 (CABA).
+
+> ✨ ”Teorías Peluche” en Sala 4 ✨
+> Te esperamos para conocer las obras de seis artistas jóvenes que participaron este año de ESTUDIOS PELUCHE-CCR, el programa de acompañamiento para artistas noveles impulsado por minoliti y el Recoleta.
+> Curada por Ad Minoliti, la muestra incluye obras de diversos materiales y formatos realizados por Muriel Barcos murielbarcos, Kali Castro Borsani discaloke, Andrea Da Silva andrea.sdasilva, Yhomara Muñoz yhomara_m, Flore Rodriguez flore_._._ y Luna Sudaca lunasudaca
+> Son propuestas creativas que resultaron de meses de trabajo en un espacio de formación horizontal, …
+
+### 2026-12-28 · https://www.instagram.com/p/DhfzPCKkRai/
+- Lugares: Junín 1930 (CABA)
+
+> 🩸 HOMENAJE A RENATA SCHUSSHEIM 🩸
+> Te esperamos en la Sala Histórica para conocer los míticos trabajos que la artista renataschussheim realizó en el Centro Cultural Recoleta a lo largo de décadas, desde 1984 hasta la actualidad.
+> El espacio temporal de esta sala exhibe fotografías, programas, afiches y catálogos de sus propuestas: desde instalaciones a gran escala como “Travesía” y “Nave”, creaciones junto al actor Jean Luis Casanovas, la icónica producción fotográfica con Charly García y Luis Alberto Spinetta, la curaduría de muestras como “Vinícius….Saravá!”, y la más reciente “Al rojo vivo” …
+
+## @elculturalsanmartin (Meta)
+
+### 2026-12-28 · https://www.instagram.com/reel/DhfqvLENiMr/
+
+> 🎬 Directores de cine | Tamae Garateguy
+> La directora, actriz y productora Tamae Garateguy comparte su manera de pensar el cine, las motivaciones que la llevan a contar historias y sus procesos de creación.
+> Referente del cine de género argentino, a lo largo de su trayectoria exploró distintos lenguajes y registros, desde el thriller y el western hasta la comedia negra, el melodrama y la acción.
+> Su primera película, Pompeya (2010), fue premiada en el Festival Internacional de Cine de Mar del Plata. Entre sus trabajos más recientes se encuentran 10 Palomas (2021), El amarre (2021) y Auxilio (2023…
+
+### 2026-12-26 · https://www.instagram.com/reel/Dha2d4Cpugk/
+
+> 🎨 Artistas en su estudio | Carolina Antoniadis
+> Desde su taller, Carolina Antoniadis nos acerca a su universo creativo, a sus búsquedas y al cruce de materiales y lenguajes que caracterizan su obra.
+> En esta entrevista, la artista comparte experiencias, reflexiones y momentos clave de su trayectoria, y nos invita a descubrir el taller como espacio de exploración y experimentación.
+> 💥 Si todavía no la viste, la entrevista completa está disponible en nuestro canal de YouTube.
+> 📌 Link en bio
+> 📝 Más info en elculturalsanmartin.ar
+
+## @usinadelarte (Meta)
+
+### 2026-12-30 · https://www.instagram.com/reel/DhlQUdNyJA7/
+
+> ¡Gracias por este 2026!
+> Nos reencontramos el año que viene con mucha más cultura, conciertos y actividades para toda la familia.
+> Queremos contarles que durante enero, la Usina permanecerá cerrada. Nos estamos preparando para volver a encontrarnos muy pronto.
+> Próximamente anunciaremos las fechas de reapertura.
+> ¡Gracias por acompañarnos!
+
+### 2026-12-29 · https://www.instagram.com/reel/Dhiwrhzzaey/
+
+> ¡Cerramos el año a pura creatividad!
+> A lo largo de 2026, los talleres artísticos fueron espacios  para explorar distintas disciplinas, experimentar con materiales y poner en práctica nuevas ideas. Cada fin de semana, grandes y chicos se encontraron con propuestas diferentes, con actividades de dibujo, intervenciones con color y creación de piezas propias, para aprender haciendo y descubrir nuevas formas de expresarse.
+> ¡Gracias por hacerlo posible!
+> ¡Nos vemos el próximo año con nuevas ideas y muchas ganas de crear!
+> Gracias por acompañarnos filgo plasticola_ok arcillaschilavertsa
+
+### 2026-12-29 · https://www.instagram.com/reel/Dhif2DKy2kH/
+
+> ¡Un año de juegos en el Ludo-Espacio!
+> Durante este 2026, el Ludo-Espacio fue un lugar para encontrarse y compartir momentos lúdicos, entre juegos de mesa, propuestas para distintas edades y desafíos para poner a prueba la imaginación y la estrategia.
+> Gracias a todos los que se acercaron y, especialmente, a quienes hicieron posible esta propuesta y nos acompañaron durante todo el año.
+> ¡Nos reencontramos el año que viene para seguir jugando!
+> Gracias por acompañarnos juegologia adventuramaweb elmundodeljugueteoficial toycojuegos
+
+## @elrojasuba (Meta)
+
+### 2026-12-30 · https://www.instagram.com/p/DhlozHfDYBI/
+- Fechas que menciona: 15 de febrero, 16 de febrero, 18 de febrero, 25 de febrero, 3 de marzo
+
+> 💃 Este #verano2027 el cuerpo también aprende ¿Te animás a bailar?
+> Te invitamos a descubrir nuevos ritmos, explorar movimientos y conectar con otras culturas a través de nuestros cursos de Danzas Étnicas, #Tango y #Folklore 📌
+> 👉 No importa si tenés experiencia o si querés dar tus primeros pasos. ¡Siempre es un buen momento para bailar!
+> Elegís el tuyo y te anotás en nuestra web con un clic 🎯
+> ¡Así de fácil!
+> 🕺 Tango. Nivel intermedio (técnica, ritmo y musicalidad)
+> Inicio: 15 de febrero
+> 🕺 #Danza Afro. Simbología de #Orixás
+> Inicio: 16 de febrero
+> 🕺 Salsa y #Bachata. Ritmos de Cuba y del Caribe
+> …
+
+### 2026-12-30 · https://www.instagram.com/reel/DhlSCluDhXr/
+- Lugares: martes de 19:00 a 21:00 · viernes de 19:00 a 21:00
+- Fechas que menciona: 16 de febrero, 19 de febrero
+
+> #cursos
+> Preparación, modelado y análisis de datos con #Excel 📌
+> 👉 Capacita: Matias Ticona
+> 📍 martes de 19:00 a 21:00
+> Inicio: 16 de febrero 2027 | Duración: 6 clases 🎯
+> Excel Intermedio 📌
+> 👉 Capacita: Matías Maximiliano Ticona
+> 📍 viernes de 19:00 a 21:00
+> Inicio: 19 de febrero 2027 | Duración: 5 clases 🎯
+> Con entrega de certificado UBA | Centro Cultural Rector Ricardo Rojas 🙌
+> 20% de descuento JUBILADOS y PENSIONADOS | COMUNIDAD UBA 🫶
+> Consultas: alumnosrojas@rojas.uba.ar
+
+### 2026-12-30 · https://www.instagram.com/p/DhktbmBitqt/
+- Lugares: Marzo · Abril · Junio · Julio
+
+> 🥂 2026 está por terminar pero tenemos varias exposiciones previstas para nuestra fotogalería durante 2027. Te anticipamos algunas:
+> 🎞️ ANTICIPO 2027 FOTOGALERÍA 🎞️
+> 📍Marzo
+> 📷 Futugramas: infraleves y machine learning. Reflexiones conceptuales de las imágenes de la contemporaneidad
+> ✨ fabiana_barreda
+> 📍 Abril
+> 📷 La fama era de papel. Fotografía, rostros y memoria en las tapas de revistas de la colección de Juan Cantafio
+> ✨ danielazattara
+> 📍 Junio
+> 📷 Siete pasos. 7 fotógrafos, 7 obras, 7 conversaciones
+> ✨ horadelalba ingriddjensonnart claucebrianart  nescheb danielsobrado  facundofra.ga
+> 📍 Julio
+> …
+
+### 2026-12-29 · https://www.instagram.com/p/DhjCZtBHOjN/
+- Fechas que menciona: 16 de febrero, 19 de febrero, 2 de marzo
+
+> #Verano2027 🏖️
+> 👉 Cursos de #Informática, programación y datos
+> Comienzan en febrero, pero ya podés inscribirte y asegurar tu lugar
+> Con un clic en nuestra web 🎯
+> Mirá 👇
+> 💻 Preparación, modelado y análisis de datos con #Excel
+> Inicio: 16 de febrero
+> 💻 Excel intermedio
+> Inicio: 19 de febrero
+> 💻 Comunicación visual e #IA: diseño con criterio
+> Inicio: 2 de marzo
+> #Cursos con modalidad 💻 virtual (se pueden realizar desde cualquier lugar del 🌎 mundo)
+> 20% de descuento COMUNIDAD UBA 🙌
+> 20% de descuento JUBILADOS | PENSIONADOS 🫶
+> La inscripción se realiza a través de nuestra pagina web https://www.rojas…
+
+### 2026-12-29 · https://www.instagram.com/reel/Dhin2UinF56/
+
+> 🏖️ Este verano, mirá el mundo con otros ojos
+> Dibujar, experimentar, descubrir nuevas técnicas, explorar imágenes y darle forma a tus ideas 🎯
+> 🎨 Cursos de #Verano2027 de Artes Plásticas: una invitación a crear, aprender y dejarte sorprender.
+> Un verano para hacer #arte
+> 👉 Ingresá a https://www.rojas.uba.ar/cursos/categoria/artes-plasticas elegí el tuyo y anotate con un clic
+> #Cursos con modalidad 👥 presencial y 💻 virtual (los virtuales se pueden realizar desde cualquier lugar del 🌎 mundo)
+> 20% de descuento COMUNIDAD UBA 🙌
+> 20% de descuento JUBILADOS | PENSIONADOS 🫶
+> La inscripción se realiza …
+
+### 2026-12-29 · https://www.instagram.com/p/DhiIni8GeiW/
+
+> ✨Mientras nos preparamos para finalizar el año, te adelantamos algo de las exposiciones previstas para el 2027 venidero en nuestra galería de arte.
+> 🖌️ ADELANTOS 2027 GALERÍA DE ARTE
+> 🎨 Marzo ➡️ Retrospectiva 🌟 Sofía Althabe
+> 🎨 Abril ➡️ Imóuyonal [fue para tanto] 🌟 Karina Maddoni
+> 🎨 Junio ➡️ Obras de 🌟 Paula Otegui
+> 🎨 Julio ➡️ Interiores 🌟 Pablo Noce
+> ✍️ Septiembre ➡️ 4º ¡FAH! Festival Argentino de Historieta
+> 🎨 Septiembre ➡️ Aldea Natura. Cada una transita su propia naturaleza 🌟 María Elena Togni y Colectivo de Arte Río Cuarto
+> 🎨 Octubre ➡️ Obras de 🌟 Pablo Sinaí
+> danielazattara salthabe …
+
+### 2026-12-28 · https://www.instagram.com/p/DhgVXeYicdX/
+- Fechas que menciona: 15 de febrero, 16 de febrero, 26 de febrero, 1 de marzo, 4 de marzo, 18 de marzo
+
+> 🤔 ¿Qué vas a aprender este verano?
+> El área de Arte y Humanidades preparo una oferta de cursos maravillosa 🙌
+> Para Adultos +60 y con inscripción abierta en nuestra web 🎯
+> 🧩 Byung-Chul Han y la posmodernidad
+> Inicio: 15 de febrero
+> 🧩 #Arte, sociedad y poder
+> Inicio: 16 de febrero
+> 🧩 Pensar el presente
+> Inicio: 16 de febrero
+> 🧩 Ciudades Espejo. Diálogos de Arte, #Arquitectura y Urbanismo entre Europa y Latinoamérica
+> Inicio: 26 de febrero
+> 🧩 En torno a #Maquiavelo. Análisis de algunos de sus textos
+> Inicio: 1 de marzo
+> 🧩 La moral en los textos de Homero
+> Inicio: 4 de marzo
+> 🧩 ¿Qué entendemos por hist…
+
+### 2026-12-28 · https://www.instagram.com/reel/DhgB5NNlcKf/
+- Lugares: lunes de 19:30 a 21:00
+- Fechas que menciona: 15 de febrero
+
+> #curso Edición de video
+> 👉 Capacita: Sofía Zeta
+> 📍 lunes de 19:30 a 21:00
+>  Inicio: 15 de febrero 2027 | Duración: 4 clases 🎯
+> Con entrega de certificado UBA | Centro Cultural Rector Ricardo Rojas 🫶
+> 20% de descuento JUBILADOS y PENSIONADOS | COMUNIDAD UBA 🙌
+> Consultas: alumnosrojas@rojas.uba.ar
+
+### 2026-12-28 · https://www.instagram.com/reel/Dhfk-wwBlGl/
+
+> Cocina de Autor. Un viaje a la intimidad de la escritura .
+> Idea y conducción: Guillermo Saavedra
+> En esta oportunidad te invitamos a ver en nuestro canal de YouTube el primer capítulo del ciclo, la entrevista completa a Luisa Valenzuela
+> Cocina de autor es un ciclo de doce conversaciones amenas e informales para familiarizar a quienes gustan de la lectura pero no conocen los entretelones del trabajo literario con los pormenores de la escritura.
+> luisavalenzuela26 velador98
+
+### 2026-12-27 · https://www.instagram.com/p/Dhd2Lp-Ebg1/
+- Fechas que menciona: 15 de febrero, 17 de febrero, 19 de febrero, 2 de marzo
+
+> #Verano2027 🏖️ Cursos de #Danza
+> 👉 Elegís el tuyo y te anotás en nuestra web con un clic
+> ¡Así de fácil!
+> Mirá 👇
+> 🕺 Danzas urbanas: movimiento, cultura y expresión
+> Inicio: 15 de febrero
+> 🕺 #Kleintechnique™ para bailarines y estudiantes de danza
+> Inicio: 15 de febrero
+> 🕺 #Taichi y movimientos chinos para la salud y el bienestar
+> Inicio 15 de febrero
+> 🕺 Danza contemporánea. Estrategias para bailar
+> Inicio: 17 de febrero
+> 🕺 Prácticas para el Bienestar. Conexión, Alineamiento y Estiramiento Corporal
+> Inicio: 17 de febrero
+> 🕺 Entrenamiento en espiral: exploraciones en #FlyingLow
+> Inicio: 19 de febrero
+> �…
+
+### 2026-12-27 · https://www.instagram.com/reel/DhdjX63FKB5/
+- Lugares: lunes de 18:00 a 20:00
+- Fechas que menciona: 15 de febrero
+
+> #Curso Actuación 1
+> 👉 Capacita: Darío Levy
+> 📍lunes de 18:00 a 20:00
+> Inicio: 15 de febrero 2027 | Duración: 4 clases 🎯
+> Con entrega de certificado UBA | Centro Cultural Rector Ricardo Rojas 🙌
+> 20% de descuento JUBILADOS y PENSIONADOS | COMUNIDAD UBA 🫶
+> Consultas: alumnosrojas@rojas.uba.ar
+
+### 2026-12-27 · https://www.instagram.com/p/Dhc4Km-CRdz/
+- Fechas que menciona: 16 de diciembre, 18 de julio
+
+> Compartimos esta cita de la novelista británica Jane Austen (16 de diciembre de 1775, Steventon, Hampshire - 18 de julio de 1817, Winchester). Sus obras son consideradas entre los clásicos de la novela inglesa.
