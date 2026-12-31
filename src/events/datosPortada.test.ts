@@ -17,6 +17,18 @@ describe('datos de la portada achicados al armar el sitio', () => {
     expect([...vistasPorEvento(vistasDePortada(analytics).pages, ids)]).toEqual([...vistasPorEvento(analytics.pages, ids)]);
   });
 
+  it('con los ids de la agenda, saca las páginas que no son fichas y las vistas dan lo mismo', () => {
+    const pages = [
+      { pagePath: '/agenda/hoy', screenPageViews: 177 },
+      { pagePath: '/agenda/cur-uno', screenPageViews: 8 },
+      { pagePath: '/agenda/cur-terminado', screenPageViews: 5 },
+      { pagePath: '/agenda/categoria/musica', screenPageViews: 155 },
+    ];
+    const ids = new Set(['cur-uno']);
+    expect(vistasDePortada({ pages }, ids).pages).toEqual([{ pagePath: '/agenda/cur-uno', screenPageViews: 8 }]);
+    expect([...vistasPorEvento(vistasDePortada({ pages }, ids).pages, ids)]).toEqual([...vistasPorEvento(pages, ids)]);
+  });
+
   it('aguanta archivos vacíos', () => {
     expect(vistasDePortada({})).toEqual({ pages: [] });
     expect(interesDePortada({ actualizado: '', ventanaDias: 14, posts: {} }).posts).toEqual({});
