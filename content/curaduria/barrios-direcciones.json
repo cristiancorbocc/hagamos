@@ -94,6 +94,11 @@
   "lat": -34.54669,
   "lng": -58.449446
  },
+ "avenida belgrano 2608": {
+  "barrio": "Balvanera",
+  "lat": -34.61462,
+  "lng": -58.403145
+ },
  "avenida boedo 843": {
   "barrio": "Boedo",
   "lat": -34.623076,
@@ -224,6 +229,16 @@
   "lat": -34.599677,
   "lng": -58.417765
  },
+ "campichuelo 472": {
+  "barrio": "Caballito",
+  "lat": -34.611906,
+  "lng": -58.435204
+ },
+ "carlos calvo 3745": {
+  "barrio": "Boedo",
+  "lat": -34.624501,
+  "lng": -58.41849
+ },
  "castro barros 874": {
   "barrio": "Boedo",
   "lat": -34.622376,
@@ -249,6 +264,11 @@
   "barrio": "Flores",
   "lat": -34.631602,
   "lng": -58.467067
+ },
+ "cochabamba 444": {
+  "barrio": "San Telmo",
+  "lat": -34.623114,
+  "lng": -58.371869
  },
  "defensa 1100": {
   "barrio": "San Telmo",
