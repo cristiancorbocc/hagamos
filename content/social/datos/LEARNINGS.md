@@ -90,7 +90,7 @@
   - Rinde: moldes barrio-que-no (1.38, n=9) · ciudad-numeros (1.22, n=16) · a-o-b (1.06, n=12); temas Experiencia distinta (1.71, n=2) · Barrios (1.51, n=7) · Historia y datos (1.25, n=22); turnos tarde (1.08, n=57); gancho brecha de curiosidad (~264).
   - Cambiar: moldes marca (0.59, n=5) · se-termina (0.75, n=6) · gratis-y-bueno (0.76, n=9); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=173
-  - Rinde: moldes barrio-que-no (1.88, n=9) · ciudad-numeros (1.42, n=18) · a-o-b (1.33, n=13); temas Comer (2.11, n=2) · Salir (1.71, n=2) · Noche (1.49, n=2); turnos tarde (1.06, n=57) · mañana (1.01, n=37); gancho brecha de curiosidad (~122).
+  - Rinde: moldes barrio-que-no (1.89, n=9) · ciudad-numeros (1.42, n=18) · a-o-b (1.34, n=13); temas Comer (2.11, n=2) · Salir (1.71, n=2) · Noche (1.49, n=2); turnos tarde (1.06, n=57) · mañana (1.01, n=37); gancho brecha de curiosidad (~122).
   - Cambiar: moldes se-termina (0.42, n=8) · marca (0.44, n=8) · gratis-y-bueno (0.48, n=13); temas Agenda (0.38, n=8) · Marca (0.43, n=7) · Palermo (0.66, n=6); molde × tema a evitar se-termina × Agenda (0.4, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
@@ -104,7 +104,7 @@
 ## Qué moldes rinden más (2026-12-31)
 
 - 106 piezas con 24 h o más, por alcance, envíos, guardados y vistas. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
-- Moldes (peso para elegir el próximo): barrio-que-no 21 % ↑ · sin-sufrir 20 % ↑ · ciudad-numeros 20 % ↑ · a-o-b 18 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · escapada-sin-auto 2 % · famoso-por-barrio 2 % · marca 2 %.
+- Moldes (peso para elegir el próximo): barrio-que-no 21 % ↑ · sin-sufrir 19 % ↑ · ciudad-numeros 19 % ↑ · a-o-b 19 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · escapada-sin-auto 2 % · famoso-por-barrio 2 % · marca 2 %.
 - Temas que más rinden: Paseos (índice 1.54, n=20) · Barrios (índice 1.45, n=7) · Historia y datos (índice 1.05, n=28).
 - Turnos que más rinden: tarde (índice 1.12, n=34) · noche (índice 1.01, n=51) · mañana (índice 0.79, n=21).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).
