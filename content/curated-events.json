@@ -480,7 +480,8 @@
     "end": "2026-12-31",
     "schedule": "Jueves 31 de diciembre: cena a las 20 h y show a las 22 h.",
     "sourceUrl": "https://laventanaweb.com/es",
-    "sourceName": "La Ventana"
+    "sourceName": "La Ventana",
+    "pago": true
   },
   {
     "free": null,
@@ -499,7 +500,8 @@
     "end": "2026-12-31",
     "schedule": "Jueves 31 de diciembre, a la noche. Hora de inicio a confirmar en la fuente.",
     "sourceUrl": "https://querandi.com.ar/",
-    "sourceName": "El Querandí"
+    "sourceName": "El Querandí",
+    "pago": true
   },
   {
     "free": null,
@@ -561,7 +563,8 @@
     ],
     "schedule": "Jueves 24 y jueves 31 de diciembre, cena. Hora a confirmar en la fuente.",
     "sourceUrl": "https://rouxresto.com/menu-nochebuena.html",
-    "sourceName": "Roux"
+    "sourceName": "Roux",
+    "pago": true
   },
   {
     "free": null,
@@ -738,7 +741,8 @@
     "sourceName": "La Rural",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-30",
-    "cierre": "2027-01-24"
+    "cierre": "2027-01-24",
+    "pago": true
   },
   {
     "id": "cur-viva-frida-malba-2026",
@@ -1347,7 +1351,8 @@
       "2027-01-01"
     ],
     "schedule": "Viernes 25 de diciembre y viernes 1 de enero, almuerzo. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://alvearpalace.com/en/hotel-special-offers/christmas-new-year-brunch/"
+    "sourceUrl": "https://alvearpalace.com/en/hotel-special-offers/christmas-new-year-brunch/",
+    "pago": true
   },
   {
     "free": null,
@@ -1369,7 +1374,8 @@
       "2026-12-31"
     ],
     "schedule": "Jueves 31 de diciembre, de 20 a 2 h.",
-    "sourceUrl": "https://alvearpalace.com/en/hotel-special-offers/new-year-s-eve-dinner/"
+    "sourceUrl": "https://alvearpalace.com/en/hotel-special-offers/new-year-s-eve-dinner/",
+    "pago": true
   },
   {
     "free": null,
@@ -1683,7 +1689,7 @@
     "sourceName": "Gobierno de la Ciudad de Buenos Aires - Deportes",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-21",
-    "free": null
+    "free": true
   },
   {
     "id": "cur-colonia-verano-2027-polideportivo-avellaneda",
@@ -1710,7 +1716,7 @@
     "sourceName": "Gobierno de la Ciudad de Buenos Aires - Deportes",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-21",
-    "free": null
+    "free": true
   },
   {
     "id": "cur-colonia-verano-2027-parque-roca",
@@ -1737,7 +1743,7 @@
     "sourceName": "Gobierno de la Ciudad de Buenos Aires - Deportes",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-21",
-    "free": null
+    "free": true
   },
   {
     "lat": -34.59891,
@@ -1802,7 +1808,8 @@
     "sourceUrl": "https://nicetoclub.com/agenda/",
     "sourceName": "Niceto Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-28"
+    "fetchedAt": "2026-12-28",
+    "pago": true
   },
   {
     "id": "cur-hairspray-coliseo-2027",
@@ -3036,7 +3043,8 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-22",
     "lat": -34.5776,
-    "lng": -58.4167
+    "lng": -58.4167,
+    "pago": true
   },
   {
     "id": "cur-mundo-gea-ecoparque",
@@ -3063,7 +3071,8 @@
       4,
       5,
       6
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "cur-materia-huellas-tiempo-museo-perlotti",
@@ -3183,7 +3192,8 @@
     "end": "2026-12-31",
     "schedule": "Jueves 31 de diciembre, a la noche. Hora a confirmar en la fuente.",
     "sourceUrl": "https://www.alvearicon.com/promociones-hotel-alvear-icon/festive-season-2/",
-    "sourceName": "Alvear Icon Hotel"
+    "sourceName": "Alvear Icon Hotel",
+    "pago": true
   },
   {
     "free": null,
@@ -4216,7 +4226,7 @@
     "barrio": "Recoleta",
     "lat": -34.58629,
     "lng": -58.39153,
-    "free": null,
+    "free": true,
     "start": "2026-12-25",
     "end": "2027-03-31",
     "weekdays": [
@@ -4257,7 +4267,8 @@
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/visitas-guiadas-en-la-casa-de-la-cultura",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-25"
+    "fetchedAt": "2026-12-25",
+    "pago": true
   },
   {
     "id": "cur-visitas-guiadas-museo-casa-carlos-gardel",
@@ -6267,7 +6278,7 @@
     "barrio": "Caballito",
     "lat": -34.61673,
     "lng": -58.43272,
-    "free": null,
+    "free": true,
     "start": "2027-01-05",
     "end": "2027-01-05",
     "schedule": "Martes 5 de enero desde las 18 h. La hora de cierre depende de cada juguetería.",
@@ -6636,7 +6647,8 @@
     "sourceUrl": "https://www.atrapalo.com.ar/entradas/sirenita-una-historia-bajo-el-mar_e4891867/",
     "sourceName": "Atrápalo (Terraza Teatro Bar - Paseo La Plaza)",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-30"
+    "fetchedAt": "2026-12-30",
+    "pago": true
   },
   {
     "id": "cur-folgar-casa-blanca",
@@ -8434,7 +8446,7 @@
     "barrio": "Núñez",
     "lat": -34.53668,
     "lng": -58.46532,
-    "free": null,
+    "free": true,
     "start": "2027-01-02",
     "end": "2027-01-31",
     "recurring": true,
@@ -9276,7 +9288,8 @@
     ],
     "schedule": "Lunes, miércoles, jueves y viernes a las 15 h. Sábados, domingos y feriados a las 15 y a las 17 h. Sin inscripción.",
     "sourceUrl": "https://buenosaires.gob.ar/cultura/museos/museo-larreta/publico-general",
-    "sourceName": "Museo Larreta"
+    "sourceName": "Museo Larreta",
+    "pago": true
   },
   {
     "lat": -34.56111,
@@ -9300,7 +9313,8 @@
     ],
     "schedule": "Primer sábado de cada mes a las 15 h: 2 de enero, 6 de febrero y 6 de marzo. Se suspende por lluvia.",
     "sourceUrl": "https://buenosaires.gob.ar/cultura/museos/museo-larreta/recorridos-por-el-jardin",
-    "sourceName": "Museo Larreta"
+    "sourceName": "Museo Larreta",
+    "pago": true
   },
   {
     "lat": -34.61002,
@@ -9324,7 +9338,8 @@
     ],
     "schedule": "Sábados y domingos a las 14 y a las 18.30 h. Sin reserva.",
     "sourceUrl": "https://buenosaires.gob.ar/cultura/museos/casa-fernandez-blanco/visitas-guiadas-en-la-casa-fernandez-blanco",
-    "sourceName": "Casa Fernández Blanco"
+    "sourceName": "Casa Fernández Blanco",
+    "pago": true
   },
   {
     "lat": null,
@@ -9377,5 +9392,295 @@
     "schedule": "Martes a domingo a las 16 y a las 18 h, con reserva. El idioma cambia según el turno: elegilo al reservar.",
     "sourceUrl": "https://pain-et-vin.com/",
     "sourceName": "Pain et Vin"
+  },
+  {
+    "id": "cur-antes-de-esto-temblaba-hasta-trilce",
+    "title": "Antes de esto, temblaba",
+    "description": "Obra breve y autobiográfica de la compañía Malala Producciones en la que cada función un intérprete distinto lee el texto por primera vez, sin ensayo.",
+    "category": "Teatro",
+    "venue": "Hasta Trilce",
+    "address": "Maza 177",
+    "barrio": "Almagro",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "schedule": "Sábado 9 de enero a las 21 h.",
+    "sourceUrl": "https://hastatrilce.com.ar/programacion/",
+    "sourceName": "Hasta Trilce",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31",
+    "pago": true
+  },
+  {
+    "id": "cur-tata-cedron-repertorios-hasta-trilce",
+    "title": "Juan Tata Cedrón: Repertorios",
+    "description": "Tata Cedrón, con Miguel López en bandoneón, repasa la canción criolla en un concierto a beneficio de la sala.",
+    "category": "Música",
+    "venue": "Hasta Trilce",
+    "address": "Maza 177",
+    "barrio": "Almagro",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "schedule": "Domingo 10 de enero a las 20.30 h. Entrada solidaria.",
+    "sourceUrl": "https://hastatrilce.com.ar/programacion/",
+    "sourceName": "Hasta Trilce",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31"
+  },
+  {
+    "id": "cur-pena-sin-cadenas-cine-en-filmico-hasta-trilce",
+    "title": "Peña Sin Cadenas: cine en fílmico",
+    "description": "Fernando Martín Peña proyecta en fílmico dos películas sorpresa por noche: no se sabe cuáles son hasta que arranca la función.",
+    "category": "Cine",
+    "venue": "Hasta Trilce",
+    "address": "Maza 177",
+    "barrio": "Almagro",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-13",
+    "end": "2027-01-27",
+    "days": [
+      "2027-01-13",
+      "2027-01-20",
+      "2027-01-27"
+    ],
+    "schedule": "Miércoles 13, 20 y 27 de enero, a las 19 y a las 21 h.",
+    "sourceUrl": "https://hastatrilce.com.ar/programacion/",
+    "sourceName": "Hasta Trilce",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31",
+    "pago": true
+  },
+  {
+    "id": "cur-mado-2027-hasta-trilce",
+    "title": "Más allá del olvido: dos clásicos en 35 mm",
+    "description": "La semana del cine recuperado suma dos películas argentinas de los años 40 y 50 proyectadas en copia de 35 milímetros.",
+    "category": "Cine",
+    "venue": "Hasta Trilce",
+    "address": "Maza 177",
+    "barrio": "Almagro",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-19",
+    "end": "2027-01-19",
+    "schedule": "Martes 19 de enero: Filomena Marturano a las 19 h y Casamiento en Buenos Aires a las 21 h.",
+    "sourceUrl": "https://hastatrilce.com.ar/programacion/",
+    "sourceName": "Hasta Trilce",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31",
+    "pago": true
+  },
+  {
+    "id": "cur-brian-chambouleyron-nomade-hasta-trilce",
+    "title": "Brian Chambouleyron: Nómade",
+    "description": "El guitarrista y cantor cruza repertorio tradicional, canción francesa y composiciones nuevas, con contrabajo y batería.",
+    "category": "Música",
+    "venue": "Hasta Trilce",
+    "address": "Maza 177",
+    "barrio": "Almagro",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "schedule": "Sábado 23 de enero a las 21 h.",
+    "sourceUrl": "https://hastatrilce.com.ar/programacion/",
+    "sourceName": "Hasta Trilce",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31",
+    "pago": true
+  },
+  {
+    "id": "cur-ya-somos-grandes-vaka-la-silla",
+    "title": "Ya somos grandes: stand up de Vaka",
+    "description": "Stand up de Vaka sobre lo que pasa cuando toca ser adulto: expensas, impuestos y el resto de la letra chica.",
+    "category": "Teatro",
+    "venue": "La Silla Comedy Club",
+    "address": "Bonpland 800",
+    "barrio": "Chacarita",
+    "lat": -34.59029,
+    "lng": -58.4461,
+    "free": null,
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "schedule": "Sábado 9 de enero a las 21 h.",
+    "sourceUrl": "https://www.eventbrite.com.ar/e/ya-somos-grandes-stand-up-de-vaka-tickets-2008241874507",
+    "sourceName": "La Silla Comedy Club · Eventbrite",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31",
+    "ticketUrl": "https://www.eventbrite.com.ar/e/ya-somos-grandes-stand-up-de-vaka-tickets-2008241874507",
+    "pago": true
+  },
+  {
+    "id": "cur-terapia-rota-stand-up-la-silla",
+    "title": "Terapia rota: stand up",
+    "description": "Stand up sobre solteros y parejas que ya probaron todo para arreglar su vida amorosa.",
+    "category": "Teatro",
+    "venue": "La Silla Comedy Club",
+    "address": "Bonpland 800",
+    "barrio": "Chacarita",
+    "lat": -34.59029,
+    "lng": -58.4461,
+    "free": null,
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "schedule": "Sábado 9 de enero a las 22.30 h.",
+    "sourceUrl": "https://www.eventbrite.com.ar/e/terapia-rota-stand-up-tickets-1980786200848",
+    "sourceName": "La Silla Comedy Club · Eventbrite",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31",
+    "ticketUrl": "https://www.eventbrite.com.ar/e/terapia-rota-stand-up-tickets-1980786200848"
+  },
+  {
+    "id": "cur-annemarie-malba-cine",
+    "title": "Annemarie, documental sobre Annemarie Heinrich",
+    "description": "Mariana Sanguinetti recorre el archivo y la obra de su bisabuela, la fotógrafa Annemarie Heinrich, con testimonios de colegas y familiares.",
+    "category": "Cine",
+    "venue": "MALBA",
+    "address": "Av. Pres. Figueroa Alcorta 3415",
+    "barrio": "Palermo",
+    "lat": -34.57688,
+    "lng": -58.40339,
+    "free": null,
+    "start": "2027-01-07",
+    "end": "2027-01-29",
+    "days": [
+      "2027-01-07",
+      "2027-01-29"
+    ],
+    "schedule": "Jueves 7 y viernes 29 de enero a las 19 h.",
+    "sourceUrl": "https://malba.org.ar/cine/",
+    "sourceName": "MALBA Cine",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31"
+  },
+  {
+    "id": "cur-machado-malba-cine",
+    "title": "Machado, documental sobre un clan de actores",
+    "description": "Julián Tagle retrata a la familia Machado, un clan de actores muy popular en las décadas del 80 y 90.",
+    "category": "Cine",
+    "venue": "MALBA",
+    "address": "Av. Pres. Figueroa Alcorta 3415",
+    "barrio": "Palermo",
+    "lat": -34.57688,
+    "lng": -58.40339,
+    "free": null,
+    "start": "2027-01-07",
+    "end": "2027-01-29",
+    "days": [
+      "2027-01-07",
+      "2027-01-29"
+    ],
+    "schedule": "Jueves 7 de enero a las 21 h y viernes 29 a las 20.30 h.",
+    "sourceUrl": "https://malba.org.ar/cine/",
+    "sourceName": "MALBA Cine",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31"
+  },
+  {
+    "id": "cur-humano-agustin-canolik-orsai",
+    "title": "Humano, magia mental de Agustín Canolik",
+    "description": "Show interactivo de magia mental en el que el público participa, alrededor de la pregunta de qué nos hace humanos.",
+    "category": "Otros",
+    "venue": "Sala Orsai, Paseo La Plaza",
+    "address": "Av. Corrientes 1660",
+    "barrio": "San Nicolás",
+    "lat": -34.60439,
+    "lng": -58.39017,
+    "free": null,
+    "start": "2027-01-07",
+    "end": "2027-01-07",
+    "schedule": "Estrena el jueves 7 de enero. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://www.plateanet.com/obra/32774",
+    "sourceName": "Plateanet",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31",
+    "ticketUrl": "https://www.plateanet.com/obra/32774",
+    "pago": true
+  },
+  {
+    "id": "cur-oido-obsoleto-biblioteca-cafe",
+    "title": "Oído Obsoleto: jazz de los años 20",
+    "description": "Jazz tradicional de los años 20 en un café de Retiro, para escuchar sentado y cerca de la banda.",
+    "category": "Música",
+    "venue": "La Biblioteca Café",
+    "address": "Marcelo T. de Alvear 1155",
+    "barrio": "Retiro",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-07",
+    "end": "2027-01-07",
+    "schedule": "Jueves 7 de enero a las 21 h.",
+    "sourceUrl": "https://www.labibliotecacafe.com.ar/",
+    "sourceName": "La Biblioteca Café",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31"
+  },
+  {
+    "id": "cur-juan-barraza-deslices-chacarerean",
+    "title": "Juan Barraza: Deslices y desmanes",
+    "description": "Juan Barraza presenta Deslices y desmanes en la sala de Chacarerean, en Palermo.",
+    "category": "Teatro",
+    "venue": "Chacarerean Teatre",
+    "address": "Nicaragua 5565",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "schedule": "Sábado 23 de enero a las 20 h.",
+    "sourceUrl": "https://chacarereanteatre.com.ar/news-cats/obras-en-cartel/",
+    "sourceName": "Chacarerean Teatre",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31"
+  },
+  {
+    "id": "cur-nico-fernandez-miranda-chacarerean",
+    "title": "Nicolás Fernández Miranda: Hackeá tu cerebro",
+    "description": "Nicolás Fernández Miranda presenta Hackeá tu cerebro en la sala de Chacarerean, en Palermo.",
+    "category": "Otros",
+    "venue": "Chacarerean Teatre",
+    "address": "Nicaragua 5565",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-24",
+    "end": "2027-01-24",
+    "schedule": "Domingo 24 de enero. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://chacarereanteatre.com.ar/news-cats/obras-en-cartel/",
+    "sourceName": "Chacarerean Teatre",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31"
+  },
+  {
+    "id": "cur-dalia-gutmann-auditorio-belgrano",
+    "title": "Dalia Gutmann en el Auditorio de Belgrano",
+    "description": "La comediante Dalia Gutmann se presenta en el Auditorio de Belgrano.",
+    "category": "Teatro",
+    "venue": "Auditorio de Belgrano",
+    "address": "Virrey Loreto 2348",
+    "barrio": "Belgrano",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-21",
+    "end": "2027-01-21",
+    "schedule": "Jueves 21 de enero a las 21 h.",
+    "sourceUrl": "https://www.ticketek.com.ar/dalia-gutmann/auditorio-de-belgrano",
+    "sourceName": "Ticketek",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-31",
+    "ticketUrl": "https://www.ticketek.com.ar/dalia-gutmann/auditorio-de-belgrano",
+    "pago": true
   }
 ]

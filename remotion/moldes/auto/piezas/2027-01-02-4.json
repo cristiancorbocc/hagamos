@@ -1,0 +1,478 @@
+{
+ "stem": "2027-01-02-4",
+ "molde": "mito-o-verdad",
+ "tipo": "segmentos",
+ "componente": "mito",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Gothamlicious",
+  "credito": "Música: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://www.argentina.gob.ar/iglesia-de-santa-felicitas (oficial, Comisión Nacional de Monumentos, leída 31/12/2026: iglesia en Barracas, esquina Isabel la Católica y Pinzón; construida como iglesia privada en homenaje a Felicitas Guerrero, proyectada por el arquitecto Ernesto Federico Bunge; construida entre 1872 y 1876 y recién inaugurada en 1898; eclecticismo historicista con elementos neobizantinos, neorrománicos y neogóticos de escuela germana; uno de los escasos ejemplos sobrevivientes en el mundo de iglesias decimonónicas alemanas, desaparecidas en su país de origen a causa de las guerras mundiales; es de una sola nave; Monumento Histórico Nacional, decreto 1.113/2012)"
+ ],
+ "fotos": {
+  "pa": {
+   "file": "Buenos Aires - Iglesia Santa Felicitas - 20071215a.jpg"
+  },
+  "pb": {
+   "file": "Buenos Aires - Barracas - Iglesia Santa Felicitas - 20071215b.jpg"
+  },
+  "pc": {
+   "file": "Buenos Aires - Barracas - Iglesia Santa Felicitas - 20071215c.jpg"
+  },
+  "pd": {
+   "file": "Buenos Aires - Barracas - Iglesia Santa Felicitas - 20071215d.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¿Cuánto sabés de la Iglesia de Santa Felicitas, en Barracas? Contá cuántas acertás de tres."
+  },
+  {
+   "k": "c1",
+   "gap": 1.5,
+   "minBeats": 3,
+   "texto": "¿Fue una iglesia privada?"
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Verdad. La empezaron en 1872 para una familia, en homenaje a Felicitas Guerrero."
+  },
+  {
+   "k": "c2",
+   "gap": 1.5,
+   "minBeats": 3,
+   "texto": "¿La inauguraron apenas la terminaron?"
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Mito. La terminaron en 1876 y la inauguraron recién en 1898."
+  },
+  {
+   "k": "c3",
+   "gap": 1.5,
+   "minBeats": 3,
+   "texto": "¿Quedan pocas iglesias así en el mundo?"
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Verdad. Quedan pocas de ese estilo alemán: en Alemania desaparecieron en las guerras."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Guardalo y contanos cuántas acertaste."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más lugares así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "loop": 8,
+  "albus": "salta",
+  "intro": {
+   "lineas": [
+    "IGLESIA DE",
+    "SANTA FELICITAS",
+    "¿CUÁNTAS ACERTÁS?"
+   ],
+   "tiempos": [
+    0,
+    0.6,
+    "@intro:Contá"
+   ]
+  },
+  "items": [
+   {
+    "titular": [
+     "ERA UNA",
+     "IGLESIA",
+     "PRIVADA"
+    ],
+    "veredicto": "VERDAD",
+    "prueba": "filas",
+    "filas": [
+     [
+      "1872",
+      "LA EMPIEZAN"
+     ],
+     [
+      "1876",
+      "LA TERMINAN"
+     ]
+    ],
+    "sello": "DE UNA FAMILIA",
+    "planos": [
+     {
+      "src": "@foto:pa",
+      "a": {
+       "x": 0.5,
+       "y": 0.3,
+       "w": 0.9
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.27,
+       "w": 0.738
+      },
+      "credito": "@credito:pa"
+     },
+     {
+      "src": "@foto:pb",
+      "a": {
+       "x": 0.5,
+       "y": 0.35,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.32,
+       "w": 0.697
+      },
+      "credito": "@credito:pb"
+     },
+     {
+      "src": "@foto:pc",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.9
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.738
+      },
+      "credito": "@credito:pc"
+     },
+     {
+      "src": "@foto:pd",
+      "a": {
+       "x": 0.68,
+       "y": 0.33,
+       "w": 0.6
+      },
+      "b": {
+       "x": 0.68,
+       "y": 0.3,
+       "w": 0.5
+      },
+      "credito": "@credito:pd"
+     }
+    ],
+    "tClaim": "@c1",
+    "tCount": "@v1:Verdad-1.95",
+    "tVer": "@v1",
+    "tClave": "@v1:1872",
+    "tFin": "@c2"
+   },
+   {
+    "titular": [
+     "LA INAUGURAN",
+     "APENAS LA",
+     "TERMINAN"
+    ],
+    "veredicto": "MITO",
+    "prueba": "filas",
+    "filas": [
+     [
+      "1876",
+      "LA TERMINAN"
+     ],
+     [
+      "1898",
+      "LA INAUGURAN"
+     ]
+    ],
+    "sello": "22 AÑOS DESPUÉS",
+    "planos": [
+     {
+      "src": "@foto:pb",
+      "a": {
+       "x": 0.5,
+       "y": 0.3,
+       "w": 0.9
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.27,
+       "w": 0.738
+      },
+      "credito": "@credito:pb"
+     },
+     {
+      "src": "@foto:pc",
+      "a": {
+       "x": 0.5,
+       "y": 0.35,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.32,
+       "w": 0.697
+      },
+      "credito": "@credito:pc"
+     },
+     {
+      "src": "@foto:pd",
+      "a": {
+       "x": 0.68,
+       "y": 0.4,
+       "w": 0.55
+      },
+      "b": {
+       "x": 0.7,
+       "y": 0.36,
+       "w": 0.46
+      },
+      "credito": "@credito:pd"
+     },
+     {
+      "src": "@foto:pa",
+      "a": {
+       "x": 0.5,
+       "y": 0.3,
+       "w": 0.8
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.27,
+       "w": 0.656
+      },
+      "credito": "@credito:pa"
+     }
+    ],
+    "tClaim": "@c2",
+    "tCount": "@v2:Mito-1.95",
+    "tVer": "@v2",
+    "tClave": "@v2:1898",
+    "tFin": "@c3"
+   },
+   {
+    "titular": [
+     "QUEDAN POCAS",
+     "IGLESIAS",
+     "ASÍ"
+    ],
+    "veredicto": "VERDAD",
+    "prueba": "filas",
+    "filas": [
+     [
+      "ESTILO",
+      "ALEMÁN"
+     ],
+     [
+      "POCAS",
+      "SOBREVIVEN"
+     ]
+    ],
+    "sello": "UNA DE LAS POCAS",
+    "planos": [
+     {
+      "src": "@foto:pc",
+      "a": {
+       "x": 0.5,
+       "y": 0.3,
+       "w": 0.9
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.27,
+       "w": 0.738
+      },
+      "credito": "@credito:pc"
+     },
+     {
+      "src": "@foto:pd",
+      "a": {
+       "x": 0.7,
+       "y": 0.45,
+       "w": 0.58
+      },
+      "b": {
+       "x": 0.7,
+       "y": 0.4,
+       "w": 0.48
+      },
+      "credito": "@credito:pd"
+     },
+     {
+      "src": "@foto:pa",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.9
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.738
+      },
+      "credito": "@credito:pa"
+     },
+     {
+      "src": "@foto:pb",
+      "a": {
+       "x": 0.5,
+       "y": 0.3,
+       "w": 0.8
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.27,
+       "w": 0.656
+      },
+      "credito": "@credito:pb"
+     }
+    ],
+    "tClaim": "@c3",
+    "tCount": "@v3:Verdad-1.95",
+    "tVer": "@v3",
+    "tClave": "@v3:alemán",
+    "tFin": "@fin"
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "GUARDALO Y",
+    "COMENTÁ"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más lugares así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿La Iglesia de Santa Felicitas, en Barracas, parece sacada de Alemania? Contá cuántas acertás de tres."
+    },
+    {
+     "k": "c1",
+     "minBeats": 3,
+     "gap": 1.6,
+     "texto": "¿Fue una iglesia privada?"
+    },
+    {
+     "k": "v1",
+     "texto": "Verdad. La empezaron en 1872 para una familia, en homenaje a Felicitas Guerrero."
+    },
+    {
+     "k": "c2",
+     "minBeats": 3,
+     "gap": 1.6,
+     "texto": "¿La inauguraron apenas la terminaron?"
+    },
+    {
+     "k": "v2",
+     "texto": "Mito. La terminaron en 1876 y la inauguraron recién en 1898."
+    },
+    {
+     "k": "c3",
+     "minBeats": 3,
+     "gap": 1.6,
+     "texto": "¿Quedan pocas iglesias así en el mundo?"
+    },
+    {
+     "k": "v3",
+     "texto": "Verdad. Quedan pocas de ese estilo alemán: en Alemania desaparecieron en las guerras."
+    },
+    {
+     "k": "fin",
+     "minBeats": 3,
+     "texto": "¿Cuántas acertaste? Contanos."
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Te lo imaginabas? chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Conocés la Iglesia de Santa Felicitas, en Barracas? Van tres frases. Contá cuántas acertás."
+    },
+    {
+     "k": "c1",
+     "gap": 1.5,
+     "minBeats": 3,
+     "texto": "¿Fue una iglesia privada?"
+    },
+    {
+     "k": "v1",
+     "minBeats": 3,
+     "texto": "Verdad. La levantaron entre 1872 y 1876 como iglesia privada de una familia, en homenaje a Felicitas Guerrero."
+    },
+    {
+     "k": "c2",
+     "gap": 1.5,
+     "minBeats": 3,
+     "texto": "¿La inauguraron apenas la terminaron?"
+    },
+    {
+     "k": "v2",
+     "minBeats": 3,
+     "texto": "Mito. La terminaron en 1876 y la inauguraron recién en 1898."
+    },
+    {
+     "k": "c3",
+     "gap": 1.5,
+     "minBeats": 3,
+     "texto": "¿Quedan pocas iglesias así en el mundo?"
+    },
+    {
+     "k": "v3",
+     "minBeats": 3,
+     "texto": "Verdad. Es de las pocas de estilo alemán del siglo diecinueve que sobreviven: en Alemania desaparecieron en las guerras mundiales."
+    },
+    {
+     "k": "fin",
+     "minBeats": 2,
+     "texto": "Contá cuántas acertaste y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más lugares así en chehagamos punto com"
+    }
+   ]
+  }
+ },
+ "nombre": "Iglesia de Santa Felicitas"
+}

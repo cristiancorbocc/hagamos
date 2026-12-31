@@ -827,6 +827,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'It is the first home owned by Diego Maradona and his family, given to him by Argentinos Juniors when he turned 18. It is at Lascano 2257, steps from the stadium that now carries his name, and holds more than 3,000 original objects. The Buenos Aires Legislature declared it of Sports, Tourist and Cultural Interest.',
     tip: 'Make an afternoon of La Paternal: the house, the statue of Diego and the Argentinos stadium. Tickets are bought at the door or booked ahead; check the days at the source.',
   },
+  'bar-sur': {
+    section: 'Bars, jazz and tango',
+    why: 'A small San Telmo tango bar open since 1967, with live shows and an optional intro lesson.',
+    about:
+      'Bar Sur opened in 1967 as a private club for friends and today is a tango house at Estados Unidos 299, in San Telmo. According to the city tourism site it runs three shows a day (except Sundays) with more than ten live artists, and you can choose just the show, dinner and show, show with an intro lesson, or dinner, show and lesson.',
+    tip: 'The room is small, so book ahead and check days and times at the source.',
+  },
+  'bar-britanico': {
+    section: 'Historic cafés',
+    why: 'A corner café from 1928 facing Parque Lezama, with its original oak paneling.',
+    about:
+      'A corner café facing Parque Lezama, open since 1928, that keeps its original oak paneling and much of its historic decor. It used to be called La Cosechera and took its current name from the English-speaking clientele of the area.',
+    tip: 'A good way to end a walk through Parque Lezama and San Telmo. Check days and hours at the source.',
+  },
+  'parque-de-la-costa': {
+    section: 'Day trips',
+    why: 'The best-known amusement park in Greater Buenos Aires, in Tigre, with roller coasters and family rides.',
+    about:
+      'The best-known amusement park in Greater Buenos Aires, in Tigre. According to its official site it has thrill rides, family rides, children’s rides and shows, and its passes include rain insurance.',
+    tip: 'Check on the official site which rides are under maintenance and buy only through the official channel. Combine it with a walk around the Delta.',
+  },
+  'teatro-ciego': {
+    section: 'Theaters',
+    why: 'Plays, dinners and experiences in total darkness, enjoyed through hearing, smell and taste.',
+    about:
+      'A pioneering theater where everything happens in the dark, with a team that includes people with visual disabilities. It offers plays, blind dinners, sensory experiences and shows for kids. A different night out for couples, friends or families.',
+    tip: 'Try the blind dinner: guessing what you are eating is part of the fun. Check the current shows on its website, which change often.',
+  },
+  'museo-del-humor': {
+    section: 'Museums',
+    why: 'Argentine graphic humor, from Clemente onward, in a historic house in the old town.',
+    about:
+      'The city museum devoted to graphic humor and comics reopened in 2026 in the Altos de Elorriaga, a historic house in Monserrat. It traces the history of Argentine graphic humor with drawings and themed exhibitions. For all ages.',
+    tip: 'Add it to a walk through the historic center: it is close to the Manzana de las Luces and Plaza de Mayo.',
+  },
 };
 
 /** Only facts read on the official site on the check date; no prices or hours (they change). */

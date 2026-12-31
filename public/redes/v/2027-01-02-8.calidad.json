@@ -1,0 +1,25 @@
+{
+  "guion": "a792dfc5a60ab4e4",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2875489,
+  "seconds": 35.3,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-31",
+    "molde": "arma-tu-salida",
+    "musica": "Música: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-31T17:20:32.732Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "7819f561b9316dea37a0b4531f372fc9239d9c4d992f555768659102bae5e1a9"
+}

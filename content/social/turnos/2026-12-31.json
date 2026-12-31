@@ -1,19 +1,28 @@
 {
   "fecha": "2026-12-31",
-  "actualizado": "08:14",
+  "actualizado": "15:55",
   "piezas": {
     "2026-12-31": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "05:06"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "12:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "05:06"
+        "estado": "publicado",
+        "hora": "12:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "05:06"
+        "estado": "bandeja",
+        "hora": "12:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "12:30"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "12:31"
       }
     },
     "2026-12-31-3": {
@@ -55,16 +64,25 @@
     },
     "2026-12-31-6": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "05:06"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "15:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "05:06"
+        "estado": "publicado",
+        "hora": "15:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "05:06"
+        "estado": "bandeja",
+        "hora": "15:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "15:30"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "15:31"
       }
     },
     "2026-12-31-7": {
@@ -107,6 +125,10 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "05:06"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "15:31"
       }
     },
     "2026-12-30-9": {
@@ -119,8 +141,12 @@
         "hora": "08:00"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "08:00"
+        "estado": "bandeja",
+        "hora": "12:31"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "15:31"
       }
     }
   }

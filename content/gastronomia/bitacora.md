@@ -4,6 +4,15 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
 
+## 2026-12-31 — curador gastronómico (corrida de las 15:00)
+
+- **Sumados (0):** ninguno. Mejor 0 perfectos que dudosos: Parrilla La Miralla y Los Martínez (Time Out 08/03/2026 da dirección, Dellepiane Norte 5101 y Av. Emilio Castro 5500) siguen sin segunda fuente ni año de apertura; Bar Los Andes sin ninguna fuente de 2026; Bar 9 de Julio y Gardiner sin cambios.
+- **Re-verificados (3):** La Ópera (San Nicolás, Bar Notable; Gobierno de la Ciudad 13/08/2026, Av. Corrientes 1799, y Bae Negocios 11/05/2022, fundado en 1928; El Observador 18/09/2026 la cita), Pirilo (San Telmo, pizzería; Canal26 28/05/2026 y Turismo BA, Defensa 821, desde 1932 según Canal26) y Saverio (San Cristóbal, heladería; Cronista 18/11/2026 y La Nación 05/12/2024, Av. San Juan 2809, desde 1909): `verified` 2026-12-31.
+- **Salió:** nadie.
+- **Fuentes que sirvieron o fallaron:** el Turismo BA de Bar Los Andes da 404; la búsqueda no trae nada de Bar Los Andes ni de La Miralla con fecha de apertura.
+- **Candidatos para mañana (21):** sin cambios. Barrios sin nada: Agronomía, Vélez Sarsfield, Villa Lugano, Villa Real, Villa Riachuelo y Villa Soldati.
+- 👤 Para el dueño: sigue pendiente decidir si Kuro Kuma (abrió en junio de 2025, menos de 2 años) se mantiene.
+
 ## 2026-12-30 — curador gastronómico (corrida de las 15:00)
 
 - **Sumados (0):** ninguno. Mejor 0 perfectos que dudosos: los candidatos con sello siguen sin segunda fuente de 2026 (Michelin de Palermo, Bar 9 de Julio, Bar Los Andes) y Gardiner sigue sin coordenada.

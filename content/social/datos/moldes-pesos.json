@@ -1,13 +1,13 @@
 {
  "generado": "2026-12-31",
  "metrica": "rendimiento por pieza",
- "observaciones": 103,
+ "observaciones": 105,
  "directas": 0,
  "moldes": {
   "se-termina": {
    "peso": 0.021,
    "n": 8,
-   "indice": 0.55,
+   "indice": 0.56,
    "estado": "explorar (rinde menos)"
   },
   "gratis-y-bueno": {
@@ -47,25 +47,25 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.189,
-   "n": 12,
-   "indice": 1.33,
+   "peso": 0.184,
+   "n": 13,
+   "indice": 1.27,
    "estado": "explotar"
   },
   "barrio-que-no": {
-   "peso": 0.21,
-   "n": 8,
-   "indice": 1.5,
+   "peso": 0.209,
+   "n": 9,
+   "indice": 1.47,
    "estado": "explotar"
   },
   "sin-sufrir": {
-   "peso": 0.197,
+   "peso": 0.2,
    "n": 16,
    "indice": 1.4,
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.19,
+   "peso": 0.193,
    "n": 18,
    "indice": 1.34,
    "estado": "explotar"
@@ -73,7 +73,7 @@
   "escapada-sin-auto": {
    "peso": 0.021,
    "n": 5,
-   "indice": 0.86,
+   "indice": 0.87,
    "estado": "explorar (rinde menos)"
   },
   "famoso-por-barrio": {
@@ -92,8 +92,8 @@
  "temas": {
   "Historia y datos": {
    "n": 28,
-   "seguidores": 27.4,
-   "indice": 1.04
+   "seguidores": 27.6,
+   "indice": 1.05
   },
   "Agenda": {
    "n": 8,
@@ -103,22 +103,22 @@
   "San Telmo": {
    "n": 1,
    "seguidores": 1.8,
-   "indice": 1.24
+   "indice": 1.25
   },
   "Barrios": {
-   "n": 6,
-   "seguidores": 9.4,
-   "indice": 1.46
+   "n": 7,
+   "seguidores": 10.5,
+   "indice": 1.43
   },
   "Paseos": {
    "n": 19,
-   "seguidores": 29.7,
-   "indice": 1.58
+   "seguidores": 29.9,
+   "indice": 1.59
   },
   "Cultura": {
-   "n": 2,
-   "seguidores": 1.6,
-   "indice": 0.94
+   "n": 3,
+   "seguidores": 1.8,
+   "indice": 0.83
   },
   "Gratis": {
    "n": 14,
@@ -128,12 +128,12 @@
   "Plan para hoy": {
    "n": 6,
    "seguidores": 5,
-   "indice": 0.92
+   "indice": 0.93
   },
   "Escapadas": {
    "n": 5,
    "seguidores": 3.7,
-   "indice": 0.86
+   "indice": 0.87
   },
   "Historia": {
    "n": 1,
@@ -143,7 +143,7 @@
   "Marca": {
    "n": 7,
    "seguidores": 1.3,
-   "indice": 0.43
+   "indice": 0.44
   },
   "Caballito": {
    "n": 1,
@@ -152,7 +152,7 @@
   },
   "Comer y beber": {
    "n": 4,
-   "seguidores": 3.9,
+   "seguidores": 4,
    "indice": 1.03
   },
   "Entretenimiento": {
@@ -164,17 +164,17 @@
  "turnos": {
   "noche": {
    "n": 50,
-   "seguidores": 47.3,
-   "indice": 1.01
+   "seguidores": 47.7,
+   "indice": 1.02
   },
   "tarde": {
-   "n": 32,
-   "seguidores": 34,
-   "indice": 1.13
+   "n": 34,
+   "seguidores": 35.5,
+   "indice": 1.11
   },
   "mañana": {
    "n": 21,
-   "seguidores": 14.8,
+   "seguidores": 14.9,
    "indice": 0.79
   }
  }

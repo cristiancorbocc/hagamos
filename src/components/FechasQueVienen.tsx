@@ -1,5 +1,5 @@
 import { AGENDA_EVENTS, filterEvents, filterRange, formatDay } from '../events/agenda';
-import { conDia, fechaChip, fechasCercanas, fechasQueSiguen, findesListados } from '../events/fechas';
+import { FECHAS, conDia, fechaChip, fechasCercanas, fechasQueSiguen, findesEntre, findesListados, proximaFecha } from '../events/fechas';
 import { Link } from '../router';
 import { CalendarSubscribe } from './CalendarSubscribe';
 
@@ -14,9 +14,18 @@ import { CalendarSubscribe } from './CalendarSubscribe';
  */
 export function FechasQueVienen({ today, excluir, titulo = 'Fechas que vienen', donde, fila = false }: { today: string; excluir?: string; titulo?: string; donde: string; fila?: boolean }) {
   // Los findes solo se enlazan con planes de sobra (los mismos que entran al sitemap), los cuatro más cercanos (un mes; 22/12/2026).
-  const findes = findesListados(today, (cuando) => filterEvents(AGENDA_EVENTS, cuando, today).length)
+  const cuenta = (cuando: string) => filterEvents(AGENDA_EVENTS, cuando, today).length;
+  const cercanos = findesListados(today, cuenta)
     .filter((x) => x.fecha.slug !== excluir && (donde !== 'finde' || x.date > filterRange('weekend', today)[1]))
     .slice(0, 4);
+  // Si la fecha de la página cae lunes (Carnaval), el finde de antes es parte del mismo descanso: va primero.
+  const actual = FECHAS.find((f) => f.slug === excluir && f.feriado && !f.finde);
+  const dia = actual ? proximaFecha(actual, today) : null;
+  const pegado =
+    dia && new Date(`${dia}T12:00:00Z`).getUTCDay() === 1
+      ? findesEntre(new Date(Date.parse(`${dia}T12:00:00Z`) - 2 * 86_400_000).toISOString().slice(0, 10), dia, today, cuenta)
+      : [];
+  const findes = [...pegado, ...cercanos.filter((x) => !pegado.some((p) => p.fecha.slug === x.fecha.slug))];
   const fechas = excluir ? fechasQueSiguen(today, excluir) : fechasCercanas(today);
   const items = donde === 'finde' ? [...findes, ...fechas] : [...fechas, ...findes];
   // Sin agenda cargada (o sin fechas cerca) no se muestra nada: nunca una fila vacía.
