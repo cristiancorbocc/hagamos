@@ -7,21 +7,23 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | al día | 2026-12-28 18:30 | 28 piezas de @chehagamos.ba, solo lectura, los lunes; 4 sin reconocer |
-| TikTok | al día | 2026-12-31 15:31 | hace 2 h |
-| YouTube | al día | 2026-12-31 17:22 | hace 0 h |
-| Facebook | al día | 2026-12-31 17:22 | hace 0 h |
-| Threads | al día | 2026-12-31 17:22 | hace 0 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2026-12-31 18:30 | hace 0 h |
+| YouTube | al día | 2026-12-31 18:31 | hace 0 h |
+| Facebook | al día | 2026-12-31 18:31 | hace 0 h |
+| Threads | al día | 2026-12-31 18:31 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-31 12:30 | Hasta el miércoles 6: 3 planes | – | – | – | – | – | – | – |
-| 2026-12-31 08:00 | ¿El Edificio Otto Wulff está en Viena? | – | – | – | – | 48 | 2 / 0 / 0 | 4.2 % |
-| 2026-12-30 23:00 | 4 fiestas para arrancar el año | – | – | – | – | – | – | – |
+| 2026-12-31 15:30 | La Ventana en números | – | – | – | – | – | – | – |
+| 2026-12-31 15:30 |  | – | – | – | – | – | – | – |
+| 2026-12-31 12:30 | Hasta el miércoles 6: 3 planes | – | – | – | – | 31 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-31 08:00 | ¿El Edificio Otto Wulff está en Viena? | – | – | – | – | 75 | 2 / 0 / 0 | 2.7 % |
+| 2026-12-30 23:00 | 4 fiestas para arrancar el año | – | – | – | – | 59 | 1 / 0 / 0 | 1.7 % |
 | 2026-12-30 22:00 | El Teatro Liceo en números | – | – | – | – | – | – | – |
 | 2026-12-30 20:30 | ¿Mito o verdad? | – | – | – | – | 86 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-30 18:30 | Parque Carlos Thays sin sufrir | – | – | – | – | 4 | 0 / 0 / 0 | 0.0 % |
-| 2026-12-30 15:30 | ¿Teatro Regio o Teatro Avenida? | – | – | – | – | 105 | 1 / 0 / 0 | 1.0 % |
-| 2026-12-30 12:30 | ¿La Catedral Anglicana está en Londres? | – | – | – | – | 117 | 2 / 0 / 0 | 1.7 % |
+| 2026-12-30 15:30 | ¿Teatro Regio o Teatro Avenida? | – | – | – | – | 110 | 1 / 0 / 0 | 0.9 % |
+| 2026-12-30 12:30 | ¿La Catedral Anglicana está en Londres? | – | – | – | – | 124 | 2 / 0 / 0 | 1.6 % |
 | 2026-12-30 08:00 | 3 paseos gratis | – | – | – | – | – | – | – |
 | 2026-12-29 22:00 | El Museo de la Casa Rosada en números | – | – | – | – | 135 | 5 / 0 / 0 | 3.7 % |
 | 2026-12-29 20:30 | ¿La Casa de los Lirios está en Barcelona? | – | – | – | – | 152 | 1 / 0 / 0 | 0.7 % |
@@ -31,10 +33,10 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | 2026-12-29 08:00 | ¿Hielo o volante? | – | – | – | – | – | – | – |
 | 2026-12-28 22:00 | 3 planes que se terminan | – | – | – | – | – | – | – |
 | 2026-12-28 20:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
-| 2026-12-28 19:33 |  | – | – | – | – | 457 | 14 / 1 / 0 | 3.3 % |
+| 2026-12-28 19:33 |  | – | – | – | – | – | – | – |
 | 2026-12-28 19:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 18:30 | La Basílica del Pilar en números | – | – | – | – | – | – | – |
-| 2026-12-28 15:30 | ¿La Casa Viacava está en Milán? | – | – | – | – | 456 | 5 / 1 / 0 | 1.3 % |
+| 2026-12-28 15:30 | ¿La Casa Viacava está en Milán? | – | – | – | – | 467 | 6 / 1 / 0 | 1.5 % |
 | 2026-12-28 12:30 | 3 planes gratis esta semana | – | – | – | – | 73 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-28 11:30 |  | – | – | – | – | – | – | – |
 | 2026-12-28 08:00 | Parque de los Niños sin sufrir | – | – | – | – | – | – | – |
@@ -64,7 +66,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | 2026-12-24 15:30 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
 | 2026-12-24 12:30 | 3 paseos gratis, uno por día | – | – | – | – | – | – | – |
 | 2026-12-24 08:00 | ¿Esto es un pasillo? | – | 88 | 0 / 0 / 0 | 1.1 % | – | – | – |
-| 2026-12-23 23:00 | 4 fiestas después del brindis | – | 2445 | 35 / 36 / 0 | 5.4 % | – | – | – |
+| 2026-12-23 23:00 | 4 fiestas después del brindis | – | 2445 | 35 / 36 / 0 | 5.4 % | 59 | 1 / 0 / 0 | 1.7 % |
 | 2026-12-23 22:00 | El Museo de Arte Tigre en números | – | 117 | 1 / 0 / 0 | 2.6 % | – | – | – |
 | 2026-12-23 20:30 | Brandsen sin auto | – | 234 | 2 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-23 18:30 | ¿Mito o verdad? | – | 85 | 0 / 0 / 0 | 0.0 % | 86 | 0 / 0 / 0 | 0.0 % |

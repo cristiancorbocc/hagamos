@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-31T17:22:14.821Z",
+  "fetchedAt": "2026-12-31T18:31:46.127Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122115629091566504",
+      "createdAt": "2026-12-31T18:30:38+0000",
+      "url": "https://www.facebook.com/reel/3750280498474110/",
+      "text": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? ¡Treinta y dos, en un show de tango y folclore!\nEs una casa de tango: cenás y ves el show en v",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122115581289566504",
       "createdAt": "2026-12-31T15:30:44+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-28T18:30:53+0000",
       "url": "https://www.facebook.com/reel/1155560863910345/",
       "text": "¿La Casa Viacava está en Milán? No: está en Almagro (avenida Rivadavia 3667).\nEs una obra de 1917 del arquitecto italiano Virginio Colombo, con fachada art nouv",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122114731035566504",
-      "createdAt": "2026-12-28T15:53:55+0000",
-      "url": "https://www.facebook.com/reel/1229285566106655/",
-      "text": "¿Qué tiene que ver medio pañuelo con los colores de La Boca?\n\nLos inmigrantes que llegaron al puerto pintaron sus casas de chapa con la pintura que sobraba en l",
       "reactions": 0,
       "comments": 0,
       "shares": 0

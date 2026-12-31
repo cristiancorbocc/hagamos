@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-31",
-  "actualizado": "14:22",
+  "actualizado": "15:30",
   "piezas": {
     "2026-12-31": {
       "instagram": {
@@ -64,16 +64,25 @@
     },
     "2026-12-31-6": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "05:06"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "15:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "05:06"
+        "estado": "publicado",
+        "hora": "15:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "05:06"
+        "estado": "bandeja",
+        "hora": "15:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "15:30"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "15:31"
       }
     },
     "2026-12-31-7": {
@@ -116,6 +125,10 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "05:06"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "15:31"
       }
     },
     "2026-12-30-9": {
@@ -132,9 +145,8 @@
         "hora": "12:31"
       },
       "youtube": {
-        "estado": "omitido",
-        "motivo": "se quedó sin YouTube: venció su ventana (6 h desde las 23:00, nunca de otro día) sin subir",
-        "hora": "08:01"
+        "estado": "publicado",
+        "hora": "15:31"
       }
     }
   }

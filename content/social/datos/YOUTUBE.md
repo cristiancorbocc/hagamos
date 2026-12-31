@@ -2,47 +2,45 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 14 Shorts; promedio de la cuenta **36 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 13 Shorts; promedio de la cuenta **33 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **26 a 40 s** (36 vistas, n=8); menos **más de 40 s** (28, n=5).
-- Cómo arranca el título: más **otro** (45 vistas, n=4); menos **número + categoría ("3 mercados…")** (16, n=3).
+- Duración: más **26 a 40 s** (40 vistas, n=7); menos **más de 40 s** (24, n=6).
+- Cómo arranca el título: más **pregunta** (39 vistas, n=7); menos **número + categoría ("3 mercados…")** (16, n=3).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 95 | 1 | placas | 26 a 40 s | ¿La Catedral Anglicana está en Londres? No, está en San Nicolás #Shorts |
-| 72 | 0 | placas | sin dato | La Boca: la historia del barrio y 5 planes para hacer |
+| 104 | 1 | placas | 26 a 40 s | ¿La Catedral Anglicana está en Londres? No, está en San Nicolás #Shorts |
 | 67 | 1 | placas | 26 a 40 s | ¿La Casa Viacava está en Milán? No, está en Almagro #Shorts |
 | 54 | 3 | placas | más de 40 s | Basílica del Pilar, en Recoleta, en números: 294 años #Shorts |
-| 43 | 0 | placas | 26 a 40 s | ¿La Casa de los Lirios está en Barcelona? No, está en Balvanera #Shorts |
+| 41 | 0 | placas | 26 a 40 s | ¿La Casa de los Lirios está en Barcelona? No, está en Balvanera #Shorts |
+| 36 | 0 | placas | 26 a 40 s | Parque Sarmiento, Saavedra: pista, bicisenda y circuito #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 14 | 36 | 0.6 |
+| placas | 13 | 33 | 0.7 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin dato | 1 (poco) | 72 | 0 |
-| 26 a 40 s | 8 | 36 | 0.4 |
-| más de 40 s | 5 | 28 | 1.2 |
+| 26 a 40 s | 7 | 40 | 0.4 |
+| más de 40 s | 6 | 24 | 1 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| otro | 4 | 45 | 1 |
-| pregunta | 6 | 44 | 0.7 |
+| pregunta | 7 | 39 | 0.6 |
+| otro | 3 | 36 | 1.3 |
 | número + categoría ("3 mercados…") | 3 | 16 | 0.3 |
-| "Qué hacer…" | 1 (poco) | 9 | 0 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 14 | 36 | 0.6 |
+| sin momento | 13 | 33 | 0.7 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 14 | 36 | 0.6 |
+| sin voz | 13 | 33 | 0.7 |
