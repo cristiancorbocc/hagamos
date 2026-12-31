@@ -45,10 +45,10 @@
     "variante": "tipo-papel"
   },
   "hilo": {
-    "serie": "finde-en-caba",
-    "nombre": "Finde en CABA",
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
     "posicion": 4,
-    "total": 7,
-    "rol": "sigue"
+    "total": 4,
+    "rol": "cierra"
   }
 }
