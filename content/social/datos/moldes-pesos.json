@@ -103,7 +103,7 @@
   "San Telmo": {
    "n": 1,
    "seguidores": 1.8,
-   "indice": 1.25
+   "indice": 1.24
   },
   "Barrios": {
    "n": 7,
@@ -117,7 +117,7 @@
   },
   "Cultura": {
    "n": 3,
-   "seguidores": 1.8,
+   "seguidores": 1.9,
    "indice": 0.83
   },
   "Gratis": {
@@ -158,13 +158,13 @@
   "Entretenimiento": {
    "n": 1,
    "seguidores": 0.4,
-   "indice": 0.86
+   "indice": 0.87
   }
  },
  "turnos": {
   "noche": {
    "n": 50,
-   "seguidores": 47.7,
+   "seguidores": 47.6,
    "indice": 1.02
   },
   "tarde": {
