@@ -1006,5 +1006,17 @@
     "url": "https://www.pinterest.com/pin/222787512814070108/",
     "sandbox": true,
     "at": "2026-12-31T20:30:01.251Z"
+  },
+  {
+    "clave": "/escapadas/ciervo-de-los-pantanos#a",
+    "path": "/escapadas/ciervo-de-los-pantanos",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512814071922",
+    "url": "https://www.pinterest.com/pin/222787512814071922/",
+    "sandbox": true,
+    "at": "2026-12-31T23:30:53.678Z"
   }
 ]
