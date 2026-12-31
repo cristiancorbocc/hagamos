@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-31T11:00:03.406Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2640321079805888",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-31-3",
     "texto_final": "El Edificio Otto Wulff (avenida Belgrano y Perú, Monserrat) se inauguró en 1914. Ocho figuras de cinco metros parecen sostenerlo y representan a los trabajadores que lo construyeron. En la fachada hay más de 680 ojos, según la Ciudad. Se mira gratis desde la vereda. https://www.chehagamos.com/barrios/monserrat\n\nMúsica: «Mighty Like Us», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Mapa: © OpenStreetMap contributors.\n\n#buenosaires #monserrat #arquitectura",
     "link_final": "https://www.chehagamos.com/barrios/monserrat",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
