@@ -3,6 +3,24 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (31/12/2026 11:30) · corrida completa (jueves: medición)
+
+**Estado: 🔴 → 🟡** (el parte da 2 rojos y hay 1 alarma abierta: #124, CI en rojo 6 corridas seguidas).
+
+- **🔴 CI en rojo (alarma #124) → arreglo propio.** Frenaba en `npm run seguridad` por `npm audit`: 1 alta en la raíz (`js-yaml` 4.3.2, de eslint, GHSA-2xrw-5p2q-h55j) y 6 en `remotion/`, todas por `ws` 8.23.0 (4 avisos, arreglado en 8.23.4). Remotion 4.0.553, la última, sigue fijando `ws` 8.23.0, así que subir Remotion no alcanza: `override` `"ws": "8.23.4"` en `remotion/package.json` (como el de `semver`) y `npm audit fix` en la raíz (`js-yaml` 4.3.3, más minimatch y glob en parches; solo el lockfile, sin dependencias nuevas). **Verificado:** `npm audit --audit-level=high` da 0 altas en los dos (en `remotion/` quedan 2 moderadas, que no frenan). La #124 se cierra sola con la próxima corrida verde del CI.
+- **🔴 Puntualidad de la semana (84 %) → anotado, no se despacha.** Threads tiene 69 % del 24 al 30/12 por el token caído del 27 al 29 (volvió el 30, con el turno de las 08:00 en hora); se va solo con la ventana. Instagram da 50 %, pero con 2 muestras (lo sube el dueño a mano): es ruido. El resto está entre 89 y 91 %.
+- **🔴 Indexación → `analista-seo-geo`:** `/agenda/finde-6-y-7-de-febrero` aparece como «rastreada, sin indexar». `/agenda/san-valentin` en 🟡 por noindex: es a propósito (página «lejana» de `fechas.ts`), no se toca. Informe más abajo.
+- **🟡 Cobertura de la agenda → `curador-agenda`:** el barrido de boleterías no corre desde el 30/12, y en los próximos 14 días el costo confirmado está en 59 % (meta 80). Informe más abajo.
+- **🟡 anotados:** el reporte diario de las 08:00 sigue con «GitHub no contestó» (lo miro a las 23:30). La agenda desde la PC volvió: subió hace 1 h, así que se cierra el amarillo de ayer. La copia corta (shallow) del repo: el `--unshallow` tardó más de 9 min en la nube y lo corté (las edades del parte pueden salir corridas).
+- **Control del jueves · medición:** los 4 eventos clave llegan a GA4 (28 días): `select_content` 516, `directions_click` 31, `compartir_whatsapp` 16 y `blog_cta` 10. `latest.json` trae `traffic` (Google 369, IAs 456 en 7 días) y `nav` llega (115 eventos, 59 usuarios), así que la medición `menu-nav` queda cerrada. Los links de las piezas llevan UTM (`link-medido.mjs`; `/ig`, `/tt`, `/yt`, `/fb` y `/th` en producción dan 302 con la UTM de cada red, comprobado con curl). **Hallazgo:** las 47 visitas desde la bio de Instagram en 28 días entran por el link directo (Instagram le agrega `link_in_bio`; 31 a la portada y 13 a `/agenda`), no por `chehagamos.com/ig`: ninguna llegó a `/agenda/fin-de-ano`. Cambiar la bio es un cambio de cuenta → 👤 al dueño. YouTube y TikTok: 0 sesiones en 28 días (los links no se tocan en Shorts ni en TikTok; ya se sabía).
+- **Check:** el primer intento frenó por 3 palabras de títulos reales de la agenda (arcoiris, ricotero, raquetazo), que se sumaron al diccionario. El tercero dio 3181 tests en verde, con lint, tipos, build y peso bien; JSON-LD, SEO y `npm run seguridad` (con red, o sea con `npm audit`) también en verde. La ortografía frenó solo por 3 palabras de planes que el curador estaba sumando en ese momento sin commitear (mentalismo, autoficción, chanson): son suyas y las resuelve él en su commit.
+
+**Mejora del día (M-3112):** el costo confirmado en la agenda de los próximos 14 días está en 59 % (meta del parte 80 %). Las IAs mandan 456 sesiones por semana, el 60 % a páginas de fecha, y lo primero que pregunta la gente es «¿es gratis?». → `curador-agenda`, con la fuente oficial y sin inventar. Meta: ≥ 70 % hoy y ≥ 80 % al 07/01 (`M-3112-costo-confirmado`).
+
+**A verificar (23:30 y mañana):** el CI en verde y la #124 cerrada; el % con costo confirmado y el barrido de hoy en el parte; los turnos del 31/12 y del 1/1 en las 5 redes; el reporte diario de las 08:00.
+
+> 👤 **Che, falta que el link de la bio de Instagram sea `chehagamos.com/ig`.** Las 47 visitas desde la bio entran por el link directo y la «bio de fiestas» no llega a Instagram. Propongo cambiarlo una vez y no tocarlo más. El paso a paso está en `pendientes-dueno.md`.
+
 ## Orquestador (30/12/2026 11:30) · corrida completa (miércoles: SEO/GEO/AEO)
 
 **Estado: 🟡** (el parte da 2 rojos, pero los dos son de ventanas pasadas: Threads 62 % en hora del 23 al 29/12 y el resumen semanal del lunes, guardado 183 min tarde. Hay 0 alarmas abiertas).

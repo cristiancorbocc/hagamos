@@ -72,8 +72,8 @@
       "fecha": "2026-12-31",
       "que": "Menú con `nav` (PRO-01, PRO-02)",
       "como": "Google Analytics 4 (evento nav)",
-      "hecha": false,
-      "resultado": null
+      "hecha": true,
+      "resultado": "31/12 (control del jueves, GA4 28 días en latest.json): el evento nav SÍ llega: 115 eventos, 59 usuarios (contra 1419 usuarios y 516 select_content). El menú se usa poco frente a las tarjetas; no hay línea base anterior para comparar. Se deja como está y nav queda como dato de referencia."
     }
   ]
 }
