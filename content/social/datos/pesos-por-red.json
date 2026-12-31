@@ -973,7 +973,7 @@
     "gratis-y-bueno": {
      "peso": 0.021,
      "n": 12,
-     "indice": 0.5,
+     "indice": 0.49,
      "estado": "explorar (rinde menos)"
     },
     "historia-detras": {
@@ -991,7 +991,7 @@
     "de-que-barrio": {
      "peso": 0.021,
      "n": 6,
-     "indice": 0.5,
+     "indice": 0.51,
      "estado": "explorar (rinde menos)"
     },
     "plan-segun-el-cielo": {
@@ -1088,7 +1088,7 @@
     "¿Adiviná dónde es?": {
      "n": 2,
      "seguidores": 385,
-     "indice": 1.39
+     "indice": 1.38
     },
     "Comer": {
      "n": 2,
@@ -1108,7 +1108,7 @@
     "Salir": {
      "n": 2,
      "seguidores": 537,
-     "indice": 1.7
+     "indice": 1.69
     },
     "Cultura": {
      "n": 3,
@@ -1262,7 +1262,7 @@
     },
     "Historia y datos": {
      "n": 28,
-     "seguidores": 2401,
+     "seguidores": 2405,
      "indice": 0.89
     },
     "Paseos": {
@@ -1272,8 +1272,8 @@
     },
     "Barrios": {
      "n": 8,
-     "seguidores": 1198,
-     "indice": 1.38
+     "seguidores": 1210,
+     "indice": 1.39
     },
     "Agenda": {
      "n": 8,
@@ -1282,14 +1282,14 @@
     },
     "Entretenimiento": {
      "n": 1,
-     "seguidores": 28,
-     "indice": 0.82
+     "seguidores": 32,
+     "indice": 0.83
     }
    },
    "turnos": {
     "noche": {
      "n": 78,
-     "seguidores": 7243,
+     "seguidores": 7247,
      "indice": 0.95
     },
     "tarde": {
@@ -1299,8 +1299,8 @@
     },
     "mañana": {
      "n": 36,
-     "seguidores": 3580,
-     "indice": 1.01
+     "seguidores": 3596,
+     "indice": 1.02
     }
    },
    "moldeTema": {
@@ -1342,7 +1342,7 @@
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
      "seguidores": 385,
-     "indice": 1.39
+     "indice": 1.38
     },
     "sin-molde × Comer": {
      "n": 2,
@@ -1362,7 +1362,7 @@
     "sin-molde × Salir": {
      "n": 2,
      "seguidores": 537,
-     "indice": 1.7
+     "indice": 1.69
     },
     "sin-molde × Cultura": {
      "n": 1,
@@ -1377,7 +1377,7 @@
     "sin-molde × Plan para hoy": {
      "n": 3,
      "seguidores": 256,
-     "indice": 0.94
+     "indice": 0.93
     },
     "sin-molde × Plan para mañana": {
      "n": 1,
@@ -1561,7 +1561,7 @@
     },
     "de-que-barrio × Historia y datos": {
      "n": 6,
-     "seguidores": 123,
+     "seguidores": 125,
      "indice": 0.47
     },
     "sin-sufrir × Gratis": {
@@ -1571,13 +1571,13 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 17,
-     "seguidores": 2076,
+     "seguidores": 2078,
      "indice": 1.21
     },
     "sin-sufrir × Paseos": {
      "n": 14,
      "seguidores": 1647,
-     "indice": 1.17
+     "indice": 1.16
     },
     "barrio-que-no × Barrios": {
      "n": 6,
@@ -1611,13 +1611,13 @@
     },
     "sin-molde × Barrios": {
      "n": 2,
-     "seguidores": 189,
-     "indice": 0.99
+     "seguidores": 201,
+     "indice": 1.01
     },
     "a-o-b × Entretenimiento": {
      "n": 1,
-     "seguidores": 28,
-     "indice": 0.82
+     "seguidores": 32,
+     "indice": 0.83
     }
    }
   },

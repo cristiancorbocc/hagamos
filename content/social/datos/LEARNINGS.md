@@ -9,7 +9,7 @@
 ## Personas al sitio por pieza (GA4, últimos 28 días, hasta ayer; personas = sesiones desde Argentina)
 - 2026-12-06-8 · 1 persona (Threads 1; por página y día) · /lugares/tipo/coctelerias
 - Por destino: /lugares/tipo/… 1 persona.
-- Sin pieza: 51 personas (bio o perfil de Instagram 44, WhatsApp 5, sin pieza que coincida 2). Total desde redes: 52 personas.
+- Sin pieza: 53 personas (bio o perfil de Instagram 45, WhatsApp 6, sin pieza que coincida 2). Total desde redes: 54 personas.
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 41 (antes 46).
@@ -90,8 +90,8 @@
   - Rinde: moldes barrio-que-no (1.38, n=8) · ciudad-numeros (1.2, n=16) · a-o-b (1.09, n=11); temas Experiencia distinta (1.7, n=2) · Barrios (1.51, n=6) · Historia y datos (1.25, n=22); turnos tarde (1.08, n=55); gancho brecha de curiosidad (~263).
   - Cambiar: moldes marca (0.59, n=5) · se-termina (0.74, n=6) · gratis-y-bueno (0.75, n=9); temas Marca (0.65, n=3) · Presentación (0.71, n=3) · San Telmo (0.72, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=169
-  - Rinde: moldes barrio-que-no (1.89, n=8) · a-o-b (1.4, n=12) · ciudad-numeros (1.4, n=18); temas Comer (2.1, n=2) · Salir (1.7, n=2) · Noche (1.48, n=2); turnos tarde (1.06, n=55) · mañana (1.01, n=36); gancho brecha de curiosidad (~122).
-  - Cambiar: moldes se-termina (0.42, n=8) · marca (0.44, n=8) · de-que-barrio (0.5, n=6); temas Agenda (0.38, n=8) · Marca (0.43, n=7) · Palermo (0.66, n=6); molde × tema a evitar se-termina × Agenda (0.4, n=7).
+  - Rinde: moldes barrio-que-no (1.89, n=8) · a-o-b (1.4, n=12) · ciudad-numeros (1.4, n=18); temas Comer (2.1, n=2) · Salir (1.69, n=2) · Noche (1.48, n=2); turnos tarde (1.06, n=55) · mañana (1.02, n=36); gancho brecha de curiosidad (~122).
+  - Cambiar: moldes se-termina (0.42, n=8) · marca (0.44, n=8) · gratis-y-bueno (0.49, n=12); temas Agenda (0.38, n=8) · Marca (0.43, n=7) · Palermo (0.66, n=6); molde × tema a evitar se-termina × Agenda (0.4, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
 ## Ajustes de la semana por red (los lunes la rutina los aplica al guion de cada corte; máx. 1 por red)
@@ -106,5 +106,5 @@
 - 102 piezas con 24 h o más, por alcance, envíos, guardados y vistas. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
 - Moldes (peso para elegir el próximo): barrio-que-no 21 % ↑ · sin-sufrir 20 % ↑ · ciudad-numeros 19 % ↑ · a-o-b 19 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · escapada-sin-auto 2 % · famoso-por-barrio 2 % · marca 2 %.
 - Temas que más rinden: Paseos (índice 1.58, n=19) · Barrios (índice 1.42, n=6) · Historia y datos (índice 1.04, n=28).
-- Turnos que más rinden: tarde (índice 1.11, n=32) · noche (índice 1.01, n=50) · mañana (índice 0.8, n=20).
+- Turnos que más rinden: tarde (índice 1.11, n=32) · noche (índice 1.01, n=50) · mañana (índice 0.81, n=20).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).
