@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-31T15:30:04.789Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1816973336057296",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-31",
     "texto_final": "Hasta el miércoles 6 de enero (Reyes): el arbolito de la Plaza de la República, frente al Obelisco; la Ruta de las Jugueterías, con pasaporte y sellos; y el árbol de la Vuelta de Rocha, en La Boca. Fotos ilustrativas. Confirmalo en la fuente. ¿Y esta noche? Más de 60 planes del 31, por hora: https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Reformat», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)\n\n#buenosaires #navidad #agenda",
     "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
