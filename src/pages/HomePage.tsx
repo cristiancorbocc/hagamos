@@ -63,7 +63,7 @@ export function HomePage() {
   const destacados = destacadosDeHoy(today);
   const yaEstan = new Set(destacados.map((d) => d.event.id));
   const cityPicks = highlights(AGENDA_EVENTS.filter((e) => !yaEstan.has(e.id)), today);
-  const ultimos = ultimosDias(AGENDA_EVENTS, today, 3, new Set(cityPicks.map((e) => e.id)));
+  const ultimos = ultimosDias(AGENDA_EVENTS, today, 3, new Set([...yaEstan, ...cityPicks.map((e) => e.id)]));
   // Contador (dueño, 03/12/2026: "mostrar números siempre es indicio de confianza"): todo real, contado de lo publicado.
   // La próxima fecha especial (feriado, Navidad…) si toca en las próximas dos semanas.
   const fecha = fechasCercanas(today, 14)[0];
