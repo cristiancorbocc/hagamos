@@ -8,6 +8,6 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-31T21:35:48.066Z",
-    "corte": "principal"
+    "estado": "SEND_TO_USER_INBOX"
   }
 }
