@@ -1,74 +1,13 @@
 {
- "actualizado": "2026-12-30",
+ "actualizado": "2026-12-31",
  "ventanaDias": 14,
  "posts": {
-  "DhBA-0LRled": {
-   "handle": "museomalba",
-   "fecha": "2026-12-16",
-   "interacciones": 318,
-   "ids": [
-    "tba-xc19h6",
-    "cur-belkis-ayon-malba-2026",
-    "cur-viva-frida-malba-2026"
-   ]
-  },
-  "DhBafKbDeAq": {
-   "handle": "baires.secreta",
-   "fecha": "2026-12-16",
-   "interacciones": 1824,
-   "ids": [
-    "cur-juego-del-calamar-experience-ba-ferial"
-   ]
-  },
-  "DhBJCzPmiK5": {
-   "handle": "colecciondeartefortabat",
-   "fecha": "2026-12-16",
-   "interacciones": 68,
-   "ids": [
-    "cur-coleccion-amalita-museo-puerto-madero"
-   ]
-  },
-  "DhBU5-6JFUT": {
-   "handle": "bebopclub",
-   "fecha": "2026-12-16",
-   "interacciones": 256,
-   "ids": [
-    "bebop-club-50iqio",
-    "cur-burin-de-urquiza-giunta-bebop"
-   ]
-  },
-  "DhBuQM7kjRS": {
+  "DhbyWGcEqfs": {
    "handle": "jazzvoyeurba",
-   "fecha": "2026-12-16",
-   "interacciones": 6,
+   "fecha": "2026-12-26",
+   "interacciones": 17,
    "ids": [
-    "teatrina-1y1x546"
-   ]
-  },
-  "DhBUyh2pS97": {
-   "handle": "bebopclub",
-   "fecha": "2026-12-16",
-   "interacciones": 23,
-   "ids": [
-    "teatrina-t1m4u2",
-    "bebop-club-rq3x2l",
-    "cur-trio-sin-tiempo-new-york-sessions-bebop-2026"
-   ]
-  },
-  "DhBYYglS9-S": {
-   "handle": "elsanmartinctba",
-   "fecha": "2026-12-16",
-   "interacciones": 1160,
-   "ids": [
-    "ct-12y1eqm"
-   ]
-  },
-  "DhBzVxTxhZY": {
-   "handle": "theloniousbuenosaires",
-   "fecha": "2026-12-16",
-   "interacciones": 83,
-   "ids": [
-    "teatrina-1krdve1"
+    "teatrina-1t0jixc"
    ]
   },
   "DhC4aSmybBc": {
@@ -136,6 +75,14 @@
     "linda-van-gogh-inmersivo-15euw1b"
    ]
   },
+  "DheC_xoCZe0": {
+   "handle": "jazzvoyeurba",
+   "fecha": "2026-12-27",
+   "interacciones": 5,
+   "ids": [
+    "teatrina-la-musica-de-wayne-shorter-mgqmbz"
+   ]
+  },
   "DhEIBkBBHGm": {
    "handle": "elmercadodepulgas",
    "fecha": "2026-12-17",
@@ -151,6 +98,14 @@
    "ids": [
     "hoymilonga-1c5oieq",
     "cur-milonga-milonga-de-lucy"
+   ]
+  },
+  "Dhf35iOzcdV": {
+   "handle": "theloniousbuenosaires",
+   "fecha": "2026-12-28",
+   "interacciones": 31,
+   "ids": [
+    "teatrina-1t31es2"
    ]
   },
   "DhFe4_0SWd3": {
@@ -193,6 +148,14 @@
    "interacciones": 39,
    "ids": [
     "hoymilonga-htsyrw"
+   ]
+  },
+  "DhgnytsiJOt": {
+   "handle": "jazzvoyeurba",
+   "fecha": "2026-12-28",
+   "interacciones": 83,
+   "ids": [
+    "teatrina-jazz-n-beatles-1ngc6ar"
    ]
   },
   "DhGqyO5kfjh": {
@@ -288,6 +251,14 @@
     "cur-un-sueno-navideno-colon-2026"
    ]
   },
+  "DhjMli8jHEU": {
+   "handle": "jazzvoyeurba",
+   "fecha": "2026-12-29",
+   "interacciones": 194,
+   "ids": [
+    "teatrina-sade-jazz-45qi8v"
+   ]
+  },
   "DhJoVPdBfEC": {
    "handle": "vivoenpalermo_",
    "fecha": "2026-12-19",
@@ -341,6 +312,108 @@
     "cur-mercado-de-pulgas"
    ]
   },
+  "DhljbyMkvgt": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-30",
+   "interacciones": 9,
+   "ids": [
+    "teatrina-bebop-big-band-lunes-de-enero-m9j5h1",
+    "teatrina-bebop-big-band-lunes-de-febrero-6q8gr7",
+    "cur-bebop-big-band-lunes-enero-2027"
+   ]
+  },
+  "DhljNw2krBy": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-30",
+   "interacciones": 24,
+   "ids": [
+    "teatrina-7y6y9g",
+    "cur-samurai-djavan-bebop-2027-01-03"
+   ]
+  },
+  "DhljrohEthq": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-30",
+   "interacciones": 35,
+   "ids": [
+    "teatrina-y4rrqo"
+   ]
+  },
+  "DhljTPAkl5e": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-30",
+   "interacciones": 20,
+   "ids": [
+    "teatrina-1267thp"
+   ]
+  },
+  "DhlkA1IksqO": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-30",
+   "interacciones": 23,
+   "ids": [
+    "bebop-club-1950-chicago-blues-bebop-summer-blues-sessions-vol-hosted-by-6vhkc0"
+   ]
+  },
+  "DhlkbJ8kjNF": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-30",
+   "interacciones": 142,
+   "ids": [
+    "bebop-club-1tkml9p",
+    "cur-juntas-dixon-palacios-bebop-2027-01-08"
+   ]
+  },
+  "DhlkFuIkrsx": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-30",
+   "interacciones": 6,
+   "ids": [
+    "bebop-club-f4dzgi"
+   ]
+  },
+  "DhlkJpQkkzv": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-30",
+   "interacciones": 73,
+   "ids": [
+    "bebop-club-bebop-r-b-collective-todos-los-miercoles-de-diciembre-zgl3q6",
+    "cur-bebop-rb-collective-miercoles-2026"
+   ]
+  },
+  "Dhlkp-rEqAI": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-30",
+   "interacciones": 67,
+   "ids": [
+    "teatrina-malosetti-trio-nowtge",
+    "cur-malosetti-trio-bebop-2027-01-08"
+   ]
+  },
+  "DhlkT6BEvSz": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-30",
+   "interacciones": 133,
+   "ids": [
+    "bebop-club-1pieohg"
+   ]
+  },
+  "DhlkvxSEgZh": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-30",
+   "interacciones": 13,
+   "ids": [
+    "cur-joy-brown-sextet-bebop-2027-01"
+   ]
+  },
+  "Dhlkzwdkp7T": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-30",
+   "interacciones": 88,
+   "ids": [
+    "bebop-club-brazil-un-viaje-musical-por-brasil-ba-jazz-experience-a2kzdi"
+   ]
+  },
   "DhLL6IhxFxi": {
    "handle": "museomalba",
    "fecha": "2026-12-20",
@@ -356,6 +429,14 @@
    "interacciones": 59,
    "ids": [
     "hoymilonga-jcp1r5"
+   ]
+  },
+  "DhlxYqWilaD": {
+   "handle": "jazzvoyeurba",
+   "fecha": "2026-12-30",
+   "interacciones": 3,
+   "ids": [
+    "teatrina-sloo8b"
    ]
   },
   "DhMBbrZFJm_": {
@@ -632,6 +713,16 @@
    "interacciones": 52,
    "ids": [
     "tba-gce70f"
+   ]
+  },
+  "DhVmXOah9UL": {
+   "handle": "crobarclub",
+   "fecha": "2026-12-24",
+   "interacciones": 2848,
+   "ids": [
+    "venti-el-ultimo-baile-dee-jason-miguel-silver-1u2glnk",
+    "venti-el-ultimo-baile-hihatdancer-may-mclaren-y80196",
+    "venti-el-ultimo-baile-dj-stingray-may-mc-laren-victoria-arena-1lj0yk1"
    ]
   },
   "DhVZldlG6ml": {
