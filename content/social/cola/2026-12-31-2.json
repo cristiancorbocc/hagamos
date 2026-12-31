@@ -21,10 +21,35 @@
     "title": "¿Por qué volaron una casa con dinamita en pleno Palermo?",
     "caption": "¿Por qué volaron una casa con dinamita en pleno Palermo? Fue una noche de 1899, con bengalas y con público.\n\n¿Y vos, qué conocés de Palermo?\n\n#palermo #buenosaires #historiaargentina #quehacerenbuenosaires"
   },
-  "instagram": { "format": "reel", "skip": true, "caption": "¿Quién voló esta casa de Palermo con dinamita, y con público mirando? Más planes en el barrio: https://www.chehagamos.com/barrios/palermo" },
-  "facebook": { "skip": true },
-  "threads": { "skip": true },
-  "youtube": { "skip": true },
-  "pinterest": { "skip": true },
-  "x": { "skip": true }
+  "instagram": {
+    "format": "reel",
+    "skip": true,
+    "caption": "¿Quién voló esta casa de Palermo con dinamita, y con público mirando? Más planes en el barrio: https://www.chehagamos.com/barrios/palermo"
+  },
+  "facebook": {
+    "skip": true
+  },
+  "threads": {
+    "skip": true
+  },
+  "youtube": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 4,
+    "rol": "abre"
+  }
 }
