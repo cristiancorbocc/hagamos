@@ -6,6 +6,13 @@
     "logro": "ficha de una actividad gratis de hoy en Palermo, o un aviso claro de que no hay con alternativas",
     "toques": 5,
     "ultima": {
+      "fecha": "2026-12-31",
+      "resultado": "con-trabas",
+      "toques": 4,
+      "pantallas": 0,
+      "traba": "Con Solo gratis puesto, Palermo y las zonas sin planes salen en gris con 0 y no se pueden elegir; no dice por qué, aunque Recoleta · 1 y Norte · 1 se ven como alternativa. No hay forma de ver Palermo con gratis hoy porque no hay."
+    },
+    "antes": {
       "fecha": "2026-12-24",
       "resultado": "con-trabas",
       "toques": 3,
@@ -182,6 +189,13 @@
     "tarea": "Alguien que organiza algo quiere publicarlo",
     "desde": "/",
     "logro": "primer paso del formulario abierto",
-    "toques": 4
+    "toques": 4,
+    "ultima": {
+      "fecha": "2026-12-31",
+      "resultado": "con-trabas",
+      "toques": 1,
+      "pantallas": 7,
+      "traba": "La puerta para publicar solo está al pie del sitio: 7 pantallas bajadas desde la portada; en la agenda hay que bajar todavía más. Una vez encontrada, 1 toque y abre el primer paso."
+    }
   }
 ]
