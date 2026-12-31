@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T07:46:51.808Z",
+ "generado": "2026-12-31T15:35:30.454Z",
  "hasta": "2026-12-29",
  "paginas": [
   {
@@ -342,7 +342,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-31T00:46:15Z",
+    "ultimoRastreo": "2026-12-31T09:11:56Z",
     "canonica": "https://www.chehagamos.com/agenda/fin-de-ano"
    }
   },
@@ -649,10 +649,8 @@
   },
   {
    "ruta": "/agenda/finde-6-y-7-de-febrero",
-   "estado": "🔴",
-   "motivos": [
-    "Google no la tiene indexada (Rastreada: actualmente sin indexar)"
-   ],
+   "estado": "🟢",
+   "motivos": [],
    "clics": 0,
    "dias": {
     "2026-12-01": 0,
@@ -686,9 +684,9 @@
     "2026-12-29": 0
    },
    "inspeccion": {
-    "veredicto": "NEUTRAL",
-    "cobertura": "Rastreada: actualmente sin indexar",
-    "ultimoRastreo": "2026-12-24T00:57:00Z",
+    "veredicto": "PASS",
+    "cobertura": "Enviada e indexada",
+    "ultimoRastreo": "2026-12-31T11:42:22Z",
     "canonica": "https://www.chehagamos.com/agenda/finde-6-y-7-de-febrero"
    }
   },
@@ -780,10 +778,8 @@
   },
   {
    "ruta": "/agenda/san-valentin",
-   "estado": "🟡",
-   "motivos": [
-    "Google no la tiene indexada (Excluida por una etiqueta \"noindex\")"
-   ],
+   "estado": "🟢",
+   "motivos": [],
    "clics": 0,
    "dias": {
     "2026-12-01": 0,
@@ -817,9 +813,9 @@
     "2026-12-29": 0
    },
    "inspeccion": {
-    "veredicto": "NEUTRAL",
-    "cobertura": "Excluida por una etiqueta \"noindex\"",
-    "ultimoRastreo": "2026-12-25T05:26:15Z",
+    "veredicto": "PASS",
+    "cobertura": "Enviada e indexada",
+    "ultimoRastreo": "2026-12-31T09:52:03Z",
     "canonica": "https://www.chehagamos.com/agenda/san-valentin"
    }
   },
@@ -1292,7 +1288,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-26T07:08:13Z",
+    "ultimoRastreo": "2026-12-31T08:44:14Z",
     "canonica": "https://www.chehagamos.com/agenda/cur-fiestas-palacio-duhau-2026"
    }
   }
