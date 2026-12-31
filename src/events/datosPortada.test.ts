@@ -9,6 +9,12 @@ describe('datos de la portada achicados al armar el sitio', () => {
   it('el interés por actividad da lo mismo que con el archivo entero', () => {
     const a = interes as InteresArchivo;
     expect([...interesPorEvento(interesDePortada(a), a.actualizado)]).toEqual([...interesPorEvento(a, a.actualizado)]);
+    // Con la lista de actividades del armado: lo mismo para cada una de ellas, sin las que ya no existen.
+    const ids = new Set(Object.values(a.posts).flatMap((p) => p.ids).filter((_, i) => i % 2 === 0));
+    const entero = interesPorEvento(a, a.actualizado);
+    const chico = interesPorEvento(interesDePortada(a, undefined, ids), a.actualizado);
+    expect([...chico.keys()].sort()).toEqual([...entero.keys()].filter((id) => ids.has(id)).sort());
+    for (const [id, v] of chico) expect(v).toEqual(entero.get(id));
     expect(JSON.stringify(interesDePortada(a)).length).toBeLessThanOrEqual(JSON.stringify(a).length);
   });
 
@@ -17,16 +23,9 @@ describe('datos de la portada achicados al armar el sitio', () => {
     expect([...vistasPorEvento(vistasDePortada(analytics).pages, ids)]).toEqual([...vistasPorEvento(analytics.pages, ids)]);
   });
 
-  it('con los ids de la agenda, saca las páginas que no son fichas y las vistas dan lo mismo', () => {
-    const pages = [
-      { pagePath: '/agenda/hoy', screenPageViews: 177 },
-      { pagePath: '/agenda/cur-uno', screenPageViews: 8 },
-      { pagePath: '/agenda/cur-terminado', screenPageViews: 5 },
-      { pagePath: '/agenda/categoria/musica', screenPageViews: 155 },
-    ];
-    const ids = new Set(['cur-uno']);
-    expect(vistasDePortada({ pages }, ids).pages).toEqual([{ pagePath: '/agenda/cur-uno', screenPageViews: 8 }]);
-    expect([...vistasPorEvento(vistasDePortada({ pages }, ids).pages, ids)]).toEqual([...vistasPorEvento(pages, ids)]);
+  it('con la lista de actividades solo quedan las páginas de esas actividades', () => {
+    const pages = [{ pagePath: '/agenda/a-1', screenPageViews: 3 }, { pagePath: '/agenda/fin-de-ano', screenPageViews: 9 }, { pagePath: '/lugares/x', screenPageViews: 1 }];
+    expect(vistasDePortada({ pages }, new Set(['a-1'])).pages).toEqual([{ pagePath: '/agenda/a-1', screenPageViews: 3 }]);
   });
 
   it('aguanta archivos vacíos', () => {

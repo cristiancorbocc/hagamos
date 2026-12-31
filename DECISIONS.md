@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Mejora diaria (31/12/2026)
+
+- **Bug:** `npm run check` fallaba por peso (JS inicial 150,1 kB, límite 150) por los datos diarios de interés en redes y vistas. Ahora el armado deja solo los posts y páginas de actividades que existen en la agenda (`datosPortada.ts`, `vite.config.ts`, con test): 148,9 kB. Margen 1,1 kB.
+- **Revisión rotativa (lote de 10, del 03/12):** verificados con fuente de 2026 y fecha de hoy: Desarmadero, Isla Martín García, La Morena. Sin fuente 2026 (quedan como estaban, ver `content/learnings-log.md`): Hormiga Negra (Almagro: la búsqueda solo ubica Belgrano), Jazz Voyeur, Feria Plaza Francia, El Beso, Geppetto Bar, La Ópera, La Paila.
+- **No se hizo hoy:** lugares/experiencias nuevos, fotos y guías del blog (el día se fue en el bug de peso y la verificación). Meta 10x sin avance hoy.
+- **Prioridades del analista:** ninguna tomada hoy.
+- **Propuestas nuevas:** #59 «Para el 1 de enero» en `/agenda/ano-nuevo`; #60 subir la ficha Open Park Land al podio; #61 «El plan de hoy» en imagen para WhatsApp.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
 ## Agenda: 104 planes de las fuentes nuevas y 15 fuentes más (30/12/2026, dueño: «Sí, publicalos»)
 
 - **Pedido (dueño, 30/12):** «buscar nuevas fuentes para seguir alimentando los planes en la guía».
