@@ -1013,13 +1013,13 @@
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.235,
+     "peso": 0.236,
      "n": 9,
-     "indice": 1.84,
+     "indice": 1.85,
      "estado": "explotar"
     },
     "sin-sufrir": {
-     "peso": 0.18,
+     "peso": 0.179,
      "n": 16,
      "indice": 1.36,
      "estado": "explotar"
@@ -1262,7 +1262,7 @@
     },
     "Historia y datos": {
      "n": 28,
-     "seguidores": 2407,
+     "seguidores": 2406,
      "indice": 0.89
     },
     "Paseos": {
@@ -1272,8 +1272,8 @@
     },
     "Barrios": {
      "n": 9,
-     "seguidores": 1305,
-     "indice": 1.36
+     "seguidores": 1315,
+     "indice": 1.37
     },
     "Agenda": {
      "n": 8,
@@ -1289,17 +1289,17 @@
    "turnos": {
     "noche": {
      "n": 78,
-     "seguidores": 7249,
+     "seguidores": 7248,
      "indice": 0.95
     },
     "tarde": {
      "n": 56,
-     "seguidores": 5831,
+     "seguidores": 5840,
      "indice": 1.06
     },
     "mañana": {
      "n": 37,
-     "seguidores": 3616,
+     "seguidores": 3617,
      "indice": 1
     }
    },
@@ -1571,8 +1571,8 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 17,
-     "seguidores": 2080,
-     "indice": 1.22
+     "seguidores": 2079,
+     "indice": 1.21
     },
     "sin-sufrir × Paseos": {
      "n": 14,
@@ -1581,8 +1581,8 @@
     },
     "barrio-que-no × Barrios": {
      "n": 7,
-     "seguidores": 1104,
-     "indice": 1.43
+     "seguidores": 1113,
+     "indice": 1.44
     },
     "a-o-b × Paseos": {
      "n": 5,
@@ -1611,7 +1611,7 @@
     },
     "sin-molde × Barrios": {
      "n": 2,
-     "seguidores": 201,
+     "seguidores": 202,
      "indice": 1.01
     },
     "a-o-b × Entretenimiento": {
