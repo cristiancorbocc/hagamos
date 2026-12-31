@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { PlaceCard } from '../components/PlaceCard';
 import { RouterProvider } from '../router';
+import { FOTOS_CEDIDAS } from './fotosCedidas';
 import { PLACE_PHOTOS } from './photos';
 import { PHOTO_CREDITS_ID, PLACES, placePhotoSrc } from './places';
 
@@ -13,6 +14,8 @@ describe('fotos de lugares', () => {
       const file = `public${placePhotoSrc(p.id)}`;
       expect(existsSync(file), p.id).toBe(true);
       expect(statSync(file).size, p.id).toBeLessThan(100_000);
+      // La foto cedida por el lugar lleva su crédito propio en /creditos-fotos (la controla fotosCedidas.test.tsx).
+      if (FOTOS_CEDIDAS[p.id]) continue;
       const credit = PLACE_PHOTOS[p.id];
       expect(credit, p.id).toBeDefined();
       expect(credit!.author.trim(), p.id).not.toBe('');
