@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-31T14:45:47.317Z",
+  "generadoEn": "2026-12-31T15:33:06.712Z",
   "fecha": "2026-12-31",
-  "hora": "11:45",
+  "hora": "12:33",
   "general": "🔴",
   "senales": [
     {
@@ -137,7 +137,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 335 ms) · 2386 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 375 ms) · 2386 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -201,20 +201,20 @@
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "1595 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · próximos 14 días: 91 % con hora (meta 90) y 59 % con costo confirmado (meta 80) · el curador no hace el barrido de ticketeras y salas desde el 30/12: despachalo · Firecrawl: quedan 414 de 1000 hasta el 06/01 (66 por día) · gasto del período por quién: curador 59, import-events 8, navegador 0 · lecturas gratis por el navegador propio: 84",
+    "nota": "1609 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · próximos 14 días: 91 % con hora (meta 90) y 61 % con costo confirmado (meta 80) · barrido de hoy: 74 de 82 fuentes abrieron · Firecrawl: quedan 407 de 1000 hasta el 06/01 (65 por día) · gasto del período por quién: curador 66, import-events 8, navegador 0 · lecturas gratis por el navegador propio: 168",
     "cuenta": {
-      "total": 1595,
-      "stand-up": 44,
+      "total": 1609,
+      "stand-up": 46,
       "Exposición": 96,
       "Paseo": 56,
-      "Música": 832,
+      "Música": 835,
       "Deporte": 9,
       "Danza": 9,
-      "Otros": 58,
-      "Teatro": 328,
+      "Otros": 60,
+      "Teatro": 333,
       "Infantil": 32,
       "Fiesta": 112,
-      "Cine": 25,
+      "Cine": 29,
       "Gastronomía": 17,
       "Feria": 21
     }
@@ -283,7 +283,7 @@
       "nombre": "Agenda desde la PC (Teatrina)",
       "estado": "🟢",
       "atrasoMin": null,
-      "nota": "subió hace 1 h"
+      "nota": "subió hace 2 h"
     },
     {
       "id": "prometido-Reporte diario (08:00)",
@@ -299,18 +299,16 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 1/5 (tocaban 1 a las 11:45), último pin 2026-12-31 10:30.",
-    "hoy": 1,
+    "nota": "hoy 2/5 (tocaban 1 a las 12:33), último pin 2026-12-31 12:32.",
+    "hoy": 2,
     "esperados": 1,
-    "ultimo": "2026-12-31 10:30",
+    "ultimo": "2026-12-31 12:32",
     "errorsSeguidos": 0
   },
   "mediciones": {
-    "estado": "🟡",
-    "nota": "1 para mirar hoy o vencidas.",
-    "filas": [
-      "🟡 `menu-nav` (31/12, es hoy): Menú con `nav` (PRO-01, PRO-02) → Google Analytics 4 (evento nav)"
-    ]
+    "estado": "🟢",
+    "nota": "ninguna para hoy ni vencida.",
+    "filas": []
   },
   "vencimientos": {
     "estado": "🟢",

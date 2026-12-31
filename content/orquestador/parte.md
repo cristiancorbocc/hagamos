@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-31 11:45 (Buenos Aires)
+# Parte del orquestador · 2026-12-31 12:33 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -10,7 +10,7 @@
 - 🟢 Turnos de hoy ya vencidos: 1, todos salieron en las 5 redes del robot (TikTok, a la bandeja).
 - 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
 - 🔴 Puntualidad de la semana: 24/12 al 30/12: 84 % en hora (152 de 181; Instagram 50 %, Facebook 89 %, TikTok (bandeja) 89 %, YouTube 91 %, Threads 69 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟢 Pinterest (5 pines por día): hoy 1/5 (tocaban 1 a las 11:45), último pin 2026-12-31 10:30.
+- 🟢 Pinterest (5 pines por día): hoy 2/5 (tocaban 1 a las 12:33), último pin 2026-12-31 12:32.
 - Seguidores (la meta de las redes): Instagram 95 (sin 7 días) · Facebook 3 (+1 en 7 días) · YouTube 28 (+9 en 7 días) · Threads 1 (0 en 7 días) · TikTok 54 (+23 en 7 días)
 - 🟢 TikTok (lo publica el dueño desde la bandeja): 18 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 19 enviados. Se publican desde la notificación de TikTok.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
@@ -47,7 +47,7 @@
 | 🟢 | Resumen semanal (lunes) | cron cambiado después de la última hora programada: se mide desde la próxima |
 | 🟢 | Pistas de Instagram: lectura real | leyó 12 de 13 cuentas (2026-12-31) |
 | 🟢 | Métricas de @chehagamos.ba | 28 piezas; 4 reels sin reconocer |
-| 🟢 | Agenda desde la PC (Teatrina) | subió hace 1 h |
+| 🟢 | Agenda desde la PC (Teatrina) | subió hace 2 h |
 | 🟡 | Prometido: Reporte diario (08:00) | GitHub no contestó |
 
 - Actions: 35148 min en 2026-12 en 4644 corridas (top 3: CI 12272 min, Subida a Cloudflare 8575 min, Redes 4404 min)
@@ -58,13 +58,13 @@
 
 ## Experimentos (registro único)
 
-- 30 experimentos para leer esta semana, 17 sin datos (19 con la fecha ya vencida; detalle en content/experimentos.md)
+- 31 experimentos para leer esta semana, 18 sin datos (19 con la fecha ya vencida; detalle en content/experimentos.md)
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 335 ms) · 2386 planes en la guía (piso 1000)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 375 ms) · 2386 planes en la guía (piso 1000)
 - 🟢 Recorrido del robot guardián: 2000 páginas sin problemas
-- 🟡 Cobertura de la agenda: 1595 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · próximos 14 días: 91 % con hora (meta 90) y 59 % con costo confirmado (meta 80) · el curador no hace el barrido de ticketeras y salas desde el 30/12: despachalo · Firecrawl: quedan 414 de 1000 hasta el 06/01 (66 por día) · gasto del período por quién: curador 59, import-events 8, navegador 0 · lecturas gratis por el navegador propio: 84
+- 🟡 Cobertura de la agenda: 1609 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · próximos 14 días: 91 % con hora (meta 90) y 61 % con costo confirmado (meta 80) · barrido de hoy: 74 de 82 fuentes abrieron · Firecrawl: quedan 407 de 1000 hasta el 06/01 (65 por día) · gasto del período por quién: curador 66, import-events 8, navegador 0 · lecturas gratis por el navegador propio: 168
 
 ## Números (medición)
 
@@ -90,8 +90,7 @@
 
 ## Mediciones de hoy y vencidas
 
-- 🟡 1 para mirar hoy o vencidas.
-  - 🟡 `menu-nav` (31/12, es hoy): Menú con `nav` (PRO-01, PRO-02) → Google Analytics 4 (evento nav)
+- 🟢 ninguna para hoy ni vencida.
 
 ## Vencimientos y orden
 
