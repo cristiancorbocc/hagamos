@@ -1,0 +1,373 @@
+{
+ "stem": "2027-01-02-8",
+ "molde": "arma-tu-salida",
+ "tipo": "segmentos",
+ "componente": "salida",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hep Cats",
+  "credito": "Música: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "salida": {
+  "paradas": [
+   "la-uat",
+   "mengano",
+   "bebop-club"
+  ]
+ },
+ "fuentes": [
+  "https://www.theworlds50best.com/discovery/Establishments/Argentina/Buenos-Aires/La-Uat.html (medio, leída 31/12/2026: bar en Thames 1627, Palermo; abre de martes a sábado)",
+  "https://www.timeout.com/es/buenos-aires/bares-ocultos-speakeasy-visit-bue-harrison-la-uat-floreria-atlantico (medio, leída 31/12/2026: La Uat está detrás de la panchería Cacho, inspirada en las boîtes de los 70 y 80, con neones y karaoke)",
+  "https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/mengano (oficial, leída 31/12/2026: Mengano, José Antonio Cabrera 5172; se entra tocando el timbre; tapas informales y platos tradicionales; sábado 20:00 a 00:00)",
+  "https://www.theworlds50best.com/discovery/Establishments/Argentina/Buenos-Aires/Mengano.html (medio, leída 31/12/2026: cena de martes a sábado; hay que tocar un timbre para entrar; platitos para compartir)",
+  "https://www.bebopclub.com.ar/ (oficial, leída 31/12/2026: club de jazz en Palermo Soho; sábado 2 de enero de 2027, Elizabeth Karayekov Big Band, 20:00 y 22:30)",
+  "https://www.openstreetmap.org/ (calles y recorrido a pie, ODbL)"
+ ],
+ "fotos": {
+  "u1": {
+   "pexels": 417458
+  },
+  "u2": {
+   "pexels": 2114365
+  },
+  "m1": {
+   "pexels": 6127616
+  },
+  "m2": {
+   "pexels": 5895443
+  },
+  "b1": {
+   "pexels": 9399878
+  },
+  "b2": {
+   "pexels": 9002849
+  }
+ },
+ "segmentos": [
+  {
+   "k": "gancho",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Es sábado a la noche y nadie arma nada?"
+  },
+  {
+   "k": "arme",
+   "gap": 0.35,
+   "minBeats": 14,
+   "texto": "Te armé la salida: son tres paradas y se hace toda a pie, en Palermo."
+  },
+  {
+   "k": "p1",
+   "gap": 0.35,
+   "minBeats": 8,
+   "texto": "Primero brindá en La Uat, un bar escondido detrás de una panchería. Tiene neones y karaoke, como una boîte de los ochenta."
+  },
+  {
+   "k": "p2",
+   "gap": 0.35,
+   "minBeats": 8,
+   "texto": "De ahí te vas a cenar a Mengano: tocás el timbre para entrar y pedís tapas para compartir."
+  },
+  {
+   "k": "p3",
+   "gap": 0.35,
+   "minBeats": 8,
+   "texto": "Y para el cierre está Bebop Club, un club de jazz donde este sábado toca una big band. Sacá la entrada y escuchá."
+  },
+  {
+   "k": "fin",
+   "pad": 0.25,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Mandáselo a quien siempre dice que no hay nada para hacer."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Armá tu salida, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@p2",
+ "corte": {
+  "gancho": {
+   "palabras": [
+    {
+     "texto": "¿SÁBADO",
+     "en": 0
+    },
+    {
+     "texto": "Y NADIE",
+     "en": "@gancho:nadie"
+    },
+    {
+     "texto": "ARMA",
+     "en": "@gancho:arma"
+    },
+    {
+     "texto": "NADA?",
+     "en": "@gancho:nada"
+    }
+   ],
+   "tArme": "@arme.voz",
+   "arme": [
+    "TE ARMÉ",
+    "LA SALIDA"
+   ],
+   "tTres": "@arme:tres-0.1",
+   "tPie": "@arme:pie",
+   "tBarrio": "@arme:Palermo",
+   "barrio": "PALERMO",
+   "km": ""
+  },
+  "planes": [
+   {
+    "momento": "PREVIA",
+    "etiqueta": "LA UAT",
+    "nombre": [
+     "LA UAT",
+     "THAMES 1627"
+    ],
+    "verbo": "BRINDÁ",
+    "t": "@p1",
+    "tFoto": "@p1",
+    "fin": "@p2",
+    "tNombre": "@p1:Uat",
+    "tVerbo": "@p1:brindá",
+    "chips": [
+     {
+      "t": "DETRÁS DE UNA PANCHERÍA",
+      "en": "@p1:panchería"
+     },
+     {
+      "t": "NEONES Y KARAOKE",
+      "en": "@p1:neones"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:u1",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "credito": "@credito:u1"
+     },
+     {
+      "src": "@foto:u2",
+      "a": {
+       "x": 0.42,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.42,
+       "y": 0.5,
+       "w": 0.34
+      },
+      "credito": "@credito:u2"
+     }
+    ]
+   },
+   {
+    "momento": "CENA",
+    "etiqueta": "MENGANO",
+    "nombre": [
+     "MENGANO",
+     "CABRERA 5172"
+    ],
+    "verbo": "TOCÁ EL|TIMBRE",
+    "t": "@p2",
+    "tFoto": "@p2:cenar-0.22",
+    "fin": "@p3",
+    "tNombre": "@p2:Mengano",
+    "tVerbo": "@p2:tocás",
+    "chips": [
+     {
+      "t": "TAPAS PARA COMPARTIR",
+      "en": "@p2:tapas"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:m1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "credito": "@credito:m1"
+     },
+     {
+      "src": "@foto:m2",
+      "a": {
+       "x": 0.55,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "credito": "@credito:m2"
+     }
+    ]
+   },
+   {
+    "momento": "CIERRE",
+    "etiqueta": "BEBOP CLUB",
+    "nombre": [
+     "BEBOP CLUB",
+     "URIARTE 1658"
+    ],
+    "verbo": "ESCUCHÁ",
+    "t": "@p3",
+    "tFoto": "@p3:Bebop-0.22",
+    "fin": "@fin",
+    "tNombre": "@p3:Bebop",
+    "tVerbo": "@p3:escuchá",
+    "chips": [
+     {
+      "t": "BIG BAND EN VIVO",
+      "en": "@p3:big"
+     },
+     {
+      "t": "SÁBADO 2 DE ENERO",
+      "en": "@p3:sábado"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:b1",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.34
+      },
+      "credito": "@credito:b1"
+     },
+     {
+      "src": "@foto:b2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.34
+      },
+      "credito": "@credito:b2"
+     }
+    ]
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "MANDÁSELO A",
+    "QUIEN DICE",
+    "«NO HAY NADA»"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Armá tu salida",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Sábado a la noche y nadie arma nada?"
+    },
+    {
+     "k": "arme",
+     "texto": "Tranqui, te armé la salida: tres paradas en Palermo y vas de una a otra a pie."
+    },
+    {
+     "k": "p1",
+     "texto": "Primero brindá en La Uat, un bar escondido detrás de una panchería, con neones y karaoke."
+    },
+    {
+     "k": "p2",
+     "texto": "Cuando pique el hambre, andá a cenar a Mengano. Tocás el timbre para entrar y pedís tapas para compartir."
+    },
+    {
+     "k": "p3",
+     "texto": "Y terminás en Bebop Club, con big band en vivo este sábado. Sacá la entrada y escuchá."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Con quién la hacés?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Así, el sábado ya está armado. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Es sábado a la noche y nadie arma nada en el grupo?"
+    },
+    {
+     "k": "arme",
+     "texto": "Te armé la salida completa: son tres paradas y se hace toda a pie, sin salir de Palermo."
+    },
+    {
+     "k": "p1",
+     "texto": "La previa es en La Uat, en la calle Thames. Brindá ahí, porque es un bar escondido detrás de una panchería, con neones y karaoke como en las boîtes de los ochenta."
+    },
+    {
+     "k": "p2",
+     "texto": "Después caminás a cenar a Mengano, un restaurante donde tocás el timbre para entrar. Pedí tapas y platos tradicionales para compartir."
+    },
+    {
+     "k": "p3",
+     "texto": "Y para el cierre está Bebop Club, un club de jazz donde este sábado toca una big band. Sacá la entrada y escuchá."
+    },
+    {
+     "k": "fin",
+     "texto": "Guardalo para el próximo sábado y suscribite, que vienen más barrios."
+    },
+    {
+     "k": "cierre",
+     "texto": "Armá tu salida, en un toque. chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

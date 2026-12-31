@@ -253,3 +253,10 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 3. Sitio: 1.109 sesiones en 26 días (55,5 % de 2.000; proyección 1.549; necesita 179/día, ritmo 88); salto del 25 y 26/12 (177 y 211) sin red atribuible; Organic Social 57 en el mes.
 
 **redes-datos:** 28/12 hallazgos: (1) Parque Rivadavia 574 y catedral europea 507 vistas en TikTok (+135 %/+107 %), YouTube catedral 200 (+388 %). (2) Estilo noche 246 vistas (+41 %, n=3) vs naranja 112 (-36 %, n=4). (3) Sitio: 1.290/2.000 sesiones, proyección 1.730, Instagram 39 sesiones de personas con 250 s.
+
+## 2026-12-31 (redes-datos, jueves)
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico, sin credenciales).
+1. TikTok: 28/12-9 con 456 vistas y 15 inter. (+162 %; promedio 174); "3 paseos gratis" del 29/12 con 2 vistas (-99 %, parcial) aunque en IG hizo 514.
+2. Barrios 389 vistas (n=2) arriba; Historia y datos 22 (n=4) abajo; estilo noche +45 %, papel -69 %.
+3. Sitio: 1.689/2.000 sesiones (84,5 %), proyección 1.837, necesita 311/día; Instagram 45 sesiones de personas.

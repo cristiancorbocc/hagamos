@@ -1,0 +1,100 @@
+{
+  "date": "2027-01-02",
+  "publishAt": "08:00",
+  "pillar": "Entretenimiento",
+  "molde": "sin-sufrir",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Adrenalina en Buenos Aires: 3 planes distintos para hoy #Shorts",
+    "description": "¿Querés adrenalina hoy en Buenos Aires? Tres planes distintos con entrada paga: escalada y puentes colgantes en Aeropark, en Flores; laser tag por equipos en Laser Games, en Caballito; y una carrera de karting en GridX Kart Experience, en Lanús. Los tres abren los sábados, según sus sitios oficiales. Se paga la entrada y conviene reservar. Más planes: https://www.chehagamos.com/lugares/tipo/juegos-y-escape-rooms\n\nMúsica: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #adrenalina #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "caricatura": {
+      "fondo": "rosa",
+      "encuadre": "uno"
+    }
+  },
+  "link": "https://www.chehagamos.com/lugares/tipo/juegos-y-escape-rooms",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-31",
+    "que": "Molde «Sin sufrir» (mundo adrenalina): tres planes de entrada paga que abren los sábados, según sus sitios oficiales: escalada y puentes colgantes en Aeropark (Flores), laser tag por equipos en Laser Games (Caballito) y karting en GridX Kart Experience (Lanús).",
+    "musica": "Música: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://aeropark.com.ar/",
+    "https://lasergames.com.ar/",
+    "https://gridxkart.com.ar/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Adrenalina hoy: 3 planes distintos",
+      "subtitle": "Flores, Caballito y Lanús"
+    },
+    {
+      "kind": "item",
+      "lugar": "aeropark",
+      "title": "Aeropark"
+    },
+    {
+      "kind": "item",
+      "lugar": "laser-games",
+      "title": "Laser Games"
+    },
+    {
+      "kind": "item",
+      "lugar": "gridx-kart-lanus",
+      "title": "GridX Kart Experience"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Querés adrenalina hoy? Tres planes distintos con entrada paga.\n\n1. Trepá la pared de escalada y cruzá puentes colgantes en Aeropark, un parque de 43 desafíos en altura, en Flores.\n2. Jugá laser tag por equipos en Laser Games, en Caballito, en un laberinto láser, con partidas de 90 minutos.\n3. Largá una carrera de karting en GridX Kart Experience, en Lanús, en una pista de 420 metros con tramos bajo techo y al aire libre.\nDe yapa: los tres abren los sábados, según sus sitios oficiales.\n\nSe paga la entrada y conviene reservar. Guardalo y mandáselo a quien nunca se anima. Más planes así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #adrenalina #planes"
+  },
+  "facebook": {
+    "text": "¿Querés adrenalina hoy? Tres planes distintos con entrada paga en Buenos Aires: escalada y puentes colgantes en Aeropark (Flores), laser tag por equipos en Laser Games (Caballito) y una carrera de karting en GridX Kart Experience (Lanús). Los tres abren los sábados, según sus sitios oficiales. Se paga la entrada y conviene reservar. ¿Cuál elegís? Más planes: https://www.chehagamos.com/lugares/tipo/juegos-y-escape-rooms\n\nMúsica: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Adrenalina hoy: 3 planes distintos en Buenos Aires",
+    "caption": "¿Querés adrenalina hoy? Tres planes distintos.\nEscalada en Aeropark, en Flores. Laser tag en Laser Games, en Caballito. Y karting en GridX, en Lanús.\nLos tres abren los sábados, según sus sitios oficiales. Se paga la entrada. ¿Con quién vas? Más planes: link en el perfil. #buenosaires #adrenalina #planes\n\nMúsica: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 5,
+    "rol": "abre"
+  },
+  "contexto": {
+    "dia_semana": "sábado",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 1/1 al domingo 3/1): todavía quedan 1 día libre (domingo). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-31"
+  },
+  "mundo": "adrenalina"
+}

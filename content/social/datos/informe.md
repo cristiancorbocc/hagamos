@@ -1,45 +1,38 @@
-# Informe de datos de redes, 2026-12-30 (miércoles)
+# Informe de datos de redes, 2026-12-31 (jueves)
+
+Fuente: datos del repo (`datos/*.json`, `postmortem.md`, `analytics/latest.json` de hoy 07:46). Sin credenciales: exploración, n chico.
 
 ## Frescura por red
 | Red | Estado | Corte |
 |---|---|---|
 | Instagram | al día (cuenta @chehagamos.ba, carga manual de los lunes; 4 piezas sin reconocer) | 28/12 18:30 |
-| TikTok | al día | 30/12 01:00 |
-| YouTube | al día | 30/12 08:05 |
-| Facebook | al día (sin vistas por pieza: 0 interacciones en 17) | 30/12 08:05 |
-| Threads | al día, solo comentarios | 30/12 08:05 |
+| TikTok | al día | 31/12 01:00 |
+| YouTube | al día | 31/12 08:06 |
+| Facebook | al día (sin vistas por pieza, 0 interacciones en 17) | 31/12 08:06 |
+| Threads | al día, solo comentarios | 31/12 08:06 |
 
-## 1. Ganadores y perdedores (48 h o más; solo 4 publicaciones de TikTok maduras)
-- TikTok (promedio 263 vistas, 18 pub.): ganó 26/12-4 (+102 %); perdió 27/12 (-98 %). Parciales del 28/12: -9 (454 vistas, 14 interacciones, +73 %) y -4 "3 planes que se terminan" (11 vistas, -96 %).
-- Instagram (promedio 219, 20 pub.): ganó 22/12-3 (+275 %) y 23/12-3 "3 paseos gratis, uno por día" (514, 26 interacciones, +135 %); perdió 23/12-7 "¿Mito o verdad?" (96, 0 interacciones, -56 %).
-- YouTube (promedio 26): mejor 28/12-6 "Casa Viacava en Milán" (65, +147 %); peor 27/12-7.
+## 1. Ganadores y perdedores (48 h o más; solo 8 publicaciones maduras de TikTok)
+- TikTok (promedio 174 vistas, 18 pub.): ganó 28/12-9 (456 vistas, 15 interacciones, +162 %); perdió 29/12-6 "3 paseos gratis" (2 vistas, -99 %, parcial).
+- YouTube (promedio 30): mejor 28/12-9 (71, +140 %); peor 28/12-4 (-76 %).
+- Instagram (promedio 219, 20 pub., corte 28/12): ganó 22/12-3 (+275 %) y 23/12-3 "3 paseos gratis, uno por día" (514, 26 interacciones, +135 %); perdió 23/12-7 "¿Mito o verdad?" (96, 0 inter., -56 %).
+- Facebook: sin señal por pieza.
 
-## 2. Por formato, horario y tema (TikTok, n=4: pistas, no conclusiones)
-- Formato: todo es "placas"; no hay comparación posible. No hay videos con voz en el período, así que no hay datos por cierre ni perfil de voz.
-- Horario: 22:00 531 vistas (n=1), 18:30 489 (n=1), 20:30 215 (n=2).
-- Tema: Barrios 510 vistas y 24 interacciones (n=2); Gratis 73 (n=1).
+## 2. Por formato, horario, tema (n chico: pistas)
+- Formato: todo "placas"; sin comparación. Sin videos con voz, así que no hay datos por cierre ni perfil de voz.
+- Horario TikTok: 19:33 456 vistas (n=1); 15:30 321 (n=1); 12:30 y 18:30 con 48 y 22 (n=2).
+- Tema: Barrios 389 vistas y 9,5 inter. (n=2); Historia y datos 22 (n=4, pierde); Gratis 73 (n=2).
+- Estilo: noche 184 (+45 %, n=3, gana); papel 39 (-69 %, n=3, pierde).
 
 ## 3. Tres decisiones para hoy
-1. Repetir "paseos gratis, uno por día" con otro tema: 514 vistas y 26 interacciones en IG (2,3 veces el promedio).
-2. Frenar "3 planes que se terminan": 11 vistas en TikTok y -73 % en YouTube.
-3. No repetir "¿Mito o verdad?" ni "En números" sin gancho de pregunta: 96 de alcance y 0 interacciones; ya había 110 y 112 con 0 interacciones.
+1. Repetir Barrios en TikTok (389 vistas, 9,5 inter.; n=2, confirmar con una tercera).
+2. Dejar "Historia y datos" en estilo papel hasta cambiar el gancho (22 vistas, 0 inter., n=4).
+3. "3 paseos gratis" rinde en IG (514) pero 2 vistas en TikTok el 29/12: no copiar el molde entre redes sin probar.
 
-## 4. Visitas al sitio (vara principal: visitas que se quedan)
-- Meta de diciembre: 1.535 de 2.000 (76,8 %), proyección 1.801, ritmo 7 días 133 por día contra 233 que hacen falta. Va a quedar corto.
-- Organic Social trae 63 sesiones del mes, el 4 % del total. Buscadores: 695; asistentes de IA: 426.
-- Personas desde Argentina: Instagram 44 sesiones y 34 se quedaron (77 %), 268 s promedio; WhatsApp 5; Facebook 2; Threads 1.
-- Totales por red, que incluyen el lector de links de Meta: Instagram 52, Facebook 6.
-- No se puede asignar por publicación con confianza: hay muy pocas sesiones por pieza.
+## 4. Visitas al sitio
+- Mes: 1.689 de 2.000 sesiones (84,5 %); proyección 1.837, no llega; necesita 311/día, ritmo 7 días 148. Organic Social 65 en el mes.
+- Personas desde redes (Argentina): Instagram 45 sesiones (34 que se quedan, 262 s), WhatsApp 6, Facebook 2, Threads 1.
+- Por pieza: no hay atribución (casi todo Instagram entra por la bio).
+- Canales: Organic Search 765, AI Assistant 475, Direct 353.
 
 ## 5. El sitio como destino
-- Páginas de llegada con mejor retención: /agenda/feriado-8-de-diciembre (92 % de enganche), /agenda/este-finde (83 %) y / (84 %). Más débil: /agenda/hoy (68 %).
-- Sin resultados (pocos casos): /buscar (2), /agenda/fin-de-ano (2), exposiciones, gratis. Idea de contenido: planes de fin de año y exposiciones.
-- Mandar los próximos posts a /agenda/este-finde y a páginas de feriado.
-
-## 6. Marcador semanal
-Hoy no es lunes: se omite.
-
-## Hallazgos del día
-1. "3 paseos gratis" rindió 514 vistas y 26 interacciones en IG (+135 %).
-2. La gente de Instagram se queda: 34 de 44 sesiones y 268 s, aunque aporta solo 63 sesiones de redes en el mes.
-3. El mes llega a 1.801 de 2.000: faltan 100 por día y el ritmo es 133.
+No se releyeron `landings` ni `noResults` hoy: pendiente para el próximo informe con datos completos.

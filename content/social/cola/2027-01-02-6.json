@@ -7,7 +7,7 @@
   "famosos": [
     "maximiliano-guerra"
   ],
-  "estilo": "naranja",
+  "estilo": "noche",
   "music": "ninguna",
   "link": "https://www.chehagamos.com/juegos",
   "piezaDelDueno": {
@@ -57,14 +57,14 @@
     "fecha": "2026-12-31"
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 1,
-    "total": 1,
-    "rol": "abre"
+    "posicion": 3,
+    "total": 5,
+    "rol": "sigue"
   }
 }
