@@ -231,6 +231,10 @@
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/1601-velvedere-mar-del-plata-6984": {
+    "leida": "2026-12-31",
+    "resultado": "fuera de CABA (Mar del Plata)"
+  },
   "https://events.flashpass.com.ar/eventos/1601-wasabi-fest-en-san-clemente-6405": {
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
@@ -564,8 +568,8 @@
     "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/coral-studio-09-01-760": {
-    "leida": "2026-12-24",
-    "resultado": "ok"
+    "leida": "2026-12-31",
+    "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/corona-sunsets-1483": {
     "leida": "2026-12-22",
@@ -928,8 +932,8 @@
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/moscu-garden-open-air-sabado-02-enero-moscu-buenos-aires-8548": {
-    "leida": "2026-12-24",
-    "resultado": "ok"
+    "leida": "2026-12-31",
+    "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/moscu-garden-open-air-sabado-09-enero-moscu-buenos-aires-7452": {
     "leida": "2026-12-30",
@@ -1111,6 +1115,10 @@
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/posters-guns-n-roses-acdc-y-foo-fighters-76": {
+    "leida": "2026-12-31",
+    "resultado": "sin localidad"
+  },
   "https://events.flashpass.com.ar/eventos/progressive-sushi-ii-8134": {
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
@@ -1178,6 +1186,10 @@
   "https://events.flashpass.com.ar/eventos/solace-4102": {
     "leida": "2026-12-25",
     "resultado": "ok"
+  },
+  "https://events.flashpass.com.ar/eventos/spotligth-4388": {
+    "leida": "2026-12-31",
+    "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/summer-navidena-noche-de-regueton-y-cumbia-vieja-9906": {
     "leida": "2026-12-23",
@@ -1422,6 +1434,10 @@
   "https://events.flashpass.com.ar/eventos/the-factory-techno-external-new-year-9276": {
     "leida": "2026-12-28",
     "resultado": "sin fecha de inicio"
+  },
+  "https://events.flashpass.com.ar/eventos/the-last-dance-2026-2275": {
+    "leida": "2026-12-31",
+    "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/the-last-dance-7576": {
     "leida": "2026-12-23",
@@ -1785,6 +1801,10 @@
   },
   "https://livepass.com.ar/events/mike-stern-band-en-cafe-berlin-2027-03-13-20-30-00-0300": {
     "leida": "2026-12-28",
+    "resultado": "ok"
+  },
+  "https://livepass.com.ar/events/mike-stern-band-en-cafe-berlin-2027-03-13-20-30-00-0300-2027-03-13-23-30-00-0300": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/mir-nicolas-en-club-re-quilmes": {

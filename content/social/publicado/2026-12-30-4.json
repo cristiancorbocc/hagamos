@@ -1,0 +1,45 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-31T01:00:00.630Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7725266628443686933",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-31T01:00:04.072Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "3018231641896811",
+    "url": "https://www.facebook.com/reel/3018231641896811",
+    "format": "reel",
+    "at": "2026-12-31T01:00:21.321Z",
+    "texto_final": "¿Cuántos años tiene el Teatro Liceo, en San Nicolás? ¡Más de ciento cincuenta, desde 1872! ¿Ya fuiste? Más del lugar:\nhttps://www.chehagamos.com/fb/lugares/teatro-liceo",
+    "link_final": "https://www.chehagamos.com/fb/lugares/teatro-liceo"
+  },
+  "youtube": {
+    "id": "oI0nUp7lgP0",
+    "url": "https://www.youtube.com/shorts/oI0nUp7lgP0",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-31T01:00:25.449Z",
+    "titulo": "Teatro Liceo, en San Nicolás, en números: más de 150 años #Shorts",
+    "huella": "chehagamos-2026-12-30-4",
+    "texto_final": "¿Cuántos años tiene el Teatro Liceo, en San Nicolás? Más de 150: abrió en 1872 con el nombre de El Dorado y es la sala teatral más antigua de la ciudad que sigue en pie. En 1986 lo reconocieron como testimonio vivo de la memoria porteña y en 2006 una restauración recuperó su estructura y sus materiales originales. https://www.chehagamos.com/lugares/teatro-liceo\n\nMúsica: «Deadly Roulette», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #teatro #datos",
+    "link_final": "https://www.chehagamos.com/lugares/teatro-liceo",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "id": "18046179194847821",
+    "permalink": "https://www.threads.com/@chehagamos/post/Dhl_2h4B9fk",
+    "mode": "video",
+    "clave": "url:/lugares/teatro-liceo",
+    "at": "2026-12-31T01:01:07.352Z",
+    "texto_final": "¿Cuántos años tiene el Teatro Liceo, en San Nicolás? ¡Más de ciento cincuenta, desde 1872! ¿Ya fuiste?\n\nhttps://www.chehagamos.com/th/lugares/teatro-liceo",
+    "link_final": "https://www.chehagamos.com/th/lugares/teatro-liceo"
+  }
+}

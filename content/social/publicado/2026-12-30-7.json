@@ -1,0 +1,45 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-30T21:30:00.690Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7725212378736101397",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-30T21:30:03.507Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1656390552234099",
+    "url": "https://www.facebook.com/reel/1656390552234099",
+    "format": "reel",
+    "at": "2026-12-30T21:30:20.641Z",
+    "texto_final": "¿Miércoles, saliste del laburo y querés caminar?\nEl Parque Carlos Thays, en Recoleta, tiene más de cuatro hectáreas, esculturas de Marta Minujín, Fernando Botero y Néstor Basterretxea, y una torre de agua de 1915, según la Ciudad. Confirmá horarios antes de ir. ¿A quién te llevás a caminar? https://www.chehagamos.com/fb/lugares/parque-carlos-thays\n\nMúsica: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.",
+    "link_final": "https://www.chehagamos.com/fb/lugares/parque-carlos-thays"
+  },
+  "youtube": {
+    "id": "mDLT8Ieuc94",
+    "url": "https://www.youtube.com/shorts/mDLT8Ieuc94",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-30T21:30:25.204Z",
+    "titulo": "Parque Carlos Thays, Recoleta: Italpark, esculturas y torre #Shorts",
+    "huella": "chehagamos-2026-12-30-7",
+    "texto_final": "Qué hacer a pie en el Parque Carlos Thays, en Recoleta, después del trabajo: el ex Italpark, las esculturas de Marta Minujín, Fernando Botero y Néstor Basterretxea y la torre de agua de 1915, según la Ciudad. Confirmá horarios antes de ir. https://www.chehagamos.com/lugares/parque-carlos-thays\n\nMúsica: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #recoleta #paseo",
+    "link_final": "https://www.chehagamos.com/lugares/parque-carlos-thays",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "id": "18132000677293949",
+    "permalink": "https://www.threads.com/@chehagamos/post/Dhln0t4Kvnh",
+    "mode": "video",
+    "clave": "url:/lugares/parque-carlos-thays",
+    "at": "2026-12-30T21:31:06.787Z",
+    "texto_final": "¿Miércoles, saliste del laburo y querés caminar? El Parque Carlos Thays, en Recoleta, tiene más de cuatro hectáreas, esculturas de Marta Minujín, Fernando Botero y Néstor Basterretxea, y una torre de agua de 1915. Confirmá horarios antes de ir. ¿A quién te llevás a caminar?\n\nhttps://www.chehagamos.com/th/lugares/parque-carlos-thays",
+    "link_final": "https://www.chehagamos.com/th/lugares/parque-carlos-thays"
+  }
+}

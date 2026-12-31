@@ -4,6 +4,15 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
 
+## 2026-12-30 — curador gastronómico (corrida de las 15:00)
+
+- **Sumados (0):** ninguno. Mejor 0 perfectos que dudosos: los candidatos con sello siguen sin segunda fuente de 2026 (Michelin de Palermo, Bar 9 de Julio, Bar Los Andes) y Gardiner sigue sin coordenada.
+- **Re-verificados (3):** El Piave (Barracas, heladería; El Cronista 18/11/2026 y MinutoUno 18/11/2026, ambos con Av. Montes de Oca 1000 en la Noche de las Heladerías), Grau Cebichería (Balvanera; Time Out 11/05/2026 y Fondo de Olla, Guardia Vieja 3372, de martes a domingo) y Kuro Kuma (Belgrano; Time Out 05/11/2026 y Dailyweb 11/12/2026, Blanco Encalada 1800): `verified` 2026-12-30.
+- **Salieron (2), de candidatos:** Café Nostalgia (cerró en 2021, Nueva Ciudad 26/05/2021) y Confitería Richmond (cerró en 2011; hoy el local es una tienda deportiva con un café chico, según los resultados de búsqueda; no pude abrir la nota). Nadie salió de la guía.
+- **Fuentes que sirvieron o fallaron:** Broccolino, MDZ y Heladería Italia dan 403 con WebFetch; elpiave.com.ar solo muestra una pantalla de verificación; Facebook no muestra publicaciones con fecha. Aviso: Kuro Kuma abrió en junio de 2025 (Time Out), o sea menos de 2 años: ya está publicado, conviene decidir si queda o sale.
+- **Candidatos para mañana (21):** sumé Rapanui, Lucciano's y Antiche Tentazione (heladerías, Time Out 19/08/2026; falta dirección en un barrio flojo y segunda fuente). Bar Los Andes: Wikipedia lo ubica en Palermo, falta fuente de 2026. Barrios sin nada: Agronomía, Vélez Sarsfield, Villa Lugano, Villa Real, Villa Riachuelo y Villa Soldati.
+- 👤 Para el dueño: Kuro Kuma tiene menos de 2 años abierto (regla de trayectoria): decidir si se mantiene.
+
 ## 2026-12-29 — curador gastronómico (corrida de las 15:00)
 
 - **Sumados (0):** ninguno. Mejor 0 perfectos que dudosos: Bar 9 de Julio (Mataderos) solo tiene la nota del Gobierno de la Ciudad de 2015 (Larrazábal 1270) y ninguna fuente de 2026 que pruebe que sigue abierto; Gardiner sigue sin coordenada en OSM; el resto de los candidatos no ganó una segunda fuente hoy.

@@ -1,0 +1,25 @@
+{
+  "guion": "4fc8c9b38d980799",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 1411523,
+  "seconds": 32.6,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-31",
+    "molde": "famoso-por-barrio",
+    "musica": "Música: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-31T09:28:59.230Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "3b02dc41dd2b78365def0684ade3c91bdc4f50ac15f80c25b37d793287a3ddbd"
+}

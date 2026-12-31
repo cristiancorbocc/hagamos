@@ -5,10 +5,8 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 30/12/2026:
+Desde el 31/12/2026:
 
-- Bebop R&B Collective: miércoles de diciembre: se ve `cur-bebop-rb-collective-miercoles-2026` (hasta el 30/12/2026); queda oculta `bebop-club-bebop-r-b-collective-todos-los-miercoles-de-diciembre-zgl3q6` (hasta el 30/12/2026).
-- Burin / De Urquiza / Giunta: debut en Bebop: se ve `cur-burin-de-urquiza-giunta-bebop` (hasta el 30/12/2026); queda oculta `bebop-club-50iqio` (hasta el 30/12/2026).
 - Candlelight: El Señor de los Anillos: se ve `teatrina-wic2if` (hasta el 05/02/2027); queda oculta `cur-candlelight-senor-anillos-xirgu` (hasta el 08/01/2027).
 - Ballet of Lights: La Bella Durmiente: se ve `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027); queda oculta `teatrina-ballet-of-lights-la-bella-durmiente-en-un-espectaculo-g9gv8f` (hasta el 10/01/2027).
 - The Jazz Room: un viaje al corazón de Nueva Orleans: se ve `cur-the-jazz-room-nueva-orleans` (hasta el 14/02/2027); queda oculta `teatrina-1im2qba` (hasta el 14/02/2027).
@@ -22,18 +20,15 @@ Desde el 30/12/2026:
 - Especial Año Nuevo en La Ventana: cena y show de tango y folklore: se ve `cur-ano-nuevo-la-ventana-2026` (hasta el 31/12/2026); queda oculta `teatrina-13zpqcl` (hasta el 31/12/2026).
 - Gala de fin de año en El Querandí: se ve `cur-gala-fin-de-ano-el-querandi-2026` (hasta el 31/12/2026); queda oculta `teatrina-fin-de-ano-en-el-querandi-z80ma8` (hasta el 31/12/2026).
 - The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
-- La Casa de Bluey: se ve `linda-la-casa-de-bluey-1ov7ypo` (hasta el 24/01/2027); queda oculta `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027).
+- La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 24/01/2027); queda oculta `tba-la-casa-de-bluey-2qb6sd` (hasta el 31/12/2026).
 - Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-viva-frida-sbvwk` (hasta el 31/12/2026).
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-mafalda-inmersiva-3crjrh` (hasta el 03/01/2027).
-- Blow Up Reloaded: se ve `linda-blow-up-reloaded-1u20lzg` (hasta el 31/01/2027); queda oculta `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027).
+- Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 31/01/2027); queda oculta `tba-blow-up-reloaded-fcrhyi` (hasta el 31/12/2026).
 - 113.º Salón Nacional de Artes Visuales: se ve `cur-113-salon-nacional-artes-visuales-palacio-libertad` (hasta el 11/04/2027); queda oculta `pl-fok2p9` (hasta el 23/01/2027).
 - Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `pl-14afqi3` (hasta el 28/03/2027).
-- Visita guiada al edificio de AMIA: se ve `cur-visita-guiada-amia` (hasta el 08/01/2027); queda oculta `cur-visita-guiada-amia-balvanera` (hasta el 31/12/2026).
 - Rush: Fifty Something Tour en el Movistar Arena: se ve `cur-rush-movistar-arena-2027` (hasta el 15/01/2027); queda oculta `teatrina-18xs3ac` (hasta el 15/01/2027).
 - Chapeaux: primer show en vivo en el Movistar Arena: se ve `cur-chapeaux-movistar-arena-2027` (hasta el 21/01/2027); queda oculta `teatrina-k9ow7o` (hasta el 21/01/2027).
 - Geoff Tate: Operation Mindcrime, The Final Chapter, en Teatro Vorterix: se ve `cur-geoff-tate-mindcrime-vorterix-2027` (hasta el 14/01/2027); queda oculta `allaccess-130ihz8` (hasta el 14/01/2027).
-- Mario Parmisano en Café Berlín: se ve `cur-mario-parmisano-cafe-berlin` (hasta el 30/12/2026); queda oculta `livepass-1f63kfc` (hasta el 30/12/2026).
-- Los Charros en el Auditorio de Belgrano: se ve `cur-los-charros-auditorio-de-belgrano` (hasta el 30/12/2026); queda oculta `teatrina-18u0ezf` (hasta el 30/12/2026).
 - Lago Porteño: se ve `teatrina-14m6wvm` (hasta el 16/01/2027); queda oculta `cur-lago-porteno-tango-teatro-santa-maria` (hasta el 09/01/2027).
 - Club 69, Año Nuevo en Niceto: se ve `cur-club-69-ano-nuevo-niceto-2026` (hasta el 31/12/2026); queda oculta `venti-1yi83yp` (hasta el 31/12/2026).
 - Undertale: The Determination Symphony en el Teatro Ópera: se ve `cur-undertale-symphony-opera-2027` (hasta el 10/03/2027); queda oculta `teatrina-undertale-the-determination-symphony-1kcc5e4` (hasta el 09/03/2027).
@@ -49,9 +44,10 @@ Desde el 30/12/2026:
 - Milonga Cachirulo: se ve `cur-milonga-milonga-cachirulo` (hasta el 20/01/2027); queda oculta `hoymilonga-j3ty4s` (hasta el 05/01/2027).
 - Río de Tango: se ve `cur-milonga-rio-de-tango` (hasta el 20/01/2027); queda oculta `hoymilonga-12myk03` (hasta el 05/01/2027).
 - La Cachivachería Milonga: se ve `cur-milonga-la-cachivacheria-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-la-cachivacheria-ckah6t` (hasta el 06/01/2027).
-- Tango Bar: se ve `cur-milonga-tango-bar-zorzal` (hasta el 20/01/2027); queda oculta `hoymilonga-1sndl91` (hasta el 30/12/2026).
-- Barajando: se ve `cur-milonga-barajando-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-barajando-w9vgym` (hasta el 06/01/2027).
-- Milonga en Lo de Balmaceda: se ve `cur-milonga-milonga-lo-de-balmaceda` (hasta el 20/01/2027); queda oculta `hoymilonga-ptay77` (hasta el 30/12/2026).
+- Barajando: se ve `cur-milonga-barajando-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-barajando-vzspro` (hasta el 03/01/2027).
+- La Previa de los Jueves: se ve `cur-milonga-la-previa-de-los-jueves` (hasta el 20/01/2027); queda oculta `hoymilonga-la-previa-de-los-jueves-1bdomt1` (hasta el 07/01/2027).
+- Maldita Milonga: se ve `cur-milonga-maldita-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-maldita-milonga-1cruyzg` (hasta el 07/01/2027).
+- Milonga en Lo de Balmaceda: se ve `cur-milonga-milonga-lo-de-balmaceda` (hasta el 20/01/2027); queda oculta `hoymilonga-ptay77` (hasta el 07/01/2027).
 - La Glorieta de Versailles: se ve `cur-milonga-la-glorieta-de-versailles` (hasta el 20/01/2027); queda oculta `hoymilonga-milonga-en-la-glorieta-de-versailles-qjlv6j` (hasta el 03/01/2027).
 - La Porteña Milonga: se ve `cur-milonga-la-portena-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-1s5qlrq` (hasta el 03/01/2027).
 - Milonga La Chiflada: se ve `cur-milonga-milonga-la-chiflada` (hasta el 20/01/2027); queda oculta `hoymilonga-1g5el61` (hasta el 03/01/2027).
@@ -64,7 +60,7 @@ Desde el 30/12/2026:
 - Especial Año Nuevo en Michelangelo: se ve `cur-ano-nuevo-michelangelo-2026` (hasta el 31/12/2026); queda oculta `teatrina-m3el7l` (hasta el 31/12/2026).
 - Polenta: se ve `cur-ano-nuevo-polenta-deseo-2026` (hasta el 31/12/2026); queda oculta `teatrina-fhpzlf` (hasta el 31/12/2026).
 - Vestir mundos: se ve `cur-vestir-mundos-moderno` (hasta el 31/03/2027); queda oculta `linda-recorrido-publico-por-la-exposicion-vestir-mundos-1rgiw54` (hasta el 07/01/2027).
-- Bosques Umbral: se ve `cur-bosques-umbral-moderno` (hasta el 30/04/2027); queda oculta `tba-exposicion-bosques-umbral-nkl4vy` (hasta el 03/01/2027).
+- Bosques Umbral: se ve `cur-bosques-umbral-moderno` (hasta el 30/04/2027); queda oculta `linda-recorrido-publico-por-la-exposicion-bosques-umbral-1rved6m` (hasta el 22/01/2027).
 - Karol G: Viajando por el mundo Tropitour: se ve `cur-karol-g-river-2027` (hasta el 05/02/2027); queda oculta `teatrina-karol-g-viajando-por-el-mundo-tropitour-1uoeyuu` (hasta el 05/02/2027).
 - U2: The Greatest Show On Earth World Tour: se ve `cur-u2-river-2027` (hasta el 29/03/2027); queda oculta `allaccess-u2-the-greatest-show-on-earth-world-tour-te3eo0` (hasta el 29/03/2027).
 - María Becerra: Quimera Tour: se ve `cur-maria-becerra-movistar-arena-2027` (hasta el 07/02/2027); queda oculta `teatrina-maria-becerra-quimera-tour-1mjlx6v` (hasta el 06/02/2027).
@@ -109,6 +105,13 @@ Desde el 30/12/2026:
 - César "Banana" Pueyrredón en el Teatro Ópera: se ve `cur-cesar-banana-pueyrredon-opera-2027-02-13` (hasta el 13/02/2027); queda oculta `teatrina-cesar-banana-pueyrredon-inolvidable-1hr6t5a` (hasta el 13/02/2027).
 - Drácula II: Resurrección en el Teatro Ópera: se ve `cur-dracula-ii-resurreccion-opera-2027` (hasta el 27/02/2027); queda oculta `teatrina-dracula-ii-resurreccion-4ndixg` (hasta el 26/02/2027).
 - Noche de Reyes en las jugueterías de Caballito: se ve `cur-noche-de-jugueterias-reyes-2027` (hasta el 05/01/2027); queda oculta `linda-reyes-en-la-ciudad-1mjc7sv` (hasta el 05/01/2027).
+- Laugh For Me - Stand Up en Palermo: se ve `cur-laugh-for-me-taburete` (hasta el 30/01/2027); queda oculta `teatrina-79ts1x` (hasta el 16/01/2027).
+- TabuFest: Puro stand up sin pausa: se ve `cur-tabufest-taburete` (hasta el 24/01/2027); queda oculta `teatrina-gy2a6h` (hasta el 03/01/2027).
+- Semillero de Stand Up: se ve `cur-semillero-taburete` (hasta el 28/01/2027); queda oculta `teatrina-ewngx2` (hasta el 14/01/2027).
+- Piazzolla Atmósferas: se ve `cur-piazzolla-atmosferas-artlab` (hasta el 27/02/2027); queda oculta `teatrina-piazzolla-atmosferas-1n80lk6` (hasta el 09/01/2027).
+- Casi Humana: se ve `cur-casi-humana-astros` (hasta el 23/01/2027); queda oculta `teatrina-casi-humana-dyi3m4` (hasta el 21/01/2027).
+- Festival Latente 2027: se ve `cur-festival-latente-border` (hasta el 07/02/2027); queda oculta `teatrina-festival-latente-2027-1e8yt1d` (hasta el 04/02/2027).
+- Boom Play: se ve `cur-boom-play-la-rural` (hasta el 03/01/2027); queda oculta `tba-boom-play-iqklyn` (hasta el 31/12/2026).
 <!-- /repetidos -->
 
 

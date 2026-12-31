@@ -1,8 +1,8 @@
 {
   "anunciante": "boardbuster",
-  "generado": "2026-12-30",
+  "generado": "2026-12-31",
   "desde": "2026-12-21",
-  "hasta": "2026-12-29",
+  "hasta": "2026-12-30",
   "filas": [
     {
       "fecha": "2026-12-22",
@@ -27,6 +27,12 @@
       "ubicacion": "juegos",
       "vistas": 2,
       "clics": 1
+    },
+    {
+      "fecha": "2026-12-30",
+      "ubicacion": "juegos",
+      "vistas": 1,
+      "clics": 0
     }
   ],
   "porDia": [
@@ -49,10 +55,15 @@
       "fecha": "2026-12-29",
       "vistas": 2,
       "clics": 1
+    },
+    {
+      "fecha": "2026-12-30",
+      "vistas": 1,
+      "clics": 0
     }
   ],
   "total": {
-    "vistas": 6,
+    "vistas": 7,
     "clics": 1
   }
 }

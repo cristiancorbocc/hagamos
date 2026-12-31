@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-30T15:05:11.115Z",
+  "generadoEn": "2026-12-31T02:42:32.560Z",
   "fecha": "2026-12-30",
-  "hora": "12:05",
+  "hora": "23:42",
   "general": "🔴",
   "senales": [
     {
@@ -119,12 +119,12 @@
   ],
   "turnos": {
     "estado": "🟢",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": []
   },
   "puntualidad": {
     "estado": "🔴",
-    "nota": "23/12 al 29/12: 81 % en hora (151 de 187; Instagram 75 %, Facebook 86 %, TikTok (bandeja) 86 %, YouTube 89 %, Threads 62 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 1. Detalle: `node scripts/social/puntualidad.mjs`."
+    "nota": "23/12 al 29/12: 81 % en hora (151 de 187; Instagram 75 %, Facebook 86 %, TikTok (bandeja) 86 %, YouTube 89 %, Threads 62 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
     "estado": "🟢",
@@ -137,7 +137,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 375 ms) · 2209 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 301 ms) · 2313 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -200,27 +200,28 @@
     ]
   },
   "agenda": {
-    "estado": "🟢",
-    "nota": "1392 planes vigentes · próximos 14 días: 92 % con hora (meta 90) y 60 % con costo confirmado (meta 80) · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, AllAccess · barrido de hoy: 41 de 49 fuentes abrieron · Firecrawl: quedan 427 de 1000 hasta el 06/01 (59 por día) · gasto del período por quién: curador 59, import-events 7, navegador 0 · lecturas gratis por el navegador propio: 83",
+    "estado": "🟡",
+    "nota": "1503 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · próximos 14 días: 91 % con hora (meta 90) y 59 % con costo confirmado (meta 80) · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, AllAccess · barrido de hoy: 41 de 49 fuentes abrieron · Firecrawl: quedan 426 de 1000 hasta el 06/01 (63 por día) · gasto del período por quién: curador 59, import-events 7, navegador 0 · lecturas gratis por el navegador propio: 83",
     "cuenta": {
-      "total": 1392,
-      "stand-up": 38,
-      "Exposición": 92,
-      "Teatro": 282,
-      "Paseo": 40,
-      "Música": 774,
-      "Deporte": 4,
+      "total": 1503,
+      "stand-up": 45,
+      "Exposición": 98,
+      "Teatro": 303,
+      "Paseo": 57,
+      "Música": 783,
+      "Deporte": 9,
       "Danza": 10,
-      "Cine": 9,
+      "Cine": 11,
       "Otros": 59,
-      "Infantil": 20,
-      "Fiesta": 76,
-      "Gastronomía": 15,
-      "Feria": 11
+      "Infantil": 31,
+      "Fiesta": 101,
+      "Gastronomía": 17,
+      "Feria": 24
     }
   },
   "pedidos": [
     "👤 Para el dueño: Commons bloquea la nube con 429 hace días; bajar las fotos desde otra red para que entren escapadas nuevas. _(content/escapadas/bitacora.md)_",
+    "👤 Para el dueño: Kuro Kuma tiene menos de 2 años abierto (regla de trayectoria): decidir si se mantiene. _(content/gastronomia/bitacora.md)_",
     "👤 Para el dueño: igual que ayer, antes del 16/01 alguien con red debería mirar a mano V_ONCE, The Argentine Experience (¿Gorriti o Fitz Roy?) y La Ópera (¿Bar Notable?). _(content/guardian/bitacora.md)_",
     "👤 Para el dueño: propuesta (cambia el flujo del juego): juntar «Antes de empezar» y la explicación de la ronda 1 en una sola pantalla, para llegar a la primera pregunta en 5 toques o menos. _(content/ux/bitacora.md)_"
   ],
@@ -279,8 +280,8 @@
       "id": "agenda-pc",
       "nombre": "Agenda desde la PC (Teatrina)",
       "estado": "🟡",
-      "atrasoMin": 1560,
-      "nota": "no sube hace 50 h: prender la PC o mirar C:\\Users\\ACER\\HAGAMOS_agenda-pc\\agenda-pc.log"
+      "atrasoMin": 2220,
+      "nota": "no sube hace 61 h: prender la PC o mirar C:\\Users\\ACER\\HAGAMOS_agenda-pc\\agenda-pc.log"
     },
     {
       "id": "prometido-Reporte diario (08:00)",
@@ -296,10 +297,10 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 1/5 (tocaban 1 a las 12:05), último pin 2026-12-30 09:07.",
-    "hoy": 1,
-    "esperados": 1,
-    "ultimo": "2026-12-30 09:07",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:42), último pin 2026-12-30 20:31.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-30 20:31",
     "errorsSeguidos": 0
   },
   "mediciones": {
@@ -314,8 +315,8 @@
   },
   "estadoMd": {
     "estado": "🟢",
-    "lineas": 116,
-    "nota": "116 líneas, dentro de la regla."
+    "lineas": 118,
+    "nota": "118 líneas, dentro de la regla."
   },
   "indexacion": {
     "estado": "🟡",

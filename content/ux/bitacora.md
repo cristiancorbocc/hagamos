@@ -3,6 +3,14 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (31/12/2026) · las dos tareas de una persona real
+
+- Producción (6:00): `visual.json` sin problemas; `flujos.json` con 1 falla real: «foto repetida en la misma pantalla» en `/` (`sala-la-rural-01.webp`). Causa: "Boom Play" salía en «Los 3 de hoy» y otra vez en «Últimos días». **Arreglo probado y descartado:** «Últimos días» sin lo que ya está en «Los 3 de hoy» (`HomePage.tsx`, una línea; con él `qa:flujos` daba 22 de 22), pero el JS inicial queda en 150.013–150.027 kB y `npm run check` frena (hoy está en 150.000 kB justos). Probé 5 variantes más cortas, ninguna entra. Queda para quien libere unos 30 bytes de JS (por ejemplo achicando `datosPortada.ts`). Mientras tanto `qa:flujos` falla en la portada cuando un plan de «Los 3 de hoy» también cierra pronto.
+- **Tarea 1 · quien organiza algo quiere publicarlo (meta 4): con trabas, 1 toque pero 7 pantallas bajadas.** Pasos: portada → bajar ×7 hasta el pie → "Publicá tu evento gratis" → primer paso del formulario («Empezar»). Traba: en la portada y en el menú de arriba no hay ninguna puerta; solo está en el pie del sitio (y al final de la agenda). Antes: primera vez que se hace.
+- **Tarea 2 · algo gratis hoy en Palermo (meta 5): con trabas, 4 toques.** Pasos: "Agenda" → "Solo gratis" → "Filtros" → "Toda la ciudad" (desplegable). Traba: Palermo y casi todas las zonas salen en gris con "· 0" sin decir por qué; se ve la alternativa (Recoleta · 1, Norte · 1). Misma traba que el 24/12 (hoy no hay gratis en Palermo). Sin cambios: el aviso ya existe fuera del desplegable.
+- No se probó oscuro ni lento hoy.
+- 👤 Para el dueño: el tope de 150 kB de JS está al límite exacto y frena un arreglo de una línea; ¿subirlo 1 kB o que el robot achique más los datos de la portada? Propuesta (cambia la portada o el menú): sumar un enlace «Publicá tu evento» visible arriba (menú o bloque de la portada), no solo en el pie.
+
 ## Guardián UX (30/12/2026) · las dos tareas de una persona real
 
 - Producción (6:00): `visual.json` y `flujos.json` sin problemas. Local: `build` y `qa:flujos` 22 de 22 en verde. Sin cambios de código hoy: no se corrió `check` ni `qa:visual`.

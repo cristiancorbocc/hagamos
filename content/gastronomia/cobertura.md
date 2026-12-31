@@ -1,14 +1,14 @@
-# Cobertura de comer y beber (2026-12-29)
+# Cobertura de comer y beber (2026-12-30)
 
 Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso: `docs/PLAN_GASTRONOMIA.md`.
 
-**394 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
+**403 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
 
 | Rubro | Lugares |
 |---|---|
-| Restaurantes | 74 |
+| Restaurantes | 78 |
 | Parrillas | 29 |
-| Bodegones | 45 |
+| Bodegones | 50 |
 | Pizzerías | 29 |
 | Cafés | 123 |
 | Bares | 169 |
@@ -53,33 +53,33 @@ los barrios de arriba y los rubros en 0.
 | Villa Santa Rita | Oeste | 3 | 0 | 1 | 0 | 0 | 2 | 2 | 0 | 0 |
 | Flores | Oeste | 4 | 1 | 0 | 0 | 0 | 3 | 3 | 0 | 0 |
 | San Cristóbal | Centro | 4 | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
-| Villa del Parque | Oeste | 4 | 0 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
-| Villa Ortúzar | Norte | 4 | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
-| Villa Urquiza | Norte | 4 | 0 | 1 | 0 | 0 | 1 | 2 | 1 | 0 |
+| Villa Ortúzar | Norte | 5 | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Villa Urquiza | Norte | 5 | 0 | 1 | 1 | 0 | 1 | 2 | 1 | 0 |
 | Barracas | Sur | 6 | 1 | 0 | 1 | 1 | 2 | 2 | 1 | 0 |
-| Boedo | Oeste | 6 | 0 | 1 | 0 | 2 | 3 | 3 | 0 | 0 |
 | Núñez | Norte | 6 | 2 | 0 | 1 | 0 | 2 | 2 | 0 | 1 |
-| Balvanera | Centro | 7 | 4 | 0 | 0 | 1 | 2 | 2 | 0 | 0 |
+| Villa del Parque | Oeste | 6 | 0 | 0 | 3 | 0 | 1 | 1 | 1 | 0 |
+| Boedo | Oeste | 7 | 0 | 1 | 1 | 2 | 3 | 3 | 0 | 0 |
 | Mataderos | Oeste | 7 | 0 | 0 | 3 | 1 | 2 | 2 | 1 | 2 |
+| Balvanera | Centro | 8 | 5 | 0 | 0 | 1 | 2 | 2 | 0 | 0 |
 | Colegiales | Palermo y Chacarita | 8 | 2 | 1 | 1 | 0 | 3 | 3 | 0 | 0 |
 | La Boca | Sur | 10 | 1 | 2 | 1 | 1 | 5 | 5 | 0 | 0 |
 | Puerto Madero | Centro | 11 | 4 | 3 | 0 | 0 | 1 | 3 | 0 | 0 |
 | Villa Devoto | Oeste | 12 | 2 | 0 | 3 | 1 | 5 | 3 | 0 | 0 |
 | Monserrat | Centro | 13 | 2 | 0 | 1 | 0 | 9 | 10 | 0 | 0 |
 | Caballito | Oeste | 15 | 2 | 1 | 1 | 1 | 8 | 5 | 1 | 0 |
-| Chacarita | Palermo y Chacarita | 15 | 4 | 0 | 1 | 1 | 5 | 7 | 1 | 0 |
-| Almagro | Oeste | 16 | 1 | 2 | 3 | 1 | 5 | 7 | 2 | 0 |
 | Belgrano | Norte | 16 | 4 | 3 | 0 | 1 | 3 | 5 | 1 | 0 |
+| Almagro | Oeste | 17 | 1 | 2 | 4 | 1 | 5 | 7 | 2 | 0 |
+| Chacarita | Palermo y Chacarita | 17 | 6 | 0 | 1 | 1 | 5 | 7 | 1 | 0 |
 | Recoleta | Norte | 19 | 4 | 0 | 2 | 1 | 4 | 11 | 1 | 0 |
 | Retiro | Centro | 19 | 5 | 0 | 0 | 1 | 5 | 11 | 0 | 0 |
 | San Telmo | Sur | 19 | 5 | 2 | 0 | 1 | 8 | 11 | 0 | 0 |
 | Villa Crespo | Palermo y Chacarita | 20 | 6 | 2 | 1 | 3 | 5 | 4 | 1 | 1 |
-| San Nicolás | Centro | 34 | 2 | 1 | 3 | 5 | 19 | 21 | 1 | 1 |
-| Palermo | Palermo y Chacarita | 79 | 19 | 7 | 2 | 3 | 14 | 38 | 4 | 6 |
+| San Nicolás | Centro | 34 | 2 | 1 | 3 | 5 | 19 | 21 | 1 | 0 |
+| Palermo | Palermo y Chacarita | 79 | 19 | 7 | 2 | 3 | 14 | 38 | 4 | 5 |
 
 ## Candidatos
 
-20 en `content/gastronomia/candidatos.json` (12 con sello, 2 sin barrio todavía: lo da OpenStreetMap).
+21 en `content/gastronomia/candidatos.json` (10 con sello, 5 sin barrio todavía: lo da OpenStreetMap).
 
 ## Sellos por confirmar
 
