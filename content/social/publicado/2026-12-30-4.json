@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-31T01:00:04.072Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "3018231641896811",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-30-4",
     "texto_final": "¿Cuántos años tiene el Teatro Liceo, en San Nicolás? Más de 150: abrió en 1872 con el nombre de El Dorado y es la sala teatral más antigua de la ciudad que sigue en pie. En 1986 lo reconocieron como testimonio vivo de la memoria porteña y en 2006 una restauración recuperó su estructura y sus materiales originales. https://www.chehagamos.com/lugares/teatro-liceo\n\nMúsica: «Deadly Roulette», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #teatro #datos",
     "link_final": "https://www.chehagamos.com/lugares/teatro-liceo",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
