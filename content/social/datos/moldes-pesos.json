@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-31",
  "metrica": "rendimiento por pieza",
- "observaciones": 102,
+ "observaciones": 103,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -12,20 +12,20 @@
   },
   "gratis-y-bueno": {
    "peso": 0.021,
-   "n": 12,
-   "indice": 0.65,
+   "n": 13,
+   "indice": 0.63,
    "estado": "explorar (rinde menos)"
   },
   "historia-detras": {
    "peso": 0.021,
    "n": 1,
-   "indice": 0.9,
+   "indice": 0.91,
    "estado": "explorar (pocos datos)"
   },
   "mito-o-verdad": {
    "peso": 0.021,
    "n": 5,
-   "indice": 0.81,
+   "indice": 0.82,
    "estado": "explorar (rinde menos)"
   },
   "de-que-barrio": {
@@ -49,25 +49,25 @@
   "a-o-b": {
    "peso": 0.189,
    "n": 12,
-   "indice": 1.32,
+   "indice": 1.33,
    "estado": "explotar"
   },
   "barrio-que-no": {
-   "peso": 0.208,
+   "peso": 0.21,
    "n": 8,
-   "indice": 1.47,
+   "indice": 1.5,
    "estado": "explotar"
   },
   "sin-sufrir": {
-   "peso": 0.198,
+   "peso": 0.197,
    "n": 16,
-   "indice": 1.39,
+   "indice": 1.4,
    "estado": "explotar"
   },
   "ciudad-numeros": {
    "peso": 0.19,
    "n": 18,
-   "indice": 1.33,
+   "indice": 1.34,
    "estado": "explotar"
   },
   "escapada-sin-auto": {
@@ -92,7 +92,7 @@
  "temas": {
   "Historia y datos": {
    "n": 28,
-   "seguidores": 27.3,
+   "seguidores": 27.4,
    "indice": 1.04
   },
   "Agenda": {
@@ -107,23 +107,23 @@
   },
   "Barrios": {
    "n": 6,
-   "seguidores": 9.2,
-   "indice": 1.42
+   "seguidores": 9.4,
+   "indice": 1.46
   },
   "Paseos": {
    "n": 19,
-   "seguidores": 29.6,
+   "seguidores": 29.7,
    "indice": 1.58
   },
   "Cultura": {
    "n": 2,
    "seguidores": 1.6,
-   "indice": 0.93
+   "indice": 0.94
   },
   "Gratis": {
-   "n": 13,
-   "seguidores": 6.7,
-   "indice": 0.64
+   "n": 14,
+   "seguidores": 7,
+   "indice": 0.62
   },
   "Plan para hoy": {
    "n": 6,
@@ -138,7 +138,7 @@
   "Historia": {
    "n": 1,
    "seguidores": 0.6,
-   "indice": 0.9
+   "indice": 0.91
   },
   "Marca": {
    "n": 7,
@@ -169,13 +169,13 @@
   },
   "tarde": {
    "n": 32,
-   "seguidores": 33.7,
-   "indice": 1.11
+   "seguidores": 34,
+   "indice": 1.13
   },
   "mañana": {
-   "n": 20,
-   "seguidores": 14.5,
-   "indice": 0.81
+   "n": 21,
+   "seguidores": 14.8,
+   "indice": 0.79
   }
  }
 }

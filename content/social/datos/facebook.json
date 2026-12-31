@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-31T09:30:52.654Z",
+  "fetchedAt": "2026-12-31T11:01:27.840Z",
   "account": {
     "followers": 3,
     "likes": 3
   },
   "posts": [
+    {
+      "id": "1483709388158492_122115511425566504",
+      "createdAt": "2026-12-31T11:00:40+0000",
+      "url": "https://www.facebook.com/reel/2640321079805888/",
+      "text": "¿El Edificio Otto Wulff está en Viena? No: está en Monserrat (avenida Belgrano y Perú).\nSe inauguró en 1914, tiene ocho gigantes de cinco metros que representan",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122115400059566504",
       "createdAt": "2026-12-31T01:00:52+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-28T11:00:38+0000",
       "url": "https://www.facebook.com/reel/1930945868323929/",
       "text": "¿Lunes y ya necesitás aire?\nEl Parque de los Niños, en Núñez, sobre el Río de la Plata, tiene paseo junto al agua, bicisendas, mesas para picnic y una pasarela ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122114531391566504",
-      "createdAt": "2026-12-28T00:52:06+0000",
-      "url": "https://www.facebook.com/reel/2832648003799344/",
-      "text": "Tres planes gratis para la semana:\nÁrbol, las fotos de Ángela Copello en la Casa de la Cultura (lunes 28), Estado de Asamblea, de Gabriela Golder, en ArtHaus (m",
       "reactions": 0,
       "comments": 0,
       "shares": 0
