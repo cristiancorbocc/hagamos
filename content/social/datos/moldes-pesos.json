@@ -19,7 +19,7 @@
   "historia-detras": {
    "peso": 0.021,
    "n": 1,
-   "indice": 0.91,
+   "indice": 0.9,
    "estado": "explorar (pocos datos)"
   },
   "mito-o-verdad": {
@@ -138,7 +138,7 @@
   "Historia": {
    "n": 1,
    "seguidores": 0.6,
-   "indice": 0.91
+   "indice": 0.9
   },
   "Marca": {
    "n": 7,
