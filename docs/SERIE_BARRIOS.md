@@ -109,8 +109,12 @@ programados** (dueño, 25/12): nunca reemplaza un turno.
 - **Base para copiar desde Chacarita:** `HAGAMOS_fuentes/vertical-recoleta/` y, para YouTube, `youtube-06-recoleta/` (número en `CAP`; voz a +7 %; hasta 90 s). `node_modules` es un enlace:
   recrearlo, no copiarlo.
 - **Un guion por red.** Instagram pide mandárselo a alguien que ame la Ciudad; TikTok cierra con otra pregunta.
-- **Cómo sale:** el dueño sube los dos archivos a mano. Instagram, porque la cuenta nueva no usa API; TikTok, porque su bandeja acepta
-  hasta 5 envíos sin publicar en 24 h y ya la usan los 6 diarios.
+- **Cómo sale:** Instagram lo sube el dueño a mano (cuenta sin API). TikTok va a su bandeja si lo pide (28/12 y 31/12: «dejalo en la bandeja de
+  entrada»); llega sin texto y el tope es de 5 sin publicar en 24 h. Pasos: video de menos de 25 MB en `public/redes/v/<fecha>-N.mp4`, subirlo y
+  esperar a que el sitio lo sirva; después la cola solo con `tiktok` (modelo `2026-12-31-2`), sello del video, `render.mjs <pieza>` (sin
+  `public/redes/p/<pieza>/calidad.json` el robot la frena; `validate.mjs` no lo avisa) y `salir-ya.json`.
+- **El día de salida** mandarle por chat, juntos y de entrada: video, portada y texto de cada red (dueño, 31/12: «dame el copy»). Y antes, pasar
+  las correcciones de los capítulos nuevos a los que ya estaban aprobados y no salieron.
 - **Fuentes:** `remotion/moldes/herramientas/barrios/vertical/` (`Barrio.tsx`; usa los dibujos de `AperturaBarrio.tsx`).
 
 **Cambios de San Telmo vertical (25/12):** v1 de 42 s («No es poco?») → v2 de 65 s, sobre El Zanjón («se basa mucho en el zanjón») → v3, el
@@ -139,6 +143,8 @@ barrios»): **este formato es el molde vertical de todos los capítulos.**
   se ata a una palabra que la voz no dice.
 - **Aprendido:** revisar que el año del rótulo de la esquina cambie con cada hecho. Un tramo corto se rehace solo (`frameRange`) y se inserta con
   `trim` + `concat`: el ffmpeg de Remotion no trae `setpts` ni `overlay`.
+- **31/12:** los verticales salieron con la portada de pregunta completa, el rótulo del gancho completo y la placa final de Recoleta; misma voz.
+  Archivos en `HAGAMOS_fuentes/entrega-palermo-v3/`.
 
 ## Bitácora de Recoleta (capítulo 4, 03/01/2027)
 
