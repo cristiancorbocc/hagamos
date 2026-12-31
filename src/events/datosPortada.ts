@@ -21,10 +21,13 @@ export function interesDePortada(a: InteresArchivo, hoy: string = new Date().toI
 type Pagina = { pagePath?: string; screenPageViews?: number };
 
 /** Solo las fichas de la agenda y sus vistas: es lo único que mira `vistasPorEvento`. */
-export function vistasDePortada(a: { pages?: readonly Pagina[] }): { pages: Pagina[] } {
+export function vistasDePortada(a: { pages?: readonly Pagina[] }, ids?: ReadonlySet<string>): { pages: Pagina[] } {
+  // Con `ids` (los de la agenda, al armar el sitio) salen las páginas de fecha o rubro y las actividades que ya no están:
+  // `vistasPorEvento` nunca las cuenta (31/12/2026).
+  const esFicha = (ruta: string) => !ids || ids.has(/^\/agenda\/([^/?#]+)\/?$/.exec(ruta)?.[1] ?? '');
   return {
     pages: (a.pages ?? [])
-      .filter((p) => String(p.pagePath ?? '').startsWith('/agenda/'))
+      .filter((p) => String(p.pagePath ?? '').startsWith('/agenda/') && esFicha(String(p.pagePath)))
       .map(({ pagePath, screenPageViews }) => ({ pagePath, screenPageViews })),
   };
 }

@@ -36,6 +36,7 @@ function catalogPlugin(includeDrafts: boolean): Plugin {
 
 /** Achica los datos de robots que baja cada visita (src/events/datosPortada.ts). Solo al armar el sitio. */
 function datosPortadaPlugin(): Plugin {
+  const idsDeAgenda = () => new Set(['events', 'curated-events'].flatMap((f) => (JSON.parse(readFileSync(fileURLToPath(new URL(`./content/${f}.json`, import.meta.url)), 'utf8')) as Array<{ id: string }>).map((e) => e.id)));
   return {
     name: 'hagamos-datos-portada',
     apply: 'build',
@@ -43,7 +44,7 @@ function datosPortadaPlugin(): Plugin {
     transform(code, id) {
       const file = id.replaceAll('\\', '/');
       if (file.endsWith('/content/agenda/interes.json')) return { code: JSON.stringify(interesDePortada(JSON.parse(code))), map: null };
-      if (file.endsWith('/content/analytics/latest.json')) return { code: JSON.stringify(vistasDePortada(JSON.parse(code))), map: null };
+      if (file.endsWith('/content/analytics/latest.json')) return { code: JSON.stringify(vistasDePortada(JSON.parse(code), idsDeAgenda())), map: null };
       return undefined;
     },
   };

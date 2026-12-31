@@ -8,6 +8,8 @@
   Museo Xul Solar tomó el horario del museo en vez del de la visita. Se escribe «a las 14 y 18.30 h», una frase por día, y sin sumar el horario general del lugar.
 - **Control en rojo del 31/12:** el paso `seguridad` frenaba main desde las 0:54 por avisos nuevos de npm en dos paquetes que usan las herramientas, no el sitio: `js-yaml` (pasa a 4.3.3) y `ws`
   en `remotion/` (pasa a 8.23.4 con `overrides`, porque la última versión de Remotion todavía trae la 8.23.0; sacarlo cuando la suba). La subida del sitio no depende de ese paso.
+- **Peso de la primera visita:** main estaba justo en el tope (150,0 de 150 kB) y el cambio lo pasaba por 0,1. De las visitas que usa «Los 3 de hoy» salen las páginas de fecha o rubro y las
+  actividades que ya no están: nunca se contaban. El resultado es el mismo.
 - **Barrios:** Liniers y Villa General Mitre dejan de estar en cero. Siete siguen sin nada: Monte Castro, Parque Chas, Villa del Parque, Villa Lugano, Villa Pueyrredón, Villa Real y Villa
   Santa Rita. No se inventa ni se carga una feria de alimentos como si fuera una salida.
 - **Próximo:** a mediados de enero, corsos del Carnaval 2027 y partidos de local con día y hora, que es lo que puede llenar esos barrios.
