@@ -1059,10 +1059,640 @@
    "c": 1
   },
   {
+   "at": "2026-12-31T14:48:40.082Z",
+   "quien": "navegador",
+   "host": "centroculturalrecoleta.org",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:48:40.252Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:48:42.245Z",
+   "quien": "navegador",
+   "host": "proa.org",
+   "ruta": "/esp/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:48:46.285Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:48:48.282Z",
+   "quien": "navegador",
+   "host": "museomoderno.org",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:48:54.105Z",
+   "quien": "navegador",
+   "host": "movistararena.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:48:58.684Z",
+   "quien": "navegador",
+   "host": "paseolaplaza.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:48:59.324Z",
+   "quien": "navegador",
+   "host": "cafevinilo.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:07.436Z",
+   "quien": "navegador",
+   "host": "vorterix.com",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:11.897Z",
+   "quien": "navegador",
+   "host": "teatrociego.org",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:12.431Z",
+   "quien": "navegador",
+   "host": "estadioobras.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:14.859Z",
+   "quien": "navegador",
+   "host": "movistararena.com.ar",
+   "ruta": "/shows",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:18.391Z",
+   "quien": "navegador",
+   "host": "tuentrada.com",
+   "ruta": "/teatro-gran-rex",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:18.596Z",
+   "quien": "navegador",
+   "host": "venti.live",
+   "ruta": "/organizadores/niceto",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:21.736Z",
+   "quien": "navegador",
+   "host": "galpondeguevara.com",
+   "ruta": "/la-cartelera",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:25.185Z",
+   "quien": "navegador",
+   "host": "teatroeltinglado.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:26.277Z",
+   "quien": "navegador",
+   "host": "tadronteatro.com.ar",
+   "ruta": "/espectaculos",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:29.860Z",
+   "quien": "navegador",
+   "host": "lapausateatral.com.ar",
+   "ruta": "/p/programacion.html",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:32.564Z",
+   "quien": "navegador",
+   "host": "teatropicadero.com.ar",
+   "ruta": "/cartelera/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:39.627Z",
+   "quien": "navegador",
+   "host": "auditoriobelgrano.com.ar",
+   "ruta": "/cartelera",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:43.048Z",
+   "quien": "navegador",
+   "host": "enigmatickets.com",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:45.492Z",
+   "quien": "navegador",
+   "host": "teatrogranrivadavia.com.ar",
+   "ruta": "/cartelera/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:47.693Z",
+   "quien": "navegador",
+   "host": "virasorobar.com.ar",
+   "ruta": "/eventos.php",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:50.725Z",
+   "quien": "navegador",
+   "host": "entradas.orsai.org",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:55.151Z",
+   "quien": "navegador",
+   "host": "culturalthames.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:49:56.808Z",
+   "quien": "navegador",
+   "host": "elastros.com.ar",
+   "ruta": "/cartelera/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:50:03.234Z",
+   "quien": "navegador",
+   "host": "akemusic.com",
+   "ruta": "/category/proximos-eventos/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:50:08.228Z",
+   "quien": "curador",
+   "host": "entradauno.com",
+   "ruta": "/",
+   "c": 1
+  },
+  {
    "at": "2026-12-31T14:50:12.845Z",
    "quien": "navegador",
    "host": "complejoteatral.gob.ar",
    "ruta": "/agenda/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:50:13.996Z",
+   "quien": "curador",
+   "host": "proa.org",
+   "ruta": "/esp/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-31T14:50:20.055Z",
+   "quien": "curador",
+   "host": "teatrogranrex.com.ar",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-31T14:50:25.896Z",
+   "quien": "curador",
+   "host": "estadioobras.com.ar",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-31T14:50:31.717Z",
+   "quien": "curador",
+   "host": "teatropicadero.com.ar",
+   "ruta": "/cartelera/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-31T14:50:36.751Z",
+   "quien": "curador",
+   "host": "tadronteatro.com.ar",
+   "ruta": "/espectaculos",
+   "c": 1
+  },
+  {
+   "at": "2026-12-31T14:50:42.336Z",
+   "quien": "curador",
+   "host": "akemusic.com",
+   "ruta": "/category/proximos-eventos/",
+   "c": 1
+  },
+  {
+   "at": "2026-12-31T14:50:48.960Z",
+   "quien": "navegador",
+   "host": "tadronteatro.com.ar",
+   "ruta": "/espectaculos",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:54:49.873Z",
+   "quien": "navegador",
+   "host": "alvearpalace.com",
+   "ruta": "/en/hotel-special-offers/christmas-new-year-brunch/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:54:54.316Z",
+   "quien": "navegador",
+   "host": "alvearpalace.com",
+   "ruta": "/en/hotel-special-offers/new-year-s-eve-dinner/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:55:08.040Z",
+   "quien": "navegador",
+   "host": "hotelmadero.com",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:55:17.088Z",
+   "quien": "navegador",
+   "host": "teatroelextranjero.com",
+   "ruta": "/elextranjero/gustavo-cortajerena-jazz/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:55:50.574Z",
+   "quien": "navegador",
+   "host": "asaramas.amigosdelaastronomia.org",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:56:04.800Z",
+   "quien": "navegador",
+   "host": "aysa.com.ar",
+   "ruta": "/Museo/visitas",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:56:14.652Z",
+   "quien": "navegador",
+   "host": "buenosaires.op.org.ar",
+   "ruta": "/visitas-guiadas/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:56:21.929Z",
+   "quien": "navegador",
+   "host": "museodelhumor.org",
+   "ruta": "/caloi-y-las-acuarelas/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:56:35.572Z",
+   "quien": "navegador",
+   "host": "buenosaires.gob.ar",
+   "ruta": "/cultura/museos/casa-fernandez-blanco/visitas-guiadas-en-la-casa-fernandez-blanc",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:57:30.200Z",
+   "quien": "navegador",
+   "host": "cckonex.org",
+   "ruta": "/espectaculo/la-bomba-de-tiempo/",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:57:58.510Z",
+   "quien": "navegador",
+   "host": "laruralticket.com.ar",
+   "ruta": "/event/blowup-reloaded",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:58:02.384Z",
+   "quien": "navegador",
+   "host": "laruralticket.com.ar",
+   "ruta": "/event/boomplay",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T14:58:05.898Z",
+   "quien": "navegador",
+   "host": "laruralticket.com.ar",
+   "ruta": "/event/lacasadebluey",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:00:28.865Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/32774",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:20.646Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/caras-extranas",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:21.028Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/alejandro-lerner",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:21.133Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/ballet-de-kiev",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:21.204Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/argentina-open",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:21.517Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/barderos",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:28.820Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/carnafest",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:29.135Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/dario-orsi",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:29.338Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/connie-ballarini",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:29.405Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/dalia-gutmann",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:29.524Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/cinthia-con-h",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:36.562Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/ezequiel-campa",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:37.362Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/diego-capusotto",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:37.932Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/fernando-samartin",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:37.956Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/fabian-sigot",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:38.465Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/feli-de-la-garma",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:43.971Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/festival-isoca",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:44.942Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/fiesta-fa",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:46.268Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/flor-bertotti",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:47.276Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/gino-drag",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:47.529Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/hiper-jump",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:51.812Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/joaquin-caserza",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:52.598Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/juampi-gonzalez",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:54.056Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/juli-bellese",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:55.761Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/luis-zahera",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:56.296Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/mariano-magnifico",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:01:59.568Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/mike-chouhy",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:01.748Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/nacho-bulian",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:03.240Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/ni-media-palabra",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:05.125Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/noelia-pace",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:05.571Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/pablito-castillo",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:07.748Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/rock-and-folk",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:10.061Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/rodrigo-vagoneta",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:11.520Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/rolo-villar-y-ariel-tarico",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:13.812Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/sole-macchi",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:14.663Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/sutottos",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:16.184Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/te-pido-mil-disculpas",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:17.644Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/el-cuarto-de-veronica",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:34.821Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/dalia-gutmann/auditorio-de-belgrano",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:40.596Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/ezequiel-campa/teatro-opera",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:46.102Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/joaquin-caserza/auditorio-de-belgrano",
+   "c": 0
+  },
+  {
+   "at": "2026-12-31T15:02:52.119Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/argentina-open/buenos-aires-lawn-tennis-club",
    "c": 0
   }
  ]

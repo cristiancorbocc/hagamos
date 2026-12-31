@@ -4,12 +4,12 @@
   "leida": "2026-12-31"
  },
  "https://alvearpalace.com/en/hotel-special-offers/christmas-new-year-brunch/": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://alvearpalace.com/en/hotel-special-offers/new-year-s-eve-dinner/": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://asaramas.amigosdelaastronomia.org/": {
   "costo": null,
@@ -24,28 +24,28 @@
   "leida": "2026-12-31"
  },
  "https://buenosaires.gob.ar/cultura/museos/casa-fernandez-blanco/visitas-guiadas-en-la-casa-fernandez-blanco": {
-  "costo": null,
+  "costo": "entrada",
   "leida": "2026-12-31"
  },
  "https://buenosaires.gob.ar/cultura/museos/museo-larreta/publico-general": {
-  "costo": null,
+  "costo": "entrada",
   "leida": "2026-12-31"
  },
  "https://buenosaires.gob.ar/cultura/museos/museo-larreta/recorridos-por-el-jardin": {
-  "costo": null,
+  "costo": "entrada",
   "leida": "2026-12-31"
  },
  "https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/parque-roca": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "gratis",
+  "leida": "2026-12-31"
  },
  "https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/parque-sarmiento": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "gratis",
+  "leida": "2026-12-31"
  },
  "https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/polideportivo-avellaneda": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "gratis",
+  "leida": "2026-12-31"
  },
  "https://buenosaires.gob.ar/jefatura-de-gabinete/ordenamiento-urbano/ferias-de-manualistas": {
   "costo": null,
@@ -168,36 +168,36 @@
   "leida": "2026-12-31"
  },
  "https://larural.com.ar/evento/la-casa-de-bluey/": {
-  "costo": null,
+  "costo": "entrada",
   "leida": "2026-12-31"
  },
  "https://laventanaweb.com/es": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://linda.buenosaires.gob.ar/eventos/ateneo-popular-de-la-boca-100-anos-de-historia": {
   "costo": null,
   "leida": "2026-12-26"
  },
  "https://linda.buenosaires.gob.ar/eventos/el-juguete-rabioso-100-anos": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "gratis",
+  "leida": "2026-12-31"
  },
  "https://linda.buenosaires.gob.ar/eventos/hot-wheels-city-experience": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://linda.buenosaires.gob.ar/eventos/la-ruta-de-las-jugueterias": {
-  "costo": null,
-  "leida": "2026-12-30"
+  "costo": "gratis",
+  "leida": "2026-12-31"
  },
  "https://linda.buenosaires.gob.ar/eventos/mundo-gea": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://linda.buenosaires.gob.ar/eventos/visitas-guiadas-en-la-casa-de-la-cultura": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://malba.org.ar/evento/belkis-ayon-mito-y-desobediencia/": {
   "costo": null,
@@ -224,8 +224,8 @@
   "leida": "2026-12-29"
  },
  "https://nicetoclub.com/agenda/": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://palaciolibertad.gob.ar/events/113-o-salon-nacional-de-artes-visuales/": {
   "costo": null,
@@ -280,20 +280,20 @@
   "leida": "2026-12-26"
  },
  "https://querandi.com.ar/": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://rouxresto.com/menu-nochebuena.html": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://sansilvestrebuenosaires.com/2026/": {
   "costo": null,
   "leida": "2026-12-26"
  },
  "https://sturlaviajes.tur.ar/es/exp/PostalesdeBuenosAires": {
-  "costo": null,
-  "leida": "2026-12-29"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://teatrina.com/obras/a-20-de-novembro-20-de-noviembre": {
   "costo": null,
@@ -2796,8 +2796,8 @@
   "leida": "2026-12-27"
  },
  "https://teatrocolon.org.ar/produccion/el-cascanueces-2/": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://teatroelextranjero.com/elextranjero/amanece-de-noche/": {
   "costo": "entrada",
@@ -2948,20 +2948,20 @@
   "leida": "2026-12-26"
  },
  "https://turismo.buenosaires.gob.ar/es/article/candlelight?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-29"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://turismo.buenosaires.gob.ar/es/article/descubr%C3%AD-buenos-aires-desde-el-bus-tur%C3%ADstico?dsd=QHS?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-29"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://turismo.buenosaires.gob.ar/es/article/mafalda-inmersiva?QHS2026": {
   "costo": null,
   "leida": "2026-12-29"
  },
  "https://turismo.buenosaires.gob.ar/es/article/mirador-obelisco?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-29"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad": {
   "costo": null,
@@ -3000,16 +3000,16 @@
   "leida": "2026-12-26"
  },
  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/miju-museo-de-la-imaginaci%C3%B3n-y-el-juego?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-29"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-participativo-de-ciencias?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-29"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-colon?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-29"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://venti.live/evento/a-o-nuevo-con-ustedes": {
   "costo": null,
@@ -3308,12 +3308,12 @@
   "leida": "2026-12-26"
  },
  "https://www.alvearicon.com/promociones-hotel-alvear-icon/festive-season-2/": {
-  "costo": null,
-  "leida": "2026-12-26"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://www.atrapalo.com.ar/entradas/sirenita-una-historia-bajo-el-mar_e4891867/": {
-  "costo": null,
-  "leida": "2026-12-30"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  },
  "https://www.bellasartes.gob.ar/exhibiciones/leandro-katz/": {
   "costo": null,
@@ -3380,7 +3380,7 @@
   "leida": "2026-12-31"
  },
  "https://www.cckonex.org/espectaculo/la-bomba-de-tiempo/": {
-  "costo": null,
+  "costo": "entrada",
   "leida": "2026-12-31"
  },
  "https://www.crizia.com.ar/crizia/": {
@@ -3392,7 +3392,7 @@
   "leida": "2026-12-26"
  },
  "https://www.espaciomemoria.ar/visitanos/": {
-  "costo": null,
+  "costo": "gratis",
   "leida": "2026-12-31"
  },
  "https://www.eventbrite.com.ar/e/stand-up-humor-negro-paseo-la-plaza-tickets-789532933257": {
@@ -3408,7 +3408,7 @@
   "leida": "2026-12-31"
  },
  "https://www.laruralticket.com.ar/event/blowup-reloaded": {
-  "costo": null,
+  "costo": "entrada",
   "leida": "2026-12-31"
  },
  "https://www.laruralticket.com.ar/event/boomplay": {
@@ -3416,7 +3416,7 @@
   "leida": "2026-12-31"
  },
  "https://www.laruralticket.com.ar/event/lacasadebluey": {
-  "costo": null,
+  "costo": "entrada",
   "leida": "2026-12-31"
  },
  "https://www.latrastienda.com": {
@@ -3424,7 +3424,7 @@
   "leida": "2026-12-26"
  },
  "https://www.microteatro.com.ar/": {
-  "costo": null,
-  "leida": "2026-12-29"
+  "costo": "entrada",
+  "leida": "2026-12-31"
  }
 }
