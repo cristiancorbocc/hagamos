@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-31",
-  "actualizado": "18:30",
+  "actualizado": "18:33",
   "piezas": {
     "2026-12-31": {
       "instagram": {
@@ -166,7 +166,7 @@
       "general": {
         "estado": "fallo",
         "motivo": "las placas no tienen sello de calidad (dibujadas antes del control): volver a correr render.mjs",
-        "hora": "18:30"
+        "hora": "18:33"
       },
       "instagram": {
         "estado": "pendiente",

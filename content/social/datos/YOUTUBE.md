@@ -12,8 +12,8 @@
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 127 | 1 | placas | 26 a 40 s | ¿La Catedral Anglicana está en Londres? No, está en San Nicolás #Shorts |
+| 41 | 1 | placas | más de 40 s | Parque Carlos Thays, Recoleta: Italpark, esculturas y torre #Shorts |
 | 41 | 0 | placas | 26 a 40 s | ¿La Casa de los Lirios está en Barcelona? No, está en Balvanera #Shorts |
-| 40 | 1 | placas | más de 40 s | Parque Carlos Thays, Recoleta: Italpark, esculturas y torre #Shorts |
 | 36 | 0 | placas | 26 a 40 s | Parque Sarmiento, Saavedra: pista, bicisenda y circuito #Shorts |
 | 34 | 2 | placas | más de 40 s | ¿Pista de hielo o simulador de carreras? 2 planes en Buenos Aires #Shorts |
 
@@ -32,7 +32,7 @@
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | pregunta | 6 | 39 | 0.5 |
-| otro | 3 | 31 | 0.7 |
+| otro | 3 | 32 | 0.7 |
 | número + categoría ("3 mercados…") | 3 | 16 | 0.3 |
 
 ## Momento en el título
