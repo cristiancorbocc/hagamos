@@ -1,0 +1,158 @@
+{
+ "stem": "2027-01-02-6",
+ "molde": "famoso-por-barrio",
+ "tipo": "segmentos",
+ "componente": "famoso",
+ "variante": "quien",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Newer Wave",
+  "credito": "Música: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.6,
+ "fuentes": [
+  "https://es.wikipedia.org/wiki/Maximiliano_Guerra (Maximiliano Guerra: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)"
+ ],
+ "fotos": {},
+ "segmentos": [
+  {
+   "k": "c1",
+   "at": 0.05,
+   "gap": 0.3,
+   "texto": "¿Quién soy? Te doy cuatro pistas y me tenés que adivinar."
+  },
+  {
+   "k": "p1",
+   "pad": 0.1,
+   "gap": 0.45,
+   "minBeats": 4,
+   "texto": "Nací en Almagro, en 1967."
+  },
+  {
+   "k": "p2",
+   "pad": 0.1,
+   "gap": 0.45,
+   "minBeats": 4,
+   "texto": "La Legislatura me nombró Ciudadano Ilustre."
+  },
+  {
+   "k": "p3",
+   "pad": 0.1,
+   "gap": 0.45,
+   "minBeats": 4,
+   "texto": "El Ballet de Stuttgart me invitó a reponer mi versión de Don Quijote."
+  },
+  {
+   "k": "p4",
+   "pad": 0.1,
+   "gap": 2,
+   "minBeats": 4,
+   "texto": "Dirigí el Ballet Estable del Teatro Colón."
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.5,
+   "minBeats": 5,
+   "texto": "¡Soy Maximiliano Guerra!"
+  },
+  {
+   "k": "gratis",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Así se juega a Famoso por barrio. Es totalmente gratis y se juega en familia o con amigos."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Juntá a los tuyos y jugalo en chehagamos punto com barra juegos"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "albus": "gana",
+  "items": [
+   {
+    "pregunta": "¿QUIÉN SOY?",
+    "opciones": [
+     "Maximiliano Guerra"
+    ],
+    "correcta": 0,
+    "pistas": [
+     "Nací en Almagro, en 1967.",
+     "La Legislatura me nombró Ciudadano Ilustre.",
+     "El Ballet de Stuttgart me invitó a reponer mi versión de Don Quijote.",
+     "Dirigí el Ballet Estable del Teatro Colón."
+    ],
+    "tPistas": [
+     "@p1",
+     "@p2",
+     "@p3",
+     "@p4"
+    ],
+    "geo": "Almagro",
+    "etiqueta": "SOY",
+    "dato": "NACIÓ EN ALMAGRO",
+    "tClaim": "@c1",
+    "tCount": "@v1-1.8",
+    "tVer": "@v1",
+    "tFin": "@gratis"
+   }
+  ],
+  "gratis": {
+   "t": "@gratis",
+   "chips": [
+    "¡GRATIS!",
+    "EN FAMILIA",
+    "CON AMIGOS"
+   ],
+   "tChips": [
+    "@gratis:gratis",
+    "@gratis:familia",
+    "@gratis:amigos"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Famoso por barrio",
+    "Gratis, en familia y con amigos"
+   ],
+   "marca": "@marca",
+   "url": "chehagamos.com/juegos"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gratis",
+     "texto": "El juego se llama Famoso por barrio y es totalmente gratis, para jugar en familia o con amigos."
+    },
+    {
+     "k": "cierre",
+     "texto": "Hay más pistas en chehagamos punto com barra juegos"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gratis",
+     "texto": "Es una ronda de Famoso por barrio, un juego totalmente gratis para jugar en familia o con amigos. Son de dos a cuatro equipos, con una sola pantalla y sin registrarse."
+    },
+    {
+     "k": "cierre",
+     "texto": "Suscribite y jugalo en chehagamos punto com barra juegos"
+    }
+   ]
+  }
+ }
+}
