@@ -9,5 +9,13 @@
     "format": "video",
     "at": "2026-12-31T01:00:04.072Z",
     "corte": "tiktok"
+  },
+  "facebook": {
+    "id": "3018231641896811",
+    "url": "https://www.facebook.com/reel/3018231641896811",
+    "format": "reel",
+    "at": "2026-12-31T01:00:21.321Z",
+    "texto_final": "¿Cuántos años tiene el Teatro Liceo, en San Nicolás? ¡Más de ciento cincuenta, desde 1872! ¿Ya fuiste? Más del lugar:\nhttps://www.chehagamos.com/fb/lugares/teatro-liceo",
+    "link_final": "https://www.chehagamos.com/fb/lugares/teatro-liceo"
   }
 }
