@@ -11,7 +11,7 @@
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 67 | 1 | placas | 26 a 40 s | ¿La Casa Viacava está en Milán? No, está en Almagro #Shorts |
-| 58 | 0 | placas | sin dato | La Boca: la historia del barrio y 5 planes para hacer |
+| 59 | 0 | placas | sin dato | La Boca: la historia del barrio y 5 planes para hacer |
 | 53 | 3 | placas | más de 40 s | Basílica del Pilar, en Recoleta, en números: 294 años #Shorts |
 | 43 | 0 | placas | 26 a 40 s | ¿La Casa de los Lirios está en Barcelona? No, está en Balvanera #Shorts |
 | 36 | 0 | placas | 26 a 40 s | Parque Sarmiento, Saavedra: pista, bicisenda y circuito #Shorts |
@@ -24,7 +24,7 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin dato | 1 (poco) | 58 | 0 |
+| sin dato | 1 (poco) | 59 | 0 |
 | más de 40 s | 5 | 26 | 1.2 |
 | 26 a 40 s | 8 | 26 | 0.3 |
 
