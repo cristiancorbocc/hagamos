@@ -7,23 +7,24 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | al día | 2026-12-28 18:30 | 28 piezas de @chehagamos.ba, solo lectura, los lunes; 4 sin reconocer |
-| TikTok | al día | 2026-12-30 23:30 | hace 0 h |
-| YouTube | al día | 2026-12-30 23:44 | hace 0 h |
-| Facebook | al día | 2026-12-30 23:44 | hace 0 h |
-| Threads | al día | 2026-12-30 23:44 | hace 0 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2026-12-31 01:00 | hace 0 h |
+| YouTube | al día | 2026-12-31 01:01 | hace 0 h |
+| Facebook | al día | 2026-12-31 01:01 | hace 0 h |
+| Threads | al día | 2026-12-31 01:01 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-30 20:30 | ¿Mito o verdad? | – | – | – | – | 26 | 1 / 0 / 0 | 3.8 % |
-| 2026-12-30 18:30 | Parque Carlos Thays sin sufrir | – | – | – | – | – | – | – |
-| 2026-12-30 15:30 | ¿Teatro Regio o Teatro Avenida? | – | – | – | – | 61 | 0 / 0 / 0 | 0.0 % |
-| 2026-12-30 12:30 | ¿La Catedral Anglicana está en Londres? | – | – | – | – | 77 | 2 / 0 / 0 | 2.6 % |
+| 2026-12-30 22:00 | El Teatro Liceo en números | – | – | – | – | – | – | – |
+| 2026-12-30 20:30 | ¿Mito o verdad? | – | – | – | – | 22 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-30 18:30 | Parque Carlos Thays sin sufrir | – | – | – | – | 1 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-30 15:30 | ¿Teatro Regio o Teatro Avenida? | – | – | – | – | 72 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-30 12:30 | ¿La Catedral Anglicana está en Londres? | – | – | – | – | 80 | 2 / 0 / 0 | 2.5 % |
 | 2026-12-30 08:00 | 3 paseos gratis | – | – | – | – | – | – | – |
 | 2026-12-29 22:00 | El Museo de la Casa Rosada en números | – | – | – | – | 135 | 5 / 0 / 0 | 3.7 % |
 | 2026-12-29 20:30 | ¿La Casa de los Lirios está en Barcelona? | – | – | – | – | 152 | 1 / 0 / 0 | 0.7 % |
 | 2026-12-29 18:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-29 15:30 | 3 paseos gratis | – | – | – | – | – | – | – |
-| 2026-12-29 12:30 | Parque Sarmiento sin sufrir | – | – | – | – | 146 | 1 / 0 / 0 | 0.7 % |
+| 2026-12-29 12:30 | Parque Sarmiento sin sufrir | – | – | – | – | 147 | 1 / 0 / 0 | 0.7 % |
 | 2026-12-29 08:00 | ¿Hielo o volante? | – | – | – | – | – | – | – |
 | 2026-12-28 22:00 | 3 planes que se terminan | – | – | – | – | – | – | – |
 | 2026-12-28 20:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
@@ -36,7 +37,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | 2026-12-28 08:00 | Parque de los Niños sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-27 22:00 | 3 planes gratis para la semana | – | – | – | – | – | – | – |
 | 2026-12-27 20:30 | Plaza Lavalle sin sufrir | – | – | – | – | – | – | – |
-| 2026-12-27 18:30 | ¿Borges laburó en la Biblioteca Miguel Cané? | – | – | – | – | 501 | 12 / 1 / 0 | 2.6 % |
+| 2026-12-27 18:30 | ¿Borges laburó en la Biblioteca Miguel Cané? | – | – | – | – | – | – | – |
 | 2026-12-27 15:30 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
 | 2026-12-27 12:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-27 08:00 | El Puente Transbordador en números | – | – | – | – | – | – | – |
@@ -56,14 +57,14 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | 2026-12-25 08:00 | ¿London City o Café Roma? | – | – | – | – | – | – | – |
 | 2026-12-24 22:00 | Torre Monumental sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-24 20:30 | El Cabildo en números | – | – | – | – | – | – | – |
-| 2026-12-24 18:30 | ¿Mito o verdad? | – | – | – | – | 26 | 1 / 0 / 0 | 3.8 % |
+| 2026-12-24 18:30 | ¿Mito o verdad? | – | – | – | – | 22 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-24 15:30 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
 | 2026-12-24 12:30 | 3 paseos gratis, uno por día | – | – | – | – | – | – | – |
 | 2026-12-24 08:00 | ¿Esto es un pasillo? | – | 88 | 0 / 0 / 0 | 1.1 % | – | – | – |
 | 2026-12-23 23:00 | 4 fiestas después del brindis | – | 2445 | 35 / 36 / 0 | 5.4 % | – | – | – |
 | 2026-12-23 22:00 | El Museo de Arte Tigre en números | – | 117 | 1 / 0 / 0 | 2.6 % | – | – | – |
 | 2026-12-23 20:30 | Brandsen sin auto | – | 234 | 2 / 0 / 0 | 2.1 % | – | – | – |
-| 2026-12-23 18:30 | ¿Mito o verdad? | – | 85 | 0 / 0 / 0 | 0.0 % | 26 | 1 / 0 / 0 | 3.8 % |
+| 2026-12-23 18:30 | ¿Mito o verdad? | – | 85 | 0 / 0 / 0 | 0.0 % | 22 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-23 15:30 | Micaela Bastidas sin sufrir | – | 271 | 1 / 0 / 0 | 0.7 % | – | – | – |
 | 2026-12-23 12:30 | ¿Esto es Moscú? | Reserva rincon-iglesia-rusa-san-telmo en lugar de la pieza planificada. | 120 | 2 / 2 / 0 | 6.7 % | – | – | – |
 | 2026-12-23 08:00 | 3 paseos gratis, uno por día | – | 439 | 7 / 2 / 0 | 4.3 % | – | – | – |
@@ -71,9 +72,9 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | 2026-12-22 20:30 | Luján sin auto | – | 116 | 0 / 0 / 0 | 0.9 % | – | – | – |
 | 2026-12-22 18:30 | 3 planes que se terminan | – | 119 | 0 / 0 / 0 | 0.8 % | – | – | – |
 | 2026-12-22 15:30 | El Palacio de Aguas Corrientes en números | – | 96 | 1 / 0 / 0 | 3.1 % | – | – | – |
-| 2026-12-22 12:30 | ¿Mito o verdad? | – | 102 | 0 / 0 / 0 | 2.0 % | 26 | 1 / 0 / 0 | 3.8 % |
+| 2026-12-22 12:30 | ¿Mito o verdad? | – | 102 | 0 / 0 / 0 | 2.0 % | 22 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 763 | 7 / 21 / 0 | 6.0 % | – | – | – |
-| 2026-12-21 22:00 | ¿Mito o verdad? | – | 264 | 0 / 1 / 0 | 3.8 % | 26 | 1 / 0 / 0 | 3.8 % |
+| 2026-12-21 22:00 | ¿Mito o verdad? | – | 264 | 0 / 1 / 0 | 3.8 % | 22 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-21 20:30 | San Isidro sin auto | – | 105 | 1 / 4 / 0 | 6.7 % | – | – | – |
 | 2026-12-21 18:30 | 3 planes que se terminan | – | 125 | 2 / 0 / 0 | 3.2 % | – | – | – |
 | 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 102 | 0 / 0 / 0 | 0.0 % | – | – | – |

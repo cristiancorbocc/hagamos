@@ -1,12 +1,11 @@
-# YOUTUBE — qué funciona en Shorts (2026-12-30)
+# YOUTUBE — qué funciona en Shorts (2026-12-31)
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 14 Shorts; promedio de la cuenta **29 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 14 Shorts; promedio de la cuenta **28 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (29 vistas, n=4); menos **26 a 40 s** (25, n=9).
-- Cómo arranca el título: más **otro** (39 vistas, n=5); menos **número + categoría ("3 mercados…")** (13, n=3).
+- Cómo arranca el título: más **otro** (38 vistas, n=5); menos **número + categoría ("3 mercados…")** (13, n=3).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
@@ -20,19 +19,19 @@
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 14 | 29 | 0.5 |
+| placas | 14 | 28 | 0.6 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | sin dato | 1 (poco) | 58 | 0 |
-| más de 40 s | 4 | 29 | 1.3 |
-| 26 a 40 s | 9 | 25 | 0.2 |
+| más de 40 s | 5 | 26 | 1.2 |
+| 26 a 40 s | 8 | 26 | 0.3 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| otro | 5 | 39 | 0.6 |
+| otro | 5 | 38 | 0.8 |
 | pregunta | 5 | 32 | 0.6 |
 | número + categoría ("3 mercados…") | 3 | 13 | 0.3 |
 | "Qué hacer…" | 1 (poco) | 8 | 0 |
@@ -40,9 +39,9 @@
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 14 | 29 | 0.5 |
+| sin momento | 14 | 28 | 0.6 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 14 | 29 | 0.5 |
+| sin voz | 14 | 28 | 0.6 |

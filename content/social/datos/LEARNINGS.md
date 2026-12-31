@@ -1,10 +1,10 @@
-# LEARNINGS — redes de Che, hagamos (2026-12-30)
+# LEARNINGS — redes de Che, hagamos (2026-12-31)
 
 > Lo genera `node scripts/social/analyze-learnings.mjs` (no editar a mano). Leelo ANTES de escribir cada pieza.
 > Índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención ×10. Publicaciones con 48 h o más.
 
-- Muestra: 184 publicaciones; 0 con dato de retención (las redes todavía no lo dan por API: cuenta 0); 43 con datos reales (retención o alguna interacción).
-- Índice promedio de la cuenta: **1.75** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
+- Muestra: 185 publicaciones; 0 con dato de retención (las redes todavía no lo dan por API: cuenta 0); 43 con datos reales (retención o alguna interacción).
+- Índice promedio de la cuenta: **1.74** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
 
 ## Personas al sitio por pieza (GA4, últimos 28 días, hasta ayer; personas = sesiones desde Argentina)
 - 2026-12-06-8 · 1 persona (Threads 1; por página y día) · /lugares/tipo/coctelerias
@@ -12,24 +12,24 @@
 - Sin pieza: 51 personas (bio o perfil de Instagram 44, WhatsApp 5, sin pieza que coincida 2). Total desde redes: 52 personas.
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
-- Piezas: 46 (antes 47).
-- Vistas por pieza: **367** (antes 325) ↑
-- Alcance por pieza (cuentas únicas, Instagram): **141** (antes 0) ↑
+- Piezas: 41 (antes 46).
+- Vistas por pieza: **374** (antes 335) ↑
+- Alcance por pieza (cuentas únicas, Instagram): **158** (antes 0) ↑
 - Retención media: **s/d** (antes s/d)
-- Guardados + compartidos + comentarios cada 1.000 vistas: **3.4** (antes 2.2) ↑
-- Índice medio: **4** (antes 1.91) ↑
+- Guardados + compartidos + comentarios cada 1.000 vistas: **3.7** (antes 2.1) ↑
+- Índice medio: **4.39** (antes 1.91) ↑
 - La rutina de los lunes (06:00) convierte esto en hasta 3 «Ajustes de la semana» en `remotion/moldes/auto/BRIEF_AGENTE.md`.
 
 ## Reglas para el próximo guion
 - Molde: más **sin-sufrir** (índice 8.3, n=15); menos **de-que-barrio** (índice 0, n=5).
-- Formato: más **render: placas** (índice 2.6, n=121); menos **historia** (índice 0, n=2).
+- Formato: más **render: placas** (índice 2.6, n=122); menos **historia** (índice 0, n=2).
 - Tipo de gancho: más **contraste** (índice 2.6, n=20); menos **sin gancho** (índice 0, n=9).
 - Barrio: más **Parque Patricios** (índice 4, n=1); menos **Villa Devoto** (índice 0, n=1).
 - Duración: más **40 s o más** (índice 3.7, n=42); menos **menos de 15 s** (índice 0, n=3).
 - Horario: más **12:30** (índice 3.4, n=27); menos **11:30** (índice 0, n=1).
 - Cierre de la voz: más **innovar** (índice 0.6, n=13); menos **te-tiramos** (índice 0, n=6).
 - Perfil de voz: más **entusiasta** (índice 1.3, n=3); menos **charla** (índice 0, n=6).
-- Voz (quién habla): más **elena** (índice 2.3, n=126); menos **chatterbox** (índice 0, n=2).
+- Voz (quién habla): más **elena** (índice 2.3, n=127); menos **chatterbox** (índice 0, n=2).
 
 ## Las 5 de mayor impacto
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
@@ -68,7 +68,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 29 · score 17.39
+- voz elena · ALWAYS_ON · pruebas 28 · score 17.86
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -77,7 +77,7 @@
 | Red | Corte | n | Vistas medias |
 |---|---|---|---|
 | tiktok | propio (tiktok) | 0 | sin datos |
-| tiktok | principal | 161 | 197 |
+| tiktok | principal | 162 | 197 |
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica alcance, envíos y guardados · n=22
@@ -86,12 +86,12 @@
 - **Facebook** · métrica interacciones · n=1
   - Rinde: moldes nada claro todavía; temas nada claro todavía; turnos nada claro todavía; gancho sin comparar.
   - Cambiar: moldes nada claro todavía; temas nada claro todavía; molde × tema a evitar nada claro todavía.
-- **TikTok** · métrica vistas · n=161
-  - Rinde: moldes barrio-que-no (1.37, n=8) · ciudad-numeros (1.23, n=15) · a-o-b (1.08, n=11); temas Experiencia distinta (1.7, n=2) · Barrios (1.51, n=6) · Historia y datos (1.27, n=21); turnos tarde (1.08, n=55); gancho brecha de curiosidad (~263).
+- **TikTok** · métrica vistas · n=162
+  - Rinde: moldes barrio-que-no (1.38, n=8) · ciudad-numeros (1.2, n=16) · a-o-b (1.09, n=11); temas Experiencia distinta (1.7, n=2) · Barrios (1.51, n=6) · Historia y datos (1.25, n=22); turnos tarde (1.08, n=55); gancho brecha de curiosidad (~263).
   - Cambiar: moldes marca (0.59, n=5) · se-termina (0.74, n=6) · gratis-y-bueno (0.75, n=9); temas Marca (0.65, n=3) · Presentación (0.71, n=3) · San Telmo (0.72, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
-- **YouTube** · métrica vistas · n=168
-  - Rinde: moldes barrio-que-no (1.88, n=8) · ciudad-numeros (1.45, n=17) · a-o-b (1.39, n=12); temas Comer (2.09, n=2) · Salir (1.69, n=2) · Noche (1.48, n=2); turnos tarde (1.06, n=55) · mañana (1.01, n=36); gancho brecha de curiosidad (~122).
-  - Cambiar: moldes se-termina (0.42, n=8) · marca (0.44, n=8) · gratis-y-bueno (0.49, n=12); temas Agenda (0.38, n=8) · Marca (0.43, n=7) · Palermo (0.65, n=6); molde × tema a evitar se-termina × Agenda (0.4, n=7).
+- **YouTube** · métrica vistas · n=169
+  - Rinde: moldes barrio-que-no (1.89, n=8) · a-o-b (1.4, n=12) · ciudad-numeros (1.4, n=18); temas Comer (2.1, n=2) · Salir (1.7, n=2) · Noche (1.48, n=2); turnos tarde (1.06, n=55) · mañana (1.01, n=36); gancho brecha de curiosidad (~122).
+  - Cambiar: moldes se-termina (0.42, n=8) · marca (0.44, n=8) · gratis-y-bueno (0.49, n=12); temas Agenda (0.38, n=8) · Marca (0.43, n=7) · Palermo (0.66, n=6); molde × tema a evitar se-termina × Agenda (0.4, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
 ## Ajustes de la semana por red (los lunes la rutina los aplica al guion de cada corte; máx. 1 por red)
@@ -101,10 +101,10 @@
 - YouTube: repetir barrio-que-no; cambiar se-termina; gancho brecha de curiosidad; el corte propio rinde menos que el principal: revisar gancho, largo y cierre.
 - Threads: explorar (sin datos); seguir con el corte de su ficha.
 
-## Qué moldes rinden más (2026-12-30)
+## Qué moldes rinden más (2026-12-31)
 
-- 101 piezas con 24 h o más, por alcance, envíos, guardados y vistas. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
-- Moldes (peso para elegir el próximo): barrio-que-no 21 % ↑ · sin-sufrir 20 % ↑ · ciudad-numeros 20 % ↑ · a-o-b 19 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · escapada-sin-auto 2 % · famoso-por-barrio 2 % · marca 2 %.
-- Temas que más rinden: Paseos (índice 1.57, n=19) · Barrios (índice 1.42, n=6) · Historia y datos (índice 1.05, n=27).
-- Turnos que más rinden: tarde (índice 1.11, n=32) · noche (índice 1.01, n=49) · mañana (índice 0.8, n=20).
+- 102 piezas con 24 h o más, por alcance, envíos, guardados y vistas. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
+- Moldes (peso para elegir el próximo): barrio-que-no 21 % ↑ · sin-sufrir 20 % ↑ · ciudad-numeros 19 % ↑ · a-o-b 19 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · escapada-sin-auto 2 % · famoso-por-barrio 2 % · marca 2 %.
+- Temas que más rinden: Paseos (índice 1.58, n=19) · Barrios (índice 1.42, n=6) · Historia y datos (índice 1.04, n=28).
+- Turnos que más rinden: tarde (índice 1.11, n=32) · noche (índice 1.01, n=50) · mañana (índice 0.8, n=20).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).
