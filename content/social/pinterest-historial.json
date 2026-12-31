@@ -982,5 +982,17 @@
     "url": "https://www.pinterest.com/pin/222787512814066876/",
     "sandbox": true,
     "at": "2026-12-31T15:32:31.045Z"
+  },
+  {
+    "clave": "/lugares/museo-nacional-historia-del-traje#b",
+    "path": "/lugares/museo-nacional-historia-del-traje",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "museos",
+    "id": "222787512814067968",
+    "url": "https://www.pinterest.com/pin/222787512814067968/",
+    "sandbox": true,
+    "at": "2026-12-31T17:22:50.236Z"
   }
 ]
