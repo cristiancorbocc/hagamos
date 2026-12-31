@@ -1,6 +1,6 @@
 {
   "origin": "https://www.chehagamos.com",
-  "fecha": "2026-12-30T17:00:05.830Z",
+  "fecha": "2026-12-31T10:01:49.150Z",
   "pages": [
     "/",
     "/agenda",
@@ -34,22 +34,5 @@
     "/en/whats-on",
     "/en/day-trips"
   ],
-  "problems": [
-    "/ (celular, claro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/lugares (celular, claro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/lugares?tipo=comer (celular, claro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/arma-tu-salida (celular, claro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/ (celular, oscuro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/lugares (celular, oscuro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/lugares?tipo=comer (celular, oscuro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/arma-tu-salida (celular, oscuro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/ (compu, claro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/lugares (compu, claro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/lugares?tipo=comer (compu, claro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/arma-tu-salida (compu, claro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/ (compu, oscuro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/lugares (compu, oscuro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/lugares?tipo=comer (compu, oscuro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
-    "/arma-tu-salida (compu, oscuro): error en consola: Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
-  ]
+  "problems": []
 }

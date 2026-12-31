@@ -1,13 +1,18 @@
 {
- "generatedAt": "2026-12-30T16:54:15.483Z",
+ "generatedAt": "2026-12-31T09:55:36.677Z",
  "base": "https://www.chehagamos.com",
  "pages": 2000,
- "seconds": 568,
+ "seconds": 561,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
  "deadSources": [],
  "unreachableSources": [
+  {
+   "url": "https://www.virasorobar.com.ar/eventos.php",
+   "what": "lugar virasoro-bar",
+   "status": "error: ETIMEDOUT"
+  },
   {
    "url": "https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf",
    "what": "agenda cur-rush-movistar-arena-2027",
@@ -36,7 +41,7 @@
   {
    "url": "https://www.movistararena.com.ar/show/dcfa7eff-1a0c-46e1-8168-fbd674982ff4",
    "what": "agenda cur-jungle-movistar-arena-2027",
-   "status": "error: TypeError"
+   "status": "error: ETIMEDOUT"
   },
   {
    "url": "https://www.movistararena.com.ar/show/352ddb92-c8dc-4ac3-a1db-cfa90a25383d",
@@ -81,7 +86,7 @@
   {
    "url": "https://www.movistararena.com.ar/show/18ca4329-9dc8-4fb7-9c5e-ef498a5c98b6",
    "what": "agenda cur-kase-o-movistar-arena-2027",
-   "status": "error: ETIMEDOUT"
+   "status": "error: TypeError"
   },
   {
    "url": "https://www.movistararena.com.ar/show/3049e256-18c6-482e-8e07-522be6cdce27",
@@ -91,12 +96,32 @@
   {
    "url": "https://www.movistararena.com.ar/show/255b713b-438c-4781-a850-e050bde226d0",
    "what": "agenda cur-jay-wheeler-movistar-arena-2027",
-   "status": "error: ETIMEDOUT"
+   "status": "error: TypeError"
   },
   {
    "url": "https://www.movistararena.com.ar/show/b6f7ddfc-df24-4d52-88f4-6dc5368a55c8",
    "what": "agenda cur-franco-escamilla-movistar-arena-2027",
    "status": "error: TypeError"
+  },
+  {
+   "url": "https://www.lagaleraencantada.com.ar/obra.php?id=51",
+   "what": "agenda cur-ser-o-no-ser-que-yogurt-elegir-galera",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://www.lagaleraencantada.com.ar/obra.php?id=21",
+   "what": "agenda cur-hansel-y-gretel-galera",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://www.lagaleraencantada.com.ar/obra.php?id=24",
+   "what": "agenda cur-mataburros-galera",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://www.lagaleraencantada.com.ar/obra.php?id=66",
+   "what": "agenda cur-sin-limites-galera",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
   }
  ],
  "slow": []

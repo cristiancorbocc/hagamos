@@ -1,6 +1,6 @@
 {
   "origin": "https://www.chehagamos.com",
-  "fecha": "2026-12-30T17:02:34.944Z",
+  "fecha": "2026-12-31T10:04:07.670Z",
   "results": [
     {
       "id": "primera-pantalla",
@@ -60,7 +60,8 @@
     {
       "id": "fotos-sin-repetir",
       "nombre": "Grillas 100% con foto, sin placas y sin una foto repetida en la misma pantalla",
-      "ok": true
+      "ok": false,
+      "error": "/: foto repetida en la misma pantalla (/fotos/pool/sala-la-rural-01.webp)"
     },
     {
       "id": "lugares-de-a-24",
