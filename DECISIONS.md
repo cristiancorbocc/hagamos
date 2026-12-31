@@ -10,6 +10,8 @@
   en `remotion/` (pasa a 8.23.4 con `overrides`, porque la última versión de Remotion todavía trae la 8.23.0; sacarlo cuando la suba). La subida del sitio no depende de ese paso.
 - **Peso de la primera visita:** main estaba justo en el tope (150,0 de 150 kB) y el cambio lo pasaba por 0,1. De las visitas que usa «Los 3 de hoy» salen las páginas de fecha o rubro y las
   actividades que ya no están: nunca se contaban. El resultado es el mismo.
+- **Foto repetida en la portada:** «Boom Play» salía en «Los 3 de hoy» y otra vez en «Últimos días». Se aplica el arreglo que la revisión de UX del 31/12 dejó probado y que no entraba por el
+  peso: «Últimos días» no repite lo que ya está arriba.
 - **Barrios:** Liniers y Villa General Mitre dejan de estar en cero. Siete siguen sin nada: Monte Castro, Parque Chas, Villa del Parque, Villa Lugano, Villa Pueyrredón, Villa Real y Villa
   Santa Rita. No se inventa ni se carga una feria de alimentos como si fuera una salida.
 - **Próximo:** a mediados de enero, corsos del Carnaval 2027 y partidos de local con día y hora, que es lo que puede llenar esos barrios.
