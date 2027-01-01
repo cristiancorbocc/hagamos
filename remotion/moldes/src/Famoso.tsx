@@ -10,6 +10,7 @@ import { Efectos, ev } from './Efectos';
 import { NAR, TIN, SOL, PAP, F, clamp } from './Comercial2';
 import { Linea, Cortina, Subs, Web } from './Ritmo';
 import { MapaBarrio } from './Barrio';
+import { tamQueEntra } from './anchoArchivo';
 import { AlbusAccion, type Accion } from './AlbusAnim';
 
 const M = 72, FPS = 30;
@@ -64,7 +65,7 @@ const RondaV: React.FC<{ c: CorteF; r: RondaF; i: number }> = ({ c, r, i }) => {
   const ruleta = f >= cnt && !listo ? Math.floor((f - cnt) / 5) % n : -1;
   const pistas = r.pistas ?? [];
   const alto = n === 2 ? 210 : 122, topOp = piso - n * alto - (n - 1) * 20;
-  const grande = r.nombre ? Math.min(150, Math.floor(1560 / Math.max(...r.nombre.split(' ').map((w) => w.length)))) : 0;
+  const grande = r.nombre ? Math.min(...r.nombre.split(' ').map((w) => tamQueEntra(w, 150, 1080 - 2 * M, -5))) : 0;
   const duelo = !r.nombre && n === 2, tamDuelo = Math.min(158, Math.floor((topOp - 390) / 3)); // «¿Quién nació primero?» va gigante
   const tamPista = piso < 1250 ? 46 : 54;
   return (
@@ -122,12 +123,12 @@ const RondaV: React.FC<{ c: CorteF; r: RondaF; i: number }> = ({ c, r, i }) => {
           </div>
         );
       })}
-      {f >= cnt && !listo && <Reloj f={f} cnt={cnt} ver={ver} beat={c.beat} top={pistas.length ? piso - 200 : 225} s={190} />}
+      {f >= cnt && !listo && <Reloj f={f} cnt={cnt} ver={ver} beat={c.beat} top={pistas.length ? piso - 200 : r.nombre ? 205 : 225} s={r.nombre ? 130 : 190} />}
       {/* respuesta con el mapa real */}
       {conMapa && r.geo && (
         <>
           <div style={{ position: 'absolute', top: 345, left: M, right: M }}>
-            <div style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(130, Math.round(1400 / gana.length)), lineHeight: 1, letterSpacing: -4, color: '#fff', whiteSpace: 'nowrap', textTransform: 'uppercase', transformOrigin: 'left', transform: `scale(${interpolate(dv, [16, 23], [1.5, 1], { ...clamp, easing: EXPO })})` }}>{gana}</div>
+            <div style={{ fontFamily: F, fontWeight: 900, fontSize: tamQueEntra(gana, 130, 1080 - 2 * M, -4), lineHeight: 1, letterSpacing: -4, color: '#fff', whiteSpace: 'nowrap', textTransform: 'uppercase', transformOrigin: 'left', transform: `scale(${interpolate(dv, [16, 23], [1.5, 1], { ...clamp, easing: EXPO })})` }}>{gana}</div>
             <span style={{ display: 'inline-block', marginTop: 14, fontFamily: F, fontWeight: 900, fontSize: 38, color: '#fff', background: NAR, padding: '6px 18px 10px', borderRadius: 10, opacity: en(dv, 24, 6), transform: `translateX(${(1 - en(dv, 24, 6)) * -40}px)` }}>{r.dato}</span>
           </div>
           <MapaBarrio geo={r.geo} f={dv - 16} nombre={r.geo.toUpperCase()} VH={Math.min(860, piso - 600)} />
