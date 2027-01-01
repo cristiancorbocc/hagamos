@@ -8,6 +8,8 @@ import { conCorte } from '../../remotion/moldes/herramientas/cortes.mjs';
 // @ts-expect-error módulo .mjs sin tipos
 import { frasesVedadas } from '../../scripts/social/validate.mjs';
 import { EXCLUIDOS, FAMOSOS } from '../juegos/famosos';
+import MAPA from '../../remotion/moldes/datos/barrios-svg.json';
+import { llano } from '../../remotion/moldes/src/barrioLlano';
 
 /** 90 días seguidos, como los va a armar el robot. */
 const dias = () => {
@@ -48,6 +50,10 @@ describe('Famoso por barrio, una pieza por día (dueño, 29/12/2026)', () => {
       expect(Number(m[5])).toBe(-3);
       expect(antes.gap).toBeGreaterThanOrEqual(3);
     }
+  });
+  it('todos los barrios de los famosos están en el mapa del video, aunque se escriban distinto (03/01/2027)', () => {
+    const claves = new Set(Object.keys(MAPA.barrios).map(llano));
+    for (const f of FAMOSOS) if (f.barrio) expect(claves, f.barrio).toContain(llano(f.barrio));
   });
   it('ningún famoso vuelve antes de 25 días ni aparece uno excluido', () => {
     for (const { fecha, antes, cola } of todos) for (const id of cola.famosos) {

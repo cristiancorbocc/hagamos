@@ -28,10 +28,10 @@
       "pexels": 7763042
     },
     "asa": {
-      "pexels": 4061506
+      "pexels": 6941315
     },
     "pi2": {
-      "pexels": 1049746
+      "pexels": 6710718
     },
     "fer": {
       "pexels": 8775399
@@ -40,13 +40,13 @@
       "pexels": 8473117
     },
     "le1": {
-      "pexels": 3866658
+      "pexels": 11209019
     },
     "le2": {
       "pexels": 5182979
     },
     "le3": {
-      "pexels": 5934959
+      "pexels": 5416322
     },
     "cu1": {
       "pexels": 8994700
@@ -79,20 +79,20 @@
       "k": "tres",
       "gap": 0.35,
       "minBeats": 7,
-      "texto": "Y tres, a las diez: animate a La Caverna, un thriller de cincuenta minutos en oscuridad total, con viento, agua y sonidos que te rodean."
+      "texto": "Y tres, a las diez: animate a La Caverna, un thriller de cincuenta minutos a oscuras, con viento, agua y sonidos."
     },
     {
       "k": "yapa",
       "gap": 0.35,
       "minBeats": 6,
-      "texto": "De yapa: Chakras, A Ciegas Gourmet y La Caverna tienen función todos los domingos, según la web del Teatro Ciego."
+      "texto": "De yapa: Chakras, A Ciegas Gourmet y La Caverna van todos los domingos, según su web."
     },
     {
       "k": "fin",
       "pad": 0.15,
       "gap": 0.35,
       "minBeats": 6,
-      "texto": "Se paga la entrada de cada función, y arrancan puntuales. Confirmá el horario, guardalo y mandáselo a quien nunca probó nada distinto."
+      "texto": "Cada función se paga. Confirmá el horario y mandáselo a quien nunca probó nada distinto."
     },
     {
       "k": "cierre",
@@ -193,13 +193,13 @@
           {
             "src": "@foto:asa",
             "a": {
-              "x": 0.42,
+              "x": 0.5,
               "y": 0.5,
               "w": 0.37
             },
             "b": {
-              "x": 0.45,
-              "y": 0.5,
+              "x": 0.5,
+              "y": 0.48,
               "w": 0.32
             },
             "credito": "@credito:asa"
@@ -209,12 +209,12 @@
             "a": {
               "x": 0.5,
               "y": 0.5,
-              "w": 0.62
+              "w": 0.84
             },
             "b": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.508
+              "x": 0.6,
+              "y": 0.46,
+              "w": 0.7
             },
             "credito": "@credito:pi2"
           }
@@ -293,14 +293,14 @@
           {
             "src": "@foto:le1",
             "a": {
-              "x": 0.5,
+              "x": 0.57,
               "y": 0.5,
-              "w": 0.74
+              "w": 0.37
             },
             "b": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.62
+              "x": 0.58,
+              "y": 0.52,
+              "w": 0.33
             },
             "credito": "@credito:le1"
           },
@@ -321,13 +321,13 @@
           {
             "src": "@foto:le3",
             "a": {
-              "x": 0.4,
+              "x": 0.49,
               "y": 0.5,
               "w": 0.37
             },
             "b": {
-              "x": 0.4,
-              "y": 0.5,
+              "x": 0.49,
+              "y": 0.52,
               "w": 0.33
             },
             "credito": "@credito:le3"
@@ -414,7 +414,7 @@
       "segmentos": [
         {
           "k": "intro",
-          "texto": "¿Domingo sin plan? Hoy, en el Teatro Ciego, en Palermo, hay tres planes en total oscuridad, y arrancan a las seis, a las ocho y a las diez."
+          "texto": "¿Domingo sin plan? Hoy, en el Teatro Ciego, en Palermo, hay tres planes en total oscuridad."
         },
         {
           "k": "uno",
@@ -426,15 +426,15 @@
         },
         {
           "k": "tres",
-          "texto": "Y para cerrar, a las diez, animate a La Caverna, un thriller en oscuridad total, con viento, agua y sonidos que te rodean."
+          "texto": "Y para cerrar, a las diez, animate a La Caverna, un thriller de cincuenta minutos a oscuras, con viento, agua y sonidos."
         },
         {
           "k": "yapa",
-          "texto": "Chakras, A Ciegas Gourmet y La Caverna tienen función todos los domingos, según la web del Teatro Ciego."
+          "texto": "Chakras, A Ciegas Gourmet y La Caverna van todos los domingos, según su web."
         },
         {
           "k": "fin",
-          "texto": "Se paga la entrada de cada función. Confirmá el horario y contame cuál elegís."
+          "texto": "Cada función se paga. Confirmá el horario y contame cuál elegís."
         },
         {
           "k": "cierre",
