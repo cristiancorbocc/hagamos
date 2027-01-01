@@ -129,6 +129,8 @@ describe('fechas que pasan y fechas que vienen', () => {
     expect(s.text).toMatch(/^El 8 de diciembre de 2026 ya pasó\. La próxima vez es el miércoles 8 de diciembre de 2027 \(feriado nacional\)\. Lo que sigue en Buenos Aires: Nochebuena \(jueves 24 de diciembre\), Navidad \(viernes 25 de diciembre\) y 31 de diciembre \(jueves\)\./);
     expect(s.description!.length).toBeLessThanOrEqual(160);
     expect(s.faq[0]!.q).toBe('¿Qué día cae el 8 de diciembre de 2027?');
+    // Lo que sigue: la semana, lo gratis y el mes en curso, con su página.
+    expect(s.faq.find((f) => f.q === '¿Qué hacer ahora en Buenos Aires?')!.a).toContain('en /agenda/diciembre-2026.');
   });
 
   it('SEO: la pasada sigue indexada, la lejana no pero sus links cuentan, y las de fin de año solo con planes confirmados', () => {
@@ -158,6 +160,7 @@ describe('fechas que pasan y fechas que vienen', () => {
     vi.setSystemTime(new Date('2026-12-09T15:00:00Z'));
     const confirmadas = semana.map((e) => ({ ...e, abre: ['2026-12-24', '2026-12-25'] }));
     const txt = llmsTxt([], confirmadas);
+    expect(txt).toContain('https://www.chehagamos.com/agenda/diciembre-2026');
     expect(txt).toContain('## Fechas que vienen');
     expect(txt).toContain('(https://www.chehagamos.com/agenda/navidad): 8 planes con función confirmada ese día (feriado nacional).');
     expect(txt).toContain('(https://www.chehagamos.com/agenda/dia-de-reyes): 8 actividades ese día.');

@@ -36,7 +36,7 @@ datos: `.agents/brand-profile.md`. Manda `docs/PRINCIPIOS.md`. Actualizado: 06/1
 - Contadores reales del sitio (planes hoy, esta semana, en la guía). Nunca cifras inventadas.
 
 ## Goals
-- 10.000 visitas orgánicas en diciembre de 2026 (GA4; dueño, 09/12/2026, antes 100.000). 10x opciones: de ~75 a 750 lugares/experiencias.
+- 2.000 visitas orgánicas en diciembre de 2026 (GA4; dueño, 17/12/2026; antes 10.000 y 100.000); desde enero, +20 % por mes sobre lo real (`scripts/lib/goal.mjs`). 10x opciones: de ~75 a 750 lugares/experiencias.
 
 ## Constraints
 - Sin gastar plata, sin cuentas nuevas, sin herramientas pagas. Sin datos personales en Analytics.

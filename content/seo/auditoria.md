@@ -1,6 +1,6 @@
-# Auditoría técnica de SEO (2026-12-31)
+# Auditoría técnica de SEO (2027-01-01)
 
-Generada por `node scripts/check-seo.mjs --reporte` sobre el build. 2850 páginas indexables, 2807 en el sitemap. Errores: 0. Avisos: 0.
+Generada por `node scripts/check-seo.mjs --reporte` sobre el build. 2934 páginas indexables, 2891 en el sitemap. Errores: 0. Avisos: 1.
 Los errores frenan `npm run check`; los avisos los trabaja el analista SEO/GEO (los más visitados primero).
 
 ## Errores (0)
@@ -9,11 +9,11 @@ Frenan la publicación.
 
 - Ninguna.
 
-## Páginas huérfanas (0)
+## Páginas huérfanas (1)
 
 Están en el sitemap pero ninguna otra página las enlaza: sumarles links desde su barrio, tipo, guía o agenda.
 
-- Ninguna.
+- /agenda/feriado-8-de-diciembre
 
 ## Contenido corto (0)
 

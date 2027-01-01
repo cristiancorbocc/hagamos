@@ -4243,7 +4243,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://www.instagram.com/kenis.bar/',
   },
   'kronopios-cantobar': {
-    about: 'Kronopios es un bar pensado para festejar. La noche arranca con las mesas reservadas, sigue con karaoke en el escenario, con pantalla gigante y miles de canciones, y termina con música para bailar. Lo eligen mucho para cumpleaños y despedidas, así que el clima es de fiesta y casi siempre se sube a cantar de a varios.',
+    about: 'Kronopios es un bar pensado para festejar. La noche arranca con cena y tragos en la mesa, con pizza artesanal y opciones vegetarianas y sin TACC, sigue con karaoke y juegos en el escenario, y termina con DJ y baile. Lo eligen mucho para cumpleaños y despedidas, así que el clima es de fiesta y casi siempre se sube a cantar de a varios.',
     tip: 'Va mejor en grupo y con reserva. Si buscás una noche tranquila, no es este lugar.',
     source: 'https://kronopios.com.ar/karaoke-en-buenos-aires-kronopios-cantobar/',
   },
