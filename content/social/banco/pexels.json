@@ -12383,6 +12383,50 @@
       "licencia": "Pexels (sin atribución, uso comercial)",
       "apto": true,
       "revisado": "2026-12-29"
+    },
+    {
+      "id": "pexels-6941315",
+      "pexels": 6941315,
+      "page": "https://www.pexels.com/photo/6941315/",
+      "tema": "Ilustrativa: meditación a media luz",
+      "lugar": null,
+      "vertical": false,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2027-01-01"
+    },
+    {
+      "id": "pexels-6710718",
+      "pexels": 6710718,
+      "page": "https://www.pexels.com/photo/6710718/",
+      "tema": "Ilustrativa: meditación a la luz de las velas",
+      "lugar": null,
+      "vertical": true,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2027-01-01"
+    },
+    {
+      "id": "pexels-11209019",
+      "pexels": 11209019,
+      "page": "https://www.pexels.com/photo/11209019/",
+      "tema": "Ilustrativa: cueva a oscuras",
+      "lugar": null,
+      "vertical": false,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2027-01-01"
+    },
+    {
+      "id": "pexels-5416322",
+      "pexels": 5416322,
+      "page": "https://www.pexels.com/photo/5416322/",
+      "tema": "Ilustrativa: cueva a oscuras con un farol",
+      "lugar": null,
+      "vertical": false,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2027-01-01"
     }
   ]
 }

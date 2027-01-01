@@ -11,12 +11,16 @@ import { NAR, TIN, SOL, PAP, F, clamp } from './Comercial2';
 import { Linea, Cortina, Subs, Web } from './Ritmo';
 import { Montaje, Progreso, Apertura, Puntaje, BEAT_M, type CorteM, type Plano } from './Mito';
 import mapa from '../datos/barrios-svg.json';
+import { llano } from './barrioLlano';
 
 const M = 72, FPS = 30;
 const EXPO = Easing.bezier(0.16, 1, 0.3, 1);
 const BF = BEAT_M * FPS;
 const fr = (s: number) => Math.round(s * FPS);
 const MAPA = mapa as { W: number; H: number; barrios: Record<string, { d: string; cx: number; cy: number }> };
+/** El mapa oficial escribe algunos nombres distinto («Villa Del Parque», «San Nicolas», «Villa Gral. Mitre»): se busca sin mirar
+ *  mayúsculas, tildes ni la abreviatura. Con el nombre exacto, el video del 03/01/2027 se cortaba al abrir el mapa. */
+const CLAVES = new Map(Object.keys(MAPA.barrios).map((k) => [llano(k), k]));
 
 export type Ronda = {
   lugar: string; opciones: string[]; correcta: number; geo: string; datos: [string, string]; polaroid: Plano;
@@ -26,7 +30,8 @@ export type Ronda = {
 export type CorteB = Omit<CorteM, 'items'> & { items: Ronda[] };
 
 /* ---------- Mapa de barrios con cámara que entra ---------- */
-export const MapaBarrio: React.FC<{ geo: string; f: number; nombre: string; VH: number }> = ({ geo, f, nombre, VH }) => {
+export const MapaBarrio: React.FC<{ geo: string; f: number; nombre: string; VH: number }> = ({ geo: pedido, f, nombre, VH }) => {
+  const geo = CLAVES.get(llano(pedido)) ?? pedido;
   const b = MAPA.barrios[geo];
   const VW = 900; // ventana (el alto lo da la zona segura de cada red)
   const entra = interpolate(f, [0, 22], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });

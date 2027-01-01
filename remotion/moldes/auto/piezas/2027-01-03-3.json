@@ -35,7 +35,7 @@
       "at": 0,
       "pad": 0.05,
       "gap": 0.3,
-      "texto": "¿Rueda criolla en La Estancia, Asador Criollo, o cocina centroeuropea en Zum Edelweiss, el clásico del Colón? Sin tibios."
+      "texto": "¿Rueda criolla en La Estancia, Asador Criollo, o cocina centroeuropea en Zum Edelweiss? Sin tibios."
     },
     {
       "k": "a",
@@ -59,7 +59,7 @@
       "k": "porteno",
       "gap": 0.35,
       "minBeats": 6,
-      "texto": "¿Qué porteño sos? Si te gusta el fuego y el asado, sos A. Si te gusta la mesa de bodegón con clásicos, sos B."
+      "texto": "¿Qué porteño sos? Si te gusta el fuego, sos A. Si te gusta la mesa de bodegón, sos B."
     },
     {
       "k": "fin",
@@ -173,8 +173,8 @@
         "fin": "@duelo",
         "chips": [
           {
-            "t": "CLÁSICO DEL COLÓN",
-            "en": "@b:clásico"
+            "t": "A PASOS DEL COLÓN",
+            "en": "@b:Colón"
           },
           {
             "t": "CENTROEUROPEA",
@@ -285,7 +285,7 @@
       "segmentos": [
         {
           "k": "intro",
-          "texto": "¿Rueda criolla en La Estancia, Asador Criollo, o cocina centroeuropea en Zum Edelweiss, el clásico del Colón? Sin tibios."
+          "texto": "¿Rueda criolla en La Estancia, Asador Criollo, o cocina centroeuropea en Zum Edelweiss? Sin tibios."
         },
         {
           "k": "a",
@@ -301,11 +301,11 @@
         },
         {
           "k": "porteno",
-          "texto": "¿Qué porteño sos? Si te gusta el fuego y el asado, sos A. Si te gusta la mesa de bodegón con clásicos, sos B."
+          "texto": "¿Qué porteño sos? Si te gusta el fuego, sos A. Si te gusta la mesa de bodegón, sos B."
         },
         {
           "k": "fin",
-          "texto": "Comentá A o B y defendelo."
+          "texto": "Comentá A o B."
         },
         {
           "k": "cierre",
@@ -318,11 +318,11 @@
       "segmentos": [
         {
           "k": "intro",
-          "texto": "¿Querés un plan distinto para comer en Buenos Aires? ¿Rueda criolla en La Estancia, Asador Criollo, o cocina centroeuropea en Zum Edelweiss, el clásico del Colón? Sin tibios."
+          "texto": "¿Qué elegís en Buenos Aires: rueda criolla en La Estancia, Asador Criollo, o cocina centroeuropea en Zum Edelweiss? Sin tibios."
         },
         {
           "k": "a",
-          "texto": "A: La Estancia, Asador Criollo, queda en Lavalle, a metros del Obelisco. En la rueda criolla giran chivitos, lechones y corderos sobre las brasas, y además hay parrilla y pastas caseras."
+          "texto": "A: La Estancia, Asador Criollo, queda en Lavalle, a metros del Obelisco. En la rueda criolla giran chivitos, lechones y corderos sobre las brasas, y hay pastas caseras."
         },
         {
           "k": "b",
@@ -334,7 +334,7 @@
         },
         {
           "k": "porteno",
-          "texto": "¿Qué porteño sos? Si te gusta el fuego y el asado, sos A. Si te gusta la mesa de bodegón con clásicos, sos B."
+          "texto": "¿Qué porteño sos? Si te gusta el fuego, sos A. Si te gusta la mesa de bodegón, sos B."
         },
         {
           "k": "fin",
