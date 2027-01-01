@@ -125,14 +125,6 @@ const post: Post = {
           a: 'Conviene, sobre todo de jueves a sábado. Uptown es de los más buscados y suele haber espera. Cat Café, Momo Manga y Bocabajo funcionan directamente con reserva. Confirmá días y condiciones en la fuente de cada lugar.',
         },
         {
-          q: '¿Dónde queda Al Fondo Bar y cómo se entra?',
-          a: 'Al Fondo Bar está en Núñez, en Campos Salles 2145, al fondo del restaurante Piedra Pasillo. Se entra por el restaurante: una escalera lleva a un espacio minimalista y conviene preguntar por el bar. Es una salida de noche lejos del circuito de Palermo. Confirmá días y horarios en la fuente (Time Out Buenos Aires).',
-        },
-        {
-          q: '¿Cómo se entra a los bares ocultos de Palermo?',
-          a: 'Cada uno tiene su truco: a Uptown se baja por una boca de subte y un vagón, a SESH se entra por las heladeras de la cervecería Bros & Hops, a La Uat por una panchería y a Frank’s hay que conocer una clave que se pasa por sus redes. Mirá las redes del bar el mismo día por si cambió algo.',
-        },
-        {
           q: '¿Hay bares temáticos fuera de Palermo?',
           a: 'Sí. Valhalla, el bar vikingo, está en San Telmo, y El bar de la Tía Polly, inspirado en Peaky Blinders, en Liniers. Entre los ocultos, Puerta Uno está en Belgrano, Al Fondo Bar en Núñez y Florería Atlántico en Retiro.',
         },

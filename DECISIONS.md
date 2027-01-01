@@ -14,6 +14,16 @@
 - **Imagen:** el golpe visual del medio del video era siempre el mismo destello blanco; ahora rota entre cinco. Cambia lo decidido el 13/12 (drop
   «con sacudón y destello»).
 - **No cambia:** los videos ya armados quedan como están; rige para lo que se arme desde que esto se suma. La música y la voz, igual.
+- **Publicado con su sí** (01/01/2027): «Las dos cosas», por estas reglas y por las seis portadas del domingo 3/1.
+
+## Redes: las seis portadas del domingo 3/1 (01/01/2027, dueño: «Las dos cosas»)
+
+- **Cada una sale del guion de su video:** 08:00 «¿Fuego o bodegón?» / «Pagás vos, elijo yo»; 12:30 «¿Domingo a oscuras?» / «Tranqui, no se cortó la luz»;
+  15:30 «¿Salir y no gastar?» / «Tacaño, pero culto»; 18:30 «¿En qué barrio nació?» / «Mi tía jura que era su vecino»; 20:30 «¿Un trago en el piso 13?» /
+  «Yo no creo, pero toco madera»; 22:00 «¿Esto es Corea?» / «Es Flores, pero no lo cuentes».
+- **La Pagoda Dabotap** se dibujó mirando fotos de la réplica de Flores.
+- **Blog, de paso:** la guía de bares ocultos había quedado con 7 preguntas frecuentes y el tope es 5; eso frenaba la subida del sitio. Salen las dos sumadas
+  hoy (Al Fondo Bar y cómo se entra a los de Palermo), que no llegaron a publicarse.
 
 ## Mejora diaria (31/12/2026)
 
