@@ -1,0 +1,73 @@
+{
+  "date": "2027-01-03",
+  "publishAt": "08:00",
+  "pillar": "Entretenimiento",
+  "molde": "a-o-b",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Rueda criolla o clásico del Colón? 2 planes para comer #Shorts",
+    "description": "Dos planes para comer en San Nicolás: La Estancia, Asador Criollo (Lavalle 941), con chivitos, lechones y corderos a las brasas en la rueda criolla, o Zum Edelweiss (Libertad 431), el clásico del Colón, con especialidades centroeuropeas y sabores criollos. Los dos son con mesa paga. ¿A o B? https://www.chehagamos.com/lugares/la-estancia-asador-criollo\n\nMúsica: «Ouroboros», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video); foto ilustrativa de Pexels\n\n#buenosaires #comer #parrilla"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "caricatura": {
+      "fondo": "petroleo",
+      "encuadre": "manos"
+    }
+  },
+  "link": "https://www.chehagamos.com/lugares/la-estancia-asador-criollo",
+  "piezaDelDueno": {
+    "aprobada": "2027-01-01",
+    "que": "Molde «A o B» (duelo, mundo comer): rueda criolla en La Estancia contra cocina centroeuropea en Zum Edelweiss.",
+    "musica": "Música: «Ouroboros», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-estancia-asador-criollo",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/zum-edelweiss"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Rueda criolla o clásico del Colón?",
+      "subtitle": "La Estancia o Zum Edelweiss"
+    },
+    {
+      "kind": "item",
+      "lugar": "la-estancia-asador-criollo",
+      "title": "La Estancia, Asador Criollo"
+    },
+    {
+      "kind": "item",
+      "lugar": "zum-edelweiss",
+      "title": "Zum Edelweiss"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¡Domingo de mesa larga! ¿Rueda criolla en La Estancia, Asador Criollo, o cocina centroeuropea en Zum Edelweiss? Cero tibios.\n\nA: La Estancia, en Lavalle 941. En la rueda criolla giran chivitos, lechones y corderos sobre las brasas, y hay parrilla y pastas caseras.\nB: Zum Edelweiss, en Libertad 431, a pasos del Teatro Colón. Su carta junta especialidades centroeuropeas con sabores criollos.\n\nComentá A o B. Y bancate los comentarios.\n\nLos dos son pagos y, según su web oficial de turismo, abren los domingos: confirmá horarios antes de ir. Más planes para comer: link en el perfil. Guardalo o mandáselo a quien siempre dice «¿y hoy qué comemos?».\n\nMúsica: «Ouroboros», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video); foto ilustrativa de Pexels\n\n#buenosaires #parrilla #comer"
+  },
+  "facebook": {
+    "text": "¿Rueda criolla o cocina centroeuropea? Dos planes para comer en San Nicolás. La Estancia, Asador Criollo, en Lavalle 941, tiene chivitos, lechones y corderos a las brasas. Zum Edelweiss, en Libertad 431, a pasos del Teatro Colón, combina especialidades centroeuropeas con sabores criollos. Los dos son pagos; confirmá horarios antes de ir. Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/la-estancia-asador-criollo\n\nMúsica: «Ouroboros», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video); foto ilustrativa de Pexels"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Rueda criolla o Zum Edelweiss?",
+    "caption": "La Estancia o Zum Edelweiss: dos planes para comer, un solo bando. ¿A o B? Comentá.\nMás planes en la guía: link en el perfil. #buenosaires #parrilla #comer\n\nMúsica: «Ouroboros», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video); foto ilustrativa de Pexels"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2027-01-01"
+  },
+  "mundo": "comer"
+}
