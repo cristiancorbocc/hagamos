@@ -1,7 +1,7 @@
 {
  "generado": "2027-01-01",
  "metrica": "rendimiento por pieza",
- "observaciones": 109,
+ "observaciones": 110,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -13,7 +13,7 @@
   "gratis-y-bueno": {
    "peso": 0.021,
    "n": 13,
-   "indice": 0.64,
+   "indice": 0.63,
    "estado": "explorar (rinde menos)"
   },
   "historia-detras": {
@@ -25,7 +25,7 @@
   "mito-o-verdad": {
    "peso": 0.021,
    "n": 6,
-   "indice": 0.77,
+   "indice": 0.76,
    "estado": "explorar (rinde menos)"
   },
   "de-que-barrio": {
@@ -43,37 +43,37 @@
   "arma-tu-salida": {
    "peso": 0.021,
    "n": 2,
-   "indice": 1.07,
+   "indice": 1.15,
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
    "peso": 0.187,
    "n": 13,
-   "indice": 1.29,
+   "indice": 1.28,
    "estado": "explotar"
   },
   "barrio-que-no": {
-   "peso": 0.215,
-   "n": 9,
-   "indice": 1.51,
+   "peso": 0.214,
+   "n": 10,
+   "indice": 1.49,
    "estado": "explotar"
   },
   "sin-sufrir": {
    "peso": 0.196,
    "n": 17,
-   "indice": 1.36,
+   "indice": 1.35,
    "estado": "explotar"
   },
   "ciudad-numeros": {
    "peso": 0.188,
    "n": 19,
-   "indice": 1.3,
+   "indice": 1.29,
    "estado": "explotar"
   },
   "escapada-sin-auto": {
    "peso": 0.021,
    "n": 5,
-   "indice": 0.88,
+   "indice": 0.87,
    "estado": "explorar (rinde menos)"
   },
   "famoso-por-barrio": {
@@ -92,48 +92,48 @@
  "temas": {
   "Historia y datos": {
    "n": 30,
-   "seguidores": 28.2,
-   "indice": 1.01
+   "seguidores": 27.9,
+   "indice": 1
   },
   "Agenda": {
    "n": 9,
-   "seguidores": 4.7,
-   "indice": 0.67
+   "seguidores": 5.1,
+   "indice": 0.7
   },
   "San Telmo": {
    "n": 1,
-   "seguidores": 1.9,
-   "indice": 1.25
+   "seguidores": 1.8,
+   "indice": 1.24
   },
   "Barrios": {
-   "n": 7,
-   "seguidores": 10.8,
-   "indice": 1.46
+   "n": 8,
+   "seguidores": 12,
+   "indice": 1.45
   },
   "Paseos": {
    "n": 20,
-   "seguidores": 30.5,
-   "indice": 1.55
+   "seguidores": 30.3,
+   "indice": 1.54
   },
   "Cultura": {
    "n": 3,
-   "seguidores": 1.9,
-   "indice": 0.84
+   "seguidores": 2,
+   "indice": 0.86
   },
   "Gratis": {
    "n": 14,
    "seguidores": 7.1,
-   "indice": 0.63
+   "indice": 0.62
   },
   "Plan para hoy": {
    "n": 6,
-   "seguidores": 5.1,
-   "indice": 0.94
+   "seguidores": 5,
+   "indice": 0.93
   },
   "Escapadas": {
    "n": 5,
    "seguidores": 3.7,
-   "indice": 0.88
+   "indice": 0.87
   },
   "Historia": {
    "n": 1,
@@ -158,7 +158,7 @@
   "Entretenimiento": {
    "n": 1,
    "seguidores": 0.4,
-   "indice": 0.87
+   "indice": 0.86
   }
  },
  "turnos": {
@@ -169,13 +169,13 @@
   },
   "tarde": {
    "n": 34,
-   "seguidores": 36.1,
-   "indice": 1.13
+   "seguidores": 35.9,
+   "indice": 1.12
   },
   "mañana": {
-   "n": 21,
-   "seguidores": 15.1,
-   "indice": 0.8
+   "n": 22,
+   "seguidores": 16.3,
+   "indice": 0.82
   }
  }
 }
