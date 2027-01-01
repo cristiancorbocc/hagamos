@@ -15,9 +15,10 @@
     "url": "https://www.facebook.com/reel/1197610489473172",
     "format": "reel",
     "at": "2027-01-01T23:30:20.643Z",
-    "portada": false,
+    "portada": true,
     "texto_final": "¿Primera noche del año y nada abierto? Hoy, 1 de enero, hay tres planes distintos en Buenos Aires:\nvermut con soda de sifón en Sifón (Chacarita), tapas españolas con mesas en la vereda en Bilbao (Palermo) y el piso 11 del Bestial Fly Bar (Palermo), con jardines verticales y vista de 360 grados. Los tres abren hoy, según La Nación. Se paga lo que pedís, y el Bestial se reserva en su web. Confirmá el horario antes de salir. ¿Cuál elegís? Más de 60 planes para hoy, 1 de enero, por hora: https://www.chehagamos.com/fb/agenda/ano-nuevo\n\nMúsica: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Pexels (créditos en el video). Fotos ilustrativas.",
-    "link_final": "https://www.chehagamos.com/fb/agenda/ano-nuevo"
+    "link_final": "https://www.chehagamos.com/fb/agenda/ano-nuevo",
+    "portadaIntentos": 1
   },
   "youtube": {
     "id": "wBQ9nARuzWM",
