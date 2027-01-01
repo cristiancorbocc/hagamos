@@ -43,7 +43,7 @@
   "arma-tu-salida": {
    "peso": 0.021,
    "n": 2,
-   "indice": 1.27,
+   "indice": 1.26,
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
@@ -169,7 +169,7 @@
  "turnos": {
   "noche": {
    "n": 54,
-   "seguidores": 51.2,
+   "seguidores": 51.1,
    "indice": 1.02
   },
   "tarde": {
