@@ -3,6 +3,14 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (01/01/2027) · las dos tareas de una persona real
+
+- Producción (6:00): `visual.json` y `flujos.json` sin problemas. Local: `build` ok, `qa:flujos` 22 de 22. `qa:visual` marcó 4 errores de consola 429 (servicio externo que limita pedidos, no del sitio); sin cambios de código hoy, no se corrió `check`. El arreglo descartado del 31/12 (foto repetida en portada, falta liberar ~30 bytes de JS) sigue pendiente.
+- **Tarea 1 · finde con un nene de 6 años y mandárselo a la pareja (meta 5): ok, 4 toques, 2 pantallas bajadas.** Pasos: "Ideas" → bajar ×2 → "En familia" → "6 años o más" → "Boom Play" → ficha con "Mandar al grupo" y "Cómo llegar". Traba: desde la portada no hay puerta a chicos (antes: 2 toques y 5 pantallas, con trabas el 24/12); se llega bien por Ideas. Respuestas de cada toque entre 57 y 95 ms.
+- **Tarea 2 · salida para dos (meta 5): ok, 1 toque, 0 pantallas.** Pasos: "Armá tu salida" (ahora en el menú de arriba) → plan de 3 paradas rotuladas «Antes / El plan / Después», con "Mandar al grupo" y "Guardar en Mi lista". Queda una duda: hoy las tres paradas son comer/beber más un show; el rótulo "El plan" ya dice cuál es. 112 ms. Antes: ok, 2 toques.
+- No se probó oscuro ni lento hoy. Sin arreglos.
+- 👤 Para el dueño: propuesta (cambia la portada): un acceso a «Con chicos» visible arriba en la portada, sin bajar 5 pantallas.
+
 ## Guardián UX (31/12/2026) · las dos tareas de una persona real
 
 - Producción (6:00): `visual.json` sin problemas; `flujos.json` con 1 falla real: «foto repetida en la misma pantalla» en `/` (`sala-la-rural-01.webp`). Causa: "Boom Play" salía en «Los 3 de hoy» y otra vez en «Últimos días». **Arreglo probado y descartado:** «Últimos días» sin lo que ya está en «Los 3 de hoy» (`HomePage.tsx`, una línea; con él `qa:flujos` daba 22 de 22), pero el JS inicial queda en 150.013–150.027 kB y `npm run check` frena (hoy está en 150.000 kB justos). Probé 5 variantes más cortas, ninguna entra. Queda para quien libere unos 30 bytes de JS (por ejemplo achicando `datosPortada.ts`). Mientras tanto `qa:flujos` falla en la portada cuando un plan de «Los 3 de hoy» también cierra pronto.

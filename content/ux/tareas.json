@@ -27,6 +27,13 @@
     "logro": "ficha abierta y botón de mandar a la vista",
     "toques": 5,
     "ultima": {
+      "fecha": "2027-01-01",
+      "resultado": "ok",
+      "toques": 0,
+      "pantallas": 0,
+      "traba": "Desde la portada no hay puerta a chicos (5 pantallas); por Ideas → 'bajar' x2 → En familia → 6 años o más → Boom Play: 4 toques, 2 pantallas, ficha con Mandar al grupo"
+    },
+    "antes": {
       "fecha": "2026-12-24",
       "resultado": "con-trabas",
       "toques": 2,
@@ -41,6 +48,13 @@
     "logro": "salida armada con las dos paradas",
     "toques": 5,
     "ultima": {
+      "fecha": "2027-01-01",
+      "resultado": "ok",
+      "toques": 0,
+      "pantallas": 0,
+      "traba": "Sin trabas: 'Armá tu salida' está en el menú de arriba; 1 toque, paradas rotuladas Antes / El plan / Después, con Mandar al grupo"
+    },
+    "antes": {
       "fecha": "2026-12-25",
       "resultado": "ok",
       "toques": 2,
