@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 1411523,
-  "seconds": 32.6,
+  "bitrate": 1309811,
+  "seconds": 35.9,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "famoso-por-barrio",
     "musica": "Música: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-31T09:28:59.230Z",
+  "at": "2027-01-01T05:02:50.366Z",
   "ok": true,
   "problems": [],
-  "sha256": "3b02dc41dd2b78365def0684ade3c91bdc4f50ac15f80c25b37d793287a3ddbd"
+  "sha256": "e7af87058ca04689e22c1a4a20e5461b5752e0f6e5c6cc020f89d943e7242217"
 }

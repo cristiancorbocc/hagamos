@@ -1,0 +1,25 @@
+{
+  "guion": "a30982f96b206ab8",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4102965,
+  "seconds": 38.9,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-31",
+    "molde": "gratis-y-bueno",
+    "musica": "Música: «Jet Fueled Vixen», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2027-01-01T05:05:30.041Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "2d1eec371a285cb36f475c0a58458599e7e92ca1f899ff980631a3a98128d200"
+}

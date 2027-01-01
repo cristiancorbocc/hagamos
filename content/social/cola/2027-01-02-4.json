@@ -75,8 +75,8 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 5,
-    "total": 5,
+    "posicion": 6,
+    "total": 6,
     "rol": "cierra"
   },
   "cambioDePlan": "El plan pedía «barrio-que-no» (rincón con mapa de manzana). Overpass y Turismo no abren desde la rutina, así que no se puede comprobar el mapa de las cuatro calles ni las fotos del rincón; va «mito-o-verdad» con la Iglesia de Santa Felicitas, con fuente oficial de argentina.gob.ar y fotos de Commons."
