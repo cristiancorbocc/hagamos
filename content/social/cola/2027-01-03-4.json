@@ -1,0 +1,77 @@
+{
+  "date": "2027-01-03",
+  "publishAt": "22:00",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿La Pagoda Dabotap está en Corea? No, está en Flores #Shorts",
+    "description": "La Pagoda Dabotap, en Flores, es una réplica de la que se levanta en el templo coreano de Bulguksa, Patrimonio de la Humanidad. Está en la plaza que rodean las avenidas Avellaneda y Donato Álvarez y las calles Bogotá y Calcena, y se estrenó en febrero de 2012 como regalo de Corea del Sur a la Argentina por el Bicentenario. Más rincones de Buenos Aires en el mapa: https://www.chehagamos.com/mapa\n\nMúsica: «Rising Tide», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Mapa: © OpenStreetMap contributors.\n\n#buenosaires #flores #sorpresas"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "caricatura": {
+      "fondo": "petroleo",
+      "encuadre": "dos"
+    }
+  },
+  "link": "https://www.chehagamos.com/mapa",
+  "piezaDelDueno": {
+    "aprobada": "2027-01-01",
+    "que": "Molde «El barrio que no te contaron»: la Pagoda Dabotap, réplica de la de Bulguksa, en la plaza de Flores entre Avellaneda, Donato Álvarez, Bogotá y Calcena.",
+    "musica": "Música: «Rising Tide», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.lanacion.com.ar/buenos-aires/una-pagoda-en-la-plaza-del-angel-gris-nid1450118/",
+    "https://www.infobae.com/2012/02/15/632319-inauguraron-una-pagoda-coreana-una-plaza-flores/",
+    "https://commons.wikimedia.org/wiki/Category:Plaza_del_%C3%81ngel_Gris"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿La Pagoda Dabotap está en Corea?",
+      "subtitle": "No. Está en Flores"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿La Pagoda Dabotap está en Corea? No. Está en Flores.\n\nEs una réplica de la pagoda del templo coreano de Bulguksa, Patrimonio de la Humanidad. Queda en la plaza que rodean las avenidas Avellaneda y Donato Álvarez y las calles Bogotá y Calcena. Se estrenó en 2012, como regalo de Corea del Sur por el Bicentenario (confirmalo en la fuente).\n\nGuardalo y mandáselo a quien no te lo va a creer. Más rincones así, en el mapa: link en el perfil.\n\nMúsica: «Rising Tide», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #flores #sorpresas"
+  },
+  "facebook": {
+    "text": "¿La Pagoda Dabotap está en Corea? No: está en Flores, en la plaza que rodean las avenidas Avellaneda y Donato Álvarez y las calles Bogotá y Calcena. Es una réplica de la pagoda del templo coreano de Bulguksa, regalo de Corea del Sur por el Bicentenario, estrenada en 2012. ¿La conocías? Más rincones así: https://www.chehagamos.com/mapa"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿La Pagoda Dabotap está en Corea? No. Está en Flores",
+    "caption": "¿La Pagoda Dabotap está en Corea? No: está en Flores, réplica de la del templo de Bulguksa. ¿La conocías?\nMás rincones así: link en el perfil. #buenosaires #flores #sorpresas\n\nMúsica: «Rising Tide», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Mapa: © OpenStreetMap contributors."
+  },
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Último día del finde largo (domingo 3/1): un rincón que se mira desde la vereda, para cerrar el finde.",
+    "serie": null
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2027-01-01"
+  }
+}
