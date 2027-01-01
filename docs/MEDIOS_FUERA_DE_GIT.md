@@ -79,8 +79,8 @@ turnos vigentes (hoy, mañana y reservas). Por eso se necesita un "estado" de me
 - Probado el 26/12 en Actions con 3 videos reales: guardar, borrar, traer del Release y del sitio, misma huella.
 
 ## Limpieza y descargas (26/12/2026, dueño: «Hacé las dos»)
-- `podar-medios.mjs` (corrida de las 22:00) saca de git los originales de `remotion/moldes/auto/salida` (`.mp4` o su vale) a los 7 días
-  de publicados en **todas** sus redes. Quedan en el historial de git y, los nuevos, en el Release `videos-redes`.
+- `podar-medios.mjs` (corrida de las 22:00) saca de git los originales de `remotion/moldes/auto/salida` (`.mp4` o su vale) a los 3 días
+  (7 hasta el 01/01/2027) de publicados en **todas** sus redes. Quedan en el historial de git y, los nuevos, en el Release `videos-redes`.
 - `moldes-auto.yml` no rehace una pieza con fecha de hace más de 2 días aunque falte su video.
 - Los `.mp4` de `content/youtube/` no se podan.
 - `subida-cloudflare.yml` y `ci.yml` bajan sin esos videos (`sparse-checkout`); el control, tampoco los de `public/redes/v`. Si un test

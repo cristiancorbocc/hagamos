@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "ci1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Gelpgim22 (Sergio Moises Panei Pitrau)",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Museo del Cine argentino 06.jpg"
+  },
+  "ci2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Gelpgim22 (Sergio Moises Panei Pitrau)",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Museo del Cine argentino 07.jpg"
+  },
+  "pr1": {
+   "medida": [
+    1348,
+    2400
+   ],
+   "autor": "Yo mismo",
+   "lic": "dominio público",
+   "archivo": "Fuente Parque Rivadavia.JPG"
+  },
+  "pr2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Elbarcohundido",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Parque rivadavia.jpg"
+  },
+  "mo1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Ministerio de Desarrollo Urbano y Transporte, Gobierno de la Ciudad Autónoma de Buenos Aires",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Ampliación MAMBA 2018 (01).jpg"
+  },
+  "mo2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Ministerio de Desarrollo Urbano y Transporte, Gobierno de la Ciudad Autónoma de Buenos Aires",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Ampliación MAMBA 2018 (05).jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Bassa Island Game Loop",
+  "credito": "Música: «Bassa Island Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

@@ -1,6 +1,6 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-## Agenda: 8 planes y 8 fuentes más, con prioridad para los barrios sin planes (30/12/2026, espera el sí del dueño)
+## Agenda: 8 planes y 8 fuentes más, con prioridad para los barrios sin planes (30/12/2026; dueño, 01/01/2027: «Publicar»)
 
 - **Qué entra:** colonias gratis en los polideportivos Santojanni (Liniers) y Dorrego (Mataderos), el museo y estadio de Argentinos Juniors (Villa General Mitre), taller de pintura, dibujo en
   Recoleta, clase de prueba de cerámica en Caballito, tour en bici por el sur y noche de danza en Belgrano. El catálogo pasa a 278.
@@ -363,7 +363,7 @@ si se puede medir lleva un control que frena la pieza. Las cinco de hoy son las 
 
 ## Videos: la semana de los originales y descargas livianas (26/12/2026; dueño: «Hacé las dos»)
 
-- **Originales de los moldes** (`remotion/moldes/auto/salida`): se borran solos a la semana de publicados en todas sus redes. No se
+- **Originales de los moldes** (`remotion/moldes/auto/salida`): se borran solos a los 3 días de publicados en todas sus redes (dueño, 01/01/2027; antes, a la semana). No se
   tocan los que fallaron en alguna red, las reservas, los datos (guion, créditos, hoja de cuadros) ni los largos de YouTube y
   comerciales (`content/youtube/`), que antes se borraban a los 3 días.
 - **Descargas:** la subida del sitio no baja esos videos (sí los de `public/redes/v`, que leen Instagram y Facebook) y el control de
@@ -3861,4 +3861,10 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
 - `npm run check` en verde (2.474 páginas indexables, 0 avisos de SEO, seguridad ok). Sitio en producción responde 200.
 - Sin acceso a fuentes: `turismo.buenosaires.gob.ar` y `elateneo.com` no abren desde la nube, así que no se revisó a fondo el lote de 10 (7 guías y 3 lugares) ni se sumaron lugares, fotos o artículos: lo no verificable no se publica. Lote regenerado en `content/producto/revision.md`.
 - Propuestas del motor de crecimiento: no se agregaron nuevas; sigue sin haber aprobadas.
+- 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube (docs/AGENTES.md). Elegir propuesta (Aprobado el #N) entre las pendientes.
+
+## Mejora diaria (01/01/2027) — sesión acotada
+- `npm run check` en verde (2.934 páginas indexables, 1 huérfana, seguridad ok). Producción responde 200.
+- Sin acceso a fuentes: `turismo.buenosaires.gob.ar` no abre desde la nube; el lote de 10 lugares (El Beso, Feria de Plaza Francia, Geppetto, Hormiga Negra, Jazz Voyeur, La Paila, La Trastienda, La Veneziana, Los Laureles, Luján) NO se revisó y no se cambiaron fechas `verified`.
+- No hechos hoy: lugares y fotos nuevos, blog, mejora de UX y propuestas nuevas del motor (no hay aprobadas).
 - 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube (docs/AGENTES.md). Elegir propuesta (Aprobado el #N) entre las pendientes.

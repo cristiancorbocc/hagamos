@@ -1,0 +1,337 @@
+{
+ "stem": "2027-01-03-6",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Bassa Island Game Loop",
+  "credito": "Música: «Bassa Island Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://linda.buenosaires.gob.ar/eventos/minusculos (oficial, Gobierno de la Ciudad, leída 01/01/2027: Minúsculos, la vida privada de los insectos (2006), domingo 3 de enero de 2027, 16 h, Museo del Cine Pablo Ducrós Hicken, Agustín R. Caffarena 51, La Boca; «Libre y gratuita», entrada por orden de llegada; sin diálogos, mezcla documental con animación 3D)",
+  "https://linda.buenosaires.gob.ar/eventos/reyes-en-la-ciudad-parque-rivadavia (oficial, Gobierno de la Ciudad, leída 01/01/2027: Reyes en la Ciudad, martes 5 de enero de 2027, de 18 a 23 h, Parque Rivadavia, Av. Rivadavia 4900, Caballito; libre y gratuita; corredor gastronómico con foodtrucks, roscas de Reyes, demostraciones de pastelería, encuentro con los Reyes Magos y talleres para chicos)",
+  "https://linda.buenosaires.gob.ar/eventos/recorrido-publico-por-la-exposicion-vestir-mundos (oficial, Gobierno de la Ciudad, leída 01/01/2027: jueves 7 de enero de 2027, 16 h, hall del Museo Moderno, Av. San Juan 350, San Telmo; «Actividad gratuita sin inscripción previa»; recorrido con sus curadores Franco Chimento y Raúl Flores)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES GRATIS",
+   "ESTA SEMANA"
+  ],
+  "en": [
+   "tres",
+   "planes"
+  ],
+  "sello": "SIN PAGAR ENTRADA",
+  "enSello": "entrada",
+  "fecha": "3 AL 7 DE ENERO"
+ },
+ "anclas": {
+  "dias": [
+   "domingo",
+   "martes",
+   "jueves"
+  ],
+  "tres": "Los",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / con cuál arrancás."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "ci1": {
+   "file": "Museo del Cine argentino 06.jpg"
+  },
+  "ci2": {
+   "file": "Museo del Cine argentino 07.jpg"
+  },
+  "pr1": {
+   "file": "Fuente Parque Rivadavia.JPG"
+  },
+  "pr2": {
+   "file": "Parque rivadavia.jpg"
+  },
+  "mo1": {
+   "file": "Ampliación MAMBA 2018 (01).jpg"
+  },
+  "mo2": {
+   "file": "Ampliación MAMBA 2018 (05).jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "3",
+   "lugar": "Museo / del Cine",
+   "barrio": "La Boca",
+   "que": "Minúsculos, película sin diálogos",
+   "nota": "DE TARDE",
+   "punto": [
+    -34.62918,
+    -58.35661
+   ],
+   "claves": [
+    "Cine",
+    "insectos"
+   ],
+   "evento": "linda-minusculos-1kdm873",
+   "planos": [
+    {
+     "foto": "ci1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ci2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ci1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MARTES",
+   "corto": "MAR",
+   "num": "5",
+   "lugar": "Parque / Rivadavia",
+   "barrio": "Caballito",
+   "que": "Víspera de Reyes en el parque",
+   "nota": "DE TARDE",
+   "punto": [
+    -34.61739,
+    -58.43423
+   ],
+   "claves": [
+    "Caballito",
+    "Reyes"
+   ],
+   "evento": "linda-reyes-en-la-ciudad-1mjc7sv",
+   "planos": [
+    {
+     "foto": "pr1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "pr2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "pr1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "JUEVES",
+   "corto": "JUE",
+   "num": "7",
+   "lugar": "Museo / Moderno",
+   "barrio": "San Telmo",
+   "que": "Recorrido con curadores",
+   "punto": [
+    -34.62191,
+    -58.37052
+   ],
+   "claves": [
+    "Moderno",
+    "curadores"
+   ],
+   "evento": "linda-recorrido-publico-por-la-exposicion-vestir-mundos-1rgiw54",
+   "planos": [
+    {
+     "foto": "mo1",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.42
+     }
+    },
+    {
+     "foto": "mo2",
+     "a": {
+      "x": 0.53,
+      "y": 0.42,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.42,
+      "w": 0.42
+     }
+    },
+    {
+     "foto": "mo1",
+     "a": {
+      "x": 0.8,
+      "y": 0.45,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.78,
+      "y": 0.45,
+      "w": 0.36
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Querés salir y no gastar? Acá van tres planes gratis para esta semana, sin pagar entrada."
+  },
+  {
+   "k": "dom",
+   "texto": "El domingo tres, a las cuatro de la tarde, el Museo del Cine, en La Boca, proyecta Minúsculos: una película sin diálogos que muestra la vida de los insectos."
+  },
+  {
+   "k": "mar",
+   "texto": "El martes cinco, desde las seis de la tarde, Parque Rivadavia, en Caballito, festeja la víspera de Reyes: foodtrucks, roscas y Reyes Magos para los chicos."
+  },
+  {
+   "k": "jue",
+   "texto": "Y el jueves siete, a las cuatro de la tarde, el Museo Moderno, en San Telmo, hace un recorrido público con sus curadores, sin inscripción previa."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres son gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos con cuál arrancás."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Cómo salís sin gastar un peso? Te dejo tres planes gratis para esta semana, sin pagar entrada."
+    },
+    {
+     "k": "dom",
+     "texto": "El domingo tres, a las cuatro de la tarde, andá al Museo del Cine, en La Boca: proyectan Minúsculos, una película sin diálogos sobre la vida de los insectos."
+    },
+    {
+     "k": "mar",
+     "texto": "El martes cinco, desde las seis de la tarde, seguí en Parque Rivadavia, en Caballito: víspera de Reyes con foodtrucks, roscas y Reyes Magos para los chicos."
+    },
+    {
+     "k": "jue",
+     "texto": "Y el jueves siete, a las cuatro de la tarde, cerrá en el Museo Moderno, en San Telmo, con un recorrido público con sus curadores, sin inscripción previa."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y decime con cuál arrancás."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires esta semana? Acá van tres planes, sin pagar entrada."
+    },
+    {
+     "k": "dom",
+     "texto": "El domingo tres, a las cuatro de la tarde, el Museo del Cine, en Agustín Caffarena cincuenta y uno, en La Boca, proyecta Minúsculos: una película sin diálogos que mezcla documental con animación y muestra la vida de los insectos. La entrada es libre, por orden de llegada."
+    },
+    {
+     "k": "mar",
+     "texto": "El martes cinco, de seis a once de la noche, Parque Rivadavia, en Caballito, festeja la víspera de Reyes: corredor gastronómico con foodtrucks, roscas, demostraciones de pastelería y los Reyes Magos con talleres para los chicos."
+    },
+    {
+     "k": "jue",
+     "texto": "Y el jueves siete, a las cuatro de la tarde, el Museo Moderno, en avenida San Juan trescientos cincuenta, San Telmo, hace un recorrido público por Vestir mundos con sus curadores, sin inscripción previa."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y suscribite."
+    }
+   ]
+  }
+ },
+ "remate": "LOS 3, GRATIS"
+}

@@ -1,0 +1,479 @@
+{
+  "stem": "2027-01-03",
+  "molde": "sin-sufrir",
+  "tipo": "segmentos",
+  "componente": "guia",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Electro Sketch",
+    "credito": "Música: «Electro Sketch», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://www.teatrociego.org/chakras-meditacion-sensorial/ (oficial, leída 01/01/2027: Chakras, meditación sensorial en completa oscuridad, con tecnología de sonido inmersivo 360° y estímulos de tacto, oído, olfato y gusto; duración 60 minutos; Domingos 18hs; Teatro Ciego, Borges 1974, CABA; la función comienza puntual y se puede comprar entrada con fecha abierta)",
+    "https://www.teatrociego.org/a-ciegas-gourmet/ (oficial, leída 01/01/2027: A Ciegas Gourmet / El Bar de Don Martínez, show teatral y musical de comedia con música en vivo más cena en total oscuridad, menú gourmet de siete pasos con bebida incluida; todos los domingos 20hs)",
+    "https://www.teatrociego.org/la-caverna/ (oficial, leída 01/01/2027: La Caverna, thriller psicológico en oscuridad total con sonidos 360°, viento y agua; 50 minutos; en enero todos los domingos 22hs; apta para mayores de 13 años; incluye bebida de recepción)",
+    "https://www.teatrociego.org/ (oficial, leída 01/01/2027: Teatro Ciego, experiencias en total oscuridad, Borges 1974, Palermo; la cartelera lista Chakras, A Ciegas Gourmet y La Caverna; la curaduría del sitio las verificó el 29 y el 31/12/2026, con la primera función de Chakras y La Caverna el domingo 3/1)"
+  ],
+  "fotos": {
+    "ent": {
+      "pexels": 6194029
+    },
+    "par": {
+      "pexels": 6896179
+    },
+    "piz": {
+      "pexels": 7763042
+    },
+    "asa": {
+      "pexels": 4061506
+    },
+    "pi2": {
+      "pexels": 1049746
+    },
+    "fer": {
+      "pexels": 8775399
+    },
+    "fe2": {
+      "pexels": 8473117
+    },
+    "le1": {
+      "pexels": 3866658
+    },
+    "le2": {
+      "pexels": 5182979
+    },
+    "le3": {
+      "pexels": 5934959
+    },
+    "cu1": {
+      "pexels": 8994700
+    },
+    "cu2": {
+      "pexels": 10880677
+    }
+  },
+  "segmentos": [
+    {
+      "k": "intro",
+      "at": 0,
+      "pad": 0.02,
+      "gap": 0.3,
+      "texto": "¿Domingo sin plan? Hoy, en el Teatro Ciego, en Palermo, tenés tres planes en total oscuridad."
+    },
+    {
+      "k": "uno",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Uno, a las seis: meditá una hora en completa oscuridad en Chakras, con sonido inmersivo en trescientos sesenta grados."
+    },
+    {
+      "k": "dos",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Y dos, a las ocho: cená a ciegas en A Ciegas Gourmet, con un show de comedia, música en vivo y un menú de siete pasos."
+    },
+    {
+      "k": "tres",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Y tres, a las diez: animate a La Caverna, un thriller de cincuenta minutos en oscuridad total, con viento, agua y sonidos que te rodean."
+    },
+    {
+      "k": "yapa",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "De yapa: Chakras, A Ciegas Gourmet y La Caverna tienen función todos los domingos, según la web del Teatro Ciego."
+    },
+    {
+      "k": "fin",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "Se paga la entrada de cada función, y arrancan puntuales. Confirmá el horario, guardalo y mandáselo a quien nunca probó nada distinto."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más planes distintos. chehagamos punto com"
+    }
+  ],
+  "drop": "@dos",
+  "corte": {
+    "albus": "senala",
+    "gancho": {
+      "tema": "DOMINGO A OSCURAS",
+      "lineas": [
+        {
+          "t": "¿DOMINGO",
+          "en": 0
+        },
+        {
+          "t": "SIN PLAN? VENÍ",
+          "en": "@intro:plan"
+        },
+        {
+          "t": "A OSCURAS",
+          "en": "@intro:oscuridad"
+        }
+      ],
+      "tError": "@intro:Teatro",
+      "sello": [
+        "3",
+        "PLANES"
+      ],
+      "planos": [
+        {
+          "src": "@foto:ent",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.85
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.697
+          },
+          "credito": "@credito:ent"
+        },
+        {
+          "src": "@foto:par",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.75
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.615
+          },
+          "credito": "@credito:par"
+        },
+        {
+          "src": "@foto:piz",
+          "a": {
+            "x": 0.4,
+            "y": 0.5,
+            "w": 0.5
+          },
+          "b": {
+            "x": 0.4,
+            "y": 0.5,
+            "w": 0.41
+          },
+          "credito": "@credito:piz"
+        }
+      ]
+    },
+    "pasos": [
+      {
+        "n": "1",
+        "t": "@uno",
+        "titulo": [
+          "MEDITACIÓN",
+          "SIN LUZ"
+        ],
+        "tTitulo": "@uno:meditá",
+        "chips": [
+          {
+            "t": "60 MINUTOS",
+            "en": "@uno:hora"
+          },
+          {
+            "t": "SONIDO 360",
+            "en": "@uno:sonido"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:asa",
+            "a": {
+              "x": 0.42,
+              "y": 0.5,
+              "w": 0.37
+            },
+            "b": {
+              "x": 0.45,
+              "y": 0.5,
+              "w": 0.32
+            },
+            "credito": "@credito:asa"
+          },
+          {
+            "src": "@foto:pi2",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.62
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.508
+            },
+            "credito": "@credito:pi2"
+          }
+        ],
+        "resumen": "MEDITACIÓN SIN LUZ"
+      },
+      {
+        "n": "2",
+        "t": "@dos",
+        "titulo": [
+          "CENA A",
+          "CIEGAS"
+        ],
+        "tTitulo": "@dos:cená",
+        "chips": [
+          {
+            "t": "7 PASOS",
+            "en": "@dos:siete"
+          },
+          {
+            "t": "MÚSICA EN VIVO",
+            "en": "@dos:música"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:fer",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.62
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.508
+            },
+            "credito": "@credito:fer"
+          },
+          {
+            "src": "@foto:fe2",
+            "a": {
+              "x": 0.42,
+              "y": 0.5,
+              "w": 0.36
+            },
+            "b": {
+              "x": 0.42,
+              "y": 0.5,
+              "w": 0.3
+            },
+            "credito": "@credito:fe2"
+          }
+        ],
+        "resumen": "CENA A CIEGAS"
+      },
+      {
+        "n": "3",
+        "t": "@tres",
+        "titulo": [
+          "THRILLER",
+          "A OSCURAS"
+        ],
+        "tTitulo": "@tres:thriller",
+        "chips": [
+          {
+            "t": "50 MINUTOS",
+            "en": "@tres:cincuenta"
+          },
+          {
+            "t": "VIENTO Y AGUA",
+            "en": "@tres:viento"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:le1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.74
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.62
+            },
+            "credito": "@credito:le1"
+          },
+          {
+            "src": "@foto:le2",
+            "a": {
+              "x": 0.55,
+              "y": 0.5,
+              "w": 0.37
+            },
+            "b": {
+              "x": 0.55,
+              "y": 0.5,
+              "w": 0.33
+            },
+            "credito": "@credito:le2"
+          },
+          {
+            "src": "@foto:le3",
+            "a": {
+              "x": 0.4,
+              "y": 0.5,
+              "w": 0.37
+            },
+            "b": {
+              "x": 0.4,
+              "y": 0.5,
+              "w": 0.33
+            },
+            "credito": "@credito:le3"
+          }
+        ],
+        "resumen": "THRILLER A OSCURAS"
+      }
+    ],
+    "yapa": {
+      "n": "DE YAPA",
+      "t": "@yapa",
+      "titulo": [
+        "TODOS LOS",
+        "DOMINGOS"
+      ],
+      "tTitulo": "@yapa:domingos",
+      "chips": [
+        {
+          "t": "CHAKRAS · 18 H",
+          "en": "@yapa:Chakras"
+        },
+        {
+          "t": "GOURMET · 20 H",
+          "en": "@yapa:Gourmet"
+        },
+        {
+          "t": "CAVERNA · 22 H",
+          "en": "@yapa:Caverna"
+        }
+      ],
+      "planos": [
+        {
+          "src": "@foto:cu1",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.37
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.32
+          },
+          "credito": "@credito:cu1"
+        },
+        {
+          "src": "@foto:cu2",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.37
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.32
+          },
+          "credito": "@credito:cu2"
+        }
+      ],
+      "resumen": "TODOS LOS DOMINGOS"
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "CONFIRMÁ HORARIOS",
+        "MANDÁSELO A QUIEN",
+        "NUNCA PROBÓ NADA DISTINTO"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más planes",
+        "distintos"
+      ],
+      "marca": "@marca"
+    }
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+18%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Domingo sin plan? Hoy, en el Teatro Ciego, en Palermo, hay tres planes en total oscuridad, y arrancan a las seis, a las ocho y a las diez."
+        },
+        {
+          "k": "uno",
+          "texto": "Primero, a las seis, meditá una hora en completa oscuridad en Chakras, con sonido inmersivo en trescientos sesenta grados."
+        },
+        {
+          "k": "dos",
+          "texto": "Después, a las ocho, cená a ciegas en A Ciegas Gourmet, con un show de comedia, música en vivo y un menú de siete pasos."
+        },
+        {
+          "k": "tres",
+          "texto": "Y para cerrar, a las diez, animate a La Caverna, un thriller en oscuridad total, con viento, agua y sonidos que te rodean."
+        },
+        {
+          "k": "yapa",
+          "texto": "Chakras, A Ciegas Gourmet y La Caverna tienen función todos los domingos, según la web del Teatro Ciego."
+        },
+        {
+          "k": "fin",
+          "texto": "Se paga la entrada de cada función. Confirmá el horario y contame cuál elegís."
+        },
+        {
+          "k": "cierre",
+          "texto": "Un domingo a oscuras en Palermo, resuelto. chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Domingo sin plan en Buenos Aires? Hoy, en el Teatro Ciego, en Palermo, hay tres planes en total oscuridad: a las seis, a las ocho y a las diez."
+        },
+        {
+          "k": "uno",
+          "texto": "Uno, a las seis: meditá una hora en completa oscuridad en Chakras, con sonido inmersivo en trescientos sesenta grados."
+        },
+        {
+          "k": "dos",
+          "texto": "Y dos, a las ocho: cená a ciegas en A Ciegas Gourmet, con un show de comedia, música en vivo y un menú de siete pasos."
+        },
+        {
+          "k": "tres",
+          "texto": "Y tres, a las diez: animate a La Caverna, un thriller de cincuenta minutos en oscuridad total, con viento, agua y sonidos que te rodean."
+        },
+        {
+          "k": "yapa",
+          "texto": "De yapa: Chakras, A Ciegas Gourmet y La Caverna tienen función todos los domingos, según la web del Teatro Ciego."
+        },
+        {
+          "k": "fin",
+          "texto": "Se paga la entrada de cada función. Confirmá el horario, guardalo y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Tenés más planes distintos en chehagamos punto com"
+        }
+      ]
+    }
+  }
+}

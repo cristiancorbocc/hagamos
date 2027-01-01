@@ -862,6 +862,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'The city museum devoted to graphic humor and comics reopened in 2026 in the Altos de Elorriaga, a historic house in Monserrat. It traces the history of Argentine graphic humor with drawings and themed exhibitions. For all ages.',
     tip: 'Add it to a walk through the historic center: it is close to the Manzana de las Luces and Plaza de Mayo.',
   },
+  'museo-fragata-sarmiento': {
+    section: 'Museums',
+    why: 'An 1897 tall ship that sailed around the world 37 times, now a museum and National Historic Monument.',
+    about:
+      'The frigate was launched in 1897 and is considered one of the most advanced ships of its time. It made 37 voyages around the world and in 1962 was declared a National Historic Monument and a museum of its journeys and missions. You can see its steel hull sheathed in wood and copper, its three masts and a large figurehead.',
+    tip: 'It is moored in a Puerto Madero dock: combine it with the Corbeta Uruguay and a walk along the waterfront. Check days and hours at the source.',
+  },
+  'museo-corbeta-uruguay': {
+    section: 'Museums',
+    why: 'The oldest Argentine ship still afloat: built in England in 1874, a museum since 1960.',
+    about:
+      'Built in England in 1874, it is the oldest Argentine vessel that still floats. It served as a Navy training ship between 1877 and 1880 and became a museum in 1960. Visitors walk through cabins and rooms to see what a sailor’s life at sea was like.',
+    tip: 'Pair it with the Fragata Sarmiento and a stroll along the Puerto Madero docks. Check days and hours at the source.',
+  },
+  'el-beso': {
+    section: 'Bars, jazz and tango',
+    why: 'A small, traditional tango hall downtown with milongas almost every day and classic codes; best if you already dance.',
+    about:
+      'One of the city’s most traditional milongas, in a small hall on Calle Riobamba. Different milongas run there depending on the day, with golden-age music. Ideal if you already dance; if you are just starting, look for a milonga with a class first.',
+    tip: 'Follow the codes: the cabeceo (a glance and a nod) to ask someone to dance, and slightly dressy clothes. Check which milonga runs that day before you go.',
+  },
+  'salon-marabu': {
+    section: 'Bars, jazz and tango',
+    why: 'A historic tango hall in the heart of downtown, on Calle Maipú, that keeps its old-time feel.',
+    about:
+      'A dance hall with a long tango history, a few blocks from the Obelisco. It hosts different milongas through the week. A place to dance or just watch tango in a room that keeps the air of the old porteño halls.',
+    tip: 'Check which milonga is on that day before you go. Combine it with dinner on Calle Corrientes.',
+  },
+  'macba-museo-arte-contemporaneo': {
+    section: 'Museums',
+    why: 'A museum founded in 2012 focused on Latin American geometric abstraction and current art.',
+    about:
+      'Founded on 1 September 2012 to show current artistic expression from Argentina and abroad. Its collection explores new visual languages, especially Latin American geometric abstraction, and aims to create spaces for dialogue about contemporary art.',
+    tip: 'It is on Avenida San Juan: combine it with the Museo Moderno and a walk around San Telmo. Check days and hours at the source.',
+  },
 };
 
 /** Only facts read on the official site on the check date; no prices or hours (they change). */

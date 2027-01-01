@@ -1,0 +1,45 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2027-01-01T11:00:00.747Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7725792072037550132",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2027-01-01T11:00:03.158Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1896690478010805",
+    "url": "https://www.facebook.com/reel/1896690478010805",
+    "format": "reel",
+    "at": "2027-01-01T11:00:15.978Z",
+    "texto_final": "¿Cuántos metros cuadrados de pista inclinada restauró la Ciudad en el ex Velódromo de Palermo? ¡Tres mil quinientos!\nEs la vieja pista de ciclismo, hoy un parque deportivo con un bowl de skate de hasta 3,5 metros de profundidad, curvas inclinadas y tomas de escalada. El uso del bowl es libre y gratuito, con casco y protecciones. Más planes: https://www.chehagamos.com/fb/lugares/circuito-ex-velodromo-bowl",
+    "link_final": "https://www.chehagamos.com/fb/lugares/circuito-ex-velodromo-bowl"
+  },
+  "youtube": {
+    "id": "mpJUw42Yn2g",
+    "url": "https://www.youtube.com/shorts/mpJUw42Yn2g",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2027-01-01T11:00:19.629Z",
+    "titulo": "Ex Velódromo de Palermo: 3.500 m² de pista y bowl de skate #Shorts",
+    "huella": "chehagamos-2027-01-01-3",
+    "texto_final": "¿Cuántos metros cuadrados de pista inclinada restauró la Ciudad en el ex Velódromo de Palermo? Tres mil quinientos. Es la vieja pista de ciclismo, hoy un parque deportivo con un bowl de skate de hasta 3,5 metros de profundidad, curvas inclinadas y tomas de escalada. El uso del bowl es libre y gratuito, con casco, rodilleras y coderas. Más planes: https://www.chehagamos.com/lugares/circuito-ex-velodromo-bowl\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: prensa de la Ciudad de Buenos Aires (créditos en el video)\n\n#buenosaires #skate #adrenalina",
+    "link_final": "https://www.chehagamos.com/lugares/circuito-ex-velodromo-bowl",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
+  },
+  "threads": {
+    "id": "17920750020473415",
+    "permalink": "https://www.threads.com/@chehagamos/post/DhppTWEh0Cr",
+    "mode": "video",
+    "clave": "url:/lugares/circuito-ex-velodromo-bowl",
+    "at": "2027-01-01T11:01:22.777Z",
+    "texto_final": "¿Cuántos metros cuadrados de pista inclinada restauró la Ciudad en el ex Velódromo de Palermo? ¡Tres mil quinientos! Es la vieja pista de ciclismo, hoy un parque deportivo con un bowl de skate de hasta 3,5 metros de profundidad, curvas inclinadas y tomas de escalada. El uso del bowl es libre y gratuito, con casco y protecciones.\n\nhttps://www.chehagamos.com/th/lugares/circuito-ex-velodromo-bowl",
+    "link_final": "https://www.chehagamos.com/th/lugares/circuito-ex-velodromo-bowl"
+  }
+}

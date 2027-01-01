@@ -6,6 +6,7 @@ import { CATEGORY_INFO } from './categories';
 import type { AgendaEvent, Category } from './importer';
 import { FERIADOS_FUENTE, conDia, diaLargo, enFecha, fechaChip, fechaConDia, fechasQueSiguen, proximaFecha, type FechaEspecial } from './fechas';
 import type { Landing } from './landings';
+import { monthName, monthPath, monthSummary } from './month';
 import { preguntasDelDia, queAbre, queAbreTexto } from './queAbre31';
 import { join, label, plural, specific, type LandingSummary } from './landingSummary';
 import { visperasDeReyes } from './reyes';
@@ -24,7 +25,11 @@ function pasadaSummary(landing: Landing, f: FechaEspecial, events: readonly Agen
   const semana = filterEvents(events, 'week', today);
   const yaPaso = `${capital(f.name)} de ${ultima.slice(0, 4)} ya pasó. La próxima vez es el ${diaLargo(proxima)} de ${proxima.slice(0, 4)}${f.feriado ? ' (feriado nacional)' : ''}.`;
   const sigue = siguen.length > 0 ? ` Lo que sigue en Buenos Aires: ${join(siguen.slice(0, 3).map((x) => fechaConDia(x.fecha, x.date)))}.` : '';
-  const text = `${yaPaso}${sigue} Abajo, ${plural(semana.length, 'actividad', 'actividades')} de los próximos 7 días, con horario, lugar y enlace a la fuente oficial.`;
+  // Quien llega a una fecha vencida (sobre todo desde una IA) busca lo que sigue: la semana, lo gratis y el mes.
+  const gratis = semana.filter((e) => e.free === true).length;
+  const ym = today.slice(0, 7);
+  const mes = monthSummary(events, ym, today);
+  const text = `${yaPaso}${sigue} Abajo, ${plural(semana.length, 'actividad', 'actividades')} de los próximos 7 días${gratis > 0 ? ` (${plural(gratis, 'gratis', 'gratis')})` : ''}, con horario, lugar y enlace a la fuente oficial.`;
   const description = `${capital(f.name)} de ${ultima.slice(0, 4)} ya pasó; vuelve el ${diaLargo(proxima)} de ${proxima.slice(0, 4)}.${siguen.length > 0 ? ` Lo que sigue: ${join(siguen.map((x) => fechaChip(x.fecha)))}.` : ''}`;
   const faq: LandingSummary['faq'] = [
     {
@@ -36,6 +41,11 @@ function pasadaSummary(landing: Landing, f: FechaEspecial, events: readonly Agen
     faq.push({
       q: '¿Qué fechas especiales vienen en Buenos Aires?',
       a: `${join(siguen.map((x) => `${fechaChip(x.fecha)}, el ${diaLargo(x.date)} (/agenda/${x.fecha.slug})`))}. Cada página muestra los planes de ese día con su fuente oficial.`,
+    });
+  if (semana.length > 0)
+    faq.push({
+      q: '¿Qué hacer ahora en Buenos Aires?',
+      a: `${plural(semana.length, 'actividad', 'actividades')} en los próximos 7 días${gratis > 0 ? `, ${plural(gratis, 'gratis', 'gratis')} (/agenda/gratis)` : ''}. El fin de semana, en /agenda/este-finde${mes ? `; todo ${monthName(ym)}, con ${plural(mes.count, 'actividad', 'actividades')}, en ${monthPath(ym)}` : ''}.`,
     });
   faq.push({
     q: '¿De dónde salen estas actividades?',

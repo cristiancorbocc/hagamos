@@ -189,6 +189,11 @@
   "lat": -34.61017,
   "lng": -58.389679
  },
+ "avenida medrano 629": {
+  "barrio": "Almagro",
+  "lat": -34.602707,
+  "lng": -58.420824
+ },
  "avenida raul scalabrini ortiz 1331": {
   "barrio": "Palermo",
   "lat": -34.592699,
@@ -243,6 +248,11 @@
   "barrio": "Boedo",
   "lat": -34.622376,
   "lng": -58.419261
+ },
+ "chacabuco 454": {
+  "barrio": "Monserrat",
+  "lat": -34.613406,
+  "lng": -58.376093
  },
  "chubut 1186": null,
  "cnel. niceto vega 5507": {

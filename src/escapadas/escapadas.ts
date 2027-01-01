@@ -967,7 +967,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['Confirmá la apertura y las visitas guiadas del Palacio San José antes de ir: la fuente no da horarios.', 'Es un viaje largo: conviene dormir al menos una noche para ver ciudad, palacio y río.'],
     coords: [-32.48518, -58.23202],
     fuentes: ['https://www.canal26.com/historia/2026/04/02/el-majestuoso-palacio-donde-asesinaron-a-un-presidente-argentino-y-hoy-es-un-museo-imperdible/', 'https://www.canal26.com/turismo/la-historica-la-ciudad-sobre-el-rio-uruguay-que-mezcla-tradicion-y-naturaleza-para-una-escapada-inolvidable--409190'],
-    verified: '2026-12-11',
+    verified: '2027-01-01',
   },
   {
     slug: 'saladillo',
@@ -990,7 +990,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['Las jornadas de campo se reservan con la estancia: confirmá fechas y condiciones antes de ir.', 'Si ya hiciste Roque Pérez, está en el camino: podés cortar el viaje ahí.'],
     coords: [-35.63885, -59.77942],
     fuentes: ['https://www.ambito.com/lifestyle/el-rincon-buenos-aires-que-te-sorprendera-su-conexion-un-pais-lejano-n6251936', 'https://www.canal26.com/turismo/2026/07/27/desfile-gaucho-sabores-caseros-y-gran-pericon-nacional-llega-la-fiesta-del-bunuelo-artesanal-con-entrada-gratis/'],
-    verified: '2026-12-11',
+    verified: '2027-01-01',
   },
   {
     slug: 'canuelas',

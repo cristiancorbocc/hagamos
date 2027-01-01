@@ -2,7 +2,7 @@
   "date": "2027-01-03",
   "publishAt": "15:30",
   "pillar": "Barrios",
-  "estilo": "papel",
+  "estilo": "naranja",
   "link": "https://www.chehagamos.com/barrios/recoleta",
   "music": "ninguna",
   "piezaDelDueno": {
@@ -42,13 +42,13 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-papel"
+    "variante": "tipo-naranja"
   },
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 4,
-    "total": 7,
-    "rol": "sigue"
+    "posicion": 1,
+    "total": 2,
+    "rol": "abre"
   }
 }

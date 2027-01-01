@@ -1,0 +1,383 @@
+{
+  "stem": "2027-01-03-4",
+  "molde": "barrio-que-no",
+  "nombre": "Pagoda Dabotap",
+  "tipo": "segmentos",
+  "componente": "rincon",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Rising Tide",
+    "credito": "Música: «Rising Tide», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "rincon": {
+    "centro": [
+      -34.62203,
+      -58.45658
+    ]
+  },
+  "fuentes": [
+    "https://www.lanacion.com.ar/buenos-aires/una-pagoda-en-la-plaza-del-angel-gris-nid1450118/ (medio, leída 01/01/2027: la Plaza del Ángel Gris está en Flores, entre las avenidas Donato Álvarez y Avellaneda y las calles Bogotá y Calcena; la pagoda es la réplica de la Dabotap del templo coreano de Bulguksa, Patrimonio de la Humanidad de la Unesco desde 1995; regalo de Corea del Sur a la Argentina por el Bicentenario de la Revolución de Mayo; nota del 20/02/2012, el monumento se estrenó ese mes)",
+    "https://www.infobae.com/2012/02/15/632319-inauguraron-una-pagoda-coreana-una-plaza-flores/ (medio, leída 01/01/2027: inauguraron una réplica de la pagoda de Bulguksa en la plaza de Avellaneda y Cálcena, en Flores; regalo del gobierno coreano por el Bicentenario; 15/02/2012)",
+    "https://commons.wikimedia.org/wiki/Category:Plaza_del_%C3%81ngel_Gris (leída 01/01/2027: plaza en Flores, Comuna 7, mantenida por el Gobierno de la Ciudad; fotos de la réplica de la Pagoda Dabotap, regalo de Corea del Sur inaugurado en febrero de 2012)",
+    "https://www.openstreetmap.org/ (calles de la plaza leídas 01/01/2027: Avenida Avellaneda al norte, Teniente General Donato Álvarez al este, Bogotá al sur y Calcena al oeste; se cruzan en las cuatro esquinas; ODbL)"
+  ],
+  "fotos": {
+    "i1": {
+      "file": "Pagoda Dabotap, Buenos Aires 01.jpg"
+    },
+    "i2": {
+      "file": "Pagoda Dabotap, Buenos Aires 02.jpg"
+    },
+    "i3": {
+      "file": "Plaza del Ángel Gris, Buenos Aires.jpg"
+    }
+  },
+  "segmentos": [
+    {
+      "k": "a",
+      "at": 0.05,
+      "pad": 0.05,
+      "gap": 0.35,
+      "texto": "¿La Pagoda Dabotap está en Corea? No. Está en Flores."
+    },
+    {
+      "k": "b",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "La Pagoda Dabotap es una réplica de la que se levanta en el templo coreano de Bulguksa."
+    },
+    {
+      "k": "c",
+      "gap": 1,
+      "minBeats": 8,
+      "texto": "La vas a encontrar en la plaza que rodean Avellaneda, Donato Álvarez, Bogotá y Calcena."
+    },
+    {
+      "k": "d",
+      "gap": 0.4,
+      "minBeats": 6,
+      "texto": "Se estrenó en 2012, como regalo de Corea del Sur por el Bicentenario."
+    },
+    {
+      "k": "e",
+      "gap": 0.4,
+      "minBeats": 5,
+      "texto": "Y el templo original, Bulguksa, es Patrimonio de la Humanidad desde 1995."
+    },
+    {
+      "k": "f",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 5,
+      "texto": "Guardalo y mandáselo a quien no te lo va a creer."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más rincones así, en un toque. chehagamos punto com"
+    }
+  ],
+  "drop": "@c",
+  "corte": {
+    "albus": "lupa",
+    "gancho": {
+      "pregunta": [
+        "¿LA PAGODA",
+        "DABOTAP",
+        "ESTÁ EN",
+        "COREA?"
+      ],
+      "tNo": "@a:No",
+      "tLugar": "@a:Flores",
+      "lugar": "ESTÁ EN FLORES",
+      "planos": [
+        {
+          "src": "@foto:i1",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.75
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.42,
+            "w": 0.62
+          },
+          "credito": "@credito:i1"
+        },
+        {
+          "src": "@foto:i2",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.72
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.45,
+            "w": 0.6
+          },
+          "credito": "@credito:i2"
+        }
+      ]
+    },
+    "nombre": {
+      "t": "@b",
+      "tTitulo": "@b:Pagoda",
+      "titulo": [
+        "PAGODA",
+        "DABOTAP"
+      ],
+      "tChip": "@b:réplica",
+      "chip": [
+        "UNA RÉPLICA",
+        "DE COREA"
+      ],
+      "planos": [
+        {
+          "src": "@foto:i3",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.7
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.4,
+            "w": 0.58
+          },
+          "credito": "@credito:i3"
+        },
+        {
+          "src": "@foto:i1",
+          "a": {
+            "x": 0.5,
+            "y": 0.35,
+            "w": 0.5
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.3,
+            "w": 0.42
+          },
+          "credito": "@credito:i1"
+        }
+      ]
+    },
+    "mapa": {
+      "t": "@c",
+      "rotulo": "PAGODA",
+      "tLleno": "@c:Calcena+0.5",
+      "calles": [
+        {
+          "n": "Avenida Avellaneda",
+          "label": [
+            "AVELLANEDA"
+          ],
+          "en": "@c:Avellaneda",
+          "lado": "n"
+        },
+        {
+          "n": "Teniente General Donato Álvarez",
+          "label": [
+            "DONATO",
+            "ÁLVAREZ"
+          ],
+          "en": "@c:Donato",
+          "lado": "e"
+        },
+        {
+          "n": "Bogotá",
+          "label": [
+            "BOGOTÁ"
+          ],
+          "en": "@c:Bogotá",
+          "lado": "s"
+        },
+        {
+          "n": "Calcena",
+          "label": [
+            "CALCENA"
+          ],
+          "en": "@c:Calcena",
+          "lado": "o"
+        }
+      ]
+    },
+    "prot": {
+      "t": "@d",
+      "tAnio": "@d:2012",
+      "anio": "2012",
+      "tSello": "@d:regalo",
+      "sello": [
+        "REGALO DE",
+        "COREA DEL SUR"
+      ],
+      "planos": [
+        {
+          "src": "@foto:i2",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.42
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.45,
+            "w": 0.35
+          },
+          "credito": "@credito:i2"
+        },
+        {
+          "src": "@foto:i3",
+          "a": {
+            "x": 0.5,
+            "y": 0.55,
+            "w": 0.42
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.35
+          },
+          "credito": "@credito:i3"
+        }
+      ]
+    },
+    "cerca": {
+      "t": "@e",
+      "tChip": "@e:original",
+      "chip": "EL TEMPLO ORIGINAL",
+      "tTitulo": "@e:Patrimonio",
+      "titulo": [
+        "PATRIMONIO",
+        "DE LA HUMANIDAD"
+      ],
+      "planos": [
+        {
+          "src": "@foto:i1",
+          "a": {
+            "x": 0.5,
+            "y": 0.3,
+            "w": 0.5
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.28,
+            "w": 0.43
+          },
+          "credito": "@credito:i1"
+        },
+        {
+          "src": "@foto:i2",
+          "a": {
+            "x": 0.5,
+            "y": 0.35,
+            "w": 0.42
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.33,
+            "w": 0.36
+          },
+          "credito": "@credito:i2"
+        }
+      ]
+    },
+    "fin": {
+      "t": "@f",
+      "lineas": [
+        "GUARDALO Y",
+        "MANDÁSELO A QUIEN",
+        "NO TE LO CREE"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más rincones así,",
+        "en un toque"
+      ],
+      "marca": "@marca"
+    }
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+18%",
+      "segmentos": [
+        {
+          "k": "a",
+          "texto": "¿La Pagoda Dabotap está en Corea? No. Está en Flores."
+        },
+        {
+          "k": "b",
+          "minBeats": 5,
+          "texto": "La Pagoda Dabotap es una réplica de la que se levanta en el templo coreano de Bulguksa."
+        },
+        {
+          "k": "c",
+          "minBeats": 6,
+          "gap": 0.7,
+          "texto": "La vas a encontrar en la plaza que rodean Avellaneda, Donato Álvarez, Bogotá y Calcena."
+        },
+        {
+          "k": "d",
+          "minBeats": 4,
+          "texto": "Se estrenó en 2012, como regalo de Corea del Sur por el Bicentenario."
+        },
+        {
+          "k": "e",
+          "minBeats": 4,
+          "texto": "Y el templo original, Bulguksa, es Patrimonio de la Humanidad desde 1995."
+        },
+        {
+          "k": "f",
+          "minBeats": 3,
+          "texto": "Guardalo y mandáselo a quien no te lo va a creer."
+        },
+        {
+          "k": "cierre",
+          "texto": "¿Viste que no era Corea? chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "a",
+          "texto": "¿La Pagoda Dabotap está en Corea? No. Está en Flores."
+        },
+        {
+          "k": "b",
+          "texto": "La Pagoda Dabotap, en Flores, es una réplica de la que se levanta en el templo coreano de Bulguksa."
+        },
+        {
+          "k": "c",
+          "texto": "La vas a encontrar en la plaza que rodean Avellaneda, Donato Álvarez, Bogotá y Calcena."
+        },
+        {
+          "k": "d",
+          "texto": "Se estrenó en febrero de 2012, como regalo de Corea del Sur a la Argentina por el Bicentenario de la Revolución de Mayo."
+        },
+        {
+          "k": "e",
+          "texto": "Y el templo original, Bulguksa, es Patrimonio de la Humanidad desde 1995."
+        },
+        {
+          "k": "f",
+          "texto": "Guardalo, mandáselo a quien no te lo va a creer y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Tenés más rincones así en chehagamos punto com"
+        }
+      ]
+    }
+  }
+}

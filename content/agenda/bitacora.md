@@ -43,7 +43,6 @@ Desde el 01/01/2027:
 - La Previa de los Jueves: se ve `cur-milonga-la-previa-de-los-jueves` (hasta el 20/01/2027); queda oculta `hoymilonga-la-previa-de-los-jueves-1bdomt1` (hasta el 07/01/2027).
 - Maldita Milonga: se ve `cur-milonga-maldita-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-maldita-milonga-1cruyzg` (hasta el 07/01/2027).
 - Milonga en Lo de Balmaceda: se ve `cur-milonga-milonga-lo-de-balmaceda` (hasta el 20/01/2027); queda oculta `hoymilonga-ptay77` (hasta el 07/01/2027).
-- La Glorieta de Versailles: se ve `cur-milonga-la-glorieta-de-versailles` (hasta el 20/01/2027); queda oculta `hoymilonga-milonga-en-la-glorieta-de-versailles-qjlv6j` (hasta el 03/01/2027).
 - La Porteña Milonga: se ve `cur-milonga-la-portena-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-1s5qlrq` (hasta el 03/01/2027).
 - Milonga La Chiflada: se ve `cur-milonga-milonga-la-chiflada` (hasta el 20/01/2027); queda oculta `hoymilonga-1g5el61` (hasta el 03/01/2027).
 - Milonga Sueño Porteño: se ve `cur-milonga-milonga-sueno-porteno` (hasta el 20/01/2027); queda oculta `hoymilonga-8ysxsw` (hasta el 03/01/2027).
@@ -111,9 +110,8 @@ Desde el 01/01/2027:
 - Piazzolla Atmósferas: se ve `cur-piazzolla-atmosferas-artlab` (hasta el 27/02/2027); queda oculta `teatrina-piazzolla-atmosferas-1n80lk6` (hasta el 27/02/2027).
 - Casi Humana: se ve `cur-casi-humana-astros` (hasta el 23/01/2027); queda oculta `teatrina-casi-humana-dyi3m4` (hasta el 21/01/2027).
 - Festival Latente 2027: se ve `cur-festival-latente-border` (hasta el 07/02/2027); queda oculta `teatrina-festival-latente-2027-1e8yt1d` (hasta el 04/02/2027).
-- Piazzolla Atmósferas: se ve `cur-piazzolla-atmosferas-artlab` (hasta el 27/02/2027); queda oculta `cur-piazzolla-atmosferas-artlab-2027-01-09` (hasta el 09/01/2027).
-- Audera + Radon & Lisandro en Artlab: se ve `cur-artlab-audera-radon-lisandro-2027-01-08` (hasta el 08/01/2027); queda oculta `cur-audera-artlab` (hasta el 08/01/2027).
-- Joaquín Vanrafelghem 5: se ve `cur-joaquin-vanrafelghem-artlab` (hasta el 15/01/2027); queda oculta `cur-conciertos-vanrafelghem-5-artlab-2027-01-15` (hasta el 15/01/2027).
+- Tardes de ópera en La Biblioteca Café: se ve `cur-tardes-de-opera-biblioteca-cafe` (hasta el 09/01/2027); queda oculta `teatrina-tardes-de-opera-iprvvi` (hasta el 09/01/2027).
+- Percepción Expandida en el Teatro Picadero: se ve `cur-percepcion-expandida-picadero` (hasta el 09/02/2027); queda oculta `teatrina-percepcion-expandida-qvagh7` (hasta el 09/02/2027).
 <!-- /repetidos -->
 
 
@@ -588,6 +586,7 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Idea:** leer el costo de las milongas en la página de cada organizador, que es el mayor bloque sin dato.
 
 ## 2027-01-01 — corrida diaria de la nube
+- **Boleterías:** las ticketeras (Fever, Ticketek, Tuentrada, Enigma) se cruzaron más tarde con las dos agendas; AllAccess rechaza robots. Detalle en la sección siguiente del 1/1.
 - **Sumadas: 5. Re-verificadas: 3. Sacadas: 29** (terminaron el 31/12: cenas y galas de fin de año, San Silvestre, Te Deum, ciclos de cooperación, Mercado de Pulgas, etc.).
 - **Sumadas:** 5 de Virasoro Bar (Michelini 2/1, Soul Station 7/1, Sideways Chamber 8/1, New Orleans Party 9/1, Delucchi Sexteto 14/1; Palermo), con la ficha abierta hoy. Artlab (Piazzolla, Audera, Vanrafelghem) ya estaba con otro id.
 - **Re-verificadas:** Mafalda Inmersiva (hasta 28/2), visita guiada AMIA (enero en venta), feria de Plaza Belgrano (sábados, domingos y feriados).
@@ -595,3 +594,14 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Border:** Tornado Day, Una Distancia Necesaria y Vistiendo Sombras no muestran fecha en la programación; quedan afuera hasta que la ficha las dé.
 - **No hecho hoy:** 12 búsquedas de descubrimiento, pistas de redes, radar, pagos, salas con ficha y elegidos de enero (cupo). Quedan unas 75 fichas con más de 10 días sin re-verificar (Fever, tangos, hoteles).
 - **Idea:** que el barrido cruce por script cada cartelera de sala contra las dos agendas y devuelva solo los faltantes.
+
+## 2027-01-01 — barrido de boleterías, hora y costo (despacho del orquestador, M-3112)
+- **Sumadas: 2** (Tardes de ópera en La Biblioteca Café, 9/1; Percepción Expandida en el Picadero, 9/2). **Sacadas: 0** (no quedaba nada vencido).
+- **barrido de ticketeras y salas: 71 de 82 abrieron** · rechaza robots: bellas-artes, the-roxy, la-rural-ticket, allaccess-vorterix (AllAccess), teatro-el-tinglado · no respondió: museo-evita, virasoro-bar · vino vacía: proa, tuentrada-gran-rex, tadron-teatro, ake-music. En una pasada anterior del día también vino vacía EntradaUno.
+- **ticketeras cruzadas:** Fever (todo lo del listado ya estaba), Ticketek (lo que falta en los próximos 14 días es de Mar del Plata o del interior), Tuentrada, Enigma, La Biblioteca Café, La Silla, Picadero, Metropolitan, Astros. Passline queda en solo búsqueda y no se buscó; Alternativa Teatral, solo fichas, sin barrido.
+- **Pendientes sin sala o dirección:** Festival Kamikaze (4/1, Tinto Bistró), Ezequiel Campa (9/1, Teatro De La Torre), Negociemos (2/1).
+- **Próximos 14 días:** hora 89 % a 90 %; costo 63 % a 66 % en los archivos (las páginas anotadas hoy en `costos.json` entran con el robot de las 03:30).
+- **Corregido:** Palacio Libertad reabre el 23/1 (agenda oficial): Salón Nacional y Tita Merello ya no figuran abiertos en enero, y quedan solo sábados y domingos.
+- **Costo, fuentes que sirvieron:** argentina.gob.ar (Bellas Artes y Salón Nacional, gratis), malba.org.ar/visitar, museomoderno.org/entradas, aysa.com.ar/Museo/inicio, asaramas. Venti marca precio "0" en sus datos: no prueba nada, queda sin confirmar. Ferias y árboles de Navidad: ninguna fuente dice "gratis". Milongas: el Mapa Milonguero y Hoy Milonga no publican costo (80 % no se alcanza sin ellas).
+- **Hora:** Plateanet (`/obra/<id>`) trae `startDate` con hora; el listado del Movistar Arena también.
+- **No hecho:** búsquedas de descubrimiento, pistas de redes, radar, salas con ficha, elegidos.

@@ -1,0 +1,370 @@
+{
+  "stem": "2027-01-03-8",
+  "molde": "ciudad-numeros",
+  "tipo": "segmentos",
+  "componente": "numeros",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Sneaky Snitch",
+    "credito": "Música: «Sneaky Snitch», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/sky-bar-%E2%80%93-hotel-pulitzer (oficial, Turismo de la Ciudad, leída 01/01/2027: Sky Bar del Hotel Pulitzer, terraza del piso trece, Maipú 907; tragos de autor de la bartender Inés de los Santos; «una de las mejores vistas de Buenos Aires», sobre todo al atardecer; abre los domingos)",
+    "https://www.hotelpulitzer.com.ar/sky-bar (oficial del hotel, leída 01/01/2027: «Rooftop Visit Sky Bar», cócteles de autor y tapas; conviene en primavera y verano)"
+  ],
+  "fotos": {
+    "n1": {
+      "file": "Transiciones urbanas - 22 11 21 - Hotel Pulitzer.jpg"
+    },
+    "n2": {
+      "pexels": 5199046
+    },
+    "m1": {
+      "pexels": 7858376
+    },
+    "m2": {
+      "file": "La Torre Monumental, de noche 01.jpg"
+    },
+    "m3": {
+      "pexels": 29594092
+    },
+    "n3": {
+      "pexels": 2438323
+    },
+    "n4": {
+      "pexels": 5199059
+    },
+    "n5": {
+      "file": "La Torre Monumental, de noche 02.jpg"
+    }
+  },
+  "segmentos": [
+    {
+      "k": "intro",
+      "at": 0,
+      "pad": 0.02,
+      "gap": 0.25,
+      "texto": "¿En qué piso queda el Sky Bar del Hotel Pulitzer, en Retiro? ¡En el trece! Es una terraza con tragos de autor y una de las mejores vistas de Buenos Aires."
+    },
+    {
+      "k": "desg",
+      "gap": 0.3,
+      "texto": "Tres cosas lo hacen distinto: una terraza en altura, tragos de autor de la bartender Inés de los Santos y una vista que pide atardecer."
+    },
+    {
+      "k": "dato",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "¿Y cómo se va? Es un plan pago y solo para mayores de dieciocho. Según la página de turismo de la Ciudad, abre los domingos. Y conviene confirmarlo antes de ir."
+    },
+    {
+      "k": "otras",
+      "gap": 0.3,
+      "texto": "Y hay más: subí al trece, pedí un trago de autor y mirá cómo cae el sol sobre la ciudad."
+    },
+    {
+      "k": "fin",
+      "pad": 0.1,
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "¿Con quién subirías al trece? Contanos. Y si tomás, con medida."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más planes así, en un toque. chehagamos punto com"
+    }
+  ],
+  "drop": "@dato",
+  "corte": {
+    "fuente": "Turismo de la Ciudad de Buenos Aires",
+    "pieFoto": "Fotos: ",
+    "gancho": {
+      "numero": 13,
+      "arriba": "SKY BAR · RETIRO",
+      "tFin": "@intro:trece",
+      "abajo": {
+        "t": "PISO DE LA TERRAZA",
+        "en": "@intro:trece"
+      },
+      "chip": {
+        "t": "TRAGOS DE AUTOR",
+        "en": "@intro:tragos"
+      },
+      "planos": [
+        {
+          "src": "@foto:n1",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n1"
+        },
+        {
+          "src": "@foto:n2",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n2"
+        }
+      ],
+      "mas": false
+    },
+    "desg": {
+      "t": "@desg",
+      "total": 3,
+      "titulo": "CADA PUNTO: UN DATO",
+      "col": 4,
+      "p": 92,
+      "g": 18,
+      "partes": [
+        {
+          "n": 3,
+          "label": "TRES COSAS",
+          "en": "@desg:Tres",
+          "color": "#ffc21a",
+          "nombres": [
+            {
+              "t": "TERRAZA EN ALTURA",
+              "en": "@desg:terraza"
+            },
+            {
+              "t": "TRAGOS DE AUTOR",
+              "en": "@desg:tragos"
+            },
+            {
+              "t": "VISTA Y ATARDECER",
+              "en": "@desg:vista"
+            }
+          ]
+        }
+      ],
+      "planos": [
+        {
+          "src": "@foto:m1",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:m1"
+        },
+        {
+          "src": "@foto:m2",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:m2"
+        },
+        {
+          "src": "@foto:m3",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:m3"
+        }
+      ]
+    },
+    "dato": {
+      "t": "@dato",
+      "lineas": [
+        {
+          "t": "SOLO MAYORES DE 18",
+          "en": "@dato:dieciocho"
+        },
+        {
+          "t": "ABRE LOS DOMINGOS",
+          "en": "@dato:domingos"
+        }
+      ],
+      "sello": {
+        "t": "PLAN PAGO",
+        "en": "@dato:pago"
+      },
+      "nombre": {
+        "t": "CONFIRMALO ANTES",
+        "en": "@dato:confirmarlo"
+      },
+      "planos": [
+        {
+          "src": "@foto:n3",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n3"
+        }
+      ]
+    },
+    "lista": {
+      "t": "@otras",
+      "titulo": "TRES MOMENTOS",
+      "nombres": [
+        {
+          "t": "SUBÍ AL PISO 13",
+          "en": "@otras:subí"
+        },
+        {
+          "t": "PEDÍ UN TRAGO",
+          "en": "@otras:pedí"
+        },
+        {
+          "t": "MIRÁ EL ATARDECER",
+          "en": "@otras:mirá"
+        }
+      ],
+      "planos": [
+        {
+          "src": "@foto:n4",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n4"
+        },
+        {
+          "src": "@foto:n5",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n5"
+        }
+      ]
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "¿CON QUIÉN SUBÍS",
+        "AL PISO 13?"
+      ],
+      "chip": null
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más planes así,",
+        "en un toque"
+      ],
+      "marca": "@marca"
+    },
+    "icono": "estrella"
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+18%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿En qué piso queda el Sky Bar del Hotel Pulitzer, en Retiro? ¡En el trece! Es una terraza con tragos de autor y una de las mejores vistas de Buenos Aires."
+        },
+        {
+          "k": "desg",
+          "texto": "Tres cosas lo hacen distinto: una terraza en altura, tragos de autor de la bartender Inés de los Santos y una vista que pide atardecer."
+        },
+        {
+          "k": "dato",
+          "texto": "¿Y cómo se va? Es un plan pago y solo para mayores de dieciocho. Según la página de turismo de la Ciudad, abre los domingos. Y conviene confirmarlo antes de ir."
+        },
+        {
+          "k": "otras",
+          "texto": "Y hay más: subí al trece, pedí un trago de autor y mirá cómo cae el sol sobre la ciudad."
+        },
+        {
+          "k": "fin",
+          "texto": "¿Con quién subirías al trece? Contame.",
+          "minBeats": 4
+        },
+        {
+          "k": "cierre",
+          "texto": "Más planes así en chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿En qué piso queda el Sky Bar del Hotel Pulitzer, en Retiro? ¡En el trece! Es una terraza en Maipú 907, con tragos de autor y una de las mejores vistas de Buenos Aires."
+        },
+        {
+          "k": "desg",
+          "texto": "Tres cosas lo hacen distinto: una terraza en altura, tragos de autor de la bartender Inés de los Santos y una vista que pide atardecer."
+        },
+        {
+          "k": "dato",
+          "texto": "¿Y cómo se va? Es un plan pago y solo para mayores de dieciocho. Según la página de turismo de la Ciudad, abre los domingos. Y conviene confirmarlo antes de ir."
+        },
+        {
+          "k": "otras",
+          "texto": "Y hay más: subí al trece, pedí un trago de autor y mirá cómo cae el sol sobre la ciudad. Y mejor si es en primavera o verano."
+        },
+        {
+          "k": "fin",
+          "texto": "¿Con quién subirías al Sky Bar del Hotel Pulitzer? Contalo en los comentarios y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Tenés más planes así en chehagamos punto com"
+        }
+      ]
+    }
+  },
+  "nombre": "Sky Bar del Hotel Pulitzer"
+}

@@ -115,7 +115,7 @@ describe('lectores toleran la pieza podada', () => {
   });
 });
 
-describe('originales de moldes a la semana de publicados (dueño, 26/12/2026)', () => {
+describe('originales de moldes a los 3 días de publicados (dueño, 01/01/2027)', () => {
   const S = 'remotion/moldes/auto/salida';
   const DIA = 24;
   const cola = (root: string, stem: string, pub: unknown, post: unknown = { ...POST, date: stem.slice(0, 10) }) => {
@@ -126,11 +126,12 @@ describe('originales de moldes a la semana de publicados (dueño, 26/12/2026)', 
   it('borra el original, sus cortes y su vale; deja lo reciente, lo que falló, las reservas y los datos', () => {
     const root = repo();
     cola(root, '2026-12-02-3', salio(9 * DIA));
-    cola(root, '2026-12-06-3', salio(5 * DIA)); // menos de una semana
+    cola(root, '2026-12-06-3', salio(2 * DIA)); // menos de 3 días
+    cola(root, '2026-12-05-3', salio(4 * DIA)); // antes esperaba una semana
     cola(root, '2026-12-02-4', salio(9 * DIA, ['instagram', 'facebook'])); // faltan dos redes
     cola(root, '2026-12-02-5', { ...salio(9 * DIA), tiktok: { publish_id: '1', at: hace(9 * DIA), estado: 'FAILED' } });
     cola(root, '2026-12-02-6', salio(9 * DIA), null); // sin pieza en la cola no se sabe qué le tocaba
-    const borra = [`${S}/2026-12-02-3.mp4`, `${S}/2026-12-02-3.tiktok.mp4`, `${S}/2026-12-02-3.youtube.mp4.nube.json`];
+    const borra = [`${S}/2026-12-02-3.mp4`, `${S}/2026-12-02-3.tiktok.mp4`, `${S}/2026-12-02-3.youtube.mp4.nube.json`, `${S}/2026-12-05-3.mp4`];
     const deja = [
       ...['2026-12-06-3', '2026-12-02-4', '2026-12-02-5', '2026-12-02-6', '2026-12-02-7', 'reserva-cafes'].map((s) => `${S}/${s}.mp4`),
       `${S}/2026-12-02-3.creditos.json`,

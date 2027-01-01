@@ -411,3 +411,12 @@ Re-verificadas (en auto): Concepción del Uruguay (Canal 26, 2026: plaza Ramíre
 Re-verificada San Juan e Ischigualasto (Wikipedia: 324 km desde la ciudad, Patrimonio UNESCO 29/11/2000, circuito guiado de unas 3 h, El Hongo, Submarino, Cancha de Bochas, Valle Pintado, Eoraptor y Herrerasaurus; confirmado). re-verificada hoy (la fecha `verified` no se actualizó: ver nota). Candidatas: Catamarca, La Rioja (Talampaya; falta fuente de atractivos), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino, Del Carril, Vagues.
 
 👤 Para el dueño: `npm run check` falla en el control de peso del JS (150,2 kB contra el límite de 150 kB), sin relación con las escapadas; por eso hoy subo solo la bitácora y no las fechas `verified`.
+
+## 2027-01-01
+
+No sumé escapada nueva hoy, ni en auto ni en avión: sin candidata con fuente abierta y foto de Commons lista hoy. `npm run check` volvió a verde (JS 148,8 kB).
+
+Re-verificadas (en auto): Concepción del Uruguay y Saladillo (verificadas el 31/12 con sus fuentes de Canal 26 y Ámbito; ahora sí actualicé `verified` a 01/01).
+
+### En avión
+Re-verificada Mendoza (mendoza.tur.ar: más de 200 bodegas abiertas al turismo, Valle de Uco, Aconcagua en Alta Montaña, dique de Potrerillos; la página no nombra Cacheuta ni el Parque General San Martín: quedan apoyados en las otras fuentes). verified 01/01. Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino, Del Carril, Vagues.

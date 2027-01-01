@@ -1,51 +1,51 @@
 # Post-mortem de redes
 
-Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2026-12-31. 8 publicaciones con 48 h o más; promedio en TikTok: 126 vistas y 2.4 interacciones (likes + comentarios + compartidos).
+Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2027-01-01. 8 publicaciones con 48 h o más; promedio en TikTok: 113 vistas y 1.0 interacciones (likes + comentarios + compartidos).
 
 ## Formato creativo (F01–F20)
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| – | 8 | 126 | 2.4 | +0 % | empata |
+| – | 8 | 113 | 1.0 | +0 % | empata |
 
 ## Formato
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| placas | 8 | 126 | 2.4 | +0 % | empata |
+| placas | 8 | 113 | 1.0 | +0 % | empata |
 
 ## Horario
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| 19:33 | 1 | 456 | 15.0 | +261 % | pista (pocas publicaciones) |
-| 15:30 | 1 | 321 | 4.0 | +154 % | pista (pocas publicaciones) |
-| 20:30 | 1 | 73 | 0.0 | -42 % | pista (pocas publicaciones) |
-| 12:30 | 2 | 48 | 0.0 | -62 % | pista (pocas publicaciones) |
-| 22:00 | 1 | 22 | 0.0 | -83 % | pista (pocas publicaciones) |
-| 18:30 | 2 | 22 | 0.0 | -83 % | pista (pocas publicaciones) |
+| 20:30 | 1 | 153 | 1.0 | +35 % | pista (pocas publicaciones) |
+| 12:30 | 2 | 127 | 0.5 | +12 % | pista (pocas publicaciones) |
+| 22:00 | 2 | 115 | 2.5 | +2 % | pista (pocas publicaciones) |
+| 18:30 | 2 | 95 | 0.0 | -16 % | pista (pocas publicaciones) |
+| 23:00 | 1 | 80 | 1.0 | -29 % | pista (pocas publicaciones) |
 
 ## Pilar
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| Barrios | 2 | 389 | 9.5 | +207 % | pista (pocas publicaciones) |
-| Gratis | 2 | 73 | 0.0 | -42 % | pista (pocas publicaciones) |
-| Historia y datos | 4 | 22 | 0.0 | -83 % | pierde: probar otra cosa |
+| Paseos | 1 | 158 | 1.0 | +40 % | pista (pocas publicaciones) |
+| Barrios | 1 | 153 | 1.0 | +35 % | pista (pocas publicaciones) |
+| Historia y datos | 5 | 103 | 1.0 | -9 % | empata |
+| Agenda | 1 | 80 | 1.0 | -29 % | pista (pocas publicaciones) |
 
 ## Estilo
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| noche | 3 | 184 | 5.0 | +45 % | gana: repetir y escalar |
-| naranja | 2 | 172 | 2.0 | +36 % | pista (pocas publicaciones) |
-| papel | 3 | 39 | 0.0 | -69 % | pierde: probar otra cosa |
+| naranja | 2 | 115 | 2.5 | +2 % | pista (pocas publicaciones) |
+| papel | 3 | 114 | 0.3 | +1 % | empata |
+| noche | 3 | 111 | 0.7 | -2 % | empata |
 
 ## Música
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| ninguna | 8 | 126 | 2.4 | +0 % | empata |
+| ninguna | 8 | 113 | 1.0 | +0 % | empata |
 
 ## Tablero diario por red
 
@@ -66,48 +66,48 @@ Cada publicación contra el promedio de su red (desde 24 h; "parcial" hasta las 
 
 Mejor: 2026-12-22-3 (+275 %). Peor: 2026-12-23-7 (-56 %).
 
-### TikTok · promedio 174 vistas (18 publicaciones)
+### TikTok · promedio 89 vistas (17 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-29-8 (parcial) · ¿La Casa de los Lirios está en Barcelona? | placas | 152 | 1 | -13 % |
-| 2026-12-29-7 (parcial) · ¿De qué barrio es? | placas | 149 | 1 | -14 % |
-| 2026-12-29-6 (parcial) · 3 paseos gratis | placas | 2 | 0 | -99 % |
-| 2026-12-29-4 (parcial) · El Museo de la Casa Rosada en números | placas | 152 | 1 | -13 % |
-| 2026-12-29-3 (parcial) · ¿Hielo o volante? | placas | 107 | 0 | -39 % |
-| 2026-12-29 (parcial) · Parque Sarmiento sin sufrir | placas | 147 | 1 | -16 % |
-| 2026-12-28-9 · 2026-12-28-9 | placas | 456 | 15 | +162 % |
-| 2026-12-28-8 · ¿De qué barrio es? | placas | 234 | 3 | +34 % |
+| 2026-12-30-9 (parcial) · 4 fiestas para arrancar el año | placas | 87 | 0 | -2 % |
+| 2026-12-30-8 (parcial) · ¿Mito o verdad? | placas | 95 | 0 | +7 % |
+| 2026-12-30-7 (parcial) · Parque Carlos Thays sin sufrir | placas | 95 | 0 | +7 % |
+| 2026-12-30-6 (parcial) · ¿Teatro Regio o Teatro Avenida? | placas | 126 | 2 | +42 % |
+| 2026-12-30-4 (parcial) · El Teatro Liceo en números | placas | 87 | 0 | -2 % |
+| 2026-12-30-3 (parcial) · 3 paseos gratis | placas | 123 | 4 | +38 % |
+| 2026-12-30 (parcial) · ¿La Catedral Anglicana está en Londres? | placas | 127 | 2 | +43 % |
+| 2026-12-29-8 · ¿La Casa de los Lirios está en Barcelona? | placas | 153 | 1 | +72 % |
 
-Mejor: 2026-12-28-9 (+162 %). Peor: 2026-12-29-6 (-99 %).
+Mejor: 2026-12-29 (+78 %). Peor: 2026-12-29-6 (-98 %).
 
-### YouTube · promedio 30 vistas (17 publicaciones)
+### YouTube · promedio 30 vistas (13 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-29-8 (parcial) · ¿La Casa de los Lirios está en Barcelona? | placas | 43 | 0 | +46 % |
-| 2026-12-29-7 (parcial) · ¿De qué barrio es? | placas | 8 | 0 | -73 % |
-| 2026-12-29-6 (parcial) · 3 paseos gratis | placas | 20 | 0 | -32 % |
-| 2026-12-29-4 (parcial) · El Museo de la Casa Rosada en números | placas | 17 | 1 | -42 % |
-| 2026-12-29-3 (parcial) · ¿Hielo o volante? | placas | 32 | 2 | +8 % |
-| 2026-12-29 (parcial) · Parque Sarmiento sin sufrir | placas | 36 | 0 | +22 % |
-| 2026-12-28-9 · 2026-12-28-9 | placas | 71 | 0 | +140 % |
-| 2026-12-28-8 · ¿De qué barrio es? | placas | 16 | 0 | -46 % |
+| 2026-12-30-9 (parcial) · 4 fiestas para arrancar el año | placas | 3 | 1 | -90 % |
+| 2026-12-30-8 (parcial) · ¿Mito o verdad? | placas | 7 | 0 | -77 % |
+| 2026-12-30-7 (parcial) · Parque Carlos Thays sin sufrir | placas | 64 | 1 | +111 % |
+| 2026-12-30-6 (parcial) · ¿Teatro Regio o Teatro Avenida? | placas | 6 | 0 | -80 % |
+| 2026-12-30-4 (parcial) · El Teatro Liceo en números | placas | 3 | 1 | -90 % |
+| 2026-12-30-3 (parcial) · 3 paseos gratis | placas | 21 | 0 | -31 % |
+| 2026-12-30 (parcial) · ¿La Catedral Anglicana está en Londres? | placas | 132 | 1 | +336 % |
+| 2026-12-29-8 · ¿La Casa de los Lirios está en Barcelona? | placas | 41 | 0 | +35 % |
 
-Mejor: 2026-12-28-9 (+140 %). Peor: 2026-12-28-4 (-76 %).
+Mejor: 2026-12-30 (+336 %). Peor: 2026-12-30-9 (-90 %).
 
 ### Facebook · promedio 0 interacciones (17 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-29-8 (parcial) · ¿La Casa de los Lirios está en Barcelona? | placas | — | 0 | +0 % |
-| 2026-12-29-7 (parcial) · ¿De qué barrio es? | placas | — | 0 | +0 % |
-| 2026-12-29-6 (parcial) · 3 paseos gratis | placas | — | 0 | +0 % |
-| 2026-12-29-4 (parcial) · El Museo de la Casa Rosada en números | placas | — | 0 | +0 % |
-| 2026-12-29-3 (parcial) · ¿Hielo o volante? | placas | — | 0 | +0 % |
-| 2026-12-29 (parcial) · Parque Sarmiento sin sufrir | placas | — | 0 | +0 % |
-| 2026-12-28-9 · 2026-12-28-9 | placas | — | 0 | +0 % |
-| 2026-12-28-8 · ¿De qué barrio es? | placas | — | 0 | +0 % |
+| 2026-12-30-9 (parcial) · 4 fiestas para arrancar el año | placas | — | 0 | +0 % |
+| 2026-12-30-8 (parcial) · ¿Mito o verdad? | placas | — | 0 | +0 % |
+| 2026-12-30-7 (parcial) · Parque Carlos Thays sin sufrir | placas | — | 0 | +0 % |
+| 2026-12-30-6 (parcial) · ¿Teatro Regio o Teatro Avenida? | placas | — | 0 | +0 % |
+| 2026-12-30-4 (parcial) · El Teatro Liceo en números | placas | — | 0 | +0 % |
+| 2026-12-30-3 (parcial) · 3 paseos gratis | placas | — | 0 | +0 % |
+| 2026-12-30 (parcial) · ¿La Catedral Anglicana está en Londres? | placas | — | 0 | +0 % |
+| 2026-12-29-8 · ¿La Casa de los Lirios está en Barcelona? | placas | — | 0 | +0 % |
 
-Mejor: 2026-12-29-8 (+0 %). Peor: 2026-12-29-8 (+0 %).
+Mejor: 2026-12-30-9 (+0 %). Peor: 2026-12-30-9 (+0 %).
 

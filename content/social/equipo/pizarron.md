@@ -260,3 +260,10 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 1. TikTok: 28/12-9 con 456 vistas y 15 inter. (+162 %; promedio 174); "3 paseos gratis" del 29/12 con 2 vistas (-99 %, parcial) aunque en IG hizo 514.
 2. Barrios 389 vistas (n=2) arriba; Historia y datos 22 (n=4) abajo; estilo noche +45 %, papel -69 %.
 3. Sitio: 1.689/2.000 sesiones (84,5 %), proyección 1.837, necesita 311/día; Instagram 45 sesiones de personas.
+
+## 2027-01-01 (redes-datos, viernes)
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico, sin credenciales).
+1. Gancho "¿X está en Londres/Barcelona?": TikTok 153 (+72 %) y 127 (+43 %), YouTube 132 (+336 %, parcial). "4 fiestas para arrancar el año" y "El Teatro Liceo en números" en YouTube: 3 vistas (-90 %).
+2. Estilo y horario empatan al sumar piezas nuevas (naranja 115, papel 114, noche 111; n=2 a 3): el +45 % de noche de ayer no se sostuvo.
+3. Sitio: enero arranca con meta 2.230 (72/día); últimos 7 días 1.138 sesiones, Instagram 46 sesiones de personas (35 que se quedan). Sin atribución por pieza.

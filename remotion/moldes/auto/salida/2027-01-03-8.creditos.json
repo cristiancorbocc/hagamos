@@ -1,0 +1,91 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    3840,
+    2160
+   ],
+   "autor": "Mina Fabbstein",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Transiciones urbanas - 22 11 21 - Hotel Pulitzer.jpg"
+  },
+  "n2": {
+   "medida": [
+    2400,
+    3600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5199046",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "m1": {
+   "medida": [
+    2400,
+    3000
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-7858376",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "m2": {
+   "medida": [
+    1693,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "La Torre Monumental, de noche 01.jpg"
+  },
+  "m3": {
+   "medida": [
+    1350,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-29594092",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n3": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-2438323",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n4": {
+   "medida": [
+    2400,
+    3600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5199059",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n5": {
+   "medida": [
+    1534,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "La Torre Monumental, de noche 02.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Sneaky Snitch",
+  "credito": "Música: «Sneaky Snitch», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
