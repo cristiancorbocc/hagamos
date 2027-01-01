@@ -997,37 +997,37 @@
     "plan-segun-el-cielo": {
      "peso": 0.021,
      "n": 1,
-     "indice": 0.99,
+     "indice": 0.98,
      "estado": "explorar (pocos datos)"
     },
     "arma-tu-salida": {
      "peso": 0.021,
      "n": 2,
-     "indice": 1.47,
+     "indice": 1.69,
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
      "peso": 0.18,
      "n": 13,
-     "indice": 1.32,
+     "indice": 1.31,
      "estado": "explotar"
     },
     "barrio-que-no": {
-     "peso": 0.248,
+     "peso": 0.249,
      "n": 10,
-     "indice": 1.89,
+     "indice": 1.88,
      "estado": "explotar"
     },
     "sin-sufrir": {
      "peso": 0.181,
      "n": 17,
-     "indice": 1.33,
+     "indice": 1.32,
      "estado": "explotar"
     },
     "ciudad-numeros": {
      "peso": 0.176,
      "n": 20,
-     "indice": 1.29,
+     "indice": 1.28,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
@@ -1078,32 +1078,32 @@
     "Noche": {
      "n": 2,
      "seguidores": 432,
-     "indice": 1.5
+     "indice": 1.49
     },
     "Gratis": {
      "n": 18,
      "seguidores": 1712,
-     "indice": 0.99
+     "indice": 0.98
     },
     "¿Adiviná dónde es?": {
      "n": 2,
      "seguidores": 385,
-     "indice": 1.4
+     "indice": 1.39
     },
     "Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 2.12
+     "indice": 2.11
     },
     "Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.37
+     "indice": 3.35
     },
     "Hoy": {
      "n": 1,
      "seguidores": 110,
-     "indice": 1.04
+     "indice": 1.03
     },
     "Salir": {
      "n": 2,
@@ -1168,7 +1168,7 @@
     "San Nicolás": {
      "n": 3,
      "seguidores": 183,
-     "indice": 0.82
+     "indice": 0.81
     },
     "Belgrano": {
      "n": 2,
@@ -1193,7 +1193,7 @@
     "Chacarita": {
      "n": 2,
      "seguidores": 94,
-     "indice": 0.8
+     "indice": 0.79
     },
     "Villa Crespo": {
      "n": 1,
@@ -1208,7 +1208,7 @@
     "Núñez": {
      "n": 1,
      "seguidores": 319,
-     "indice": 1.58
+     "indice": 1.57
     },
     "Puerto Madero": {
      "n": 1,
@@ -1268,17 +1268,17 @@
     "Paseos": {
      "n": 20,
      "seguidores": 2814,
-     "indice": 1.4
+     "indice": 1.39
     },
     "Barrios": {
      "n": 11,
-     "seguidores": 1519,
+     "seguidores": 1524,
      "indice": 1.34
     },
     "Agenda": {
      "n": 10,
-     "seguidores": 459,
-     "indice": 0.6
+     "seguidores": 551,
+     "indice": 0.67
     },
     "Entretenimiento": {
      "n": 1,
@@ -1294,17 +1294,17 @@
    "turnos": {
     "noche": {
      "n": 82,
-     "seguidores": 7657,
-     "indice": 0.97
+     "seguidores": 7749,
+     "indice": 0.98
     },
     "tarde": {
      "n": 60,
-     "seguidores": 5898,
-     "indice": 1.02
+     "seguidores": 5902,
+     "indice": 1.01
     },
     "mañana": {
      "n": 38,
-     "seguidores": 3791,
+     "seguidores": 3792,
      "indice": 1.03
     }
    },
@@ -1337,32 +1337,32 @@
     "sin-molde × Noche": {
      "n": 2,
      "seguidores": 432,
-     "indice": 1.5
+     "indice": 1.49
     },
     "sin-molde × Gratis": {
      "n": 4,
      "seguidores": 1313,
-     "indice": 2.38
+     "indice": 2.36
     },
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
      "seguidores": 385,
-     "indice": 1.4
+     "indice": 1.39
     },
     "sin-molde × Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 2.12
+     "indice": 2.11
     },
     "sin-molde × Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 3.37
+     "indice": 3.35
     },
     "sin-molde × Hoy": {
      "n": 1,
      "seguidores": 110,
-     "indice": 1.04
+     "indice": 1.03
     },
     "sin-molde × Salir": {
      "n": 2,
@@ -1427,7 +1427,7 @@
     "sin-molde × San Nicolás": {
      "n": 3,
      "seguidores": 183,
-     "indice": 0.82
+     "indice": 0.81
     },
     "sin-molde × Belgrano": {
      "n": 2,
@@ -1452,7 +1452,7 @@
     "sin-molde × Chacarita": {
      "n": 2,
      "seguidores": 94,
-     "indice": 0.8
+     "indice": 0.79
     },
     "sin-molde × Villa Crespo": {
      "n": 1,
@@ -1467,7 +1467,7 @@
     "sin-molde × Núñez": {
      "n": 1,
      "seguidores": 319,
-     "indice": 1.58
+     "indice": 1.57
     },
     "sin-molde × Puerto Madero": {
      "n": 1,
@@ -1512,7 +1512,7 @@
     "sin-sufrir × Plan para hoy": {
      "n": 1,
      "seguidores": 153,
-     "indice": 1.15
+     "indice": 1.14
     },
     "escapada-sin-auto × Escapadas": {
      "n": 5,
@@ -1586,8 +1586,8 @@
     },
     "barrio-que-no × Barrios": {
      "n": 8,
-     "seguidores": 1310,
-     "indice": 1.51
+     "seguidores": 1311,
+     "indice": 1.5
     },
     "a-o-b × Paseos": {
      "n": 5,
@@ -1606,8 +1606,8 @@
     },
     "arma-tu-salida × Agenda": {
      "n": 2,
-     "seguidores": 347,
-     "indice": 1.32
+     "seguidores": 439,
+     "indice": 1.51
     },
     "barrio-que-no × San Telmo": {
      "n": 1,
@@ -1616,8 +1616,8 @@
     },
     "sin-molde × Barrios": {
      "n": 3,
-     "seguidores": 209,
-     "indice": 0.86
+     "seguidores": 213,
+     "indice": 0.87
     },
     "a-o-b × Entretenimiento": {
      "n": 1,
