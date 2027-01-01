@@ -317,10 +317,17 @@ if (process.argv[1]?.endsWith('plan-dia.mjs')) {
     const fecha = process.argv[i + 1];
     if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha ?? '')) { console.error('Uso: plan-dia.mjs --control AAAA-MM-DD'); process.exit(2); }
     const plan = leer(PLAN, { dias: {} }).dias[fecha];
+    // Lo que el robot de moldes no va a poder armar se ve acá, antes de subir (revisar-piezas.mjs, 27/12/2026).
+    const { revisarPiezas } = await import('./revisar-piezas.mjs');
+    const piezas = revisarPiezas((s) => s.slice(0, 10) === fecha);
+    const noSeArman = piezas.flatMap((x) => x.frena.map((m) => `${x.stem}: ${m}`));
     const tipos = new Map(lugaresDelSitio().map((l) => [l.id, l.kind]));
-    const mal = [...controlar(plan, leerCola(), (id) => tipos.get(id)), ...problemasDePruebas(leer(PRUEBAS, { pruebas: [] }).pruebas)];
+    const delPlan = [...controlar(plan, leerCola(), (id) => tipos.get(id)), ...problemasDePruebas(leer(PRUEBAS, { pruebas: [] }).pruebas)];
+    const mal = [...delPlan, ...noSeArman];
     for (const m of mal) console.log(`✗ ${m}`);
-    console.log(plan ? (mal.length ? `El ${fecha} no cumple el plan.` : `✓ ${fecha} cumple el plan.`) : `${fecha}: sin plan (se escribió antes del plan o falta correr analyze-learnings.mjs).`);
+    for (const x of piezas) for (const m of x.justo) console.log(`⚠ ${x.stem}: ${m}`);
+    if (noSeArman.length) console.log(`El robot no puede armar bien ${piezas.filter((x) => x.frena.length).length} piezas del ${fecha}: corregilas antes de subir.`);
+    console.log(plan ? (delPlan.length ? `El ${fecha} no cumple el plan.` : `✓ ${fecha} cumple el plan.`) : `${fecha}: sin plan (se escribió antes del plan o falta correr analyze-learnings.mjs).`);
     process.exit(mal.length ? 1 : 0);
   }
   // Sin await arriba de todo: analyze-learnings.mjs importa este archivo y se quedaban esperando uno al otro.

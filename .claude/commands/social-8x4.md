@@ -43,6 +43,8 @@ el 04/12/2026.
 >    --armonizar`, `render.mjs <stem>` y mirar la hoja. Si hay que tocar algo, el guion siempre dice que es gratis, en familia y con amigos,
 >    y la placa final es `chehagamos.com/juegos`.
 >    **Antes de cada push:** `node scripts/social/plan-dia.mjs --control <fecha>`; en rojo no se sube.
+>    Desde el 27/12/2026 también dice qué piezas no va a poder armar el robot (carteles, fotos, repetidos, días y duración;
+>    `revisar-piezas.mjs <stem>` las mira de a una).
 >    **Pruebas:** si `plan.md` dice que no hay ninguna abierta, abrí una en `content/social/pruebas.json` (copiá la forma de
 >    las que están): una hipótesis sacada de `LEARNINGS.md`, un solo cambio (gancho, largo, tema o cierre), meta en número,
 >    6 piezas y fecha. Máximo 2 a la vez. El robot la mide y la cierra: no escribas estado, resultado ni decisión.

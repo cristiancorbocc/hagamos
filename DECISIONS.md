@@ -245,6 +245,28 @@ si se puede medir lleva un control que frena la pieza. Las cinco de hoy son las 
 - **Los reportes los pide el turno de redes de las 08:00**, no el programado de GitHub, que queda de respaldo.
 
 
+## Redes: los moldes se revisan antes de armar y lo armado pasa solo a la cola (27/12/2026; espera el sí del dueño)
+
+- **Causa 1:** entre el 24 y el 29/12 el robot frenó videos todos los días por cosas que ya se veían en el texto de la pieza (un cartel
+  espera una palabra que la voz no dice, una foto que no está cargada, un plan repetido, un guion largo). Era el pendiente abierto el 21/12.
+- **Arreglo:** `scripts/social/revisar-piezas.mjs` lee las tres versiones de cada pieza en un segundo, sin red y sin armar. La rutina de redes
+  lo corre sin que haya que tocar su prompt: está en `plan-dia.mjs --control` (antes de cada push) y en `cobertura.mjs` (que abre con «Corregí
+  HOY» y con `--estricto` no deja cerrar). No va en `validate.mjs`: ahí una pieza mala frenaría la cola del día.
+- **También ve algo que el robot no frenaba:** «Gratis y bueno» con los días nombrados en el gancho, que muestra las placas en desorden.
+- **Duración:** se estima con letras, cifras y pausas, ajustada con los armados reales del 24 al 29/12 (error típico 0,6 s). Más de medio segundo
+  arriba del tope frena; cerca del tope, avisa. `auto-pieza.mjs` sigue midiendo el audio y tiene la última palabra.
+- **Probado contra esos armados:** de 39 fallas distintas marca 30 y avisa 2. Las otras 7 son bajadas de fotos o música, que no se ven en el texto.
+  De los videos que se armaron bien, frenó uno de más (44,6 s reales, estimó 46).
+  Repetido el 28/12: de 15 fallas del 29 y el 30/12 marca 14 y avisa la otra. El 29/12 la voz nueva alargó los «A o B» y no vio 3 del 31/12:
+  corregida la cuenta de ese molde, marca uno y avisa los otros dos. Es una estimación: puede errar 2 s y el robot tiene la última palabra.
+- **Causa 2:** `moldes-auto.yml` mira qué pasar a la cola al empezar, y lo que sube con el token de Actions no dispara otra corrida. Lo recién
+  armado esperaba a que alguien subiera otra cosa o lo corriera a mano (22, 24 y 25/12).
+- **Arreglo:** un último paso (`seguir`, `moldes-seguir.mjs`) pide otra corrida solo si un video que faltaba ya está armado y no pasó. Lo que
+  falla no la pide, así que no queda dando vueltas.
+- **No lo reemplaza el control de audio del 29/12** (dueño): ese escucha el video ya armado; esto mira el guion antes. Se complementan.
+- **Qué cambia:** el video entra a la cola apenas se arma, después de pasar ese control. La hoja de cuadros se sigue mirando en las corridas
+  de las 06:00 y las 14:00, con el video ya en la cola: si algo está mal, se corrige la pieza y se borra su video, como hasta ahora.
+
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
 - **Pasaporche va a ser un proyecto aparte** (dueño, 30/12: «separar absolutamente todo en otro lugar»): código, servidor, cuentas y mail propios, y después Android y iPhone.

@@ -326,3 +326,33 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run redes.yml --ref main
+
+  # Lo que se armó recién pasa a la cola en una corrida nueva (27/12/2026): «ver» mira qué pasar antes de armar, y los
+  # videos que sube este robot no disparan otra corrida. Una corrida pedida acá hace también lo de cualquier otra en espera.
+  seguir:
+    needs: [ver, armar]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.armar.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          # Main como quedó después de armar, no la versión con la que empezó la corrida.
+          ref: main
+          filter: blob:none
+          sparse-checkout: scripts/social
+      - name: Ver si hay videos recién armados para pasar
+        id: seguir
+        env:
+          FALTAN: ${{ needs.ver.outputs.faltan }}
+        run: node scripts/social/moldes-seguir.mjs
+      - name: Pedir la corrida que los pasa a la cola
+        if: steps.seguir.outputs.seguir == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run moldes-auto.yml --ref main

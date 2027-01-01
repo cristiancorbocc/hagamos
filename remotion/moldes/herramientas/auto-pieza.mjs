@@ -42,7 +42,7 @@ const DIAS_SIN_REPETIR = 14;
 
 // Franja de abajo que tapan Instagram y TikTok (scripts/social/zonas-seguras.json; dueño 18/12: los subtítulos quedaban fuera).
 const ZONA_ABAJO = 420;
-const limpia = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]/g, '').toLowerCase();
+export const limpia = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]/g, '').toLowerCase();
 const sinHtml = (s = '') => s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 const url = (s) => String(s).split(' ')[0].replace(/\/$/, '');
 
@@ -62,7 +62,7 @@ async function conReintentos(que, fn) {
 }
 
 /* ---------- 1. Sin repetir planes ---------- */
-function controlarRepetidos(s) {
+export function controlarRepetidos(s) {
   const hoy = s.stem.slice(0, 10);
   const desde = new Date(Date.parse(hoy) - DIAS_SIN_REPETIR * 864e5).toISOString().slice(0, 10);
   // OpenStreetMap es el crédito del mapa (va en todos los rincones), no un plan (22/12/2026: frenaba la Iglesia Rusa).
@@ -81,7 +81,7 @@ function controlarRepetidos(s) {
  *  un molde no se repite en el mismo día y A o B sale como mucho 2 veces en cualquier semana. */
 // Sin topes semanales (dueño 19/12: «No hace falta que lo limites, puede salir una vez por día»).
 const TOPE_SEMANA = {};
-function controlarRotacion(s) {
+export function controlarRotacion(s) {
   // Una pieza que ya está en la cola (aprobada) se puede volver a armar aunque se haya aprobado antes de la regla.
   if (existsSync(join('content/social/cola', s.stem + '.json'))) return;
   const hoy = s.stem.slice(0, 10), dia = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);

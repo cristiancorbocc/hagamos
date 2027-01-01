@@ -288,6 +288,10 @@ Vale todo lo de arriba, con estos cambios:
   cada video armado contra la lista de control y corrige sola (`.claude/commands/social-8x4.md`). La cola lleva
   `revision: { por: "robot", fecha }`. Hasta el 20/12 inclusive, lo aprobado por el dueño.
 
+- **Antes de subir una pieza (27/12/2026):** `node scripts/social/revisar-piezas.mjs <stem>` dice en un segundo si el robot la va a
+  poder armar en sus tres versiones. Lo armado pasa solo a la cola; un video mal se saca como siempre, corrigiendo la pieza y borrando
+  `salida/<stem>.*` y `public/redes/v/<stem>*.mp4*`.
+
 ## Aprender y rotar (19/12/2026, dueño: «Rotá los moldes» y «No quiero que tengas reglas sobre qué poner o qué no poner… quiero que aprendas»)
 
 La idea: conocer de forma acumulativa qué le funciona a nuestra audiencia. Para eso todos los moldes tienen que salir y

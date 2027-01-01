@@ -3,7 +3,8 @@
 //
 // En cualquier momento, cada turno de las próximas 24 h tiene que tener su pieza en content/social/cola/ y pasar
 // validatePost. Lo corre el robot en cada turno (redes.yml, aviso en Actions y content/social/cobertura.md) y la rutina
-// de redes al empezar: lo que falta es lo primero que se escribe. Si igual llega un turno sin pieza, reemplazo.mjs pone
+// de redes al empezar: lo que falta es lo primero que se escribe. Desde el 27/12/2026 también lista las piezas que el robot
+// de moldes no va a poder armar (revisar-piezas.mjs). Si igual llega un turno sin pieza, reemplazo.mjs pone
 // una reserva a la misma hora (red de seguridad, no el plan).
 //
 //   node scripts/social/cobertura.mjs [--horas 24] [--estricto]   → --estricto sale con error si falta algo
@@ -20,6 +21,7 @@ import { leerFeriados } from './contexto-temporal.mjs';
 import { MINIMO_RESERVAS, leerReservas, piezaDeReserva, reservaSirve, reservasQueSirven } from './reemplazo.mjs';
 import { SLOT_STEM, slotsFor, validatePost } from './validate.mjs';
 import { problemasDeArchivo } from './mp4-sano.mjs';
+import { desdeHoy, revisarPiezas } from './revisar-piezas.mjs';
 
 export const ANTICIPACION_HORAS = 24;
 export const REPORTE = 'content/social/cobertura.md';
@@ -163,12 +165,17 @@ export function pasoCero(nowMs, informe) {
   return `## PASO 0 pendiente: el informe de datos ${informe ? `es del ${informe}` : 'no existe'}, no de hoy (${hoy})\n\nAntes de tocar la cola, llamá a \`redes-datos\` (o hacelo vos con las instrucciones de \`.claude/agents/redes-datos.md\`) y esperá que \`${INFORME}\` empiece con la fecha de hoy. Las piezas se eligen con ese informe. Sin informe de hoy la corrida no termina (\`.claude/commands/social-8x4.md\`, PASO 0).`;
 }
 
-export function reporteMd(nowMs, falta, horas = ANTICIPACION_HORAS, feriadosRes = [], pasado = [], reservas = null, informe = undefined) {
+export function reporteMd(nowMs, falta, horas = ANTICIPACION_HORAS, feriadosRes = [], pasado = [], reservas = null, informe = undefined, moldes = []) {
   const { fecha, hora } = enBA(nowMs);
   const total = turnosEnVentana(nowMs, horas).length;
   const L = [`# Cobertura de la cola (${fecha} ${hora} de Buenos Aires)`, '', `> Lo escribe \`node scripts/social/cobertura.mjs\`. Regla del dueño (07/12/2026): todo turno de las próximas ${horas} h tiene su pieza lista y validada.`, ''];
   const paso0 = pasoCero(nowMs, informe);
   if (paso0) L.push(paso0, '');
+  if (moldes.length) {
+    L.push(`## Corregí HOY: el robot no puede armar bien ${moldes.length} ${moldes.length === 1 ? 'pieza' : 'piezas'}`, '', 'Corregí `remotion/moldes/auto/piezas/<pieza>.json`, comprobá con `node scripts/social/revisar-piezas.mjs <pieza>` y subilo:', '');
+    for (const x of moldes) for (const m of x.frena) L.push(`- ${x.stem}: ${m}`);
+    L.push('');
+  }
   if (!falta.length) L.push(`OK: los ${total} turnos de las próximas ${horas} h tienen pieza y validan.`);
   else {
     L.push(`**Faltan ${falta.length} de ${total} turnos.** Escribilos primero, el que sale antes primero:`, '', '| Turno | Archivo | Problema |', '|---|---|---|');
@@ -210,12 +217,16 @@ if (process.argv[1]?.endsWith('cobertura.mjs')) {
   const pasado = pasadoMananaSinPieza(now, leer);
   const reservas = reservasQueSirven(now);
   const informe = existsSync(INFORME) ? fechaInforme(readFileSync(INFORME, 'utf8').split('\n')[0]) : null;
-  writeFileSync(REPORTE, reporteMd(now, falta, horas, fer, pasado, reservas, informe));
+  // Piezas de hoy en adelante que el robot de moldes no va a poder armar (27/12/2026). Si el control falla, el reporte sale igual.
+  let moldes = [];
+  try { moldes = revisarPiezas(desdeHoy(now)).filter((x) => x.frena.length); } catch (e) { console.log(`::warning::No se pudieron revisar las piezas: ${e.message}`); }
+  writeFileSync(REPORTE, reporteMd(now, falta, horas, fer, pasado, reservas, informe, moldes));
+  for (const x of moldes) console.log(`::warning::el robot no puede armar bien ${x.stem}: ${x.frena.slice(0, 2).join(' · ')}${x.frena.length > 2 ? ` (+${x.frena.length - 2})` : ''}`);
   if (pasoCero(now, informe)) console.log(`::warning::PASO 0: el informe de datos de redes ${informe ? `es del ${informe}` : 'no existe'}; llamá a redes-datos antes de tocar la cola (${INFORME}).`);
   if (reservas.length < MINIMO_RESERVAS) console.log(`::warning::Reservas que sirven: ${reservas.length} de ${MINIMO_RESERVAS}. ${faltanReservas(reservas.length)}`);
   if (pasado.length) console.log(`::warning::pasado mañana (${pasado[0].fecha}) tiene ${pasado.length} turnos sin pieza: escribilos hoy (${pasado.map((t) => t.hora).join(', ')})`);
   for (const x of fer.filter((y) => y.sirven.length < MIN_RESERVAS_FERIADO)) console.log(`::warning::feriado ${x.fecha} (${x.nombre}): solo ${x.sirven.length} reservas validan; escribí reservas al aire libre o con "abreFeriado" en content/social/reserva/`);
   for (const f of falta) console.log(`::warning::cola a menos de ${horas} h sin pieza lista: ${f.fecha} ${f.hora} (${f.stem}) ${f.problema}`);
   console.log(falta.length ? `Faltan ${falta.length} turnos de las próximas ${horas} h (${REPORTE}).` : `Cola completa para las próximas ${horas} h.`);
-  if (falta.length && process.argv.includes('--estricto')) process.exit(1);
+  if ((falta.length || moldes.length) && process.argv.includes('--estricto')) process.exit(1);
 }
