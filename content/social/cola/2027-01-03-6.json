@@ -1,0 +1,78 @@
+{
+  "date": "2027-01-03",
+  "publishAt": "15:30",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes gratis esta semana en Buenos Aires #Shorts",
+    "description": "Domingo 3, 16 h: Minúsculos, película sin diálogos sobre la vida de los insectos, en el Museo del Cine (La Boca). Martes 5, desde las 18 h: Reyes en la Ciudad, en el Parque Rivadavia (Caballito). Jueves 7, 16 h: recorrido público con los curadores de Vestir mundos, en el Museo Moderno (San Telmo), sin inscripción previa. Los tres son gratis. Confirmalo en la fuente. https://www.chehagamos.com/agenda\n\nMúsica: «Bassa Island Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "caricatura": {
+      "fondo": "sol",
+      "encuadre": "dos"
+    }
+  },
+  "link": "https://www.chehagamos.com/agenda/dia-de-reyes",
+  "piezaDelDueno": {
+    "aprobada": "2027-01-01",
+    "que": "Molde «Gratis y bueno», prueba «gratis-finde-con-eventos»: 3 planes gratis de la agenda para esta semana (Minúsculos en el Museo del Cine el domingo 3, Reyes en la Ciudad en el Parque Rivadavia el martes 5 y recorrido por Vestir mundos en el Museo Moderno el jueves 7).",
+    "musica": "Música: «Bassa Island Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://linda.buenosaires.gob.ar/eventos/minusculos",
+    "https://linda.buenosaires.gob.ar/eventos/reyes-en-la-ciudad-parque-rivadavia",
+    "https://linda.buenosaires.gob.ar/eventos/recorrido-publico-por-la-exposicion-vestir-mundos"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis esta semana",
+      "subtitle": "Del domingo 3 al jueves 7 de enero"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Querés salir y no gastar? Tres planes gratis para esta semana, sin pagar entrada.\n\nDomingo 3, 16 h: Minúsculos, una película sin diálogos sobre la vida de los insectos, en el Museo del Cine, en La Boca.\nMartes 5, desde las 18 h: Reyes en la Ciudad, la víspera de Reyes en el Parque Rivadavia, en Caballito, con foodtrucks, roscas y Reyes Magos.\nJueves 7, 16 h: recorrido público con los curadores de Vestir mundos, en el Museo Moderno, en San Telmo, sin inscripción previa.\n\nGuardalo y contanos con cuál arrancás. Confirmalo en la fuente antes de ir. Más planes gratis: link en el perfil.\n\n#buenosaires #gratis #planes\n\nMúsica: «Bassa Island Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "Tres planes gratis para esta semana: Minúsculos en el Museo del Cine (domingo 3, 16 h), Reyes en la Ciudad en el Parque Rivadavia (martes 5, desde las 18 h) y un recorrido por Vestir mundos en el Museo Moderno (jueves 7, 16 h). ¿Con cuál arrancás? https://www.chehagamos.com/agenda"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis esta semana",
+    "caption": "3 planes gratis para esta semana en Buenos Aires. Guardalo. Más planes gratis: link en el perfil. #buenosaires #gratis #planes\n\nMúsica: «Bassa Island Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Último día del finde largo (viernes 1/1 al domingo 3/1): mañana se vuelve a laburar. Planes gratis para arrancar la semana.",
+    "serie": null
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2027-01-01"
+  },
+  "prueba": "gratis-finde-con-eventos"
+}
