@@ -6204,7 +6204,7 @@
       "2027-01-30"
     ],
     "pago": true,
-    "schedule": "Jueves 7, 14, 21 y 28 de enero, con turnos a las 19 y a las 21 h. Sábados 9, 16, 23 y 30 de enero, a las 20 y a las 22 h. Confirmá en la ficha el disco y la hora de cada turno.",
+    "schedule": "Jueves 7, 14, 21 y 28 de enero a las 19 y 21 h. Sábados 9, 16, 23 y 30 de enero, a las 20 y 22 h. Confirmá en la ficha el disco y la hora de cada turno.",
     "sourceUrl": "https://tickets.artlabpro.net/?locale=en",
     "sourceName": "Artlab",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -7439,7 +7439,7 @@
       5,
       6
     ],
-    "schedule": "Domingos, desde las 9 o las 10 h y hasta las 19 o las 20 h según la cuadra (Defensa del 100 al 1300). En Plaza Dorrego también hay puestos jueves, viernes, sábados y feriados, de 10 a 20 h. Confirmá en la fuente si abre el 31 y el 1.",
+    "schedule": "Domingos de 10 a 19 h, por Defensa del 100 al 1300 y Plaza Dorrego; algunas cuadras empiezan antes o cierran más tarde. Jueves, viernes, sábados y feriados de 10 a 20 h, solo en Plaza Dorrego. Confirmá en la fuente si abre el 31 y el 1.",
     "sourceUrl": "https://buenosaires.gob.ar/jefatura-de-gabinete/ordenamiento-urbano/ferias-de-manualistas",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires - Ferias",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -7727,7 +7727,7 @@
       3,
       6
     ],
-    "schedule": "Miércoles y sábados a las 16 h. El museo cierra el 31 de diciembre y el 1 de enero; el sábado 2 abre de 12 a 19 h.",
+    "schedule": "Miércoles y sábados a las 16 h. Cerrado el 31 de diciembre y el 1 de enero.",
     "sourceUrl": "https://www.xulsolar.org.ar/",
     "sourceName": "Museo Xul Solar",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -7757,7 +7757,7 @@
       5,
       6
     ],
-    "schedule": "Lunes a viernes a las 12 h. Sábados, domingos y feriados a las 14 y a las 15 h. Confirmá en la fuente si abre el 31 y el 1.",
+    "schedule": "Lunes a viernes a las 12 h. Sábados, domingos y feriados a las 14 y 15 h. Confirmá en la fuente si abre el 31 y el 1.",
     "sourceUrl": "https://elzanjon.com.ar/es-ar/visita/",
     "sourceName": "El Zanjón",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -7812,7 +7812,7 @@
       2,
       4
     ],
-    "schedule": "Martes y jueves a las 11 y a las 15 h. Confirmá en la fuente si abre el 31 y el 1.",
+    "schedule": "Martes y jueves a las 11 y 15 h. Confirmá en la fuente si abre el 31 y el 1.",
     "sourceUrl": "https://museojudio.org.ar/",
     "sourceName": "Museo Judío de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -7835,7 +7835,7 @@
     "weekdays": [
       6
     ],
-    "schedule": "Sábados a las 11 y a las 14 h. El museo abre de miércoles a sábados, de 10 a 17 h. La fuente no aclara si cambia algo en enero.",
+    "schedule": "Sábados a las 11 y 14 h. La fuente no aclara si cambia algo en enero.",
     "sourceUrl": "https://www.espaciomemoria.ar/visitanos/",
     "sourceName": "Espacio Memoria y Derechos Humanos",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -8094,7 +8094,7 @@
       "2027-04-03",
       "2027-04-04"
     ],
-    "schedule": "Del martes 30 de marzo al domingo 4 de abril, de 10 a 21 h.",
+    "schedule": "Todos los días de 10 a 21 h, del martes 30 de marzo al domingo 4 de abril.",
     "sourceUrl": "https://larural.com.ar/evento/nuestros-caballos/",
     "sourceName": "La Rural",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -8440,7 +8440,7 @@
       "2027-01-21",
       "2027-01-28"
     ],
-    "schedule": "Jueves 7, 14 y 28 de enero a las 22 h, y jueves 21 a las 20.30 h.",
+    "schedule": "Jueves 7 de enero a las 22 h. Jueves 14 de enero a las 22 h. Jueves 21 de enero a las 20.30 h. Jueves 28 de enero a las 22 h.",
     "sourceUrl": "https://taburetecomedia.com.ar/funcion/semillero-de-stand-up-2895",
     "ticketUrl": "https://taburetecomedia.com.ar/funcion/semillero-de-stand-up-2895",
     "category": "Teatro",
@@ -8525,7 +8525,7 @@
       "2027-02-06",
       "2027-02-07"
     ],
-    "schedule": "Jueves 4 a las 20 h, viernes 5 a las 20 y a las 22.30 h, sábado 6 a las 22.30 h y domingo 7 de febrero a las 20.30 h.",
+    "schedule": "Jueves 4 de febrero a las 20 h. Viernes 5 de febrero a las 20 y 22.30 h. Sábado 6 de febrero a las 22.30 h. Domingo 7 de febrero a las 20.30 h.",
     "sourceUrl": "https://www.border.com.ar/programacion",
     "sourceName": "Border"
   },
@@ -8670,7 +8670,7 @@
       5,
       6
     ],
-    "schedule": "Lunes, miércoles, jueves y viernes a las 15 h. Sábados, domingos y feriados a las 15 y a las 17 h. Sin inscripción.",
+    "schedule": "Lunes, miércoles, jueves y viernes a las 15 h. Sábados, domingos y feriados a las 15 y 17 h. Sin inscripción.",
     "sourceUrl": "https://buenosaires.gob.ar/cultura/museos/museo-larreta/publico-general",
     "sourceName": "Museo Larreta",
     "pago": true
@@ -8720,7 +8720,7 @@
       0,
       6
     ],
-    "schedule": "Sábados y domingos a las 14 y a las 18.30 h. Sin reserva.",
+    "schedule": "Sábados y domingos a las 14 y 18.30 h. Sin reserva.",
     "sourceUrl": "https://buenosaires.gob.ar/cultura/museos/casa-fernandez-blanco/visitas-guiadas-en-la-casa-fernandez-blanco",
     "sourceName": "Casa Fernández Blanco",
     "pago": true
@@ -8773,7 +8773,7 @@
       6
     ],
     "pago": true,
-    "schedule": "Martes a domingo a las 16 y a las 18 h, con reserva. El idioma cambia según el turno: elegilo al reservar.",
+    "schedule": "Martes a domingo a las 16 y 18 h, con reserva. El idioma cambia según el turno: elegilo al reservar.",
     "sourceUrl": "https://pain-et-vin.com/",
     "sourceName": "Pain et Vin"
   },
@@ -8835,7 +8835,7 @@
       "2027-01-20",
       "2027-01-27"
     ],
-    "schedule": "Miércoles 13, 20 y 27 de enero, a las 19 y a las 21 h.",
+    "schedule": "Miércoles 13, 20 y 27 de enero, a las 19 y 21 h.",
     "sourceUrl": "https://hastatrilce.com.ar/programacion/",
     "sourceName": "Hasta Trilce",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -9218,5 +9218,215 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2027-01-01",
     "ticketUrl": "https://www.teatropicadero.com.ar/obra/percepcion-expandida/"
+  },
+  {
+    "lat": -34.6461,
+    "lng": -58.5131,
+    "free": true,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-30",
+    "id": "cur-colonia-verano-2027-polideportivo-santojanni",
+    "title": "Colonia Deportiva de Verano 2027 en Polideportivo Santojanni",
+    "description": "Colonia de enero para chicos de 4 a 12 años en el polideportivo público de Liniers, en turno único de día completo.",
+    "category": "Infantil",
+    "venue": "Polideportivo Santojanni",
+    "address": "Patrón 6222",
+    "barrio": "Liniers",
+    "start": "2027-01-04",
+    "end": "2027-01-29",
+    "recurring": true,
+    "weekdays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "schedule": "De lunes a viernes del 4 al 29 de enero de 2027, de 9 a 16 h. Para chicos de 4 a 12 años que viven en la Ciudad. Inscripción online previa en el portal de Deportes: confirmá cupo y lista de espera en la fuente.",
+    "sourceUrl": "https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/polideportivo-santojanni",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires - Deportes"
+  },
+  {
+    "lat": -34.65582,
+    "lng": -58.50772,
+    "free": true,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-30",
+    "id": "cur-colonia-verano-2027-polideportivo-dorrego",
+    "title": "Colonia Deportiva de Verano 2027 en Polideportivo Dorrego",
+    "description": "Colonia de enero para chicos de 4 a 12 años en el polideportivo público de Mataderos, en turno único de día completo.",
+    "category": "Infantil",
+    "venue": "Polideportivo Dorrego",
+    "address": "Monte 6637",
+    "barrio": "Mataderos",
+    "start": "2027-01-04",
+    "end": "2027-01-29",
+    "recurring": true,
+    "weekdays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "schedule": "De lunes a viernes del 4 al 29 de enero de 2027, de 9 a 16 h. Para chicos de 4 a 12 años que viven en la Ciudad. Inscripción online previa en el portal de Deportes: confirmá cupo y lista de espera en la fuente.",
+    "sourceUrl": "https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/polideportivo-dorrego",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires - Deportes"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-30",
+    "id": "cur-museo-estadio-argentinos-juniors",
+    "title": "Museo El Templo del Fútbol y estadio de Argentinos Juniors",
+    "description": "El museo del club donde debutó Maradona, debajo de una tribuna, con una sala dedicada a él. El recorrido suma el campo de juego, los vestuarios y la sala de prensa.",
+    "category": "Paseo",
+    "venue": "Estadio Diego Armando Maradona",
+    "address": "Gavilán 2151",
+    "barrio": "Villa General Mitre",
+    "start": "2027-01-02",
+    "end": "2027-01-31",
+    "recurring": true,
+    "weekdays": [
+      2,
+      4,
+      6
+    ],
+    "schedule": "Martes, jueves y sábados de 10 a 17 h. La fuente no aclara si cambia en enero: confirmá antes de ir.",
+    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/estadio-diego-armando-maradona-y-museo",
+    "sourceName": "Turismo Buenos Aires"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-30",
+    "id": "cur-pintura-van-gogh-las-meninas",
+    "title": "Pintando tu Almendro en Flor, de Van Gogh",
+    "description": "Taller de dos horas para pintar tu versión del cuadro, con guía paso a paso. No hace falta saber pintar y los materiales están incluidos.",
+    "category": "Paseo",
+    "venue": "Las Meninas Galería",
+    "address": "Av. Pres. Roque Sáenz Peña 1119",
+    "barrio": "San Nicolás",
+    "start": "2027-01-02",
+    "end": "2027-01-09",
+    "days": [
+      "2027-01-02",
+      "2027-01-09"
+    ],
+    "schedule": "Sábados 2 y 9 de enero a las 15 h, con reserva.",
+    "sourceUrl": "https://www.lasmeninasgaleria.com/event-details/pintando-tu-almendro-en-flor-v-van-gogh-2027-01-02-15-00",
+    "sourceName": "Las Meninas Galería",
+    "pago": true
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-30",
+    "id": "cur-dibujo-cementerio-recoleta-las-meninas",
+    "title": "Dibujando en el cementerio de Recoleta",
+    "description": "Una mañana de dibujo entre esculturas, vitrales y bóvedas, con guía de la galería. Los materiales están incluidos.",
+    "category": "Paseo",
+    "venue": "Cementerio de la Recoleta",
+    "address": "Junín 1760",
+    "barrio": "Recoleta",
+    "start": "2027-01-06",
+    "end": "2027-01-13",
+    "days": [
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-10",
+      "2027-01-13"
+    ],
+    "schedule": "Miércoles 6, jueves 7, domingo 10 y miércoles 13 de enero, de 9 a 10.30 h, con reserva. Sale con dos personas o más; si llueve, se reprograma.",
+    "sourceUrl": "https://www.lasmeninasgaleria.com/event-details/dibujando-en-el-cementerio-de-recoleta-2027-01-06-09-00",
+    "sourceName": "Las Meninas Galería",
+    "pago": true
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-30",
+    "id": "cur-clase-prueba-ceramica-artesana-del-barro",
+    "title": "Clase de prueba de cerámica en Artesana del Barro",
+    "description": "Dos horas de modelado o de torno en un taller de Caballito, sin anotarse al curso. Incluye materiales y herramientas.",
+    "category": "Paseo",
+    "venue": "Artesana del Barro",
+    "address": "Otamendi 79",
+    "barrio": "Caballito",
+    "pago": true,
+    "start": "2027-01-04",
+    "end": "2027-01-29",
+    "recurring": true,
+    "weekdays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "schedule": "De lunes a viernes, en distintos turnos de modelado y de torno. Los cupos cambian: elegí el turno en la fuente y reservá.",
+    "sourceUrl": "https://artesanadelbarro.com.ar/servicios/clases-de-ceramica/clase-de-prueba/",
+    "sourceName": "Artesana del Barro"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-30",
+    "id": "cur-tour-bici-sur-bicicleta-naranja",
+    "title": "Tour en bici por el sur: San Telmo, La Boca y Puerto Madero",
+    "description": "Recorrido de unas tres horas en bicicleta con guía en español e inglés, con salida y llegada en San Telmo.",
+    "category": "Paseo",
+    "venue": "La Bicicleta Naranja",
+    "address": "Pasaje Giuffra 370",
+    "barrio": "San Telmo",
+    "pago": true,
+    "start": "2027-01-02",
+    "end": "2027-01-31",
+    "recurring": true,
+    "weekdays": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "schedule": "Todos los días, con turno a las 9.30 h y reserva previa. Confirmá en la fuente si hay turno a la tarde.",
+    "sourceUrl": "https://www.labicicletanaranja.com.ar/en/buenos-aires-south-tour/",
+    "sourceName": "La Bicicleta Naranja"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-30",
+    "id": "cur-harkada-frutal-amijai",
+    "title": "Harkada Frutal: noche de danza israelí",
+    "description": "Dos horas de baile en Belgrano, para quienes ya tienen nivel intermedio o avanzado. Abierto a no socios.",
+    "category": "Paseo",
+    "venue": "Comunidad Amijai",
+    "address": "Arribeños 2355",
+    "barrio": "Belgrano",
+    "pago": true,
+    "start": "2027-01-18",
+    "end": "2027-01-18",
+    "days": [
+      "2027-01-18"
+    ],
+    "schedule": "Lunes 18 de enero de 19 a 21 h, con inscripción previa.",
+    "sourceUrl": "https://amijai.org/actividades/harkada-frutal-nivel-intermedios-y-avanzados/",
+    "sourceName": "Comunidad Amijai"
   }
 ]

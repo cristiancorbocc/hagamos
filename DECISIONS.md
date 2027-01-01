@@ -23,6 +23,16 @@
   «Yo no creo, pero toco madera»; 22:00 «¿Esto es Corea?» / «Es Flores, pero no lo cuentes».
 - **La Pagoda Dabotap** se dibujó mirando fotos de la réplica de Flores.
 
+## Agenda: 8 planes y 8 fuentes más, con prioridad para los barrios sin planes (30/12/2026; dueño, 01/01/2027: «Publicar»)
+
+- **Qué entra:** colonias gratis en los polideportivos Santojanni (Liniers) y Dorrego (Mataderos), el museo y estadio de Argentinos Juniors (Villa General Mitre), taller de pintura, dibujo en
+  Recoleta, clase de prueba de cerámica en Caballito, tour en bici por el sur y noche de danza en Belgrano. El catálogo pasa a 278.
+- **Horarios corregidos (12 fichas publicadas el mismo día y, al traer main el 01/01/2027, Peña Sin Cadenas en Hasta Trilce):** la lista «Próximas funciones» sale sola del texto del horario. Con «a las 14 y a las 18.30 h» mostraba solo la segunda hora, y en el
+  Museo Xul Solar tomó el horario del museo en vez del de la visita. Se escribe «a las 14 y 18.30 h», una frase por día, y sin sumar el horario general del lugar.
+- **Barrios:** Liniers y Villa General Mitre dejan de estar en cero. Siete siguen sin nada: Monte Castro, Parque Chas, Villa del Parque, Villa Lugano, Villa Pueyrredón, Villa Real y Villa
+  Santa Rita. No se inventa ni se carga una feria de alimentos como si fuera una salida.
+- **Próximo:** a mediados de enero, corsos del Carnaval 2027 y partidos de local con día y hora, que es lo que puede llenar esos barrios.
+
 ## La portada también en Facebook, y con reintento en YouTube (01/01/2027, dueño: «Si»)
 
 - **Qué pasaba:** Facebook recibía solo el video y el texto. Se contaba con la portada como primer cuadro, pero los videos de molde no la llevan pegada. En YouTube, si la miniatura fallaba (22 veces; la última, Carlos Bianchi el 31/12), no se volvía a probar ni quedaba el motivo.
@@ -1072,7 +1082,7 @@ Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min 
 
 ## Redes: la estrategia de moldes queda fija hasta nuevo aviso (14/12/2026, dueño)
 
-- Dueño: «De ahora en más vamos a mantener esta estrategia hasta nuevo aviso». Todo video sale de los 13 moldes aprobados (skill `hagamos-redes-comunicacion`) más 1 comercial de marca por día (formato 14, skill `hagamos-video-comercial`), con 6 por día hasta el 31/12 y 4 por día desde el 01/01/2027.
+- Dueño: «De ahora en más vamos a mantener esta estrategia hasta nuevo aviso». Todo video sale de los 12 moldes aprobados (skill `hagamos-redes-comunicacion`) más 1 comercial de marca por día (formato 14, skill `hagamos-video-comercial`), con 6 por día hasta el 31/12 y 4 por día desde el 01/01/2027.
 - «El 100% de los contenidos de hoy tienen que salir con la estrategia de este chat» (dueño, 14/12): los turnos de 08:00, 15:30 y 18:30 del 14/12 pasaron a piezas piloto aprobadas el 13/12 que no habían salido: La ciudad en números (Guía Michelin), Cómo hacer X sin sufrir (Feria de San Telmo) y Escapada sin auto (Baradero). Las viejas quedan en `content/social/retiradas/`. El 14/12 sale 100% en moldes.
 - Al 14/12, 4 de los turnos del 14 y 15/12 todavía eran formatos viejos del robot (mapa-barrio, ranking), porque el robot aún no arma los moldes solo. Eso es lo que falta.
 
@@ -1107,7 +1117,7 @@ Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min 
 ## Formato 14 (comercial de marca): el manifiesto sale el 14/12 a las 22:00 y dos skills nuevas (14/12/2026, dueño)
 
 - Pedido: «Este último vídeo quiero que salga mañana» → pieza 2026-12-14-4 (22:00, molde `marca`); el paseo de Balvanera que tenía ese turno quedó en `content/social/retiradas/`.
-- Skills: `hagamos-video-comercial` (formato 14) y `hagamos-redes-comunicacion` (los 13 formatos).
+- Skills: `hagamos-video-comercial` (formato 14) y `hagamos-redes-comunicacion` (los 12 formatos).
 - Locución del manifiesto: una sola línea discursiva que nombra a Buenos Aires (dueño: «la locución se rompe»).
 - «Absolutamente todo quiero que quede documentado» (dueño, 14/12): ficha por pieza en `remotion/moldes/piezas/`, respaldo de las fuentes fuera de git en `C:\Users\ACER\HAGAMOS_fuentes\video-comercial\` y créditos de fotos en el texto de la publicación.
 - Arreglo: un turno de molde corta la racha de «mismo formato editorial seguido» (`rotacionProblems`).
@@ -1766,7 +1776,7 @@ Las redes traían 10 personas por semana contra una meta de 565. Hallazgo: los c
 
 - El dueño pidió no usar siempre el modelo más potente sino el que convenga, sin que tenga que elegirlo él.
 - Regla en `CLAUDE.md` ("Modelo justo para cada tarea"): Haiku para buscar, leer y resumir; Sonnet para ejecutar
-  (los 13 agentes de `.claude/agents/` ya tenían `model: sonnet`); Opus solo para decidir y revisar (orquestador y
+  (los 12 agentes de `.claude/agents/` ya tenían `model: sonnet`); Opus solo para decidir y revisar (orquestador y
   conversación principal, que delega lo mecánico en subagentes más baratos).
 - Mismo día, el dueño: el ahorro de tokens vale **siempre**, con cualquier modelo o esfuerzo elegido en el chat
   (leer solo lo necesario, salidas cortas, skills solo si hacen falta, avisar si un pedido pide más esfuerzo).
@@ -3601,7 +3611,7 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
   no sumar CSS sin sacar otro. Medir en Search Console el 25/12.
 
 - **11/12 — Scorecard de producto** (`context/scorecard.md`): 12 aspectos de 1 a 10 con qué es un 10, promedio 4,5.
-  La Mejora diaria lo actualiza con datos y propone para la nota más baja + dos por rotación (los 13 en 6 días).
+  La Mejora diaria lo actualiza con datos y propone para la nota más baja + dos por rotación (los 12 en 6 días).
   De las 18 propuestas pendientes, 5 ya estaban resueltas por otra vía y la #12 se unió a la #21: quedan 12 para el dueño.
 - **11/12 — Herramientas de Claude**: inventario de skills y conectores; ya instalado alcanza para diseño y redes;
   descartados los de terceros pagos o que leen DMs (detalle y criterio en `DECISIONS.md`).
@@ -3745,7 +3755,7 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
   no sumar CSS sin sacar otro. Medir en Search Console el 25/12.
 
 - **11/12 — Scorecard de producto** (`context/scorecard.md`): 12 aspectos de 1 a 10 con qué es un 10, promedio 4,5.
-  La Mejora diaria lo actualiza con datos y propone para la nota más baja + dos por rotación (los 13 en 6 días).
+  La Mejora diaria lo actualiza con datos y propone para la nota más baja + dos por rotación (los 12 en 6 días).
   De las 18 propuestas pendientes, 5 ya estaban resueltas por otra vía y la #12 se unió a la #21: quedan 12 para el dueño.
 - **11/12 — Herramientas de Claude**: inventario de skills y conectores; ya instalado alcanza para diseño y redes;
   descartados los de terceros pagos o que leen DMs (detalle y criterio en `DECISIONS.md`).

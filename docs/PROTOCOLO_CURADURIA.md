@@ -214,6 +214,9 @@ en una cartelera secundaria (medio, blog, agregador, Songkick, Bandsintown) o en
   organizador que lo diga, el plan no entra hoy y queda en la bitácora para la próxima corrida.
 
 ## Hora de inicio: se busca y, si no aparece, el plan sale igual (dueño, 09/12/2026)
+**Cómo escribir el horario (30/12/2026):** la lista «Próximas funciones» de la ficha se arma leyendo `schedule`. Dos horas el mismo día van juntas («a las 14 y 18.30 h», no «a las 14 y a las
+18.30 h», que muestra solo la segunda). Si cambian según el día, una frase por día. No sumar el horario general del lugar al de una visita guiada.
+
 "Si las fichas no dicen hora de inicio pero dicen el día, tenemos que averiguarla en redes sociales y/o foros. Si no la
 encontramos, publicar el día igualmente. No puede quedar afuera el plan."
 1. Si la ficha oficial da el día pero no la hora, buscala en este orden: cuenta oficial del artista, la sala o el
