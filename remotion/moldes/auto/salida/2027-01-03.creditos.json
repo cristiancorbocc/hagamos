@@ -1,0 +1,141 @@
+{
+ "fotos": {
+  "ent": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-6194029",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "par": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-6896179",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "piz": {
+   "medida": [
+    2400,
+    1605
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-7763042",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "asa": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-6941315",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "pi2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-6710718",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "fer": {
+   "medida": [
+    2400,
+    1602
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-8775399",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "fe2": {
+   "medida": [
+    1601,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-8473117",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "le1": {
+   "medida": [
+    2400,
+    1601
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-11209019",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "le2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5182979",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "le3": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5416322",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "cu1": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-8994700",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "cu2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-10880677",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Electro Sketch",
+  "credito": "Música: «Electro Sketch», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
