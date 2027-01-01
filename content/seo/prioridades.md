@@ -26,6 +26,20 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
    ferias de comida. Mismo control de siempre: demanda real, 6 lugares o más con fuente, y nada que repita
    `planes-distintos-en-buenos-aires` ni `bares-tematicos-y-ocultos-en-buenos-aires` (esas se mejoran, no se duplican).
 
+## 2027-01-01 (viernes): ronda diaria
+
+**Meta:** diciembre cerró con 1.858 sesiones (base de enero) contra 2.000: 93 %, no llegó. La meta de enero es 2.230 (+20 %), unas 72 por día; ritmo de 7 días al 31/12: 1.138 sesiones en la semana (~163 por día), con Organic Search 820, IAs 543, directas 378 y redes 67 en 28 días. Search Console (02 a 30/12), clics / impr. / pos.: fin-de-ano 96 / 1.473 / 5,1; feriado-8-de-diciembre 70 / 1.253 / 8,5; este-finde 62 / 983 / 8,4 (se mide el 10/01); home 43 / 590 / 12,8; finde-2-y-3-de-enero 28 / 303 / 6,2 (CTR 9,2 %); piletas 25 / 1.040 / 8,8 (07/01); gratis 22 / 575 / 10,3 (13/01); enero-2027 16 / 290. **Bing:** `bing.json` generado hoy, al día; volumen mínimo.
+
+**Auditoría técnica:** 0 errores y 1 aviso al arrancar: `/agenda/feriado-8-de-diciembre` huérfana (su mes, diciembre-2026, dejó de tener ruta y la fecha quedó a 340 días), justo la página con más clics después de fin-de-ano.
+
+**GEO (WebSearch, 01/01):** para "qué hacer este fin de semana en Buenos Aires 2 y 3 de enero 2027" salen Meteored (guías de 2026), Time Out, Canal 26 y el buscador de Turismo BA; nadie tiene el finde 2027. chehagamos.com no aparece; nuestra `/agenda/finde-2-y-3-de-enero` ya rinde 9,2 % de CTR en pos. 6,2.
+
+**Cerré hoy:** técnica: `MonthPage` enlaza las fechas del mes que acaba de cerrarse ("Fechas del mes pasado") desde el primer mes de la agenda: 0 huérfanas. Datos/GEO: el resumen de `/agenda/hoy` nombra tres planes puntuales del día ("Entre los primeros: …"), lo que hacen las páginas que citan las IAs para "qué hacer hoy" (medir 15/01: hoy 37 impr. pos. 13,7). `npm run check` en verde.
+
+**Próximas 3:** (1) 03/01 y 04/01: `/agenda/ano-nuevo`, fin-de-ano y blog de Carnaval; 06/01 diciembre-2026 ya no existe: medir lo que hereda; 07/01 piletas y Reyes; (2) 13/01 `/agenda/gratis` (M-3012); (3) Carnaval 8 y 9/02, San Valentín y hubs de entretenimiento pago y noche (tarea fija 7) con ≥ 6 lugares con fuente.
+
+**Bitácora:** diciembre: orgánico 820 + IAs 543 = 75 % de las sesiones; las IAs crecieron de 378 a 543 en tres días de lectura. Las páginas de fecha con día exacto siguen siendo lo que más cliquea (fin-de-ano 96 clics, finde-2-y-3 9,2 %). Un mes sin ruta deja huérfanas a las fechas que solo colgaban de él: hay que revisar el 01 de cada mes.
+
 ## 2026-12-31: alarma de indexación `/agenda/finde-6-y-7-de-febrero`
 
 "Rastreada: actualmente sin indexar" (último rastreo 24/12). En producción: 200, canónica propia, index/follow, 96 planes y en el sitemap. `/agenda/finde-13-y-14-de-febrero`, con los mismos enlaces (febrero-2027 y 48 fichas cada una), está indexada: es decisión de Google sobre una página a 37 días, no un error técnico. Faltaba el enlace natural (es el finde de Carnaval): sumado desde `/agenda/carnaval` y `/agenda/findes-largos`. No se pidió indexación (necesita el OK del dueño). Volver a mirar el 07/01 en `indexacion.json`.

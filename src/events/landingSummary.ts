@@ -125,7 +125,10 @@ export function landingSummary(landing: Landing, events: readonly AgendaEvent[],
   const free = list.filter((e) => e.free === true);
   const cats = join(top.map(([c, n]) => `${n} de ${(CATEGORY_INFO[c]?.label ?? c).toLowerCase()}`));
   const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}, por ejemplo ${join(free.slice(0, 2).map(label))}.` : '';
-  const text = `${when} hay ${plural(list.length, 'actividad', 'actividades')} en ${plural(cuantosLugares(list), 'lugar', 'lugares')} de la Ciudad de Buenos Aires${cats ? `, entre ellas ${cats}` : ''}.${freeText} Todas, abajo, con su fuente oficial.`;
+  // /agenda/hoy (01/01/2027, GEO: las IAs citan a quien nombra planes concretos del día): tres planes puntuales de la lista.
+  const ejemplos = landing.when === 'today' ? sortByNext(list.filter((e) => !e.recurring), today).slice(0, 3).map(label) : [];
+  const ejemplosText = ejemplos.length === 3 ? ` Entre los primeros: ${join(ejemplos)}.` : '';
+  const text = `${when} hay ${plural(list.length, 'actividad', 'actividades')} en ${plural(cuantosLugares(list), 'lugar', 'lugares')} de la Ciudad de Buenos Aires${cats ? `, entre ellas ${cats}` : ''}.${ejemplosText}${freeText} Todas, abajo, con su fuente oficial.`;
 
   const corto = `${plural(list.length, 'plan', 'planes')} en ${plural(cuantosLugares(list), 'lugar', 'lugares')}${free.length > 0 ? `, ${free.length} gratis` : ''}.`;
 
