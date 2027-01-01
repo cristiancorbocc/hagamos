@@ -16,8 +16,10 @@
     "skip": true
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "caricatura": {
+      "fondo": "naranja",
+      "encuadre": "dos"
+    }
   },
   "link": "https://www.chehagamos.com/lugares/don-julio",
   "piezaDelDueno": {
@@ -58,7 +60,7 @@
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
     "posicion": 4,
-    "total": 5,
+    "total": 6,
     "rol": "sigue"
   },
   "contexto": {

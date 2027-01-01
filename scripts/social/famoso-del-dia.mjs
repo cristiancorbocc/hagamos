@@ -21,6 +21,10 @@ const VERBO = { nacio: ['nació', 'NACIÓ EN'], 'se-crio': ['se crió', 'SE CRI�
 /** Temas de Incompetech con ritmo de juego (CC BY 4.0), guardados en remotion/moldes/auto/musica. */
 export const MUSICA = ['Quirky Dog', 'Hyperfun', 'Fluffing a Duck', 'Groove Grove', 'Who Likes to Party', 'Dance Monster', 'Disco con Tutti', 'Marty Gots a Plan', 'Rynos Theme', 'Cipher', 'Neon Laser Horizon', 'Newer Wave'];
 
+/** Segundos reales de reloj para contestar (dueño, 01/01/2027: «para adivinar da un poco más de tiempo»; antes 1,8).
+ * En las marcas va con decimal («@v1-3.0»): sin él, el armador lee «v1-3» como nombre. */
+export const PENSAR = 3;
+
 /** Para el gancho: nombres que casi cualquiera ubica (primer duelo del video). */
 const CONOCIDOS = new Set('gustavo-cerati andres-calamaro pappo vicentico pedro-aznar sandro diego-torres valeria-lynch wos tini david-lebon alejandro-lerner sandra-mihanovich juanse chano paco-amoroso dillom ricardo-darin norma-aleandro cecilia-roth leonardo-sbaraglia luisana-lopilato china-suarez florencia-pena graciela-alfano soledad-silveyra enrique-pinti tato-bores juan-carlos-calabro minguito ricardo-fort luciana-salazar arturo-puig florencia-bertotti romina-yan araceli-gonzalez gaston-pauls pablo-rago dolores-fonzi andrea-del-boca juana-viale jorge-guinzburg diego-simeone javier-saviola juan-pablo-sorin nicolas-otamendi luis-scola hugo-porta agustin-pichot'.split(' '));
 
@@ -58,7 +62,7 @@ export function armarFamoso({ fecha, hora, stem, usados = {}, musicaUsada = {}, 
     elegidos.forEach((f, i) => {
       const [verbo, cartel] = VERBO[f.vinculo ?? 'nacio'];
       const q = `en qué barrio ${verbo} ${f.nombre}?`;
-      segs.push({ k: `c${i + 1}`, ...(i ? {} : { at: 0.05 }), gap: 1.9, minBeats: 4, texto: i === 0 ? `¿En${q.slice(2)}` : i === 1 ? `¿Y ${q}` : `La última: ¿${q}` });
+      segs.push({ k: `c${i + 1}`, ...(i ? {} : { at: 0.05 }), gap: PENSAR + 0.1, minBeats: 4, texto: i === 0 ? `¿En${q.slice(2)}` : i === 1 ? `¿Y ${q}` : `La última: ¿${q}` });
       segs.push({ k: `v${i + 1}`, pad: 0.12, gap: 0.4, minBeats: 5, texto: `${verbo[0].toUpperCase()}${verbo.slice(1)} en ${f.barrio}${f.vinculo === 'nacio' ? `, en ${anio(f)}` : ''}.` });
       const opciones = mezclar([f.barrio, ...mezclar(barrios.filter((b) => b !== f.barrio), r).slice(0, 2)], r);
       items.push({ pregunta: `¿EN QUÉ BARRIO ${verbo.toUpperCase()}?`, nombre: f.nombre, sub: f.disciplina, opciones, correcta: opciones.indexOf(f.barrio), geo: f.barrio, etiqueta: cartel, dato: f.vinculo === 'nacio' ? `EN ${anio(f)}` : f.nombre.toUpperCase() });
@@ -80,10 +84,11 @@ export function armarFamoso({ fecha, hora, stem, usados = {}, musicaUsada = {}, 
     }
     elegidos = pares.flat();
     pares.forEach((par, i) => {
-      const [gana, otro] = [...par].sort((a, b) => a.nacio.localeCompare(b.nacio));
+      const [gana] = [...par].sort((a, b) => a.nacio.localeCompare(b.nacio));
       const q = `${par[0].nombre} o ${par[1].nombre}?`;
-      segs.push({ k: `c${i + 1}`, ...(i ? {} : { at: 0.05 }), gap: 1.9, minBeats: 4, texto: i === 0 ? `¿Quién nació primero, ${q}` : i === 1 ? `¿Y quién nació antes, ${q}` : `La última: ¿${q}` });
-      const cuenta = [`${gana.nombre} nació en ${anio(gana)}, y ${otro.nombre}, en ${anio(otro)}.`, `Ganó ${gana.nombre}, que es de ${anio(gana)}; ${otro.nombre} es de ${anio(otro)}.`, `Fue ${gana.nombre}, en ${anio(gana)}, y ${otro.nombre} llegó en ${anio(otro)}.`];
+      segs.push({ k: `c${i + 1}`, ...(i ? {} : { at: 0.05 }), gap: PENSAR + 0.1, minBeats: 4, texto: i === 0 ? `¿Quién nació primero, ${q}` : i === 1 ? `¿Y quién nació antes, ${q}` : `La última: ¿${q}` });
+      // La voz dice solo quién ganó; los dos meses y años quedan en pantalla (así entran los 3 segundos en el tope de 45).
+      const cuenta = [`Nació primero ${gana.nombre}, en ${anio(gana)}.`, `Ganó ${gana.nombre}, que es de ${anio(gana)}.`, `Fue ${gana.nombre}, en ${anio(gana)}.`];
       segs.push({ k: `v${i + 1}`, pad: 0.12, gap: 0.4, minBeats: 5, texto: cuenta[i] });
       items.push({ pregunta: '¿QUIÉN NACIÓ PRIMERO?', opciones: par.map((f) => f.nombre), subs: par.map((f) => `${mesDe(f)} de ${anio(f)}`), correcta: par.indexOf(gana), etiqueta: 'NACIÓ PRIMERO', dato: '' });
     });
@@ -98,7 +103,7 @@ export function armarFamoso({ fecha, hora, stem, usados = {}, musicaUsada = {}, 
     const primera = { nacio: `Nací en ${f.barrio}, en ${anio(f)}.`, 'se-crio': `Nací en ${anio(f)} y me crié en ${f.barrio}.`, vivio: `Nací en ${anio(f)} y viví en ${f.barrio}.` }[f.vinculo ?? 'nacio'];
     const pistas = [primera, ...tres];
     segs.push({ k: 'c1', at: 0.05, gap: 0.3, texto: '¿Quién soy? Te doy cuatro pistas y me tenés que adivinar.' });
-    pistas.forEach((p, i) => segs.push({ k: `p${i + 1}`, pad: 0.1, gap: i === 3 ? 2.0 : 0.45, minBeats: 4, texto: p }));
+    pistas.forEach((p, i) => segs.push({ k: `p${i + 1}`, pad: 0.1, gap: i === 3 ? PENSAR + 0.1 : 1.1, minBeats: 4, texto: p }));
     segs.push({ k: 'v1', pad: 0.12, gap: 0.5, minBeats: 5, texto: `¡Soy ${f.nombre}!` });
     items.push({ pregunta: '¿QUIÉN SOY?', opciones: [f.nombre], correcta: 0, pistas, tPistas: pistas.map((_, i) => `@p${i + 1}`), geo: f.barrio, etiqueta: 'SOY', dato: `${VERBO[f.vinculo ?? 'nacio'][1]} ${f.barrio.toUpperCase()}` });
     gancho = '¿Quién soy? Cuatro pistas y un famoso porteño para adivinar.';
@@ -108,7 +113,7 @@ export function armarFamoso({ fecha, hora, stem, usados = {}, musicaUsada = {}, 
   }
 
   const n = items.length;
-  items.forEach((x, i) => Object.assign(x, { tClaim: `@c${i + 1}`, tCount: `@v${i + 1}-1.8`, tVer: `@v${i + 1}`, tFin: i + 1 < n ? `@c${i + 2}` : '@gratis' }));
+  items.forEach((x, i) => Object.assign(x, { tClaim: `@c${i + 1}`, tCount: `@v${i + 1}-${PENSAR.toFixed(1)}`, tVer: `@v${i + 1}`, tFin: i + 1 < n ? `@c${i + 2}` : '@gratis' }));
   const G = [
     'Esto es Famoso por barrio, un juego totalmente gratis para jugar en familia y con amigos.',
     'Así se juega a Famoso por barrio. Es totalmente gratis y se juega en familia o con amigos.',

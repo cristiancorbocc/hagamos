@@ -169,7 +169,7 @@ async function fotoCommons(archivo, destino) {
   const md = info.extmetadata ?? {};
   const lic = sinHtml(md.LicenseShortName?.value);
   if (!/^(CC0|Public domain|CC BY(-SA)? [\d.]+)/i.test(lic)) throw new Error(`licencia no apta para «${archivo}»: ${lic}`);
-  const autor = sinHtml(md.Artist?.value).replace(/^I´?m the owner of this work, User:/, '').replace(/^(?:unknown author\s*)+$/i, 'autor desconocido');
+  const autor = sinHtml(md.Artist?.value).replace(/^I´?m the owner of this work, User:/, '').replace(/^Taken by the uploader,\s*/i, '').replace(/^w:\w+:(?:User|Usuario):/i, '').replace(/^(?:unknown author\s*)+$/i, 'autor desconocido');
   // Sin autor no hay crédito limpio (dueño: «© chico» con nombre): esa foto no entra.
   if (!/^(CC0|Public domain)/i.test(lic) && (!autor || /unknown author|desconocido/i.test(autor))) throw new Error(`«${archivo}» no tiene autor para el crédito`);
   const { buf } = await conReintentos(`foto ${archivo}`, () => safeDownload(info.thumburl ?? info.url, { headers: UA }));

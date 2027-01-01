@@ -1,0 +1,25 @@
+{
+  "guion": "ebbb242f441b8b73",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3701093,
+  "seconds": 42.5,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-31",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2027-01-01T05:04:14.196Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "b6156bb7a909fb46c9952b7f6230423e041c1b8c29830cb2031d800dfa0fd189"
+}

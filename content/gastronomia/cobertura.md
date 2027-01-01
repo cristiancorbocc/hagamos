@@ -1,4 +1,4 @@
-# Cobertura de comer y beber (2026-12-30)
+# Cobertura de comer y beber (2026-12-31)
 
 Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso: `docs/PLAN_GASTRONOMIA.md`.
 

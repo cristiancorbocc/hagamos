@@ -254,5 +254,12 @@ export function findesListados(today: string, cuenta: (cuando: string) => number
   return fechasCercanas(today, DIAS_ANTES, true).filter((x) => x.fecha.finde && cuenta(cuandoDe(x.fecha, x.date)) >= MINIMO_ACTIVIDADES);
 }
 
+/**
+ * El finde listado que cae dentro de un fin de semana largo (31/12/2026: el 6 y 7 de febrero es el arranque de
+ * Carnaval y no lo enlazaban ni /agenda/carnaval ni /agenda/findes-largos).
+ */
+export const findesEntre = (from: string, to: string, today: string, cuenta: (cuando: string) => number): Array<{ fecha: FechaEspecial; date: string }> =>
+  findesListados(today, cuenta).filter((x) => x.date >= from && x.date <= to);
+
 /** Findes que ya pasaron: su ruta no tiene más página y redirige a la del finde que viene (scripts/prerender.mjs). */
 export const findesPasados = (today: string): string[] => FECHAS.filter((f) => f.finde && proximaFecha(f, today) === null).map((f) => f.slug);

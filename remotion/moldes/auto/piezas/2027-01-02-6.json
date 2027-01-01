@@ -26,28 +26,28 @@
   {
    "k": "p1",
    "pad": 0.1,
-   "gap": 0.45,
+   "gap": 1.1,
    "minBeats": 4,
    "texto": "Nací en Almagro, en 1967."
   },
   {
    "k": "p2",
    "pad": 0.1,
-   "gap": 0.45,
+   "gap": 1.1,
    "minBeats": 4,
    "texto": "La Legislatura me nombró Ciudadano Ilustre."
   },
   {
    "k": "p3",
    "pad": 0.1,
-   "gap": 0.45,
+   "gap": 1.1,
    "minBeats": 4,
    "texto": "El Ballet de Stuttgart me invitó a reponer mi versión de Don Quijote."
   },
   {
    "k": "p4",
    "pad": 0.1,
-   "gap": 2,
+   "gap": 3.1,
    "minBeats": 4,
    "texto": "Dirigí el Ballet Estable del Teatro Colón."
   },
@@ -98,7 +98,7 @@
     "etiqueta": "SOY",
     "dato": "NACIÓ EN ALMAGRO",
     "tClaim": "@c1",
-    "tCount": "@v1-1.8",
+    "tCount": "@v1-3.0",
     "tVer": "@v1",
     "tFin": "@gratis"
    }

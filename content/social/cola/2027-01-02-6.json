@@ -57,14 +57,16 @@
     "fecha": "2026-12-31"
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "caricatura": {
+      "fondo": "petroleo",
+      "encuadre": "manos"
+    }
   },
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
     "posicion": 3,
-    "total": 5,
+    "total": 6,
     "rol": "sigue"
   }
 }

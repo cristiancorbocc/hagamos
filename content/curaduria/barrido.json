@@ -1,8 +1,8 @@
 {
  "nota": "Último barrido de ticketeras y salas del curador. Lo escribe scripts/barrido-curador.mjs; lo mira el parte del orquestador.",
- "fecha": "2026-12-30",
- "abrieron": 41,
- "total": 49,
+ "fecha": "2027-01-01",
+ "abrieron": 73,
+ "total": 82,
  "fuentes": [
   {
    "id": "fever",
@@ -68,7 +68,7 @@
   {
    "id": "niceto",
    "estado": "abrio",
-   "via": "firecrawl"
+   "via": "directo"
   },
   {
    "id": "teatro-colon",
@@ -129,7 +129,7 @@
   {
    "id": "teatro-ciego",
    "estado": "abrio",
-   "via": "navegador"
+   "via": "directo"
   },
   {
    "id": "teatro-astral",
@@ -178,8 +178,9 @@
   },
   {
    "id": "tuentrada-gran-rex",
-   "estado": "abrio",
-   "via": "navegador"
+   "estado": "vacia",
+   "motivo": "solo 366 caracteres",
+   "via": "firecrawl"
   },
   {
    "id": "allaccess-vorterix",
@@ -235,10 +236,25 @@
   {
    "id": "hasta-trilce",
    "estado": "abrio",
-   "via": "navegador"
+   "via": "directo"
   },
   {
    "id": "el-camarin-de-las-musas",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "alianza-francesa",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "iic-ba",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "derecho-uba",
    "estado": "abrio",
    "via": "directo"
   },
@@ -251,6 +267,156 @@
    "id": "uniclub",
    "estado": "abrio",
    "via": "directo"
+  },
+  {
+   "id": "cuerda-mecanica",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "archibrazo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "portal-rojo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "gran-rivadavia",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "colon-fabrica",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "motogp-fantix",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "enigma-tickets",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "bombo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "mozarteum-argentino",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "fenix-entertainment",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "crobar",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "la-biblioteca-cafe",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "virasoro-bar",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "jazz-voyeur",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "df-entertainment",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-metropolitan",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "border",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "sala-orsai",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "nd-teatro",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-xirgu",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "taburete-comedia",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "artlab",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "eventbrite-la-silla",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "eventbrite-rie-palermo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "la-galera",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "casa-brandon",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "cultural-thames",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "teatro-astros",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "move-concerts",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "ake-music",
+   "estado": "abrio",
+   "via": "firecrawl"
   }
  ]
 }

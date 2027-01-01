@@ -75,8 +75,8 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 1,
-    "total": 2,
-    "rol": "abre"
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue"
   }
 }

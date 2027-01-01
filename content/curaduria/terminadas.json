@@ -664,6 +664,26 @@
     "fetchedAt": "2026-12-13"
   },
   {
+    "id": "teatrina-90u0nn",
+    "title": "Say No More 30 aniversario",
+    "description": "",
+    "category": "Música",
+    "venue": "La Fábrica en Vivo",
+    "address": "Fitz Roy 1245",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-29",
+    "end": "2026-12-29",
+    "schedule": "mar 29/12, 20:00 y 22:30 h. Confirmá en Teatrina.",
+    "sourceUrl": "https://teatrina.com/obras/say-no-more-30-aniversario",
+    "sourceName": "Teatrina",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
+    "fetchedAt": "2026-12-28",
+    "pago": true
+  },
+  {
     "id": "cur-candlelight-clasicos-rock-aca",
     "title": "Candlelight: clásicos del rock",
     "description": "Concierto de una hora a la luz de las velas con clásicos del rock, en el Auditorio Carman del Automóvil Club Argentino.",
@@ -723,26 +743,6 @@
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
     "fetchedAt": "2026-12-13"
-  },
-  {
-    "id": "teatrina-90u0nn",
-    "title": "Say No More 30 aniversario",
-    "description": "",
-    "category": "Música",
-    "venue": "La Fábrica en Vivo",
-    "address": "Fitz Roy 1245",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-29",
-    "end": "2026-12-29",
-    "schedule": "mar 29/12, 20:00 y 22:30 h. Confirmá en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/say-no-more-30-aniversario",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2026-12-28",
-    "pago": true
   },
   {
     "id": "cur-escuela-oficios-teatrales-muestra-ribera",

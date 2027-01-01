@@ -70,7 +70,10 @@ function findeSummary(landing: Landing, f: FechaEspecial, events: readonly Agend
   const fechas = `${Name} de ${year} (sábado ${sab.slice(8).replace(/^0/, '')} y domingo ${dom.slice(8).replace(/^0/, '')})`;
   const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}, por ejemplo ${join(free.slice(0, 3).map(label))}.` : '';
   const text = `${fechas} trae ${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente en la Ciudad de Buenos Aires${cats ? `, entre ellos ${cats}` : ''}.${freeText} Abajo están todos, con horario, lugar y enlace a la fuente oficial.`;
-  const description = `${Name} de ${year} en Buenos Aires: ${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente${cats2 ? `, entre ellos ${cats2}` : ''}.`;
+  const base = `${Name} de ${year} en Buenos Aires: ${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente${cats2 ? `, entre ellos ${cats2}` : ''}.`;
+  // Dato que se cliquea (31/12/2026): cuántos son gratis, solo si entra en los 160 caracteres de la descripción.
+  const gratisDato = free.length > 0 ? ` ${free.length} ${free.length === 1 ? 'es gratis' : 'son gratis'}.` : '';
+  const description = base.length + gratisDato.length <= 160 ? base + gratisDato : base;
   const en = enFecha(f);
   const faq: LandingSummary['faq'] = [
     {

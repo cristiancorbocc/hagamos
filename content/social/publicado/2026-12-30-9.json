@@ -8,8 +8,34 @@
     "link_final": "https://www.chehagamos.com/fb/agenda/fin-de-ano"
   },
   "youtube": {
-    "omitido": "se quedó sin YouTube: venció su ventana (6 h desde las 23:00, nunca de otro día) sin subir",
-    "recuperable": true,
-    "at": "2026-12-31T11:01:27.111Z"
+    "id": "Bgn_Ioj42bg",
+    "url": "https://www.youtube.com/shorts/Bgn_Ioj42bg",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-31T18:31:40.989Z",
+    "titulo": "4 fiestas en Buenos Aires para la madrugada de Año Nuevo #Shorts",
+    "huella": "chehagamos-2026-12-30-9",
+    "texto_final": "1. Club 69, en Niceto Club (Palermo), desde las 23:59. +18.\n2. The Factory, techno en Saldías Arena, de 23:55 a 8:00. +18.\n3. Matador en vivo, en Bali (Costanera), desde las 23:59.\n4. Chana Club (Puerto Madero), después de las 2 de la madrugada.\n\nSon con entrada: confirmá horario y edad mínima en la fuente antes de ir. Si tomás, no manejes. Fotos ilustrativas. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Club Diver», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels\n\n#buenosaires #fiestas #planes",
+    "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7725491184222668801",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-31T15:31:38.230Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "threads": {
+    "id": "18292675978292306",
+    "permalink": "https://www.threads.com/@chehagamos/post/DhoMsZ3TPBX",
+    "mode": "video",
+    "clave": "texto:2e187ea954e638a5",
+    "at": "2026-12-31T21:31:46.948Z",
+    "texto_final": "¿Salís después del brindis de Año Nuevo? Para la madrugada del 1 de enero hay Club 69 en Niceto Club, The Factory en Saldías Arena, Matador en vivo en Bali y Chana Club en Puerto Madero. Son con entrada: confirmá antes de ir. ¿Con quién vas?\n\nhttps://www.chehagamos.com/th/agenda/fin-de-ano",
+    "link_final": "https://www.chehagamos.com/th/agenda/fin-de-ano"
   }
 }

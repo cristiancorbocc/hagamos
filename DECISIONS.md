@@ -4,12 +4,8 @@
 
 - **Qué entra:** colonias gratis en los polideportivos Santojanni (Liniers) y Dorrego (Mataderos), el museo y estadio de Argentinos Juniors (Villa General Mitre), taller de pintura, dibujo en
   Recoleta, clase de prueba de cerámica en Caballito, tour en bici por el sur y noche de danza en Belgrano. El catálogo pasa a 278.
-- **Horarios corregidos (12 fichas publicadas el mismo día):** la lista «Próximas funciones» sale sola del texto del horario. Con «a las 14 y a las 18.30 h» mostraba solo la segunda hora, y en el
+- **Horarios corregidos (12 fichas publicadas el mismo día y, al traer main el 01/01/2027, Peña Sin Cadenas en Hasta Trilce):** la lista «Próximas funciones» sale sola del texto del horario. Con «a las 14 y a las 18.30 h» mostraba solo la segunda hora, y en el
   Museo Xul Solar tomó el horario del museo en vez del de la visita. Se escribe «a las 14 y 18.30 h», una frase por día, y sin sumar el horario general del lugar.
-- **Control en rojo del 31/12:** el paso `seguridad` frenaba main desde las 0:54 por avisos nuevos de npm en dos paquetes que usan las herramientas, no el sitio: `js-yaml` (pasa a 4.3.3) y `ws`
-  en `remotion/` (pasa a 8.23.4 con `overrides`, porque la última versión de Remotion todavía trae la 8.23.0; sacarlo cuando la suba). La subida del sitio no depende de ese paso.
-- **Foto repetida en la portada:** «Boom Play» salía en «Los 3 de hoy» y otra vez en «Últimos días». Se aplica el arreglo que la revisión de UX del 31/12 dejó probado y que no entraba por el
-  peso: «Últimos días» no repite lo que ya está arriba.
 - **Barrios:** Liniers y Villa General Mitre dejan de estar en cero. Siete siguen sin nada: Monte Castro, Parque Chas, Villa del Parque, Villa Lugano, Villa Pueyrredón, Villa Real y Villa
   Santa Rita. No se inventa ni se carga una feria de alimentos como si fuera una salida.
 - **Próximo:** a mediados de enero, corsos del Carnaval 2027 y partidos de local con día y hora, que es lo que puede llenar esos barrios.
@@ -52,6 +48,14 @@
 - **Firecrawl y Meta (dueño, 30/12):** «me gustaría que Firecrawl sirva para la web solamente. Si podemos hacerlo con Meta, hagámoslo con Meta», con «cuidado de no usar la
   API muchas veces». Esta búsqueda no usó ninguno de los dos y las cuentas de Instagram por noche no cambian.
 - **Registro:** `content/curaduria/radar-fuentes.md` (sumadas, en receso, descartadas y sin comprobar) y `radar-busquedas.md` (621 búsquedas hechas).
+
+## Redes: la portada sale de su video, y más tiempo para adivinar (01/01/2027)
+
+- **Dueño:** «tenés que armar las portadas acorde a los videos». La primera tanda del 2/1 eran chistes sueltos y no se entendía el plan.
+- **Regla:** se lee el guion primero. El título es el gancho del video, el dibujo muestra lo que el video muestra y el chiste queda en el remate.
+  Los edificios se dibujan mirando fotos reales. Las seis del 2/1, aprobadas: «Ok todos».
+- **Famoso por barrio:** «para adivinar da un poco más de tiempo». El reloj del video pasa de 1,8 a 3 segundos reales (`PENSAR`, en
+  `famoso-del-dia.mjs`) y hay 1,1 entre pista y pista. En los duelos la voz dice solo quién ganó, para no pasar los 45 segundos.
 
 ## Redes: portadas con caricaturas propias desde el 01/01/2027 (29 y 30/12/2026; estilo y seis primeras aprobadas)
 

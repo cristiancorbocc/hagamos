@@ -33,38 +33,38 @@
       "at": 0,
       "pad": 0.02,
       "gap": 0.3,
-      "texto": "¿Querés adrenalina hoy? Tres planes distintos: Aeropark, en Flores; Laser Games, en Caballito; y GridX Kart Experience, en Lanús."
+      "texto": "¿Querés adrenalina hoy? Tres planes distintos: Aeropark, Laser Games y GridX."
     },
     {
       "k": "uno",
       "gap": 0.35,
       "minBeats": 7,
-      "texto": "Uno: trepá la pared de escalada y cruzá puentes colgantes en Aeropark, un parque de cuarenta y tres desafíos en altura, en Flores."
+      "texto": "Uno: trepá la pared de escalada y cruzá puentes colgantes en Aeropark, en Flores: son cuarenta y tres desafíos en altura."
     },
     {
       "k": "dos",
       "gap": 0.35,
       "minBeats": 7,
-      "texto": "Y dos: jugá laser tag por equipos en Laser Games, en Caballito, en un laberinto láser, con partidas de noventa minutos."
+      "texto": "Dos: jugá laser tag por equipos en Laser Games, en Caballito: hay un laberinto láser y partidas de noventa minutos."
     },
     {
       "k": "tres",
       "gap": 0.35,
       "minBeats": 7,
-      "texto": "Y tres: largá una carrera de karting en GridX Kart Experience, en Lanús, en una pista de cuatrocientos veinte metros con tramos bajo techo y al aire libre."
+      "texto": "Y tres: largá una carrera de karting en GridX Kart Experience, en Lanús: cuatrocientos veinte metros con tramos bajo techo y al aire libre."
     },
     {
       "k": "yapa",
       "gap": 0.35,
       "minBeats": 6,
-      "texto": "De yapa: Aeropark, Laser Games y GridX abren los sábados, según sus sitios oficiales."
+      "texto": "De yapa: los tres abren los sábados, según sus sitios oficiales."
     },
     {
       "k": "fin",
       "pad": 0.15,
       "gap": 0.35,
       "minBeats": 6,
-      "texto": "Se paga la entrada y conviene reservar. Guardalo y mandáselo a quien nunca se anima."
+      "texto": "Se paga la entrada y conviene reservar. Mandáselo a quien nunca se anima."
     },
     {
       "k": "cierre",
@@ -291,15 +291,15 @@
       "chips": [
         {
           "t": "AEROPARK",
-          "en": "@yapa:Aeropark"
+          "en": "@yapa:tres"
         },
         {
           "t": "LASER GAMES",
-          "en": "@yapa:Laser"
+          "en": "@yapa:abren"
         },
         {
           "t": "GRIDX",
-          "en": "@yapa:GridX"
+          "en": "@yapa:sábados"
         }
       ],
       "planos": [
@@ -344,23 +344,23 @@
       "segmentos": [
         {
           "k": "intro",
-          "texto": "¿Querés adrenalina hoy? Hay tres planes distintos en Buenos Aires: Aeropark, en Flores; Laser Games, en Caballito; y GridX Kart Experience, en Lanús."
+          "texto": "¿Querés adrenalina hoy? Hay tres planes distintos: Aeropark, Laser Games y GridX."
         },
         {
           "k": "uno",
-          "texto": "Primero, trepá la pared de escalada y cruzá puentes colgantes en Aeropark, un parque de cuarenta y tres desafíos en altura, en Flores."
+          "texto": "Primero, trepá la pared de escalada y cruzá puentes colgantes en Aeropark, en Flores: son cuarenta y tres desafíos en altura."
         },
         {
           "k": "dos",
-          "texto": "Después, jugá laser tag por equipos en Laser Games, en Caballito, en un laberinto láser, con partidas de noventa minutos."
+          "texto": "Después, jugá laser tag por equipos en Laser Games, en Caballito: hay un laberinto láser y partidas de noventa minutos."
         },
         {
           "k": "tres",
-          "texto": "Y para cerrar, largá una carrera de karting en GridX Kart Experience, en Lanús, en una pista de cuatrocientos veinte metros con tramos bajo techo."
+          "texto": "Y para cerrar, largá una carrera de karting en GridX Kart Experience, en Lanús: cuatrocientos veinte metros con tramos bajo techo y al aire libre."
         },
         {
           "k": "yapa",
-          "texto": "Aeropark, Laser Games y GridX abren los sábados, según sus sitios oficiales."
+          "texto": "Los tres abren los sábados, según sus sitios oficiales."
         },
         {
           "k": "fin",
@@ -377,7 +377,7 @@
       "segmentos": [
         {
           "k": "intro",
-          "texto": "¿Querés adrenalina hoy en Buenos Aires? Hay tres planes distintos con entrada paga: Aeropark, en Flores; Laser Games, en Caballito; y GridX Kart Experience, en Lanús."
+          "texto": "¿Querés adrenalina hoy en Buenos Aires? Hay tres planes distintos con entrada paga: Aeropark, Laser Games y GridX."
         },
         {
           "k": "uno",
@@ -385,7 +385,7 @@
         },
         {
           "k": "dos",
-          "texto": "Y dos: jugá laser tag por equipos en Laser Games, en Caballito, en un laberinto láser, con partidas de noventa minutos desde los seis años."
+          "texto": "Dos: jugá laser tag por equipos en Laser Games, en Caballito, en un laberinto láser, con partidas de noventa minutos desde los seis años."
         },
         {
           "k": "tres",
@@ -393,7 +393,7 @@
         },
         {
           "k": "yapa",
-          "texto": "De yapa: Aeropark, Laser Games y GridX abren los sábados, según sus sitios oficiales."
+          "texto": "De yapa: los tres abren los sábados, según sus sitios oficiales."
         },
         {
           "k": "fin",

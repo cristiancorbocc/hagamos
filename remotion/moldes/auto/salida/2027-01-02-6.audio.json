@@ -1,10 +1,13 @@
 {
- "estado": "bien",
+ "estado": "revisar",
  "coincide": 99,
  "graves": [],
- "revisar": [],
- "segundos": 32.6,
- "volumen": -24.3,
- "pico": -5.7,
- "oye": "¿Quién soy? Te doy cuatro pistas y me tenés que adivinar. Nací en Almagro, en 1967. La legislatura me nombró ciudadano ilustre. El ballet de Stuttgart me invitó a reponer mi versión de Don Quijote. Dirigí el ballet estable del Teatro Colón. Soy Maximiliano Guerra. Así se juega a famoso por barrio. Es totalmente gratis y se juega en familia o con amigos. Junta a los tuyos y jugálo en Chagamos junto con Barra Juegos."
+ "revisar": [
+  "el guion dice «Ballet de» y se oye «valete»",
+  "el guion dice «Ballet» y se oye «valete»"
+ ],
+ "segundos": 35.8,
+ "volumen": -24.7,
+ "pico": -5.9,
+ "oye": "¿Quién soy? Te doy cuatro pistas y me tenés que adivinar. Nací en Almagro, en 1967. La legislatura me nombró ciudadano ilustre. El valete Stuttgart me invitó a reponer mi versión de Don Quijote. Dirigí el valete estable del Teatro Colón. Soy Maximiliano Guerra. Así se juega a famoso por barrio. Es totalmente gratis y se juega en familia o con amigos. Junta a los tuyos y jugálo en chagamos.com.barrajuegos."
 }
