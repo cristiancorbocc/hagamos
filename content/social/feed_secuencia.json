@@ -3,20 +3,6 @@
  "actualizado": "2027-01-01",
  "entradas": [
   {
-   "stem": "2026-12-23",
-   "date": "2026-12-23",
-   "publishAt": "12:30",
-   "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": "San Telmo",
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-24T02:58:58.123Z"
-  },
-  {
    "stem": "2026-12-23-6",
    "date": "2026-12-23",
    "publishAt": "15:30",
@@ -1009,6 +995,20 @@
    "serie": "finde-en-caba",
    "estado": "planificada",
    "at": "2026-12-31T09:26:03.222Z"
+  },
+  {
+   "stem": "2027-01-03-7",
+   "date": "2027-01-03",
+   "publishAt": "18:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2027-01-01T09:10:01.742Z"
   }
  ]
 }

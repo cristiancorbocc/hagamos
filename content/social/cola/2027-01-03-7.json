@@ -1,0 +1,63 @@
+{
+  "date": "2027-01-03",
+  "publishAt": "18:30",
+  "pillar": "Juegos",
+  "molde": "famoso-por-barrio",
+  "variante": "barrio",
+  "famosos": [
+    "alejandro-sabella",
+    "griselda-siciliani",
+    "luciano-castro"
+  ],
+  "estilo": "naranja",
+  "music": "ninguna",
+  "link": "https://www.chehagamos.com/juegos",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-29",
+    "que": "Famoso por barrio, una pieza por día (dueño, 29/12/2026). ¿En qué barrio nació Alejandro Sabella?",
+    "musica": "Música: «Fluffing a Duck», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://es.wikipedia.org/wiki/Alejandro_Sabella",
+    "https://es.wikipedia.org/wiki/Griselda_Siciliani",
+    "https://es.wikipedia.org/wiki/Luciano_Castro"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿En qué barrio nació Alejandro Sabella?",
+      "subtitle": "Famoso por barrio: gratis, en familia y con amigos"
+    },
+    {
+      "kind": "closing",
+      "title": "Famoso por barrio",
+      "subtitle": "chehagamos.com/juegos"
+    }
+  ],
+  "youtube": {
+    "title": "¿En qué barrio nació Alejandro Sabella? #Shorts",
+    "description": "¿En qué barrio nació Alejandro Sabella? ¿Y Griselda Siciliani y Luciano Castro? Tres rondas, tres opciones y tres segundos para contestar.\n\nEs una ronda de Famoso por barrio, nuestro juego totalmente gratis para jugar en familia y con amigos: de 2 a 4 equipos, en el celular o la compu y sin registrarse. https://www.chehagamos.com/juegos\n\nMúsica: «Fluffing a Duck», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #juegoenfamilia #trivia"
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿En qué barrio nació Alejandro Sabella?\n\n¿Y Griselda Siciliani y Luciano Castro? Tres rondas, tres opciones y tres segundos para contestar.\n\nEs una ronda de Famoso por barrio, nuestro juego totalmente gratis para jugar en familia y con amigos: de 2 a 4 equipos, en el celular o la compu y sin registrarse. Link en el perfil.\n\n¿Qué tanta cultura porteña tenés?\n\nRespuestas:\n1. Alejandro Sabella: nació en Palermo\n2. Griselda Siciliani: se crió en Villa Luro\n3. Luciano Castro: nació en Villa del Parque\n\nMúsica: «Fluffing a Duck», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #juegoenfamilia #trivia"
+  },
+  "facebook": {
+    "text": "¿En qué barrio nació Alejandro Sabella? ¿Y Griselda Siciliani y Luciano Castro? Tres rondas, tres opciones y tres segundos para contestar. Es una ronda de Famoso por barrio, nuestro juego totalmente gratis para jugar en familia y con amigos: de 2 a 4 equipos, en el celular o la compu y sin registrarse. ¿Qué tanta cultura porteña tenés? https://www.chehagamos.com/juegos"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿En qué barrio nació Alejandro Sabella?",
+    "caption": "¿En qué barrio nació Alejandro Sabella?\n\n¿Qué tanta cultura porteña tenés? El juego es gratis, para jugar en familia y con amigos: link en el perfil. #buenosaires #juegoenfamilia #trivia\n\nMúsica: «Fluffing a Duck», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2027-01-01"
+  }
+}
