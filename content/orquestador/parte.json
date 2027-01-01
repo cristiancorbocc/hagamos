@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-31T15:33:06.712Z",
+  "generadoEn": "2027-01-01T02:41:02.790Z",
   "fecha": "2026-12-31",
-  "hora": "12:33",
+  "hora": "23:41",
   "general": "🔴",
   "senales": [
     {
@@ -25,8 +25,8 @@
       "area": "Contenido",
       "nombre": "Curador de Escapadas (01:00)",
       "arregla": "curador-escapadas",
-      "estado": "🟢",
-      "nota": "al día"
+      "estado": "🔴",
+      "nota": "sin correr hace 45 h"
     },
     {
       "id": "curador-gastronomico",
@@ -119,7 +119,7 @@
   ],
   "turnos": {
     "estado": "🟢",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": []
   },
   "puntualidad": {
@@ -137,38 +137,38 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 375 ms) · 2386 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 323 ms) · 2400 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "1022 (▲ 299 %)"
+        "1021 (▲ 299 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "758 (▲ 289 %)"
+        "764 (▲ 292 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "74 %"
+        "75 %"
       ],
       [
         "Permanencia promedio",
-        "144 s (▼ 9 %)"
+        "149 s (▼ 6 %)"
       ],
       [
         "Meta del mes",
-        "1689 de 2000 (84.5 %) · ritmo 7 d 148/día · hace falta 311/día"
+        "1673 de 2000 (83.7 %) · ritmo 7 d 146/día · hace falta 327/día"
       ],
       [
         "↳ Google",
-        "369 sesiones (▲ 138 %) · 90 s · rebote 18 %"
+        "369 sesiones (▲ 138 %) · 90 s · rebote 17 %"
       ],
       [
         "↳ Bing",
-        "8 sesiones (=) · 52 s · rebote 50 %"
+        "8 sesiones (=) · 65 s · rebote 50 %"
       ],
       [
         "↳ Otros buscadores",
@@ -176,15 +176,15 @@
       ],
       [
         "↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude)",
-        "456 sesiones (▲ 1724 %) · 57 s · rebote 30 %"
+        "455 sesiones (▲ 1720 %) · 59 s · rebote 29 %"
       ],
       [
         "↳ Redes sociales",
-        "17 sesiones (▲ 13 %) · 67 s · rebote 35 %"
+        "17 sesiones (▲ 13 %) · 68 s · rebote 35 %"
       ],
       [
         "↳ Directo",
-        "184 sesiones (▲ 276 %) · 66 s · rebote 36 %"
+        "167 sesiones (▲ 241 %) · 66 s · rebote 30 %"
       ],
       [
         "↳ Las IAs mandan a",
@@ -196,12 +196,12 @@
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 1837 contra 2000."
+      "Meta del mes fuera de ritmo: proyección 1819 contra 2000."
     ]
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "1609 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · próximos 14 días: 91 % con hora (meta 90) y 61 % con costo confirmado (meta 80) · barrido de hoy: 74 de 82 fuentes abrieron · Firecrawl: quedan 407 de 1000 hasta el 06/01 (65 por día) · gasto del período por quién: curador 66, import-events 8, navegador 0 · lecturas gratis por el navegador propio: 168",
+    "nota": "1609 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · próximos 14 días: 91 % con hora (meta 90) y 61 % con costo confirmado (meta 80) · barrido de hoy: 74 de 82 fuentes abrieron · Firecrawl: quedan 407 de 1000 hasta el 06/01 (70 por día) · gasto del período por quién: curador 66, import-events 8, navegador 0 · lecturas gratis por el navegador propio: 168",
     "cuenta": {
       "total": 1609,
       "stand-up": 46,
@@ -221,13 +221,11 @@
   },
   "pedidos": [
     "👤 Para el dueño: `npm run check` falla en el control de peso del JS (150,2 kB contra el límite de 150 kB), sin relación con las escapadas; por eso hoy subo solo la bitácora y no las fechas `verified`. _(content/escapadas/bitacora.md)_",
-    "👤 Para el dueño: Kuro Kuma tiene menos de 2 años abierto (regla de trayectoria): decidir si se mantiene. _(content/gastronomia/bitacora.md)_",
+    "👤 Para el dueño: sigue pendiente decidir si Kuro Kuma (abrió en junio de 2025, menos de 2 años) se mantiene. _(content/gastronomia/bitacora.md)_",
     "👤 Para el dueño: antes del 16/01 alguien con red debería mirar a mano V_ONCE, The Argentine Experience (¿Gorriti o Fitz Roy?) y La Ópera (¿Bar Notable?). _(content/guardian/bitacora.md)_",
     "👤 Para el dueño: el tope de 150 kB de JS está al límite exacto y frena un arreglo de una línea; ¿subirlo 1 kB o que el robot achique más los datos de la portada? Propuesta (cambia la portada o el menú): sumar un enlace «Publicá tu evento» visible arriba (menú o bloque de la portada), no solo en el pie. _(content/ux/bitacora.md)_"
   ],
-  "avisos": [
-    "🟡 El repo es una copia corta (shallow): las edades pueden salir falsas. Corré `git fetch --unshallow` y repetí."
-  ],
+  "avisos": [],
   "relojes": [
     {
       "id": "agenda-diaria",
@@ -260,9 +258,9 @@
     {
       "id": "semanal",
       "nombre": "Resumen semanal (lunes)",
-      "estado": "🟢",
-      "atrasoMin": null,
-      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
+      "estado": "🔴",
+      "atrasoMin": 183,
+      "nota": "tocaba 12-28 08:47 ART; guardó 12-28 11:53, atraso 183 min"
     },
     {
       "id": "pistas-lectura",
@@ -283,7 +281,7 @@
       "nombre": "Agenda desde la PC (Teatrina)",
       "estado": "🟢",
       "atrasoMin": null,
-      "nota": "subió hace 2 h"
+      "nota": "subió hace 13 h"
     },
     {
       "id": "prometido-Reporte diario (08:00)",
@@ -299,10 +297,10 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 2/5 (tocaban 1 a las 12:33), último pin 2026-12-31 12:32.",
-    "hoy": 2,
-    "esperados": 1,
-    "ultimo": "2026-12-31 12:32",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:41), último pin 2026-12-31 20:30.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-31 20:30",
     "errorsSeguidos": 0
   },
   "mediciones": {
@@ -321,7 +319,7 @@
     "nota": "118 líneas, dentro de la regla."
   },
   "indexacion": {
-    "estado": "🔴",
-    "nota": "2 de 30 páginas clave para mirar: 🔴 `/agenda/finde-6-y-7-de-febrero`: Google no la tiene indexada (Rastreada: actualmente sin indexar) · 🟡 `/agenda/san-valentin`: Google no la tiene indexada (Excluida por una etiqueta \"noindex\"). Qué hacer: docs/SEO_GEO.md § Alarma de indexación"
+    "estado": "🟢",
+    "nota": "30 páginas clave aparecen bien"
   }
 }

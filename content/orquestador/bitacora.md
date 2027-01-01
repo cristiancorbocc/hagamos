@@ -628,3 +628,8 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - Parte 🔴 (2 en rojo: puntualidad semanal 81 %, Threads 62 %; resumen semanal del lunes con 183 min de atraso por cron de GitHub). Redes: 6 turnos vencidos, todos salieron en las 5 redes; Pinterest 5/5; TikTok 18 publicados, 0 perdidos.
 - Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Agenda: robots y curadores al día. Sin despachos.
 - Amarillos: agenda desde la PC (Teatrina) sin subir hace 61 h; cobertura de boleterías sin barrer; 1 página clave sin indexar (`/agenda/finde-13-y-14-de-febrero`). Sin pendientes nuevos para el dueño.
+
+## Orquestador (31/12/2026 23:30)
+- Parte 🔴 (3 en rojo: puntualidad semanal 84 % —Instagram 50 %, Threads 69 %—, resumen semanal del lunes con atraso de cron de GitHub y Curador de Escapadas sin correr hace 45 h). Redes: 6 turnos vencidos, todos salieron en las 5 redes; Pinterest 5/5; TikTok 17 publicados, 0 perdidos.
+- Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`, `validate.mjs` del 01/01 en verde). Sin despachos de redes. Escapadas: lo retoma su rutina de las 01:00; si sigue rojo mañana se despacha a curador-escapadas.
+- Amarillos: barrido de boleterías (74 de 82 fuentes), costo confirmado 61 % (meta 80), meta del mes fuera de ritmo (1819 de 2000). Sin pendientes nuevos para el dueño.
