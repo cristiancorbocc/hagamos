@@ -34,7 +34,7 @@
    "at": 0.05,
    "pad": 0.05,
    "gap": 0.3,
-   "texto": "¿Cuánto sabés de la Iglesia de Santa Felicitas, en Barracas? Van tres frases. Contá cuántas acertás."
+   "texto": "¿Cuánto sabés de la Iglesia de Santa Felicitas, en Barracas? Contá cuántas acertás de tres."
   },
   {
    "k": "c1",
@@ -47,7 +47,7 @@
    "pad": 0.12,
    "gap": 0.35,
    "minBeats": 5,
-   "texto": "Verdad. La levantaron entre 1872 y 1876 para una familia, en homenaje a Felicitas Guerrero."
+   "texto": "Verdad. La empezaron en 1872 para una familia, en homenaje a Felicitas Guerrero."
   },
   {
    "k": "c2",
@@ -73,7 +73,7 @@
    "pad": 0.12,
    "gap": 0.35,
    "minBeats": 5,
-   "texto": "Verdad. Es de las pocas de estilo alemán del siglo diecinueve que sobreviven: en Alemania desaparecieron en las guerras."
+   "texto": "Verdad. Quedan pocas de ese estilo alemán: en Alemania desaparecieron en las guerras."
   },
   {
    "k": "fin",
@@ -171,14 +171,14 @@
      {
       "src": "@foto:pd",
       "a": {
-       "x": 0.5,
-       "y": 0.3,
-       "w": 0.8
+       "x": 0.68,
+       "y": 0.33,
+       "w": 0.6
       },
       "b": {
-       "x": 0.5,
-       "y": 0.27,
-       "w": 0.656
+       "x": 0.68,
+       "y": 0.3,
+       "w": 0.5
       },
       "credito": "@credito:pd"
      }
@@ -240,14 +240,14 @@
      {
       "src": "@foto:pd",
       "a": {
-       "x": 0.5,
+       "x": 0.68,
        "y": 0.4,
-       "w": 0.9
+       "w": 0.55
       },
       "b": {
-       "x": 0.5,
-       "y": 0.37,
-       "w": 0.738
+       "x": 0.7,
+       "y": 0.36,
+       "w": 0.46
       },
       "credito": "@credito:pd"
      },
@@ -309,14 +309,14 @@
      {
       "src": "@foto:pd",
       "a": {
-       "x": 0.5,
-       "y": 0.35,
-       "w": 0.85
+       "x": 0.7,
+       "y": 0.45,
+       "w": 0.58
       },
       "b": {
-       "x": 0.5,
-       "y": 0.32,
-       "w": 0.697
+       "x": 0.7,
+       "y": 0.4,
+       "w": 0.48
       },
       "credito": "@credito:pd"
      },
@@ -389,7 +389,7 @@
     },
     {
      "k": "v1",
-     "texto": "Verdad. La levantaron entre 1872 y 1876 para una familia, en homenaje a Felicitas Guerrero."
+     "texto": "Verdad. La empezaron en 1872 para una familia, en homenaje a Felicitas Guerrero."
     },
     {
      "k": "c2",
@@ -409,12 +409,12 @@
     },
     {
      "k": "v3",
-     "texto": "Verdad. Es de las pocas de estilo alemán del siglo diecinueve que sobreviven: en Alemania desaparecieron en las guerras."
+     "texto": "Verdad. Quedan pocas de ese estilo alemán: en Alemania desaparecieron en las guerras."
     },
     {
      "k": "fin",
      "minBeats": 3,
-     "texto": "¿Cuántas acertaste? Dejalo en los comentarios."
+     "texto": "¿Cuántas acertaste? Contanos."
     },
     {
      "k": "cierre",

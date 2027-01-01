@@ -48,7 +48,7 @@
       "at": 0,
       "pad": 0.02,
       "gap": 0.25,
-      "texto": "¿En qué puesto quedó Don Julio, la parrilla de Palermo, en la lista de 2026 de los cincuenta mejores restaurantes del mundo? ¡Cuarenta y cuatro! Es una esquina de carnes a las brasas, y además tiene una estrella Michelin."
+      "texto": "¿En qué puesto quedó Don Julio, la parrilla de Palermo, en la lista de 2026 de los cincuenta mejores restaurantes del mundo? ¡Cuarenta y cuatro! Y además tiene una estrella Michelin."
     },
     {
       "k": "desg",
@@ -59,12 +59,12 @@
       "k": "dato",
       "gap": 0.35,
       "minBeats": 6,
-      "texto": "¿Y cómo se entra? Con reserva online en su sitio oficial, y según su web abre todos los días, sábados incluidos. Es un plan pago, para darse un gusto."
+      "texto": "¿Y cómo se entra? Con reserva online en su sitio oficial, y según su web abre todos los días. Es un plan pago, para darse un gusto."
     },
     {
       "k": "otras",
       "gap": 0.3,
-      "texto": "Y hay más: pedí la molleja entera, crujiente por fuera y cremosa por dentro, el asado de tira y, de postre, zapallos cocinados en cal."
+      "texto": "Y hay más: pedí la molleja entera, el asado de tira y, de postre, zapallos cocinados en cal."
     },
     {
       "k": "fin",
@@ -320,11 +320,11 @@
         },
         {
           "k": "dato",
-          "texto": "¿Y cómo se entra? Con reserva online en su sitio oficial, y según su web abre todos los días, sábados incluidos. Es un plan pago, para darse un gusto."
+          "texto": "¿Y cómo se entra? Con reserva online en su sitio oficial, y según su web abre todos los días. Es un plan pago, para darse un gusto."
         },
         {
           "k": "otras",
-          "texto": "Y hay más: pedí la molleja entera, crujiente por fuera y cremosa por dentro, el asado de tira y, de postre, zapallos cocinados en cal."
+          "texto": "Y hay más: pedí la molleja entera, el asado de tira y, de postre, zapallos cocinados en cal."
         },
         {
           "k": "fin",
@@ -350,11 +350,11 @@
         },
         {
           "k": "dato",
-          "texto": "¿Y cómo se entra? Con reserva online en su sitio oficial, y según su web abre todos los días, sábados incluidos. Es un plan pago, para darse un gusto."
+          "texto": "¿Y cómo se entra? Con reserva online en su sitio oficial, y según su web abre todos los días. Es un plan pago, para darse un gusto."
         },
         {
           "k": "otras",
-          "texto": "Y hay más: pedí la molleja entera, crujiente por fuera y cremosa por dentro, el asado de tira y, de postre, zapallos cocinados en cal. Y la Guía Michelin le suma la Estrella Verde, por su búsqueda de una ganadería regenerativa."
+          "texto": "Y hay más: pedí la molleja entera, el asado de tira y, de postre, zapallos cocinados en cal. Y la Guía Michelin le suma la Estrella Verde."
         },
         {
           "k": "fin",
