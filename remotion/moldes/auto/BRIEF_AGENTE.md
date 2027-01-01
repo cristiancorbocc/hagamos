@@ -56,7 +56,7 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    - es **ese** lugar y no otro que se llama igual (el banco tenía 28 fotos de un parque «Buenos Aires» que está en San Pablo);
    - la que **abre** el video es la más linda de todas, no la primera que apareció;
    - muestra lo que la voz dice en ese momento.
-   Desde las piezas del 3/1/2027, una foto de Commons entra si tiene ✓ en el banco (`"apto": true`), si está en `content/social/banco/miradas.json`
+   Desde las piezas del 4/1/2027, una foto de Commons entra si tiene ✓ en el banco (`"apto": true`), si está en `content/social/banco/miradas.json`
    o si la pieza trae `"ve": "<qué se ve: lugar, si está abierto, si es de día>"` al lado de `"file"`. Escribilo solo después de abrirla.
 4b. **Si Commons o los sitios oficiales no abren desde tu entorno (20 y 21/12: la rutina de las 06:00 dejó el martes 22 y el
    miércoles 23 vacíos porque no consiguió fotos; dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»):** no

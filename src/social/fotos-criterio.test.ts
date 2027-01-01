@@ -21,14 +21,14 @@ describe('criterio de las fotos de redes', () => {
     for (const t of ['Palacio de Obras Sanitarias.jpg', 'Obra de teatro en la calle.jpg', 'Obras de arte del Malba.jpg']) expect(EN_OBRA.test(t), t).toBe(false);
   });
   it('la foto del teatro en obra ya no pasa', () => {
-    const [e] = problemasDeCriterio('2027-01-03', con('GCBA - Sala Casa Cuberta del Teatro San Martín (07).jpg'));
+    const [e] = problemasDeCriterio('2027-01-04', con('GCBA - Sala Casa Cuberta del Teatro San Martín (07).jpg'));
     expect(e).toMatch(/descartada en el banco: en obra/);
   });
-  it('desde el 3/1 una foto de Commons sin mirar frena; con ✓ o con "ve" pasa', () => {
-    expect(problemasDeCriterio('2027-01-03', con('mirada.jpg'), fichas)).toEqual([]);
-    expect(problemasDeCriterio('2027-01-03', con('sin mirar.jpg'), fichas)).toHaveLength(1);
-    expect(problemasDeCriterio('2027-01-03', con('sin mirar.jpg', { ve: 'linda foto' }), fichas)).toHaveLength(1);
-    expect(problemasDeCriterio('2027-01-03', con('sin mirar.jpg', { ve: 'el teatro abierto, de día, con la cartelera' }), fichas)).toEqual([]);
+  it('desde el 4/1 una foto de Commons sin mirar frena; con ✓ o con "ve" pasa', () => {
+    expect(problemasDeCriterio('2027-01-04', con('mirada.jpg'), fichas)).toEqual([]);
+    expect(problemasDeCriterio('2027-01-04', con('sin mirar.jpg'), fichas)).toHaveLength(1);
+    expect(problemasDeCriterio('2027-01-04', con('sin mirar.jpg', { ve: 'linda foto' }), fichas)).toHaveLength(1);
+    expect(problemasDeCriterio('2027-01-04', con('sin mirar.jpg', { ve: 'el teatro abierto, de día, con la cartelera' }), fichas)).toEqual([]);
     expect(problemasDeCriterio('2026-12-31', con('sin mirar.jpg'), fichas)).toEqual([]);
     expect(problemasDeCriterio('2026-12-31', con('descartada.jpg'), fichas)).toHaveLength(1);
     expect(problemasDeCriterio('2026-12-31', con('sala.jpg'), fichas)).toHaveLength(1);
@@ -45,7 +45,7 @@ describe('criterio de las fotos de redes', () => {
   it('las reservas y las piezas guardadas tienen todas sus fotos miradas', () => {
     const dir = 'remotion/moldes/auto';
     const malas = ['piezas', 'guardadas'].flatMap((d) => readdirSync(`${dir}/${d}`).filter((f) => f.endsWith('.json') && (d === 'guardadas' || f.startsWith('reserva-')))
-      .flatMap((f) => problemasDeCriterio('2027-01-03', JSON.parse(readFileSync(`${dir}/${d}/${f}`, 'utf8'))).map((x: string) => `${f}: ${x}`)));
+      .flatMap((f) => problemasDeCriterio('2027-01-04', JSON.parse(readFileSync(`${dir}/${d}/${f}`, 'utf8'))).map((x: string) => `${f}: ${x}`)));
     expect(malas).toEqual([]);
   });
 });
