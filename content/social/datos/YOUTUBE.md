@@ -15,7 +15,7 @@
 | 132 | 1 | placas | 26 a 40 s | ¿La Catedral Anglicana está en Londres? No, está en San Nicolás #Shorts |
 | 64 | 1 | placas | más de 40 s | Parque Carlos Thays, Recoleta: Italpark, esculturas y torre #Shorts |
 | 41 | 0 | placas | 26 a 40 s | ¿La Casa de los Lirios está en Barcelona? No, está en Balvanera #Shorts |
-| 21 | 0 | placas | 26 a 40 s | 3 rarezas de Buenos Aires para ver gratis del 1 al 3 de enero #Shorts |
+| 22 | 0 | placas | más de 40 s | 3 paseos gratis en Buenos Aires del 1 al 3 de enero #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
@@ -33,13 +33,13 @@
 |---|---|---|---|
 | pregunta | 6 | 61 | 0.7 |
 | otro | 4 | 24 | 1 |
-| número + categoría ("3 mercados…") | 2 (poco) | 21 | 0 |
+| número + categoría ("3 mercados…") | 2 (poco) | 22 | 0 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | sin momento | 11 | 45 | 0.6 |
-| con momento | 1 (poco) | 10 | 1 |
+| con momento | 1 (poco) | 11 | 1 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
