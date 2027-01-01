@@ -44,6 +44,7 @@ import { motivoMeta } from './meta-errores.mjs';
 import { cuerpoDePrueba, empresaToken, modoTikTok, publicarEmpresa } from './tiktok-empresa.mjs';
 import { guardarEnMain, salio } from './registro.mjs';
 import { registrarTurno } from './turnos.mjs';
+import { fbPortada, portadaDe, repasarPortadas } from './portadas-red.mjs';
 import { linkMedido, medirLinks, tieneLinkA } from './link-medido.mjs';
 import { aplicar, aplicarInstagram, conDestino, motivoDe } from './motivo-link.mjs';
 import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
@@ -608,8 +609,9 @@ async function fbPublish(post, images, videoUrl, token) {
     const up = await fetch(`https://rupload.facebook.com/video-upload/v23.0/${start.video_id}`, { method: 'POST', headers: { Authorization: `OAuth ${token}`, file_url: videoUrl } });
     const upData = await up.json().catch(() => ({}));
     if (!up.ok || upData.success === false) throw new Error(`Facebook no bajó el video: ${upData.debug_info?.message ?? motivoMeta(upData.error, up.status)}`);
+    // La portada va después, en el repaso del final de la corrida (portadas-red.mjs): por eso sale con "portada: false".
     await api(`${FB}/${env.FB_PAGE_ID}/video_reels`, { method: 'POST', token, json: { upload_phase: 'finish', video_id: start.video_id, video_state: 'PUBLISHED', description: text } });
-    return conTextoFinal({ id: start.video_id, url: `https://www.facebook.com/reel/${start.video_id}`, format: 'reel', at: new Date().toISOString() }, text);
+    return conTextoFinal({ id: start.video_id, url: `https://www.facebook.com/reel/${start.video_id}`, format: 'reel', at: new Date().toISOString(), portada: false }, text);
   }
   // Fotos: se suben sin publicar y se publican juntas en un solo post.
   const media = [];
@@ -738,6 +740,16 @@ async function ytThumbnail(videoId, file, token) {
     throw new Error(err.error?.message ?? String(res.status));
   }
 }
+
+/** La miniatura de la pieza en YouTube: el largo trae la suya (youtube.miniatura, jpg); el Short usa la portada de la
+ * grilla. Null si el largo no trae una válida.
+ * @param {any} post
+ * @param {string} stem
+ */
+export const ytMiniatura = (post, stem) => {
+  if (!ytNormal(post)) return portadaDe(stem);
+  return /^(public|content)\/[a-z0-9/_-]+\.jpg$/.test(post.youtube.miniatura ?? '') ? post.youtube.miniatura : null;
+};
 
 /** Listas de YouTube, una por serie del hilo del día (dueño, 06/12/2026: "que las haga YouTube"): el robot las crea si
  *  faltan y suma cada video a la de su serie. */
@@ -1500,11 +1512,15 @@ export async function main() {
             // Miniatura oficial (la portada de la grilla maestra; pide canal verificado) y lista de su serie. Si fallan, el
             // video ya está publicado igual. Quedan en el archivo; a main las sube el paso "Guardar el registro".
             const extra = {};
-            const portadaYt = `public/redes/p/${stem}/portada.jpg`;
-            // El largo trae su miniatura propia (youtube.miniatura, jpg); el Short usa la portada de la grilla.
-            const miniNormal = ytNormal(post) && /^(public|content)\/[a-z0-9/_-]+\.jpg$/.test(post.youtube.miniatura ?? '') && existsSync(post.youtube.miniatura) ? post.youtube.miniatura : null;
-            if (miniNormal) extra.portada = await ytThumbnail(up.id, miniNormal, tok).then(() => true).catch((e) => (report.push(`YouTube: miniatura no aplicada (${e.message})`), false));
-            if (!ytNormal(post) && existsSync(portadaYt)) extra.portada = await ytThumbnail(up.id, portadaYt, tok).then(() => true).catch((e) => (report.push(`YouTube: miniatura no aplicada (${e.message})`), false));
+            // Si falla, queda en false con el motivo y el repaso del final la vuelve a probar (portadas-red.mjs).
+            const mini = ytMiniatura(post, stem);
+            if (mini && existsSync(mini)) {
+              extra.portada = await ytThumbnail(up.id, mini, tok).then(() => true).catch((e) => {
+                extra.portadaError = String(e.message).slice(0, 200);
+                report.push(`YouTube: miniatura no aplicada (${e.message}); se reintenta al final`);
+                return false;
+              });
+            }
             extra.lista = await ytSumarALista(post, up.id, tok).catch((e) => (report.push(`YouTube: no se sumó a la lista (${e.message})`), null));
             published.youtube = { ...published.youtube, ...extra };
             writeJson(pubPath, published);
@@ -1783,6 +1799,28 @@ export async function main() {
       } catch (/** @type {any} */ e) {
         avisos.push(`TikTok (${stem}): estado sin revisar (${String(e.message).slice(0, 120)})`);
       }
+    }
+  }
+  // Portadas de Facebook y YouTube que faltan (dueño, 01/01/2027): las de este turno y las que fallaron antes. Nunca frena.
+  if (!DRY) {
+    try {
+      const portadas = await repasarPortadas({
+        subir: {
+          facebook: fbReady() ? async (id, archivo) => fbPortada(id, archivo, (fbTok ??= await fbPageToken())) : null,
+          youtube: ytReady() ? async (id, archivo) => ytThumbnail(id, archivo, (ytTok ??= await ytToken())) : null,
+        },
+        archivoDe: (stem, red) => (red === 'youtube' ? ytMiniatura(readJson(`content/social/cola/${stem}.json`, {}), stem) : portadaDe(stem)),
+        guardar: (stem, registro) => {
+          writeJson(`content/social/publicado/${stem}.json`, registro);
+          if (EN_MAIN) guardarEnMain(stem, registro, { motivo: 'portada' });
+        },
+      });
+      for (const p of portadas) {
+        if (p.ok) report.push(`Portada puesta en ${p.red} (${p.stem})`);
+        else avisos.push(`Portada sin poner en ${p.red} (${p.stem}): ${p.error}${p.ultimo ? '; no se reintenta más' : '; se reintenta en la próxima corrida'}`);
+      }
+    } catch (/** @type {any} */ e) {
+      avisos.push(`Repaso de portadas: ${String(e.message).slice(0, 160)}`);
     }
   }
   if (!DRY) writeJson(statePath, state);

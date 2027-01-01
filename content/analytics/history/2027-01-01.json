@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T07:46:02.393Z",
+  "generatedAt": "2027-01-01T15:57:24.689Z",
   "goal": {
     "month": "2027-01",
-    "target": 2230,
-    "base": 1858,
+    "target": 2227,
+    "base": 1856,
     "regla": "2026-12 + 20 %",
     "sessions": 0,
     "engagedSessions": 0,
@@ -20,8 +20,8 @@
   "reportes": [],
   "note": "Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.",
   "bruto28": {
-    "sessions": 2269,
-    "engagedSessions": 1695,
+    "sessions": 2268,
+    "engagedSessions": 1696,
     "personasPct": 80
   },
   "robotsSospechosos": [
@@ -29,9 +29,11 @@
       "pantalla": "1280x1200",
       "idioma": "English",
       "pais": "United States",
-      "ciudades": [],
+      "ciudades": [
+        "(not set)"
+      ],
       "sesiones": 11,
-      "segundosPromedio": 1,
+      "segundosPromedio": 2,
       "interaccion": 0
     },
     {
@@ -48,19 +50,19 @@
   ],
   "last7": {
     "activeUsers": 1037,
-    "sessions": 1138,
-    "engagedSessions": 830,
+    "sessions": 1136,
+    "engagedSessions": 831,
     "screenPageViews": 2828,
-    "engagementRate": 0.7293497363796133,
-    "averageSessionDuration": 141.82755299560634
+    "engagementRate": 0.7315140845070423,
+    "averageSessionDuration": 145.86876671214787
   },
   "last28": {
     "activeUsers": 1588,
-    "sessions": 1826,
+    "sessions": 1824,
     "engagedSessions": 1366,
     "screenPageViews": 4839,
-    "engagementRate": 0.7480832420591457,
-    "averageSessionDuration": 158.1232744534502
+    "engagementRate": 0.7489035087719298,
+    "averageSessionDuration": 160.65803883114037
   },
   "daily": [
     {
@@ -200,7 +202,7 @@
     },
     {
       "date": "20261231",
-      "activeUsers": 174,
+      "activeUsers": 173,
       "screenPageViews": 403
     }
   ],
@@ -217,7 +219,7 @@
       "screenPageViews": 372,
       "activeUsers": 228,
       "userEngagementDuration": 14591,
-      "engagementRate": 0.7560975609756098
+      "engagementRate": 0.7601626016260162
     },
     {
       "pagePath": "/agenda/este-finde",
@@ -231,7 +233,7 @@
       "screenPageViews": 220,
       "activeUsers": 85,
       "userEngagementDuration": 4593,
-      "engagementRate": 0.9180327868852459
+      "engagementRate": 0.9262295081967213
     },
     {
       "pagePath": "/agenda/feriado-8-de-diciembre",
@@ -252,7 +254,7 @@
       "screenPageViews": 165,
       "activeUsers": 73,
       "userEngagementDuration": 7712,
-      "engagementRate": 0.9555555555555556
+      "engagementRate": 0.9666666666666667
     },
     {
       "pagePath": "/agenda/navidad",
@@ -385,7 +387,7 @@
       "screenPageViews": 25,
       "activeUsers": 15,
       "userEngagementDuration": 340,
-      "engagementRate": 0.7333333333333333
+      "engagementRate": 0.8
     },
     {
       "pagePath": "/buscar",
@@ -630,8 +632,8 @@
     {
       "landingPage": "/agenda/fin-de-ano",
       "sessions": 231,
-      "engagementRate": 0.7532467532467533,
-      "bounceRate": 0.24675324675324675
+      "engagementRate": 0.7575757575757576,
+      "bounceRate": 0.24242424242424243
     },
     {
       "landingPage": "/",
@@ -682,16 +684,16 @@
       "bounceRate": 0.1891891891891892
     },
     {
+      "landingPage": "(not set)",
+      "sessions": 36,
+      "engagementRate": 0.1111111111111111,
+      "bounceRate": 0.8888888888888888
+    },
+    {
       "landingPage": "/blog/piletas-en-buenos-aires-para-pasar-el-dia",
       "sessions": 36,
       "engagementRate": 0.8611111111111112,
       "bounceRate": 0.1388888888888889
-    },
-    {
-      "landingPage": "(not set)",
-      "sessions": 33,
-      "engagementRate": 0.12121212121212122,
-      "bounceRate": 0.8787878787878788
     },
     {
       "landingPage": "/agenda/enero-2027",
@@ -722,12 +724,6 @@
       "sessions": 14,
       "engagementRate": 0.5714285714285714,
       "bounceRate": 0.42857142857142855
-    },
-    {
-      "landingPage": "",
-      "sessions": 13,
-      "engagementRate": 0,
-      "bounceRate": 1
     },
     {
       "landingPage": "/agenda/categoria/fiestas",
@@ -772,12 +768,6 @@
       "bounceRate": 0
     },
     {
-      "landingPage": "/en/whats-on",
-      "sessions": 8,
-      "engagementRate": 0.5,
-      "bounceRate": 0.5
-    },
-    {
       "landingPage": "/mapa",
       "sessions": 8,
       "engagementRate": 0.75,
@@ -802,10 +792,22 @@
       "bounceRate": 0
     },
     {
+      "landingPage": "/en/whats-on",
+      "sessions": 7,
+      "engagementRate": 0.5714285714285714,
+      "bounceRate": 0.42857142857142855
+    },
+    {
       "landingPage": "/agenda/categoria/teatro",
       "sessions": 6,
       "engagementRate": 1,
       "bounceRate": 0
+    },
+    {
+      "landingPage": "/agenda/cur-corporum-solidorum-cierre-nora-fisch",
+      "sessions": 6,
+      "engagementRate": 0.3333333333333333,
+      "bounceRate": 0.6666666666666666
     }
   ],
   "events": [
@@ -1014,7 +1016,7 @@
     {
       "deviceCategory": "mobile",
       "activeUsers": 1198,
-      "engagementRate": 0.7613469985358712
+      "engagementRate": 0.7639296187683284
     },
     {
       "deviceCategory": "desktop",
@@ -1031,12 +1033,12 @@
     {
       "sessionDefaultChannelGroup": "Organic Search",
       "sessions": 820,
-      "engagementRate": 0.8073170731707318
+      "engagementRate": 0.8085365853658537
     },
     {
       "sessionDefaultChannelGroup": "AI Assistant",
-      "sessions": 543,
-      "engagementRate": 0.714548802946593
+      "sessions": 541,
+      "engagementRate": 0.7208872458410351
     },
     {
       "sessionDefaultChannelGroup": "Direct",
@@ -1050,54 +1052,54 @@
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 32,
-      "engagementRate": 0.1875
+      "sessions": 17,
+      "engagementRate": 0.35294117647058826
     }
   ],
   "channelsArgentina": [
     {
       "sessionDefaultChannelGroup": "Organic Search",
       "sessions": 761,
-      "engagementRate": 0.8107752956636005,
-      "averageSessionDuration": 161.54722374901445,
-      "screenPageViews": 1941
+      "engagementRate": 0.812089356110381,
+      "averageSessionDuration": 162.90642790932978,
+      "screenPageViews": 1944
     },
     {
       "sessionDefaultChannelGroup": "AI Assistant",
-      "sessions": 482,
-      "engagementRate": 0.7095435684647303,
-      "averageSessionDuration": 107.12027864730292,
-      "screenPageViews": 1159
+      "sessions": 481,
+      "engagementRate": 0.7151767151767152,
+      "averageSessionDuration": 113.47810295841995,
+      "screenPageViews": 1166
     },
     {
       "sessionDefaultChannelGroup": "Direct",
       "sessions": 267,
       "engagementRate": 0.7640449438202247,
-      "averageSessionDuration": 262.01875250936325,
+      "averageSessionDuration": 262.1035137565543,
       "screenPageViews": 934
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
       "sessions": 56,
       "engagementRate": 0.7678571428571429,
-      "averageSessionDuration": 286.88941132142855,
+      "averageSessionDuration": 286.8894113214286,
       "screenPageViews": 246
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 27,
-      "engagementRate": 0.18518518518518517,
-      "averageSessionDuration": 31.99833048148148,
-      "screenPageViews": 46
+      "sessions": 15,
+      "engagementRate": 0.3333333333333333,
+      "averageSessionDuration": 42.63366273333334,
+      "screenPageViews": 36
     }
   ],
   "traffic": {
     "last7": {
       "google": {
         "sessions": 385,
-        "engagedSessions": 317,
-        "secondsPerSession": 94,
-        "bouncePct": 18
+        "engagedSessions": 318,
+        "secondsPerSession": 95,
+        "bouncePct": 17
       },
       "bing": {
         "sessions": 9,
@@ -1108,14 +1110,14 @@
       "otros-buscadores": {
         "sessions": 7,
         "engagedSessions": 5,
-        "secondsPerSession": 61,
+        "secondsPerSession": 65,
         "bouncePct": 29
       },
       "ias": {
-        "sessions": 503,
-        "engagedSessions": 359,
-        "secondsPerSession": 58,
-        "bouncePct": 29
+        "sessions": 502,
+        "engagedSessions": 361,
+        "secondsPerSession": 59,
+        "bouncePct": 28
       },
       "redes": {
         "sessions": 18,
@@ -1124,10 +1126,10 @@
         "bouncePct": 33
       },
       "directo": {
-        "sessions": 227,
+        "sessions": 212,
         "engagedSessions": 129,
-        "secondsPerSession": 56,
-        "bouncePct": 43
+        "secondsPerSession": 58,
+        "bouncePct": 39
       },
       "otros": {
         "sessions": 2,
@@ -1193,7 +1195,7 @@
           {
             "pagina": "/agenda/fin-de-ano",
             "sesiones": 72,
-            "conInteraccion": 48
+            "conInteraccion": 49
           },
           {
             "pagina": "/agenda/este-finde",
@@ -1237,7 +1239,7 @@
           }
         ],
         "personas": {
-          "entradas": 64,
+          "entradas": 65,
           "compartieron": 11,
           "guardaron": 5,
           "calendario": 0

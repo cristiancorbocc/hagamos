@@ -135,7 +135,8 @@ Dónde se usa la portada:
 | Instagram (reel) | `cover_url` de la API |
 | Video (TikTok, Shorts, Reels de Facebook) | `video.mjs` la pone como **primer cuadro** del video (0,2 s; audio y subtítulos se corren lo mismo): ningún video arranca en un cuadro crudo |
 | TikTok (directo) | `video_cover_timestamp_ms` apunta a ese cuadro |
-| YouTube | `thumbnails.set` con la misma portada. Pide el canal verificado: si YouTube la rechaza, el video sale igual y queda el aviso |
+| YouTube | `thumbnails.set` con la misma portada. Si falla, el video sale igual, queda el motivo en `portadaError` y se reintenta hasta 4 veces en 72 h (`portadas-red.mjs`, 01/01/2027) |
+| Facebook (reel) | Después de publicar, `portadas-red.mjs` sube la misma portada como miniatura elegida, con el mismo reintento (dueño, 01/01/2027: los videos de molde no la llevan como primer cuadro) |
 | Carrusel | La primera placa (`render.mjs`) usa el `estilo` de la familia: foto → A, papel/naranja → B, noche → C |
 
 En Remotion está la misma grilla: `remotion/src/grilla.ts` y la composición `Portada` (still), para previsualizar en
