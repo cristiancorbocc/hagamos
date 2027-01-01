@@ -7,8 +7,8 @@ const post: Post = {
   description:
     'Bares temáticos y ocultos en Buenos Aires: speakeasies detrás de una florería o un vagón, un bar vikingo, cafés con gatos y cenas distintas, por barrio.',
   published: '2026-12-22',
-  updated: '2026-12-30',
-  verified: '2026-12-30',
+  updated: '2027-01-01',
+  verified: '2027-01-01',
   sources: [
     { name: 'Time Out Buenos Aires: los mejores bares', url: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares' },
     { name: 'Forbes Argentina: bares argentinos entre los 50 mejores del mundo', url: 'https://www.forbesargentina.com/lifestyle/dos-bares-argentinos-50-mejores-mundo-n99748' },
@@ -123,6 +123,14 @@ const post: Post = {
         {
           q: '¿Hay que reservar para ir a un bar oculto?',
           a: 'Conviene, sobre todo de jueves a sábado. Uptown es de los más buscados y suele haber espera. Cat Café, Momo Manga y Bocabajo funcionan directamente con reserva. Confirmá días y condiciones en la fuente de cada lugar.',
+        },
+        {
+          q: '¿Dónde queda Al Fondo Bar y cómo se entra?',
+          a: 'Al Fondo Bar está en Núñez, en Campos Salles 2145, al fondo del restaurante Piedra Pasillo. Se entra por el restaurante: una escalera lleva a un espacio minimalista y conviene preguntar por el bar. Es una salida de noche lejos del circuito de Palermo. Confirmá días y horarios en la fuente (Time Out Buenos Aires).',
+        },
+        {
+          q: '¿Cómo se entra a los bares ocultos de Palermo?',
+          a: 'Cada uno tiene su truco: a Uptown se baja por una boca de subte y un vagón, a SESH se entra por las heladeras de la cervecería Bros & Hops, a La Uat por una panchería y a Frank’s hay que conocer una clave que se pasa por sus redes. Mirá las redes del bar el mismo día por si cambió algo.',
         },
         {
           q: '¿Hay bares temáticos fuera de Palermo?',
