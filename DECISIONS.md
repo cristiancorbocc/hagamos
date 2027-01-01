@@ -1,5 +1,28 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: fotos miradas, bombo con medida y recursos que rotan (29/12/2026, dueño: «tienen que ser las mejores», «controlar el abuso»)
+
+- **Pedido:** mejores fotos y con contexto (había salido un teatro en obra), menos «¡pam!» cuando aparece algo en pantalla, y rotar los recursos
+  que llaman la atención.
+- **Lo que se midió:** 187 de las 206 fotos de Commons usadas desde el 25/12 no las había mirado nadie. En 29 videos del 27 al 31/12 había 12,7 bombos
+  por video, uno cada 3 s, y 21 arrancaban con uno; casi todo lo demás era el mismo barrido.
+- **Fotos:** `scripts/social/fotos-criterio.mjs` frena lo que está en obra, cerrado o descartado (desde el 30/12) y, desde las piezas del 4/1, las de Commons
+  que nadie miró y las estiradas a más del doble. Se miraron unas 550 del banco: 132 con ✓ y 95 descartadas (43 en obra o cerradas, 28 de un parque de San Pablo que se
+  llama Buenos Aires y el resto, retratos u oscuras). Las de las reservas y piezas guardadas quedaron miradas en `content/social/banco/miradas.json`.
+- **Sonido:** un solo lugar decide qué suena (`remotion/moldes/src/directorEfectos.ts`). Tres bombos como mucho por video y nunca dos a menos de 4 s.
+  Lo demás usa nueve sonidos nuevos, propios y más suaves, que cambian de pieza en pieza; muchos carteles entran callados.
+- **Imagen:** el golpe visual del medio del video era siempre el mismo destello blanco; ahora rota entre cinco. Cambia lo decidido el 13/12 (drop
+  «con sacudón y destello»).
+- **No cambia:** los videos ya armados quedan como están; rige para lo que se arme desde que esto se suma. La música y la voz, igual.
+- **Publicado con su sí** (01/01/2027): «Las dos cosas», por estas reglas y por las seis portadas del domingo 3/1.
+
+## Redes: las seis portadas del domingo 3/1 (01/01/2027, dueño: «Las dos cosas»)
+
+- **Cada una sale del guion de su video:** 08:00 «¿Fuego o bodegón?» / «Pagás vos, elijo yo»; 12:30 «¿Domingo a oscuras?» / «Tranqui, no se cortó la luz»;
+  15:30 «¿Salir y no gastar?» / «Tacaño, pero culto»; 18:30 «¿En qué barrio nació?» / «Mi tía jura que era su vecino»; 20:30 «¿Un trago en el piso 13?» /
+  «Yo no creo, pero toco madera»; 22:00 «¿Esto es Corea?» / «Es Flores, pero no lo cuentes».
+- **La Pagoda Dabotap** se dibujó mirando fotos de la réplica de Flores.
+
 ## Agenda: 8 planes y 8 fuentes más, con prioridad para los barrios sin planes (30/12/2026; dueño, 01/01/2027: «Publicar»)
 
 - **Qué entra:** colonias gratis en los polideportivos Santojanni (Liniers) y Dorrego (Mataderos), el museo y estadio de Argentinos Juniors (Villa General Mitre), taller de pintura, dibujo en

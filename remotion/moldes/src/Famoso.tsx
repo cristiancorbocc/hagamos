@@ -6,6 +6,7 @@
  */
 import React from 'react';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, Easing, random } from 'remotion';
+import { Efectos, ev } from './Efectos';
 import { NAR, TIN, SOL, PAP, F, clamp } from './Comercial2';
 import { Linea, Cortina, Subs, Web } from './Ritmo';
 import { MapaBarrio } from './Barrio';
@@ -185,17 +186,15 @@ export const Famoso: React.FC<{ c: CorteF }> = ({ c }) => {
       )}
       <Subs c={c as any} naranja={[0, 0]} />
       {c.segs.map((s, i) => <Sequence key={'v' + i} from={fr(s.at)}><Audio src={staticFile(s.src)} /></Sequence>)}
-      {its.map((r, i) => (
-        <React.Fragment key={'s' + i}>
-          <Sequence from={Math.max(0, fr(r.tClaim) - 5)}><Audio src={staticFile('whoosh.wav')} volume={0.45} /></Sequence>
-          {(r.tPistas ?? []).map((x, k) => <Sequence key={'p' + k} from={fr(x)}><Audio src={staticFile('pop.wav')} volume={0.6} /></Sequence>)}
-          {[0, 1, 2].map((b) => <Sequence key={b} from={fr(r.tCount + (b * (r.tVer - r.tCount)) / 3)}><Audio src={staticFile('tic.wav')} volume={0.75} /></Sequence>)}
-          <Sequence from={fr(r.tVer) - 1}><Audio src={staticFile('sello.wav')} volume={1} /></Sequence>
-          <Sequence from={fr(r.tVer)}><Audio src={staticFile('golpe.wav')} volume={0.7} /></Sequence>
-        </React.Fragment>
-      ))}
-      {c.gratis.tChips.map((x, i) => <Sequence key={'g' + i} from={fr(x)}><Audio src={staticFile('golpe.wav')} volume={0.5} /></Sequence>)}
-      <Sequence from={fr(c.web.marca)}><Audio src={staticFile('golpe.wav')} volume={0.55} /></Sequence>
+      <Efectos lista={[
+        ...its.flatMap((r) => [
+          ...ev('pase', [fr(r.tClaim) - 5]),
+          ...ev('fijo', (r.tPistas ?? []).map((x) => fr(x)), 'pop', 0.6),
+          ...ev('fijo', [0, 1, 2].map((b) => fr(r.tCount + (b * (r.tVer - r.tCount)) / 3)), 'tic', 0.75),
+          ...ev('fijo', [fr(r.tVer) - 1], 'sello', 0.9),
+        ]),
+        ...ev('acento', c.gratis.tChips.map((x) => fr(x))), ...ev('cierre', [fr(c.web.marca)]),
+      ]} />
     </AbsoluteFill>
   );
 };

@@ -9,6 +9,7 @@
 import React from 'react';
 import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from 'remotion';
+import { Efectos, ev } from './Efectos';
 import { NAR, TIN, SOL, F, clamp } from './Comercial2';
 import { Linea, Subs, Web } from './Ritmo';
 import { Barra, type Plano } from './Cielo';
@@ -297,17 +298,12 @@ export const Salida: React.FC<{ c: CorteA; m: MapaA }> = ({ c, m }) => {
         const fin = tt > c.fin2 - 1 ? Math.max(0, c.fin2 - tt) : 1;
         return base * fin;
       }} />
-      {c.gancho.palabras.map((p, i) => <Sequence key={'p' + i} from={fr(p.en)}><Audio src={staticFile('golpe.wav')} volume={0.45 + i * 0.1} /></Sequence>)}
-      <Sequence from={fa - 3}><Audio src={staticFile('barrido.wav')} volume={0.6} /></Sequence>
-      <Sequence from={fa}><Audio src={staticFile('golpe.wav')} volume={0.9} /></Sequence>
-      <Sequence from={fr(c.gancho.tTres) - 6}><Audio src={staticFile('whoosh.wav')} volume={0.5} /></Sequence>
-      {[0, 1, 2].map((i) => <Sequence key={'pin' + i} from={fr(c.gancho.tTres) + Math.round(i * c.beat * FPS)}><Audio src={staticFile('golpe.wav')} volume={0.35} /></Sequence>)}
-      {pl.map((p, i) => <Sequence key={'w' + i} from={fr(p.t)}><Audio src={staticFile('whoosh.wav')} volume={0.45} /></Sequence>)}
-      {pl.slice(1).map((p, i) => <Sequence key={'wf' + i} from={fr(p.tFoto)}><Audio src={staticFile('whoosh.wav')} volume={0.4} /></Sequence>)}
-      {pl.map((p, i) => <Sequence key={'g' + i} from={fr(p.tVerbo)}><Audio src={staticFile('golpe.wav')} volume={0.8} /></Sequence>)}
-      {pl.map((p, i) => <Sequence key={'s' + i} from={fr(p.tVerbo) + Math.round(c.beat * FPS * 2)}><Audio src={staticFile('subida.wav')} volume={0.3} /></Sequence>)}
-      <Sequence from={fr(c.fin.t)}><Audio src={staticFile('whoosh.wav')} volume={0.4} /></Sequence>
-      <Sequence from={fr(c.web.marca)}><Audio src={staticFile('golpe.wav')} volume={0.6} /></Sequence>
+      <Efectos lista={[
+        ...ev('acento', [...c.gancho.palabras.map((p) => fr(p.en)), ...[0, 1, 2].map((i) => fr(c.gancho.tTres) + Math.round(i * c.beat * FPS)), ...pl.map((p) => fr(p.tVerbo))]),
+        ...ev('clave', [fa]),
+        ...ev('pase', [fr(c.gancho.tTres) - 6, ...pl.map((p) => fr(p.t)), ...pl.slice(1).map((p) => fr(p.tFoto)), fr(c.fin.t)]),
+        ...ev('cierre', [fr(c.web.marca)]),
+      ]} />
     </AbsoluteFill>
   );
 };

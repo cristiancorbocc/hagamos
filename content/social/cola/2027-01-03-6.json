@@ -77,7 +77,9 @@
     "rol": "sigue"
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-papel"
+    "caricatura": {
+      "fondo": "naranja",
+      "encuadre": "uno"
+    }
   }
 }
