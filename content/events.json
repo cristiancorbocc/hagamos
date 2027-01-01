@@ -335,7 +335,8 @@
       4,
       5,
       6
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "tba-desafio-futbol-157ph5m",
@@ -413,7 +414,8 @@
       3,
       4,
       5
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "tba-exposicion-luis-camnitzer-todo-por-aprender-3tbz9l",
@@ -439,7 +441,8 @@
       3,
       4,
       5
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "tba-la-boca-5-0-1thf661",
@@ -549,7 +552,8 @@
       4,
       5,
       6
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "tba-mercados-navidenos-1o6jg0y",
@@ -1521,25 +1525,26 @@
     ]
   },
   {
-    "id": "hoymilonga-gpp0z1",
-    "title": "La Baldosa",
-    "description": "Milonga para bailar tango en Salón El Pial.",
+    "id": "hoymilonga-la-maria-nieves-bh4hif",
+    "title": "La María Nieves",
+    "description": "Milonga para bailar tango en La Glorieta de Belgrano.",
     "category": "Música",
-    "venue": "Salón El Pial",
-    "address": "Cnel. Ramón L. Falcon 2750",
-    "barrio": "Flores",
-    "lat": -34.631602,
-    "lng": -58.467067,
+    "venue": "La Glorieta de Belgrano",
+    "address": "11 de Septiembre de 1800",
+    "barrio": "Belgrano",
+    "lat": -34.561704,
+    "lng": -58.448704,
     "free": null,
     "start": "2027-01-01",
     "end": "2027-01-08",
-    "schedule": "vie 01/01 y vie 08/01, 22:30 h. Confirmá en Hoy Milonga.",
+    "schedule": "vie 01/01, mié 06/01 y vie 08/01, 19:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2027-01-01",
     "days": [
       "2027-01-01",
+      "2027-01-06",
       "2027-01-08"
     ]
   },
@@ -1716,30 +1721,6 @@
     "fetchedAt": "2027-01-01",
     "days": [
       "2027-01-01",
-      "2027-01-08"
-    ]
-  },
-  {
-    "id": "hoymilonga-milonga-abierta-la-glorieta-5q3f1r",
-    "title": "Milonga Abierta (La Glorieta)",
-    "description": "Milonga para bailar tango en La Glorieta de Belgrano.",
-    "category": "Música",
-    "venue": "La Glorieta de Belgrano",
-    "address": "11 de Septiembre de 1800",
-    "barrio": "Belgrano",
-    "lat": -34.561704,
-    "lng": -58.448704,
-    "free": null,
-    "start": "2027-01-01",
-    "end": "2027-01-08",
-    "schedule": "vie 01/01, sáb 02/01 y vie 08/01, 18:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2027-01-01",
-    "days": [
-      "2027-01-01",
-      "2027-01-02",
       "2027-01-08"
     ]
   },
@@ -2867,6 +2848,25 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2026-12-31",
     "pago": true
+  },
+  {
+    "id": "hoymilonga-milonga-abierta-la-glorieta-5q3f1r",
+    "title": "Milonga Abierta (La Glorieta)",
+    "description": "Milonga para bailar tango en La Glorieta de Belgrano.",
+    "category": "Música",
+    "venue": "La Glorieta de Belgrano",
+    "address": "11 de Septiembre de 1800",
+    "barrio": "Belgrano",
+    "lat": -34.561704,
+    "lng": -58.448704,
+    "free": null,
+    "start": "2027-01-02",
+    "end": "2027-01-02",
+    "schedule": "sáb 02/01, 18:30 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
+    "fetchedAt": "2027-01-01"
   },
   {
     "id": "hoymilonga-1uvftux",
@@ -4565,7 +4565,8 @@
       "2027-03-15",
       "2027-03-22",
       "2027-03-29"
-    ]
+    ],
+    "pago": true
   },
   {
     "id": "hoymilonga-5y8jsz",
@@ -5522,25 +5523,6 @@
     "start": "2027-01-06",
     "end": "2027-01-06",
     "schedule": "mié 06/01, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
-    "fetchedAt": "2027-01-01"
-  },
-  {
-    "id": "hoymilonga-cwrnfr",
-    "title": "La María Nieves",
-    "description": "Milonga para bailar tango en La Glorieta de Belgrano.",
-    "category": "Música",
-    "venue": "La Glorieta de Belgrano",
-    "address": "11 de Septiembre de 1800",
-    "barrio": "Belgrano",
-    "lat": -34.561704,
-    "lng": -58.448704,
-    "free": null,
-    "start": "2027-01-06",
-    "end": "2027-01-06",
-    "schedule": "mié 06/01, 20:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
@@ -7400,6 +7382,25 @@
     "pago": true
   },
   {
+    "id": "hoymilonga-gpp0z1",
+    "title": "La Baldosa",
+    "description": "Milonga para bailar tango en Salón El Pial.",
+    "category": "Música",
+    "venue": "Salón El Pial",
+    "address": "Cnel. Ramón L. Falcon 2750",
+    "barrio": "Flores",
+    "lat": -34.631602,
+    "lng": -58.467067,
+    "free": null,
+    "start": "2027-01-08",
+    "end": "2027-01-08",
+    "schedule": "vie 08/01, 22:30 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
+    "fetchedAt": "2027-01-01"
+  },
+  {
     "id": "teatrina-la-bumm-s4cvjy",
     "title": "La Bumm",
     "description": "",
@@ -7517,25 +7518,6 @@
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/las-tres-ecologias-taller-de-serigrafia-artesanal",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires (Linda)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2027-01-01"
-  },
-  {
-    "id": "hoymilonga-los-cosos-de-al-lao-198s36w",
-    "title": "Los cosos de al lao",
-    "description": "Milonga para bailar tango en Chapanay casa cultural.",
-    "category": "Música",
-    "venue": "Chapanay casa cultural",
-    "address": "Avenida Medrano 629",
-    "barrio": "Almagro",
-    "lat": -34.602707,
-    "lng": -58.420824,
-    "free": null,
-    "start": "2027-01-08",
-    "end": "2027-01-08",
-    "schedule": "vie 08/01, 22:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milongas",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente",
     "fetchedAt": "2027-01-01"
   },
   {

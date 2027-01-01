@@ -24,4 +24,5 @@ export const EN_PLACE_SLUGS: readonly string[] = [
   'nueva-pompeya', 'hipodromo-argentino-de-palermo', 'la-estancia-asador-criollo', 'fogon-asado',
   'marco-museo-arte-contemporaneo-la-boca',
   'bar-sur', 'bar-britanico', 'parque-de-la-costa', 'teatro-ciego', 'museo-del-humor',
+  'museo-fragata-sarmiento', 'museo-corbeta-uruguay', 'el-beso', 'salon-marabu', 'macba-museo-arte-contemporaneo',
 ];

@@ -68,8 +68,8 @@
   "leida": "2026-12-31"
  },
  "https://centroanafrank.com.ar/": {
-  "costo": null,
-  "leida": "2026-12-29"
+  "costo": "entrada",
+  "leida": "2027-01-01"
  },
  "https://chacarereanteatre.com.ar/news-cats/obras-en-cartel/": {
   "costo": null,
@@ -143,6 +143,10 @@
   "costo": "entrada",
   "leida": "2026-12-31"
  },
+ "https://entradas.cckonex.org/list/la_bomba_de_tiempo": {
+  "costo": "entrada",
+  "leida": "2027-01-01"
+ },
  "https://entradasba.buenosaires.gob.ar/evento/b07a12e5-4e35-4a2d-b358-5b5e67690d53": {
   "costo": null,
   "leida": "2026-12-29"
@@ -212,12 +216,12 @@
   "leida": "2026-12-31"
  },
  "https://museomoderno.org/exposiciones/bosques-umbral/": {
-  "costo": null,
-  "leida": "2026-12-29"
+  "costo": "entrada",
+  "leida": "2027-01-01"
  },
  "https://museomoderno.org/exposiciones/luis-camnitzer-todo-por-aprender/": {
-  "costo": null,
-  "leida": "2026-12-29"
+  "costo": "entrada",
+  "leida": "2027-01-01"
  },
  "https://palaciolibertad.gob.ar/events/113-o-salon-nacional-de-artes-visuales/": {
   "costo": null,
@@ -2908,8 +2912,8 @@
   "leida": "2026-12-31"
  },
  "https://turismo.buenosaires.gob.ar/es/article/mafalda-inmersiva?QHS2026": {
-  "costo": null,
-  "leida": "2026-12-29"
+  "costo": "entrada",
+  "leida": "2027-01-01"
  },
  "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad": {
   "costo": null,

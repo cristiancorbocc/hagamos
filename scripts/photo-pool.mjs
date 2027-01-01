@@ -7,10 +7,12 @@
 // y corré de nuevo (repone otra). Genera src/photos/poolIndex.ts (liviano) y src/photos/poolCredits.ts (créditos).
 // `elegidas` (opcional, 09/12/2026): archivos de Commons ya mirados enteros que entran antes que las búsquedas, con los
 // mismos filtros (licencia, tamaño, series, personas). Sirve para reponer con una foto vista y no con la que venga.
+// Fuera de las salas no entra nada que nombre un lugar de otro país (01/01/2027, lib/fuera-de-argentina.mjs).
 // Sin personas reconocibles (dueño, 09/12/2026): en los bancos ilustrativos no entra ninguna foto cuyo nombre, título,
 // descripción, categorías o "representa a" de Commons nombren a una persona o a un grupo (lib/personas-commons.mjs),
 // salvo las revisadas a mano en FOTOS_REVISADAS (src/photos/personas.ts). Las caras sin nombre se miran en la hoja.
 import { personasSinRevisar } from './lib/personas-commons.mjs';
+import { fueraDeArgentina } from './lib/fuera-de-argentina.mjs';
 import { safeDownload } from './lib/media-safety.mjs';
 import fs from 'node:fs';
 import sharp from 'sharp';
@@ -98,7 +100,7 @@ for (const [pool, cfg] of Object.entries(CFG.pools)) {
   // Las elegidas ya se miraron juntas: pueden ser de una misma serie.
   const miradas = new Set(cfg.elegidas ?? []);
   const libre = (file) =>
-    !exclude.has(file) && !used.has(file) && (miradas.has(file) || !series2(file).some((x) => series.has(x))) && !(cfg.illustrative && NO_ILUSTRATIVA.test(file));
+    !exclude.has(file) && !used.has(file) && (pool.startsWith('sala-') || !fueraDeArgentina(file)) && (miradas.has(file) || !series2(file).some((x) => series.has(x))) && !(cfg.illustrative && NO_ILUSTRATIVA.test(file));
   // Las elegidas no cuentan para `maxPorConsulta`: son fotos ya miradas una por una.
   const lleno = (tomadas, q) => n >= cfg.count || (q !== null && cfg.maxPorConsulta && tomadas >= cfg.maxPorConsulta);
   for (const q of [...(cfg.elegidas?.length ? [null] : []), ...cfg.queries]) {

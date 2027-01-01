@@ -113,6 +113,11 @@ evento o lugar, vale **solo** en la pieza que promociona ese plan, con «Foto: p
    `src/places/photos.ts` con `license: "Pixabay"`/`"Pexels"`/`"CC0"`, y `npm run check` en verde.
 5. **Medir**: volver a correr la auditoría y anotar el avance en `content/learnings-log.md`.
 
+## Bancos ilustrativos: solo de acá (01/01/2027)
+Fuera de las salas (`sala-*`) no entra ninguna foto cuyo nombre en Commons diga otro país o ciudad, ni una que no sea de
+su categoría (orquestador, tras una glorieta de Singapur en un plan de jazz). Lo frenan `scripts/lib/fuera-de-argentina.mjs`
+y `src/photos/fueraDeArgentina.test.ts`; lo descartado a mano va a `exclude` de `scripts/photo-pool.json`.
+
 ## Tamaño y CLS
 WebP 640×400 (el tamaño fijo de `CardPhoto`, con `width`/`height` en el HTML), < 80 KB, `loading="lazy"` salvo la
 foto principal. `toWebp()` de `scripts/lib/media-safety.mjs` lo hace solo.

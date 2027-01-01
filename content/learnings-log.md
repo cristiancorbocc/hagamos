@@ -17,6 +17,10 @@ Identidad de marca (leer antes de escribir o diseñar): `docs/PRINCIPIOS.md`, `d
 
 Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué hacer distinto`
 
+## Enero 2027
+- 2027-01-01 · orquestador · El extra de fiestas del 30/12 a las 23:00 salió 9 a 20 h tarde (una red por turno el 31/12): `redes-extra-23.yml` pedía el turno a las 22:45 contando con que el robot tardaba 10 a 14 min en bajar el repo, pero desde el 24/12 baja solo los videos del turno y arrancó a las 22:48, antes de hora, y no publicó nada → un disparo "anticipado" no puede contar con cuánto tarda otro paso: el que publica espera la hora exacta de la pieza (como los turnos de la grilla), o se pide a la hora justa. Los dos flujos de una vez se borraron el 01/01.
+- 2027-01-01 · orquestador · La alarma de indexación daba rojo por dos planes terminados (Feria de Mataderos del 27/12, Mercado Navideño) que el sitio retiró con 404: perder impresiones era lo esperado → el control consulta el código HTTP y un plan retirado sale verde; una página fija que da 404 sigue en rojo (`scripts/lib/indexacion.mjs`, test con el caso real).
+
 ## Diciembre 2026
 - 2026-12-09 · redes · Pinterest con acceso de prueba respondía 401: el token se había sacado en `api.pinterest.com` y el entorno de prueba solo acepta los suyos (`api-sandbox.pinterest.com/v5/oauth/token`) → con una API nueva, probar una acción real de punta a punta antes de dar el robot por andando; al pasar a estándar, reconectar.
 - 2026-12-09 · redes · Al grabar la demo para Pinterest, la grabación del escritorio mostró un secreto en una terminal vieja → nunca grabar el escritorio entero: grabar solo el navegador y revisar cuadro por cuadro antes de entregar.

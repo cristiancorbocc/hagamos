@@ -48,6 +48,13 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
     ...findesListados(today, (cuando) => filterEvents(events, cuando, today).length).filter((x) => x.date.slice(0, 7) === ym),
     ...FECHAS.filter((f) => !f.finde && f.dates.some((d) => d.slice(0, 7) === ym && d < today) && !fechasCercanas(today).some((x) => x.fecha.slug === f.slug)).map((fecha) => ({ fecha })),
   ];
+  // Las del mes que acaba de cerrarse (8 de diciembre, 01/01/2027): su página sigue indexada y el mes ya no tiene ruta;
+  // sin este enlace desde el primer mes de la agenda quedaba huérfana (auditoría SEO 01/01/2027).
+  const mesAnterior = new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)) - 2, 1)).toISOString().slice(0, 7);
+  const recientes =
+    ym === meses[0]
+      ? FECHAS.filter((f) => !f.finde && f.dates.some((d) => d.slice(0, 7) === mesAnterior && d < today) && !fechasCercanas(today).some((x) => x.fecha.slug === f.slug))
+      : [];
   // Solo lo que tiene ficha (dentro de la ventana de la agenda): un show de mayo anunciado en diciembre no se linkea todavía.
   const adelante = ym === meses.at(-1) ? masAdelante(events, ym).filter((e) => vigente(e, today)) : [];
 
@@ -159,6 +166,21 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
           </h2>
           <ul>
             {fechas.map(({ fecha }) => (
+              <li key={fecha.slug}>
+                <Link to={`/agenda/${fecha.slug}`}>Qué hacer {fecha.name.startsWith('el ') ? fecha.name : `en ${fecha.name}`} en Buenos Aires</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {recientes.length > 0 && (
+        <section className="home-city" aria-labelledby="mes-recientes">
+          <h2 id="mes-recientes" className="section-title">
+            Fechas del mes pasado
+          </h2>
+          <ul>
+            {recientes.map((fecha) => (
               <li key={fecha.slug}>
                 <Link to={`/agenda/${fecha.slug}`}>Qué hacer {fecha.name.startsWith('el ') ? fecha.name : `en ${fecha.name}`} en Buenos Aires</Link>
               </li>

@@ -2,6 +2,13 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2027-01-01) — fotos de referencia de otros países (despacho del orquestador)
+- Se sacaron de los bancos las fotos cuyo nombre de Commons dice otro país y las que no eran de su categoría (musica-04 Singapur, bolos techados en aire libre, vaso vacío de Natick, glorietas, etc.). Se repuso con fotos de Argentina miradas una por una. Banco: 764 → 645. Tapa de bares temáticos: era un bar de Hamburgo, ahora Café Tortoni.
+- Test nuevo `src/photos/fueraDeArgentina.test.ts`; detector en `scripts/lib/fuera-de-argentina.mjs`.
+- Margen corto: /lugares en una sola pantalla pide 349 fotos de referencia y hay 374 candidatas. Cada lugar nuevo sin foto gasta una; reponer antes de llegar a 360 sin foto.
+- Quedan fotos ilustrativas genéricas (instrumentos, platos, salas) sin lugar en el nombre que Commons ubica fuera del país.
+- Propuesta: no hay subbanco de bar/café; un bar puede mostrar sushi o pizza. Crear `ref-bar` (tragos, café, barra) y que Bar, Café y Coctelería lo usen primero.
+
 ## Guardián (2027-01-01) — viernes (nube)
 - Reporte del robot (31/12): 2000 páginas, 0 problemas; 71 fuentes sin responder (timeouts/ETIMEDOUT, movistararena TypeError repetido): red, no 404; no se saca nada.
 - `npm run check` en verde sin cambios de código (peso, JSON-LD 9919 bloques, SEO, seguridad sin red).

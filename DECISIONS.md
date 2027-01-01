@@ -3852,3 +3852,9 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
 - Sin acceso a fuentes: `turismo.buenosaires.gob.ar` y `elateneo.com` no abren desde la nube, así que no se revisó a fondo el lote de 10 (7 guías y 3 lugares) ni se sumaron lugares, fotos o artículos: lo no verificable no se publica. Lote regenerado en `content/producto/revision.md`.
 - Propuestas del motor de crecimiento: no se agregaron nuevas; sigue sin haber aprobadas.
 - 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube (docs/AGENTES.md). Elegir propuesta (Aprobado el #N) entre las pendientes.
+
+## Mejora diaria (01/01/2027) — sesión acotada
+- `npm run check` en verde (2.934 páginas indexables, 1 huérfana, seguridad ok). Producción responde 200.
+- Sin acceso a fuentes: `turismo.buenosaires.gob.ar` no abre desde la nube; el lote de 10 lugares (El Beso, Feria de Plaza Francia, Geppetto, Hormiga Negra, Jazz Voyeur, La Paila, La Trastienda, La Veneziana, Los Laureles, Luján) NO se revisó y no se cambiaron fechas `verified`.
+- No hechos hoy: lugares y fotos nuevos, blog, mejora de UX y propuestas nuevas del motor (no hay aprobadas).
+- 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube (docs/AGENTES.md). Elegir propuesta (Aprobado el #N) entre las pendientes.
