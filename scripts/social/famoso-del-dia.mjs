@@ -84,7 +84,7 @@ export function armarFamoso({ fecha, hora, stem, usados = {}, musicaUsada = {}, 
     }
     elegidos = pares.flat();
     pares.forEach((par, i) => {
-      const [gana, otro] = [...par].sort((a, b) => a.nacio.localeCompare(b.nacio));
+      const [gana] = [...par].sort((a, b) => a.nacio.localeCompare(b.nacio));
       const q = `${par[0].nombre} o ${par[1].nombre}?`;
       segs.push({ k: `c${i + 1}`, ...(i ? {} : { at: 0.05 }), gap: PENSAR + 0.1, minBeats: 4, texto: i === 0 ? `¿Quién nació primero, ${q}` : i === 1 ? `¿Y quién nació antes, ${q}` : `La última: ¿${q}` });
       // La voz dice solo quién ganó; los dos meses y años quedan en pantalla (así entran los 3 segundos en el tope de 45).
