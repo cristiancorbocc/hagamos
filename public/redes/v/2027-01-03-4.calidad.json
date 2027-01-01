@@ -1,0 +1,25 @@
+{
+  "guion": "125957f735bf2b7c",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3825777,
+  "seconds": 34.6,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2027-01-01",
+    "molde": "barrio-que-no",
+    "musica": "Música: «Rising Tide», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2027-01-01T16:27:22.949Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "6041001be56d137c9faa9f5114c7186070ff6440b098f614c4ae2c8d1cc80dcb"
+}

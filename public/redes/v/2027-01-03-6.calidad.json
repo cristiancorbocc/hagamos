@@ -1,0 +1,25 @@
+{
+  "guion": "90b2c7c61ef8c74d",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3242335,
+  "seconds": 41.8,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2027-01-01",
+    "molde": "gratis-y-bueno",
+    "musica": "Música: «Bassa Island Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2027-01-01T16:27:32.567Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "5ad918fb49d99f275457ee019a31a532bc69b80364528d647e9c3db387a4583e"
+}
