@@ -1218,7 +1218,7 @@
     "San Cristóbal": {
      "n": 1,
      "seguidores": 98,
-     "indice": 1.01
+     "indice": 1
     },
     "Presentación": {
      "n": 1,
@@ -1267,12 +1267,12 @@
     },
     "Paseos": {
      "n": 20,
-     "seguidores": 2813,
+     "seguidores": 2814,
      "indice": 1.4
     },
     "Barrios": {
      "n": 9,
-     "seguidores": 1339,
+     "seguidores": 1340,
      "indice": 1.41
     },
     "Agenda": {
@@ -1294,7 +1294,7 @@
     },
     "tarde": {
      "n": 57,
-     "seguidores": 5872,
+     "seguidores": 5874,
      "indice": 1.07
     },
     "mañana": {
@@ -1472,7 +1472,7 @@
     "sin-molde × San Cristóbal": {
      "n": 1,
      "seguidores": 98,
-     "indice": 1.01
+     "indice": 1
     },
     "sin-molde × Presentación": {
      "n": 1,
@@ -1576,12 +1576,12 @@
     },
     "sin-sufrir × Paseos": {
      "n": 15,
-     "seguidores": 1711,
+     "seguidores": 1712,
      "indice": 1.16
     },
     "barrio-que-no × Barrios": {
      "n": 7,
-     "seguidores": 1137,
+     "seguidores": 1138,
      "indice": 1.48
     },
     "a-o-b × Paseos": {
