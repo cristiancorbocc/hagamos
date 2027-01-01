@@ -7,10 +7,6 @@
   "costo": "entrada",
   "leida": "2026-12-31"
  },
- "https://alvearpalace.com/en/hotel-special-offers/new-year-s-eve-dinner/": {
-  "costo": "entrada",
-  "leida": "2026-12-31"
- },
  "https://asaramas.amigosdelaastronomia.org/": {
   "costo": null,
   "leida": "2026-12-31"
@@ -75,11 +71,11 @@
   "costo": null,
   "leida": "2026-12-29"
  },
- "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/": {
+ "https://chacarereanteatre.com.ar/news-cats/obras-en-cartel/": {
   "costo": null,
-  "leida": "2026-12-26"
+  "leida": "2027-01-01"
  },
- "https://cucinadonore.com": {
+ "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/": {
   "costo": null,
   "leida": "2026-12-26"
  },
@@ -163,15 +159,15 @@
   "costo": "entrada",
   "leida": "2026-12-28"
  },
+ "https://hastatrilce.com.ar/programacion/": {
+  "costo": null,
+  "leida": "2027-01-01"
+ },
  "https://larural.com.ar/evento/boom-play/": {
   "costo": null,
   "leida": "2026-12-31"
  },
  "https://larural.com.ar/evento/la-casa-de-bluey/": {
-  "costo": "entrada",
-  "leida": "2026-12-31"
- },
- "https://laventanaweb.com/es": {
   "costo": "entrada",
   "leida": "2026-12-31"
  },
@@ -199,13 +195,13 @@
   "costo": "entrada",
   "leida": "2026-12-31"
  },
+ "https://malba.org.ar/cine/": {
+  "costo": null,
+  "leida": "2027-01-01"
+ },
  "https://malba.org.ar/evento/belkis-ayon-mito-y-desobediencia/": {
   "costo": null,
   "leida": "2026-12-26"
- },
- "https://malba.org.ar/evento/viva-frida/": {
-  "costo": null,
-  "leida": "2026-12-29"
  },
  "https://museodelhumor.org/caloi-y-las-acuarelas/": {
   "costo": null,
@@ -222,10 +218,6 @@
  "https://museomoderno.org/exposiciones/luis-camnitzer-todo-por-aprender/": {
   "costo": null,
   "leida": "2026-12-29"
- },
- "https://nicetoclub.com/agenda/": {
-  "costo": "entrada",
-  "leida": "2026-12-31"
  },
  "https://palaciolibertad.gob.ar/events/113-o-salon-nacional-de-artes-visuales/": {
   "costo": null,
@@ -276,18 +268,6 @@
   "leida": "2026-12-26"
  },
  "https://palaciolibertad.gob.ar/events/un-edificio-entre-dos-mundos-la-historia-del-antiguo-palacio-de-correos/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://querandi.com.ar/": {
-  "costo": "entrada",
-  "leida": "2026-12-31"
- },
- "https://rouxresto.com/menu-nochebuena.html": {
-  "costo": "entrada",
-  "leida": "2026-12-31"
- },
- "https://sansilvestrebuenosaires.com/2026/": {
   "costo": null,
   "leida": "2026-12-26"
  },
@@ -380,14 +360,6 @@
   "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/anita-donndorff-quartet": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/ano-nuevo-en-aljibe-tango": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/ano-nuevo-en-la-biblioteca-cafe": {
   "costo": "entrada",
   "leida": "2026-12-26"
  },
@@ -705,10 +677,6 @@
  },
  "https://teatrina.com/obras/canning-y-corrientes": {
   "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/cannons-everything-glows": {
-  "costo": null,
   "leida": "2026-12-26"
  },
  "https://teatrina.com/obras/carlos-michelini-quartet-plays-michael-brecker": {
@@ -1035,14 +1003,6 @@
   "costo": null,
   "leida": "2026-12-27"
  },
- "https://teatrina.com/obras/especial-ano-nuevo": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://teatrina.com/obras/especial-ano-nuevo-en-michelangelo": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/espectaculo-de-tango-el-aljibe": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -1165,10 +1125,6 @@
  },
  "https://teatrina.com/obras/fila9-secret-show-vol-ii": {
   "costo": "entrada",
-  "leida": "2026-12-27"
- },
- "https://teatrina.com/obras/fin-de-ano-en-el-querandi": {
-  "costo": null,
   "leida": "2026-12-27"
  },
  "https://teatrina.com/obras/fixu-tributo-a-coldplay": {
@@ -2155,10 +2111,6 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://teatrina.com/obras/polenta": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://teatrina.com/obras/por-el-placer-de-volver-a-verla": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -2959,10 +2911,6 @@
   "costo": null,
   "leida": "2026-12-29"
  },
- "https://turismo.buenosaires.gob.ar/es/article/mirador-obelisco?QHS2026": {
-  "costo": "entrada",
-  "leida": "2026-12-31"
- },
  "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad": {
   "costo": null,
   "leida": "2026-12-26"
@@ -2995,10 +2943,6 @@
   "costo": null,
   "leida": "2026-12-26"
  },
- "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercado-de-pulgas": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/miju-museo-de-la-imaginaci%C3%B3n-y-el-juego?QHS2026": {
   "costo": "entrada",
   "leida": "2026-12-31"
@@ -3011,10 +2955,6 @@
   "costo": "entrada",
   "leida": "2026-12-31"
  },
- "https://venti.live/evento/a-o-nuevo-con-ustedes": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://venti.live/evento/alarico-7-horas": {
   "costo": "entrada",
   "leida": "2026-12-26"
@@ -3024,10 +2964,6 @@
   "leida": "2026-12-29"
  },
  "https://venti.live/evento/anjunadeep-buenos-aires-archi-open-air-by-2gthr-20-02": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://venti.live/evento/archi-nye-2027": {
   "costo": "entrada",
   "leida": "2026-12-26"
  },
@@ -3051,9 +2987,9 @@
   "costo": "entrada",
   "leida": "2026-12-26"
  },
- "https://venti.live/evento/black-cream-original-jueves-31-12": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
+ "https://venti.live/evento/black-cream-domingo-03-01": {
+  "costo": null,
+  "leida": "2027-01-01"
  },
  "https://venti.live/evento/boom-boom-kid-13-ene-en-niceto-club": {
   "costo": "entrada",
@@ -3108,10 +3044,6 @@
   "leida": "2026-12-26"
  },
  "https://venti.live/evento/club-69-9-ene-en-niceto-club-18-a-os": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://venti.live/evento/club-69-a-o-nuevo-en-niceto-club-18-a-os": {
   "costo": "entrada",
   "leida": "2026-12-26"
  },
@@ -3179,17 +3111,9 @@
   "costo": "entrada",
   "leida": "2026-12-31"
  },
- "https://venti.live/evento/kilombo-jueves-31-12-a-o-nuevo-en-casa-en-niceto-bar": {
-  "costo": "entrada",
-  "leida": "2026-12-29"
- },
  "https://venti.live/evento/la-mono-y-baltasar-comotto-en-niceto-club-18-a-os": {
   "costo": "entrada",
   "leida": "2026-12-26"
- },
- "https://venti.live/evento/la-raxxet-31-dic-en-humboldt-niceto-club-18-a-os": {
-  "costo": "entrada",
-  "leida": "2026-12-31"
  },
  "https://venti.live/evento/levitation-festarg-2027": {
   "costo": "entrada",
@@ -3212,10 +3136,6 @@
   "leida": "2026-12-26"
  },
  "https://venti.live/evento/no-me-toques-presenta-intocable-en-niceto-club-18-a-os": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
- },
- "https://venti.live/evento/nye-techno-edition-matador-live-bali-2gthr-31-12": {
   "costo": "entrada",
   "leida": "2026-12-26"
  },
@@ -3299,18 +3219,6 @@
   "costo": null,
   "leida": "2026-12-26"
  },
- "https://www.airelibreba.com": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://www.alternativateatral.com/obra103976-gala-de-fin-de-ano-en-gorriti-art-center": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://www.alvearicon.com/promociones-hotel-alvear-icon/festive-season-2/": {
-  "costo": "entrada",
-  "leida": "2026-12-31"
- },
  "https://www.atrapalo.com.ar/entradas/sirenita-una-historia-bajo-el-mar_e4891867/": {
   "costo": "entrada",
   "leida": "2026-12-31"
@@ -3383,21 +3291,9 @@
   "costo": "entrada",
   "leida": "2026-12-31"
  },
- "https://www.crizia.com.ar/crizia/": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
- "https://www.crobar.com.ar/club": {
-  "costo": null,
-  "leida": "2026-12-26"
- },
  "https://www.espaciomemoria.ar/visitanos/": {
   "costo": "gratis",
   "leida": "2026-12-31"
- },
- "https://www.eventbrite.com.ar/e/stand-up-humor-negro-paseo-la-plaza-tickets-789532933257": {
-  "costo": "entrada",
-  "leida": "2026-12-26"
  },
  "https://www.hotelmadero.com": {
   "costo": null,
@@ -3405,18 +3301,6 @@
  },
  "https://www.larural.com.ar/calendario": {
   "costo": null,
-  "leida": "2026-12-31"
- },
- "https://www.laruralticket.com.ar/event/blowup-reloaded": {
-  "costo": "entrada",
-  "leida": "2026-12-31"
- },
- "https://www.laruralticket.com.ar/event/boomplay": {
-  "costo": null,
-  "leida": "2026-12-31"
- },
- "https://www.laruralticket.com.ar/event/lacasadebluey": {
-  "costo": "entrada",
   "leida": "2026-12-31"
  },
  "https://www.latrastienda.com": {

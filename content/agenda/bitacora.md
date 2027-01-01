@@ -43,7 +43,6 @@ Desde el 01/01/2027:
 - La Previa de los Jueves: se ve `cur-milonga-la-previa-de-los-jueves` (hasta el 20/01/2027); queda oculta `hoymilonga-la-previa-de-los-jueves-1bdomt1` (hasta el 07/01/2027).
 - Maldita Milonga: se ve `cur-milonga-maldita-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-maldita-milonga-1cruyzg` (hasta el 07/01/2027).
 - Milonga en Lo de Balmaceda: se ve `cur-milonga-milonga-lo-de-balmaceda` (hasta el 20/01/2027); queda oculta `hoymilonga-ptay77` (hasta el 07/01/2027).
-- La Glorieta de Versailles: se ve `cur-milonga-la-glorieta-de-versailles` (hasta el 20/01/2027); queda oculta `hoymilonga-milonga-en-la-glorieta-de-versailles-qjlv6j` (hasta el 03/01/2027).
 - La Porteña Milonga: se ve `cur-milonga-la-portena-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-1s5qlrq` (hasta el 03/01/2027).
 - Milonga La Chiflada: se ve `cur-milonga-milonga-la-chiflada` (hasta el 20/01/2027); queda oculta `hoymilonga-1g5el61` (hasta el 03/01/2027).
 - Milonga Sueño Porteño: se ve `cur-milonga-milonga-sueno-porteno` (hasta el 20/01/2027); queda oculta `hoymilonga-8ysxsw` (hasta el 03/01/2027).
@@ -111,9 +110,6 @@ Desde el 01/01/2027:
 - Piazzolla Atmósferas: se ve `cur-piazzolla-atmosferas-artlab` (hasta el 27/02/2027); queda oculta `teatrina-piazzolla-atmosferas-1n80lk6` (hasta el 27/02/2027).
 - Casi Humana: se ve `cur-casi-humana-astros` (hasta el 23/01/2027); queda oculta `teatrina-casi-humana-dyi3m4` (hasta el 21/01/2027).
 - Festival Latente 2027: se ve `cur-festival-latente-border` (hasta el 07/02/2027); queda oculta `teatrina-festival-latente-2027-1e8yt1d` (hasta el 04/02/2027).
-- Piazzolla Atmósferas: se ve `cur-piazzolla-atmosferas-artlab` (hasta el 27/02/2027); queda oculta `cur-piazzolla-atmosferas-artlab-2027-01-09` (hasta el 09/01/2027).
-- Audera + Radon & Lisandro en Artlab: se ve `cur-artlab-audera-radon-lisandro-2027-01-08` (hasta el 08/01/2027); queda oculta `cur-audera-artlab` (hasta el 08/01/2027).
-- Joaquín Vanrafelghem 5: se ve `cur-joaquin-vanrafelghem-artlab` (hasta el 15/01/2027); queda oculta `cur-conciertos-vanrafelghem-5-artlab-2027-01-15` (hasta el 15/01/2027).
 <!-- /repetidos -->
 
 
