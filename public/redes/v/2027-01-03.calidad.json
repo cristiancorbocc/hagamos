@@ -1,0 +1,25 @@
+{
+  "guion": "9230062057ed38a6",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2857349,
+  "seconds": 43.8,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2027-01-01",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Electro Sketch», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2027-01-01T17:18:03.422Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "5947541a4be8cea928e4c7719964dc42600e5d4d2f7d8e364a9427bded09d9a5"
+}
