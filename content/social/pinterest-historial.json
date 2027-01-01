@@ -1018,5 +1018,17 @@
     "url": "https://www.pinterest.com/pin/222787512814071922/",
     "sandbox": true,
     "at": "2026-12-31T23:30:53.678Z"
+  },
+  {
+    "clave": "/lugares/el-gato-negro#b",
+    "path": "/lugares/el-gato-negro",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "cafes",
+    "id": "222787512814079274",
+    "url": "https://www.pinterest.com/pin/222787512814079274/",
+    "sandbox": true,
+    "at": "2027-01-01T13:30:34.461Z"
   }
 ]

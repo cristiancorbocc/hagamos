@@ -1262,7 +1262,7 @@
     },
     "Historia y datos": {
      "n": 30,
-     "seguidores": 2417,
+     "seguidores": 2418,
      "indice": 0.84
     },
     "Paseos": {
@@ -1272,7 +1272,7 @@
     },
     "Barrios": {
      "n": 10,
-     "seguidores": 1506,
+     "seguidores": 1512,
      "indice": 1.42
     },
     "Agenda": {
@@ -1289,17 +1289,17 @@
    "turnos": {
     "noche": {
      "n": 82,
-     "seguidores": 7584,
+     "seguidores": 7585,
      "indice": 0.95
     },
     "tarde": {
      "n": 57,
      "seguidores": 5876,
-     "indice": 1.06
+     "indice": 1.05
     },
     "mañana": {
      "n": 38,
-     "seguidores": 3785,
+     "seguidores": 3791,
      "indice": 1.02
     }
    },
@@ -1561,7 +1561,7 @@
     },
     "de-que-barrio × Historia y datos": {
      "n": 6,
-     "seguidores": 125,
+     "seguidores": 126,
      "indice": 0.48
     },
     "sin-sufrir × Gratis": {
@@ -1581,7 +1581,7 @@
     },
     "barrio-que-no × Barrios": {
      "n": 8,
-     "seguidores": 1304,
+     "seguidores": 1310,
      "indice": 1.49
     },
     "a-o-b × Paseos": {
