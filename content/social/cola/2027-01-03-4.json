@@ -3,7 +3,7 @@
   "publishAt": "22:00",
   "pillar": "Barrios",
   "molde": "barrio-que-no",
-  "estilo": "noche",
+  "estilo": "papel",
   "music": "ninguna",
   "youtube": {
     "title": "¿La Pagoda Dabotap está en Corea? No, está en Flores #Shorts",
@@ -14,12 +14,6 @@
   },
   "x": {
     "skip": true
-  },
-  "portada": {
-    "caricatura": {
-      "fondo": "petroleo",
-      "encuadre": "dos"
-    }
   },
   "link": "https://www.chehagamos.com/mapa",
   "piezaDelDueno": {
@@ -73,5 +67,16 @@
   "revision": {
     "por": "robot",
     "fecha": "2027-01-01"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 7,
+    "total": 7,
+    "rol": "cierra"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
   }
 }

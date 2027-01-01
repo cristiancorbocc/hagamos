@@ -3,7 +3,7 @@
   "publishAt": "08:00",
   "pillar": "Entretenimiento",
   "molde": "a-o-b",
-  "estilo": "noche",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "¿Rueda criolla o clásico del Colón? 2 planes para comer #Shorts",
@@ -14,12 +14,6 @@
   },
   "x": {
     "skip": true
-  },
-  "portada": {
-    "caricatura": {
-      "fondo": "petroleo",
-      "encuadre": "manos"
-    }
   },
   "link": "https://www.chehagamos.com/lugares/la-estancia-asador-criollo",
   "piezaDelDueno": {
@@ -69,5 +63,16 @@
     "por": "robot",
     "fecha": "2027-01-01"
   },
-  "mundo": "comer"
+  "mundo": "comer",
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 7,
+    "rol": "abre"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  }
 }

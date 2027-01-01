@@ -3,7 +3,7 @@
   "publishAt": "15:30",
   "pillar": "Gratis",
   "molde": "gratis-y-bueno",
-  "estilo": "naranja",
+  "estilo": "papel",
   "music": "ninguna",
   "youtube": {
     "title": "3 planes gratis esta semana en Buenos Aires #Shorts",
@@ -14,12 +14,6 @@
   },
   "x": {
     "skip": true
-  },
-  "portada": {
-    "caricatura": {
-      "fondo": "sol",
-      "encuadre": "dos"
-    }
   },
   "link": "https://www.chehagamos.com/agenda/dia-de-reyes",
   "piezaDelDueno": {
@@ -74,5 +68,16 @@
     "por": "robot",
     "fecha": "2027-01-01"
   },
-  "prueba": "gratis-finde-con-eventos"
+  "prueba": "gratis-finde-con-eventos",
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 7,
+    "rol": "sigue"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  }
 }

@@ -3,7 +3,7 @@
   "publishAt": "12:30",
   "pillar": "Salir",
   "molde": "sin-sufrir",
-  "estilo": "naranja",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "Domingo a oscuras en Palermo: 3 planes en el Teatro Ciego #Shorts",
@@ -14,12 +14,6 @@
   },
   "x": {
     "skip": true
-  },
-  "portada": {
-    "caricatura": {
-      "fondo": "agua",
-      "encuadre": "uno"
-    }
   },
   "link": "https://www.chehagamos.com/lugares/teatro-ciego",
   "piezaDelDueno": {
@@ -79,8 +73,12 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 6,
-    "total": 6,
-    "rol": "cierra"
+    "posicion": 2,
+    "total": 7,
+    "rol": "sigue"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
   }
 }

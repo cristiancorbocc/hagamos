@@ -74,5 +74,12 @@
     "fecha": "2027-01-01"
   },
   "mundo": "noche",
-  "nombre": "Sky Bar del Hotel Pulitzer"
+  "nombre": "Sky Bar del Hotel Pulitzer",
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 6,
+    "total": 7,
+    "rol": "sigue"
+  }
 }
