@@ -61,8 +61,10 @@
     "fecha": "2027-01-01"
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "caricatura": {
+      "fondo": "agua",
+      "encuadre": "dos"
+    }
   },
   "hilo": {
     "serie": "finde-en-caba",

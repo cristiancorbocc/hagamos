@@ -78,7 +78,9 @@
     "rol": "sigue"
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "caricatura": {
+      "fondo": "petroleo",
+      "encuadre": "dos"
+    }
   }
 }

@@ -76,7 +76,9 @@
     "rol": "cierra"
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-papel"
+    "caricatura": {
+      "fondo": "papel",
+      "encuadre": "dos"
+    }
   }
 }
