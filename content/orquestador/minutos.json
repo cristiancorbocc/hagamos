@@ -1,54 +1,64 @@
 {
-  "generadoEn": "2027-01-01T07:46:46.904Z",
+  "generadoEn": "2027-01-01T15:58:08.958Z",
   "mes": "2027-01",
-  "total": 223,
-  "corridas": 30,
-  "proyeccionMes": 6913,
+  "total": 640,
+  "corridas": 82,
+  "proyeccionMes": 19840,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 90,
-      "corridas": 7
+      "minutos": 241,
+      "corridas": 18
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 45,
-      "corridas": 9
+      "minutos": 152,
+      "corridas": 27
     },
     {
       "nombre": "Moldes automáticos",
-      "minutos": 43,
-      "corridas": 2
-    },
-    {
-      "nombre": "Redes",
-      "minutos": 19,
+      "minutos": 119,
       "corridas": 4
     },
     {
+      "nombre": "Redes",
+      "minutos": 50,
+      "corridas": 11
+    },
+    {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 17,
+      "minutos": 33,
+      "corridas": 2
+    },
+    {
+      "nombre": "Guardián del sitio",
+      "minutos": 19,
       "corridas": 1
     },
     {
+      "nombre": "Alarma de robots",
+      "minutos": 10,
+      "corridas": 10
+    },
+    {
       "nombre": "Voces",
+      "minutos": 9,
+      "corridas": 4
+    },
+    {
+      "nombre": "Pistas de redes",
       "minutos": 4,
       "corridas": 2
     },
     {
-      "nombre": "Alarma de robots",
-      "minutos": 3,
-      "corridas": 3
-    },
-    {
-      "nombre": "Pistas de redes",
-      "minutos": 2,
-      "corridas": 1
-    },
-    {
       "nombre": "Analytics diario",
-      "minutos": 0,
+      "minutos": 2,
+      "corridas": 2
+    },
+    {
+      "nombre": "Reporte diario",
+      "minutos": 1,
       "corridas": 1
     }
   ]

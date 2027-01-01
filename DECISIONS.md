@@ -10,6 +10,12 @@
   Santa Rita. No se inventa ni se carga una feria de alimentos como si fuera una salida.
 - **Próximo:** a mediados de enero, corsos del Carnaval 2027 y partidos de local con día y hora, que es lo que puede llenar esos barrios.
 
+## La portada también en Facebook, y con reintento en YouTube (01/01/2027, dueño: «Si»)
+
+- **Qué pasaba:** Facebook recibía solo el video y el texto. Se contaba con la portada como primer cuadro, pero los videos de molde no la llevan pegada. En YouTube, si la miniatura fallaba (22 veces; la última, Carlos Bianchi el 31/12), no se volvía a probar ni quedaba el motivo.
+- **Qué cambia:** al final de cada corrida, `scripts/social/portadas-red.mjs` sube la portada que falta en las dos redes, hasta 4 veces en 72 h, y anota el resultado en `content/social/publicado/`. Nunca frena ni repite una publicación.
+- **Reponer una a mano:** poner `"portada": false` en el registro de la pieza y subirlo a `main`.
+
 ## Mejora diaria (31/12/2026)
 
 - **Bug:** `npm run check` fallaba por peso (JS inicial 150,1 kB, límite 150) por los datos diarios de interés en redes y vistas. Ahora el armado deja solo los posts y páginas de actividades que existen en la agenda (`datosPortada.ts`, `vite.config.ts`, con test): 148,9 kB. Margen 1,1 kB.

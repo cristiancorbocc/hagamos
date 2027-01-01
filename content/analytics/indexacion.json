@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-01T07:46:45.696Z",
+ "generado": "2027-01-01T15:58:07.951Z",
  "hasta": "2026-12-30",
  "paginas": [
   {
@@ -170,7 +170,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2027-01-01T03:18:55Z",
+    "ultimoRastreo": "2027-01-01T12:50:03Z",
     "canonica": "https://www.chehagamos.com/agenda/este-finde"
    }
   },
@@ -1079,10 +1079,11 @@
   },
   {
    "ruta": "/agenda/cur-feria-de-mataderos-27-dic-2026",
-   "estado": "🔴",
+   "estado": "🟢",
    "motivos": [
-    "sin impresiones desde el 28/12 (antes, 10 por día)"
+    "ya no existe (404): plan terminado o retirado, no es alarma"
    ],
+   "retirada": true,
    "clics": 7,
    "dias": {
     "2026-12-02": 0,
@@ -1213,7 +1214,10 @@
   {
    "ruta": "/agenda/cur-misa-navidad-catedral-2026",
    "estado": "🟢",
-   "motivos": [],
+   "motivos": [
+    "ya no existe (404): plan terminado o retirado, no es alarma"
+   ],
+   "retirada": true,
    "clics": 5,
    "dias": {
     "2026-12-02": 0,
