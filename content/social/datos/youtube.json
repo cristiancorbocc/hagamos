@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T13:44:37.467Z",
+  "fetchedAt": "2027-01-01T15:30:29.043Z",
   "account": {
     "viewCount": "18336",
     "subscriberCount": "28",
@@ -8,11 +8,22 @@
   },
   "videos": [
     {
+      "id": "Li7VOemg0QM",
+      "title": "¿Quién nació primero, Florencia Bertotti o Juana Viale? #Shorts",
+      "publishedAt": "2027-01-01T15:30:16Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
+    {
       "id": "mpJUw42Yn2g",
       "title": "Ex Velódromo de Palermo: 3.500 m² de pista y bowl de skate #Shorts",
       "publishedAt": "2027-01-01T11:00:53Z",
       "privacy": "public",
-      "viewCount": "1",
+      "viewCount": "2",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -34,7 +45,7 @@
       "title": "¿En qué barrio se crió Carlos Bianchi? #Shorts",
       "publishedAt": "2026-12-31T23:30:37Z",
       "privacy": "public",
-      "viewCount": "7",
+      "viewCount": "8",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "Palermo: la historia del barrio y 5 planes para hacer",
       "publishedAt": "2026-12-31T21:00:20Z",
       "privacy": "public",
-      "viewCount": "3",
+      "viewCount": "4",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,8 +78,8 @@
       "title": "4 fiestas en Buenos Aires para la madrugada de Año Nuevo #Shorts",
       "publishedAt": "2026-12-31T18:32:04Z",
       "privacy": "public",
-      "viewCount": "263",
-      "likeCount": "6",
+      "viewCount": "316",
+      "likeCount": "7",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -211,17 +222,6 @@
       "publishedAt": "2026-12-29T18:30:37Z",
       "privacy": "public",
       "viewCount": "21",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "cYP2_jwBiwU",
-      "title": "Parque Sarmiento, Saavedra: pista, bicisenda y circuito #Shorts",
-      "publishedAt": "2026-12-29T15:30:51Z",
-      "privacy": "public",
-      "viewCount": "37",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",

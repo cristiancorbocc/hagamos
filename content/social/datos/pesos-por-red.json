@@ -316,18 +316,18 @@
   },
   "tiktok": {
    "metrica": "vistas",
-   "observaciones": 168,
+   "observaciones": 169,
    "moldes": {
     "se-termina": {
      "peso": 0.021,
-     "n": 6,
-     "indice": 0.75,
+     "n": 7,
+     "indice": 0.72,
      "estado": "explorar (rinde menos)"
     },
     "gratis-y-bueno": {
      "peso": 0.021,
      "n": 9,
-     "indice": 0.76,
+     "indice": 0.77,
      "estado": "explorar (rinde menos)"
     },
     "historia-detras": {
@@ -357,11 +357,11 @@
     "arma-tu-salida": {
      "peso": 0.021,
      "n": 2,
-     "indice": 0.91,
+     "indice": 0.92,
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.23,
+     "peso": 0.229,
      "n": 12,
      "indice": 1.09,
      "estado": "explotar"
@@ -369,19 +369,19 @@
     "barrio-que-no": {
      "peso": 0.278,
      "n": 10,
-     "indice": 1.34,
+     "indice": 1.35,
      "estado": "explotar"
     },
     "sin-sufrir": {
      "peso": 0.021,
      "n": 15,
-     "indice": 0.99,
+     "indice": 1,
      "estado": "explorar (rinde menos)"
     },
     "ciudad-numeros": {
      "peso": 0.257,
      "n": 16,
-     "indice": 1.23,
+     "indice": 1.24,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
@@ -417,7 +417,7 @@
     "Experiencia distinta": {
      "n": 2,
      "seguidores": 1084,
-     "indice": 1.71
+     "indice": 1.72
     },
     "Barrio en 1 minuto": {
      "n": 2,
@@ -482,7 +482,7 @@
     "Escapadas": {
      "n": 6,
      "seguidores": 1211,
-     "indice": 1.02
+     "indice": 1.03
     },
     "Plan para mañana": {
      "n": 2,
@@ -626,29 +626,29 @@
     },
     "Barrios": {
      "n": 8,
-     "seguidores": 2509,
-     "indice": 1.44
+     "seguidores": 2531,
+     "indice": 1.46
     },
     "Agenda": {
-     "n": 7,
-     "seguidores": 1049,
-     "indice": 0.84
+     "n": 8,
+     "seguidores": 1146,
+     "indice": 0.81
     }
    },
    "turnos": {
     "noche": {
      "n": 83,
-     "seguidores": 15414,
-     "indice": 0.95
+     "seguidores": 15420,
+     "indice": 0.96
     },
     "tarde": {
-     "n": 57,
-     "seguidores": 12197,
+     "n": 58,
+     "seguidores": 12288,
      "indice": 1.09
     },
     "mañana": {
      "n": 28,
-     "seguidores": 5127,
+     "seguidores": 5149,
      "indice": 0.95
     }
    },
@@ -666,7 +666,7 @@
     "sin-molde × Experiencia distinta": {
      "n": 2,
      "seguidores": 1084,
-     "indice": 1.71
+     "indice": 1.72
     },
     "sin-molde × Barrio en 1 minuto": {
      "n": 2,
@@ -921,7 +921,7 @@
     "ciudad-numeros × Historia y datos": {
      "n": 15,
      "seguidores": 4019,
-     "indice": 1.31
+     "indice": 1.32
     },
     "sin-sufrir × Paseos": {
      "n": 13,
@@ -930,8 +930,8 @@
     },
     "barrio-que-no × Barrios": {
      "n": 8,
-     "seguidores": 2509,
-     "indice": 1.44
+     "seguidores": 2531,
+     "indice": 1.46
     },
     "a-o-b × Paseos": {
      "n": 5,
@@ -939,9 +939,9 @@
      "indice": 1.23
     },
     "se-termina × Agenda": {
-     "n": 5,
-     "seguidores": 705,
-     "indice": 0.83
+     "n": 6,
+     "seguidores": 796,
+     "indice": 0.79
     },
     "a-o-b × Cultura": {
      "n": 3,
@@ -950,8 +950,8 @@
     },
     "arma-tu-salida × Agenda": {
      "n": 2,
-     "seguidores": 344,
-     "indice": 0.95
+     "seguidores": 350,
+     "indice": 0.96
     },
     "barrio-que-no × San Telmo": {
      "n": 1,
@@ -962,12 +962,12 @@
   },
   "youtube": {
    "metrica": "vistas",
-   "observaciones": 177,
+   "observaciones": 178,
    "moldes": {
     "se-termina": {
      "peso": 0.021,
-     "n": 8,
-     "indice": 0.42,
+     "n": 9,
+     "indice": 0.39,
      "estado": "explorar (rinde menos)"
     },
     "gratis-y-bueno": {
@@ -1003,7 +1003,7 @@
     "arma-tu-salida": {
      "peso": 0.021,
      "n": 2,
-     "indice": 1.28,
+     "indice": 1.42,
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
@@ -1019,9 +1019,9 @@
      "estado": "explotar"
     },
     "sin-sufrir": {
-     "peso": 0.179,
+     "peso": 0.18,
      "n": 17,
-     "indice": 1.32,
+     "indice": 1.33,
      "estado": "explotar"
     },
     "ciudad-numeros": {
@@ -1273,12 +1273,12 @@
     "Barrios": {
      "n": 10,
      "seguidores": 1512,
-     "indice": 1.42
+     "indice": 1.43
     },
     "Agenda": {
-     "n": 9,
-     "seguidores": 376,
-     "indice": 0.57
+     "n": 10,
+     "seguidores": 439,
+     "indice": 0.58
     },
     "Entretenimiento": {
      "n": 1,
@@ -1289,13 +1289,13 @@
    "turnos": {
     "noche": {
      "n": 82,
-     "seguidores": 7585,
-     "indice": 0.95
+     "seguidores": 7638,
+     "indice": 0.96
     },
     "tarde": {
-     "n": 57,
-     "seguidores": 5876,
-     "indice": 1.05
+     "n": 58,
+     "seguidores": 5886,
+     "indice": 1.04
     },
     "mañana": {
      "n": 38,
@@ -1337,7 +1337,7 @@
     "sin-molde × Gratis": {
      "n": 4,
      "seguidores": 1313,
-     "indice": 2.35
+     "indice": 2.36
     },
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
@@ -1582,7 +1582,7 @@
     "barrio-que-no × Barrios": {
      "n": 8,
      "seguidores": 1310,
-     "indice": 1.49
+     "indice": 1.5
     },
     "a-o-b × Paseos": {
      "n": 5,
@@ -1590,9 +1590,9 @@
      "indice": 1.79
     },
     "se-termina × Agenda": {
-     "n": 7,
-     "seguidores": 101,
-     "indice": 0.4
+     "n": 8,
+     "seguidores": 111,
+     "indice": 0.38
     },
     "a-o-b × Cultura": {
      "n": 3,
@@ -1601,8 +1601,8 @@
     },
     "arma-tu-salida × Agenda": {
      "n": 2,
-     "seguidores": 275,
-     "indice": 1.16
+     "seguidores": 328,
+     "indice": 1.27
     },
     "barrio-que-no × San Telmo": {
      "n": 1,
@@ -1612,7 +1612,7 @@
     "sin-molde × Barrios": {
      "n": 2,
      "seguidores": 202,
-     "indice": 1.01
+     "indice": 1.02
     },
     "a-o-b × Entretenimiento": {
      "n": 1,

@@ -1030,5 +1030,17 @@
     "url": "https://www.pinterest.com/pin/222787512814079274/",
     "sandbox": true,
     "at": "2027-01-01T13:30:34.461Z"
+  },
+  {
+    "clave": "/barrios/boedo#a",
+    "path": "/barrios/boedo",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512814080344",
+    "url": "https://www.pinterest.com/pin/222787512814080344/",
+    "sandbox": true,
+    "at": "2027-01-01T15:31:17.633Z"
   }
 ]

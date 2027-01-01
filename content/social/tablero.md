@@ -7,23 +7,24 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | al día | 2026-12-28 18:30 | 28 piezas de @chehagamos.ba, solo lectura, los lunes; 4 sin reconocer |
-| TikTok | al día | 2027-01-01 11:00 | hace 3 h |
-| YouTube | al día | 2027-01-01 13:44 | hace 0 h |
-| Facebook | al día | 2027-01-01 13:44 | hace 0 h |
-| Threads | al día | 2027-01-01 13:44 | hace 0 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2027-01-01 15:30 | hace 0 h |
+| YouTube | al día | 2027-01-01 15:30 | hace 0 h |
+| Facebook | al día | 2027-01-01 15:30 | hace 0 h |
+| Threads | al día | 2027-01-01 15:30 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2027-01-01 12:30 | ¿Quién nació primero, Florencia Bertotti o Juana Viale? | – | – | – | – | – | – | – |
 | 2027-01-01 08:00 | El ex Velódromo en números | – | – | – | – | – | – | – |
-| 2026-12-31 22:00 | Patio de los Lecheros sin sufrir | – | – | – | – | 68 | 1 / 0 / 0 | 1.5 % |
-| 2026-12-31 20:30 | ¿En qué barrio se crió Carlos Bianchi? | – | – | – | – | 97 | 1 / 0 / 0 | 1.0 % |
+| 2026-12-31 22:00 | Patio de los Lecheros sin sufrir | – | – | – | – | 71 | 1 / 0 / 0 | 1.4 % |
+| 2026-12-31 20:30 | ¿En qué barrio se crió Carlos Bianchi? | – | – | – | – | 107 | 1 / 0 / 0 | 0.9 % |
 | 2026-12-31 18:30 | 3 planes gratis este finde | – | – | – | – | – | – | – |
-| 2026-12-31 18:20 |  | – | – | – | – | 134 | 6 / 0 / 0 | 4.5 % |
+| 2026-12-31 18:20 |  | – | – | – | – | 135 | 6 / 0 / 0 | 4.4 % |
 | 2026-12-31 15:30 | La Ventana en números | – | – | – | – | – | – | – |
 | 2026-12-31 15:30 |  | – | – | – | – | – | – | – |
-| 2026-12-31 12:30 | Hasta el miércoles 6: 3 planes | – | – | – | – | 86 | 1 / 0 / 0 | 1.2 % |
-| 2026-12-31 08:00 | ¿El Edificio Otto Wulff está en Viena? | – | – | – | – | 136 | 5 / 0 / 0 | 3.7 % |
-| 2026-12-30 23:00 | 4 fiestas para arrancar el año | – | – | – | – | 103 | 2 / 0 / 0 | 1.9 % |
+| 2026-12-31 12:30 | Hasta el miércoles 6: 3 planes | – | – | – | – | 91 | 1 / 0 / 0 | 1.1 % |
+| 2026-12-31 08:00 | ¿El Edificio Otto Wulff está en Viena? | – | – | – | – | 158 | 5 / 0 / 0 | 3.2 % |
+| 2026-12-30 23:00 | 4 fiestas para arrancar el año | – | – | – | – | 109 | 2 / 0 / 0 | 1.8 % |
 | 2026-12-30 22:00 | El Teatro Liceo en números | – | – | – | – | – | – | – |
 | 2026-12-30 20:30 | ¿Mito o verdad? | – | – | – | – | 99 | 1 / 0 / 0 | 1.0 % |
 | 2026-12-30 18:30 | Parque Carlos Thays sin sufrir | – | – | – | – | 5 | 1 / 0 / 0 | 20.0 % |
@@ -71,7 +72,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | 2026-12-24 15:30 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
 | 2026-12-24 12:30 | 3 paseos gratis, uno por día | – | – | – | – | – | – | – |
 | 2026-12-24 08:00 | ¿Esto es un pasillo? | – | 88 | 0 / 0 / 0 | 1.1 % | – | – | – |
-| 2026-12-23 23:00 | 4 fiestas después del brindis | – | 2445 | 35 / 36 / 0 | 5.4 % | 103 | 2 / 0 / 0 | 1.9 % |
+| 2026-12-23 23:00 | 4 fiestas después del brindis | – | 2445 | 35 / 36 / 0 | 5.4 % | 109 | 2 / 0 / 0 | 1.8 % |
 | 2026-12-23 22:00 | El Museo de Arte Tigre en números | – | 117 | 1 / 0 / 0 | 2.6 % | – | – | – |
 | 2026-12-23 20:30 | Brandsen sin auto | – | 234 | 2 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-23 18:30 | ¿Mito o verdad? | – | 85 | 0 / 0 / 0 | 0.0 % | 99 | 1 / 0 / 0 | 1.0 % |
