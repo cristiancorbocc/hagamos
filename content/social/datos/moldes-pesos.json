@@ -43,7 +43,7 @@
   "arma-tu-salida": {
    "peso": 0.021,
    "n": 2,
-   "indice": 1.29,
+   "indice": 1.27,
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
@@ -97,8 +97,8 @@
   },
   "Agenda": {
    "n": 10,
-   "seguidores": 6,
-   "indice": 0.73
+   "seguidores": 5.9,
+   "indice": 0.72
   },
   "San Telmo": {
    "n": 1,
@@ -174,7 +174,7 @@
   },
   "tarde": {
    "n": 36,
-   "seguidores": 36.4,
+   "seguidores": 36.5,
    "indice": 1.08
   },
   "mañana": {

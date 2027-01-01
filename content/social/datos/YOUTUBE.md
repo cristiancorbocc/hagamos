@@ -2,46 +2,46 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 12 Shorts; promedio de la cuenta **42 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 13 Shorts; promedio de la cuenta **64 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **26 a 40 s** (64 vistas, n=6); menos **más de 40 s** (20, n=6).
-- Cómo arranca el título: más **pregunta** (61 vistas, n=6); menos **otro** (24, n=4).
+- Duración: más **26 a 40 s** (105 vistas, n=7); menos **más de 40 s** (17, n=6).
+- Cómo arranca el título: más **pregunta** (61 vistas, n=6); menos **otro** (20, n=5).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
+| 352 | 8 | placas | 26 a 40 s | 4 fiestas en Buenos Aires para la madrugada de Año Nuevo #Shorts |
 | 171 | 3 | placas | 26 a 40 s | ¿El Edificio Otto Wulff está en Viena? No, está en Monserrat #Shorts |
 | 132 | 1 | placas | 26 a 40 s | ¿La Catedral Anglicana está en Londres? No, está en San Nicolás #Shorts |
 | 64 | 1 | placas | más de 40 s | Parque Carlos Thays, Recoleta: Italpark, esculturas y torre #Shorts |
 | 41 | 0 | placas | 26 a 40 s | ¿La Casa de los Lirios está en Barcelona? No, está en Balvanera #Shorts |
-| 22 | 0 | placas | más de 40 s | 3 paseos gratis en Buenos Aires del 1 al 3 de enero #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 12 | 42 | 0.7 |
+| placas | 13 | 64 | 1.2 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| 26 a 40 s | 6 | 64 | 0.8 |
-| más de 40 s | 6 | 20 | 0.5 |
+| 26 a 40 s | 7 | 105 | 1.9 |
+| más de 40 s | 6 | 17 | 0.5 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
+| número + categoría ("3 mercados…") | 2 (poco) | 187 | 4 |
 | pregunta | 6 | 61 | 0.7 |
-| otro | 4 | 24 | 1 |
-| número + categoría ("3 mercados…") | 2 (poco) | 22 | 0 |
+| otro | 5 | 20 | 0.8 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 11 | 45 | 0.6 |
+| sin momento | 12 | 69 | 1.3 |
 | con momento | 1 (poco) | 11 | 1 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 12 | 42 | 0.7 |
+| sin voz | 13 | 64 | 1.2 |
