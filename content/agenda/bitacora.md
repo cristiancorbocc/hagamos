@@ -5,7 +5,7 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 31/12/2026:
+Desde el 01/01/2027:
 
 - Candlelight: El Señor de los Anillos: se ve `teatrina-wic2if` (hasta el 05/02/2027); queda oculta `cur-candlelight-senor-anillos-xirgu` (hasta el 08/01/2027).
 - Ballet of Lights: La Bella Durmiente: se ve `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027); queda oculta `teatrina-ballet-of-lights-la-bella-durmiente-en-un-espectaculo-g9gv8f` (hasta el 10/01/2027).
@@ -17,20 +17,14 @@ Desde el 31/12/2026:
 - Señor Tango Show: se ve `teatrina-senor-tango-show-1h82r8t` (hasta el 23/02/2027); queda oculta `cur-tango-senor-tango` (hasta el 02/02/2027).
 - Gala Tango: show de tango y folclore: se ve `teatrina-gala-tango-show-de-tango-y-folclore-15ktg5e` (hasta el 05/02/2027); queda oculta `cur-tango-gala-tango` (hasta el 31/01/2027).
 - Piazzolla Tango Show Buenos Aires: se ve `teatrina-piazzolla-tango-show-buenos-aires-hxit49` (hasta el 23/02/2027); queda oculta `cur-tango-piazzolla` (hasta el 02/02/2027).
-- Especial Año Nuevo en La Ventana: cena y show de tango y folklore: se ve `cur-ano-nuevo-la-ventana-2026` (hasta el 31/12/2026); queda oculta `teatrina-13zpqcl` (hasta el 31/12/2026).
-- Gala de fin de año en El Querandí: se ve `cur-gala-fin-de-ano-el-querandi-2026` (hasta el 31/12/2026); queda oculta `teatrina-fin-de-ano-en-el-querandi-z80ma8` (hasta el 31/12/2026).
 - The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
-- La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 24/01/2027); queda oculta `tba-la-casa-de-bluey-2qb6sd` (hasta el 31/12/2026).
-- Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-viva-frida-sbvwk` (hasta el 31/12/2026).
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-mafalda-inmersiva-3crjrh` (hasta el 03/01/2027).
-- Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 31/01/2027); queda oculta `tba-blow-up-reloaded-fcrhyi` (hasta el 31/12/2026).
 - 113.º Salón Nacional de Artes Visuales: se ve `cur-113-salon-nacional-artes-visuales-palacio-libertad` (hasta el 11/04/2027); queda oculta `pl-fok2p9` (hasta el 23/01/2027).
 - Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `pl-14afqi3` (hasta el 28/03/2027).
 - Rush: Fifty Something Tour en el Movistar Arena: se ve `cur-rush-movistar-arena-2027` (hasta el 15/01/2027); queda oculta `teatrina-18xs3ac` (hasta el 15/01/2027).
 - Chapeaux: primer show en vivo en el Movistar Arena: se ve `cur-chapeaux-movistar-arena-2027` (hasta el 21/01/2027); queda oculta `teatrina-k9ow7o` (hasta el 21/01/2027).
 - Geoff Tate: Operation Mindcrime, The Final Chapter, en Teatro Vorterix: se ve `cur-geoff-tate-mindcrime-vorterix-2027` (hasta el 14/01/2027); queda oculta `allaccess-130ihz8` (hasta el 14/01/2027).
 - Lago Porteño: se ve `teatrina-14m6wvm` (hasta el 16/01/2027); queda oculta `cur-lago-porteno-tango-teatro-santa-maria` (hasta el 09/01/2027).
-- Club 69, Año Nuevo en Niceto: se ve `cur-club-69-ano-nuevo-niceto-2026` (hasta el 31/12/2026); queda oculta `venti-1yi83yp` (hasta el 31/12/2026).
 - Undertale: The Determination Symphony en el Teatro Ópera: se ve `cur-undertale-symphony-opera-2027` (hasta el 10/03/2027); queda oculta `teatrina-undertale-the-determination-symphony-1kcc5e4` (hasta el 09/03/2027).
 - El show de Soy Kleiii en el Teatro Ópera: se ve `cur-soy-kleiii-opera-2027` (hasta el 30/03/2027); queda oculta `teatrina-el-show-de-soy-kleiii-8n3klt` (hasta el 30/03/2027).
 - San Luis en el Teatro Ópera: Aunque sea todo World Tour: se ve `cur-san-luis-opera-2027` (hasta el 19/02/2027); queda oculta `teatrina-sanluis-aunque-sea-todo-world-tour-1hlud24` (hasta el 19/02/2027).
@@ -54,12 +48,7 @@ Desde el 31/12/2026:
 - Milonga La Chiflada: se ve `cur-milonga-milonga-la-chiflada` (hasta el 20/01/2027); queda oculta `hoymilonga-1g5el61` (hasta el 03/01/2027).
 - Milonga Sueño Porteño: se ve `cur-milonga-milonga-sueno-porteno` (hasta el 20/01/2027); queda oculta `hoymilonga-8ysxsw` (hasta el 03/01/2027).
 - Milonga de los Domingos: se ve `cur-milonga-milonga-de-los-domingos-el-beso` (hasta el 20/01/2027); queda oculta `hoymilonga-1ykged6` (hasta el 03/01/2027).
-- Hot Wheels City Experience: se ve `cur-hot-wheels-city-experience` (hasta el 24/01/2027); queda oculta `tba-hot-wheels-city-experience-1e41u8g` (hasta el 31/12/2026).
 - Mundo Gea: se ve `cur-mundo-gea-ecoparque` (hasta el 19/01/2027); queda oculta `tba-mundo-gea-cx7mqr` (hasta el 03/01/2027).
-- Año Nuevo en Aljibe Tango: se ve `cur-ano-nuevo-aljibe-tango-2026` (hasta el 31/12/2026); queda oculta `teatrina-644bag` (hasta el 31/12/2026).
-- Año Nuevo en La Biblioteca Café: se ve `cur-ano-nuevo-biblioteca-cafe-2026` (hasta el 31/12/2026); queda oculta `teatrina-17foky6` (hasta el 31/12/2026).
-- Especial Año Nuevo en Michelangelo: se ve `cur-ano-nuevo-michelangelo-2026` (hasta el 31/12/2026); queda oculta `teatrina-m3el7l` (hasta el 31/12/2026).
-- Polenta: se ve `cur-ano-nuevo-polenta-deseo-2026` (hasta el 31/12/2026); queda oculta `teatrina-fhpzlf` (hasta el 31/12/2026).
 - Vestir mundos: se ve `cur-vestir-mundos-moderno` (hasta el 31/03/2027); queda oculta `linda-recorrido-publico-por-la-exposicion-vestir-mundos-1rgiw54` (hasta el 07/01/2027).
 - Bosques Umbral: se ve `cur-bosques-umbral-moderno` (hasta el 30/04/2027); queda oculta `linda-recorrido-publico-por-la-exposicion-bosques-umbral-1rved6m` (hasta el 22/01/2027).
 - Karol G: Viajando por el mundo Tropitour: se ve `cur-karol-g-river-2027` (hasta el 05/02/2027); queda oculta `teatrina-karol-g-viajando-por-el-mundo-tropitour-1uoeyuu` (hasta el 05/02/2027).
@@ -122,7 +111,9 @@ Desde el 31/12/2026:
 - Piazzolla Atmósferas: se ve `cur-piazzolla-atmosferas-artlab` (hasta el 27/02/2027); queda oculta `teatrina-piazzolla-atmosferas-1n80lk6` (hasta el 27/02/2027).
 - Casi Humana: se ve `cur-casi-humana-astros` (hasta el 23/01/2027); queda oculta `teatrina-casi-humana-dyi3m4` (hasta el 21/01/2027).
 - Festival Latente 2027: se ve `cur-festival-latente-border` (hasta el 07/02/2027); queda oculta `teatrina-festival-latente-2027-1e8yt1d` (hasta el 04/02/2027).
-- Boom Play: se ve `cur-boom-play-la-rural` (hasta el 03/01/2027); queda oculta `tba-boom-play-iqklyn` (hasta el 31/12/2026).
+- Piazzolla Atmósferas: se ve `cur-piazzolla-atmosferas-artlab` (hasta el 27/02/2027); queda oculta `cur-piazzolla-atmosferas-artlab-2027-01-09` (hasta el 09/01/2027).
+- Audera + Radon & Lisandro en Artlab: se ve `cur-artlab-audera-radon-lisandro-2027-01-08` (hasta el 08/01/2027); queda oculta `cur-audera-artlab` (hasta el 08/01/2027).
+- Joaquín Vanrafelghem 5: se ve `cur-joaquin-vanrafelghem-artlab` (hasta el 15/01/2027); queda oculta `cur-conciertos-vanrafelghem-5-artlab-2027-01-15` (hasta el 15/01/2027).
 <!-- /repetidos -->
 
 
@@ -595,3 +586,12 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Meta 70/80 no alcanzable hoy:** sin costo quedan unas 110 de Hoy Milonga y 25 milongas del Mapa Milonguero (no lo publican), unas 58 de Teatrina (403 al robot), ferias y árboles de Navidad (la fuente no dice «gratis»). Bellas Artes rechaza robots.
 - **No hecho:** 12 búsquedas de descubrimiento, pistas de redes, radar y pagos (despacho acotado a barrido y costo).
 - **Idea:** leer el costo de las milongas en la página de cada organizador, que es el mayor bloque sin dato.
+
+## 2027-01-01 — corrida diaria de la nube
+- **Sumadas: 5. Re-verificadas: 3. Sacadas: 29** (terminaron el 31/12: cenas y galas de fin de año, San Silvestre, Te Deum, ciclos de cooperación, Mercado de Pulgas, etc.).
+- **Sumadas:** 5 de Virasoro Bar (Michelini 2/1, Soul Station 7/1, Sideways Chamber 8/1, New Orleans Party 9/1, Delucchi Sexteto 14/1; Palermo), con la ficha abierta hoy. Artlab (Piazzolla, Audera, Vanrafelghem) ya estaba con otro id.
+- **Re-verificadas:** Mafalda Inmersiva (hasta 28/2), visita guiada AMIA (enero en venta), feria de Plaza Belgrano (sábados, domingos y feriados).
+- **barrido: 73 de 82 abrieron** · rechaza robots: bellas-artes, the-roxy, la-rural-ticket, allaccess-vorterix · no respondió: museo-evita · vino vacía: entradauno, gran-rex, tuentrada-gran-rex, tadron-teatro. Ya cubiertas: La Trastienda (salvo shows a más de 90 días), Crobar.
+- **Border:** Tornado Day, Una Distancia Necesaria y Vistiendo Sombras no muestran fecha en la programación; quedan afuera hasta que la ficha las dé.
+- **No hecho hoy:** 12 búsquedas de descubrimiento, pistas de redes, radar, pagos, salas con ficha y elegidos de enero (cupo). Quedan unas 75 fichas con más de 10 días sin re-verificar (Fever, tangos, hoteles).
+- **Idea:** que el barrido cruce por script cada cartelera de sala contra las dos agendas y devuelva solo los faltantes.
