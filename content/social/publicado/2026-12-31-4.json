@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2027-01-01T01:00:03.550Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1505849985079432",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-31-4",
     "texto_final": "Tres planes para el finde largo en el Patio de los Lecheros, en Caballito: comer asado, pastas o pizza al aire libre, pasar por el sector de mercado y recorrer la vieja estación donde llegaba en tren la leche de los tambos. De yapa, actividades culturales de día y de noche, según la Ciudad. Se paga lo que pedís. El viernes es feriado: andá el sábado o el domingo, y confirmá el horario. https://www.chehagamos.com/lugares/patio-de-los-lecheros\n\nMúsica: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Pexels (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #caballito #comer",
     "link_final": "https://www.chehagamos.com/lugares/patio-de-los-lecheros",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
