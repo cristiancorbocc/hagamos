@@ -1886,6 +1886,12 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     '',
     `- [Inicio](${absoluteUrl('/')}): elegir con quién salen y ver tres ideas.`,
     `- [Buscar un plan](${absoluteUrl('/ideas')}): filtros de tiempo, presupuesto, energía y lugar.`,
+    // Los meses con página (mismas rutas que el sitemap): es lo que busca quien pregunta por "enero".
+    ...monthsFor(today, events).flatMap((ym) => {
+      const mes = monthSummary(events, ym, today);
+      if (!mes) return [];
+      return [`- [Qué hacer en ${monthName(ym)} en Buenos Aires](${absoluteUrl(monthPath(ym))}): ${mes.count} actividades con fecha${mes.free > 0 ? `, ${mes.free} gratis` : ''}.`];
+    }),
     `- [Agenda en Buenos Aires](${absoluteUrl('/agenda')}): actividades en la Ciudad para los próximos 90 días, actualizada todos los días${sources ? ` (fuentes: ${sources})` : ''}. Un día puntual: ${absoluteUrl('/agenda')}?fecha=AAAA-MM-DD. Este finde: ${absoluteUrl('/agenda')}?cuando=finde.`,
     ...(family.length > 0
       ? [`- [Qué hacer con chicos en Buenos Aires](${absoluteUrl(FAMILY_PATH)}): planes en familia por edad (${AGE_BANDS.map((a) => `[${AGE_INFO[a].label}](${absoluteUrl(agePath(a))})`).join(', ')}).`]

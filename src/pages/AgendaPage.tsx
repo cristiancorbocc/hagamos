@@ -53,7 +53,7 @@ import { PlanThumb } from '../components/PlanThumb';
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
 import { FechaCal } from '../components/FechaCal';
 import { fechaChip, fechasCercanas } from '../events/fechas';
-import { MONTHS } from '../events/month';
+import { MONTHS, monthName, monthPath } from '../events/month';
 import { ResumenAlPasar } from '../components/ResumenAlPasar';
 import { empiezanPronto, faltanLabel, type Pronto } from '../events/pronto';
 
@@ -545,6 +545,23 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
               Planes para este finde
             </Link>
           </p>
+          <ul>
+            <li>
+              <Link to={monthPath(today.slice(0, 7))} data-ev="explore" data-ev-id="mes" data-ev-label="fecha-pasada">
+                Qué hacer en {monthName(today.slice(0, 7))} en Buenos Aires
+              </Link>
+            </li>
+            <li>
+              <Link to="/agenda/gratis" data-ev="explore" data-ev-id="gratis" data-ev-label="fecha-pasada">
+                Planes gratis esta semana
+              </Link>
+            </li>
+            <li>
+              <Link to="/agenda/hoy" data-ev="explore" data-ev-id="hoy" data-ev-label="fecha-pasada">
+                Qué hacer hoy en Buenos Aires
+              </Link>
+            </li>
+          </ul>
         </>
       )}
       {/* En la agenda general el resumen va después de la lista (auditoría UX-04, 22/12/2026): en el celular ocupaba la

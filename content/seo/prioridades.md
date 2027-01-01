@@ -26,6 +26,13 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
    ferias de comida. Mismo control de siempre: demanda real, 6 lugares o más con fuente, y nada que repita
    `planes-distintos-en-buenos-aires` ni `bares-tematicos-y-ocultos-en-buenos-aires` (esas se mejoran, no se duplican).
 
+## 2027-01-01: las IAs y las fechas que ya pasaron (M-0101, despacho del orquestador)
+
+**Dato:** las IAs mandaron 503 sesiones en 7 días (+970 %), primer canal; 61 % cae en páginas de fecha (hoy 95, fin-de-ano 72, este-finde 57, navidad 24, gratis 13). Permanencia 58 s contra 94 s de Google. Las fiestas terminaron.
+**Prioridad 1 hasta el 09/01:** que quien llega a una fecha vencida encuentre lo que sigue (Reyes 6/1, enero, este finde, gratis de la semana).
+**Hecho:** fin-de-ano y navidad pasadas enlazan el mes en curso, gratis y hoy (además de las fechas que siguen y el finde); el primer párrafo dice cuántos planes de la semana son gratis; FAQ nueva "¿Qué hacer ahora en Buenos Aires?"; `llms.txt` lista las páginas de mes (antes no estaba enero-2027). dia-de-reyes y enero-2027 verificadas en producción: 200, index/follow y en el sitemap.
+**Meta (la mide el orquestador; lectura 09/01):** IAs >= 400 sesiones del 02 al 08/01 y rebote de las IAs <= 30 % (hoy 29 %).
+
 ## 2027-01-01 (viernes): ronda diaria
 
 **Meta:** diciembre cerró con 1.858 sesiones (base de enero) contra 2.000: 93 %, no llegó. La meta de enero es 2.230 (+20 %), unas 72 por día; ritmo de 7 días al 31/12: 1.138 sesiones en la semana (~163 por día), con Organic Search 820, IAs 543, directas 378 y redes 67 en 28 días. Search Console (02 a 30/12), clics / impr. / pos.: fin-de-ano 96 / 1.473 / 5,1; feriado-8-de-diciembre 70 / 1.253 / 8,5; este-finde 62 / 983 / 8,4 (se mide el 10/01); home 43 / 590 / 12,8; finde-2-y-3-de-enero 28 / 303 / 6,2 (CTR 9,2 %); piletas 25 / 1.040 / 8,8 (07/01); gratis 22 / 575 / 10,3 (13/01); enero-2027 16 / 290. **Bing:** `bing.json` generado hoy, al día; volumen mínimo.
