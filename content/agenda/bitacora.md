@@ -110,6 +110,8 @@ Desde el 01/01/2027:
 - Piazzolla Atmósferas: se ve `cur-piazzolla-atmosferas-artlab` (hasta el 27/02/2027); queda oculta `teatrina-piazzolla-atmosferas-1n80lk6` (hasta el 27/02/2027).
 - Casi Humana: se ve `cur-casi-humana-astros` (hasta el 23/01/2027); queda oculta `teatrina-casi-humana-dyi3m4` (hasta el 21/01/2027).
 - Festival Latente 2027: se ve `cur-festival-latente-border` (hasta el 07/02/2027); queda oculta `teatrina-festival-latente-2027-1e8yt1d` (hasta el 04/02/2027).
+- Tardes de ópera en La Biblioteca Café: se ve `cur-tardes-de-opera-biblioteca-cafe` (hasta el 09/01/2027); queda oculta `teatrina-tardes-de-opera-iprvvi` (hasta el 09/01/2027).
+- Percepción Expandida en el Teatro Picadero: se ve `cur-percepcion-expandida-picadero` (hasta el 09/02/2027); queda oculta `teatrina-percepcion-expandida-qvagh7` (hasta el 09/02/2027).
 <!-- /repetidos -->
 
 
