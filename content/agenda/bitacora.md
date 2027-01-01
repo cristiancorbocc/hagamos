@@ -584,6 +584,7 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Idea:** leer el costo de las milongas en la página de cada organizador, que es el mayor bloque sin dato.
 
 ## 2027-01-01 — corrida diaria de la nube
+- **Boleterías:** las ticketeras (Fever, Ticketek, Tuentrada, Enigma) se cruzaron más tarde con las dos agendas; AllAccess rechaza robots. Detalle en la sección siguiente del 1/1.
 - **Sumadas: 5. Re-verificadas: 3. Sacadas: 29** (terminaron el 31/12: cenas y galas de fin de año, San Silvestre, Te Deum, ciclos de cooperación, Mercado de Pulgas, etc.).
 - **Sumadas:** 5 de Virasoro Bar (Michelini 2/1, Soul Station 7/1, Sideways Chamber 8/1, New Orleans Party 9/1, Delucchi Sexteto 14/1; Palermo), con la ficha abierta hoy. Artlab (Piazzolla, Audera, Vanrafelghem) ya estaba con otro id.
 - **Re-verificadas:** Mafalda Inmersiva (hasta 28/2), visita guiada AMIA (enero en venta), feria de Plaza Belgrano (sábados, domingos y feriados).
