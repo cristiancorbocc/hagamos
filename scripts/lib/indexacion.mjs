@@ -24,9 +24,12 @@ export function rutasDeMes(hoy) {
   return [`/agenda/${MESES[m - 1]}-${y}`, `/agenda/${MESES[m % 12]}-${m === 12 ? y + 1 : y}`];
 }
 
+/** Las que tienen que existir siempre. */
+export const rutasFijas = (hoy) => ['/', '/agenda', '/agenda/hoy', '/agenda/este-finde', '/agenda/gratis', ...rutasDeMes(hoy)];
+
 /** Las páginas clave: las fijas, las fechas que vienen y, hasta completar `max`, las que más clics traen. */
 export function paginasClave({ fechas, hoy, porClics, max = 30 }) {
-  const fijas = ['/', '/agenda', '/agenda/hoy', '/agenda/este-finde', '/agenda/gratis', ...rutasDeMes(hoy)];
+  const fijas = rutasFijas(hoy);
   return [...new Set([...fijas, ...fechas, ...porClics])].slice(0, Math.max(max, fijas.length + fechas.length));
 }
 
@@ -45,8 +48,21 @@ export function detectarCorte(dias, hasta) {
   return promedio >= MIN_IMPRESIONES_DIA ? { ultimo, sin, promedio: Math.round(promedio) } : null;
 }
 
-/** Semáforo de cada página. `esFecha`: página de una fecha que viene, la que más sufre una copia vieja. */
-export function evaluarPagina({ ruta, dias, inspeccion, esFecha }, { hasta, hoy }) {
+/** Código HTTP de una página que ya no existe a propósito (plan terminado que el sitio retiró). */
+export const RETIRADA = [404, 410];
+
+/**
+ * Semáforo de cada página. `esFecha`: página de una fecha que viene, la que más sufre una copia vieja. `esFija`: página
+ * que tiene que existir siempre (portada, agenda, meses, fechas). `http`: código que devuelve hoy en producción.
+ * Un plan terminado deja de existir (404) y pierde las impresiones: es lo esperado, no una alarma (orquestador
+ * 01/01/2027: la Feria de Mataderos del 27/12 y el Mercado Navideño daban rojo). Una fija que da 404 sí es rojo.
+ */
+export function evaluarPagina({ ruta, dias, inspeccion, esFecha, esFija = false, http = null }, { hasta, hoy }) {
+  if (RETIRADA.includes(http)) {
+    return esFija
+      ? { ruta, estado: ROJO, motivos: [`la página da ${http} en producción`] }
+      : { ruta, estado: VERDE, motivos: [`ya no existe (${http}): plan terminado o retirado, no es alarma`], retirada: true };
+  }
   const motivos = [];
   let estado = VERDE;
   const corte = detectarCorte(dias ?? {}, hasta);

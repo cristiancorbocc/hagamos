@@ -25,7 +25,7 @@ documento, manda este, y después `CLAUDE.md`. Acá van solo principios: el deta
 - Plan de tráfico: `docs/PLAN_TRAFICO.md`.
 
 ## Meta
-- **10.000 visitas en diciembre de 2026**, solo orgánicas (dueño, 09/12/2026); desde enero de 2027, **+20 % por mes**
+- **2.000 visitas en diciembre de 2026**, solo orgánicas (dueño, 17/12/2026: «2000 como objetivo»; antes 10.000); desde enero de 2027, **+20 % por mes**
   sobre lo real del mes anterior. La calcula `scripts/lib/goal.mjs` (personas, sin bots ni pruebas). Se decide con datos.
 - Sin publicidad de terceros ni herramientas pagas. **Afiliados y patrocinios, sí, siempre identificados** ("Link de
   afiliado", "Patrocinado"; dueño, 07/12/2026) y sin cambiar el orden de lo que recomendamos. Detalle: `docs/AFILIADOS.md`.
@@ -103,7 +103,7 @@ Reglas viejas que ya no rigen. Si un doc, skill o prompt las repite, está desac
 - **"Planes nuevos van como borrador / requieren aprobación"** (30/11/2026) → curaduría autónoma, nunca en borrador, desde el 06/12/2026.
 - **"Sin hora de inicio se descarta"** (06/12/2026) → se publica con el día si no aparece la hora (09/12/2026).
 - **Duplicados borrados o descartados** → se ve la copia que dura más y la otra queda oculta sin borrarse (09/12/2026).
-- **Meta de 100.000 visitas en diciembre** → 10.000 (09/12/2026), luego +20 % por mes.
+- **Meta de 100.000 visitas en diciembre** → 10.000 (09/12/2026) → 2.000 (17/12/2026), luego +20 % por mes.
 - **Fotos "solo de Wikimedia Commons"** → Commons más bancos libres de video/foto en redes, siempre reales (ver Verdad).
 - **Analista SEO "lunes y jueves"** → diario a las 10:00 (ver `ESTADO.md`).
 - **"Nada está terminado sin `qa:visual`" para todo cambio** → exigido a los cambios visuales; el resto va con `npm run check`.

@@ -265,6 +265,6 @@ Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads co
 
 ## 4. Límites que hay que saber
 - **YouTube igual que las otras redes** (dueño, 07/12/2026 noche): cada pieza del día sube a YouTube en su mismo turno, en orden; si alguna quedó atrás se recupera en la corrida siguiente (hasta 3 por corrida, tope 12 por día). Causa raíz del faltante: el código creía que cada subida costaba 1.600 de las 10.000 unidades diarias y se frenaba en 5 (primero las de ayer, después 5 turnos); hoy `videos.insert` tiene su propio cupo de 100 subidas por día. Un carrusel que va a YouTube también arma su video (con voz). Nunca una pieza de otro día.
-- **TikTok**: llega a la bandeja; el dueño toca Publicar (hasta que TikTok apruebe la publicación directa).
+- **TikTok**: llega a la bandeja; el dueño toca Publicar (el directo por API queda apagado desde el 09/12/2026: el dueño no es empresa).
 
 $ARGUMENTS

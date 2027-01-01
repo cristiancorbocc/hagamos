@@ -56,4 +56,17 @@ describe('alarma de páginas que dejan de aparecer en Google (SA-02)', () => {
     expect(lineaIndexacion(reporte, '2026-12-26').nota).toContain('4 días');
     expect(lineaIndexacion(null, '2026-12-22').estado).toBe(AMARILLO);
   });
+
+  it('un plan terminado que ya no existe (404) no es alarma; una página fija que da 404 sí', () => {
+    // Caso real (01/01/2027): la Feria de Mataderos del 27/12 cortó impresiones porque terminó y el sitio la retiró.
+    const MATADEROS = { '2026-12-21': 9, '2026-12-22': 11, '2026-12-23': 10, '2026-12-24': 8, '2026-12-25': 12, '2026-12-26': 10, '2026-12-27': 10 };
+    const ctx = { hasta: '2026-12-30', hoy: '2027-01-01' };
+    const base = { ruta: '/agenda/cur-feria-de-mataderos-27-dic-2026', dias: MATADEROS, inspeccion: PASS('2026-12-15T19:40:19Z'), esFecha: false };
+    expect(evaluarPagina(base, ctx).estado).toBe(ROJO);
+    expect(evaluarPagina({ ...base, http: 200 }, ctx).estado).toBe(ROJO);
+    const retirada = evaluarPagina({ ...base, http: 404 }, ctx);
+    expect(retirada.estado).toBe(VERDE);
+    expect(retirada.retirada).toBe(true);
+    expect(evaluarPagina({ ...base, ruta: '/agenda/hoy', esFija: true, http: 404 }, ctx)).toMatchObject({ estado: ROJO, motivos: ['la página da 404 en producción'] });
+  });
 });

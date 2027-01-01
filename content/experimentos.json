@@ -1259,6 +1259,29 @@
       "estado": "abierto",
       "decision": null,
       "origen": "Mejora del día del orquestador (31/12/2026), control del jueves de medición"
+    },
+    {
+      "id": "M-0101-ias-post-fiestas",
+      "area": "seo",
+      "titulo": "Que las IAs sigan mandando gente después de las fiestas",
+      "hipotesis": "Si las páginas de fechas ya pasadas (fin de año, Navidad, Año Nuevo) llevan bien a lo que sigue (Reyes, este finde, enero, gratis esta semana) y llms.txt lo muestra, las IAs siguen mandando gente aunque terminen las fiestas, sin que suba el rebote.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "Parte del orquestador, § Números: fila IAs (sesiones 7 días y rebote), desde content/analytics/latest.json"
+      },
+      "fuente": "content/orquestador/parte.md → Números → IAs",
+      "linea_base": {
+        "valor": 503,
+        "nota": "01/01/2027 11:44: 503 sesiones de IAs en 7 días (▲970 %), rebote 29 %, 58 s; el 61 % a páginas de fecha"
+      },
+      "umbral": {
+        "texto": "IAs ≥ 400 sesiones en la semana del 02 al 08/01 y rebote de las IAs ≤ 30 %"
+      },
+      "inicio": "2027-01-01",
+      "lectura": "2027-01-09",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "Mejora del día del orquestador (01/01/2027)"
     }
   ]
 }

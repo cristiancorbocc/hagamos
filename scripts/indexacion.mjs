@@ -4,7 +4,7 @@
 // parte del orquestador. Solo lee: no pide indexaciones. Secreto: GA_SA_KEY; sin él no hace nada.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { accessToken, gscQuery } from './lib/ga.mjs';
-import { VERDE, evaluarPagina, paginasClave, sumar } from './lib/indexacion.mjs';
+import { VERDE, evaluarPagina, paginasClave, rutasFijas, sumar } from './lib/indexacion.mjs';
 import { fechasCercanas } from '../src/events/fechas.ts';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 
@@ -28,6 +28,7 @@ const top = await gscQuery(token, { ...rango, dimensions: ['page'], rowLimit: 60
 const fechas = fechasCercanas(hoy, undefined, true).map((x) => `/agenda/${x.fecha.slug}`);
 const porClics = top.filter((r) => r.clicks > 0 && r.keys[0].startsWith(`${SITIO}/`)).map((r) => r.keys[0].slice(SITIO.length));
 const claves = paginasClave({ fechas, hoy, porClics });
+const fijas = new Set([...rutasFijas(hoy), ...fechas]);
 
 let errorInspeccion = null;
 async function inspeccionar(ruta) {
@@ -49,9 +50,11 @@ async function medir(ruta) {
     rowLimit: 60,
   });
   const inspeccion = await inspeccionar(ruta).catch((e) => ((errorInspeccion = e.message), null));
+  // Sin red o con error, null: se evalúa como antes (no se esconde nada).
+  const http = await fetch(SITIO + ruta, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(15_000) }).then((r) => r.status, () => null);
   const dias = Object.fromEntries(filas.map((r) => [r.keys[0], r.impressions]));
   return {
-    ...evaluarPagina({ ruta, dias, inspeccion, esFecha: fechas.includes(ruta) }, { hasta, hoy }),
+    ...evaluarPagina({ ruta, dias, inspeccion, esFecha: fechas.includes(ruta), esFija: fijas.has(ruta), http }, { hasta, hoy }),
     clics: filas.reduce((s, r) => s + r.clicks, 0),
     dias,
     inspeccion,

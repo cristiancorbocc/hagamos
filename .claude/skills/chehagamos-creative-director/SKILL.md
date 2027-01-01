@@ -11,7 +11,7 @@ archiva y crece solo. Manda desde la tanda del 08/12; la cola ya armada no se to
 
 ## Plan de vistas (aprobado por el dueño el 07/12/2026)
 Manda `docs/PLAN_VISTAS_REDES.md` y su resumen en `.claude/agents/social-media-manager.md`: gancho con número y
-momento, 15 a 25 s, barrio concreto, una sola acción al cierre, más carruseles en TikTok e Instagram y el reel de
+momento, 15 a 25 s, barrio concreto, una sola acción al cierre, más carruseles en TikTok (Instagram solo reels desde el 14/12) y el reel de
 exploración como reel de prueba.
 
 Pinterest no entra en tu grilla: `pinterest.mjs` arma solo sus 5 pines diarios con estrategia propia (dueño 09/12:
