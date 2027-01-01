@@ -1042,5 +1042,17 @@
     "url": "https://www.pinterest.com/pin/222787512814080344/",
     "sandbox": true,
     "at": "2027-01-01T15:31:17.633Z"
+  },
+  {
+    "clave": "/lugares/paulin#b",
+    "path": "/lugares/paulin",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "planes",
+    "id": "222787512814081757",
+    "url": "https://www.pinterest.com/pin/222787512814081757/",
+    "sandbox": true,
+    "at": "2027-01-01T17:21:34.788Z"
   }
 ]
