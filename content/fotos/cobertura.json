@@ -331,7 +331,6 @@
       "mp3-norebang",
       "mastropueblo-karaoke",
       "kenis-bar",
-      "kronopios-cantobar",
       "orno-pizzeria",
       "furaibo",
       "musgo-palermo",
@@ -357,7 +356,7 @@
       "CC BY-SA": 294,
       "Sin atribución": 43,
       "CC BY": 182,
-      "cedida": 2
+      "cedida": 3
     },
     "needsCredit": [
       "plaza-de-mayo",
@@ -1658,20 +1657,20 @@
     "real": 635
   },
   "pool": {
-    "total": 764,
+    "total": 645,
     "byLicense": {
-      "CC BY-SA": 503,
-      "Sin atribución": 93,
-      "CC BY": 168
+      "CC BY-SA": 436,
+      "Sin atribución": 56,
+      "CC BY": 153
     }
   },
   "referencias": {
-    "museos": 96,
-    "escena": 144,
-    "gastronomia": 119,
-    "aire-libre": 97,
-    "escapadas": 14,
-    "casa": 55,
+    "museos": 31,
+    "escena": 93,
+    "gastronomia": 95,
+    "aire-libre": 127,
+    "escapadas": 12,
+    "casa": 48,
     "otros": 16
   },
   "heavy": [
@@ -1681,7 +1680,6 @@
     "public/fotos/pool/blog-3-days-in-buenos-aires-01.webp (81 KB)",
     "public/fotos/pool/blog-que-hacer-en-recoleta-01.webp (88 KB)",
     "public/fotos/pool/blog-que-hacer-un-dia-de-calor-en-buenos-aires-01.webp (82 KB)",
-    "public/fotos/pool/feria-04.webp (97 KB)",
     "public/fotos/pool/paseo-06.webp (87 KB)",
     "public/fotos/pool/ref-aire-libre-18.webp (94 KB)",
     "public/fotos/pool/sala-parque-patricios-01.webp (83 KB)",

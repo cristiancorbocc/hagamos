@@ -4,18 +4,18 @@ Generado por `node scripts/fotos-cobertura.mjs` (skill `zero-attribution-image-p
 
 | | Total | Sin foto | Con licencia que pide crédito |
 |---|---|---|---|
-| Lugares | 871 | 350 (40 %) | 476 |
+| Lugares | 871 | 349 (40 %) | 476 |
 | Actividades de la agenda | 1449 | 812 (56 %) | ver banco |
 
 "Sin foto" = sin foto **propia** (del lugar o de la sala): esas tarjetas muestran una foto de referencia de su
 categoría, sin repetir en la misma pantalla (`src/photos/referencia.ts`, dueño 06/12/2026). Ninguna queda con placa.
-| Banco de fotos (`public/fotos/pool`) | 764 | — | 671 |
+| Banco de fotos (`public/fotos/pool`) | 645 | — | 589 |
 
-- Licencias de las fotos de lugares: CC BY-SA: 294 · CC BY: 182 · Sin atribución: 43 · cedida: 2.
-- Licencias del banco: CC BY-SA: 503 · CC BY: 168 · Sin atribución: 93.
+- Licencias de las fotos de lugares: CC BY-SA: 294 · CC BY: 182 · Sin atribución: 43 · cedida: 3.
+- Licencias del banco: CC BY-SA: 436 · CC BY: 153 · Sin atribución: 56.
 - Actividades con foto real de su sala: 635; con foto de referencia de su tipo: 814.
-- Fotos de referencia por familia: museos 96 · escena 144 · gastronomia 119 · aire-libre 97 · escapadas 14 · casa 55 · otros 16.
-- Fotos de más de 80 KB: 12 (public/lugares/barrancas-belgrano.webp (82 KB), public/lugares/museo-de-la-inmigracion.webp (91 KB), public/lugares/museo-fernandez-blanco.webp (93 KB), public/fotos/pool/blog-3-days-in-buenos-aires-01.webp (81 KB), public/fotos/pool/blog-que-hacer-en-recoleta-01.webp (88 KB), public/fotos/pool/blog-que-hacer-un-dia-de-calor-en-buenos-aires-01.webp (82 KB), public/fotos/pool/feria-04.webp (97 KB), public/fotos/pool/paseo-06.webp (87 KB), public/fotos/pool/ref-aire-libre-18.webp (94 KB), public/fotos/pool/sala-parque-patricios-01.webp (83 KB)…).
+- Fotos de referencia por familia: museos 31 · escena 93 · gastronomia 95 · aire-libre 127 · escapadas 12 · casa 48 · otros 16.
+- Fotos de más de 80 KB: 11 (public/lugares/barrancas-belgrano.webp (82 KB), public/lugares/museo-de-la-inmigracion.webp (91 KB), public/lugares/museo-fernandez-blanco.webp (93 KB), public/fotos/pool/blog-3-days-in-buenos-aires-01.webp (81 KB), public/fotos/pool/blog-que-hacer-en-recoleta-01.webp (88 KB), public/fotos/pool/blog-que-hacer-un-dia-de-calor-en-buenos-aires-01.webp (82 KB), public/fotos/pool/paseo-06.webp (87 KB), public/fotos/pool/ref-aire-libre-18.webp (94 KB), public/fotos/pool/sala-parque-patricios-01.webp (83 KB), public/fotos/pool/sala-teatro-colon-05.webp (103 KB)…).
 
 ## Lugares sin foto propia (llevan una de referencia)
 - aeropark
@@ -347,7 +347,6 @@ categoría, sin repetir en la misma pantalla (`src/photos/referencia.ts`, dueño
 - mp3-norebang
 - mastropueblo-karaoke
 - kenis-bar
-- kronopios-cantobar
 - orno-pizzeria
 - furaibo
 - musgo-palermo
