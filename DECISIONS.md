@@ -22,8 +22,12 @@
   15:30 «¿Salir y no gastar?» / «Tacaño, pero culto»; 18:30 «¿En qué barrio nació?» / «Mi tía jura que era su vecino»; 20:30 «¿Un trago en el piso 13?» /
   «Yo no creo, pero toco madera»; 22:00 «¿Esto es Corea?» / «Es Flores, pero no lo cuentes».
 - **La Pagoda Dabotap** se dibujó mirando fotos de la réplica de Flores.
-- **Blog, de paso:** la guía de bares ocultos había quedado con 7 preguntas frecuentes y el tope es 5; eso frenaba la subida del sitio. Salen las dos sumadas
-  hoy (Al Fondo Bar y cómo se entra a los de Palermo), que no llegaron a publicarse.
+
+## La portada también en Facebook, y con reintento en YouTube (01/01/2027, dueño: «Si»)
+
+- **Qué pasaba:** Facebook recibía solo el video y el texto. Se contaba con la portada como primer cuadro, pero los videos de molde no la llevan pegada. En YouTube, si la miniatura fallaba (22 veces; la última, Carlos Bianchi el 31/12), no se volvía a probar ni quedaba el motivo.
+- **Qué cambia:** al final de cada corrida, `scripts/social/portadas-red.mjs` sube la portada que falta en las dos redes, hasta 4 veces en 72 h, y anota el resultado en `content/social/publicado/`. Nunca frena ni repite una publicación.
+- **Reponer una a mano:** poner `"portada": false` en el registro de la pieza y subirlo a `main`.
 
 ## Mejora diaria (31/12/2026)
 

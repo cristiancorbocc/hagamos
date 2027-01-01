@@ -55,7 +55,7 @@ const post: Post = {
     { type: 'h2', text: '¿Qué bares secretos hay fuera de Palermo?' },
     {
       type: 'p',
-      text: 'En Retiro, Florería Atlántico funciona debajo de un local de flores y figura en la lista World’s 50 Best Bars. En Belgrano, Puerta Uno está detrás de una puerta negra. En Núñez, Al Fondo Bar queda al fondo del restaurante Piedra Pasillo. Y en Villa Crespo, el 878 no tiene cartel: se toca el timbre.',
+      text: 'En Retiro, Florería Atlántico funciona debajo de un local de flores y figura en la lista World’s 50 Best Bars. En Belgrano, Puerta Uno está detrás de una puerta negra. En Núñez, Al Fondo Bar queda al fondo del restaurante Piedra Pasillo (Campos Salles 2145): se entra por el restaurante y una escalera lleva al bar. Y en Villa Crespo, el 878 no tiene cartel: se toca el timbre.',
     },
     { type: 'places', ids: ['floreria-atlantico', 'puerta-uno', 'al-fondo-bar', 'bar-878'] },
     { type: 'h2', text: '¿Cuáles son los bares temáticos más originales?' },
