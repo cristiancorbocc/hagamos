@@ -1,0 +1,47 @@
+{
+ "fotos": {
+  "a1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Horacio Cambeiro",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Entrada principal de La Estancia, reconocida parrilla argentina especializada en carnes asadas.jpg"
+  },
+  "a2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-18299587",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "b1": {
+   "medida": [
+    2400,
+    1710
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Restaurante Zum Edelweiss, Libertad 431.jpg"
+  },
+  "b2": {
+   "medida": [
+    2400,
+    1607
+   ],
+   "autor": "Blmurch",
+   "lic": "CC BY 3.0",
+   "archivo": "Teatro Colon Entrance on Libertad.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Ouroboros",
+  "credito": "Música: «Ouroboros», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
