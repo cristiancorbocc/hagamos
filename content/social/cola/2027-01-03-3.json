@@ -72,7 +72,9 @@
     "rol": "abre"
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "caricatura": {
+      "fondo": "sol",
+      "encuadre": "manos"
+    }
   }
 }

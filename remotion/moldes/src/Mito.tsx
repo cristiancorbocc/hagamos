@@ -10,6 +10,7 @@ import { FOTOS16 } from './fotos16';
 import React from 'react';
 import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, Easing, random } from 'remotion';
+import { Efectos, ev } from './Efectos';
 import { NAR, TIN, SOL, PAP, F, clamp } from './Comercial2';
 import { espaciar } from './ritmoFotos';
 import { Linea, Cortina, Subs, Web } from './Ritmo';
@@ -335,19 +336,18 @@ export const Mito: React.FC<{ c: CorteM }> = ({ c }) => {
           }} />
         </Sequence>
       ))}
-      {Array.from({ length: Math.floor(its[0].tClaim / BEAT_M) }, (_, b) => <Sequence key={'a' + b} from={fr(b * BEAT_M)}><Audio src={staticFile(b % 2 ? 'tic.wav' : 'golpe.wav')} volume={b % 2 ? 0.35 : 0.3} /></Sequence>)}
-      {its.map((it, i) => (
-        <React.Fragment key={'s' + i}>
-          <Sequence from={fr(it.tClaim) - 5}><Audio src={staticFile('whoosh.wav')} volume={0.45} /></Sequence>
-          <Sequence from={fr(it.tCount)}><Audio src={staticFile('subida.wav')} volume={0.5} /></Sequence>
-          {[0, 1, 2].map((b) => <Sequence key={b} from={fr(it.tCount + b * BEAT_M)}><Audio src={staticFile('tic.wav')} volume={0.7} /></Sequence>)}
-          <Sequence from={fr(it.tVer) - 1}><Audio src={staticFile('sello.wav')} volume={1} /></Sequence>
-          <Sequence from={fr(it.tVer)}><Audio src={staticFile('golpe.wav')} volume={0.7} /></Sequence>
-          <Sequence from={fr(it.tVer) + 14}><Audio src={staticFile('barrido.wav')} volume={0.3} /></Sequence>
-          <Sequence from={fr(it.tClave)}><Audio src={staticFile('golpe.wav')} volume={0.35} /></Sequence>
-        </React.Fragment>
-      ))}
-      <Sequence from={fr(c.web.marca)}><Audio src={staticFile('golpe.wav')} volume={0.55} /></Sequence>
+      <Efectos lista={[
+        ...ev('apertura', [0]),
+        ...ev('fijo', Array.from({ length: Math.floor(its[0].tClaim / BEAT_M) }, (_, b) => fr(b * BEAT_M)).slice(1), 'tic', 0.35),
+        ...its.flatMap((it) => [
+          ...ev('pase', [fr(it.tClaim) - 5]),
+          ...ev('fijo', [fr(it.tCount)], 'subida', 0.45),
+          ...ev('fijo', [0, 1, 2].map((b) => fr(it.tCount + b * BEAT_M)), 'tic', 0.7),
+          ...ev('fijo', [fr(it.tVer) - 1], 'sello', 0.9),
+          ...ev('acento', [fr(it.tClave)]),
+        ]),
+        ...ev('cierre', [fr(c.web.marca)]),
+      ]} />
     </AbsoluteFill>
   );
 };

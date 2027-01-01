@@ -11,6 +11,7 @@ import React from 'react';
 import { cortinaDe } from './Cortina';
 import { espaciar } from './ritmoFotos';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
+import { Efectos, ev } from './Efectos';
 import { NAR, TIN, SOL, PAP, F, clamp, FOTOS, type Encuadre } from './Comercial2';
 import type { CorteG, Dia } from './Gratis';
 
@@ -334,12 +335,13 @@ export const Senior: React.FC<{ c: CorteG; mapa: MapaG }> = ({ c, mapa }) => {
       <Sequence from={fr(c.web.desde)}><Audio src={staticFile(c.web.voz)} /></Sequence>
       <Audio src={staticFile(cortinaDe(c.musica))} startFrom={fr(c.musicaDesde)}
         volume={(f) => { const t = f / fps; const base = 1; /* cortina fija (dueño 13/12) */ const ini = Math.min(1, t / 0.4); return (t > A.fin - 1 ? base * Math.max(0, (A.fin - t) / 1) : base) * ini; }} />
-      {Array.from({ length: lineas }, (_, i) => <Sequence key={'t' + i} from={fr(0.2 + (i * (t1 - 0.2)) / (lineas - 1))}><Audio src={staticFile('tic.wav')} volume={0.32} /></Sequence>)}
-      <Sequence from={fr(c.gancho.tSello)}><Audio src={staticFile('sello.wav')} volume={0.8} /></Sequence>
-      {A.dias.map((d, i) => <Sequence key={'b' + i} from={fr(d) - 3}><Audio src={staticFile('barrido.wav')} volume={0.28} /></Sequence>)}
-      {cortinas.map((t, i) => <Sequence key={'w' + i} from={fr(t) - 8}><Audio src={staticFile('whoosh.wav')} volume={0.35} /></Sequence>)}
-      <Sequence from={fr(A.gratis)}><Audio src={staticFile('golpe.wav')} volume={0.55} /></Sequence>
-      <Sequence from={fr(c.web.marca)}><Audio src={staticFile('golpe.wav')} volume={0.6} /></Sequence>
+      <Efectos lista={[
+        ...ev('fijo', Array.from({ length: lineas }, (_, i) => fr(0.2 + (i * (t1 - 0.2)) / (lineas - 1))), 'tic', 0.32),
+        ...ev('fijo', [fr(c.gancho.tSello)], 'sello', 0.8),
+        ...ev('pase', [...A.dias.map((d) => fr(d) - 3), ...cortinas.map((t) => fr(t) - 8)]),
+        ...ev('clave', [fr(A.gratis)]),
+        ...ev('cierre', [fr(c.web.marca)]),
+      ]} />
     </AbsoluteFill>
   );
 };
