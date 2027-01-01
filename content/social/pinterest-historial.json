@@ -1066,5 +1066,17 @@
     "url": "https://www.pinterest.com/pin/222787512814083924/",
     "sandbox": true,
     "at": "2027-01-01T20:29:52.751Z"
+  },
+  {
+    "clave": "/escapadas/tapalque#a",
+    "path": "/escapadas/tapalque",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512814086142",
+    "url": "https://www.pinterest.com/pin/222787512814086142/",
+    "sandbox": true,
+    "at": "2027-01-01T23:31:56.094Z"
   }
 ]

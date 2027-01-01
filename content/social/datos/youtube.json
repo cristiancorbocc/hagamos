@@ -1,19 +1,30 @@
 {
-  "fetchedAt": "2027-01-01T22:01:43.556Z",
+  "fetchedAt": "2027-01-01T23:31:20.151Z",
   "account": {
     "viewCount": "18760",
     "subscriberCount": "29",
     "hiddenSubscriberCount": false,
-    "videoCount": "189"
+    "videoCount": "190"
   },
   "videos": [
+    {
+      "id": "wBQ9nARuzWM",
+      "title": "Año Nuevo en Buenos Aires: 3 planes distintos de noche #Shorts",
+      "publishedAt": "2027-01-01T23:30:45Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "PYpBWXCM2Go",
       "title": "¿La Mezquita Al Ahmad está en Estambul? No, está en San Cristóbal #Shorts",
       "publishedAt": "2027-01-01T21:31:27Z",
       "privacy": "public",
-      "viewCount": "0",
-      "likeCount": "0",
+      "viewCount": "3",
+      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -34,7 +45,7 @@
       "title": "¿Quién nació primero, Florencia Bertotti o Juana Viale? #Shorts",
       "publishedAt": "2027-01-01T15:30:47Z",
       "privacy": "public",
-      "viewCount": "10",
+      "viewCount": "9",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -100,7 +111,7 @@
       "title": "4 fiestas en Buenos Aires para la madrugada de Año Nuevo #Shorts",
       "publishedAt": "2026-12-31T18:32:04Z",
       "privacy": "public",
-      "viewCount": "428",
+      "viewCount": "427",
       "likeCount": "8",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -133,7 +144,7 @@
       "title": "¿El Edificio Otto Wulff está en Viena? No, está en Monserrat #Shorts",
       "publishedAt": "2026-12-31T11:00:46Z",
       "privacy": "public",
-      "viewCount": "174",
+      "viewCount": "172",
       "likeCount": "3",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "18",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "zSUUIkB1BcI",
-      "title": "¿La Casa de los Lirios está en Barcelona? No, está en Balvanera #Shorts",
-      "publishedAt": "2026-12-29T23:30:35Z",
-      "privacy": "public",
-      "viewCount": "41",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
