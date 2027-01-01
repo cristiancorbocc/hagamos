@@ -35,7 +35,7 @@ Turnos escritos que siguieron el plan: **58 de 60**.
 | 15:30 | 2027-01-04-6 | barrio-que-no | libre | rinde | rinde 1.51 (1 = promedio; 10 piezas) |
 | 18:30 | 2027-01-04-7 | gratis-y-bueno | libre | prueba `"prueba": "gratis-finde-con-eventos"` | «Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día ("evento": "<id>"). |
 | 20:30 | 2027-01-04-8 | a-o-b | **comer** `"mundo": "comer"` | rinde | rinde 1.29 (1 = promedio; 13 piezas) |
-| 22:00 | 2027-01-04-4 | sin-sufrir | **noche** `"mundo": "noche"` | rinde | rinde 1.36 (1 = promedio; 17 piezas) |
+| 22:00 | 2027-01-04-4 | sin-sufrir | **noche** `"mundo": "noche"` | rinde | rinde 1.37 (1 = promedio; 17 piezas) |
 
 ## Mundos (la mitad de cada día es entretenimiento, aunque se pague)
 
