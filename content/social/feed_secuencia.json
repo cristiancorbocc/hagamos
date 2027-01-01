@@ -1,21 +1,7 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-31",
+ "actualizado": "2027-01-01",
  "entradas": [
-  {
-   "stem": "2026-12-23-3",
-   "date": "2026-12-23",
-   "publishAt": "08:00",
-   "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": null,
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-24T02:58:58.158Z"
-  },
   {
    "stem": "2026-12-23",
    "date": "2026-12-23",
@@ -770,7 +756,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-31T23:44:09.974Z"
+   "at": "2027-01-01T01:00:00.302Z"
   },
   {
    "stem": "2026-12-31",
@@ -784,7 +770,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-31T23:44:09.944Z"
+   "at": "2027-01-01T01:00:00.281Z"
   },
   {
    "stem": "2026-12-31-6",
@@ -798,7 +784,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-31T23:44:10.132Z"
+   "at": "2027-01-01T01:01:12.857Z"
   },
   {
    "stem": "2026-12-31-9",
@@ -826,7 +812,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-31T23:44:09.962Z"
+   "at": "2027-01-01T01:00:00.294Z"
   },
   {
    "stem": "2026-12-31-7",
@@ -840,7 +826,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-31T23:44:10.141Z"
+   "at": "2027-01-01T01:01:12.862Z"
   },
   {
    "stem": "2026-12-31-8",
@@ -854,7 +840,21 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-31T23:44:10.148Z"
+   "at": "2027-01-01T01:01:12.867Z"
+  },
+  {
+   "stem": "2026-12-31-4",
+   "date": "2026-12-31",
+   "publishAt": "22:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "publicada",
+   "at": "2027-01-01T01:01:12.851Z"
   },
   {
    "stem": "2027-01-01-3",
