@@ -1,11 +1,11 @@
 {
-  "guion": "ad298e5d17197f7d",
+  "guion": "35681774d655d424",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3177775,
-  "seconds": 39.4,
+  "bitrate": 1782487,
+  "seconds": 32.7,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -15,11 +15,11 @@
   "hechoAfuera": {
     "aprobadoPor": "robot (molde aprobado por el dueño)",
     "fecha": "2026-12-29",
-    "molde": "ciudad-numeros",
-    "musica": "Música: «Dirt Rhodes», Kevin MacLeod (incompetech.com), CC BY 4.0"
+    "molde": "famoso-por-barrio",
+    "musica": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-29T14:59:16.202Z",
+  "at": "2026-12-29T17:45:32.393Z",
   "ok": true,
   "problems": [],
-  "sha256": "a63f0a65f1a7e63f286ee66ea46c66181566f48928272f8f1bad51fe5ae7dad3"
+  "sha256": "99346bcded6afb810bacc4d1c94505f5efb77e05aef4b76ed259a8b7707fc947"
 }

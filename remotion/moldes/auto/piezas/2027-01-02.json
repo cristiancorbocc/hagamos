@@ -1,0 +1,335 @@
+{
+ "stem": "2027-01-02",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Jet Fueled Vixen",
+  "credito": "Música: «Jet Fueled Vixen», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/atractivo/coghlan (oficial, Ente de Turismo de la Ciudad; verificada por la curaduría el 12/12/2026, ficha obelisco-de-coghlan: torre de ladrillo de unos 35 metros en Washington 2944 que muchos toman por un obelisco; funciona como faro de ventilación de la segunda cloaca máxima de la Ciudad y es el emblema curioso del barrio; paseo de vía pública)",
+  "https://data.buenosaires.gob.ar/dataset/espacios-verdes (oficial, Ciudad de Buenos Aires; verificada por la curaduría el 17/12/2026, ficha plaza-canada: Plaza Canadá, plaza de 1,0 hectárea en Retiro registrada en el catastro de espacios verdes públicos, junto a la estación Retiro y a pasos de las terminales de trenes; espacio verde de acceso libre)",
+  "https://buenosaires.gob.ar/gcaba_historico/noticias/se-reinauguraron-las-barrancas-de-belgrano-con-musica-al-aire-libre (oficial, Gobierno de la Ciudad, leída 31/12/2026: las Barrancas de Belgrano, en avenida Virrey Vértiz entre La Pampa y Juramento; plaza diseñada por Carlos Thays e inaugurada en 1892; la Glorieta, de 1910, tiene techo con forma de pagoda y columnas de hierro)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PASEOS GRATIS",
+   "PARA ESTOS DÍAS"
+  ],
+  "en": [
+   "Tres",
+   "días"
+  ],
+  "sello": "SIN PAGAR ENTRADA",
+  "enSello": "entrada",
+  "fecha": "2 Y 3 DE ENERO"
+ },
+ "anclas": {
+  "dias": [
+   "sábado",
+   "tarde",
+   "domingo"
+  ],
+  "tres": "Los",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / con cuál arrancás."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "cg": {
+   "file": "Coghlan, Chimenea cloacal.jpg"
+  },
+  "ca1": {
+   "file": "Tótem Plaza Canadá Retiro Torre Monumental.jpg"
+  },
+  "ca2": {
+   "file": "ESTACION RETIRO (1).JPG"
+  },
+  "cg2": {
+   "file": "Plazoleta en coghlan buenosaires.jpg"
+  },
+  "ba1": {
+   "file": "Barrancas de Belgrano faroles.jpg"
+  },
+  "ba2": {
+   "file": "Plaza Belgrano Glorieta.jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "2",
+   "lugar": "Obelisco de / Coghlan",
+   "barrio": "Coghlan",
+   "que": "Torre de ladrillo",
+   "nota": "DE MAÑANA",
+   "punto": [
+    -34.5619,
+    -58.47618
+   ],
+   "claves": [
+    "Coghlan",
+    "ladrillo"
+   ],
+   "planos": [
+    {
+     "foto": "cg",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "cg2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "cg",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "2",
+   "lugar": "Plaza / Canadá",
+   "barrio": "Retiro",
+   "que": "Verde junto a la estación",
+   "nota": "DE TARDE",
+   "punto": [
+    -34.59006,
+    -58.37199
+   ],
+   "claves": [
+    "Canadá",
+    "Retiro"
+   ],
+   "planos": [
+    {
+     "foto": "ca1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ca2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ca1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "3",
+   "lugar": "Barrancas / de Belgrano",
+   "barrio": "Belgrano",
+   "que": "Parque con glorieta",
+   "punto": [
+    -34.55933,
+    -58.44866
+   ],
+   "claves": [
+    "Belgrano",
+    "glorieta"
+   ],
+   "planos": [
+    {
+     "foto": "ba1",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.42
+     }
+    },
+    {
+     "foto": "ba2",
+     "a": {
+      "x": 0.53,
+      "y": 0.42,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.42,
+      "w": 0.42
+     }
+    },
+    {
+     "foto": "ba1",
+     "a": {
+      "x": 0.8,
+      "y": 0.45,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.78,
+      "y": 0.45,
+      "w": 0.36
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Querés salir y no gastar? Acá van tres paseos gratis para estos días, sin pagar entrada."
+  },
+  {
+   "k": "sab",
+   "texto": "El sábado a la mañana arrancá en el Obelisco de Coghlan: una torre de ladrillo de unos treinta y cinco metros que parece un monumento, pero en realidad ventila una cloaca máxima."
+  },
+  {
+   "k": "tar",
+   "texto": "Y a la tarde cortá en la Plaza Canadá, en Retiro: una hectárea de verde pegada a la estación, a pasos de las terminales de trenes."
+  },
+  {
+   "k": "dom",
+   "texto": "Y el domingo cerrá en las Barrancas de Belgrano: un parque en bajada que diseñó Carlos Thays, con una glorieta de mil novecientos diez que tiene techo de pagoda."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres son gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos con cuál arrancás."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Cómo salís sin gastar un peso? Te dejo tres paseos gratis para estos días, sin pagar entrada."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado a la mañana andá al Obelisco de Coghlan: parece un monumento, pero es una torre de ladrillo de unos treinta y cinco metros que ventila una cloaca máxima."
+    },
+    {
+     "k": "tar",
+     "texto": "Y a la tarde seguí en la Plaza Canadá, en Retiro, una hectárea de verde pegada a la estación, a pasos de las terminales de trenes."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo cerrá en las Barrancas de Belgrano, un parque en bajada que diseñó Carlos Thays, donde hay una glorieta de mil novecientos diez con techo de pagoda."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y decime con cuál arrancás."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires? Acá van tres paseos al aire libre para estos días, sin pagar entrada."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado a la mañana empezá por el Obelisco de Coghlan, en Washington dos mil novecientos cuarenta y cuatro. Parece un monumento, pero es una torre de ladrillo de unos treinta y cinco metros que ventila una cloaca máxima, y se volvió el emblema curioso del barrio."
+    },
+    {
+     "k": "tar",
+     "texto": "A la tarde seguí en la Plaza Canadá, en Retiro: una hectárea de verde pegada a la estación, a pasos de las terminales de trenes, para hacer una pausa en el centro."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo terminá en las Barrancas de Belgrano. Es un parque en bajada que diseñó Carlos Thays y abrió en mil ochocientos noventa y dos. Buscá la glorieta de mil novecientos diez: tiene techo de pagoda."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y suscribite."
+    }
+   ]
+  }
+ },
+ "remate": "LOS 3, GRATIS",
+ "cambioDePlan": "Prueba «gratis-finde-con-eventos» no cumplible: el 31/12 la agenda gratis de la Ciudad ya salió casi entera en los últimos 14 días (Estado de Asamblea 27/12, El San Martín en los '80 28/12, PatinDay y Planetario 31/12, Tranvía, MALBA y Noche de Jazz 1/1, Museo del Cine 25 y 27/12, Chacra de los Remedios 26/12) y el resto dura más de un mes (el robot lo frena) o no es gratis para todos (Centro Cultural Recoleta). Va «3 paseos gratis» de siempre, sin «este finde», con lugares no usados en 14 días (Obelisco de Coghlan, Plaza Canadá, Barrancas de Belgrano)."
+}

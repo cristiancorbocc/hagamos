@@ -20,7 +20,7 @@ const M = 72, FPS = 30;
 const EXPO = Easing.bezier(0.16, 1, 0.3, 1);
 const fr = (s: number) => Math.round(s * FPS);
 
-export type Lado = { letra: 'A' | 'B'; nombre: string[]; tNombre: number; chips: { t: string; en: number }[]; planos: Plano[]; ilustrativa: boolean; t: number; fin: number };
+export type Lado = { letra: 'A' | 'B'; nombre: string[]; tNombre: number; /** Dónde queda («PALERMO · CALLE 123»), debajo del nombre (dueño 29/12/2026). */ donde?: string; chips: { t: string; en: number }[]; planos: Plano[]; ilustrativa: boolean; t: number; fin: number };
 export type Fila = { a: string; b: string; subA?: string; subB?: string; enA: number; enB: number };
 export type CorteD = {
   red: string; zonaAbajo: number; musica: string; musicaDesde: number; beat: number;
@@ -119,6 +119,7 @@ const LadoV: React.FC<{ c: CorteD; l: Lado; dur: number }> = ({ c, l, dur }) => 
           {l.nombre.map((x, j) => (
             <Linea key={j} desde={fn + j * 3}><div style={{ fontFamily: F, fontWeight: 900, fontSize: tamN, lineHeight: 1, letterSpacing: -5, color: j ? color(l.letra) : '#fff', whiteSpace: 'nowrap', textShadow: '0 6px 30px rgba(0,0,0,0.6)' }}>{x}</div></Linea>
           ))}
+          {l.donde && <Linea desde={fn + 8}><div style={{ fontFamily: F, fontWeight: 800, fontSize: Math.min(46, Math.round(1500 / l.donde.length)), color: '#fff', marginTop: 16, whiteSpace: 'nowrap', textShadow: '0 4px 20px rgba(0,0,0,0.8)' }}>{l.donde}</div></Linea>}
         </div>
       )}
       <div style={{ position: 'absolute', top: 820, left: M, right: M, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 18 }}>

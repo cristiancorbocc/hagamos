@@ -1,0 +1,36 @@
+{
+ "fotos": {
+  "las": {
+   "medida": [
+    1599,
+    1199
+   ],
+   "autor": "The Conmunity - Pop Culture Geek from Los Angeles, CA, USA",
+   "lic": "CC BY 2.0",
+   "archivo": "Star Wars Celebration V - laser tag arena (4940404173).jpg"
+  },
+  "kar": {
+   "medida": [
+    2303,
+    1727
+   ],
+   "autor": "",
+   "lic": "dominio público",
+   "archivo": "Kart Racing 1.jpg"
+  },
+  "cli": {
+   "medida": [
+    1807,
+    2400
+   ],
+   "autor": "John Kane",
+   "lic": "CC0",
+   "archivo": "Man climbing in bouldering gym.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hyperfun",
+  "credito": "Música: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

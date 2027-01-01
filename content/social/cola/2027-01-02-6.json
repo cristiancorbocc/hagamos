@@ -1,0 +1,72 @@
+{
+  "date": "2027-01-02",
+  "publishAt": "15:30",
+  "pillar": "Juegos",
+  "molde": "famoso-por-barrio",
+  "variante": "quien",
+  "famosos": [
+    "maximiliano-guerra"
+  ],
+  "estilo": "noche",
+  "music": "ninguna",
+  "link": "https://www.chehagamos.com/juegos",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-29",
+    "que": "Famoso por barrio, una pieza por día (dueño, 29/12/2026). ¿Quién soy? Cuatro pistas y un famoso porteño para adivinar.",
+    "musica": "Música: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://es.wikipedia.org/wiki/Maximiliano_Guerra"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Quién soy? Nací en 1967",
+      "subtitle": "Famoso por barrio: gratis, en familia y con amigos"
+    },
+    {
+      "kind": "closing",
+      "title": "Famoso por barrio",
+      "subtitle": "chehagamos.com/juegos"
+    }
+  ],
+  "youtube": {
+    "title": "¿Quién soy? Famoso porteño de Almagro en 4 pistas #Shorts",
+    "description": "¿Quién soy? Cuatro pistas y un famoso porteño para adivinar. Primera pista: nací en Almagro, en 1967.\n\nEs una ronda de Famoso por barrio, nuestro juego totalmente gratis para jugar en familia y con amigos: de 2 a 4 equipos, en el celular o la compu y sin registrarse. https://www.chehagamos.com/juegos\n\nMúsica: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #juegoenfamilia #trivia"
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Quién soy? Cuatro pistas y un famoso porteño para adivinar.\n\nPrimera pista: nací en Almagro, en 1967.\n\nEs una ronda de Famoso por barrio, nuestro juego totalmente gratis para jugar en familia y con amigos: de 2 a 4 equipos, en el celular o la compu y sin registrarse. Link en el perfil.\n\n¿En qué pista lo sacaste?\n\nMúsica: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #juegoenfamilia #trivia"
+  },
+  "facebook": {
+    "text": "¿Quién soy? Cuatro pistas y un famoso porteño para adivinar. Primera pista: nací en Almagro, en 1967. Es una ronda de Famoso por barrio, nuestro juego totalmente gratis para jugar en familia y con amigos: de 2 a 4 equipos, en el celular o la compu y sin registrarse. ¿En qué pista lo sacaste? https://www.chehagamos.com/juegos"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Quién soy? Cuatro pistas y un famoso porteño para adivinar.",
+    "caption": "¿Quién soy? Cuatro pistas y un famoso porteño para adivinar.\n\n¿En qué pista lo sacaste? El juego es gratis, para jugar en familia y con amigos: link en el perfil. #buenosaires #juegoenfamilia #trivia\n\nMúsica: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-31"
+  },
+  "portada": {
+    "caricatura": {
+      "fondo": "petroleo",
+      "encuadre": "manos"
+    }
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

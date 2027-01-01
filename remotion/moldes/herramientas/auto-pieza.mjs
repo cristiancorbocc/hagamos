@@ -170,7 +170,7 @@ async function fotoCommons(archivo, destino) {
   const md = info.extmetadata ?? {};
   const lic = sinHtml(md.LicenseShortName?.value);
   if (!/^(CC0|Public domain|CC BY(-SA)? [\d.]+)/i.test(lic)) throw new Error(`licencia no apta para «${archivo}»: ${lic}`);
-  const autor = sinHtml(md.Artist?.value).replace(/^I´?m the owner of this work, User:/, '').replace(/^(?:unknown author\s*)+$/i, 'autor desconocido');
+  const autor = sinHtml(md.Artist?.value).replace(/^I´?m the owner of this work, User:/, '').replace(/^Taken by the uploader,\s*/i, '').replace(/^w:\w+:(?:User|Usuario):/i, '').replace(/^(?:unknown author\s*)+$/i, 'autor desconocido');
   // Sin autor no hay crédito limpio (dueño: «© chico» con nombre): esa foto no entra.
   if (!/^(CC0|Public domain)/i.test(lic) && (!autor || /unknown author|desconocido/i.test(autor))) throw new Error(`«${archivo}» no tiene autor para el crédito`);
   const { buf } = await conReintentos(`foto ${archivo}`, () => safeDownload(info.thumburl ?? info.url, { headers: UA }));
@@ -343,6 +343,8 @@ function armarDias(s, m, fotos) {
   const tres = buscar(v, s.anclas.tres, dias[2]).t - 0.1;
   const gratis = buscar(v, s.anclas.gratis, tres).t;
   const guarda = buscar(v, s.anclas.guarda, gratis).t - 0.1;
+  // El sello no tapa el listado antes de que se lean los tres planes (dueño 29/12/2026); siempre se ve casi un segundo.
+  const tSello = Math.max(buscar(v, g.enSello).t, Math.min(4.2, dias[0] - 0.9));
   const DIAS = s.dias.map((d, i) => ({
     ...d,
     claves: d.claves.map((w) => buscar(v, w, dias[i]).w), // el molde las busca tal cual
@@ -352,7 +354,7 @@ function armarDias(s, m, fotos) {
   const c = {
     red: s.stem, voz: 'auto/voz.mp3', palabras: pal, musica: 'silencio.mp3', musicaDesde: 0, zonaAbajo: Math.max(s.zonaAbajo ?? 0, ZONA_ABAJO),
     web: { voz: 'auto/cierre.mp3', desde, lineas: s.web.lineas, marca: cv.marca },
-    gancho: { lineas: g.lineas, tiempos: g.en.map((w) => buscar(v, w).t), sello: g.sello, tSello: buscar(v, g.enSello).t, fecha: g.fecha },
+    gancho: { lineas: g.lineas, tiempos: g.en.map((w) => buscar(v, w).t), sello: g.sello, tSello, fecha: g.fecha },
     a: { dias, tres, gratis, guarda, fin },
     guarda: s.guarda, icono: s.icono ?? 'guardar', dias: DIAS, etiqueta: s.etiqueta, total: s.total, remate: s.remate,
   };

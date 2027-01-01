@@ -1,452 +1,473 @@
 {
- "stem": "2026-12-31-4",
- "molde": "sin-sufrir",
- "tipo": "segmentos",
- "componente": "guia",
- "musica": {
-  "fuente": "incompetech",
-  "titulo": "Groove Grove",
-  "credito": "Música: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "rate": "+18%",
- "zonaAbajo": 420,
- "cola": 1.3,
- "fuentes": [
-  "https://buenosaires.gob.ar/desarrolloeconomico/desarrollo-gastronomico/patio-de-los-lecheros (oficial, leída 29/12/2026: Patio de los Lecheros, Av. Tte. Gral. Donato Álvarez 175 (CABA); propuesta gastronómica al aire libre con parrilla, pastas, pizzas, cocina internacional, cafetería, bebidas, sector de mercado y venta de productos regionales; actividades culturales y de entretenimiento de día y de noche; consumo en el lugar y delivery)"
- ],
- "fotos": {
-  "ent": {
-   "pexels": 36948103
+  "stem": "2026-12-31-4",
+  "molde": "sin-sufrir",
+  "tipo": "segmentos",
+  "componente": "guia",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Groove Grove",
+    "credito": "Música: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "par": {
-   "pexels": 18299587
-  },
-  "piz": {
-   "pexels": 5056621
-  },
-  "asa": {
-   "pexels": 13249932
-  },
-  "car": {
-   "pexels": 32875726
-  },
-  "pi2": {
-   "pexels": 22797802
-  },
-  "pi3": {
-   "pexels": 5056863
-  },
-  "fer": {
-   "pexels": 2460457
-  },
-  "fe2": {
-   "pexels": 17191515
-  },
-  "caf": {
-   "pexels": 20774827
-  }
- },
- "segmentos": [
-  {
-   "k": "intro",
-   "at": 0,
-   "pad": 0.02,
-   "gap": 0.3,
-   "texto": "¿Arranca el finde largo y tenés hambre? Tres planes al aire libre en el Patio de los Lecheros, en Caballito."
-  },
-  {
-   "k": "uno",
-   "gap": 0.35,
-   "minBeats": 7,
-   "texto": "Uno: pedí algo de la parrilla y comelo al aire libre."
-  },
-  {
-   "k": "dos",
-   "gap": 0.35,
-   "minBeats": 7,
-   "texto": "Dos: pedí pizza o pastas, según tu antojo."
-  },
-  {
-   "k": "tres",
-   "gap": 0.35,
-   "minBeats": 7,
-   "texto": "Tres: pasá por el sector de mercado y llevate productos regionales."
-  },
-  {
-   "k": "yapa",
-   "gap": 0.35,
-   "minBeats": 6,
-   "texto": "Y de yapa, hay cafetería y actividades culturales de día y de noche, según la Ciudad."
-  },
-  {
-   "k": "fin",
-   "pad": 0.15,
-   "gap": 0.35,
-   "minBeats": 6,
-   "texto": "Se paga lo que pedís: confirmá el horario del feriado antes de ir. Guardalo y mandáselo a quien nunca sabe dónde comer."
-  },
-  {
-   "k": "cierre",
-   "cierre": true,
-   "pad": 0,
-   "texto": "Más datos así, en un toque. chehagamos punto com"
-  }
- ],
- "drop": "@dos",
- "corte": {
-  "albus": "senala",
-  "gancho": {
-   "tema": "PATIO DE LOS LECHEROS",
-   "lineas": [
-    {
-     "t": "¿FINDE",
-     "en": 0
-    },
-    {
-     "t": "LARGO Y",
-     "en": "@intro:largo"
-    },
-    {
-     "t": "HAMBRE?",
-     "en": "@intro:hambre"
-    }
-   ],
-   "tError": "@intro:Lecheros",
-   "sello": [
-    "3",
-    "PLANES"
-   ],
-   "planos": [
-    {
-     "src": "@foto:ent",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.85
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.697
-     },
-     "credito": "@credito:ent"
-    },
-    {
-     "src": "@foto:par",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.75
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.615
-     },
-     "credito": "@credito:par"
-    },
-    {
-     "src": "@foto:piz",
-     "a": {
-      "x": 0.4,
-      "y": 0.5,
-      "w": 0.5
-     },
-     "b": {
-      "x": 0.4,
-      "y": 0.5,
-      "w": 0.41
-     },
-     "credito": "@credito:piz"
-    }
-   ]
-  },
-  "pasos": [
-   {
-    "n": "1",
-    "t": "@uno",
-    "titulo": [
-     "PARRILLA",
-     "AL AIRE LIBRE"
-    ],
-    "tTitulo": "@uno:parrilla",
-    "chips": [
-     {
-      "t": "PARRILLA",
-      "en": "@uno:parrilla"
-     },
-     {
-      "t": "AIRE LIBRE",
-      "en": "@uno:libre"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:asa",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.62
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.508
-      },
-      "credito": "@credito:asa"
-     },
-     {
-      "src": "@foto:car",
-      "a": {
-       "x": 0.55,
-       "y": 0.5,
-       "w": 0.7
-      },
-      "b": {
-       "x": 0.55,
-       "y": 0.5,
-       "w": 0.574
-      },
-      "credito": "@credito:car"
-     }
-    ],
-    "resumen": "PARRILLA AL AIRE LIBRE"
-   },
-   {
-    "n": "2",
-    "t": "@dos",
-    "titulo": [
-     "PIZZA",
-     "Y PASTAS"
-    ],
-    "tTitulo": "@dos:pizza",
-    "chips": [
-     {
-      "t": "PIZZA",
-      "en": "@dos:pizza"
-     },
-     {
-      "t": "PASTAS",
-      "en": "@dos:pastas"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:pi2",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.62
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.508
-      },
-      "credito": "@credito:pi2"
-     },
-     {
-      "src": "@foto:pi3",
-      "a": {
-       "x": 0.45,
-       "y": 0.5,
-       "w": 0.5
-      },
-      "b": {
-       "x": 0.45,
-       "y": 0.5,
-       "w": 0.41
-      },
-      "credito": "@credito:pi3"
-     }
-    ],
-    "resumen": "PIZZA Y PASTAS"
-   },
-   {
-    "n": "3",
-    "t": "@tres",
-    "titulo": [
-     "SECTOR DE",
-     "MERCADO"
-    ],
-    "tTitulo": "@tres:mercado",
-    "chips": [
-     {
-      "t": "MERCADO",
-      "en": "@tres:mercado"
-     },
-     {
-      "t": "REGIONALES",
-      "en": "@tres:regionales"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:fer",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.62
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.508
-      },
-      "credito": "@credito:fer"
-     },
-     {
-      "src": "@foto:fe2",
-      "a": {
-       "x": 0.35,
-       "y": 0.5,
-       "w": 0.5
-      },
-      "b": {
-       "x": 0.35,
-       "y": 0.5,
-       "w": 0.41
-      },
-      "credito": "@credito:fe2"
-     }
-    ],
-    "resumen": "MERCADO Y REGIONALES"
-   }
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://buenosaires.gob.ar/desarrolloeconomico/desarrollo-gastronomico/patio-de-los-lecheros (oficial, leída 29/12/2026: Patio de los Lecheros, Av. Tte. Gral. Donato Álvarez 175 (CABA); propuesta gastronómica al aire libre con parrilla, pastas, pizzas, cocina internacional, cafetería, bebidas, sector de mercado y venta de productos regionales; actividades culturales y de entretenimiento de día y de noche; el terreno «era una estación de tren, donde se vendía la leche que llegaba desde los tambos del interior del país»; cayó en desuso en 1961 y reabrió en 2016; consumo en el lugar y delivery)",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/patio-de-los-lecheros (oficial, leída 29/12/2026: abre sábados y domingos; las dos páginas de la Ciudad dan horas distintas y ninguna dice qué pasa el 31/12 y el 1/1, así que la voz invita al sábado o al domingo)"
   ],
-  "yapa": {
-   "n": "DE YAPA",
-   "t": "@yapa",
-   "titulo": [
-    "CAFETERÍA Y",
-    "ACTIVIDADES"
-   ],
-   "tTitulo": "@yapa:cafetería",
-   "chips": [
+  "fotos": {
+    "ent": {
+      "pexels": 36948103
+    },
+    "par": {
+      "pexels": 18299587
+    },
+    "piz": {
+      "pexels": 5056621
+    },
+    "asa": {
+      "pexels": 32875726
+    },
+    "pi2": {
+      "pexels": 22797802
+    },
+    "fer": {
+      "pexels": 13246779
+    },
+    "fe2": {
+      "pexels": 34233503
+    },
+    "le1": {
+      "pexels": 9621275
+    },
+    "le2": {
+      "pexels": 31545665
+    },
+    "le3": {
+      "pexels": 33397990
+    },
+    "cu1": {
+      "pexels": 2210543
+    },
+    "cu2": {
+      "pexels": 976862
+    }
+  },
+  "segmentos": [
     {
-     "t": "CAFETERÍA",
-     "en": "@yapa:cafetería"
+      "k": "intro",
+      "at": 0,
+      "pad": 0.02,
+      "gap": 0.3,
+      "texto": "¿Arranca el finde largo y tenés hambre? Tres planes al aire libre en el Patio de los Lecheros, en Caballito."
     },
     {
-     "t": "ACTIVIDADES",
-     "en": "@yapa:actividades"
-    }
-   ],
-   "planos": [
-    {
-     "src": "@foto:caf",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.7
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.574
-     },
-     "credito": "@credito:caf"
+      "k": "uno",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Uno: comé al aire libre. Asado, pastas o pizza: elegís vos."
     },
     {
-     "src": "@foto:fer",
-     "a": {
-      "x": 0.72,
-      "y": 0.5,
-      "w": 0.45
-     },
-     "b": {
-      "x": 0.72,
-      "y": 0.5,
-      "w": 0.369
-     },
-     "credito": "@credito:fer"
+      "k": "dos",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Dos: pasá por el sector de mercado y llevate productos regionales."
+    },
+    {
+      "k": "tres",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Tres: recorré la vieja estación donde llegaba en tren la leche de los tambos. De ahí viene el nombre."
+    },
+    {
+      "k": "yapa",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "Y de yapa, hay actividades culturales de día y de noche, según la Ciudad: mirá qué hay antes de ir."
+    },
+    {
+      "k": "fin",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "Se paga lo que pedís. El viernes es feriado: andá el sábado o el domingo, y confirmá el horario. Guardalo y mandáselo a quien nunca sabe qué hacer."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más datos así, en un toque. chehagamos punto com"
     }
-   ],
-   "resumen": "CAFETERÍA Y ACTIVIDADES"
+  ],
+  "drop": "@dos",
+  "corte": {
+    "albus": "senala",
+    "gancho": {
+      "tema": "PATIO DE LOS LECHEROS",
+      "lineas": [
+        {
+          "t": "¿FINDE",
+          "en": 0
+        },
+        {
+          "t": "LARGO Y",
+          "en": "@intro:largo"
+        },
+        {
+          "t": "HAMBRE?",
+          "en": "@intro:hambre"
+        }
+      ],
+      "tError": "@intro:Lecheros",
+      "sello": [
+        "3",
+        "PLANES"
+      ],
+      "planos": [
+        {
+          "src": "@foto:ent",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.85
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.697
+          },
+          "credito": "@credito:ent"
+        },
+        {
+          "src": "@foto:par",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.75
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.615
+          },
+          "credito": "@credito:par"
+        },
+        {
+          "src": "@foto:piz",
+          "a": {
+            "x": 0.4,
+            "y": 0.5,
+            "w": 0.5
+          },
+          "b": {
+            "x": 0.4,
+            "y": 0.5,
+            "w": 0.41
+          },
+          "credito": "@credito:piz"
+        }
+      ]
+    },
+    "pasos": [
+      {
+        "n": "1",
+        "t": "@uno",
+        "titulo": [
+          "COMER AL",
+          "AIRE LIBRE"
+        ],
+        "tTitulo": "@uno:comé",
+        "chips": [
+          {
+            "t": "ASADO",
+            "en": "@uno:Asado"
+          },
+          {
+            "t": "PASTAS O PIZZA",
+            "en": "@uno:pastas"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:asa",
+            "a": {
+              "x": 0.42,
+              "y": 0.5,
+              "w": 0.37
+            },
+            "b": {
+              "x": 0.45,
+              "y": 0.5,
+              "w": 0.32
+            },
+            "credito": "@credito:asa"
+          },
+          {
+            "src": "@foto:pi2",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.62
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.508
+            },
+            "credito": "@credito:pi2"
+          }
+        ],
+        "resumen": "ASADO, PASTAS O PIZZA"
+      },
+      {
+        "n": "2",
+        "t": "@dos",
+        "titulo": [
+          "SECTOR DE",
+          "MERCADO"
+        ],
+        "tTitulo": "@dos:mercado",
+        "chips": [
+          {
+            "t": "MERCADO",
+            "en": "@dos:mercado"
+          },
+          {
+            "t": "REGIONALES",
+            "en": "@dos:regionales"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:fer",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.62
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.508
+            },
+            "credito": "@credito:fer"
+          },
+          {
+            "src": "@foto:fe2",
+            "a": {
+              "x": 0.42,
+              "y": 0.5,
+              "w": 0.36
+            },
+            "b": {
+              "x": 0.42,
+              "y": 0.5,
+              "w": 0.3
+            },
+            "credito": "@credito:fe2"
+          }
+        ],
+        "resumen": "MERCADO Y REGIONALES"
+      },
+      {
+        "n": "3",
+        "t": "@tres",
+        "titulo": [
+          "LA VIEJA",
+          "ESTACIÓN"
+        ],
+        "tTitulo": "@tres:estación",
+        "chips": [
+          {
+            "t": "LLEGABA EN TREN",
+            "en": "@tres:tren"
+          },
+          {
+            "t": "LECHE DE LOS TAMBOS",
+            "en": "@tres:leche"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:le2",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.74
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.62
+            },
+            "credito": "@credito:le2"
+          },
+          {
+            "src": "@foto:le1",
+            "a": {
+              "x": 0.55,
+              "y": 0.5,
+              "w": 0.37
+            },
+            "b": {
+              "x": 0.55,
+              "y": 0.5,
+              "w": 0.33
+            },
+            "credito": "@credito:le1"
+          },
+          {
+            "src": "@foto:le3",
+            "a": {
+              "x": 0.4,
+              "y": 0.5,
+              "w": 0.37
+            },
+            "b": {
+              "x": 0.4,
+              "y": 0.5,
+              "w": 0.33
+            },
+            "credito": "@credito:le3"
+          }
+        ],
+        "resumen": "LA VIEJA ESTACIÓN"
+      }
+    ],
+    "yapa": {
+      "n": "DE YAPA",
+      "t": "@yapa",
+      "titulo": [
+        "ACTIVIDADES",
+        "CULTURALES"
+      ],
+      "tTitulo": "@yapa:actividades",
+      "chips": [
+        {
+          "t": "DE DÍA",
+          "en": "@yapa:día"
+        },
+        {
+          "t": "Y DE NOCHE",
+          "en": "@yapa:noche"
+        }
+      ],
+      "planos": [
+        {
+          "src": "@foto:cu1",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.37
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.32
+          },
+          "credito": "@credito:cu1"
+        },
+        {
+          "src": "@foto:cu2",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.37
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.32
+          },
+          "credito": "@credito:cu2"
+        }
+      ],
+      "resumen": "ACTIVIDADES CULTURALES"
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "CONFIRMÁ HORARIOS",
+        "MANDÁSELO A QUIEN",
+        "NUNCA SABE QUÉ HACER"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más datos así,",
+        "en un toque"
+      ],
+      "marca": "@marca"
+    }
   },
-  "fin": {
-   "t": "@fin",
-   "lineas": [
-    "CONFIRMÁ HORARIOS",
-    "MANDÁSELO A QUIEN",
-    "NUNCA SABE DÓNDE COMER"
-   ]
-  },
-  "web": {
-   "voz": "",
-   "desde": "@desde",
-   "lineas": [
-    "Más datos así,",
-    "en un toque"
-   ],
-   "marca": "@marca"
+  "cortes": {
+    "tiktok": {
+      "rate": "+18%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Arranca el finde largo y tenés hambre? El Patio de los Lecheros, en Caballito, tiene tres planes en un solo lugar."
+        },
+        {
+          "k": "uno",
+          "texto": "Uno: comé al aire libre. Asado, pastas o pizza: elegís vos."
+        },
+        {
+          "k": "dos",
+          "texto": "Dos: pasá por el sector de mercado y llevate productos regionales."
+        },
+        {
+          "k": "tres",
+          "texto": "Tres: recorré la vieja estación donde llegaba en tren la leche de los tambos. De ahí viene el nombre."
+        },
+        {
+          "k": "yapa",
+          "texto": "Y de yapa, hay actividades culturales de día y de noche, según la Ciudad: mirá qué hay antes de ir."
+        },
+        {
+          "k": "fin",
+          "texto": "Se paga lo que pedís. El viernes es feriado: andá el sábado o el domingo, y confirmá el horario. Contame con quién vas."
+        },
+        {
+          "k": "cierre",
+          "texto": "Finde largo resuelto. chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Finde largo, hambre y ganas de aire libre en Buenos Aires? El Patio de los Lecheros, en Caballito, es un patio gastronómico con tres planes en un solo lugar."
+        },
+        {
+          "k": "uno",
+          "texto": "Uno: comé al aire libre. Asado, pastas o pizza: elegís vos."
+        },
+        {
+          "k": "dos",
+          "texto": "Dos: pasá por el sector de mercado y llevate productos regionales."
+        },
+        {
+          "k": "tres",
+          "texto": "Tres: recorré la vieja estación donde llegaba en tren la leche de los tambos. De ahí viene el nombre."
+        },
+        {
+          "k": "yapa",
+          "texto": "Y de yapa, hay actividades culturales de día y de noche, según la Ciudad: mirá qué hay antes de ir."
+        },
+        {
+          "k": "fin",
+          "texto": "Se paga lo que pedís. El viernes es feriado: andá el sábado o el domingo, y confirmá el horario. Guardalo para tu próxima salida y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Tenés más planes así en chehagamos punto com"
+        }
+      ]
+    }
   }
- },
- "cortes": {
-  "tiktok": {
-   "rate": "+18%",
-   "segmentos": [
-    {
-     "k": "intro",
-     "texto": "¿Arranca el finde largo y tenés hambre? El Patio de los Lecheros, en Caballito, tiene tres planes para comer al aire libre."
-    },
-    {
-     "k": "uno",
-     "texto": "Uno: pedí algo de la parrilla y comelo al aire libre."
-    },
-    {
-     "k": "dos",
-     "texto": "Dos: pedí pizza o pastas, según tu antojo."
-    },
-    {
-     "k": "tres",
-     "texto": "Tres: pasá por el sector de mercado y llevate productos regionales."
-    },
-    {
-     "k": "yapa",
-     "texto": "Y de yapa, hay cafetería y actividades culturales de día y de noche, según la Ciudad."
-    },
-    {
-     "k": "fin",
-     "texto": "Se paga lo que pedís, así que confirmá el horario del feriado antes de ir. Contame con quién vas."
-    },
-    {
-     "k": "cierre",
-     "texto": "Y así se resuelve el finde largo en el Patio de los Lecheros. chehagamos punto com"
-    }
-   ]
-  },
-  "youtube": {
-   "rate": "+14%",
-   "segmentos": [
-    {
-     "k": "intro",
-     "texto": "¿Dónde comer al aire libre en el finde largo en Buenos Aires? El Patio de los Lecheros, en Caballito, es un patio gastronómico con parrilla, pastas, pizzas y cocina internacional, según la Ciudad."
-    },
-    {
-     "k": "uno",
-     "texto": "Uno: pedí algo de la parrilla y comelo al aire libre."
-    },
-    {
-     "k": "dos",
-     "texto": "Dos: pedí pizza o pastas, según tu antojo."
-    },
-    {
-     "k": "tres",
-     "texto": "Tres: pasá por el sector de mercado y llevate productos regionales."
-    },
-    {
-     "k": "yapa",
-     "texto": "Y de yapa, el Patio de los Lecheros tiene cafetería y actividades culturales de día y de noche, según la Ciudad."
-    },
-    {
-     "k": "fin",
-     "texto": "Se paga lo que pedís: confirmá el horario del feriado antes de ir. Guardalo para tu próxima salida y suscribite."
-    },
-    {
-     "k": "cierre",
-     "texto": "Tenés más planes así en chehagamos punto com"
-    }
-   ]
-  }
- }
 }

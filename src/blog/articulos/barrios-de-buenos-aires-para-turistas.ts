@@ -76,7 +76,7 @@ const post: Post = {
     { type: 'h2', text: '¿Qué escapadas se pueden hacer en el día?' },
     {
       type: 'p',
-      text: 'Con un día libre, el Delta de Tigre es la salida clásica: islas, canales y lanchas a menos de una hora. San Isidro tiene un casco histórico con vista al río, La Plata suma su catedral y su museo, y cruzando el río en ferry está Colonia del Sacramento, en Uruguay.',
+      text: 'Con un día libre, el Delta de Tigre es la salida clásica: islas, canales y lanchas a media hora en auto o una hora en tren. San Isidro tiene un casco histórico con vista al río, La Plata suma su catedral y su museo, y cruzando el río en ferry está Colonia del Sacramento, en Uruguay.',
     },
     { type: 'placesWhere', zone: 'Escapadas', limit: 4 },
     { type: 'cta', to: '/agenda', label: 'Ver qué hay esta semana en la ciudad' },

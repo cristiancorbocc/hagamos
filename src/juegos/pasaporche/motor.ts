@@ -4,6 +4,8 @@ import { BARRIOS, lugaresDe, type BarrioId, type Lugar, type Punto } from './lug
 import type { AnimalId } from './reglasCuenta';
 
 export const RADIO_METROS = 50;
+/** Hasta acá se dice «Te queda cerca» (dueño, 29/12/2026); más lejos es «El próximo». */
+export const CERCA_METROS = 1000;
 /** Con peor precisión que esta, el celular no sabe bien dónde está: se pide probar de nuevo. */
 export const PRECISION_MAXIMA = 60;
 export const FOTOS_PARA_DORADO = 2;
@@ -59,6 +61,16 @@ export function sumarDias(iso: string, dias: number): string {
   const d = new Date(`${iso}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + dias);
   return d.toISOString().slice(0, 10);
+}
+
+/** Desde cuántos días seguidos se festeja la racha (dueño, 30/12/2026: «3, 4, 5 en fila, que lo pueda compartir»). */
+export const RACHA_MINIMA = 3;
+/** Cuántos días seguidos, hasta hoy, sumó al menos un sello. */
+export function racha(sellos: Estado['sellos'], hoy: string): number {
+  const dias = new Set(Object.values(sellos).map((s) => s.fecha));
+  let n = 0;
+  while (dias.has(sumarDias(hoy, -n))) n++;
+  return n;
 }
 
 export const diasEntre = (desde: string, hasta: string) =>

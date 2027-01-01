@@ -43,6 +43,22 @@ de la PC `che-hagamos-barrios-48h` (estado de cada capítulo en `HAGAMOS_fuentes
     mirar que cada pregunta diga «→ sube» o «→ ya subía».
 - **Fotos** (después de la apertura): Commons, con autor en pantalla y en la descripción, sin repetir de otros largos.
 
+## Reglas nuevas del dueño (30/12/2026, desde Recoleta; mandan sobre lo anterior)
+
+- **Rompecabezas:** si la historia lo permite, sin forzarlo, se nombra el capítulo que ya contó el mismo hecho («hay que volver al capítulo uno, el de San Telmo»),
+  se muestra su portada y se invita a verlo, en las tres redes. Antes de escribir, leer los guiones anteriores. El final anuncia el capítulo que sigue.
+- **Un hilo:** un mismo objeto o lugar que se sigue en cada bloque (en Recoleta, la huerta). Lo que lo corta se saca.
+- **YouTube no nombra el barrio antes del título** («estás spoileando»). Instagram y TikTok sí, en la pregunta.
+- **Todo hecho se explica:** qué orden, por qué se fueron, dónde lo repararon, quién era el corredor. La leyenda, como leyenda. «Un cuadro original de
+  Vincent van Gogh», nunca «ver un Van Gogh». No se nombra la raza de una persona si la historia no lo necesita, ni se afirma lo que la fuente no dice.
+- **Remate de YouTube como San Telmo y La Boca:** dos frases cortas que retoman una imagen de la apertura y la dan vuelta («Llegó con medio pañuelo. Dejó
+  un barrio a todo color»). Nunca repetir la pregunta ni resumir el capítulo («queda todo muy redundante»).
+- **Placa final en las tres redes:** con aire, sobre el atardecer ilustrado del barrio y una idea por vez (Instagram y TikTok: primero YouTube, después la
+  web). Solo chehagamos.com, sin «Che, hagamos.» abajo ni tarjeta blanca sobre negro. Reemplaza el cierre del 27/12 (`recoleta/cierre.tsx`, `BarrioRecoleta.tsx`).
+- **Portadas y ganchos con la pregunta completa,** qué y dónde («¿Por qué querían cerrar el cementerio de la Recoleta?»), una por red.
+- **Locución frase por frase** (`frases_auto.py` y `voz_frases.py`): ritmo, tono y pausa distintos. La voz de corrido deja 0,85 s iguales entre todas las
+  frases y suena robótica. La historia arranca con una pregunta o una imagen, nunca con «Ahora sí, la historia».
+
 ## Cómo se arma
 
 1. Investigar: oficial primero (Turismo de la Ciudad, Gobierno, Nación); lo dudoso queda afuera. Ficha en `remotion/moldes/piezas/`.
@@ -90,11 +106,15 @@ programados** (dueño, 25/12): nunca reemplaza un turno.
 - **El cierre manda a YouTube y a la web** (dueño, 27/12/2026: «que llame más la atención, que el capítulo completo está en YouTube»): primero, tarjeta
   blanca grande «Mirá el capítulo N completo en», el logo de YouTube y @CheHagamos; después, «Más planes en <barrio>» y chehagamos.com. La voz lo
   dice: «El capítulo completo está en YouTube. Y más planes en <barrio>, en chehagamos punto com». Reemplaza la línea chica del final.
-- **Base para copiar desde Recoleta:** `HAGAMOS_fuentes/vertical-palermo-v2/` (número en `CAP`; voz a +7 %; hasta 90 s). `node_modules` es un enlace:
+- **Base para copiar desde Chacarita:** `HAGAMOS_fuentes/vertical-recoleta/` y, para YouTube, `youtube-06-recoleta/` (número en `CAP`; voz a +7 %; hasta 90 s). `node_modules` es un enlace:
   recrearlo, no copiarlo.
 - **Un guion por red.** Instagram pide mandárselo a alguien que ame la Ciudad; TikTok cierra con otra pregunta.
-- **Cómo sale:** el dueño sube los dos archivos a mano. Instagram, porque la cuenta nueva no usa API; TikTok, porque su bandeja acepta
-  hasta 5 envíos sin publicar en 24 h y ya la usan los 6 diarios.
+- **Cómo sale:** Instagram lo sube el dueño a mano (cuenta sin API). TikTok va a su bandeja si lo pide (28/12 y 31/12: «dejalo en la bandeja de
+  entrada»); llega sin texto y el tope es de 5 sin publicar en 24 h. Pasos: video de menos de 25 MB en `public/redes/v/<fecha>-N.mp4`, subirlo y
+  esperar a que el sitio lo sirva; después la cola solo con `tiktok` (modelo `2026-12-31-2`), sello del video, `render.mjs <pieza>` (sin
+  `public/redes/p/<pieza>/calidad.json` el robot la frena; `validate.mjs` no lo avisa) y `salir-ya.json`.
+- **El día de salida** mandarle por chat, juntos y de entrada: video, portada y texto de cada red (dueño, 31/12: «dame el copy»). Y antes, pasar
+  las correcciones de los capítulos nuevos a los que ya estaban aprobados y no salieron.
 - **Fuentes:** `remotion/moldes/herramientas/barrios/vertical/` (`Barrio.tsx`; usa los dibujos de `AperturaBarrio.tsx`).
 
 **Cambios de San Telmo vertical (25/12):** v1 de 42 s («No es poco?») → v2 de 65 s, sobre El Zanjón («se basa mucho en el zanjón») → v3, el
@@ -123,6 +143,15 @@ barrios»): **este formato es el molde vertical de todos los capítulos.**
   se ata a una palabra que la voz no dice.
 - **Aprendido:** revisar que el año del rótulo de la esquina cambie con cada hecho. Un tramo corto se rehace solo (`frameRange`) y se inserta con
   `trim` + `concat`: el ffmpeg de Remotion no trae `setpts` ni `overlay`.
+- **31/12:** los verticales salieron con la portada de pregunta completa, el rótulo del gancho completo y la placa final de Recoleta; misma voz.
+  Archivos en `HAGAMOS_fuentes/entrega-palermo-v3/`.
+
+## Bitácora de Recoleta (capítulo 4, 03/01/2027)
+
+- **Idea:** la huerta de unos frailes que buscaban silencio termina siendo el cementerio más visitado. Ficha: `remotion/moldes/piezas/youtube-06-recoleta.md`.
+  Aprobado el 31/12 en la versión 4; de las correcciones salieron las «Reglas nuevas». Cola `2027-01-03-9`.
+- **Aprendido:** el dibujo del gancho no revela la respuesta; retratos y cuadros van enmarcados; nada de torres modernas en 1822; `ts.py` se corre unos
+  segundos: los tiempos reales salen de `INICIO`. Cambiar solo el final: `frameRange`, audio completo en wav y `concat`.
 
 ### Molde vertical, escena por escena
 
@@ -135,7 +164,7 @@ barrios»): **este formato es el molde vertical de todos los capítulos.**
 | Momentos (~33 s) | Tres o cuatro épocas; una misma casa cambia de dueños | Año o lugar · una línea | Todo, con fuente |
 | Hoy podés (~7 s) | Cuatro planes que entran cuando la voz los nombra | Plan · dato chico, sin precio ni horario | Los cuatro planes y sus íconos |
 | Remate (~7 s) | Atardecer, el nombre del barrio y Albus | — | La frase de remate y el pedido o la pregunta |
-| Cierre (~5 s) | chehagamos.com, «Che, hagamos.» y Albus con la pelotita | «Más planes en <barrio>» | Solo el nombre del barrio |
+| Cierre (~7 s, desde Recoleta) | El atardecer del barrio: primero YouTube, después chehagamos.com | «El capítulo completo, en YouTube» · «Más planes en <barrio>» | El nombre y la escena del barrio |
 
 **Portada:** la escena más viva del barrio, nombre grande y «La historia del barrio»; todo dentro del recorte 3:4 de la grilla.
 

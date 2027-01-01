@@ -52,7 +52,6 @@ const Ticket: React.FC<{ c: CorteG }> = ({ c }) => {
   const { fps } = useVideoConfig();
   const fin = c.a.dias[0];
   const g = c.gancho;
-  const t0 = T0_TICKET, t1 = t1Ticket(g.tSello);
   const filas: React.ReactNode[] = [
     <div key="h" style={{ textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 62, color: TIN }}>Che, hagamos<span style={{ color: NAR }}>.</span></div>,
     <div key="f" style={{ textAlign: 'center', fontFamily: F, fontWeight: 700, fontSize: 30, letterSpacing: '0.16em', color: TIN, opacity: 0.7 }}>{g.fecha ?? 'FINDE · 18 AL 20 DE DICIEMBRE'}</div>,
@@ -62,8 +61,7 @@ const Ticket: React.FC<{ c: CorteG }> = ({ c }) => {
     <div key="s2" style={{ borderTop: `4px dashed ${TIN}`, opacity: 0.35, margin: '6px 0' }} />,
     <Puntos key="t" izq={c.total?.[0] ?? 'TOTAL'} der={c.total?.[1] ?? 'GRATIS'} fuerte tam={56} />,
   ];
-  const cada = (t1 - t0) / (filas.length - 1);
-  const hechas = filas.filter((_, i) => f >= Math.round((t0 + i * cada) * fps)).length;
+  const hechas = filas.filter((_, i) => f >= Math.round(tTicket(g.tSello, i) * fps)).length;
   const alto = 260;
   const sello = spring({ frame: f - Math.round(g.tSello * fps), fps, config: { damping: 8, stiffness: 280, mass: 0.5 } });
   const [tx, ty] = temblor(f - Math.round(g.tSello * fps), 22, 9);
@@ -260,8 +258,10 @@ const Guarda: React.FC<{ c: CorteG; dur: number }> = ({ c, dur }) => {
 // El ticket se imprime rápido, a ritmo (dueño 19/12: «al principio va muy lento, el tic, tic, tic»).
 // Entra después de la foto y el título, que son lo primero que se ve (RED-52, 21/12/2026).
 const T0_TICKET = 0.9;
-const t1Ticket = (tSello: number) => Math.min(T0_TICKET + 1.1, Math.max(T0_TICKET + 0.6, tSello - 0.25));
-const tTicket = (tSello: number, i: number, n: number) => T0_TICKET + (i * (t1Ticket(tSello) - T0_TICKET)) / (n - 1);
+// La cabecera sale rápido y cada plan tiene su momento; el sello espera a que se lean los tres (dueño 29/12: «no se llegan
+// a ver uno por uno los planes»). Con un gancho corto se achica todo en proporción. El sello lo atrasa auto-pieza.mjs.
+const PASOS_TICKET = [0, 0.12, 0.24, 0.4, 1.05, 1.7, 2.2, 2.3];
+const tTicket = (tSello: number, i: number) => T0_TICKET + PASOS_TICKET[i] * Math.min(1, Math.max(0.6, tSello - 1 - T0_TICKET) / 2.3);
 
 /* ---------- Montaje ---------- */
 export const Gratis: React.FC<{ c: CorteG; mapa: MapaG }> = ({ c, mapa }) => {
@@ -280,7 +280,6 @@ export const Gratis: React.FC<{ c: CorteG; mapa: MapaG }> = ({ c, mapa }) => {
   ];
   const hablando = (t: number) => c.palabras.some((p) => t >= p.t - 0.15 && t <= p.t + p.d + 0.15);
   const lineas = 8;
-  const t1 = Math.max(0.75, c.gancho.tSello - 0.25);
   return (
     <AbsoluteFill style={{ background: '#000' }}>
       {escenas.map(([d, h, el], i) => <Sequence key={i} from={fr(d)} durationInFrames={Math.max(1, fr(h) - fr(d))}>{el}</Sequence>)}
@@ -294,7 +293,7 @@ export const Gratis: React.FC<{ c: CorteG; mapa: MapaG }> = ({ c, mapa }) => {
         volume={(f) => { const t = f / fps; const base = 1; /* cortina fija (dueño 13/12) */ return t > A.fin - 0.8 ? base * Math.max(0, (A.fin - t) / 0.8) : base; }} />
       {/* Un tic por fila, en el mismo cuadro en que aparece (dueño 20/12: «el sonido debería estar en sync»). */}
       <Efectos lista={[
-        ...ev('fijo', Array.from({ length: lineas }, (_, i) => fr(tTicket(c.gancho.tSello, i, lineas))), 'tic', 0.55),
+        ...ev('fijo', Array.from({ length: lineas }, (_, i) => fr(tTicket(c.gancho.tSello, i))), 'tic', 0.55),
         ...ev('fijo', [fr(c.gancho.tSello), fr(A.gratis)], 'sello', 0.9),
         ...ev('pase', [...A.dias.map((d) => fr(d) - 2), fr(c.web.desde) - 6]),
         ...ev('acento', [...A.dias.map((d) => fr(d) + 12), fr(A.guarda)]),

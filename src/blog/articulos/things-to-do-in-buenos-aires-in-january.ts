@@ -115,13 +115,13 @@ const post: Post = {
     { type: 'h2', text: 'Day trips from Buenos Aires in summer' },
     {
       type: 'p',
-      text: 'January is a good month to leave the city for a day. Tigre and its Delta are around half an hour away, with boat rides, kayak and island lunches; San Isidro, on the river, has a historic center and a long walkway. For a weekend, Gualeguaychú, in Entre Ríos, hosts the Carnaval del País in 2027, from 9 January to 27 February, with parades on Saturday nights; book lodging early and buy tickets in advance.',
+      text: 'January is a good month to leave the city for a day. Tigre and its Delta are about half an hour away by car or an hour by train, with boat rides, kayak and island lunches; San Isidro, on the river, has a historic center and a long walkway. For a weekend, Gualeguaychú, in Entre Ríos, hosts the Carnaval del País in 2027, from 9 January to 27 February, with parades on Saturday nights; book lodging early and buy tickets in advance.',
     },
     {
       type: 'places',
       ids: ['tigre', 'kayak-delta', 'san-isidro', 'chascomus'],
       notes: {
-        tigre: 'Rivers and islands of the Paraná Delta, about half an hour from the city; take a boat ride.',
+        tigre: 'Rivers and islands of the Paraná Delta, about half an hour by car or an hour by train; take a boat ride.',
         'kayak-delta': 'Paddle through the Delta channels, a cooler way to spend a summer morning.',
         'san-isidro': 'A historic hill-top center above the river, with a long riverside promenade.',
         chascomus: 'A big lagoon about an hour and a half away: kayak, fishing and an afternoon by the water.',

@@ -1,0 +1,25 @@
+{
+  "guion": "848a858c34dd1a01",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3439346,
+  "seconds": 42.5,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-31",
+    "molde": "mito-o-verdad",
+    "musica": "Música: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2027-01-01T05:02:37.233Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "f480dec43f9025b11e4b2c1c3300f02f0c047999a90dc5e9e1098f8e4204f903"
+}

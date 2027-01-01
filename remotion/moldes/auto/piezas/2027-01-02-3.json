@@ -1,0 +1,409 @@
+{
+  "stem": "2027-01-02-3",
+  "molde": "sin-sufrir",
+  "tipo": "segmentos",
+  "componente": "guia",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Hyperfun",
+    "credito": "Música: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://aeropark.com.ar/ (oficial, leída 31/12/2026: Aeropark, Flores; complejo de atracciones en altura con 43 desafíos en 6 niveles de dificultad (puentes colgantes, pasos de equilibrio, toboganes, túneles, carrito minero) y una palestra para rapel y escalada; recorrido completo de unas 2 horas con guías; altura mínima 1,20 m; horarios: sábados de 11 a 22; se reserva en su web)",
+    "https://lasergames.com.ar/ (oficial, leída 31/12/2026: Laser Games, sucursal Caballito (Dr. Nicolás Repetto 1186) abre de lunes a sábados de 10 a 20; Juegos Abiertos: misiones por equipos, 90 minutos, desde 6 años, turnos desde las 13:30 que se confirman por WhatsApp; laberinto láser y túnel láser)",
+    "https://gridxkart.com.ar/ (oficial, leída 31/12/2026: GridX Kart Experience, Av. Pres. Bernardino Rivadavia 2602, Lanús; circuito técnico de 420 m con sectores indoor y outdoor; Open Track de 15 vueltas cronometradas y Sprint Race; sábados y domingos de 17 a 23; no es obligatorio reservar pero lo recomiendan los fines de semana; altura mínima 1,55 m)"
+  ],
+  "fotos": {
+    "las": {
+      "file": "Star Wars Celebration V - laser tag arena (4940404173).jpg"
+    },
+    "kar": {
+      "file": "Kart Racing 1.jpg"
+    },
+    "cli": {
+      "file": "Man climbing in bouldering gym.jpg"
+    }
+  },
+  "segmentos": [
+    {
+      "k": "intro",
+      "at": 0,
+      "pad": 0.02,
+      "gap": 0.3,
+      "texto": "¿Querés adrenalina hoy? Tres planes distintos: Aeropark, Laser Games y GridX."
+    },
+    {
+      "k": "uno",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Uno: trepá la pared de escalada y cruzá puentes colgantes en Aeropark, en Flores: son cuarenta y tres desafíos en altura."
+    },
+    {
+      "k": "dos",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Dos: jugá laser tag por equipos en Laser Games, en Caballito: hay un laberinto láser y partidas de noventa minutos."
+    },
+    {
+      "k": "tres",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Y tres: largá una carrera de karting en GridX Kart Experience, en Lanús: cuatrocientos veinte metros con tramos bajo techo y al aire libre."
+    },
+    {
+      "k": "yapa",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "De yapa: los tres abren los sábados, según sus sitios oficiales."
+    },
+    {
+      "k": "fin",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "Se paga la entrada y conviene reservar. Mandáselo a quien nunca se anima."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más planes distintos. chehagamos punto com"
+    }
+  ],
+  "drop": "@dos",
+  "corte": {
+    "albus": "senala",
+    "gancho": {
+      "tema": "ADRENALINA EN BA",
+      "lineas": [
+        {
+          "t": "¿QUERÉS",
+          "en": 0
+        },
+        {
+          "t": "ADRENALINA",
+          "en": "@intro:adrenalina"
+        },
+        {
+          "t": "HOY?",
+          "en": "@intro:hoy"
+        }
+      ],
+      "tError": "@intro:Aeropark",
+      "sello": [
+        "3",
+        "PLANES"
+      ],
+      "planos": [
+        {
+          "src": "@foto:kar",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.85
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.7
+          },
+          "credito": "@credito:kar"
+        },
+        {
+          "src": "@foto:las",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.75
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.62
+          },
+          "credito": "@credito:las"
+        }
+      ]
+    },
+    "pasos": [
+      {
+        "n": "1",
+        "t": "@uno",
+        "titulo": [
+          "ESCALADA Y",
+          "PUENTES"
+        ],
+        "tTitulo": "@uno:escalada",
+        "chips": [
+          {
+            "t": "43 DESAFÍOS",
+            "en": "@uno:cuarenta"
+          },
+          {
+            "t": "PUENTES COLGANTES",
+            "en": "@uno:puentes"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:cli",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.7
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.58
+            },
+            "credito": "@credito:cli"
+          },
+          {
+            "src": "@foto:cli",
+            "a": {
+              "x": 0.35,
+              "y": 0.5,
+              "w": 0.45
+            },
+            "b": {
+              "x": 0.35,
+              "y": 0.5,
+              "w": 0.38
+            },
+            "credito": "@credito:cli"
+          }
+        ],
+        "resumen": "ESCALADA Y PUENTES"
+      },
+      {
+        "n": "2",
+        "t": "@dos",
+        "titulo": [
+          "LASER TAG",
+          "POR EQUIPOS"
+        ],
+        "tTitulo": "@dos:laser",
+        "chips": [
+          {
+            "t": "LABERINTO LÁSER",
+            "en": "@dos:laberinto"
+          },
+          {
+            "t": "90 MINUTOS",
+            "en": "@dos:noventa"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:las",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.8
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.66
+            },
+            "credito": "@credito:las"
+          },
+          {
+            "src": "@foto:las",
+            "a": {
+              "x": 0.62,
+              "y": 0.5,
+              "w": 0.45
+            },
+            "b": {
+              "x": 0.62,
+              "y": 0.5,
+              "w": 0.38
+            },
+            "credito": "@credito:las"
+          }
+        ],
+        "resumen": "LASER TAG POR EQUIPOS"
+      },
+      {
+        "n": "3",
+        "t": "@tres",
+        "titulo": [
+          "CARRERA DE",
+          "KARTING"
+        ],
+        "tTitulo": "@tres:karting",
+        "chips": [
+          {
+            "t": "420 METROS",
+            "en": "@tres:cuatrocientos"
+          },
+          {
+            "t": "TECHO Y AIRE LIBRE",
+            "en": "@tres:techo"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:kar",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.7
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.58
+            },
+            "credito": "@credito:kar"
+          },
+          {
+            "src": "@foto:kar",
+            "a": {
+              "x": 0.62,
+              "y": 0.5,
+              "w": 0.45
+            },
+            "b": {
+              "x": 0.62,
+              "y": 0.5,
+              "w": 0.38
+            },
+            "credito": "@credito:kar"
+          }
+        ],
+        "resumen": "CARRERA DE KARTING"
+      }
+    ],
+    "yapa": {
+      "n": "DE YAPA",
+      "t": "@yapa",
+      "titulo": [
+        "ABREN LOS",
+        "SÁBADOS"
+      ],
+      "tTitulo": "@yapa:sábados",
+      "chips": [
+        {
+          "t": "AEROPARK",
+          "en": "@yapa:tres"
+        },
+        {
+          "t": "LASER GAMES",
+          "en": "@yapa:abren"
+        },
+        {
+          "t": "GRIDX",
+          "en": "@yapa:sábados"
+        }
+      ],
+      "planos": [
+        {
+          "src": "@foto:cli",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.5
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.42
+          },
+          "credito": "@credito:cli"
+        }
+      ],
+      "resumen": "ABREN LOS SÁBADOS"
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "RESERVÁ Y CONFIRMÁ",
+        "MANDÁSELO A QUIEN",
+        "NUNCA SE ANIMA"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más planes",
+        "distintos"
+      ],
+      "marca": "@marca"
+    }
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+18%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Querés adrenalina hoy? Hay tres planes distintos: Aeropark, Laser Games y GridX."
+        },
+        {
+          "k": "uno",
+          "texto": "Primero, trepá la pared de escalada y cruzá puentes colgantes en Aeropark, en Flores: son cuarenta y tres desafíos en altura."
+        },
+        {
+          "k": "dos",
+          "texto": "Después, jugá laser tag por equipos en Laser Games, en Caballito: hay un laberinto láser y partidas de noventa minutos."
+        },
+        {
+          "k": "tres",
+          "texto": "Y para cerrar, largá una carrera de karting en GridX Kart Experience, en Lanús: cuatrocientos veinte metros con tramos bajo techo y al aire libre."
+        },
+        {
+          "k": "yapa",
+          "texto": "Los tres abren los sábados, según sus sitios oficiales."
+        },
+        {
+          "k": "fin",
+          "texto": "Se paga la entrada y conviene reservar. Contame con quién te animás."
+        },
+        {
+          "k": "cierre",
+          "texto": "Sábado de adrenalina, resuelto. chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Querés adrenalina hoy en Buenos Aires? Hay tres planes distintos con entrada paga: Aeropark, Laser Games y GridX."
+        },
+        {
+          "k": "uno",
+          "texto": "Uno: trepá la pared de escalada y cruzá puentes colgantes en Aeropark, un parque de cuarenta y tres desafíos en altura, en Flores, con guías en todo el recorrido."
+        },
+        {
+          "k": "dos",
+          "texto": "Dos: jugá laser tag por equipos en Laser Games, en Caballito, en un laberinto láser, con partidas de noventa minutos desde los seis años."
+        },
+        {
+          "k": "tres",
+          "texto": "Y tres: largá una carrera de karting en GridX Kart Experience, en Lanús, en una pista de cuatrocientos veinte metros con tramos bajo techo y al aire libre."
+        },
+        {
+          "k": "yapa",
+          "texto": "De yapa: los tres abren los sábados, según sus sitios oficiales."
+        },
+        {
+          "k": "fin",
+          "texto": "Se paga la entrada y conviene reservar. Guardalo para tu próxima salida y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Tenés más planes distintos en chehagamos punto com"
+        }
+      ]
+    }
+  }
+}

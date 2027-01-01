@@ -21,4 +21,7 @@ export const EN_PLACE_SLUGS: readonly string[] = [
   'plaza-san-martin', 'torre-monumental', 'biblioteca-nacional', 'parque-centenario', 'la-catedral-club',
   'san-isidro', 'isla-martin-garcia', 'paseo-de-la-historieta', 'museo-sivori', 'lujan',
   'confiteria-la-ideal', '36-billares', 'temaiken', 'pasaje-lanin', 'la-casa-de-d10s',
+  'nueva-pompeya', 'hipodromo-argentino-de-palermo', 'la-estancia-asador-criollo', 'fogon-asado',
+  'marco-museo-arte-contemporaneo-la-boca',
+  'bar-sur', 'bar-britanico', 'parque-de-la-costa', 'teatro-ciego', 'museo-del-humor',
 ];

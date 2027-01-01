@@ -1,0 +1,25 @@
+{
+  "guion": "e429ad0b1a1f100b",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4364821,
+  "seconds": 32.2,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-30",
+    "molde": "barrio-que-no",
+    "musica": "Música: «Rocket Power», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-30T12:01:37.078Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "a83f9df53d7406c9338fc5f23317504de668ac4b3d88f7be51560b758b8edf28"
+}

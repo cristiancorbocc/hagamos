@@ -115,14 +115,15 @@ export function motivoDiaProblems(posts, day) {
   return n < pide ? [`${day}: ${n} de ${vivas.length} piezas mandan a ${f.path} (${f.fecha.name} es en ${f.dias} días; la regla pide ${MIN_POR_DIA} por día a la página de fecha)`] : [];
 }
 
-if (process.argv[1]?.endsWith('motivo-fecha.mjs')) {
+// Sin `await` a nivel de módulo: threads.mjs termina importando este mismo archivo (vía validate.mjs) y se traba.
+async function main() {
   const day = process.argv[2];
   const aplicar = process.argv.includes('--aplicar');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day ?? '')) throw new Error('Uso: node scripts/social/motivo-fecha.mjs <AAAA-MM-DD> [--aplicar]');
   const f = fechaDelDia(day);
   if (!f) {
     console.log(`${day}: sin fecha especial a ${DIAS_REGLA} días o menos`);
-    process.exit(0);
+    return;
   }
   const { leerAgenda } = await import('./threads.mjs');
   const n = await planesDelDia(f.date, leerAgenda(day));
@@ -155,4 +156,11 @@ if (process.argv[1]?.endsWith('motivo-fecha.mjs')) {
     if (aplicar && existsSync(`${dir}/${x.s}.json`)) writeFileSync(`${dir}/${x.s}.json`, `${JSON.stringify(x.p, null, 2)}\n`);
   }
   if (!aplicar) console.log('(simulación: con --aplicar se escribe en la cola)');
+}
+
+if (process.argv[1]?.endsWith('motivo-fecha.mjs')) {
+  main().catch((e) => {
+    console.error(e.message);
+    process.exitCode = 1;
+  });
 }

@@ -15,9 +15,6 @@
   "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-carlos-thays (oficial, verificada por la curaduría el 14/12/2026: Parque Carlos Thays, en Recoleta, más de cuatro hectáreas sobre Libertador y Callao, donde funcionó el parque de diversiones Italpark hasta 1990; esculturas de Marta Minujín dedicada a las Naciones Unidas, Torso Masculino de Fernando Botero y El Árbol de Néstor Basterretxea; en la esquina, la antigua torre de agua de 1915, hoy sede del Museo de Arquitectura; no se pudo reabrir el 28/12/2026 por falta de red a sitios oficiales)"
  ],
  "fotos": {
-  "par": {
-   "file": "Parque Thays.jpg"
-  },
   "pal": {
    "file": "Palm (23916304894).jpg"
   },
@@ -52,7 +49,7 @@
    "k": "dos",
    "gap": 0.35,
    "minBeats": 7,
-   "texto": "Dos: buscá las esculturas de Marta Minujín, de Fernando Botero y El Árbol de Néstor Basterretxea."
+   "texto": "Dos: buscá las esculturas, que están al aire libre en el mismo parque."
   },
   {
    "k": "tres",
@@ -102,34 +99,6 @@
    ],
    "planos": [
     {
-     "src": "@foto:par",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.85
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.697
-     },
-     "credito": "@credito:par"
-    },
-    {
-     "src": "@foto:pal",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.62
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.508
-     },
-     "credito": "@credito:pal"
-    },
-    {
      "src": "@foto:ita",
      "a": {
       "x": 0.45,
@@ -140,6 +109,34 @@
       "x": 0.45,
       "y": 0.55,
       "w": 0.574
+     },
+     "credito": "@credito:ita"
+    },
+    {
+     "src": "@foto:esc",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.8
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.656
+     },
+     "credito": "@credito:esc"
+    },
+    {
+     "src": "@foto:ita",
+     "a": {
+      "x": 0.6,
+      "y": 0.6,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.6,
+      "w": 0.328
      },
      "credito": "@credito:ita"
     }
@@ -180,18 +177,18 @@
       "credito": "@credito:ita"
      },
      {
-      "src": "@foto:par",
+      "src": "@foto:pal",
       "a": {
-       "x": 0.7,
+       "x": 0.5,
        "y": 0.5,
-       "w": 0.5
+       "w": 0.56
       },
       "b": {
-       "x": 0.7,
+       "x": 0.5,
        "y": 0.5,
-       "w": 0.41
+       "w": 0.459
       },
-      "credito": "@credito:par"
+      "credito": "@credito:pal"
      }
     ],
     "resumen": "EL EX ITALPARK"
@@ -206,42 +203,42 @@
     "tTitulo": "@dos:esculturas",
     "chips": [
      {
-      "t": "MINUJÍN",
-      "en": "@dos:Minujín"
+      "t": "AL AIRE LIBRE",
+      "en": "@dos:libre"
      },
      {
-      "t": "BOTERO",
-      "en": "@dos:Botero"
+      "t": "EN EL PARQUE",
+      "en": "@dos:parque"
      }
     ],
     "planos": [
      {
-      "src": "@foto:pal",
+      "src": "@foto:esc",
       "a": {
-       "x": 0.45,
-       "y": 0.5,
-       "w": 0.8
+       "x": 0.5,
+       "y": 0.42,
+       "w": 0.79
       },
       "b": {
-       "x": 0.45,
-       "y": 0.5,
-       "w": 0.656
+       "x": 0.5,
+       "y": 0.42,
+       "w": 0.648
       },
-      "credito": "@credito:pal"
+      "credito": "@credito:esc"
      },
      {
-      "src": "@foto:par",
+      "src": "@foto:esc",
       "a": {
-       "x": 0.4,
-       "y": 0.5,
-       "w": 0.6
+       "x": 0.5,
+       "y": 0.3,
+       "w": 0.45
       },
       "b": {
-       "x": 0.4,
-       "y": 0.5,
-       "w": 0.492
+       "x": 0.5,
+       "y": 0.3,
+       "w": 0.369
       },
-      "credito": "@credito:par"
+      "credito": "@credito:esc"
      }
     ],
     "resumen": "LAS ESCULTURAS"
@@ -317,30 +314,30 @@
    ],
    "planos": [
     {
-     "src": "@foto:esc",
+     "src": "@foto:ma2",
      "a": {
       "x": 0.5,
       "y": 0.4,
-      "w": 0.6
+      "w": 0.7
      },
      "b": {
       "x": 0.5,
       "y": 0.4,
-      "w": 0.5
+      "w": 0.574
      },
-     "credito": "@credito:esc"
+     "credito": "@credito:ma2"
     },
     {
      "src": "@foto:pal",
      "a": {
       "x": 0.5,
       "y": 0.55,
-      "w": 0.6
+      "w": 0.5
      },
      "b": {
       "x": 0.5,
       "y": 0.55,
-      "w": 0.5
+      "w": 0.41
      },
      "credito": "@credito:pal"
     }
@@ -379,7 +376,7 @@
     },
     {
      "k": "dos",
-     "texto": "Dos: buscá las esculturas de Marta Minujín, de Fernando Botero y El Árbol de Néstor Basterretxea."
+     "texto": "Dos: buscá las esculturas, que están al aire libre en el mismo parque."
     },
     {
      "k": "tres",
@@ -412,7 +409,7 @@
     },
     {
      "k": "dos",
-     "texto": "Dos: buscá las esculturas de Marta Minujín, de Fernando Botero y El Árbol de Néstor Basterretxea."
+     "texto": "Dos: buscá las esculturas, que están al aire libre en el mismo parque."
     },
     {
      "k": "tres",

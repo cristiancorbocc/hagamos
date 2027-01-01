@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PasaporchePage } from '../../pages/PasaporchePage';
 import { RouterProvider, matchRoute } from '../../router';
@@ -13,7 +13,7 @@ import { festejo, nivel } from './niveles';
 import { USUARIO, ANIMALES } from './reglasCuenta';
 import { sugerir } from './Alta';
 import { PLACES, inGroup } from '../../places/places';
-import { ESTADO_VACIO, activosHoy, distancia, informe, licencias, proximo, sellar, sumarDias, sumarFoto, ubicar, vista, type Estado } from './motor';
+import { ESTADO_VACIO, activosHoy, distancia, informe, licencias, proximo, racha, sellar, sumarDias, sumarFoto, ubicar, vista, type Estado } from './motor';
 
 const TITULAR = { usuario: 'cris', animal: 'albus', desde: '2026-12-28' } as const;
 const CON_PASAPORTE: Estado = { ...ESTADO_VACIO, titular: TITULAR };
@@ -82,6 +82,16 @@ describe('licencias y los 5 lugares que siguen', () => {
   it('sellar dos veces no cambia la fecha', () => {
     const e = sellar(ESTADO_VACIO, 'malba', dia);
     expect(sellar(e, 'malba', '2027-02-01')).toBe(e);
+  });
+});
+
+describe('racha', () => {
+  it('cuenta los días seguidos hasta hoy y se corta si falta uno', () => {
+    const en = (...dias: string[]) => dias.reduce((e, d, i) => sellar(e, LUGARES[i]!.id, d), ESTADO_VACIO).sellos;
+    expect(racha(en('2027-01-08', '2027-01-09', '2027-01-09', '2027-01-10'), '2027-01-10')).toBe(3);
+    expect(racha(en('2027-01-07', '2027-01-09', '2027-01-10'), '2027-01-10')).toBe(2);
+    expect(racha(en('2027-01-08', '2027-01-09'), '2027-01-10')).toBe(0);
+    expect(racha(en('2026-12-31', '2027-01-01', '2026-12-30'), '2027-01-01')).toBe(3);
   });
 });
 
@@ -216,13 +226,14 @@ describe('recorrido', () => {
     gps(-34.57095, -58.41724);
     abrirPalermo();
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
-    fireEvent.click(await screen.findByRole('button', { name: 'Sellar Rosedal' }));
-    expect(screen.getByRole('heading', { name: '¡Felicitaciones!' })).toHaveFocus();
+    expect(await screen.findByRole('heading', { name: '¡Felicitaciones!' })).toHaveFocus();
+    expect(screen.getByRole('group', { name: 'Compartí tu sello' })).toBeInTheDocument();
+    expect(screen.getByText('Tus sellos quedan en este celular.')).toBeInTheDocument();
     expect(screen.getByText(/Te quedan 9 lugares para completar la Licencia Palermo/)).toBeInTheDocument();
     for (const n of ['Sacar una foto', 'Sacar la segunda foto']) fireEvent.change(screen.getByLabelText(n), { target: { files: [new File(['x'], 'a.jpg')] } });
     expect(screen.getByRole('heading', { name: '¡Sello dorado!' })).toBeInTheDocument();
     expect(leer().sellos.rosedal?.fotos).toBe(2);
-    expect(screen.getByRole('button', { name: 'Compartir mi foto' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Compartí tu foto' })).toBeInTheDocument();
     expect(window.localStorage.getItem(PASAPORCHE_KEY)).not.toMatch(/34\.5|58\.4/);
     expect(informe(leer())).toContain('Rosedal | a 0 m | precisión 8 m | valió');
   });
@@ -277,7 +288,7 @@ describe('recorrido', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Empezar San Telmo' }));
     expect(screen.getByRole('heading', { name: 'Licencia San Telmo' })).toBeInTheDocument();
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
-    await act(async () => fireEvent.click(await screen.findByRole('button', { name: 'Sellar Mafalda' })));
+    await screen.findByRole('heading', { name: '¡Felicitaciones!' });
     expect(screen.getByText('Te quedan 9 lugares para completar la Licencia San Telmo.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Seguir' }));
     expect(screen.getByRole('button', { name: 'Mafalda: sello plateado' })).toBeInTheDocument();
@@ -289,6 +300,93 @@ describe('recorrido', () => {
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
     expect(await screen.findByRole('heading', { name: /^El más cercano: / })).toBeInTheDocument();
     expect(leer().sellos).toEqual({});
+  });
+  const toca = (name: string | RegExp) => act(async () => fireEvent.click(screen.getByRole('button', { name })));
+  it('apenas abre el Pasaporche hay check-in, y si falla se vuelve ahí', async () => {
+    gps(-34.6037, -58.3816);
+    abrir();
+    await toca('Hacer check-in');
+    await screen.findByRole('heading', { name: /^El más cercano: / });
+    await toca('Volver a mi Pasaporche');
+    expect(screen.getByRole('heading', { name: 'Tu Pasaporche' })).toBeInTheDocument();
+  });
+  it('desde un lugar contesta sobre ese lugar: cuántos metros faltan, aunque otro quede más cerca', async () => {
+    abrirPalermo();
+    fireEvent.click(screen.getByRole('button', { name: 'Botánico: te falta' }));
+    const [lat, lng] = lugar('plaza-italia')!.contorno[0]!;
+    gps(lat, lng);
+    const m = Math.round(distancia([lat, lng], lugar('botanico')!.contorno));
+    expect(m).toBeGreaterThan(50);
+    await toca(/Ya estoy acá/);
+    expect(await screen.findByText(new RegExp(`Botánico está a ${m} metros`))).toBeInTheDocument();
+    expect(leer().sellos).toEqual({});
+    expect(screen.getByRole('button', { name: 'Volver a Botánico' })).toBeInTheDocument();
+    await toca('Estás en Plaza Italia: sellarlo');
+    expect(Object.keys(leer().sellos)).toEqual(['plaza-italia']);
+  });
+  it('con dos lugares pegados pregunta cuál, sin sellar ninguno', async () => {
+    const [a, b] = LUGARES.flatMap((x) => LUGARES.filter((y) => y.barrio === x.barrio && y.id > x.id && x.tanda === 1 && y.tanda === 1).map((y) => [x, y] as const)).find(([x, y]) => x.contorno.some((p) => distancia(p, y.contorno) <= 50))!;
+    gps(...(a.contorno.find((p) => distancia(p, b.contorno) <= 50)! as [number, number]));
+    abrir();
+    await toca('Hacer check-in');
+    expect(await screen.findByRole('heading', { name: '¿Dónde estás?' })).toBeInTheDocument();
+    expect(leer().sellos).toEqual({});
+  });
+  const grupo = (name: string) => within(screen.getByRole('group', { name }));
+  it('comparte por WhatsApp directo y por Instagram con el menú del celular, sin pedir cuenta', async () => {
+    const abre = vi.fn();
+    vi.stubGlobal('open', abre);
+    gps(-34.61596, -58.37169);
+    abrir();
+    await toca('Hacer check-in');
+    await screen.findByRole('heading', { name: '¡Felicitaciones!' });
+    fireEvent.click(grupo('Compartí tu sello').getByRole('button', { name: 'WhatsApp' }));
+    const link = new URL(abre.mock.calls[0]![0] as string);
+    expect(link.origin).toBe('https://wa.me');
+    expect(link.searchParams.get('text')).toContain('utm_source=whatsapp');
+    expect(link.searchParams.get('text')!.replace(/[?]utm.*/, '')).toBe('Gané el sello plateado de Mafalda en mi Pasaporche: 1 de 10 para la Licencia San Telmo. ¿Sacás el tuyo? https://www.chehagamos.com/juegos/pasaporche');
+    expect(grupo('Compartí tu sello').getByRole('button', { name: 'Instagram' })).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Compartí tu racha' })).toBeNull();
+  });
+  it('al tercer día seguido festeja la racha; con el sello 10, la licencia', async () => {
+    const otros = lugaresDe('san-telmo').filter((l) => l.id !== 'mafalda');
+    guardar(otros.reduce((e, l, i) => sellar(e, l.id, sumarDias(hoyBA(), -1 - (i % 2))), CON_PASAPORTE));
+    gps(-34.61596, -58.37169);
+    abrir();
+    await toca('Hacer check-in');
+    expect(await screen.findByRole('img', { name: 'Racha: 3 días seguidos sumando sellos' })).toBeInTheDocument();
+    expect(grupo('Compartí tu racha').getByRole('button', { name: 'Instagram' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /^Licencia San Telmo plateada/ })).toBeInTheDocument();
+    expect(grupo('Compartí tu licencia').getByRole('button', { name: 'WhatsApp' })).toBeInTheDocument();
+  });
+  it('un lugar ya sellado no se sella de nuevo: lo dice', async () => {
+    guardar(sellar(CON_PASAPORTE, 'mafalda', '2026-12-28'));
+    gps(-34.61596, -58.37169);
+    abrir();
+    await toca('Hacer check-in');
+    expect(await screen.findByRole('heading', { name: 'Este sello ya es tuyo' })).toBeInTheDocument();
+    expect(leer().sellos.mafalda?.fecha).toBe('2026-12-28');
+  });
+  it('«¿Qué tengo cerca?» abre el mapa del barrio en el más cercano sin sellar, sin guardar dónde está', async () => {
+    guardar(sellar(CON_PASAPORTE, 'mafalda', '2026-12-28'));
+    gps(-34.61596, -58.37169, 90);
+    abrir();
+    await toca('¿Qué tengo cerca?');
+    expect(await screen.findByRole('heading', { name: 'Licencia San Telmo' })).toBeInTheDocument();
+    expect(screen.getByText(/metros en línea recta|Ya estás ahí/)).toBeInTheDocument();
+    expect(leer().intentos).toEqual([]);
+    expect(window.localStorage.getItem(PASAPORCHE_KEY) + JSON.stringify(window.history.state)).not.toMatch(/34\.6|58\.3/);
+  });
+  it('adentro de Instagram pide pasar a Chrome o Safari; en el navegador común, no', () => {
+    guardar(ESTADO_VACIO);
+    const uno = abrir();
+    expect(screen.queryByText('Mejor en Chrome o Safari')).toBeNull();
+    uno.unmount();
+    const espia = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Instagram 350.0');
+    abrir();
+    expect(screen.getByText('Mejor en Chrome o Safari')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sacar mi Pasaporche' })).toBeInTheDocument();
+    espia.mockRestore();
   });
   it('los atajos de prueba solo se ven con ?prueba', () => {
     window.history.replaceState(null, '', '/juegos/pasaporche');
@@ -333,7 +431,7 @@ describe('recorrido', () => {
     gps(lat, lng);
     abrirPalermo();
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
-    await act(async () => fireEvent.click(await screen.findByRole('button', { name: 'Sellar Rosedal' })));
+    await screen.findByRole('heading', { name: '¡Felicitaciones!' });
     expect(await screen.findByText(/^Te queda cerca:|^También estás en:/)).toBeInTheDocument();
     // La agenda no entra en el juego: solo un botón al Mapa.
     expect(screen.getByRole('link', { name: 'Ver planes cerca, en el mapa' })).toHaveAttribute('href', '/mapa#cerca');
@@ -341,13 +439,39 @@ describe('recorrido', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Rosedal: sello plateado' }));
     expect(screen.queryByText(/^Te queda cerca:|^También estás en:/)).toBeNull();
   });
+  it('el próximo dice «Te queda cerca» solo hasta 1 km', async () => {
+    const rosedal = lugar('rosedal')!;
+    const [lat, lng] = rosedal.contorno[0]!;
+    const lejos = LUGARES.filter((l) => l.id !== 'rosedal' && distancia([lat, lng], l.contorno) <= 1000);
+    guardar(lejos.reduce((e, l) => sellar(e, l.id, '2027-01-08'), CON_PASAPORTE));
+    gps(lat, lng);
+    abrirPalermo();
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
+    await screen.findByRole('heading', { name: '¡Felicitaciones!' });
+    expect(await screen.findByText(/^El próximo:/)).toBeInTheDocument();
+    expect(screen.queryByText(/^Te queda cerca:/)).toBeNull();
+  });
+  it.each([
+    ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', ['En iPhone']],
+    ['Mozilla/5.0 (Linux; Android 15; Pixel 9)', ['En Android']],
+    ['Mozilla/5.0 (Windows NT 10.0)', ['En iPhone', 'En Android']],
+  ])('sin permiso de ubicación: explica cómo darlo en %s', async (ua, titulos) => {
+    const espia = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(ua);
+    Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { clearWatch: vi.fn(), watchPosition: (_: PositionCallback, mal: PositionErrorCallback) => (setTimeout(() => mal({ code: 1, PERMISSION_DENIED: 1 } as GeolocationPositionError), 0), 1) } });
+    abrirPalermo();
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Hacer check-in' })));
+    expect(await screen.findByRole('heading', { name: 'Falta tu permiso' })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { name: /^En (iPhone|Android)$/ }).map((h) => h.textContent)).toEqual(titulos);
+    expect(screen.getByRole('button', { name: 'Probar de nuevo' })).toBeInTheDocument();
+    espia.mockRestore();
+  });
   it('la licencia se comparte solo mientras está vigente', () => {
     const diez = (fecha: string) => LUGARES.slice(0, 10).reduce((e, l) => sellar(e, l.id, fecha), CON_PASAPORTE);
     guardar(diez(hoyBA()));
     abrirPalermo();
-    expect(screen.getByRole('button', { name: 'Compartir mi licencia' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Compartí tu licencia' })).toBeInTheDocument();
     act(() => guardar(diez(sumarDias(hoyBA(), -400))));
-    expect(screen.queryByRole('button', { name: 'Compartir mi licencia' })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Compartí tu licencia' })).toBeNull();
   });
 
   describe('con el servidor prendido', () => {
@@ -414,6 +538,20 @@ describe('recorrido', () => {
       await screen.findByRole('heading', { name: 'Tu Pasaporche' });
       hasta('Palermo');
       expect(screen.getByRole('button', { name: 'Seguir con Palermo' })).toBeInTheDocument();
+    });
+    it('si el sello no llega al servidor lo dice, y se reintenta sin buscar la ubicación de nuevo', async () => {
+      let anda = false;
+      servidor({ yo: () => json(cuenta({})), sello: () => (anda ? json({ sellos: { mafalda: { fecha: '2027-01-09', fotos: 0 } } }) : Promise.reject(new Error('sin red'))) });
+      gps(-34.61596, -58.37169);
+      abrir();
+      await screen.findByRole('heading', { name: 'Tu Pasaporche' });
+      await toca('Hacer check-in');
+      expect(await screen.findByRole('button', { name: 'Sellar Mafalda' })).toBeInTheDocument();
+      expect(screen.getByText(/conexión/)).toBeInTheDocument();
+      anda = true;
+      await toca('Sellar Mafalda');
+      expect(await screen.findByRole('heading', { name: '¡Felicitaciones!' })).toBeInTheDocument();
+      expect(screen.queryByText('Tus sellos quedan en este celular.')).toBeNull();
     });
     it('si la foto no sube, lo dice y la reintenta sin sacarla de nuevo', async () => {
       let anda = false;

@@ -4,6 +4,32 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
 
+## 2026-12-31 — curador gastronómico (corrida de las 15:00)
+
+- **Sumados (0):** ninguno. Mejor 0 perfectos que dudosos: Parrilla La Miralla y Los Martínez (Time Out 08/03/2026 da dirección, Dellepiane Norte 5101 y Av. Emilio Castro 5500) siguen sin segunda fuente ni año de apertura; Bar Los Andes sin ninguna fuente de 2026; Bar 9 de Julio y Gardiner sin cambios.
+- **Re-verificados (3):** La Ópera (San Nicolás, Bar Notable; Gobierno de la Ciudad 13/08/2026, Av. Corrientes 1799, y Bae Negocios 11/05/2022, fundado en 1928; El Observador 18/09/2026 la cita), Pirilo (San Telmo, pizzería; Canal26 28/05/2026 y Turismo BA, Defensa 821, desde 1932 según Canal26) y Saverio (San Cristóbal, heladería; Cronista 18/11/2026 y La Nación 05/12/2024, Av. San Juan 2809, desde 1909): `verified` 2026-12-31.
+- **Salió:** nadie.
+- **Fuentes que sirvieron o fallaron:** el Turismo BA de Bar Los Andes da 404; la búsqueda no trae nada de Bar Los Andes ni de La Miralla con fecha de apertura.
+- **Candidatos para mañana (21):** sin cambios. Barrios sin nada: Agronomía, Vélez Sarsfield, Villa Lugano, Villa Real, Villa Riachuelo y Villa Soldati.
+- 👤 Para el dueño: sigue pendiente decidir si Kuro Kuma (abrió en junio de 2025, menos de 2 años) se mantiene.
+
+## 2026-12-30 — curador gastronómico (corrida de las 15:00)
+
+- **Sumados (0):** ninguno. Mejor 0 perfectos que dudosos: los candidatos con sello siguen sin segunda fuente de 2026 (Michelin de Palermo, Bar 9 de Julio, Bar Los Andes) y Gardiner sigue sin coordenada.
+- **Re-verificados (3):** El Piave (Barracas, heladería; El Cronista 18/11/2026 y MinutoUno 18/11/2026, ambos con Av. Montes de Oca 1000 en la Noche de las Heladerías), Grau Cebichería (Balvanera; Time Out 11/05/2026 y Fondo de Olla, Guardia Vieja 3372, de martes a domingo) y Kuro Kuma (Belgrano; Time Out 05/11/2026 y Dailyweb 11/12/2026, Blanco Encalada 1800): `verified` 2026-12-30.
+- **Salieron (2), de candidatos:** Café Nostalgia (cerró en 2021, Nueva Ciudad 26/05/2021) y Confitería Richmond (cerró en 2011; hoy el local es una tienda deportiva con un café chico, según los resultados de búsqueda; no pude abrir la nota). Nadie salió de la guía.
+- **Fuentes que sirvieron o fallaron:** Broccolino, MDZ y Heladería Italia dan 403 con WebFetch; elpiave.com.ar solo muestra una pantalla de verificación; Facebook no muestra publicaciones con fecha. Aviso: Kuro Kuma abrió en junio de 2025 (Time Out), o sea menos de 2 años: ya está publicado, conviene decidir si queda o sale.
+- **Candidatos para mañana (21):** sumé Rapanui, Lucciano's y Antiche Tentazione (heladerías, Time Out 19/08/2026; falta dirección en un barrio flojo y segunda fuente). Bar Los Andes: Wikipedia lo ubica en Palermo, falta fuente de 2026. Barrios sin nada: Agronomía, Vélez Sarsfield, Villa Lugano, Villa Real, Villa Riachuelo y Villa Soldati.
+- 👤 Para el dueño: Kuro Kuma tiene menos de 2 años abierto (regla de trayectoria): decidir si se mantiene.
+
+## 2026-12-29 — curador gastronómico (corrida de las 15:00)
+
+- **Sumados (0):** ninguno. Mejor 0 perfectos que dudosos: Bar 9 de Julio (Mataderos) solo tiene la nota del Gobierno de la Ciudad de 2015 (Larrazábal 1270) y ninguna fuente de 2026 que pruebe que sigue abierto; Gardiner sigue sin coordenada en OSM; el resto de los candidatos no ganó una segunda fuente hoy.
+- **Re-verificados (3):** Las Cuartetas (San Nicolás; Wikipedia, sociedad de los empleados "vigente hasta hoy", y Canal26 13/09/2026, Corrientes 838), El Imperio de la Pizza (Chacarita; PizzaSpots verificada el 18/09/2026, abierta desde 1947, y Canal26 13/09/2026, Corrientes 6895) y La Mezzetta (Villa Ortúzar; PizzaSpots verificada el 18/09/2026, desde 1939, y Restaurant Guru actualizada el 02/12/2026, Álvarez Thomas 1321): `verified` 2026-12-29.
+- **Salió:** nadie.
+- **Fuentes que sirvieron o fallaron:** Yelp y Tripadvisor dan 403 con WebFetch; Time Out de Las Cuartetas da 404; iProfesional (13/08/2024) es vieja y no confirma apertura.
+- **Candidatos para mañana (20):** sin cambios; faltan segundas fuentes de 2026 para Bar 9 de Julio, Café Nostalgia, Bar Los Andes, Richmond y La Nueva Andaluza, y las de Versalles y Parque Avellaneda. Barrios sin nada: Agronomía, Vélez Sarsfield, Villa Lugano, Villa Real, Villa Riachuelo y Villa Soldati.
+
 ## 2026-12-29 — curador gastronómico
 
 - **Sumados (5):** Café Olimpo (Monte Castro; Irigoyen 1491), Bar del Glorias (Mataderos; Andalgalá 1982), El Coleccionista (Caballito; Av. Rivadavia 4929), Bar Bidou (San Nicolás; Av. Roque Sáenz Peña 858) y Petit Colón (San Nicolás; Libertad 505). Todos Bar Notable. Fuentes abiertas hoy: catálogo de Notables en El Observador (18/09/2026) y goargentina.travel (2026) para los cinco; el Glorias además Avispados (09/2026, participó de la Noche de los Bares Notables) y Time Out (28/07/2025). OSM da las coordenadas y el barrio. Fotos: solo Petit Colón (Commons CC BY-SA 4.0, mostrador de pastelería, mirada); los otros cuatro con foto de referencia (`photo: false`) porque Commons no tiene archivos de ellos. Total: 862 lugares. Tanda corta: lo pidió un encargo puntual; no hubo experiencias (karting, láser tag, etc.), solo gastronomía.

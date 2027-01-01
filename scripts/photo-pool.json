@@ -377,6 +377,29 @@
     "Parque Rivadavia - Monumento 02.JPG"
    ]
   },
+  "sala-el-zanjon": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "El Zanjón.jpg"
+   ]
+  },
+  "plan-rollers": {
+   "queries": [],
+   "count": 1,
+   "illustrative": true,
+   "elegidas": [
+    "Wednesday Night Skate WNS NYC-2022-07-06-IMG 2483 FRD-scaled-2048.jpg"
+   ]
+  },
+  "plan-inflables": {
+   "queries": [],
+   "count": 1,
+   "illustrative": true,
+   "elegidas": [
+    "Ball pit.jpg"
+   ]
+  },
   "sala-la-biela": {
    "queries": [],
    "count": 1,
@@ -2482,15 +2505,32 @@
     "BowlingAlley.jpg",
     "Bowling alley in blue 01.jpg"
    ]
+  },
+  "blog-que-hacer-en-buenos-aires-en-febrero": {
+   "queries": [
+    "Parque Norte Buenos Aires",
+    "Costanera Norte Buenos Aires río",
+    "Buenos Aires verano parque",
+    "Puente de la Mujer Buenos Aires"
+   ],
+   "count": 1
+  },
+  "blog-escape-rooms-en-buenos-aires": {
+   "queries": [
+    "escape room",
+    "escape game puzzle room",
+    "padlock puzzle",
+    "locked door keys"
+   ],
+   "count": 1
+  },
+  "blog-vermuterias-en-buenos-aires": {
+   "queries": [
+    "vermouth glass aperitif",
+    "vermouth bottle bar",
+    "aperitivo vermut soda"
+   ],
+   "count": 1
   }
- },
- "blog-que-hacer-en-buenos-aires-en-febrero": {
-  "queries": [
-   "Parque Norte Buenos Aires",
-   "Costanera Norte Buenos Aires río",
-   "Buenos Aires verano parque",
-   "Puente de la Mujer Buenos Aires"
-  ],
-  "count": 1
  }
 }

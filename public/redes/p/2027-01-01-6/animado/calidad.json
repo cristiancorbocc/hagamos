@@ -1,9 +1,14 @@
 {
   "fotos": [],
   "maxUpscale": 1.15,
-  "guion": "f8a213861a01bf7f",
-  "numeros": [],
-  "at": "2026-12-29T15:13:02.702Z",
+  "guion": "4fa5db624420425a",
+  "numeros": [
+    1,
+    2
+  ],
+  "at": "2026-12-29T19:01:14.001Z",
   "zonas": "2026-12-11-maqueta",
-  "zonaSegura": []
+  "zonaSegura": [
+    "portada · ¿Empanadas o magia?: 33 px bajo los botones de la derecha"
+  ]
 }

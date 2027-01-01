@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-31",
+  "publishAt": "18:20",
+  "horarioDelDueno": true,
+  "pillar": "Barrios",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/barrios/palermo",
+  "music": "ninguna",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-27",
+    "que": "Palermo, capítulo 3 de «Buenos Aires, barrio por barrio», vertical de TikTok aprobado el 27/12 («Quedó todo aprobado»); el 31/12 se le cambiaron el rótulo del gancho y la placa final por los que el dueño pidió en Recoleta, sin tocar la voz. Va solo a la bandeja de TikTok del dueño (31/12: «El de tik tok dejalo en la bandeja de entrada»); Instagram lo sube él y YouTube sale con la pieza 2026-12-31-9.",
+    "musica": "Pixabay Music, sin Content ID"
+  },
+  "sources": [
+    "remotion/moldes/piezas/youtube-05-palermo.md",
+    "docs/SERIE_BARRIOS.md"
+  ],
+  "slides": [],
+  "tiktok": {
+    "format": "video",
+    "title": "¿Por qué volaron una casa con dinamita en pleno Palermo?",
+    "caption": "¿Por qué volaron una casa con dinamita en pleno Palermo? Fue una noche de 1899, con bengalas y con público.\n\n¿Y vos, qué conocés de Palermo?\n\n#palermo #buenosaires #historiaargentina #quehacerenbuenosaires"
+  },
+  "instagram": {
+    "format": "reel",
+    "skip": true,
+    "caption": "¿Quién voló esta casa de Palermo con dinamita, y con público mirando? Más planes en el barrio: https://www.chehagamos.com/barrios/palermo"
+  },
+  "facebook": {
+    "skip": true
+  },
+  "threads": {
+    "skip": true
+  },
+  "youtube": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 4,
+    "rol": "abre"
+  }
+}

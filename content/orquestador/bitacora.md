@@ -3,6 +3,41 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (31/12/2026 11:30) · corrida completa (jueves: medición)
+
+**Estado: 🔴 → 🟡** (el parte da 2 rojos y hay 1 alarma abierta: #124, CI en rojo 6 corridas seguidas).
+
+- **🔴 CI en rojo (alarma #124) → arreglo propio.** Frenaba en `npm run seguridad` por `npm audit`: 1 alta en la raíz (`js-yaml` 4.3.2, de eslint, GHSA-2xrw-5p2q-h55j) y 6 en `remotion/`, todas por `ws` 8.23.0 (4 avisos, arreglado en 8.23.4). Remotion 4.0.553, la última, sigue fijando `ws` 8.23.0, así que subir Remotion no alcanza: `override` `"ws": "8.23.4"` en `remotion/package.json` (como el de `semver`) y `npm audit fix` en la raíz (`js-yaml` 4.3.3, más minimatch y glob en parches; solo el lockfile, sin dependencias nuevas). **Verificado:** `npm audit --audit-level=high` da 0 altas en los dos (en `remotion/` quedan 2 moderadas, que no frenan). La #124 se cierra sola con la próxima corrida verde del CI.
+- **🔴 Puntualidad de la semana (84 %) → anotado, no se despacha.** Threads tiene 69 % del 24 al 30/12 por el token caído del 27 al 29 (volvió el 30, con el turno de las 08:00 en hora); se va solo con la ventana. Instagram da 50 %, pero con 2 muestras (lo sube el dueño a mano): es ruido. El resto está entre 89 y 91 %.
+- **🔴 Indexación → `analista-seo-geo`:** `/agenda/finde-6-y-7-de-febrero` aparece como «rastreada, sin indexar». `/agenda/san-valentin` en 🟡 por noindex: es a propósito (página «lejana» de `fechas.ts`), no se toca. **Causa: no hay error técnico** (200, canónica, index, 96 planes, en el sitemap; Google la rastreó el 24/12). El finde 13-14/2 tiene los mismos enlaces y está indexada, así que es una decisión de Google sobre una página a 37 días. El analista la enlazó desde `/agenda/carnaval` y `/agenda/findes-largos`, con test (819d5c9). Se relee `indexacion.json` el 07/01.
+- **🟡 Cobertura de la agenda → `curador-agenda`:** el barrido de boleterías no corre desde el 30/12, y en los próximos 14 días el costo confirmado está en 59 % (meta 80). **Verificado en el parte de las 12:33:** el barrido de hoy abrió 74 de 82 fuentes (no abrieron Bellas Artes, The Roxy, La Rural, AllAccess Vorterix, Museo Evita, EntradaUno, Gran Rex ni Tadrón). Entraron 14 planes, 5 de ellos de Hasta Trilce, que tenía 0 (e4a57f5a). El costo confirmado subió de 59 a **61 %**, y llega al 63 % cuando el robot de las 03:30 aplique `costos.json`. Hay unos 35 nombres de Ticketek sin cruzar, casi todos de la costa o del interior.
+- **🟡 anotados:** el reporte diario de las 08:00 sigue con «GitHub no contestó» (lo miro a las 23:30). La agenda desde la PC volvió: subió hace 1 h, así que se cierra el amarillo de ayer. La copia corta (shallow) del repo: el `--unshallow` tardó más de 9 min en la nube y lo corté (las edades del parte pueden salir corridas).
+- **Control del jueves · medición:** los 4 eventos clave llegan a GA4 (28 días): `select_content` 516, `directions_click` 31, `compartir_whatsapp` 16 y `blog_cta` 10. `latest.json` trae `traffic` (Google 369, IAs 456 en 7 días) y `nav` llega (115 eventos, 59 usuarios), así que la medición `menu-nav` queda cerrada. Los links de las piezas llevan UTM (`link-medido.mjs`; `/ig`, `/tt`, `/yt`, `/fb` y `/th` en producción dan 302 con la UTM de cada red, comprobado con curl). **Hallazgo:** las 47 visitas desde la bio de Instagram en 28 días entran por el link directo (Instagram le agrega `link_in_bio`; 31 a la portada y 13 a `/agenda`), no por `chehagamos.com/ig`: ninguna llegó a `/agenda/fin-de-ano`. Cambiar la bio es un cambio de cuenta → 👤 al dueño. YouTube y TikTok: 0 sesiones en 28 días (los links no se tocan en Shorts ni en TikTok; ya se sabía).
+- **Check:** el primer intento frenó por 3 palabras de títulos reales de la agenda (arcoiris, ricotero, raquetazo), que se sumaron al diccionario. El tercero dio 3181 tests en verde, con lint, tipos, build y peso bien; JSON-LD, SEO y `npm run seguridad` (con red, o sea con `npm audit`) también en verde. La ortografía frenó solo por 3 palabras de planes que el curador estaba sumando en ese momento sin commitear (mentalismo, autoficción, chanson): son suyas y las resuelve él en su commit.
+
+**Mejora del día (M-3112):** el costo confirmado en la agenda de los próximos 14 días está en 59 % (meta del parte 80 %). Las IAs mandan 456 sesiones por semana, el 60 % a páginas de fecha, y lo primero que pregunta la gente es «¿es gratis?». → `curador-agenda`, con la fuente oficial y sin inventar. Meta: ≥ 70 % hoy y ≥ 80 % al 07/01 (`M-3112-costo-confirmado`). **Hoy no se llegó: 61 % (63 % después de las 03:30).** Según el curador, con estas fuentes no se llega a 80: unos 110 planes de Hoy Milonga, 25 milongas, 58 de Teatrina (que da 403), ferias y árboles no dicen el costo o no se dejan leer. La meta no se cambia: se lee el 07/01 y, si no llega, la decisión es la palanca (fuentes nuevas que digan el costo), no la meta.
+
+- **🔴 nuevo, CI en rojo por otra causa → `guardian-ux`.** Con mi arreglo el paso de seguridad del CI ya da «dependencias sin fallas altas» (corrida 52988748115). Pero ahora frena `qa:flujos`, con 1 de 22 recorridos en rojo: en la portada se repite `/fotos/pool/sala-la-rural-01.webp` en la misma pantalla. Es la regla de fotos del dueño y la gente lo ve: despachado con la evidencia, para arreglar la causa con test y sin aflojar el control. **Causa:** «Últimos días» solo sacaba lo de «Esta semana», así que Boom Play salía también en «Los 3 de hoy», con la misma foto de La Rural. **Arreglo:** `ultimosDias` en `HomePage.tsx` saca también lo de hoy, con el test `portadaSinRepetir.test.tsx` (falla sin el arreglo) y el control de `qa-flujos.mjs` sin tocar (7371f76d). **Verificado en local:** `qa:flujos` 22 de 22 y `npm run check` en verde. El CI de ese push queda en curso al cierre.
+
+**A verificar (23:30 y mañana):** el CI de 7371f76d en verde y la #124 cerrada (la portada sin foto repetida); el % con costo confirmado y el barrido de hoy en el parte; los turnos del 31/12 y del 1/1 en las 5 redes; el reporte diario de las 08:00.
+
+> 👤 **Che, falta que el link de la bio de Instagram sea `chehagamos.com/ig`.** Las 47 visitas desde la bio entran por el link directo y la «bio de fiestas» no llega a Instagram. Propongo cambiarlo una vez y no tocarlo más. El paso a paso está en `pendientes-dueno.md`.
+
+## Orquestador (30/12/2026 11:30) · corrida completa (miércoles: SEO/GEO/AEO)
+
+**Estado: 🟡** (el parte da 2 rojos, pero los dos son de ventanas pasadas: Threads 62 % en hora del 23 al 29/12 y el resumen semanal del lunes, guardado 183 min tarde. Hay 0 alarmas abiertas).
+
+- **Verificado de ayer:** los videos del 31/12 están en la cola: `validate 2026-12-31` da 7 de 7 sin ✗, y el PR #100 sigue abierto pero no hizo falta el plan B. **Threads volvió:** el turno de las 08:00 de hoy salió a las 08:01 (`turnos/2026-12-30.json`), así que el token ya está renovado. Lo saqué de `pendientes-dueno.md`, y el 62 % de la semana se va a ir solo. Las fotos de Escapadas: Commons anda a ratos. El 29/12 entraron Suipacha y Salto, y hoy da 429 de nuevo (también desde acá). No lo escalo: no hay ninguna escapada redactada esperando foto.
+- **🟡 Año Nuevo flojo en la cola → `social-media-manager`:** el 1/1 tenía 1 de 6 piezas a `/agenda/ano-nuevo`. Cambió el link, los textos y el cierre de `2027-01-01-8` sin tocar el video (8aadfe56). **Verificado:** `validate 2027-01-01` da 6 ✓, sin aviso. Además arregló `motivo-fecha.mjs`, que tenía un import circular con `threads.mjs`, y le sumó un test.
+- **Control del miércoles · SEO/GEO/AEO → `analista-seo-geo`:** «memphis bowling» y «orno» llegan por nombre a sus fichas y no se tocan (SA-09). «bib gourmand» lleva a su guía y «31 de diciembre» a fin-de-ano (pos 2,9, CTR 15,9 %). Con búsqueda web: en «qué hacer el 31 de diciembre» salimos 6.º. En «qué hacer hoy» y en «gratis esta semana» **no salimos**: aparecen Eventbrite, Quevibra, actividadesbsas, Bairessecreta y El Economista. Las dos consultas quedaron en `content/seo/prioridades.md`.
+- **🟡 anotados:** la agenda desde la PC (Teatrina) lleva 49 h sin subir, porque la PC del dueño está apagada en las fiestas. Pasa a rojo a los 4 días: si el 01/01 sigue igual, va al dueño. El reporte diario de las 08:00 figura como «GitHub no contestó» (se mira a las 23:30). `ESTADO.md` bajó de 132 a 116 líneas: salieron los cambios del 21 y el 22/12, que siguen en `DECISIONS.md`.
+
+**Mejora del día (M-3012):** «eventos locales gratuitos esta semana» tiene 128 impresiones en pos 10,1 y CTR 0,8 %. Para que `/agenda/gratis` responda eso, el título, el h1, la descripción, el primer párrafo y la FAQ ahora dicen «esta semana», con las fechas que se calculan en cada build. Antes decían «finde del 2 y 3 de enero» (5b59a5c9). **Verificado en el diff:** el título no queda fijo. Meta: pos ≤ 7 y CTR ≥ 3 % del 31/12 al 13/01 (`M-3012-gratis-esta-semana`). Esta medición absorbe la de la descripción del 25/12.
+
+**A verificar (23:30 y mañana):** los turnos del 31/12 en las 5 redes; que Threads siga publicando; que la agenda desde la PC vuelva a subir; el reporte diario de las 08:00; que `/agenda/gratis` en producción diga «esta semana».
+
+Nada nuevo para el dueño.
+
 ## Orquestador (29/12/2026 11:30) · corrida completa (martes: UX/UI)
 
 **Estado: 🟡** (1 rojo en el parte: Threads 62 % en hora del 22 al 28/12, por el token invalidado que ya está pedido al dueño; 0 alarmas abiertas).
@@ -583,3 +618,18 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - Parte 🔴 (3 en rojo). Redes: 6 turnos vencidos; Threads sin publicar (08:00 y 12:30) por token invalidado, las otras 4 redes salieron; Pinterest 5/5, TikTok 18 publicados, 0 perdidos. Puntualidad semanal 83 % (Threads 65 %).
 - Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Sin despachos posibles: el token es un secreto (tarea del dueño). Rojo extra: pistas de Instagram sin lectura (Meta 100, objeto 17841440453287173 no carga).
 - Pendiente para el dueño: renovar `THREADS_ACCESS_TOKEN` (ya en pendientes-dueno.md).
+
+## Orquestador (29/12/2026 23:30)
+- Parte 🔴 (2 en rojo: puntualidad semanal 81 % —Threads 62 %— y resumen semanal del lunes con 183 min de atraso por cron de GitHub). Redes: 6 turnos vencidos, todos salieron en las 5 redes; Pinterest 5/5; TikTok 18 publicados, 0 perdidos; sin fallos sin recuperar.
+- Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Agenda de mañana: nada vencido. Sin despachos.
+- Amarillos: agenda desde la PC (Teatrina) sin subir hace 37 h; meta del mes fuera de ritmo (proyección 1756 de 2000); redes sociales ▼41 %. Sin pendientes nuevos para el dueño.
+
+## Orquestador (30/12/2026 23:30)
+- Parte 🔴 (2 en rojo: puntualidad semanal 81 %, Threads 62 %; resumen semanal del lunes con 183 min de atraso por cron de GitHub). Redes: 6 turnos vencidos, todos salieron en las 5 redes; Pinterest 5/5; TikTok 18 publicados, 0 perdidos.
+- Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`). Agenda: robots y curadores al día. Sin despachos.
+- Amarillos: agenda desde la PC (Teatrina) sin subir hace 61 h; cobertura de boleterías sin barrer; 1 página clave sin indexar (`/agenda/finde-13-y-14-de-febrero`). Sin pendientes nuevos para el dueño.
+
+## Orquestador (31/12/2026 23:30)
+- Parte 🔴 (3 en rojo: puntualidad semanal 84 % —Instagram 50 %, Threads 69 %—, resumen semanal del lunes con atraso de cron de GitHub y Curador de Escapadas sin correr hace 45 h). Redes: 6 turnos vencidos, todos salieron en las 5 redes; Pinterest 5/5; TikTok 17 publicados, 0 perdidos.
+- Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`, `validate.mjs` del 01/01 en verde). Sin despachos de redes. Escapadas: lo retoma su rutina de las 01:00; si sigue rojo mañana se despacha a curador-escapadas.
+- Amarillos: barrido de boleterías (74 de 82 fuentes), costo confirmado 61 % (meta 80), meta del mes fuera de ritmo (1819 de 2000). Sin pendientes nuevos para el dueño.

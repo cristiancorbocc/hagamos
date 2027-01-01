@@ -1,0 +1,89 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    3840,
+    2160
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Don Julio 03.jpg"
+  },
+  "n2": {
+   "medida": [
+    2400,
+    1796
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Don Julio 01.jpg"
+  },
+  "m1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-18299594",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "m2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "amanderson2",
+   "lic": "CC BY 2.0",
+   "archivo": "Don Julio Grill dining room Buenos Aires Argentina.jpg"
+  },
+  "m3": {
+   "medida": [
+    2400,
+    1925
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Don Julio 02.jpg"
+  },
+  "n3": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-8279981",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n4": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-31917730",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "n5": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-18299596",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Faster Does It",
+  "credito": "Música: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

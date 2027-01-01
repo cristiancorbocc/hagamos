@@ -1,0 +1,422 @@
+{
+ "nota": "Último barrido de ticketeras y salas del curador. Lo escribe scripts/barrido-curador.mjs; lo mira el parte del orquestador.",
+ "fecha": "2027-01-01",
+ "abrieron": 73,
+ "total": 82,
+ "fuentes": [
+  {
+   "id": "fever",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "ticketek",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "tuentrada",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "plateanet",
+   "estado": "abrio",
+   "via": "firecrawl"
+  },
+  {
+   "id": "alpogo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "entradauno",
+   "estado": "vacia",
+   "motivo": "solo 18 caracteres",
+   "via": "firecrawl"
+  },
+  {
+   "id": "atrapalo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "cc-recoleta",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "malba",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "proa",
+   "estado": "abrio",
+   "via": "firecrawl"
+  },
+  {
+   "id": "museo-moderno",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "bellas-artes",
+   "estado": "rechaza",
+   "motivo": "respondió 403"
+  },
+  {
+   "id": "niceto",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-colon",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-cervantes",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "ccc",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "la-trastienda",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "cafe-vinilo",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "microteatro",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "movistar-arena",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "paseo-la-plaza",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "gran-rex",
+   "estado": "vacia",
+   "motivo": "solo 18 caracteres",
+   "via": "firecrawl"
+  },
+  {
+   "id": "vorterix",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "timbre4",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-ciego",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-astral",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "multiteatro",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-coliseo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "museo-evita",
+   "estado": "caida",
+   "motivo": "respondió 503"
+  },
+  {
+   "id": "the-roxy",
+   "estado": "rechaza",
+   "motivo": "respondió 403"
+  },
+  {
+   "id": "paseo-la-plaza-terraza",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "estadio-obras",
+   "estado": "abrio",
+   "via": "firecrawl"
+  },
+  {
+   "id": "la-rural-ticket",
+   "estado": "rechaza",
+   "motivo": "respondió 403"
+  },
+  {
+   "id": "movistar-arena-shows",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "tuentrada-gran-rex",
+   "estado": "vacia",
+   "motivo": "solo 366 caracteres",
+   "via": "firecrawl"
+  },
+  {
+   "id": "allaccess-vorterix",
+   "estado": "rechaza",
+   "motivo": "respondió 403"
+  },
+  {
+   "id": "venti-niceto",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "galpon-de-guevara",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "teatro-picadero",
+   "estado": "abrio",
+   "via": "firecrawl"
+  },
+  {
+   "id": "teatro-el-extranjero",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "patio-de-actores",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-el-tinglado",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "tadron-teatro",
+   "estado": "vacia",
+   "motivo": "solo 223 caracteres",
+   "via": "firecrawl"
+  },
+  {
+   "id": "la-pausa-teatral",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "chacarerean-teatre",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "hasta-trilce",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "el-camarin-de-las-musas",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "alianza-francesa",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "iic-ba",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "derecho-uba",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "auditorio-belgrano",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "uniclub",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "cuerda-mecanica",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "archibrazo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "portal-rojo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "gran-rivadavia",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "colon-fabrica",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "motogp-fantix",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "enigma-tickets",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "bombo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "mozarteum-argentino",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "fenix-entertainment",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "crobar",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "la-biblioteca-cafe",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "virasoro-bar",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "jazz-voyeur",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "df-entertainment",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-metropolitan",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "border",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "sala-orsai",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "nd-teatro",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "teatro-xirgu",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "taburete-comedia",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "artlab",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "eventbrite-la-silla",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "eventbrite-rie-palermo",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "la-galera",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "casa-brandon",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "cultural-thames",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "teatro-astros",
+   "estado": "abrio",
+   "via": "navegador"
+  },
+  {
+   "id": "move-concerts",
+   "estado": "abrio",
+   "via": "directo"
+  },
+  {
+   "id": "ake-music",
+   "estado": "abrio",
+   "via": "firecrawl"
+  }
+ ]
+}

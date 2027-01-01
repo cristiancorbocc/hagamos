@@ -1,0 +1,371 @@
+{
+  "stem": "2027-01-02-7",
+  "molde": "ciudad-numeros",
+  "tipo": "segmentos",
+  "componente": "numeros",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Faster Does It",
+    "credito": "Música: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://www.theworlds50best.com/list/1-50 (oficial, leída 31/12/2026: lista «The World's 50 Best Restaurants 2026»; el puesto 44 es Don Julio, Buenos Aires)",
+    "https://guide.michelin.com/es/es/articulo/travel/los-mejores-restaurantes-de-carne-en-buenos-aires-argentina (oficial, leída 31/12/2026: Don Julio, «una Estrella MICHELIN y la Estrella Verde»; carnes maduradas al vacío; en el subsuelo una cava con miles de botellas; charcutería artesanal de la casa; molleja entera, asado de tira y zapallos cocinados en cal de postre)",
+    "https://www.parrilladonjulio.com (oficial, leída 31/12/2026: Parrilla Don Julio, Guatemala 4699 esquina Gurruchaga, Palermo Viejo; «Abierto todos los días»; reservas online)"
+  ],
+  "fotos": {
+    "n1": {
+      "file": "Don Julio 03.jpg"
+    },
+    "n2": {
+      "file": "Don Julio 01.jpg"
+    },
+    "m1": {
+      "pexels": 18299594
+    },
+    "m2": {
+      "file": "Don Julio Grill dining room Buenos Aires Argentina.jpg"
+    },
+    "m3": {
+      "file": "Don Julio 02.jpg"
+    },
+    "n3": {
+      "pexels": 8279981
+    },
+    "n4": {
+      "pexels": 31917730
+    },
+    "n5": {
+      "pexels": 18299596
+    }
+  },
+  "segmentos": [
+    {
+      "k": "intro",
+      "at": 0,
+      "pad": 0.02,
+      "gap": 0.25,
+      "texto": "¿En qué puesto quedó Don Julio, la parrilla de Palermo, en la lista de 2026 de los cincuenta mejores restaurantes del mundo? ¡Cuarenta y cuatro! Y además tiene una estrella Michelin."
+    },
+    {
+      "k": "desg",
+      "gap": 0.3,
+      "texto": "Tres cosas lo hacen distinto: carnes maduradas al vacío, una cava en el subsuelo con miles de botellas y una charcutería artesanal propia."
+    },
+    {
+      "k": "dato",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "¿Y cómo se entra? Con reserva online en su sitio oficial, y según su web abre todos los días. Es un plan pago, para darse un gusto."
+    },
+    {
+      "k": "otras",
+      "gap": 0.3,
+      "texto": "Y hay más: pedí la molleja entera, el asado de tira y, de postre, zapallos cocinados en cal."
+    },
+    {
+      "k": "fin",
+      "pad": 0.1,
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "¿A quién invitás a Don Julio? Contanos."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más planes así, en un toque. chehagamos punto com"
+    }
+  ],
+  "drop": "@dato",
+  "corte": {
+    "fuente": "The World's 50 Best Restaurants",
+    "pieFoto": "Fotos: ",
+    "gancho": {
+      "numero": 44,
+      "arriba": "DON JULIO · PALERMO",
+      "tFin": "@intro:cuatro",
+      "abajo": {
+        "t": "EN LOS 50 MEJORES DEL MUNDO",
+        "en": "@intro:mejores"
+      },
+      "chip": {
+        "t": "CON ESTRELLA MICHELIN",
+        "en": "@intro:Michelin"
+      },
+      "planos": [
+        {
+          "src": "@foto:n1",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n1"
+        },
+        {
+          "src": "@foto:n2",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n2"
+        }
+      ],
+      "mas": false
+    },
+    "desg": {
+      "t": "@desg",
+      "total": 3,
+      "titulo": "CADA PUNTO: UN DATO",
+      "col": 4,
+      "p": 92,
+      "g": 18,
+      "partes": [
+        {
+          "n": 3,
+          "label": "TRES COSAS",
+          "en": "@desg:Tres",
+          "color": "#ffc21a",
+          "nombres": [
+            {
+              "t": "CARNES MADURADAS",
+              "en": "@desg:maduradas"
+            },
+            {
+              "t": "CAVA DEL SUBSUELO",
+              "en": "@desg:cava"
+            },
+            {
+              "t": "CHARCUTERÍA PROPIA",
+              "en": "@desg:charcutería"
+            }
+          ]
+        }
+      ],
+      "planos": [
+        {
+          "src": "@foto:m1",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:m1"
+        },
+        {
+          "src": "@foto:m2",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:m2"
+        },
+        {
+          "src": "@foto:m3",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:m3"
+        }
+      ]
+    },
+    "dato": {
+      "t": "@dato",
+      "lineas": [
+        {
+          "t": "CON RESERVA",
+          "en": "@dato:reserva"
+        },
+        {
+          "t": "ABRE TODOS LOS DÍAS",
+          "en": "@dato:días"
+        }
+      ],
+      "sello": {
+        "t": "PLAN PAGO",
+        "en": "@dato:pago"
+      },
+      "nombre": {
+        "t": "PARA DARSE UN GUSTO",
+        "en": "@dato:gusto"
+      },
+      "planos": [
+        {
+          "src": "@foto:n3",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n3"
+        }
+      ]
+    },
+    "lista": {
+      "t": "@otras",
+      "titulo": "TRES PEDIDOS",
+      "nombres": [
+        {
+          "t": "MOLLEJA ENTERA",
+          "en": "@otras:molleja"
+        },
+        {
+          "t": "ASADO DE TIRA",
+          "en": "@otras:tira"
+        },
+        {
+          "t": "ZAPALLOS EN CAL",
+          "en": "@otras:zapallos"
+        }
+      ],
+      "planos": [
+        {
+          "src": "@foto:n4",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n4"
+        },
+        {
+          "src": "@foto:n5",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n5"
+        }
+      ]
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "¿A QUIÉN INVITÁS",
+        "A DON JULIO?"
+      ],
+      "chip": null
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más planes así,",
+        "en un toque"
+      ],
+      "marca": "@marca"
+    },
+    "icono": "estrella"
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+18%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿En qué puesto quedó Don Julio, la parrilla de Palermo, entre los cincuenta mejores restaurantes del mundo de 2026? ¡Cuarenta y cuatro! Y esa esquina de carnes a las brasas tiene además una estrella Michelin."
+        },
+        {
+          "k": "desg",
+          "texto": "Tres cosas lo hacen distinto: carnes maduradas al vacío, una cava en el subsuelo con miles de botellas y una charcutería artesanal propia."
+        },
+        {
+          "k": "dato",
+          "texto": "¿Y cómo se entra? Con reserva online en su sitio oficial, y según su web abre todos los días. Es un plan pago, para darse un gusto."
+        },
+        {
+          "k": "otras",
+          "texto": "Y hay más: pedí la molleja entera, el asado de tira y, de postre, zapallos cocinados en cal."
+        },
+        {
+          "k": "fin",
+          "texto": "¿Y vos, en qué puesto lo pondrías? Contame.",
+          "minBeats": 4
+        },
+        {
+          "k": "cierre",
+          "texto": "Más planes así en chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿En qué puesto quedó Don Julio, la parrilla de Palermo, en la lista de 2026 de los cincuenta mejores restaurantes del mundo? ¡Cuarenta y cuatro! Es una esquina de carnes a las brasas, en Guatemala y Gurruchaga, y además tiene una estrella Michelin."
+        },
+        {
+          "k": "desg",
+          "texto": "Tres cosas lo hacen distinto: carnes maduradas al vacío, una cava en el subsuelo con miles de botellas y una charcutería artesanal propia."
+        },
+        {
+          "k": "dato",
+          "texto": "¿Y cómo se entra? Con reserva online en su sitio oficial, y según su web abre todos los días. Es un plan pago, para darse un gusto."
+        },
+        {
+          "k": "otras",
+          "texto": "Y hay más: pedí la molleja entera, el asado de tira y, de postre, zapallos cocinados en cal. Y la Guía Michelin le suma la Estrella Verde."
+        },
+        {
+          "k": "fin",
+          "texto": "¿A quién invitás a Don Julio? Contalo en los comentarios y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Tenés más planes así en chehagamos punto com"
+        }
+      ]
+    }
+  },
+  "nombre": "Don Julio"
+}

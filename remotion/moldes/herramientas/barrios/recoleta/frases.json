@@ -1,0 +1,458 @@
+{
+ "h1": [
+  [
+   "¿Y cómo empezó todo?",
+   4,
+   4,
+   0.9
+  ],
+  [
+   "Imaginate esta zona hace trescientos años.",
+   5,
+   0,
+   0.45
+  ],
+  [
+   "Eran las afueras de Buenos Aires: puro campo, una barranca, y el río.",
+   7,
+   -3,
+   0.6
+  ],
+  [
+   "Los frailes recoletos llegan buscando silencio, y levantan un convento.",
+   10,
+   2,
+   0.4
+  ],
+  [
+   "Al lado hacen una iglesia, la del Pilar.",
+   8,
+   5,
+   0.35
+  ],
+  [
+   "La inauguran en 1732, y sigue en pie.",
+   6,
+   -2,
+   0.6
+  ],
+  [
+   "También tenían una huerta.",
+   3,
+   4,
+   0.5
+  ],
+  [
+   "Seguila de cerca, porque ahí va a pasar lo más importante.",
+   7,
+   -3,
+   0.5
+  ]
+ ],
+ "h2": [
+  [
+   "En 1822, el ministro Bernardino Rivadavia reforma la Iglesia.",
+   8,
+   2,
+   0.45
+  ],
+  [
+   "El gobierno cierra algunos conventos, y se queda con sus tierras.",
+   10,
+   0,
+   0.4
+  ],
+  [
+   "Uno es el de los recoletos: la orden se disuelve, y los frailes se tienen que ir.",
+   8,
+   -3,
+   0.6
+  ],
+  [
+   "¿Y qué pasó con la huerta?",
+   6,
+   5,
+   0.9
+  ],
+  [
+   "La convirtieron en el primer cementerio público de la Ciudad.",
+   8,
+   0,
+   0.55
+  ],
+  [
+   "Los primeros en llegar no fueron presidentes ni generales.",
+   11,
+   3,
+   0.4
+  ],
+  [
+   "Fueron dos personas sin títulos ni fama: un nene que se llamaba Juan Benito, y una joven, María Dolores Maciel.",
+   7,
+   -2,
+   0.6
+  ],
+  [
+   "Y durante décadas, el lugar dio miedo.",
+   5,
+   -5,
+   0.4
+  ],
+  [
+   "Era un baldío con muros bajos, y los vecinos pedían que lo cerraran.",
+   10,
+   1,
+   0.5
+  ]
+ ],
+ "donde": [
+  [
+   "Ubiquémonos.",
+   7,
+   2,
+   0.3
+  ],
+  [
+   "Recoleta está en el norte de la Ciudad, entre Retiro y Palermo, y al fondo tiene el río.",
+   13,
+   -2,
+   0.38
+  ],
+  [
+   "¿Y el nombre?",
+   9,
+   4,
+   0.9
+  ],
+  [
+   "Viene de los frailes recoletos, unos franciscanos que vivían retirados, para rezar en silencio.",
+   14,
+   -3,
+   0.45
+  ],
+  [
+   "La gente empezó a decirle la Recoleta a su iglesia, y el nombre le quedó a todo el barrio.",
+   10,
+   0,
+   0.5
+  ]
+ ],
+ "h3": [
+  [
+   "¿Y entonces, qué lo salvó?",
+   9,
+   4,
+   0.9
+  ],
+  [
+   "Para entenderlo, hay que volver al capítulo uno, el de San Telmo.",
+   13,
+   -3,
+   0.4
+  ],
+  [
+   "¿Te acordás de la fiebre amarilla?",
+   11,
+   0,
+   0.9
+  ],
+  [
+   "En 1871, la epidemia mata a unas catorce mil personas, y las familias más ricas dejan ese barrio.",
+   14,
+   2,
+   0.45
+  ],
+  [
+   "En San Telmo vimos cómo se iban.",
+   10,
+   -2,
+   0.5
+  ],
+  [
+   "Ahora vemos a dónde llegaron.",
+   9,
+   4,
+   0.4
+  ],
+  [
+   "Buscan un lugar alto, en el norte, se mudan a Recoleta, y levantan palacios de estilo francés.",
+   13,
+   -3,
+   0.58
+  ],
+  [
+   "Diez años después, el intendente Torcuato de Alvear le pone al cementerio un pórtico de columnas.",
+   11,
+   0,
+   0.45
+  ],
+  [
+   "Y todo se da vuelta: esas familias empiezan a competir por la bóveda más lujosa.",
+   14,
+   2,
+   0.5
+  ],
+  [
+   "Adentro hay calles, hay esquinas, hay templos griegos, y hasta pirámides.",
+   10,
+   -2,
+   0.4
+  ],
+  [
+   "Lo que era una huerta, ahora es una ciudad en miniatura.",
+   9,
+   4,
+   0.58
+  ]
+ ],
+ "h4": [
+  [
+   "Pero la tumba más visitada de la vieja huerta es otra.",
+   9,
+   4,
+   0.5
+  ],
+  [
+   "En 1952, Eva Perón muere en este barrio, en la residencia presidencial.",
+   13,
+   -3,
+   0.4
+  ],
+  [
+   "Tres años después, un golpe de Estado derroca a Perón, y el cuerpo de Evita desaparece.",
+   11,
+   0,
+   0.58
+  ],
+  [
+   "Lo llevan en secreto a Italia, y lo entierran en Milán, con otro nombre: María Maggi.",
+   14,
+   2,
+   0.45
+  ],
+  [
+   "En 1971 se lo devuelven a Perón, que vivía en España.",
+   10,
+   -2,
+   0.5
+  ],
+  [
+   "Y en 1976, Evita llega a la bóveda de su familia, acá, en Recoleta.",
+   9,
+   4,
+   0.4
+  ]
+ ],
+ "h5": [
+  [
+   "Pero la huerta no fue la única que cambió de trabajo en Recoleta.",
+   9,
+   4,
+   0.5
+  ],
+  [
+   "A la residencia donde murió Evita la demolieron, y ahí, hoy está la Biblioteca Nacional.",
+   13,
+   -3,
+   0.4
+  ],
+  [
+   "El convento de los frailes fue cuartel, fue hospital y fue asilo, y desde 1980 es un centro cultural.",
+   11,
+   0,
+   0.58
+  ],
+  [
+   "La casa de bombas, que repartía el agua de la Ciudad, desde 1933 es el Museo de Bellas Artes.",
+   14,
+   2,
+   0.45
+  ],
+  [
+   "Y ahora sí: cinco planes.",
+   10,
+   -2,
+   0.5
+  ]
+ ],
+ "p1": [
+  [
+   "Uno: el Cementerio de la Recoleta, la huerta de esta historia.",
+   9,
+   4,
+   0.5
+  ],
+  [
+   "Buscá la bóveda de la familia Duarte, que es la de Evita.",
+   13,
+   -3,
+   0.4
+  ],
+  [
+   "Y pedí un plano en la entrada, porque entre tantas calles es fácil perderse.",
+   11,
+   0,
+   0.58
+  ]
+ ],
+ "p2": [
+  [
+   "Dos: el Museo Nacional de Bellas Artes.",
+   9,
+   4,
+   0.5
+  ],
+  [
+   "Ahí podés ver de cerca cuadros originales: el molino de París que pintó Vincent van Gogh, y obras de Rembrandt y de Goya.",
+   13,
+   -3,
+   0.4
+  ],
+  [
+   "Y tiene la mayor colección de arte argentino del país.",
+   11,
+   0,
+   0.58
+  ]
+ ],
+ "p3": [
+  [
+   "Tres: la Floralis Genérica.",
+   7,
+   4,
+   0.5
+  ],
+  [
+   "En 2023, un temporal le arrancó dos pétalos.",
+   13,
+   -3,
+   0.4
+  ],
+  [
+   "Los repararon en una planta industrial de Baradero, en la provincia, y volvieron en barcaza, navegando por el río.",
+   11,
+   0,
+   0.58
+  ],
+  [
+   "Hoy la flor está entera otra vez, y verla es gratis.",
+   14,
+   2,
+   0.45
+  ]
+ ],
+ "p4": [
+  [
+   "Cuatro: El Ateneo Grand Splendid, la librería que antes fue teatro.",
+   9,
+   4,
+   0.5
+  ],
+  [
+   "Todavía tiene los palcos, el telón y la cúpula pintada.",
+   13,
+   -3,
+   0.4
+  ],
+  [
+   "Y en el escenario, ahora hay un café.",
+   11,
+   0,
+   0.58
+  ]
+ ],
+ "p5": [
+  [
+   "Cinco: La Biela, un bar notable frente a la plaza.",
+   9,
+   4,
+   0.5
+  ],
+  [
+   "Se llama así, cuenta la leyenda, por Roberto Mieres, un piloto argentino que después corrió en la Fórmula Uno.",
+   13,
+   -3,
+   0.4
+  ],
+  [
+   "En esa esquina se le rompió la biela, una pieza del motor.",
+   11,
+   0,
+   0.58
+  ],
+  [
+   "Y adentro, en una mesa, te esperan Borges y Bioy Casares, en tamaño real.",
+   14,
+   2,
+   0.45
+  ]
+ ],
+ "remate": [
+  [
+   "¿Llueve?",
+   7,
+   -2,
+   0.9
+  ],
+  [
+   "El Bellas Artes.",
+   11,
+   4,
+   0.3
+  ],
+  [
+   "¿Con chicos?",
+   9,
+   -3,
+   0.9
+  ],
+  [
+   "La Floralis.",
+   12,
+   0,
+   0.3
+  ],
+  [
+   "¿En pareja?",
+   8,
+   2,
+   0.9
+  ],
+  [
+   "El Ateneo.",
+   7,
+   -2,
+   0.3
+  ],
+  [
+   "¿Con amigos?",
+   11,
+   4,
+   0.9
+  ],
+  [
+   "La Biela.",
+   9,
+   -3,
+   0.75
+  ],
+  [
+   "Unos frailes vinieron hasta acá buscando silencio, y plantaron una huerta.",
+   4,
+   -2,
+   0.75
+  ],
+  [
+   "Casi trescientos años después, floreció un barrio entero.",
+   1,
+   2,
+   1.3
+  ],
+  [
+   "En el próximo capítulo: Chacarita, la otra historia de la fiebre amarilla.",
+   9,
+   1,
+   0.4
+  ]
+ ]
+}

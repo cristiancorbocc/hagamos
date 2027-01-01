@@ -6,7 +6,7 @@
   que llaman la atención.
 - **Lo que se midió:** 187 de las 206 fotos de Commons usadas desde el 25/12 no las había mirado nadie. En 29 videos del 27 al 31/12 había 12,7 bombos
   por video, uno cada 3 s, y 21 arrancaban con uno; casi todo lo demás era el mismo barrido.
-- **Fotos:** `scripts/social/fotos-criterio.mjs` frena lo que está en obra, cerrado o descartado (desde el 30/12) y, desde las piezas del 2/1, las de Commons
+- **Fotos:** `scripts/social/fotos-criterio.mjs` frena lo que está en obra, cerrado o descartado (desde el 30/12) y, desde las piezas del 3/1, las de Commons
   que nadie miró y las estiradas a más del doble. Se miraron unas 550 del banco: 132 con ✓ y 95 descartadas (43 en obra o cerradas, 28 de un parque de San Pablo que se
   llama Buenos Aires y el resto, retratos u oscuras). Las de las reservas y piezas guardadas quedaron miradas en `content/social/banco/miradas.json`.
 - **Sonido:** un solo lugar decide qué suena (`remotion/moldes/src/directorEfectos.ts`). Tres bombos como mucho por video y nunca dos a menos de 4 s.
@@ -14,6 +14,138 @@
 - **Imagen:** el golpe visual del medio del video era siempre el mismo destello blanco; ahora rota entre cinco. Cambia lo decidido el 13/12 (drop
   «con sacudón y destello»).
 - **No cambia:** los videos ya armados quedan como están; rige para lo que se arme desde que esto se suma. La música y la voz, igual.
+
+## Mejora diaria (31/12/2026)
+
+- **Bug:** `npm run check` fallaba por peso (JS inicial 150,1 kB, límite 150) por los datos diarios de interés en redes y vistas. Ahora el armado deja solo los posts y páginas de actividades que existen en la agenda (`datosPortada.ts`, `vite.config.ts`, con test): 148,9 kB. Margen 1,1 kB.
+- **Revisión rotativa (lote de 10, del 03/12):** verificados con fuente de 2026 y fecha de hoy: Desarmadero, Isla Martín García, La Morena. Sin fuente 2026 (quedan como estaban, ver `content/learnings-log.md`): Hormiga Negra (Almagro: la búsqueda solo ubica Belgrano), Jazz Voyeur, Feria Plaza Francia, El Beso, Geppetto Bar, La Ópera, La Paila.
+- **No se hizo hoy:** lugares/experiencias nuevos, fotos y guías del blog (el día se fue en el bug de peso y la verificación). Meta 10x sin avance hoy.
+- **Prioridades del analista:** ninguna tomada hoy.
+- **Propuestas nuevas:** #59 «Para el 1 de enero» en `/agenda/ano-nuevo`; #60 subir la ficha Open Park Land al podio; #61 «El plan de hoy» en imagen para WhatsApp.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Agenda: 104 planes de las fuentes nuevas y 15 fuentes más (30/12/2026, dueño: «Sí, publicalos»)
+
+- **Pedido (dueño, 30/12):** «buscar nuevas fuentes para seguir alimentando los planes en la guía».
+- **Qué entra:** 104 planes que no estaban y 7 que la guía cortaba antes de tiempo, leídos en la página de la sala, el organizador o la boletería. 41 se pueden hacer entre el 31/12 y el 3/1 y 79 en algún momento de enero. Abren deporte
+  (vóley en Ferro, River contra Inter Miami), chicos (La Galera), ferias barriales y visitas guiadas, los rubros más flojos.
+- **Correcciones:** la Casa de Bluey sigue hasta el 24/01 y Blow Up Reloaded hasta el 31/01, según La Rural.
+- **Segunda revisión antes de publicar:** los 41 del 31/12 al 3/1 se volvieron a leer en su página oficial el 30/12 a la tarde; coincidieron todos. Los que no aclaran si abren el 31 y el 1 no se muestran esos dos días.
+- **Reglas usadas:** solo planes que empiezan hasta el 31/03/2027 (los de abril en adelante quedan anotados). Si la fuente no da la hora, el plan lo dice. Sin precios. «Gratis» solo si la
+  fuente lo escribe.
+- **Quedó afuera:** lo que no se pudo confirmar para enero (Club Gricel, El Emergente, Portal Rojo, tour de arte urbano, recorrido histórico de la ex ESMA) y los partidos de la Liga
+  Profesional, que todavía no tienen día ni hora.
+- **Fuentes:** 15 más y 9 en receso (246 a 270). Quedan unas 60 direcciones sin abrir, en `content/curaduria/radar-fuentes.md`.
+
+## Fuentes de la agenda: de 156 a 246, y por qué el radar no sumaba (30/12/2026, dueño)
+
+- **Dueño:** «me gustaría entender si nosotros tenemos todas las fuentes confiables habidas y por haber» y «tenemos que hacer un research al menos cada una
+  semana sobre nuevas fuentes oficiales y lugares donde nosotros podamos sacar información con alta veracidad […] No puede ser que no tengamos todas las
+  fuentes y solamente tengamos 156».
+- **Respuesta:** no están todas, y no se puede probar que estén: no hay una lista oficial completa y mucho se anuncia solo en redes.
+- **Qué entra:** 65 fuentes oficiales nuevas (la sala, el organizador, la boletería o el Estado), abiertas y con planes vigentes, y 37 en receso con el mes para volver. Otras 2,
+  Andreani y Fantasy Skate, quedan como `bloquea`: su robots.txt prohíbe por nombre a ClaudeBot. De las 47 pendientes, 10 pasan a `ok` y 14 salen: medios, agregadores, repetidas y dominios que no existen. Quedan 246.
+- **Qué no:** los planes de esas fuentes todavía no están cargados. Se vieron unos 170 que faltan, además de 109 puestos de ferias barriales.
+- **Por qué el radar sumó 4 en 18 días:** iba al final de la corrida de las 01:00, que se corta por cupo, y esa rutina no tiene permiso para escribir el catálogo.
+  Detalle y arreglo en `docs/PROTOCOLO_CURADURIA.md`, «Radar semanal de fuentes».
+- **Búsqueda semanal desde el 04/01/2027:** los lunes a las 14:13, en una corrida aparte que lee el registro y deja un informe; no escribe en el repo. El robot de la noche no la repite.
+- **Publicado con su sí** (30/12): «Sí, publicalas».
+- **Firecrawl y Meta (dueño, 30/12):** «me gustaría que Firecrawl sirva para la web solamente. Si podemos hacerlo con Meta, hagámoslo con Meta», con «cuidado de no usar la
+  API muchas veces». Esta búsqueda no usó ninguno de los dos y las cuentas de Instagram por noche no cambian.
+- **Registro:** `content/curaduria/radar-fuentes.md` (sumadas, en receso, descartadas y sin comprobar) y `radar-busquedas.md` (621 búsquedas hechas).
+
+## Redes: la portada sale de su video, y más tiempo para adivinar (01/01/2027)
+
+- **Dueño:** «tenés que armar las portadas acorde a los videos». La primera tanda del 2/1 eran chistes sueltos y no se entendía el plan.
+- **Regla:** se lee el guion primero. El título es el gancho del video, el dibujo muestra lo que el video muestra y el chiste queda en el remate.
+  Los edificios se dibujan mirando fotos reales. Las seis del 2/1, aprobadas: «Ok todos».
+- **Famoso por barrio:** «para adivinar da un poco más de tiempo». El reloj del video pasa de 1,8 a 3 segundos reales (`PENSAR`, en
+  `famoso-del-dia.mjs`) y hay 1,1 entre pista y pista. En los duelos la voz dice solo quién ganó, para no pasar los 45 segundos.
+
+## Redes: portadas con caricaturas propias desde el 01/01/2027 (29 y 30/12/2026; estilo y seis primeras aprobadas)
+
+- **Dueño:** «hay que desarrollar algo medio caricaturesco, por lo menos para las portadas […] No una templetización como veo en todos lados»;
+  «llévalo más a lo porteño»; «Primero lo apruebo yo y después la idea es comenzar con una nueva gráfica de portadas a partir del 1 de enero».
+- **Estilo aprobado (tercera versión), con una regla de tono:** «Me gusta esto satírico, irónico […] que no quede rastros de inocencia, sino
+  sátira, obviamente comedia […] ironía».
+- **Qué es:** humor gráfico porteño. Cada portada es un chiste del lugar, con personajes de manos y nariz enormes, tinta de pincel y remate en una
+  franja con guarda fileteada. Reglas en `docs/REDES_PORTADAS.md`. Albus no va: su manual no permite otro estilo de dibujo.
+- **La grilla (dueño):** «necesito que tengan correlación […] que se vea lindo el feed, no como portadas aisladas». Paleta cerrada de seis fondos,
+  franja siempre a la misma altura y regla de vecinas que mira las últimas publicadas (`feed-armonia.mjs`, control en su test).
+- **Descartado el mismo día:** mezclar fotos con dibujos y la ilustración plana y geométrica.
+- **Seis portadas del 01/01, aprobadas el 30/12:** «Sí, las dos». En la de la mezquita la broma es con el turista, nunca con la religión.
+- **El robot no las pisa:** ni al armar la pieza (vacía la carpeta y las repone) ni al cuidar la grilla. El video no se rearma: la portada va aparte.
+- **Regla:** ninguna portada nueva se publica sin que el dueño la apruebe. Sin dibujo aprobado, el robot hace la de siempre.
+
+## Mejora diaria (30/12/2026)
+
+- **Revisión rotativa:** 10 lugares del lote con `verified` 30/12 (Café Berlin, Untertürkheim, Chascomús, Gricel, Sunderland, Villa Malcolm, Fortabat, Crobar, Crystal Bar, Cuervo Café). Sunderland: fuentes discrepan 3151/3161, se dejó 3161 (ver learnings-log). Crobar y Crystal Bar: web oficial sin dirección o bloqueada; confirmado por búsqueda.
+- **Lugares nuevos:** 10 (Lula, Pantón, Carmen, Abreboca, Silvino, Kamay Casa Gardel, Boulder Parque Chas, El Antojo, Bodegón Sahores, Doña Cocina), barrios Villa Ortúzar, Villa Urquiza, Boedo, Chacarita, Balvanera, Villa del Parque, Almagro. Total 871. Sin foto real (placa/referencia). Coordenadas de Silvino, Kamay y Carmen aproximadas: revisar. Meta 10x: 871 de 750 de base contada en lugares; sigue la cuenta de experiencias.
+- **Blog:** guía nueva `escape-rooms-en-buenos-aires` (6 salas, fuentes secundarias porque los sitios oficiales no abrían).
+- **Prioridades del analista:** tarea fija 7 (entretenimiento pago) atendida con la guía de escape rooms.
+- **Propuestas aprobadas:** ninguna; no hubo mejora de UX extra hoy.
+- **Propuestas nuevas:** #56 "Después de medianoche" en fin de año, #57 piletas con respuesta directa y FAQ, #58 plan de Reyes por WhatsApp.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Reporte de Boardbuster: el gráfico semanal es una línea desde que salió la tarjeta (29/12/2026, dueño)
+
+- **Dueño:** «Me gustaría que el gráfico semanal sea una timeline. El resto ok» y, al ver la primera versión (puntos sobre una raya): «debería ser
+  literalmente una línea semana a semana y que no arranque desde hoy, que arranque desde el primer momento».
+- **Cómo queda:** una línea que sube y baja, con el número de cada semana, desde el 16/12 hasta la última semana cerrada. Sin semanas futuras.
+- **Del 16 al 20/12 no hay vistas medidas:** la medición de la tarjeta en pantalla se sumó al sitio el 20/12 a la tarde, y Analytics no tiene ninguna antes
+  del 22/12. Esa semana lleva una marca sobre el eje, «Salió tu tarjeta, sin medir», y la línea
+  empieza en la primera semana medida: unirlas diría que subió de cero a 4. Tampoco van las visitas a páginas de los primeros reportes.
+- **Mail y PDF:** Gmail no admite SVG, así que en el mail la línea se arma con una tabla y bordes. El control revisa los números de las dos versiones.
+  El PDF se achica lo justo para entrar en una hoja.
+- **Sin mail aclaratorio:** el dueño prefiere mandar el reporte corregido el lunes 04/01, sin un mail aparte.
+
+## Cuatro planes con foto que muestra el plan (29/12/2026, dueño: «Cambiarlas»)
+
+- **Qué pasaba:** cuatro elegidos del finde y de Reyes tenían su foto bien puesta según las reglas, pero no contaba el plan: El Zanjón, una calle
+  cualquiera; PatinDay, una pista de atletismo; Blow Up, La Rural vacía; los buzones de Reyes, unos títeres.
+- **Fotos del lugar:** El Zanjón, sus galerías de ladrillo (banco `sala-el-zanjon`); los buzones, la foto de la ficha de El Viejo Buzón, con el buzón rojo.
+- **Fotos de la actividad, con aviso «Foto ilustrativa»:** PatinDay, un encuentro nocturno de rollers en un puerto (`plan-rollers`); Blow Up, una pileta de
+  pelotas con esferas y luces (`plan-inflables`). Son de Commons y no de esos eventos.
+- **Regla nueva:** si un plan se entiende por lo que se hace y no por la sala, su foto va en `PLAN_POOLS` (`src/photos/eventPhoto.ts`), antes que la de la sala.
+
+## Redes: las fotos del miércoles 30/12 se cambian antes de salir (29/12/2026, dueño: «doble chequea las fotos… tienen que ser las mejores»)
+
+- **Qué vio el dueño:** el video del 28/12 a las 12:30 (tres planes gratis) mostró la sala Casacuberta del Teatro San Martín en obra:
+  butacas envueltas y obreros con casco. La foto es de Commons, del ministerio de obras de la Ciudad, y ni el nombre ni la ficha lo decían.
+  El robot controla licencia, autor y tamaño; nadie miró la imagen.
+- **Teatro Liceo (30/12, 22:00):** salen la foto con la cartelera en blanco y las persianas bajas y la de la cartelera tapada; entran dos con
+  el teatro abierto y en cartel (Everton Zanella Alvarenga, CC BY-SA 2.0; Musicajamasoida, CC BY-SA 3.0). Las fechas ya no van sobre fondo liso.
+- **Parque Carlos Thays (30/12, 18:30):** la foto principal medía 490×367 y se estiraba casi cuatro veces. Ahora abre con los autitos del
+  Italpark, y cuando la voz habla de esculturas se ve una escultura (antes, una palmera). La voz ya no nombra a Minujín, Botero y
+  Basterretxea, porque no hay fotos libres de esas obras; los nombres siguen en el texto.
+- **Teatro Regio o Avenida (30/12, 15:30):** abre con las dos cúpulas; sale la entrada del Avenida con la persiana baja.
+
+## Redes: siguen las 6 por día en enero; 4 desde el 01/02/2027 (29/12/2026, dueño)
+
+- **Dueño:** «en enero ibamos a empezar por 4 publicaciones por día en redes sociales pero vamos a mantener las 6 hasta febrero». Reemplaza la baja
+  a 4 prevista para el 01/01/2027 (decisión del 13/12).
+- **Cómo queda:** hasta el 31/01/2027 inclusive, 08:00, 12:30, 15:30, 18:30, 20:30 y 22:00; desde el 01/02/2027, 08:00, 15:30, 18:30 y 22:00.
+- **Dónde:** una fecha en `CADENCIA` (`scripts/social/validate.mjs`); de ahí la toman el plan, la cobertura, las reservas y el parte. El reloj de
+  Cloudflare y `redes.yml` no cambian: ya disparan en todos los horarios.
+- **Textos:** agentes, skills y documentos decían cuatro fechas distintas (14/12, 01/01, 29/01 y 30/01). Ahora todos dicen lo mismo.
+- **El plan del 1/1** estaba armado con 4 turnos y ya tenía una pieza escrita (Famoso por barrio, 15:30), así que no se rehace solo: se le sumaron
+  las 12:30 y las 20:30 y lo demás quedó igual. Desde el 2/1 sale con 6 de entrada.
+- **Famoso por barrio** sigue siendo una por día, dentro de los turnos: en enero rota entre 12:30, 15:30, 18:30 y 20:30; desde febrero, 15:30 y 18:30.
+- **Falta:** pegar en la rutina del reel de las 12:30 y 20:30 el texto corregido de `docs/RUTINAS_NUBE.md` (hoy, si falta la pieza, se calla).
+- **Publicado** el 29/12 con el sí del dueño: «Publicalo» (PR 107).
+
+## Cambio de horarios del 31/12 y el 1/1 en redes (dueño, 29/12/2026)
+
+«Hacé el cambio.» La Ventana sale el jueves a las 15:30, para que se pueda reservar antes de su cena de las 20:00; Famoso por barrio,
+el jueves a las 20:30, con la familia reunida; y «A o B», el viernes 1 a las 15:30, un día antes de la función del sábado en Bar Mágico.
+Los videos ya armados se movieron tal cual; solo se arma La Ventana.
+
+## Toda corrección de un video queda escrita y vale para todos los moldes (dueño, 29/12/2026)
+
+«Documenta siempre todas las correciones que te hago para que no se vuelvan a repetir.» El error del nombre que contesta la
+pregunta ya se había corregido el 27/12, pero el freno quedó solo en «¿De qué barrio es?» y volvió con la Basílica de San José de
+Flores. Desde hoy cada corrección se escribe el mismo día en `docs/REDES_MOLDES.md` y en el brief de los moldes, rige para todos, y
+si se puede medir lleva un control que frena la pieza. Las cinco de hoy son las reglas 18 a 22.
 
 ## La foto de la guía de bowling (29/12/2026)
 
@@ -38,8 +170,8 @@
   es totalmente gratuito para jugar en familia y con amigos… Suma un botón de feedback… que la placa final sea chehagamos.com/juegos».
 - **Sitio:** la tarjeta dice «Gratis» en vez de «Beta». «Contanos cómo mejorarlo» está en el inicio y al terminar: nota de 1 a 5 y comentario
   opcional, sin pedir datos. Usa el mismo camino que «¿Valió la pena?» (evento `opinion_1` a `opinion_5` y mail).
-- **Redes, desde el 01/01/2027:** una por día dentro de los 4 turnos, 15:30 y 18:30 alternando; el 30 y el 31/12 ya estaban escritos. No se
-  suma un quinto turno: la regla de 4 h entre piezas no da. La arma un comando con los datos ya verificados del juego, así no puede inventar.
+- **Redes, desde el 31/12:** una por día dentro de los turnos del día, sin sumar uno; rota entre los del medio. El video de muestra gustó («Perfecto el
+  contenido») y el dueño lo adelantó al 31/12, con la familia reunida: reemplaza a «¿Empanadas o magia?», que se pasaba de largo. La arma un comando con los datos ya verificados del juego, así no puede inventar.
 - **Sin fotos de los famosos:** se usan las tarjetas del juego, el mapa real y una captura (regla: nada con personas reconocibles).
 
 ## Páginas duplicadas en Google: las tres eran planes que pasaron o cambiaron de dirección (29/12/2026)
@@ -130,6 +262,16 @@
 
 ## Pasaporte por barrios: definiciones del juego (desde el 27/12/2026; en Beta desde esa noche)
 
+- **Pasaporche va a ser un proyecto aparte** (dueño, 30/12: «separar absolutamente todo en otro lugar»): código, servidor, cuentas y mail propios, y después Android y iPhone.
+  Hagamos queda como está y los dos se siguen mandando gente con links. Queda preparado; no se separa hasta que el dueño lo pida.
+- **Pasaporche: registrarse es obligatorio** (dueño, 30/12: «No, no. Es obligatorio registrarse»). Compartir usa la sesión que la persona ya tiene.
+- **Pasaporche, todo logro se comparte** (dueño, 30/12: «todo lo que el usuario gana tiene que ser viralizado… que abra la aplicación que ya tiene logueada»):
+  Instagram y WhatsApp en cada hito, sin cuenta, y rachas desde 3 días seguidos.
+- **Pasaporche, el check-in primero** (dueño, 30/12: «Avanza con todo. Sólo que cuando obtenés el sello da la posibilidad de compartir… La idea es hacer
+  check-in para generar la sesión»): check-in apenas se abre, sella de una, contesta sobre el lugar elegido, «¿Qué tengo cerca?» con mapa, festejo con
+  compartir a la vista, aviso de sellos sin cuenta y aviso en el navegador de Instagram.
+- **Pasaporche, check-in en la calle** (dueño, 29/12, sobre el video: «Hacé las dos»): sin permiso de ubicación se explican los pasos para iPhone y
+  Android; «Te queda cerca» se dice solo hasta 1 km.
 - **Pasaporche, librito y menos vueltas** (dueño, 29/12, sobre el video): «no quiero ver más la palabra pasaporte, tiene que ser pasaporche»; los colores del sello
   «hay que explicarlo después»; «hacés 1, 2 y 3, estás participando»; lo que no se guarda «va en términos y condiciones»; nada de pestañas («un coso de
   Excel»): «cada hoja debería moverse como si fuera un librito». Hecho el mismo día. Reemplaza a «pasaporte porteño».

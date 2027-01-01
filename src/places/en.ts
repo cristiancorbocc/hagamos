@@ -64,6 +64,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'The founding square of Buenos Aires and the stage of its political history. Around it stand the Casa Rosada, the Cabildo, the Metropolitan Cathedral and the start of Avenida de Mayo, so a single walk covers four centuries.',
     tip: 'Walk on along Avenida de Mayo to the Congress: Café Tortoni and Palacio Barolo are on the way.',
   },
+  'nueva-pompeya': {
+    section: 'Sights and walks',
+    why: 'The neighborhood the poet Homero Manzi called the tango barrio, with a neo-Gothic sanctuary and the Alsina Bridge.',
+    about:
+      'The poet Homero Manzi called Nueva Pompeya a tango barrio, and the City presents it as the most tango-minded in Buenos Aires. Its icon is the neo-Gothic sanctuary of Nuestra Señora de Pompeya, at Esquiú and Sáenz, and another of its symbols is the Alsina Bridge over the Riachuelo.',
+    tip: 'Listen to the tango “Sur”, by Homero Manzi, before you go: the neighborhood feels different on foot. The sanctuary can be visited freely during its opening hours.',
+  },
+  'hipodromo-argentino-de-palermo': {
+    section: 'Sights and walks',
+    why: 'The historic Palermo racetrack, which turned 150 in 2026, for a classic day of horse racing.',
+    about:
+      'The Hipódromo Argentino de Palermo turned 150 in 2026. For the anniversary there were open days with live music, activities for children and food stalls during the Gran Premio República Argentina on May 1, with the grandstands full. It is a city classic for watching horse races up close.',
+    tip: 'Check the race calendar before you go and wear comfortable clothes for the grandstands; confirm the days and hours at the source.',
+  },
+  'la-estancia-asador-criollo': {
+    section: 'Where to eat',
+    why: 'A 1962 criollo grill on Lavalle with lamb and suckling pig turning on the spit; an Iconic Restaurant of the City.',
+    about:
+      'A criollo grill on Calle Lavalle, steps from the Obelisco, opened in November 1962 by Spanish immigrants. In the window you can see the lamb and the suckling pig turning on the criollo spit and, on the other side, the grill with short ribs, flank steak and offal. The City recognized it as an Iconic Restaurant.',
+    tip: 'It is on the pedestrian street Lavalle, a good place for grilled meat before or after a show downtown. Confirm days and hours at the source.',
+  },
+  'fogon-asado': {
+    section: 'Where to eat',
+    why: 'A Palermo Soho grill that serves asado as a tasting menu with wine pairing; recommended by the 2026 Michelin Guide.',
+    about:
+      'A grill in Palermo Soho that turns Argentine asado into a tasting menu, with a sommelier pairing each course. The Michelin Guide included it among the recommended restaurants in its 2026 Buenos Aires edition.',
+    tip: 'It is a tasting menu: book ahead and mention any dietary restrictions; confirm days, hours and the current menu at the source before you go.',
+  },
+  'marco-museo-arte-contemporaneo-la-boca': {
+    section: 'Museums',
+    why: 'A contemporary art museum in a protected 1913 art nouveau building in La Boca, with about 800 works.',
+    about:
+      'Founded in 2014 by the Fundación Tres Pinos, MARCO brings together about 800 works of contemporary art in two exhibition rooms of 700 m² in total. The building is a protected 1913 construction in art nouveau style with art deco elements, on Avenida Almirante Brown, in La Boca.',
+    tip: 'Combine it with Fundación Proa and the Vuelta de Rocha in the same afternoon. Confirm days and hours at the source.',
+  },
   'teatro-colon': {
     section: 'Theaters',
     why: 'One of the world’s great opera houses. Besides the performances, it offers guided tours.',
@@ -791,6 +826,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
     about:
       'It is the first home owned by Diego Maradona and his family, given to him by Argentinos Juniors when he turned 18. It is at Lascano 2257, steps from the stadium that now carries his name, and holds more than 3,000 original objects. The Buenos Aires Legislature declared it of Sports, Tourist and Cultural Interest.',
     tip: 'Make an afternoon of La Paternal: the house, the statue of Diego and the Argentinos stadium. Tickets are bought at the door or booked ahead; check the days at the source.',
+  },
+  'bar-sur': {
+    section: 'Bars, jazz and tango',
+    why: 'A small San Telmo tango bar open since 1967, with live shows and an optional intro lesson.',
+    about:
+      'Bar Sur opened in 1967 as a private club for friends and today is a tango house at Estados Unidos 299, in San Telmo. According to the city tourism site it runs three shows a day (except Sundays) with more than ten live artists, and you can choose just the show, dinner and show, show with an intro lesson, or dinner, show and lesson.',
+    tip: 'The room is small, so book ahead and check days and times at the source.',
+  },
+  'bar-britanico': {
+    section: 'Historic cafés',
+    why: 'A corner café from 1928 facing Parque Lezama, with its original oak paneling.',
+    about:
+      'A corner café facing Parque Lezama, open since 1928, that keeps its original oak paneling and much of its historic decor. It used to be called La Cosechera and took its current name from the English-speaking clientele of the area.',
+    tip: 'A good way to end a walk through Parque Lezama and San Telmo. Check days and hours at the source.',
+  },
+  'parque-de-la-costa': {
+    section: 'Day trips',
+    why: 'The best-known amusement park in Greater Buenos Aires, in Tigre, with roller coasters and family rides.',
+    about:
+      'The best-known amusement park in Greater Buenos Aires, in Tigre. According to its official site it has thrill rides, family rides, children’s rides and shows, and its passes include rain insurance.',
+    tip: 'Check on the official site which rides are under maintenance and buy only through the official channel. Combine it with a walk around the Delta.',
+  },
+  'teatro-ciego': {
+    section: 'Theaters',
+    why: 'Plays, dinners and experiences in total darkness, enjoyed through hearing, smell and taste.',
+    about:
+      'A pioneering theater where everything happens in the dark, with a team that includes people with visual disabilities. It offers plays, blind dinners, sensory experiences and shows for kids. A different night out for couples, friends or families.',
+    tip: 'Try the blind dinner: guessing what you are eating is part of the fun. Check the current shows on its website, which change often.',
+  },
+  'museo-del-humor': {
+    section: 'Museums',
+    why: 'Argentine graphic humor, from Clemente onward, in a historic house in the old town.',
+    about:
+      'The city museum devoted to graphic humor and comics reopened in 2026 in the Altos de Elorriaga, a historic house in Monserrat. It traces the history of Argentine graphic humor with drawings and themed exhibitions. For all ages.',
+    tip: 'Add it to a walk through the historic center: it is close to the Manzana de las Luces and Plaza de Mayo.',
   },
 };
 

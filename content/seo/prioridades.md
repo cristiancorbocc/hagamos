@@ -26,6 +26,48 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
    ferias de comida. Mismo control de siempre: demanda real, 6 lugares o más con fuente, y nada que repita
    `planes-distintos-en-buenos-aires` ni `bares-tematicos-y-ocultos-en-buenos-aires` (esas se mejoran, no se duplican).
 
+## 2026-12-31: alarma de indexación `/agenda/finde-6-y-7-de-febrero`
+
+"Rastreada: actualmente sin indexar" (último rastreo 24/12). En producción: 200, canónica propia, index/follow, 96 planes y en el sitemap. `/agenda/finde-13-y-14-de-febrero`, con los mismos enlaces (febrero-2027 y 48 fichas cada una), está indexada: es decisión de Google sobre una página a 37 días, no un error técnico. Faltaba el enlace natural (es el finde de Carnaval): sumado desde `/agenda/carnaval` y `/agenda/findes-largos`. No se pidió indexación (necesita el OK del dueño). Volver a mirar el 07/01 en `indexacion.json`.
+
+## 2026-12-31 (jueves): ronda diaria
+
+**Meta:** 1.689 sesiones en diciembre al 30/12 (765 orgánicas de Google/Bing, 475 de asistentes de IA, 353 directas, 65 de redes, 31 sin asignar). Ritmo de 7 días: 148 por día (sube desde 133); proyección 1.837 contra 2.000; hoy es el último día: no llega, cierra cerca del 90 %. Las IAs son 28 % del mes. Search Console (01/12 a 29/12), clics / impr. / pos.: feriado-8-de-diciembre 70 / 1.251 / 8,5; fin-de-ano 65 / 987 / 5,1 (CTR 6,6 %; "que hacer el 31 de diciembre en buenos aires" 11 clics, 88 impr., pos. 2,6); este-finde 54 / 938 / 8,5 (se mide el 10/01); piletas 24 / 1.016 / 8,8 (07/01); gratis 20 / 534 / 10,4 (08/01); finde-2-y-3-de-enero 19 / 219 / 5,3 (CTR 8,7 %); enero-2027 16 / 290 / 6,2; diciembre-2026 15 / 743 / 2 % (06/01); ano-nuevo 12 / 188 / 9,5. **Bing:** `bing.json` generado hoy, al día; volumen mínimo. Búsquedas internas: muestra 8 de 400 personas, no se usa.
+
+**Auditoría técnica:** 0 errores y 0 avisos (2.850 indexables, 2.807 en el sitemap): nada que cerrar.
+
+**GEO (WebSearch, 31/12):** para "qué hacer el Día de Reyes 6 de enero 2027 en Buenos Aires" salen Canal 26, Buenos Aires Secreta, El Economista, iProfesional (buzones rojos) y Meteored; casi todo es de enero de 2026 y nadie tiene la guía 2027. chehagamos.com no aparece todavía. Nuestra `/agenda/dia-de-reyes` ya tiene 158 actividades, buzones rojos y la FAQ "¿es feriado?" (no lo es, confirmado). Ventaja: frescura y fuente por plan; se mide el 07/01.
+
+**Cerré hoy:** técnica: nada (auditoría limpia). Datos: la descripción de las páginas de finde (`findeSummary`, `src/events/fechaSummary.ts`) suma cuántos planes son gratis cuando entra en 160 caracteres (p. ej. `/agenda/finde-2-y-3-de-enero`, pos. 5,3, CTR 8,7 %); se mide el 14/01. Ningún otro título se tocó: todos los de fechas están dentro de los 14 días.
+
+**Próximas 3:** (1) 03/01 y 04/01: medir `/agenda/ano-nuevo`, fin-de-ano y el blog de Carnaval; 06/01 diciembre-2026; 07/01 piletas y Reyes; (2) 13/01 `/agenda/gratis` con "esta semana" (M-3012); (3) calendario: Carnaval 8 y 9/02, San Valentín y hubs de entretenimiento pago y noche (tarea fija 7) con ≥ 6 lugares con fuente. Enero: la meta pasa a +20 % sobre diciembre (ver `goal.target`).
+
+**Bitácora:** el ritmo de 7 días subió de 133 a 148 y las IAs de 426 a 475 sesiones en el mes. `/agenda/fin-de-ano` llegó a 65 clics con pos. 5,1 y "que hacer el 31 de diciembre" pasó de 10 a 11 clics en pos. 2,6: la víspera concentra la demanda, y el fin de la fecha libera esa página hasta el año que viene. Las páginas de finde con el día exacto siguen rindiendo (8,7 % de CTR contra 2 % de las genéricas).
+
+## 2026-12-30 (miércoles): control de calidad y mejora de /agenda/gratis
+
+**Las 5 búsquedas con más impresiones** (30/11 a 28/12): «memphis bowling» 499 (pos. 10,6) → `/lugares/memphis-social-bowling`; «orno» 189 (8,5) → `/lugares/orno-pizzeria`; «eventos locales gratuitos esta semana» 128 (10,1, CTR 0,8 %) → `/agenda/gratis` (inferido); «bib gourmand buenos aires» 69 (6,6) → `/blog/bib-gourmand-buenos-aires`; «que hacer el 31 de diciembre en buenos aires» 63 (2,9, CTR 15,9 %) → `/agenda/fin-de-ano`. Las dos fichas se buscan por el nombre del lugar: no se tocan (SA-09).
+
+**Preguntas tipo IA (WebSearch, 30/12).** Pendientes, por prioridad:
+
+1. «planes gratis en Buenos Aires esta semana»: no nos citan; salen El Economista, Bairessecreta, actividadesbsas, Quevibra, eqradio y Vamos Eventos (todos con las fechas de la semana o "hoy" en la página). Hecho hoy: `/agenda/gratis` pasa a "Eventos gratis en Buenos Aires esta semana (30/12 al 5/01)"; experimento M-3012, lectura 13/01.
+2. «qué hacer hoy en Buenos Aires»: no nos citan; salen Eventbrite, Quevibra (la que usa la respuesta: planes de hoy con hora y "Gratis"), actividadesbsas, festscanner, vamosplan, plansobrio, planazo y Vamos Eventos. Pendiente: que `/agenda/hoy` muestre en las primeras líneas 3 planes de hoy con hora y lugar (hoy `searchConsole`: "que hacer hoy en buenos aires" 29 impr., pos. 14).
+3. «qué hacer el 31 de diciembre en Buenos Aires 2026»: nos citan (`/agenda/fin-de-ano`, 6º enlace). Delante: Página12, Time Out, El Destape, argentina4u y buenosairesconnect. Nada que hacer antes del 31.
+
+## 2026-12-30 (miércoles): ronda diaria
+
+**Meta:** 1.535 sesiones en diciembre al 29/12 (695 orgánicas de Google/Bing, 426 de asistentes de IA, 326 directas, 63 de redes, 25 sin asignar). Ritmo de 7 días: 133 por día (sube desde 122); proyección 1.801 contra la meta de 2.000; faltan unas 233 por día y quedan 2 días: no llega, cerca del 90 %. Las IAs ya son 28 % del mes. Search Console (30/11 a 28/12), clics / impr. / pos.: feriado-8-de-diciembre 70 / 1.250 / 8,5; fin-de-ano 53 / 801 / 5,1 (CTR 6,6 %; "que hacer el 31 de diciembre en buenos aires" 10 clics, pos. 2,9); este-finde 52 / 898 / 8,6 (se mide el 10/01); piletas 23 / 1.001 / 8,8 (07/01); gratis 20 / 521 / 10,4 (08/01); enero-2027 16 / 290 / 6,2; diciembre-2026 14 / 727 / 1,9 % (06/01); finde-2-y-3-de-enero 14 / 148 / 9,5 % (pos. 4,6). **Bing:** `bing.json` generado hoy, al día; volumen mínimo (18 clics, 502 impr. en 28 días).
+
+**Auditoría técnica:** 0 errores y 2 avisos al arrancar (2.752 indexables, 2.709 en el sitemap): descripciones repetidas en las funciones de "Exploratorio Moderno" y "Las tres ecologías" (Museo Moderno), cuyo título largo hacía caer la descripción a la versión sin fecha. Quedó en 0.
+
+**GEO (WebSearch, 30/12):** para "qué hacer el 1 de enero 2027 en Buenos Aires" salen guías de enero de 2026 (Time Out, Meteored, Canal 26) y Buenos Aires Herald (transporte con horario de feriado); nadie tiene una guía propia del 1/01/2027, y chehagamos.com no aparece todavía. Nuestra `/agenda/ano-nuevo` ya titula con "1 de enero de 2027" y trae 62 planes con fuente: la ventaja es la frescura; se mide el 03/01 con la demanda del día.
+
+**Cerré hoy:** técnica: `descripcionFicha` (`src/seo/meta.ts`) ahora suma "Función del dd/mm" también cuando el título es largo (clip a 160 menos la fecha); 0 descripciones repetidas. Datos: medición de los títulos de fechas (todos dentro de sus 14 días, ninguno se toca) y GEO del 1 de enero; sin cambios de títulos porque lo que se podía medir ya sube solo.
+
+**Próximas 3:** (1) 03/01 y 04/01: medir `/agenda/ano-nuevo`, fin-de-ano y el blog de Carnaval; 06/01 diciembre-2026 (1,9 %); 07/01 piletas; (2) 13/01 `/agenda/gratis` con "esta semana" (M-3012, hecho el 30/12); (3) fechas: Reyes (5/01, ya con planes), Carnaval 8 y 9/02 y San Valentín con fuente.
+
+**Bitácora:** el ritmo de 7 días pasó de 122 a 133 y las IAs de 378 a 426 sesiones en el mes. `/agenda/fin-de-ano` sumó 13 clics en un día (40 a 53) con pos. 5,1: la víspera concentra la demanda. Un título largo de actividad con funciones repetidas era la causa de las descripciones duplicadas: ahora se desambigua con la fecha.
+
 ## 2026-12-29 (martes): ronda diaria
 
 **Meta:** 1.409 sesiones en diciembre al 28/12 (646 orgánicas de Google/Bing, 378 de asistentes de IA, 302 directas, 60 de redes, 23 sin asignar). Ritmo de 7 días: 122 por día (sube desde 110); proyección 1.775 contra la meta de 2.000; faltan unas 197 por día y quedan 3 días: no llega, cerca del 89 %. Las IAs ya son 27 % del mes (378). Search Console (hasta el 27/12), clics / impr. / pos.: feriado-8-de-diciembre 70 / 1.249 / 8,5; `/agenda/este-finde` 52 / 897 / 8,6 (se mide el 10/01); fin-de-ano 40 / 599 / 5,0 (CTR 6,7 %); piletas 23 / 986 / 8,8 (07/01); gratis 20 / 510 / 10,3 (08/01); enero-2027 14 / 249 / 6,0; diciembre-2026 13 / 641 / 2,0 % (06/01); `/agenda/finde-2-y-3-de-enero` 12 / 92 / 13 % (pos. 4,8). **Bing:** `bing.json` generado hoy (29/12), al día; volumen mínimo.

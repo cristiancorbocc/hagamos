@@ -35,17 +35,6 @@
   },
   "asa": {
    "medida": [
-    3600,
-    2400
-   ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-13249932",
-   "fuente": "Pexels",
-   "lugar": null
-  },
-  "car": {
-   "medida": [
     3624,
     2400
    ],
@@ -66,47 +55,80 @@
    "fuente": "Pexels",
    "lugar": null
   },
-  "pi3": {
-   "medida": [
-    1600,
-    2400
-   ],
-   "autor": "Pexels",
-   "lic": "licencia Pexels",
-   "archivo": "pexels-5056863",
-   "fuente": "Pexels",
-   "lugar": null
-  },
   "fer": {
    "medida": [
-    1600,
+    1347,
     2400
    ],
    "autor": "Pexels",
    "lic": "licencia Pexels",
-   "archivo": "pexels-2460457",
+   "archivo": "pexels-13246779",
    "fuente": "Pexels",
    "lugar": null
   },
   "fe2": {
    "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-34233503",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "le1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-9621275",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "le2": {
+   "medida": [
     1600,
     2400
    ],
    "autor": "Pexels",
    "lic": "licencia Pexels",
-   "archivo": "pexels-17191515",
+   "archivo": "pexels-31545665",
    "fuente": "Pexels",
    "lugar": null
   },
-  "caf": {
+  "le3": {
    "medida": [
-    1607,
-    2400
+    2400,
+    1600
    ],
    "autor": "Pexels",
    "lic": "licencia Pexels",
-   "archivo": "pexels-20774827",
+   "archivo": "pexels-33397990",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "cu1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-2210543",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "cu2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-976862",
    "fuente": "Pexels",
    "lugar": null
   }

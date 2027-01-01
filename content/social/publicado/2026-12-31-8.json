@@ -1,0 +1,40 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-31T23:30:00.590Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7725614003577358343",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-31T23:30:02.495Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1553117143584339",
+    "url": "https://www.facebook.com/reel/1553117143584339",
+    "format": "reel",
+    "at": "2026-12-31T23:30:15.194Z",
+    "texto_final": "¿En qué barrio se crió Carlos Bianchi? ¿Y Tita Merello y Pepe Soriano?\nTres rondas, tres opciones y tres segundos para contestar. Hoy que la familia está reunida, es el juego para la sobremesa. Es una ronda de Famoso por barrio, nuestro juego totalmente gratis para jugar en familia y con amigos: de 2 a 4 equipos, en el celular o la compu y sin registrarse. ¿Qué tanta cultura porteña tenés? https://www.chehagamos.com/fb/juegos",
+    "link_final": "https://www.chehagamos.com/fb/juegos"
+  },
+  "youtube": {
+    "id": "fmYb6EdtAY8",
+    "url": "https://www.youtube.com/shorts/fmYb6EdtAY8",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-31T23:30:18.675Z",
+    "titulo": "¿En qué barrio se crió Carlos Bianchi? #Shorts",
+    "huella": "chehagamos-2026-12-31-8",
+    "texto_final": "¿En qué barrio se crió Carlos Bianchi? ¿Y Tita Merello y Pepe Soriano? Tres rondas, tres opciones y tres segundos para contestar.\n\nEs una ronda de Famoso por barrio, nuestro juego totalmente gratis para jugar en familia y con amigos: de 2 a 4 equipos, en el celular o la compu y sin registrarse. https://www.chehagamos.com/juegos\n\nMúsica: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #juegoenfamilia #trivia",
+    "link_final": "https://www.chehagamos.com/juegos",
+    "corte": "youtube",
+    "portada": false,
+    "lista": "Finde en CABA"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-25-7 (2026-12-25)",
+    "at": "2026-12-31T23:30:21.060Z"
+  }
+}

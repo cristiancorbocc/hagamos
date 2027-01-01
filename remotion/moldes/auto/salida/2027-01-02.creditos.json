@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "cg": {
+   "medida": [
+    1767,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Coghlan, Chimenea cloacal.jpg"
+  },
+  "ca1": {
+   "medida": [
+    2559,
+    1439
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Tótem Plaza Canadá Retiro Torre Monumental.jpg"
+  },
+  "ca2": {
+   "medida": [
+    2400,
+    1804
+   ],
+   "autor": "Carlos Ravazzani",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "ESTACION RETIRO (1).JPG"
+  },
+  "cg2": {
+   "medida": [
+    2400,
+    1793
+   ],
+   "autor": "Fernando Martello",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Plazoleta en coghlan buenosaires.jpg"
+  },
+  "ba1": {
+   "medida": [
+    2512,
+    1434
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Barrancas de Belgrano faroles.jpg"
+  },
+  "ba2": {
+   "medida": [
+    2400,
+    1798
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Plaza Belgrano Glorieta.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Jet Fueled Vixen",
+  "credito": "Música: «Jet Fueled Vixen», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

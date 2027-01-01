@@ -231,6 +231,10 @@
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/1601-velvedere-mar-del-plata-6984": {
+    "leida": "2026-12-31",
+    "resultado": "fuera de CABA (Mar del Plata)"
+  },
   "https://events.flashpass.com.ar/eventos/1601-wasabi-fest-en-san-clemente-6405": {
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
@@ -347,6 +351,10 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/after-ano-nuevo-835": {
+    "leida": "2026-12-30",
+    "resultado": "fuera de CABA (San Carlos de Bariloche)"
+  },
   "https://events.flashpass.com.ar/eventos/after-beach-5967": {
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
@@ -401,6 +409,10 @@
   },
   "https://events.flashpass.com.ar/eventos/ano-nuevo-mata-3112-3121": {
     "leida": "2026-12-21",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/ano-nuevo-open-air-6214": {
+    "leida": "2026-12-30",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/apertura-de-temporada-3554": {
@@ -556,12 +568,16 @@
     "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/coral-studio-09-01-760": {
-    "leida": "2026-12-24",
-    "resultado": "ok"
+    "leida": "2026-12-31",
+    "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/corona-sunsets-1483": {
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/cris-gasparini-en-el-emergente-almagro-presenta-los-dias-despues-nuevo-album-5532": {
+    "leida": "2026-12-30",
+    "resultado": "sin localidad"
   },
   "https://events.flashpass.com.ar/eventos/culto-after-beach-bqe-3451": {
     "leida": "2026-12-23",
@@ -658,6 +674,10 @@
   "https://events.flashpass.com.ar/eventos/gaspar-benegas-acustico-neuquen-3139": {
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/gustavo-valiente-y-felipe-sanchez-zamorano-en-kauai-367": {
+    "leida": "2026-12-30",
+    "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/halley-experience-new-year-8815": {
     "leida": "2026-12-24",
@@ -763,6 +783,10 @@
     "leida": "2026-12-22",
     "resultado": "ok"
   },
+  "https://events.flashpass.com.ar/eventos/legendaria-abasto-0901-yarara-herida-de-tiempo-912": {
+    "leida": "2026-12-30",
+    "resultado": "sin localidad"
+  },
   "https://events.flashpass.com.ar/eventos/legendaria-abasto-especial-navidad-2612-banda-sorpresa-funes-tatu-carreta-4769": {
     "leida": "2026-12-24",
     "resultado": "sin localidad"
@@ -778,6 +802,10 @@
   "https://events.flashpass.com.ar/eventos/llego-ano-nuevo-5001": {
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/luminal-experience-open-air-creta-terrace-sabado-09-enero-creta-buenos-aires-2984": {
+    "leida": "2026-12-30",
+    "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/lunes-0401-bqe-beach-2027-996": {
     "leida": "2026-12-22",
@@ -813,6 +841,42 @@
   },
   "https://events.flashpass.com.ar/eventos/mare-4969": {
     "leida": "2026-12-21",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/margarita-domingo-0301-dj-tao-9444": {
+    "leida": "2026-12-30",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/margarita-domingo-1001-show-pinky-sd-7428": {
+    "leida": "2026-12-30",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/margarita-jueves-0701-show-bm-terrazas-picantes-74": {
+    "leida": "2026-12-30",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/margarita-jueves-1401-show-doble-p-terrazas-picante-3279": {
+    "leida": "2026-12-30",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/margarita-miercoles-2001-la-tincho-fierro-8090": {
+    "leida": "2026-12-30",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/margarita-miercoles-2401-la-juntada-de-los-artistas-7936": {
+    "leida": "2026-12-30",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/margarita-nye-2027-395": {
+    "leida": "2026-12-30",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/margarita-sabado-0201-lanzamiento-temporada-2027-9735": {
+    "leida": "2026-12-30",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/margarita-viernes-0101-los-viernes-no-fallan-2819": {
+    "leida": "2026-12-30",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/mariano-mellino-5449": {
@@ -868,16 +932,20 @@
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/moscu-garden-open-air-sabado-02-enero-moscu-buenos-aires-8548": {
-    "leida": "2026-12-24",
-    "resultado": "ok"
+    "leida": "2026-12-31",
+    "resultado": "sin fecha de inicio"
+  },
+  "https://events.flashpass.com.ar/eventos/moscu-garden-open-air-sabado-09-enero-moscu-buenos-aires-7452": {
+    "leida": "2026-12-30",
+    "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/motinha-958": {
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/musicplace-pres-the-first-dance-nye-post-brindis-olympo-sky-vie-1-de-diciembre-5176": {
-    "leida": "2026-12-23",
-    "resultado": "ok"
+    "leida": "2026-12-30",
+    "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/navidad-2026-5706": {
     "leida": "2026-12-21",
@@ -995,6 +1063,10 @@
     "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/nye-27-seven-x-bronx-bronx-beach-total-white-897": {
+    "leida": "2026-12-30",
+    "resultado": "sin localidad"
+  },
   "https://events.flashpass.com.ar/eventos/oak-by-point-7354": {
     "leida": "2026-12-23",
     "resultado": "sin localidad"
@@ -1027,6 +1099,10 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/point-en-oak-pde-4714": {
+    "leida": "2026-12-30",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/pontal-boat-7779": {
     "leida": "2026-12-27",
     "resultado": "fuera de CABA (Río de Janeiro)"
@@ -1038,6 +1114,10 @@
   "https://events.flashpass.com.ar/eventos/pontal-rio-afrik-28-dic-7300": {
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/posters-guns-n-roses-acdc-y-foo-fighters-76": {
+    "leida": "2026-12-31",
+    "resultado": "sin localidad"
   },
   "https://events.flashpass.com.ar/eventos/progressive-sushi-ii-8134": {
     "leida": "2026-12-23",
@@ -1062,6 +1142,10 @@
   "https://events.flashpass.com.ar/eventos/reggaeton-night-fiebre-4397": {
     "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/rey-garufa-y-sus-timadores-mar-de-ajo-8424": {
+    "leida": "2026-12-30",
+    "resultado": "fuera de CABA (Mar de Ajó)"
   },
   "https://events.flashpass.com.ar/eventos/rubia-after-beach-8068": {
     "leida": "2026-12-24",
@@ -1102,6 +1186,10 @@
   "https://events.flashpass.com.ar/eventos/solace-4102": {
     "leida": "2026-12-25",
     "resultado": "ok"
+  },
+  "https://events.flashpass.com.ar/eventos/spotligth-4388": {
+    "leida": "2026-12-31",
+    "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/summer-navidena-noche-de-regueton-y-cumbia-vieja-9906": {
     "leida": "2026-12-23",
@@ -1347,6 +1435,10 @@
     "leida": "2026-12-28",
     "resultado": "sin fecha de inicio"
   },
+  "https://events.flashpass.com.ar/eventos/the-last-dance-2026-2275": {
+    "leida": "2026-12-31",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/the-last-dance-7576": {
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
@@ -1354,6 +1446,10 @@
   "https://events.flashpass.com.ar/eventos/tinto-8286": {
     "leida": "2026-12-23",
     "resultado": "sin localidad"
+  },
+  "https://events.flashpass.com.ar/eventos/tobias-gerard-x-melli-sabado-0201-the-family-8395": {
+    "leida": "2026-12-30",
+    "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/tributo-viejas-locas-intoxicados-21-9758": {
     "leida": "2026-12-24",
@@ -1365,6 +1461,10 @@
   },
   "https://events.flashpass.com.ar/eventos/tropilla-la-mercedina-domingo-21022027-5169": {
     "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/under-rail-sunset-electronica-3516": {
+    "leida": "2026-12-30",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/universitaria-new-year-27-moscu-creta-buenos-aires-jueves-31-diciembre-copia-7703": {
@@ -1684,7 +1784,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/mas-musica-en-cafe-berlin-2027-03-14-20-00-00-0300": {
-    "leida": "2026-12-23",
+    "leida": "2026-12-30",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/micaela-blanco-y-banda-en-ccnu": {
@@ -1701,6 +1801,10 @@
   },
   "https://livepass.com.ar/events/mike-stern-band-en-cafe-berlin-2027-03-13-20-30-00-0300": {
     "leida": "2026-12-28",
+    "resultado": "ok"
+  },
+  "https://livepass.com.ar/events/mike-stern-band-en-cafe-berlin-2027-03-13-20-30-00-0300-2027-03-13-23-30-00-0300": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/mir-nicolas-en-club-re-quilmes": {
@@ -1780,7 +1884,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/rita-cortese-en-cafe-berlin-2027-02-06-20-30-00-0300": {
-    "leida": "2026-12-23",
+    "leida": "2026-12-30",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/rodrigo-manigot-en-cafe-berlin": {
@@ -1888,11 +1992,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/1950-chicago-blues": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/a-ciegas-gourmet-el-bar-de-don-martinez": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/abrochadora-despide-el-ano": {
@@ -1900,7 +2004,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/accidente-geografico": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/adrian-lacroix-nomad": {
@@ -1913,6 +2017,14 @@
   },
   "https://teatrina.com/obras/after-apps": {
     "leida": "2026-12-26",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/after-hours-una-mas-y-nos-vamos": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/after-party-2027": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/alan-madanes": {
@@ -1940,15 +2052,19 @@
     "resultado": "sin hora publicada"
   },
   "https://teatrina.com/obras/amelita-baltar-en-vivo": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/americo-bellotto-y-amigos": {
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/amor-inesperado": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/amores-toxicos-stand-up": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/amy-y-elvis-night-by-marilia-camposs": {
@@ -1992,7 +2108,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/atr-sabado-2-de-enero": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/atr-sabado-23-de-enero": {
@@ -2008,7 +2124,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/atr-sabado-9-de-enero": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/avatar": {
@@ -2016,11 +2132,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/avengers-doomsday": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/azotador-thrash-metal-desde-bolivia": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/baglietto-vitale-279b14": {
@@ -2032,7 +2148,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/baile-social-con-fondo-de-olla-band": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/bajotierra": {
@@ -2040,7 +2156,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/baldomero-cadiz-la-noche-flamenca": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/ballet-of-lights-la-bella-durmiente-en-un-espectaculo-deslumbrante": {
@@ -2048,7 +2164,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/banda-thoto-y-dale-que-sigue": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/baraka": {
@@ -2060,7 +2176,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/bebop-big-band-lunes-de-enero": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/bebop-big-band-o-lunes-de-diciembre": {
@@ -2069,6 +2185,10 @@
   },
   "https://teatrina.com/obras/bebop-big-band-o-lunes-de-febrero": {
     "leida": "2026-12-26",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/bebop-mood": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/bebop-ryb-collective-miercoles-de-diciembre": {
@@ -2116,7 +2236,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/boccanera-de-elia-tango": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/bonilla-dice-cosas": {
@@ -2276,7 +2396,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/caro-zbogar-en-cervelar": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/casi-presente-agustina-aguilar": {
@@ -2288,7 +2408,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/celibato-que-llegue-el-tiempo-de-amar": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/chapeaux-en-vivo": {
@@ -2300,7 +2420,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/charango-flow": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/chet-baker-sings-ba-jazz-experience": {
@@ -2308,7 +2428,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/chispazo-a-medianoche": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/cielo-razzo-de-verano-en-la-trastienda": {
@@ -2319,8 +2439,16 @@
     "leida": "2026-12-28",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/club-69-o-9-ene-en-niceto-club-18-anos": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/club-69-o-ano-nuevo-en-niceto-club-18-anos": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/club-kid-651cef": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/coltrane-50s": {
@@ -2331,8 +2459,16 @@
     "leida": "2026-12-28",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/con-la-nuestra": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/corey-harris-un-viaje-a-las-raices-del-blues": {
     "leida": "2026-12-26",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/corte-hasta-que-digan-accion": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/cosmic-funk-tributo-a-jamiroquai-0a2c9e": {
@@ -2344,7 +2480,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/cuando-la-esperanza-no-alcanza": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/cuarteto-vega-cimino-lucero-ponsard": {
@@ -2367,6 +2503,10 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/cumple-after-roca": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/dame-tu-mano-2027-shaila-da-skate-asphix": {
     "leida": "2026-12-27",
     "resultado": "ok"
@@ -2380,23 +2520,35 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/dario-sztajnszrajber-soledad-barruti-los-dioses-del-amor": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/de-caro-a-la-cacerola": {
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/de-humahuaca-con-amor": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/deborah-dixon-y-luciana-palacios-juntas": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/deconstruccion-express": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/desencantos-presenta-todo-este-verano": {
     "leida": "2026-12-26",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/desenfreno-sexual": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/desorden-en-niceto-bar-2-de-enero": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/dmitry-spirin-tarakany-35-anos": {
@@ -2412,11 +2564,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/dos-pa-dos": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/dos-patronas": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/duelo-criollo": {
@@ -2424,7 +2576,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/duna-parte-tres": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/edelweiss-orchestra-en-cafe-berlin": {
@@ -2436,7 +2588,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/ekathe-y-palta-y-the-mood-en-niceto-club": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/el-alucinante-viaje-de-patricio-rey-y-sus-redonditos-de-ricota": {
@@ -2448,7 +2600,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/el-circuito-espacio-escenico-abierto": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/el-club-de-los-27": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/el-doctor": {
@@ -2460,7 +2616,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/el-escritor-de-todas-las-cosas": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/el-estado-de-la-union": {
@@ -2487,8 +2643,12 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/el-lado-oscuro-del-arcoiris": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/el-loco-y-la-camisa": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/el-mercado-de-todo-amor-julieta-diaz-y-gloria-carra": {
@@ -2511,6 +2671,10 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/el-raquetazo-del-profe": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/el-revuelo": {
     "leida": "2026-12-26",
     "resultado": "ok"
@@ -2528,11 +2692,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/elizabeth-karayekov-big-band-clasicos-del-pop-y-el-rock-a-ritmo-de-swing": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/ella-joe-y-friends-a-swinging-new-year": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/ellas-para-siempre-en-cafe-berlin": {
@@ -2548,7 +2712,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/en-movimiento-stand-up": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/encuentro-metalero-solidario-2027": {
@@ -2572,19 +2736,19 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/espectaculo-de-tango-el-aljibe": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/espectaculo-de-tango-en-cafe-de-los-angelitos": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/espectaculo-de-tango-en-el-querandi": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/espectaculo-de-tango-en-el-viejo-almacen": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/espejitos-de-colores": {
@@ -2612,7 +2776,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/ever-green-canciones-para-siempre": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/extremos": {
@@ -2624,7 +2788,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/fabrizio-diaz-y-asi-de-una": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/family-rescue": {
@@ -2636,7 +2800,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/feliz-1997": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/fenix-jazz-band-classics": {
@@ -2663,8 +2827,12 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/festival-smooth": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/fiesta-505-arctic-monkeys-vs-the-strokes": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/fiesta-back-to-the-80s-vs-90s": {
@@ -2683,6 +2851,10 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/fiesta-redonda-homenaje-ricotero": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/fiesta-reset": {
     "leida": "2026-12-26",
     "resultado": "ok"
@@ -2692,11 +2864,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/fin-de-ano-en-el-querandi": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/fin-del-mundo": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/flamenco-en-el-teatro-astral": {
@@ -2713,6 +2885,10 @@
   },
   "https://teatrina.com/obras/frama": {
     "leida": "2026-12-26",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/franceschinostrowskidutilcarl-standards-session": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/freya-skye-stars-aligne-tour": {
@@ -2732,23 +2908,31 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/gala-tango-show-de-tango-y-folclore": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/gala-tango-show-los-mejores-tangos-de-buenos-aires": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/galneryus-the-cry-echoes-through-the-sky": {
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/gatubela": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/geoff-tate-operation-mindcrime-the-final-chapter": {
     "leida": "2026-12-27",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/goats-fest": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/golpe-de-suerte": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/gonzalo-rodolico-improvisa-con": {
@@ -2800,7 +2984,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/hechizo-bienvenidos-a-hexe": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/hermanados": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/hilda-lizarazu-en-cafe-berlin": {
@@ -2840,7 +3028,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/indignas": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/inflechable": {
@@ -2880,7 +3068,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/jazz-n-beatles": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/joe-fernandez-stand-up-astrologico": {
@@ -2892,7 +3080,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/john-lennon-y-el-ultimo-dodo": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/jorge-fandermole-presenta-tiempo-y-lugar": {
@@ -2940,7 +3128,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/junior-y-la-locura-bailable": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/junta-gratis": {
@@ -2960,7 +3148,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/katseye-the-tribute-experience": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/kauce-debuta-en-feliza": {
@@ -2968,7 +3156,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/kelt-mara-v-y-segundo-milenio-en-liverpool-club": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/kench-navidad": {
@@ -2992,11 +3180,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-bomba-de-tiempo": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-bumm": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-cama-rota": {
@@ -3008,7 +3196,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-caverna": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-changa-de-papa-noel": {
@@ -3024,7 +3212,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-gatera": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-hereje": {
@@ -3048,7 +3236,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-musica-de-wayne-shorter": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-navidad-de-la-familia-garcia": {
@@ -3056,7 +3244,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-nisman-night-tato-broda": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-noche-de-magali": {
@@ -3068,7 +3256,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-positiva-y-ruben-kfu": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-pulga-en-la-oreja": {
@@ -3092,7 +3280,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-ventana-show-de-tango-y-folclore": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/la-verdad-de-los-mentirosos": {
@@ -3112,7 +3300,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/las-caidas-del-country": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/las-gratitudes": {
@@ -3139,6 +3327,14 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/legendaria-abasto-yararas-y-herida-de-tiempo": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/lemon-palooza": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/leo-masliah-en-cafe-berlin": {
     "leida": "2026-12-26",
     "resultado": "ok"
@@ -3163,8 +3359,16 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/lo-que-se-hereda-no-se-roba": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/lo-quiero-ya": {
     "leida": "2026-12-26",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/lola-milonga": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/los-39-escalones": {
@@ -3176,7 +3380,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/los-amarres-un-hechizo-especial": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/los-charros": {
@@ -3200,7 +3404,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/lu-galiano-y-marian-grimi": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/lucas-lauriente": {
@@ -3208,7 +3412,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/lucas-sequeira-y-la-lovely-band": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/lucho-pellegrini-new-orleans-party-trasnoche": {
@@ -3236,7 +3440,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/luz-marmer-canta-a-ellington-y-strayhorn": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/mala-praxis-o-show-de-stand-up": {
@@ -3244,7 +3448,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/malas-lenguas": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/malena-levin-presenta-campanas": {
@@ -3256,7 +3460,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/malosetti-trio-66e7ca": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/malviajeras": {
@@ -3296,7 +3500,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/martina-liviero-y-ramiro-farb": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/massacre-rave": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/matias-castiglioni": {
@@ -3308,7 +3516,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/menos-lunes-stand-up": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/mercedes-morano-a-chance-on-love-new-album-release-jazz-series": {
@@ -3316,11 +3524,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/mestiza-portena": {
-    "leida": "2026-12-26",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/mi-amiga-la-oscuridad": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/mi-noche-con-dicaprio": {
@@ -3328,7 +3536,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/michelangelo-legend-show-de-tango-y-folclore": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/miles-classics": {
@@ -3340,11 +3548,19 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/milonga-nuestra": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/milviernes-lady-ant-yami-carlomagno-en-niceto-bar": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/mingus-reversionado": {
     "leida": "2026-12-26",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/mira-lo-que-es": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/miramar": {
@@ -3356,7 +3572,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/modo-stand-up-verano-2027": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/momo-rey": {
@@ -3368,11 +3584,19 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/musica-en-total-oscuridad-con-parlantes-holofonicos": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/musica-popular-de-brasil": {
     "leida": "2026-12-26",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/nadie-pregunta-y-el-duelo-de-marsias": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/nanutria-opiniones-varias": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/nat-king-cole-greatest-hits": {
@@ -3408,19 +3632,23 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/noche-de-jam-en-nempla": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/noche-de-jazz": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/noche-sensorial": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/odd-man-out": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/ojos-de-gata": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/one-piece-music-symphony": {
@@ -3443,6 +3671,10 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/pablo-angeli-catarsis-con-carmen": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/pablo-cordonet": {
     "leida": "2026-12-26",
     "resultado": "ok"
@@ -3452,7 +3684,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/palacio-tango-show-de-tango": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/parker-mood": {
@@ -3464,7 +3696,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/pedro-aguilar-en-niceto-piano-bar": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/pedro-saborido-y-miguel-rep-terapia-peronistica-y-charly-para-soportar-estos-dias": {
@@ -3480,11 +3712,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/piazzolla-atmosferas": {
-    "leida": "2026-12-27",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/piazzolla-tango-show-buenos-aires": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/picca-carmona-quaglia": {
@@ -3523,6 +3755,14 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/quartet": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/que-ves-tributo-a-divididos": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/queen-del-chaco": {
     "leida": "2026-12-26",
     "resultado": "ok"
@@ -3536,11 +3776,15 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/rea-milonga": {
-    "leida": "2026-12-26",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/real-deal-chicago-blues": {
     "leida": "2026-12-27",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/reggaeton-night-vol-lll-en-niceto-bar": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/richard-coleman": {
@@ -3551,8 +3795,12 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/rockstar-fest": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/rojo-tango": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/ruben-goldin-y-adrian-abonizio": {
@@ -3571,6 +3819,10 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/russell-kranes-andres-chirulnicoff-martin-vicente": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/s3nyorit4-monserrat-y-sai-baba-y-los-7-corazones-del-amor": {
     "leida": "2026-12-26",
     "resultado": "ok"
@@ -3580,7 +3832,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/sade-y-jazz": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/samurai-o-la-musica-de-djavan-o-mastrostefano-rodriguez-ciminelli-fares-rotunno": {
@@ -3604,7 +3856,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/se-lo-que-hiciste-en-el-viaje-de-egresados": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/self-titled-sunset-festival": {
@@ -3620,11 +3872,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/senor-tango-show": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/sensaciones-de-tango-en-cafe-tortoni": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/serrat-a-la-carta": {
@@ -3632,11 +3884,15 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/sesiones-de-vinilo-en-878": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/sex": {
     "leida": "2026-12-27",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/sexologa-a-domicilio": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/sexualizarte": {
@@ -3647,16 +3903,24 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/simulacro-stand-up-9f098c": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/sin-escape": {
     "leida": "2026-12-28",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/sin-garantia": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/sin-medio-campo": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/sinatra-and-friends-blackie-nights": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/sinatra-swings": {
@@ -3692,7 +3956,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/sonido-360": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/soy-isha-una-historia-muchas-voces": {
@@ -3712,11 +3976,11 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/suavecita": {
-    "leida": "2026-12-26",
+    "leida": "2026-12-31",
     "resultado": "sin hora publicada"
   },
   "https://teatrina.com/obras/sueltame-si-puedes": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/summer-camp-music-with-strangers-olivia-de-barrio-y-chicos-crema": {
@@ -3752,7 +4016,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/tango-gitano-milonga-de-los-domingos": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/tango-porteno-show-de-tango": {
@@ -3760,15 +4024,15 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/tango-porteno-tango-show": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/tangotica": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/tardes-de-opera": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/tatiana-caraccia-trio": {
@@ -3792,7 +4056,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/the-blues-brothers-x-choco-mike-o-new-year-blues-resolution": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/the-blues-story-from-40s-to-80s-o-bebop-summer-blues-sessions-vol-3-o-hosted-by-blues-crew": {
@@ -3800,7 +4064,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/the-ella-fitzgerald-songbook-barbie-martinez-y-roman-ostrowski-trio": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/the-frank-sinatra-songbook-barbie-martinez-y-roman-ostrowski-trio": {
@@ -3832,7 +4096,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/the-music-of-diana-krall-camila-diaz-jazz-quartet": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/the-music-of-joni-mitchell-by-mumi-pearson-quintet": {
@@ -3871,12 +4135,16 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://teatrina.com/obras/tributo-a-la-era-dorada-del-hard-bop-blue-note": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://teatrina.com/obras/tributo-a-luis-miguel-funk-soul-y-boleros": {
     "leida": "2026-12-26",
     "resultado": "sin hora publicada"
   },
   "https://teatrina.com/obras/tributo-a-viejas-locas-e-intoxicados-bd79ac": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/trio-sin-tiempo-new-york-sessions-vol-2": {
@@ -3896,7 +4164,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/un-fantasma-llamado-deseo": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/un-poyo-rojo": {
@@ -3904,7 +4172,7 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/una-navidad-de-mierda": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/una-rom-com-en-tiempos-de-red-flags": {
@@ -3912,11 +4180,15 @@
     "resultado": "ok"
   },
   "https://teatrina.com/obras/universo-stand-up-comedy-show": {
-    "leida": "2026-12-28",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/valentina-brishantina-pablo-y-las-letras": {
     "leida": "2026-12-26",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/valentino-jazz-bazar-y-carrie-dianne-ward-harlem-nocturne": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/versus-los-redondos-y-la-renga": {
@@ -3941,6 +4213,10 @@
   },
   "https://teatrina.com/obras/wayne-krantz-o-con-martin-varela-y-tomy-sainz": {
     "leida": "2026-12-26",
+    "resultado": "ok"
+  },
+  "https://teatrina.com/obras/wicked-en-atrevida-cineclub-queer": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://teatrina.com/obras/ya-fue-todo": {
@@ -3988,7 +4264,11 @@
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/chelsea-wolfe-en-buenos-aires-the-dark--latin-america-tour-2027": {
-    "leida": "2026-12-22",
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
+  "https://www.allaccess.com.ar/event/cientificos-del-palo": {
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/cierre-anio-cabra-da-peste-": {
@@ -4016,8 +4296,12 @@
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/eslavos-en-vorterix": {
-    "leida": "2026-12-24",
+    "leida": "2026-12-31",
     "resultado": "fuera de los próximos 90 días"
+  },
+  "https://www.allaccess.com.ar/event/fiesta-back-to-the-80s---": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/fiesta-climax-navidad": {
     "leida": "2026-12-22",
@@ -4031,6 +4315,10 @@
     "leida": "2026-12-26",
     "resultado": "ok"
   },
+  "https://www.allaccess.com.ar/event/fiesta-motel-": {
+    "leida": "2026-12-31",
+    "resultado": "ok"
+  },
   "https://www.allaccess.com.ar/event/fiesta-sweat-navibrat": {
     "leida": "2026-12-15",
     "resultado": "ok"
@@ -4040,15 +4328,15 @@
     "resultado": "fuera de CABA (Rosario)"
   },
   "https://www.allaccess.com.ar/event/foo-fighters": {
-    "leida": "2026-12-22",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/geese": {
-    "leida": "2026-12-22",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/geoff-tate--operation-mindcrime--the-final-chapter-tour": {
-    "leida": "2026-12-22",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/iron-symphony": {
@@ -4072,7 +4360,7 @@
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/ladrones-en-buenos-aires": {
-    "leida": "2026-12-22",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/leon-bridges": {
@@ -4082,6 +4370,10 @@
   "https://www.allaccess.com.ar/event/lollapalooza-2027": {
     "leida": "2026-12-15",
     "resultado": "fuera de CABA (San Isidro, Buenos Aires)"
+  },
+  "https://www.allaccess.com.ar/event/luceros-el-ojo-daltonico-": {
+    "leida": "2026-12-31",
+    "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/lucho-al-attaque-corvex": {
     "leida": "2026-12-22",
@@ -4108,7 +4400,7 @@
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/midnight-generation": {
-    "leida": "2026-12-22",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/miloj-en-river": {
@@ -4124,11 +4416,11 @@
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/pablo-chill-e": {
-    "leida": "2026-12-22",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/placebo": {
-    "leida": "2026-12-22",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/queen-celebration-xp": {
@@ -4152,7 +4444,7 @@
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/the-avalanches": {
-    "leida": "2026-12-22",
+    "leida": "2026-12-31",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/u2": {

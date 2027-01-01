@@ -88,6 +88,16 @@ const VENUE_POOLS: ReadonlyArray<readonly [RegExp, string]> = [
   [/punta carrasco/, 'sala-punta-carrasco'],
   [/^colon fabrica/, 'sala-colon-fabrica'],
   [/^plaza martin fierro/, 'sala-plaza-martin-fierro'],
+  [/^el zanjon/, 'sala-el-zanjon'],
+];
+
+/**
+ * Planes que se entienden por lo que se hace y no por la sala (29/12/2026: PatinDay salía con una pista de atletismo y
+ * Blow Up, con La Rural vacía): patrón sobre el id → banco de esa actividad, marcado «Foto ilustrativa». Va primero.
+ */
+const PLAN_POOLS: ReadonlyArray<readonly [RegExp, string]> = [
+  [/\bpatinday\b/, 'plan-rollers'],
+  [/\bblow-up\b/, 'plan-inflables'],
 ];
 
 /**
@@ -185,6 +195,8 @@ export const VENUE_FICHAS: ReadonlyArray<readonly [patron: RegExp, ficha: string
   [/^uniclub/, 'uniclub-balvanera', []],
   [/^museo de esculturas luis perlotti/, 'museo-perlotti', []],
   [/^plaza julio cortazar/, 'feria-plaza-julio-cortazar', []],
+  // Su ficha muestra el buzón rojo de la esquina (los buzones de Reyes salían con títeres, 29/12/2026).
+  [/^el viejo buzon/, 'el-viejo-buzon', []],
 ];
 
 /** El primer renglón de una lista que nombra a la sala. El nombre se limpia una vez, no una por renglón, y se recuerda:
@@ -245,6 +257,11 @@ export function allocateEventPhotos(
       out.set(e.id, { src: e.foto, illustrative: false, credito: `Imagen: ${e.sourceName || 'el organizador'}` });
       continue;
     }
+    const deSuPlan = take(PLAN_POOLS.find(([re]) => re.test(e.id))?.[1]);
+    if (deSuPlan) {
+      out.set(e.id, { src: deSuPlan, illustrative: true });
+      continue;
+    }
     const vp = venuePool(e.venue ?? '');
     const real = take(vp);
     if (real) {
@@ -266,7 +283,7 @@ export function allocateEventPhotos(
   for (const e of sorted) {
     const vp = venuePool(e.venue ?? '');
     const p = out.get(e.id);
-    if (!vp || !p || p.opciones || e.foto || !compartidos.has(vp)) continue;
+    if (!vp || !p || p.opciones || p.illustrative || e.foto || !compartidos.has(vp)) continue;
     const banco = (index[vp] ?? []).map((n) => poolSrc(vp, n));
     out.set(e.id, conOpciones(banco, banco.indexOf(p.src)));
   }

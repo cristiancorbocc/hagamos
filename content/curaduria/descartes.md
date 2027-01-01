@@ -2,6 +2,21 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-31
+
+- Agenda `cur-bebop-rb-collective-miercoles-2026` (Bebop R&B Collective: miércoles de diciembre): [fecha] ya terminó
+- Agenda `cur-burin-de-urquiza-giunta-bebop` (Burin / De Urquiza / Giunta: debut en Bebop): [fecha] ya terminó
+- Agenda `cur-ataque-de-risa-stand-up-paseo-la-plaza` (Ataque de risa: stand up en Paseo La Plaza): [fecha] ya terminó
+- Agenda `cur-i-love-stand-up-paseo-la-plaza` (I love stand up: amamos hacer reír): [fecha] ya terminó
+- Agenda `cur-mario-parmisano-cafe-berlin` (Mario Parmisano en Café Berlín): [fecha] ya terminó
+- Agenda `cur-los-charros-auditorio-de-belgrano` (Los Charros en el Auditorio de Belgrano): [fecha] ya terminó
+- Agenda `cur-mercado-navideno-parque-patricios-2026` (Mercado navideño en Parque de los Patricios): [fecha] ya terminó
+- Agenda `cur-mercado-navideno-parque-centenario-2026` (Mercado navideño en Parque Centenario): [fecha] ya terminó
+- Agenda `cur-mercado-navideno-plaza-echeverria-2026` (Mercado navideño en Plaza Echeverría): [fecha] ya terminó
+- Agenda `cur-recorrido-el-otro-perotta-30-dic-2026` (Recorrido dialogado por El otro Perotta): [fecha] ya terminó
+- Agenda `cur-genesis-casa-de-la-cultura-casella` (Génesis, instalación textil de Mónica Casella): [fecha] ya terminó
+- Agenda `cur-pena-casa-de-la-cultura-30-dic-2026` (Peña en la Casa de la Cultura: folklore en vivo): [fecha] ya terminó
+
 ## 2026-12-29
 
 - Agenda `cur-bebop-big-band-lunes-diciembre` (Bebop Big Band: lunes de diciembre): [fecha] ya terminó

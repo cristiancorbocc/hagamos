@@ -1,16 +1,106 @@
 {
- "generatedAt": "2026-12-29T09:52:36.968Z",
+ "generatedAt": "2026-12-31T17:06:17.770Z",
  "base": "https://www.chehagamos.com",
  "pages": 2000,
- "seconds": 377,
+ "seconds": 611,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
  "deadSources": [],
  "unreachableSources": [
   {
-   "url": "https://www.virasorobar.com.ar/eventos.php",
-   "what": "lugar virasoro-bar",
+   "url": "https://turismo.buenosaires.gob.ar/es/gastronomico/esquina-homero-manzi",
+   "what": "lugar homero-manzi",
+   "status": "error: TimeoutError"
+  },
+  {
+   "url": "https://goargentina.travel/en/cafeterias/",
+   "what": "lugar petit-colon",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercado-soho",
+   "what": "lugar mercado-soho",
+   "status": "error: ECONNRESET"
+  },
+  {
+   "url": "https://gridxkart.com.ar/",
+   "what": "lugar gridx-kart-lanus",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://aracingsimuladores.com.ar/",
+   "what": "lugar a-racing-palermo",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://www.theargentineexperience.com/",
+   "what": "lugar the-argentine-experience",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://www.bebopclub.com.ar/",
+   "what": "lugar bebop-club",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://standupclubarg.com/donde-ver-standup-buenos-aires-recoleta",
+   "what": "lugar stand-up-club",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://hacoaj.org.ar/amigos-a-la-pile/",
+   "what": "lugar hacoaj-tigre-maliar",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://elemergente.com.ar/",
+   "what": "lugar emergente-club-almagro",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://chela.org.ar/",
+   "what": "lugar chela-parque-patricios",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ruthbenzacar.com/",
+   "what": "lugar galeria-ruth-benzacar",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://museobarriodeflores.com.ar/",
+   "what": "lugar museo-barrio-de-flores",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-roma-balvanera",
+   "what": "lugar cafe-roma-balvanera",
+   "status": "error: TimeoutError"
+  },
+  {
+   "url": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-s%C3%ADmbolo",
+   "what": "lugar el-simbolo",
+   "status": "error: TimeoutError"
+  },
+  {
+   "url": "https://www.buenosaires123.com.ar/noche-de-los-bares-notables.html",
+   "what": "lugar watsons-belgrano",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://afuego-fuerte.com/",
+   "what": "lugar a-fuego-fuerte",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://thecavern.com.ar",
+   "what": "lugar the-cavern-buenos-aires",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/c11ed231-5750-4643-a115-9120b625a466",
+   "what": "agenda cur-blues-brothers-choco-mike-bebop-2027",
    "status": "error: UND_ERR_CONNECT_TIMEOUT"
   },
   {
@@ -24,6 +114,51 @@
    "status": "error: TypeError"
   },
   {
+   "url": "https://teatroelextranjero.com/elextranjero/insoluble/",
+   "what": "agenda cur-insoluble-el-extranjero",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://teatroelextranjero.com/elextranjero/luna-halcon/",
+   "what": "agenda cur-luna-halcon-el-extranjero",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://teatroelextranjero.com/elextranjero/visperas/",
+   "what": "agenda cur-visperas-el-extranjero",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://teatroelextranjero.com/elextranjero/nido-de-lagarto/",
+   "what": "agenda cur-nido-de-lagarto-el-extranjero",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://teatroelextranjero.com/elextranjero/el-reverso-de-la-memoria/",
+   "what": "agenda cur-el-reverso-de-la-memoria-el-extranjero",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://teatroelextranjero.com/elextranjero/pivote/",
+   "what": "agenda cur-pivote-el-extranjero",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://teatroelextranjero.com/elextranjero/amanece-de-noche/",
+   "what": "agenda cur-amanece-de-noche-el-extranjero",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://teatroelextranjero.com/elextranjero/gustavo-cortajerena-jazz/",
+   "what": "agenda cur-gustavo-cortajerena-jazz-el-extranjero",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://www.palermogroove.com.ar/",
+   "what": "agenda cur-ano-nuevo-groove-bussola-2026",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
    "url": "https://www.movistararena.com.ar/show/993a2d46-39d7-4455-b199-87a5a2dc9b83",
    "what": "agenda cur-maria-becerra-movistar-arena-2027",
    "status": "error: TypeError"
@@ -31,12 +166,202 @@
   {
    "url": "https://www.movistararena.com.ar/show/309bfdd1-dd7d-4654-bbd0-5f7e6f509cd9",
    "what": "agenda cur-alejandro-sanz-movistar-arena-2027",
-   "status": "error: ETIMEDOUT"
+   "status": "error: TypeError"
   },
   {
    "url": "https://www.movistararena.com.ar/show/b2661cf1-3b4b-4100-aabb-59a73e7d315f",
    "what": "agenda cur-seru-giran-lebon-aznar-movistar-arena-2027",
    "status": "error: TypeError"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/061a08b8-0018-44ad-aab9-68ab3cb873b3",
+   "what": "agenda cur-karayekov-big-band-2027-01-02",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/5949cd97-227f-4a16-bee0-287aad0b56d1",
+   "what": "agenda cur-charly-parker-bebop-2027-01-01",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/6039c724-caec-4d3a-89c6-8a38e601af9d",
+   "what": "agenda cur-joy-brown-sextet-bebop-2027-01",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/b34a656c-4045-489a-9263-c58213742951",
+   "what": "agenda cur-dominic-miller-bebop-2027-01",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/3587037a-0423-4f70-a974-d1ad1a922759",
+   "what": "agenda cur-stanley-jordan-bebop-2027-01",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/67660117-202c-434d-9952-62a77848cdce",
+   "what": "agenda cur-malosetti-trio-bebop-2027-01-08",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/348a49a7-a036-4972-a2a5-485c5a9eb7be",
+   "what": "agenda cur-juntas-dixon-palacios-bebop-2027-01-08",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/87e927a5-7976-4ab3-8e2e-765d62249fe7",
+   "what": "agenda cur-samurai-djavan-bebop-2027-01-03",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/d3480ea5-ae5b-4127-90a1-6dba3f7fe9f6",
+   "what": "agenda cur-loiacono-chames-monk-bebop-2027-01-03",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/a248a99c-99df-4ad8-8345-89323a016b93",
+   "what": "agenda cur-wayne-krantz-bebop-2027-01-05",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/a1326c38-0b37-43ec-aca6-7bf903cf20db",
+   "what": "agenda cur-chicago-blues-1950-bebop-2027-01-05",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/87c6bc30-7731-4ebf-a1d6-4110d3cf09c2",
+   "what": "agenda cur-ella-fitzgerald-songbook-bebop-2027-01-06",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/5a8712c0-d9da-458a-8331-68d65764bc87",
+   "what": "agenda cur-real-deal-chicago-blues-bebop-2027-01-12",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/c9eb211c-7aa0-461c-bbc8-e4628db84350",
+   "what": "agenda cur-saborido-rep-bebop-2027-01-12",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/63caed83-1017-4859-a246-778d836ca635",
+   "what": "agenda cur-billie-holiday-songbook-bebop-2027-01-13",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/773c5067-5036-41f1-a4dc-ecca6040ca0c",
+   "what": "agenda cur-bebop-big-band-lunes-enero-2027",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/c13cbb5c-c0ad-4578-8811-4f39429e8afd",
+   "what": "agenda cur-manu-sija-trio-bebop-2027-01-19",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/c25b3a26-3546-4cbc-b5f8-28ca20b03f83",
+   "what": "agenda cur-blues-story-bebop-2027-01-19",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/feba042f-cd94-403f-9675-825b9248038b",
+   "what": "agenda cur-nina-simone-songbook-bebop-2027-01-20",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/793cf5dc-fd6e-4143-bc4f-9416c48489cd",
+   "what": "agenda cur-espil-secches-sui-generis-bebop-2027-01-21",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/77bc6ecf-819b-4924-94a6-d16b4b67352f",
+   "what": "agenda cur-portena-jazz-band-60-bebop-2027-01-22",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/aba0369f-6efe-4588-afd9-7d7be19a30d8",
+   "what": "agenda cur-funky-torinos-bebop-2027-01-22",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/fba9900e-d8d7-4b10-adb6-bbc49c0521ba",
+   "what": "agenda cur-elis-y-tom-bebop-2027-01-17",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://ticketera.bebopclub.com.ar/evento/3d236340-7c2a-4954-a1ea-3389146746cb",
+   "what": "agenda cur-javier-madrazo-bebop-2027-01-17",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://buenosairesfreewalkingtours.com/",
+   "what": "agenda cur-caminata-petit-colon-2027",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/dcfa7eff-1a0c-46e1-8168-fbd674982ff4",
+   "what": "agenda cur-jungle-movistar-arena-2027",
+   "status": "error: TypeError"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/352ddb92-c8dc-4ac3-a1db-cfa90a25383d",
+   "what": "agenda cur-palito-ortega-movistar-arena-2027",
+   "status": "error: TypeError"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/40a2e398-4362-44e7-b95d-f8a5007f5c12",
+   "what": "agenda cur-pixies-movistar-arena-2027",
+   "status": "error: TypeError"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/098f2d8e-8b65-4f5e-8a2d-bec5bba6c741",
+   "what": "agenda cur-trueno-movistar-arena-2027",
+   "status": "error: TypeError"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/9afc9e0a-feef-4503-a66b-979406f0fa9d",
+   "what": "agenda cur-slash-movistar-arena-2027",
+   "status": "error: TypeError"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/20f66520-b8f9-41a9-bbbb-cf4522d56740",
+   "what": "agenda cur-cazzu-movistar-arena-2027",
+   "status": "error: TypeError"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/a2248853-4aab-4840-9500-72bd57adc0f5",
+   "what": "agenda cur-melendi-movistar-arena-2027",
+   "status": "error: TypeError"
+  },
+  {
+   "url": "https://www.lagaleraencantada.com.ar/obra.php?id=21",
+   "what": "agenda cur-hansel-y-gretel-galera",
+   "status": "error: TimeoutError"
+  },
+  {
+   "url": "https://www.lagaleraencantada.com.ar/obra.php?id=24",
+   "what": "agenda cur-mataburros-galera",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://www.lagaleraencantada.com.ar/obra.php?id=66",
+   "what": "agenda cur-sin-limites-galera",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://iicbuenosaires.esteri.it/it/gli_eventi/calendario/pinocchio-una-metafora-contemporanea/",
+   "what": "agenda cur-pinocchio-metafora-contemporanea-iic",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://iicbuenosaires.esteri.it/it/gli_eventi/calendario/nella-mente-del-lupo-unesperienza-per-comprendere-le-sfide-della-coesistenza/",
+   "what": "agenda cur-nella-mente-del-lupo-c3",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://museodelhumor.org/caloi-y-las-acuarelas/",
+   "what": "agenda cur-caloi-y-las-acuarelas-museo-del-humor",
+   "status": "error: ETIMEDOUT"
   }
  ],
  "slow": []

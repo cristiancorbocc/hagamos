@@ -20,7 +20,7 @@ import sharp from 'sharp';
 import { archivoTtf, fuenteArchivo } from './fonts.mjs';
 import { photoCover } from './fotos-hd.mjs';
 import { BRAND, INK, PAPER, SUN, wordmarkSvg } from './render.mjs';
-import { FAMILIAS, FEED_DESDE, SERIES, VARIANTES, anotarSecuencia, archivoHuellaPortada, etiquetaPortada, fotoDePortada, ganchoPortada, guardiaArmonia, huellaPortada, perfilVisual, portadasPendientes } from './feed-armonia.mjs';
+import { FAMILIAS, FEED_DESDE, esCaricatura, SERIES, VARIANTES, anotarSecuencia, archivoHuellaPortada, etiquetaPortada, fotoDePortada, ganchoPortada, guardiaArmonia, huellaPortada, perfilVisual, portadasPendientes } from './feed-armonia.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 export const GRILLA = { w: 1080, h: 1920, x: 80, ancho: 800, arriba: 420, abajo: 1360, pie: 1440, recorte34: { arriba: 240, abajo: 1680 } };
@@ -152,6 +152,20 @@ export function guardarPortada(stem, buf, post, root = 'public') {
 export async function hacerPortada(stem, { root = 'public', escribir = true } = {}) {
   const f = `content/social/cola/${stem}.json`;
   const original = JSON.parse(readFileSync(f, 'utf8'));
+  // Caricatura ya dibujada (dueño, 29/12/2026): el robot la usa tal cual y nunca la pisa. Si falta el archivo, la pieza
+  // no se queda sin portada: sale con la de siempre.
+  if (esCaricatura(original)) {
+    const hecha = archivoPortada(stem, root);
+    if (existsSync(hecha)) {
+      if (escribir) {
+        guardarPortada(stem, readFileSync(hecha), original, root);
+        if ((original.date ?? '') >= FEED_DESDE) anotarSecuencia(original, stem, 'planificada', { root });
+      }
+      return { file: hecha, cambios: [], post: original };
+    }
+    console.log(`::warning::${stem}: falta el dibujo de la caricatura; va la portada de siempre`);
+    delete original.portada;
+  }
   let { post, cambios } = guardiaArmonia(original, stem, { root });
   let buf;
   try {

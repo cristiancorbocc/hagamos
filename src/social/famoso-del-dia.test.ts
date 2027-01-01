@@ -41,6 +41,14 @@ describe('Famoso por barrio, una pieza por día (dueño, 29/12/2026)', () => {
       expect(cola.youtube.title.length).toBeLessThanOrEqual(100);
     }
   });
+  it('da 3 segundos reales de reloj para contestar, y el armador entiende la marca (dueño, 01/01/2027)', () => {
+    for (const { pieza } of todos) for (const r of pieza.corte.items) {
+      const m = /^@([\w-]+)(?:\.(voz|fin))?(?::([^#+]+?)(?:#(\d+))?)?([+-][\d.]+)?$/.exec(r.tCount)!;
+      const antes = pieza.segmentos[pieza.segmentos.findIndex((s: { k: string }) => s.k === m[1]) - 1];
+      expect(Number(m[5])).toBe(-3);
+      expect(antes.gap).toBeGreaterThanOrEqual(3);
+    }
+  });
   it('ningún famoso vuelve antes de 25 días ni aparece uno excluido', () => {
     for (const { fecha, antes, cola } of todos) for (const id of cola.famosos) {
       expect(EXCLUIDOS).not.toContain(id);

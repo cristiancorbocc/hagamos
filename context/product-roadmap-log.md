@@ -6,6 +6,76 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-31 (jueves, 25 °C, lluvia 0 %; 1/1 y 2/1 sin lluvia)
+
+### #59 · UX: "Para el 1 de enero" en `/agenda/ano-nuevo`: qué abre el feriado, sin repetir la lista de hoy
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** arriba de `/agenda/ano-nuevo`, un bloque con los planes del 1/1 que ya tienen hora y fuente, ordenados por "gratis" y "al aire libre" (28 °C, sin lluvia).
+- **Por qué mueve la aguja:** foto del día: `/agenda/fin-de-ano` es la 2.ª entrada (177 sesiones) y mañana esa demanda pasa al 1/1; la agenda tiene 213 actividades en 3 días y 32 gratis confirmadas.
+- **Qué archivos toca:** `src/pages/`, `src/events/`, `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** clics a fichas desde la página (GA4), a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial con 1,1 kB de margen: el bloque se carga aparte.
+- **Plan técnico:** 1. Reusar el filtro de fecha especial. 2. Test. 3. QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #60 · SEO/GEO: subir `/lugares/open-park-land` del puesto 11,9 al podio
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A2 Visibilidad en buscadores
+- **Qué es:** la ficha tiene 1.398 impresiones en pos. 11,9: respuesta directa en las 2 primeras líneas, FAQ con schema, fecha de verificación visible y 3 enlaces desde fichas de parques de diversiones y de la guía de pasar el día.
+- **Por qué mueve la aguja:** foto del día: 1.398 impresiones en posición 11,9 (segunda de Search Console).
+- **Qué archivos toca:** `src/places/details.ts`, `src/seo/`, test.
+- **Impacto esperado:** más clics en Search Console, a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo (solo con fuente oficial reciente).
+- **Plan técnico:** 1. Re-verificar la ficha. 2. Título con la pregunta exacta. 3. Medir.
+- **Estado:** Propuesta
+
+### #61 · Marketing: "El plan de hoy" en una imagen con el barrio y 28 °C, para mandar por WhatsApp
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A6 Difusión
+- **Qué es:** exploración: una vista previa propia (imagen) del link `/agenda/hoy` que muestra los 3 planes del día; hoy el link se manda como texto plano.
+- **Por qué mueve la aguja:** foto del día: Direct 353 sesiones (21 %) y `/agenda/hoy` es la 4.ª entrada con 89; Organic Social 65.
+- **Qué archivos toca:** `scripts/prerender.mjs`, `src/seo/`, test.
+- **Impacto esperado:** entradas directas a `/agenda/hoy`, a los 7 días.
+- **Esfuerzo:** medio. **Riesgo:** peso de `dist/`; sin datos personales.
+- **Plan técnico:** 1. Imagen de marca generada en el armado. 2. og:image de la página. 3. Medir.
+- **Estado:** Propuesta
+
+## 2026-12-30 (miércoles, 27 °C, lluvia 33 %; 31/12 y 1/1 sin lluvia)
+
+### #56 · UX: "Qué sigue abierto después de medianoche" en `/agenda/fin-de-ano`
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** en `/agenda/fin-de-ano`, un filtro "Después de las 00" que muestra solo los planes que empiezan o siguen pasada la medianoche, con fuente.
+- **Por qué mueve la aguja:** foto del día: `/agenda/fin-de-ano` es la segunda entrada (131 sesiones) y la agenda tiene 207 actividades en 3 días.
+- **Qué archivos toca:** `src/pages/`, `src/events/` (filtro), `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** toques en el filtro y clics a fichas (GA4), a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial al límite: el filtro se carga aparte.
+- **Plan técnico:** 1. Regla por hora de inicio ya cargada. 2. Test. 3. QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #57 · SEO/GEO: `/blog/piletas-en-buenos-aires-para-pasar-el-dia` con respuesta directa, FAQ y fecha
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A2 Visibilidad en buscadores
+- **Qué es:** la guía tiene 1.001 impresiones en pos. 8,8: respuesta de 40 a 60 palabras arriba, tabla de piletas con fuente, FAQ con schema y links desde fichas de parques.
+- **Por qué mueve la aguja:** foto del día: 1.001 impresiones, posición 8,8; llega el pico de calor de enero (30 °C el 3/1).
+- **Qué archivos toca:** `src/blog/articulos/`, `src/seo/`, test de calidad.
+- **Impacto esperado:** más clics en Search Console, a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo.
+- **Plan técnico:** 1. Re-verificar cada pileta. 2. Título con la pregunta. 3. Medir.
+- **Estado:** Propuesta
+
+### #58 · Marketing: "Mandar el plan de Reyes al grupo" desde `/agenda/reyes`
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A6 Difusión
+- **Qué es:** botón de WhatsApp con 3 planes reales de Reyes (5 y 6/1) y el link, usando el compartir que ya tienen las fichas.
+- **Por qué mueve la aguja:** foto del día: Direct 326 y Organic Social 63 sesiones; Reyes tiene 124 planes y 32 impresiones en pos. 3,7.
+- **Qué archivos toca:** `src/pages/`, `src/analytics/`, test.
+- **Impacto esperado:** toques del botón y entradas directas, a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo.
+- **Plan técnico:** 1. Reusar el compartir. 2. Evento sin datos personales. 3. QA en celular.
+- **Estado:** Propuesta
+
 ## 2026-12-29 (martes, 32 °C, lluvia 12 %; mañana 67 %)
 
 ### #53 · UX: "Mañana llueve" en `/agenda/hoy` con planes bajo techo para el día siguiente

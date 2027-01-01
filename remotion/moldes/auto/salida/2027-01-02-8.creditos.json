@@ -1,0 +1,75 @@
+{
+ "fotos": {
+  "u1": {
+   "medida": [
+    2400,
+    1350
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-417458",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "u2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-2114365",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "m1": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-6127616",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "m2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5895443",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "b1": {
+   "medida": [
+    2400,
+    1601
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-9399878",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "b2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-9002849",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hep Cats",
+  "credito": "Música: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

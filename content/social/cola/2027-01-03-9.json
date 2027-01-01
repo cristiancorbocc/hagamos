@@ -1,0 +1,54 @@
+{
+  "date": "2027-01-03",
+  "publishAt": "15:30",
+  "pillar": "Barrios",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/barrios/recoleta",
+  "music": "ninguna",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-31",
+    "que": "Serie «Buenos Aires, barrio por barrio», capítulo 4: Recoleta (formato 15). El dueño vio la versión 4 completa y la aprobó el 31/12/2026 («Aprobado»), después de tres rondas de cambios. Va solo a YouTube: sube en el turno de las 15:30 como privado y YouTube lo hace público a las 18:00."
+  },
+  "sources": [
+    "src/places/places.ts#cementerio-recoleta",
+    "src/places/places.ts#bellas-artes",
+    "src/places/places.ts#floralis",
+    "src/places/places.ts#ateneo-grand-splendid",
+    "src/places/places.ts#la-biela",
+    "remotion/moldes/piezas/youtube-06-recoleta.md"
+  ],
+  "slides": [],
+  "youtube": {
+    "formato": "normal",
+    "lista": "barrio-por-barrio",
+    "video": "content/youtube/recoleta-historia-y-5-planes.mp4",
+    "miniatura": "content/youtube/recoleta-historia-y-5-planes.jpg",
+    "programar": "18:00",
+    "title": "Recoleta: la historia del barrio y 5 planes para hacer",
+    "description": "¿Por qué los vecinos querían cerrar el cementerio de la Recoleta, que hoy es el más visitado de la Ciudad? La historia del barrio empieza en la huerta de unos frailes que buscaban silencio, sigue con la fiebre amarilla de 1871, los palacios de estilo francés y el largo viaje de Evita. Y cinco planes para hacer hoy. Más planes en el barrio: https://www.chehagamos.com/yt/barrios/recoleta\n\nCapítulo 4 de «Buenos Aires, barrio por barrio». La fiebre amarilla también está en el capítulo 1, San Telmo: https://www.youtube.com/watch?v=BI7RRfdQbEQ\n\n0:00 Recoleta\n0:35 Dónde queda y de dónde sale el nombre\n0:54 1732: los frailes, la iglesia del Pilar y la huerta\n1:21 1822: la huerta se convierte en cementerio\n1:58 1871: la fiebre amarilla y los palacios\n2:42 1952 a 1976: el viaje de Evita\n3:11 Los edificios que cambiaron de trabajo\n3:36 Plan 1: Cementerio de la Recoleta\n3:48 Plan 2: Museo Nacional de Bellas Artes\n4:01 Plan 3: Floralis Genérica\n4:17 Plan 4: El Ateneo Grand Splendid\n4:27 Plan 5: La Biela\n4:46 ¿Cuál es para vos?\n\nConfirmá días y horarios en la fuente oficial de cada lugar antes de salir.\n\nFuentes: Turismo de la Ciudad de Buenos Aires, Gobierno de la Ciudad, Museo Nacional de Bellas Artes, La Nación, Infobae, Canal 26 y Wikipedia.\n\nFotos (Wikimedia Commons): Evelyn Proimos, Philip Choi (CC BY 2.0); Just a Man (CC BY 4.0); empty007, FLASHPACKER TRAVELGUIDE, Liam Quinn (CC BY-SA 2.0); Barcex, Bensobel, Butterfly austral, Ciudadano Girafo, Galio, Kaled Naya, Leandro Kibisz, Mardetanha (CC BY-SA 3.0); DerHexer, Jose Luis1972, ProtoplasmaKid, Roberto Fiadone (CC BY-SA 4.0); Monster4711 (CC0). Obras en dominio público: Vincent van Gogh, Rembrandt, Francisco de Goya (atribuida), Samuel Boote, Cjfrey, Archivo General de la Nación y autores sin identificar. Mapa: datos abiertos de la Ciudad. Música (Pixabay): «Road Adventure» y «Afro House».",
+    "sha256": "104f6d5fba178c478fcda771c78f8a4e05c58341f337e9c6830b8ceb0b9cd5d2"
+  },
+  "facebook": {
+    "skip": true
+  },
+  "threads": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 4,
+    "total": 7,
+    "rol": "sigue"
+  }
+}

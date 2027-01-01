@@ -1,0 +1,86 @@
+{
+  "date": "2027-01-01",
+  "publishAt": "08:00",
+  "pillar": "Entretenimiento",
+  "molde": "ciudad-numeros",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Ex Velódromo de Palermo: 3.500 m² de pista y bowl de skate #Shorts",
+    "description": "¿Cuántos metros cuadrados de pista inclinada restauró la Ciudad en el ex Velódromo de Palermo? Tres mil quinientos. Es la vieja pista de ciclismo, hoy un parque deportivo con un bowl de skate de hasta 3,5 metros de profundidad, curvas inclinadas y tomas de escalada. El uso del bowl es libre y gratuito, con casco, rodilleras y coderas. Más planes: https://www.chehagamos.com/lugares/circuito-ex-velodromo-bowl\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: prensa de la Ciudad de Buenos Aires (créditos en el video)\n\n#buenosaires #skate #adrenalina"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "caricatura": {
+      "fondo": "rosa",
+      "encuadre": "uno"
+    }
+  },
+  "link": "https://www.chehagamos.com/lugares/circuito-ex-velodromo-bowl",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-29",
+    "que": "Molde «La ciudad en números», mundo adrenalina: el ex Velódromo de Palermo, con 3.500 m² de pista inclinada restaurada, bowl de skate de hasta 3,5 m de profundidad, tomas de escalada, beach volley y circuito aeróbico; uso libre y gratuito con casco y protecciones.",
+    "musica": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para",
+    "https://perfil.com/sociedad/el-velodromo-porteno-reabre-convertido-en-skatepark-aYfJq7o5XSVr",
+    "https://www.cronista.com/informacion-gral/como-es-el-nuevo-parque-deportivo-del-velodromo-que-inauguro-la-ciudad/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El ex Velódromo en números",
+      "subtitle": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuántos metros cuadrados de pista inclinada restauró la Ciudad en el ex Velódromo de Palermo? ¡Tres mil quinientos!\n\nEs la vieja pista de ciclismo, hoy un parque deportivo con un bowl de skate de hasta 3,5 metros de profundidad, curvas inclinadas para rodar y tomas de escalada. Hay también una cancha de beach volley y un circuito aeróbico. El uso del bowl es libre y gratuito, pero se anda con casco, rodilleras y coderas.\n\n¿Arrancás el año arriba de una tabla? Contanos en los comentarios. Más planes así: link en el perfil.\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: prensa de la Ciudad de Buenos Aires (créditos en el video)\n\n#buenosaires #skate #adrenalina"
+  },
+  "facebook": {
+    "text": "¿Cuántos metros cuadrados de pista inclinada restauró la Ciudad en el ex Velódromo de Palermo? ¡Tres mil quinientos! Es la vieja pista de ciclismo, hoy un parque deportivo con un bowl de skate de hasta 3,5 metros de profundidad, curvas inclinadas y tomas de escalada. El uso del bowl es libre y gratuito, con casco y protecciones. Más planes: https://www.chehagamos.com/lugares/circuito-ex-velodromo-bowl"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Ex Velódromo de Palermo: 3.500 m² de pista y bowl de skate",
+    "caption": "Ex Velódromo de Palermo: 3.500 m² de pista inclinada y un bowl de skate de 3,5 m de profundidad. ¿Arrancás el año arriba de una tabla? Guardalo.\nUso libre y gratuito, con casco y protecciones. Más planes: link en el perfil. #buenosaires #skate #adrenalina\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: prensa de la Ciudad de Buenos Aires (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 6,
+    "rol": "abre"
+  },
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "mañana",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 2,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 1/1 al domingo 3/1): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-30"
+  },
+  "mundo": "adrenalina",
+  "nombre": "ex Velódromo de Palermo"
+}

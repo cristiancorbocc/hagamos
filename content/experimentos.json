@@ -1213,6 +1213,52 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (29/12/2026)"
+    },
+    {
+      "id": "M-3012-gratis-esta-semana",
+      "area": "seo",
+      "titulo": "/agenda/gratis habla de «esta semana» con las fechas reales",
+      "hipotesis": "Si el título, la descripción, el h1, el primer párrafo y la primera pregunta de /agenda/gratis responden «eventos gratis esta semana» con las fechas reales, la búsqueda «eventos locales gratuitos esta semana» entra en la primera página y se cliquea más.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "Search Console: búsqueda «eventos locales gratuitos esta semana» (posición y CTR); de control, la página /agenda/gratis (base 521 impr., 20 clics, pos. 10,4)"
+      },
+      "fuente": "Search Console → content/analytics/latest.json → searchConsole.queries",
+      "linea_base": {
+        "valor": 0.8,
+        "nota": "28 días al 28/12: 128 impr., 1 clic, CTR 0,8 %, pos. 10,1. Que la sirve /agenda/gratis es una inferencia: Search Console no trae el cruce búsqueda-página de esta consulta"
+      },
+      "umbral": {
+        "texto": "Posición 7 o menor y CTR 3 % o más entre el 31/12 y el 13/01; la ventana es de 14 días y Search Console llega con 2 de atraso"
+      },
+      "inicio": "2026-12-30",
+      "lectura": "2027-01-13",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "Control de calidad SEO del 30/12/2026 (orquestador). Absorbe la medición SA-12 de la descripción del 25/12, que era para el 08/01"
+    },
+    {
+      "id": "M-3112-costo-confirmado",
+      "area": "agenda",
+      "titulo": "Costo confirmado en los planes de los próximos 14 días",
+      "hipotesis": "Si los planes de los próximos 14 días dicen si son gratis o pagos (confirmado en la fuente oficial), la gente que llega de Google y de las IAs decide más rápido y entra más a la ficha y a la fuente.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "Parte del orquestador, Cobertura de la agenda: % de planes de los próximos 14 días con costo confirmado; de control, ticket_click en GA4 (174 eventos en 28 días al 30/12)"
+      },
+      "fuente": "content/orquestador/parte.md → Sitio en producción → Cobertura de la agenda",
+      "linea_base": {
+        "valor": 59,
+        "nota": "31/12 11:45: 59 % con costo confirmado (meta del parte 80 %), 91 % con hora"
+      },
+      "umbral": {
+        "texto": "70 % o más el 31/12 y 80 % o más el 07/01, sin inventar costos (si la fuente no lo dice, queda sin costo)"
+      },
+      "inicio": "2026-12-31",
+      "lectura": "2027-01-07",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "Mejora del día del orquestador (31/12/2026), control del jueves de medición"
     }
   ]
 }

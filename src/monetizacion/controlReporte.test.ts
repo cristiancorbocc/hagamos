@@ -3,7 +3,7 @@ import { anunciantePorId } from './anunciantes';
 import {
   armarOnePager, numerosDelHtml, problemasDeMedicion, problemasDelHtml, problemasDeSegundaLectura, type FilaMedida, type Medicion,
 } from './controlReporte';
-import { renderOnePager } from './reporteAnunciante';
+import { renderOnePager, sumarDias } from './reporteAnunciante';
 // @ts-expect-error módulo de scripts en JavaScript
 import { medir } from '../../scripts/anunciantes/medir.mjs';
 
@@ -33,16 +33,48 @@ describe('reporte del anunciante: una sola medida en todo el reporte (dueño, 29
     const { html, n, problemas } = armar(real, '2026-12-21', '2026-12-27');
     expect(problemas).toEqual([]);
     for (const clave of ['semana-vistas', 'mes-vistas', 'barra-0', 'barras-total', 'tabla-vistas', 'espacio-0-vistas']) expect(n(clave)).toBe('4');
-    expect(html).toContain('Total del 21/12 al 27/12');
-    expect(html).not.toMatch(/Visitas semanales|vistas de las páginas|16\/12/);
+    expect(html).toContain('Total medido, del 21/12 al 27/12');
+    expect(html).not.toMatch(/Visitas semanales a tus espacios|vistas de las páginas/);
   });
 
-  it('semana que cruza de mes: las barras suman el total y el mes lo explica', () => {
+  it('pasa los controles de la tarea de los lunes de la compu del dueño (che-hagamos-reporte-boardbuster)', () => {
+    const { html } = armar(real, '2026-12-21', '2026-12-27');
+    for (const t of ['Tus espacios hoy', 'En lo que va de', 'Visitas semanales']) expect(html).toContain(t);
+    for (const t of ['SEO', 'GEO', 'Search Console', 'IAs', 'otro período']) expect(html).not.toContain(t);
+  });
+
+  it('semana que cruza de mes: el gráfico suma el total y el mes lo explica', () => {
     const { html, n, problemas } = armar(dosSemanas, '2026-12-28', '2027-01-03');
     expect(problemas).toEqual([]);
     expect([n('barra-0'), n('barra-1'), n('barras-total')]).toEqual(['4', '1.209', '1.213']);
     expect([n('semana-vistas'), n('tabla-vistas'), n('mes-vistas'), n('mes-clics')]).toEqual(['1.209', '1.209', '1.200', '2']);
     expect(html).toContain('cuentan en ese mes');
+  });
+
+  it('el gráfico es una línea desde que salió la tarjeta: lo que no se midió va sin número, y no hay semanas futuras', () => {
+    const { d } = armar(dosSemanas, '2026-12-28', '2027-01-03');
+    expect(d.sinMedir).toEqual([{ desde: '2026-12-16', hasta: '2026-12-20' }]);
+    for (const logoSrc of ['cid:logo', 'data:']) {
+      const html = renderOnePager(d, bb, { logoSrc });
+      expect(problemasDelHtml(html, dosSemanas, d)).toEqual([]);
+      const orden = ['16/12<br>al 20/12', '21/12<br>al 27/12', '28/12<br>al 3/1'].map((x) => html.indexOf(x));
+      expect(orden.every((x, i) => x > (orden[i - 1] ?? 0))).toBe(true);
+      expect(html).toContain('Salió tu tarjeta<br>sin medir');
+      // La línea empieza en la primera semana medida: dos puntos, no tres.
+      if (logoSrc === 'data:') expect((/<polyline points="([^"]*)"/.exec(html)?.[1] ?? '').split(' ')).toHaveLength(2);
+      expect(html).not.toContain('4/1<br>');
+      // Gmail no admite SVG: solo va en el PDF.
+      expect(html.includes('<svg')).toBe(logoSrc === 'data:');
+    }
+  });
+
+  it('con muchas semanas sigue arrancando en la primera y los números que se escriben cierran', () => {
+    const filas = Array.from({ length: 20 }, (_, i) => fila(sumarDias('2026-12-21', 7 * i), 10 + i));
+    const hasta = sumarDias('2026-12-20', 7 * 20);
+    const { d, html, problemas } = armar(medicion(filas, hasta, sumarDias(hasta, 1)), sumarDias(hasta, -6), hasta);
+    expect(problemas).toEqual([]);
+    expect(d.semanas).toHaveLength(20);
+    expect(html).toContain('>16/12</td>');
   });
 
   it('si Analytics corrigió la semana ya enviada, lo dice', () => {

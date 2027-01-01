@@ -1,0 +1,102 @@
+{
+  "date": "2027-01-02",
+  "publishAt": "20:30",
+  "pillar": "Entretenimiento",
+  "molde": "arma-tu-salida",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Sábado a la noche en Palermo: 3 paradas a pie #Shorts",
+    "description": "Salida armada para el sábado, toda a pie por Palermo: previa en La Uat (Thames 1627), cena en Mengano (José Antonio Cabrera 5172) y cierre con big band en Bebop Club (Uriarte 1658; este sábado 2 de enero hay función a las 20:00 y a las 22:30). Los tres son con entrada o consumo: confirmá días y horarios en su web antes de ir; tomá con medida. Armá la tuya: https://www.chehagamos.com/arma-tu-salida\n\nMúsica: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels\n\n#buenosaires #planes #quehacer"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "caricatura": {
+      "fondo": "agua",
+      "encuadre": "uno"
+    }
+  },
+  "link": "https://www.chehagamos.com/arma-tu-salida",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-31",
+    "que": "Molde «Armá tu salida» (mundo noche): previa en La Uat, cena en Mengano y cierre con big band en Bebop Club, a pie por Palermo.",
+    "musica": "Música: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.theworlds50best.com/discovery/Establishments/Argentina/Buenos-Aires/La-Uat.html",
+    "https://www.timeout.com/es/buenos-aires/bares-ocultos-speakeasy-visit-bue-harrison-la-uat-floreria-atlantico",
+    "https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/mengano",
+    "https://www.theworlds50best.com/discovery/Establishments/Argentina/Buenos-Aires/Mengano.html",
+    "https://www.bebopclub.com.ar/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Armá tu salida en Palermo",
+      "subtitle": "Previa, cena y big band"
+    },
+    {
+      "kind": "item",
+      "lugar": "la-uat",
+      "title": "La Uat"
+    },
+    {
+      "kind": "item",
+      "lugar": "mengano",
+      "title": "Mengano"
+    },
+    {
+      "kind": "item",
+      "lugar": "bebop-club",
+      "title": "Bebop Club"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Sábado a la noche y nadie arma nada? Te armé la salida entera, a pie, en Palermo:\n\n1. Previa en La Uat (Thames 1627), un bar escondido detrás de una panchería, con neones y karaoke.\n2. Cena en Mengano (José Antonio Cabrera 5172): se entra tocando el timbre y hay tapas para compartir.\n3. Cierre en Bebop Club (Uriarte 1658): este sábado 2 toca la Elizabeth Karayekov Big Band, a las 20:00 y a las 22:30.\n\nLos tres son con entrada o consumo: confirmá días y horarios en su web antes de ir; tomá con medida. Guardalo o mandáselo a quien siempre dice que no hay nada para hacer. Más salidas: link en el perfil.\n\nMúsica: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels\n\n#buenosaires #planes #quehacer"
+  },
+  "facebook": {
+    "text": "¿Sábado a la noche y nadie arma nada? Salida a pie por Palermo: previa en La Uat, cena en Mengano (se entra tocando el timbre) y cierre en Bebop Club, donde este sábado 2 toca una big band. Los tres son con entrada o consumo: confirmá en su web antes de ir. ¿Con quién la hacés? Armá la tuya: https://www.chehagamos.com/arma-tu-salida\n\nMúsica: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Sábado armado: 3 paradas a pie",
+    "caption": "Previa en La Uat, cena en Mengano y big band en Bebop Club, todo en Palermo y a pie. ¿Con quién la hacés?\nMás salidas: link en el perfil. #buenosaires #planes #quehacer\n\nMúsica: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-31"
+  },
+  "contexto": {
+    "dia_semana": "sábado",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 1/1 al domingo 3/1): todavía quedan 1 día libre (domingo). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado.",
+    "serie": "finde-en-caba"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  },
+  "mundo": "noche"
+}

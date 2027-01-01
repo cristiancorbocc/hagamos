@@ -1,19 +1,25 @@
 // Armonía de feed y coherencia de perfil (dueño, 06/12/2026): familias de portada, guardia, hilo narrativo, bitácora
 // de Threads, grilla maestra de portadas (sharp y Remotion) y portada como primer cuadro del video.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 // El registro real de podas (content/social) cambia cada noche: los tests no dependen de él (13/12/2026).
 vi.mock('../../scripts/social/podar-medios.mjs', async (orig) => ({ ...(await orig()), estaPodada: () => false }));
 
 import {
+  ENCUADRES,
   FAMILIAS,
   FEED_DESDE,
+  FONDOS,
   REGLAS,
   VARIANTES,
   armoniaProblems,
   cabeceraHilo,
+  elegirFondo,
   elegirVariante,
   familiaDeFormato,
+  grillaProblems,
   guardiaArmonia,
   hiloDe,
   hiloProblems,
@@ -313,5 +319,59 @@ describe('portadas en el robot de redes (redes.yml)', () => {
     // Repite B con la anterior: la guardia cambia el estilo del carrusel, así que hay que volver a dibujar las placas.
     expect(pend[0]).toMatchObject({ motivo: 'sin portada', rehacerPlacas: true });
     expect(portadasPendientes('2026-12-07', { root, dir, publicados, secuencia, cola })).toEqual([]);
+  });
+});
+
+describe('caricaturas en la grilla (dueño, 29/12/2026: «que se vea lindo el feed»)', () => {
+  type Cara = { stem: string; familia: string; dominante: string; encuadre: string };
+  const cara = (stem: string, dominante: string, encuadre: string): Cara => ({ stem, familia: 'D', dominante, encuadre });
+  /** Dos meses de perfil, seis por día: el chiste trae el encuadre y el sistema elige el fondo. La más nueva primero. */
+  const perfilLargo = () => {
+    let prev: Cara[] = [cara('v3', 'noche', 'dividido'), cara('v2', 'naranja', 'tipografico'), cara('v1', 'papel', 'tipografico')];
+    for (let i = 0; i < 360; i++) {
+      const encuadre = ENCUADRES[(i * 7 + (i >> 2)) % 3];
+      prev = [cara(`c${i}`, elegirFondo(encuadre, prev), encuadre), ...prev];
+    }
+    return prev;
+  };
+  const mismoFondoPegado = (l: Cara[]) => l.filter((e, i) => [1, 3].some((d) => l[i + d]?.dominante === e.dominante)).length;
+
+  it('nunca deja el mismo fondo al lado ni arriba, tampoco si una no sale', () => {
+    const l = perfilLargo();
+    expect(mismoFondoPegado(l)).toBe(0);
+    expect(mismoFondoPegado(l.filter((_, i) => i % 13 !== 5))).toBe(0);
+  });
+
+  it('arranca lejos de las portadas de diciembre', () => {
+    const f = elegirFondo('manos', [cara('a', 'noche', 'dividido'), cara('b', 'noche', 'dividido'), cara('c', 'naranja', 'tipografico'), cara('d', 'papel', 'tipografico')]);
+    expect(['rosa', 'agua', 'petroleo']).toContain(f);
+  });
+
+  it('marca el fondo repetido y el encuadre pegado', () => {
+    const q = grillaProblems(cara('n', 'sol', 'dos'), [cara('a', 'agua', 'dos'), cara('b', 'sol', 'uno')]);
+    expect(q.map((x: { que: string }) => x.que)).toEqual(['encuadre dos', 'fondo sol']);
+  });
+
+  it('redibujar las placas no borra la caricatura; una portada del robot, sí', async () => {
+    // @ts-expect-error módulo .mjs sin tipos
+    const { sinPerderCaricatura } = await import('../../scripts/social/render.mjs');
+    const dir = mkdtempSync(join(tmpdir(), 'caricatura-'));
+    const archivo = join(dir, 'portada.jpg');
+    const vaciar = async () => rmSync(archivo, { force: true });
+    writeFileSync(archivo, 'dibujo');
+    await sinPerderCaricatura({ portada: { caricatura: { fondo: 'sol', encuadre: 'dos' } } }, archivo, vaciar);
+    expect(readFileSync(archivo, 'utf8')).toBe('dibujo');
+    await sinPerderCaricatura({ portada: { familia: 'B', variante: 'tipo-papel' } }, archivo, vaciar);
+    expect(existsSync(archivo)).toBe(false);
+  });
+
+  it('la guardia no toca una caricatura dibujada y controla que la ficha esté bien', () => {
+    const post = carrusel('2027-01-01', '12:30', 'naranja', { portada: { caricatura: { fondo: 'sol', encuadre: 'dos' } } });
+    const { post: out, cambios } = guardiaArmonia(post, '2027-01-01', { secuencia: [], cola: [] });
+    expect(out.portada).toEqual(post.portada);
+    expect(cambios.filter((c: string) => c.startsWith('portada'))).toEqual([]);
+    expect(portadaProblems(post)).toEqual([]);
+    expect(portadaProblems({ ...post, portada: { caricatura: { fondo: 'violeta', encuadre: 'x' } } })).toHaveLength(2);
+    expect(Object.keys(FONDOS)).toHaveLength(6);
   });
 });

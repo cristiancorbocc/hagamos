@@ -1,0 +1,45 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-30T11:00:00.745Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7725050162573248518",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-30T11:00:03.631Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "30197537366550438",
+    "url": "https://www.facebook.com/reel/30197537366550438",
+    "format": "reel",
+    "at": "2026-12-30T11:00:24.765Z",
+    "texto_final": "Tres rarezas porteñas para ver gratis de viernes a domingo:\nla calle Butteler, con forma de X, en Parque Chacabuco (viernes 1), la Iglesia Transparente en Villa Real (sábado 2) y el Palacio de los Bichos en Villa del Parque (domingo 3). ¿Cuál no conocías? ¿Y el 31? Más de 60 planes del 31, por hora: https://www.chehagamos.com/fb/agenda/fin-de-ano",
+    "link_final": "https://www.chehagamos.com/fb/agenda/fin-de-ano"
+  },
+  "youtube": {
+    "id": "37YuKwCPtqg",
+    "url": "https://www.youtube.com/shorts/37YuKwCPtqg",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-30T11:00:28.899Z",
+    "titulo": "3 rarezas de Buenos Aires para ver gratis del 1 al 3 de enero #Shorts",
+    "huella": "chehagamos-2026-12-30-3",
+    "texto_final": "Viernes 1: calle Butteler, en Parque Chacabuco, con forma de X. Sábado 2: Iglesia Transparente (Tinogasta 5850), en Villa Real. Domingo 3: Palacio de los Bichos (Campana 3220), en Villa del Parque. Los tres se miran desde la calle. Confirmalo en la fuente. ¿Y el 31? Más de 60 planes del 31, por hora: https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Club Diver», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes",
+    "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "id": "18668977819024738",
+    "permalink": "https://www.threads.com/@chehagamos/post/DhkfuuIBRaG",
+    "mode": "video",
+    "clave": "texto:b87a67a1c945fef6",
+    "at": "2026-12-30T11:01:12.415Z",
+    "texto_final": "Tres rarezas porteñas para ver gratis de viernes a domingo: la calle Butteler, con forma de X, en Parque Chacabuco (viernes 1), la Iglesia Transparente en Villa Real (sábado 2) y el Palacio de los Bichos en Villa del Parque (domingo 3). ¿Cuál no conocías? ¿Y el 31?\n\nhttps://www.chehagamos.com/th/agenda/fin-de-ano",
+    "link_final": "https://www.chehagamos.com/th/agenda/fin-de-ano"
+  }
+}

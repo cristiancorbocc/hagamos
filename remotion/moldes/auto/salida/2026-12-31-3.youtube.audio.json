@@ -1,12 +1,10 @@
 {
- "estado": "revisar",
+ "estado": "bien",
  "coincide": 99,
  "graves": [],
- "revisar": [
-  "el guion dice «mil» y se oye «»"
- ],
- "segundos": 39.2,
- "volumen": -23.1,
- "pico": -6.3,
- "oye": "¿La Basígica de San José de Flores está en Roma? No, está en Flores. La Basígica de San José de Flores está en la Avenida Rivadavia 6,950, con una fachada de columnas corintias. Mirá la manzana que forma la Avenida Rivadavia, Rivera Indarte, Falcón y Pedernera. Se inauguró en 1883 y en el frontis tiene las imágenes de los 12 apóstoles, en pleno barrio de Flores. Y en esta Basígica, el Papa Francisco sintió el llamado a consagrar su vida al Evangelio. Guárdalo, mandáselo a quien no conoce Flores y suscríbete. Tenés más rincones así en chagamos.com"
+ "revisar": [],
+ "segundos": 37.2,
+ "volumen": -23.3,
+ "pico": -6,
+ "oye": "¿El edificio Otto Wulf está en Viena? No, está en Montserrat. El edificio Otto Wulf está en la avenida Belgrano y Perú, con ocho gigantes que parecen sostenerlo. Mirá la manzana que forma Moreno, Perú, la avenida Belgrano y Chacabuco. Se inauguró en 1914 y esos gigantes, de 5 metros, representan a los trabajadores que lo construyeron, cada uno con su oficio. Y mirá bien la fachada, según la ciudad, tiene más de 680 ojos. Guardalo, mandáselo a quien nunca mira para arriba y suscríbete. Tenés más rincones así en chagamos.com"
 }

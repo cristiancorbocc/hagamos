@@ -1,9 +1,9 @@
 {
- "generado": "2026-12-29T15:58:59.632Z",
- "desde": "2026-12-01",
- "hasta": "2026-12-27",
- "impresiones": 408,
- "clics": 17,
+ "generado": "2026-12-31T15:35:31.728Z",
+ "desde": "2026-12-03",
+ "hasta": "2026-12-29",
+ "impresiones": 594,
+ "clics": 19,
  "dias": [
   {
    "dia": "2026-12-10",
@@ -94,6 +94,16 @@
    "dia": "2026-12-27",
    "impresiones": 44,
    "clics": 5
+  },
+  {
+   "dia": "2026-12-28",
+   "impresiones": 94,
+   "clics": 1
+  },
+  {
+   "dia": "2026-12-29",
+   "impresiones": 92,
+   "clics": 1
   }
  ],
  "busquedas": [

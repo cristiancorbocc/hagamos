@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-29T16:10:39.357Z",
+ "fetchedAt": "2027-01-01T05:08:43.048Z",
  "dias": {
   "2026-12-24": {
    "generado": "2026-12-22",
@@ -305,10 +305,10 @@
     {
      "hora": "15:30",
      "stem": "2026-12-31-6",
-     "molde": "a-o-b",
+     "molde": "ciudad-numeros",
      "rol": "rinde",
-     "motivo": "rinde 1.3 (1 = promedio; 11 piezas)",
-     "mundo": "distinto"
+     "motivo": "rinde 1.32 (1 = promedio; 16 piezas)",
+     "mundo": "noche"
     },
     {
      "hora": "18:30",
@@ -321,10 +321,9 @@
     {
      "hora": "20:30",
      "stem": "2026-12-31-8",
-     "molde": "ciudad-numeros",
-     "rol": "rinde",
-     "motivo": "rinde 1.32 (1 = promedio; 16 piezas)",
-     "mundo": "noche"
+     "molde": "famoso-por-barrio",
+     "rol": "fijo",
+     "motivo": "el dueño lo pidió para el 31/12, con la familia reunida, y aprobó pasarlo a las 20:30 (29/12/2026)"
     },
     {
      "hora": "22:00",
@@ -344,23 +343,38 @@
      "stem": "2027-01-01-3",
      "molde": "ciudad-numeros",
      "rol": "rinde",
-     "motivo": "entra por la mitad de entretenimiento (rinde 1.34; 16 piezas)",
+     "motivo": "rinde 1.34 (1 = promedio; 16 piezas)",
      "mundo": "adrenalina"
     },
     {
-     "hora": "15:30",
-     "stem": "2027-01-01-6",
+     "hora": "12:30",
+     "stem": "2027-01-01",
      "molde": "famoso-por-barrio",
      "rol": "fijo",
      "motivo": "una por día (dueño, 29/12/2026): la arma `famoso-del-dia.mjs`"
     },
     {
+     "hora": "15:30",
+     "stem": "2027-01-01-6",
+     "molde": "a-o-b",
+     "rol": "rinde",
+     "motivo": "rinde 1.32 (1 = promedio; 11 piezas)",
+     "mundo": "noche"
+    },
+    {
      "hora": "18:30",
      "stem": "2027-01-01-7",
+     "molde": "barrio-que-no",
+     "rol": "rinde",
+     "motivo": "rinde 1.49 (1 = promedio; 6 piezas)"
+    },
+    {
+     "hora": "20:30",
+     "stem": "2027-01-01-8",
      "molde": "sin-sufrir",
      "rol": "rinde",
      "motivo": "rinde 1.36 (1 = promedio; 15 piezas)",
-     "mundo": "noche"
+     "mundo": "distinto"
     },
     {
      "hora": "22:00",
@@ -369,6 +383,159 @@
      "rol": "prueba",
      "prueba": "gratis-finde-con-eventos",
      "motivo": "«Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día (\"evento\": \"<id>\")."
+    }
+   ]
+  },
+  "2027-01-02": {
+   "generado": "2026-12-31",
+   "turnos": [
+    {
+     "hora": "08:00",
+     "stem": "2027-01-02-3",
+     "molde": "sin-sufrir",
+     "rol": "rinde",
+     "motivo": "rinde 1.39 (1 = promedio; 16 piezas)",
+     "mundo": "adrenalina"
+    },
+    {
+     "hora": "12:30",
+     "stem": "2027-01-02",
+     "molde": "gratis-y-bueno",
+     "rol": "prueba",
+     "prueba": "gratis-finde-con-eventos",
+     "motivo": "«Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día (\"evento\": \"<id>\")."
+    },
+    {
+     "hora": "15:30",
+     "stem": "2027-01-02-6",
+     "molde": "famoso-por-barrio",
+     "rol": "fijo",
+     "motivo": "una por día (dueño, 29/12/2026): la arma `famoso-del-dia.mjs`"
+    },
+    {
+     "hora": "18:30",
+     "stem": "2027-01-02-7",
+     "molde": "ciudad-numeros",
+     "rol": "rinde",
+     "motivo": "rinde 1.33 (1 = promedio; 18 piezas)",
+     "mundo": "comer"
+    },
+    {
+     "hora": "20:30",
+     "stem": "2027-01-02-8",
+     "molde": "arma-tu-salida",
+     "rol": "rinde",
+     "motivo": "le toca (cada 3 noches como mínimo; 1 piezas medidas)",
+     "mundo": "noche"
+    },
+    {
+     "hora": "22:00",
+     "stem": "2027-01-02-4",
+     "molde": "barrio-que-no",
+     "rol": "rinde",
+     "motivo": "rinde 1.47 (1 = promedio; 8 piezas)"
+    }
+   ]
+  },
+  "2027-01-03": {
+   "generado": "2027-01-01",
+   "turnos": [
+    {
+     "hora": "08:00",
+     "stem": "2027-01-03-3",
+     "molde": "a-o-b",
+     "rol": "rinde",
+     "motivo": "rinde 1.3 (1 = promedio; 13 piezas)",
+     "mundo": "comer"
+    },
+    {
+     "hora": "12:30",
+     "stem": "2027-01-03",
+     "molde": "sin-sufrir",
+     "rol": "rinde",
+     "motivo": "rinde 1.38 (1 = promedio; 17 piezas)",
+     "mundo": "distinto"
+    },
+    {
+     "hora": "15:30",
+     "stem": "2027-01-03-6",
+     "molde": "gratis-y-bueno",
+     "rol": "prueba",
+     "prueba": "gratis-finde-con-eventos",
+     "motivo": "«Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día (\"evento\": \"<id>\")."
+    },
+    {
+     "hora": "18:30",
+     "stem": "2027-01-03-7",
+     "molde": "famoso-por-barrio",
+     "rol": "fijo",
+     "motivo": "una por día (dueño, 29/12/2026): la arma `famoso-del-dia.mjs`"
+    },
+    {
+     "hora": "20:30",
+     "stem": "2027-01-03-8",
+     "molde": "ciudad-numeros",
+     "rol": "rinde",
+     "motivo": "rinde 1.31 (1 = promedio; 19 piezas)",
+     "mundo": "noche"
+    },
+    {
+     "hora": "22:00",
+     "stem": "2027-01-03-4",
+     "molde": "barrio-que-no",
+     "rol": "rinde",
+     "motivo": "rinde 1.52 (1 = promedio; 9 piezas)"
+    }
+   ]
+  },
+  "2027-01-04": {
+   "generado": "2027-01-01",
+   "turnos": [
+    {
+     "hora": "08:00",
+     "stem": "2027-01-04-3",
+     "molde": "a-o-b",
+     "rol": "rinde",
+     "motivo": "rinde 1.3 (1 = promedio; 13 piezas)",
+     "mundo": "comer"
+    },
+    {
+     "hora": "12:30",
+     "stem": "2027-01-04",
+     "molde": "famoso-por-barrio",
+     "rol": "fijo",
+     "motivo": "una por día (dueño, 29/12/2026): la arma `famoso-del-dia.mjs`"
+    },
+    {
+     "hora": "15:30",
+     "stem": "2027-01-04-6",
+     "molde": "barrio-que-no",
+     "rol": "rinde",
+     "motivo": "rinde 1.52 (1 = promedio; 9 piezas)"
+    },
+    {
+     "hora": "18:30",
+     "stem": "2027-01-04-7",
+     "molde": "gratis-y-bueno",
+     "rol": "prueba",
+     "prueba": "gratis-finde-con-eventos",
+     "motivo": "«Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día (\"evento\": \"<id>\")."
+    },
+    {
+     "hora": "20:30",
+     "stem": "2027-01-04-8",
+     "molde": "ciudad-numeros",
+     "rol": "rinde",
+     "motivo": "rinde 1.31 (1 = promedio; 19 piezas)",
+     "mundo": "adrenalina"
+    },
+    {
+     "hora": "22:00",
+     "stem": "2027-01-04-4",
+     "molde": "sin-sufrir",
+     "rol": "rinde",
+     "motivo": "rinde 1.38 (1 = promedio; 17 piezas)",
+     "mundo": "noche"
     }
    ]
   }

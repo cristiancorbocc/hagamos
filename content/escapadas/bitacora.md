@@ -389,3 +389,25 @@ Re-verificadas (en auto): Azcuénaga (Canal 26, 02/06/2026: ~120 km, pastas case
 
 ### En avión
 Re-verificada Termas de Río Hondo (argentina.travel: centro termal más importante de América Latina, catorce napas, Dique Frontal, Tara Inti, Costanera, Autódromo, museos, golf, empanadas; todo confirmado). verified 29/12. No sumé destino nuevo: hoy priorizé las fotos pendientes. Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino, Del Carril, Vagues.
+
+## 2026-12-30
+
+No sumé escapada nueva hoy, ni en auto ni en avión: la API de Commons sigue devolviendo 429 desde la nube y sin foto real no entra ninguna. Pendiente de foto: ninguna redactada hoy; candidatas sin redactar.
+
+Re-verificadas (en auto): Lezama (Canal 26, 02/08/2026: lagunas Las Barrancas, Chis Chis, La Tablilla y La Cabaña, kayak y pesca, Plaza de la Autonomía, estación de 1874, municipio más joven 2009, parada del tren a Mar del Plata; confirmado) y Villa Paranacito (Canal 26, 13/07/2026: lancha, pejerrey, kayak, aves, parroquia, miel y nueces pecán, Ruta 12, puente Zárate-Brazo Largo, Ruta Provincial 46; confirmado). verified 30/12.
+
+### En avión
+Re-verificada Puerto Iguazú: Forbes Argentina (mapa aéreo verano 2027) confirma 56 frecuencias semanales desde Buenos Aires en enero 2027 (no aclara Aeroparque o Ezeiza); Parques Nacionales confirma Siete Maravillas; Wikipedia confirma Garganta del Diablo, paseos Superior e Inferior, Tren Ecológico y Macuco (apoyo). iguazuargentina.com no nombra los circuitos en el texto visible. verified 30/12. Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino, Del Carril, Vagues.
+
+👤 Para el dueño: Commons bloquea la nube con 429 hace días; bajar las fotos desde otra red para que entren escapadas nuevas.
+
+## 2026-12-31
+
+No sumé escapada nueva hoy, ni en auto ni en avión. Commons respondió 200, pero la candidata de avión (La Rioja/Talampaya) no cierra: la página de Parques Nacionales no describe los atractivos y no hallé fuente oficial de la frecuencia vigente de vuelo directo; sin fuentes para cada "top", no entra.
+
+Re-verificadas (en auto): Concepción del Uruguay (Canal 26, 2026: plaza Ramírez, Basílica con restos de Urquiza, Palacio San José a 30 km, Colegio del Uruguay, termas, balnearios, a poco más de 3 h 30; confirmado) y Saladillo (Ámbito: a poco más de 180 km por la ruta 205, días de campo, lagunas, plaza, Fiesta de la Galleta de Piso; confirmado). re-verificada hoy (la fecha `verified` no se actualizó: ver nota).
+
+### En avión
+Re-verificada San Juan e Ischigualasto (Wikipedia: 324 km desde la ciudad, Patrimonio UNESCO 29/11/2000, circuito guiado de unas 3 h, El Hongo, Submarino, Cancha de Bochas, Valle Pintado, Eoraptor y Herrerasaurus; confirmado). re-verificada hoy (la fecha `verified` no se actualizó: ver nota). Candidatas: Catamarca, La Rioja (Talampaya; falta fuente de atractivos), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino, Del Carril, Vagues.
+
+👤 Para el dueño: `npm run check` falla en el control de peso del JS (150,2 kB contra el límite de 150 kB), sin relación con las escapadas; por eso hoy subo solo la bitácora y no las fechas `verified`.

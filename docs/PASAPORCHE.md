@@ -1,9 +1,13 @@
 # Pasaporche: guía para retomar el proyecto
 
-**Empezá por acá.** Este archivo alcanza para seguir sin que el dueño vuelva a explicar nada. Última puesta al día: 29/12/2026.
+**Empezá por acá.** Este archivo alcanza para seguir sin que el dueño vuelva a explicar nada. Última puesta al día: 30/12/2026.
 Lo técnico del servidor está en `infra/pasaporche/README.md`; las palabras del dueño, con fecha, en `DECISIONS.md`
 (sección «Pasaporte por barrios»). Si algo se contradice, gana lo más nuevo. El repo es público: acá no van datos, fotos ni
 mails de jugadores, claves ni links privados.
+
+**Se prepara como proyecto aparte** (dueño, 30/12). Hasta que el dueño pida separarlo, **todo se corrige acá**: la copia independiente se rearma desde este
+repositorio con `armar.mjs` (en la compu del dueño, `HAGAMOS_fuentes/pasaporche/separacion`). Ese programa avisa si un cambio de acá lo rompe. Una vez separado,
+manda el proyecto nuevo y de acá se saca el juego y queda un link.
 
 ## En dos líneas
 
@@ -32,15 +36,26 @@ para turistas. Es un MVP de hasta 500 personas: simple como Duolingo y con cuida
    por barrio y, si se ganó, otra con la licencia pegada. Al volver de un barrio queda en su hoja. Se juega en varios barrios a la vez.
    En la hoja de datos, «Editar mi Pasaporche» cambia el usuario y el avatar.
 6. **Cada barrio:** los 10 sellos, o el mapa con cada lugar. Al tocar uno: dónde queda, «Cómo llegar» y su ficha en la guía.
-7. **Al sellar:** felicitación, cuántos lugares faltan para la licencia y nivel nuevo. Los niveles salen de los sellos (`niveles.ts`).
-8. **Se comparte** el Pasaporche, la hoja con los sellos, la licencia, cada sello y la foto.
+7. **Al sellar:** felicitación, cuántos lugares faltan para la licencia, nivel nuevo y, sin bajar, compartir (Instagram y WhatsApp), «Sacar una foto» y «Seguir»
+   (dueño, 30/12). Lo demás va más abajo. Los niveles salen de los sellos (`niveles.ts`).
+8. **Todo logro se comparte en el momento** (dueño, 30/12: «todo lo que el usuario gana tiene que ser viralizado»): el Pasaporche recién sacado, cada sello
+   plateado o dorado, la foto, la racha y la licencia plateada o dorada. Sin pedir cuenta.
 
 El botón Atrás del celular vuelve de pantalla en pantalla. Durante el alta y la práctica no se ven los menús del sitio.
 
 ## Cómo se juega hoy
 
+- **El check-in es el centro** (dueño, 30/12: «La idea es hacer check-in para generar la sesión»): el botón está apenas se abre el Pasaporche, en
+  cualquier hoja. Si hay un solo lugar posible, sella de una; si hay dos pegados, pregunta. Desde un lugar, contesta sobre ese lugar
+  y cuántos metros faltan.
+- **«¿Qué tengo cerca?»** (30/12): abre el mapa en el lugar sin sellar más cercano, con la persona marcada. Dónde está no se guarda.
 - **Check-in:** la persona toca «Hacer check-in» y el celular da la ubicación. Vale a 50 metros o menos del **borde** del lugar
   (contorno de OpenStreetMap). Si la señal tiene un error de más de 60 metros, se pide probar de nuevo. Un sello por lugar, sin repetir.
+- **Sin permiso de ubicación** (dueño, 29/12): pantalla «Falta tu permiso» con 3 pasos para iPhone o Android, según el celular; si no se reconoce,
+  los dos. Los nombres de los menús salen de la ayuda de Apple y Google: si cambian, se corrigen en `PASOS_PERMISO`.
+- **Sin cuenta**, el primer sello avisa que queda solo en ese celular.
+- **Adentro de Instagram, Facebook o TikTok** (30/12): esas redes abren los links en un navegador propio. Ahí Google no deja registrarse y los sellos
+  no pasan a Chrome ni a Safari. Un cartel pide cambiar de navegador y copia el link; no frena el juego.
 - **Sello:** plateado con el check-in; **dorado con 2 fotos** (hasta 3 por lugar). La foto nunca es obligatoria.
 - **Licencia:** con los 10 lugares sale la clase A, por 90 días. El día 91 se abren 5 lugares más; con los 15 sale la B, por 120 días.
   Cada barrio tiene su licencia. Recoleta y San Telmo solo tienen los 10 primeros: ahí no se promete ni se abre nada más hasta cargar otros 5.
@@ -59,8 +74,13 @@ El botón Atrás del celular vuelve de pantalla en pantalla. Durante el alta y l
   carpincho, paloma, cotorra, perro, tortuga y Albus, y se cambia cuando la persona quiera.
 - **Fotos:** con cuenta, una queda de recuerdo en el Pasaporche, en tamaño chico, y se cambia cuando la persona quiera. Sin cuenta, las
   fotos no se guardan: solo cuentan para el dorado y sirven para compartir en el momento.
-- **Compartir:** todo se vuelve una imagen para historias (1080 × 1920), que se arma en el celular.
-- **Al sellar:** se muestra el próximo lugar sin sellar más cercano y un enlace al Mapa del sitio (`/mapa#cerca`).
+- **Compartir:** dos botones. **WhatsApp** se abre directo, con el texto y el link. **Instagram** arma la imagen para historias (1080 × 1920) en el celular y abre
+  el menú de compartir, donde la persona elige Instagram. Abrir la historia sin ese paso es solo para programas instalados (documentación de
+  Meta, «Sharing to Stories»): desde una página no se puede. No volver a investigarlo salvo que se haga la versión para tiendas.
+- **Racha** (dueño, 30/12): desde 3 días seguidos con al menos un sello nuevo, con el primer sello del día aparece y se comparte (`racha` en `motor.ts`).
+- **Permiso de ubicación:** lo pregunta el navegador, no el juego, y solo al tocar «Hacer check-in» o «¿Qué tengo cerca?». Según el celular y lo que
+  la persona elija, lo recuerda o vuelve a preguntar. Nunca se sigue a nadie en segundo plano.
+- **Al sellar:** se muestra el próximo lugar sin sellar más cercano («Te queda cerca» solo hasta 1 km; más lejos, «El próximo»; dueño, 29/12) y un enlace al Mapa del sitio (`/mapa#cerca`).
 
 ## Estado al 29/12/2026
 
@@ -113,6 +133,8 @@ Cada renglón es un intento, hasta los últimos 100: `hora | lugar | a N m | pre
 - **Sin listado de lugares:** la hoja de sellos y el mapa ya lo dicen (dueño, 28/12: «es redundante»).
 - **Los datos viven en Cloudflare**, en la Unión Europea porque no ofrece Argentina. Hostinger se evaluó y se descartó.
 - **Plan gratis y registro solo con Google; después, Facebook. Nunca mail con contraseña** (dueño, 29/12).
+- **Registrarse es obligatorio para jugar** (dueño, 30/12: «Es obligatorio registrarse»); para compartir no se pide nada más. Por el link común se juega sin
+  registro solo hasta que la entrada se abra a todos (textos de la abogada y tope de cuentas). No proponer que sea opcional.
 - **«Registro», nunca «firma». Siempre «Pasaporche», nunca «pasaporte»** (dueño, 29/12: «Todo es pasaporche en todo el juego»; reemplaza a
   «pasaporte porteño»). Una prueba lo frena.
 - **Es un librito, sin pestañas** (dueño, 29/12: «parecería un coso de Excel»): todo va a favor de que sea un documento con hojas.

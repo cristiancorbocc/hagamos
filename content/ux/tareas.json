@@ -6,6 +6,13 @@
     "logro": "ficha de una actividad gratis de hoy en Palermo, o un aviso claro de que no hay con alternativas",
     "toques": 5,
     "ultima": {
+      "fecha": "2026-12-31",
+      "resultado": "con-trabas",
+      "toques": 4,
+      "pantallas": 0,
+      "traba": "Con Solo gratis puesto, Palermo y las zonas sin planes salen en gris con 0 y no se pueden elegir; no dice por qué, aunque Recoleta · 1 y Norte · 1 se ven como alternativa. No hay forma de ver Palermo con gratis hoy porque no hay."
+    },
+    "antes": {
       "fecha": "2026-12-24",
       "resultado": "con-trabas",
       "toques": 3,
@@ -155,20 +162,40 @@
     "tarea": "Turista que solo lee inglés: encontrar qué hacer esta semana",
     "desde": "/en",
     "logro": "una actividad de esta semana en inglés, sin caer en español sin aviso",
-    "toques": 3
+    "toques": 3,
+    "ultima": {
+      "fecha": "2026-12-30",
+      "resultado": "ok",
+      "toques": 3,
+      "pantallas": 0
+    }
   },
   {
     "id": "jugar-entre-amigos",
     "tarea": "Empezar un juego con amigos",
     "desde": "/",
     "logro": "primera pregunta o turno en pantalla",
-    "toques": 4
+    "toques": 4,
+    "ultima": {
+      "fecha": "2026-12-30",
+      "resultado": "con-trabas",
+      "toques": 6,
+      "pantallas": 0,
+      "traba": "6 toques contra meta 4: entre armar la partida y la primera pregunta hay dos pantallas de explicación (Antes de empezar y Ronda 1) con un botón cada una"
+    }
   },
   {
     "id": "publicar-evento",
     "tarea": "Alguien que organiza algo quiere publicarlo",
     "desde": "/",
     "logro": "primer paso del formulario abierto",
-    "toques": 4
+    "toques": 4,
+    "ultima": {
+      "fecha": "2026-12-31",
+      "resultado": "con-trabas",
+      "toques": 1,
+      "pantallas": 7,
+      "traba": "La puerta para publicar solo está al pie del sitio: 7 pantallas bajadas desde la portada; en la agenda hay que bajar todavía más. Una vez encontrada, 1 toque y abre el primer paso."
+    }
   }
 ]

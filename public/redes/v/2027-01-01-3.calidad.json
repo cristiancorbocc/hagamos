@@ -1,0 +1,25 @@
+{
+  "guion": "4b1b9904d5658ce1",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4104137,
+  "seconds": 41,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-30",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-30T12:01:14.696Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "7e90c3511d0cd66515283d575540bd45b0dd4b2e21f514554514ac0d094bc260"
+}

@@ -70,7 +70,7 @@ documento, manda este, y después `CLAUDE.md`. Acá van solo principios: el deta
 
 ## Redes
 - **Cinco redes** (Instagram, Facebook, TikTok, YouTube, Threads) más Pinterest con estrategia propia. **6 piezas por
-  día desde el 10/12/2026; 4 desde el 30/01/2027.** TikTok sale por la bandeja: lo publica el dueño (no hay empresa).
+  día desde el 10/12/2026; 4 desde el 01/02/2027** (dueño, 29/12/2026: «vamos a mantener las 6 hasta febrero»). TikTok sale por la bandeja: lo publica el dueño (no hay empresa).
 - Entretener informando; tono treintañero, divertido y maduro; **sin precios**; todo en video con la plantilla
   aprobada (06/12/2026); contexto calendario obligatorio; regla de 4 h; puntualidad total; sin voz repetida.
 - Detalle: `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, `docs/REDES_BUENAS_PRACTICAS.md`.
@@ -92,7 +92,8 @@ documento, manda este, y después `CLAUDE.md`. Acá van solo principios: el deta
 
 ## Derogado
 Reglas viejas que ya no rigen. Si un doc, skill o prompt las repite, está desactualizado.
-- **Redes: 8 por día (8x4)** → 6 por día desde el 10/12/2026 (salen 10:30 y 17:30) y 4 desde el 30/01/2027.
+- **Redes: 8 por día (8x4)** → 6 por día desde el 10/12/2026 (salen 10:30 y 17:30) y 4 desde el 01/02/2027 (salen 12:30 y 20:30).
+- **Bajar a 4 por día el 01/01/2027 o el 30/01/2027** → el 01/02/2027 (dueño, 29/12/2026).
 - **Vigencia de 7 días en redes** (nada de "hoy" o "este sábado" sin garantía) → sacada el 09/12/2026; las reservas la conservan.
 - **"Solo Instagram y TikTok"** (cuatro redes) → cinco redes con Threads (06/12/2026) más Pinterest (09/12/2026).
 - **X como red** (apagada) → descartada por el dueño el 07/12/2026 ("olvidate de Twitter"); `x.mjs` queda apagado.

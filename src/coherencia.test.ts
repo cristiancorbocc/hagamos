@@ -45,7 +45,7 @@ describe('coherencia de las instrucciones con las decisiones vigentes', () => {
     expect(hallazgos(instrucciones, /las 4 redes siempre|las cuatro redes|solo instagram y tiktok/i)).toEqual([])
   })
 
-  it('cadencia vigente: 6 por día desde el 10/12 (4 desde el 30/01/2027); sin turnos 10:30 ni 17:30 como vigentes', () => {
+  it('cadencia vigente: 6 por día desde el 10/12 (4 desde el 01/02/2027); sin turnos 10:30 ni 17:30 como vigentes', () => {
     const base = ['CLAUDE.md', '.claude/commands/social-8x4.md', 'docs/REDES_PLAYBOOK.md']
     for (const f of base) expect(leer(f), f).toMatch(/\b6 (piezas )?por d[ií]a|\b6 turnos/)
     const viejos = /(08:00, 10:30|10:30, 12:30|12:30, 17:30|8 (piezas )?por d[ií]a)/

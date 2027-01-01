@@ -1,0 +1,83 @@
+{
+  "date": "2027-01-01",
+  "publishAt": "18:30",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿La Mezquita Al Ahmad está en Estambul? No, está en San Cristóbal #Shorts",
+    "description": "La Mezquita Al Ahmad, en la calle Alberti (San Cristóbal), tiene un minarete que se destaca en la fachada y un frente con cuatro ventanales con vitrales. Empezó a construirse en 1983 y se inauguró en 1985. Para entrar se reserva: la visita es gratis y la reserva es para grupos. Planes de hoy, 1 de enero, por hora: https://www.chehagamos.com/agenda/ano-nuevo\n\nMúsica: «Rocket Power», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Mapa: © OpenStreetMap contributors.\n\n#buenosaires #sancristobal #arquitectura"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "caricatura": {
+      "fondo": "naranja",
+      "encuadre": "dos"
+    }
+  },
+  "link": "https://www.chehagamos.com/agenda/ano-nuevo",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-29",
+    "que": "Molde «El barrio que no te contaron»: la Mezquita Al Ahmad, en San Cristóbal, con su minarete, el mapa de su manzana y los cuatro ventanales con vitrales del frente.",
+    "musica": "Música: «Rocket Power», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/circuitos-religiosos/cultura-islamica",
+    "https://buenosaires.gob.ar/gcaba_historico/noticias/visita-guiada-lugares-de-culto-mezquita-al-ahmad-en-san-cristobal"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿La Mezquita Al Ahmad está en Estambul?",
+      "subtitle": "No. Está en San Cristóbal"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿La Mezquita Al Ahmad está en Estambul? No. Está en San Cristóbal.\n\nQueda en la calle Alberti, y en la fachada se destaca un minarete. El frente tiene cuatro ventanales con vitrales. Se inauguró en 1985. Se mira desde la vereda; para entrar, se visita gratis con reserva previa para grupos (confirmalo en la fuente).\n\nGuardalo y mandáselo a quien no te lo va a creer. Hoy es 1 de enero: los planes de Año Nuevo, por hora, en la web: link en el perfil.\n\nMúsica: «Rocket Power», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #sancristobal #arquitectura"
+  },
+  "facebook": {
+    "text": "¿La Mezquita Al Ahmad está en Estambul? No: está en San Cristóbal, sobre la calle Alberti. En la fachada se destaca un minarete, el frente tiene cuatro ventanales con vitrales y se inauguró en 1985. Se mira desde la vereda; para entrar hay que reservar (la visita es gratis y la reserva es para grupos). ¿La conocías? Planes de hoy, 1 de enero, por hora: https://www.chehagamos.com/agenda/ano-nuevo"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿La Mezquita Al Ahmad está en Estambul? No. Está en San Cristóbal",
+    "caption": "¿La Mezquita Al Ahmad está en Estambul? No: está en San Cristóbal, con un minarete en la fachada. ¿La conocías?\nPlanes de hoy: link en el perfil. #buenosaires #sancristobal #arquitectura\n\nMúsica: «Rocket Power», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Mapa: © OpenStreetMap contributors."
+  },
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "tarde",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 2,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 1/1 al domingo 3/1): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-30"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

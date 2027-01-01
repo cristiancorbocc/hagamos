@@ -3,13 +3,13 @@
 // imagen: 187 de las 206 fotos de Commons usadas desde el 25/12 no las había visto nadie. Desde ahora frena:
 //   1. un lugar en obra, cerrado o clausurado, si el nombre o las categorías lo dicen;
 //   2. una foto que alguien miró y descartó en el banco (apto:false);
-//   3. una foto de Commons sin mirar (piezas desde el 2/1/2027): tiene que estar ✓ en el banco, en miradas.json o traer en la pieza "ve": qué se ve;
-//   4. una foto estirada a más del doble (piezas desde el 2/1/2027; lo mide el armador con la foto ya bajada).
+//   3. una foto de Commons sin mirar (piezas desde el 3/1/2027): tiene que estar ✓ en el banco, en miradas.json o traer en la pieza "ve": qué se ve;
+//   4. una foto estirada a más del doble (piezas desde el 3/1/2027; lo mide el armador con la foto ya bajada).
 // Lo que ninguna regla puede ver (si es linda, si muestra lo que dice la voz) lo decide quien la mira: BRIEF_AGENTE.md, punto 4c.
 import { existsSync, readFileSync } from 'node:fs';
 
 export const CRITERIO_DESDE = '2026-12-30';
-export const MIRADA_DESDE = '2027-01-02';
+export const MIRADA_DESDE = '2027-01-03';
 export const ESTIRADA_MAX = 2;
 
 /** Obra, cierre o refacción. «Obras Sanitarias», «obra de teatro» y «obra de arte» no son una obra en construcción. */

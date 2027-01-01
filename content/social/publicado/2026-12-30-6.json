@@ -1,0 +1,45 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-30T18:30:00.688Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7725164914611931157",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-30T18:30:03.804Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "2137964536867922",
+    "url": "https://www.facebook.com/reel/2137964536867922",
+    "format": "reel",
+    "at": "2026-12-30T18:30:18.248Z",
+    "texto_final": "¿Teatro Regio o Teatro Avenida? Uno en la avenida Córdoba (desde 1929), el otro en la Avenida de Mayo (desde 1908). Contanos:\n¿A o B? Más planes así: https://www.chehagamos.com/fb/lugares/teatro-regio\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)",
+    "link_final": "https://www.chehagamos.com/fb/lugares/teatro-regio"
+  },
+  "youtube": {
+    "id": "y3-lJds4vZ8",
+    "url": "https://www.youtube.com/shorts/y3-lJds4vZ8",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-30T18:30:23.399Z",
+    "titulo": "¿Teatro Regio o Teatro Avenida? Dos teatros de Buenos Aires #Shorts",
+    "huella": "chehagamos-2026-12-30-6",
+    "texto_final": "Dos teatros de Buenos Aires: el Teatro Regio, en la avenida Córdoba (desde 1929, estilo barroco español), contra el Teatro Avenida, en la Avenida de Mayo (desde 1908, sala en herradura). ¿A o B? https://www.chehagamos.com/lugares/teatro-regio\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #teatro",
+    "link_final": "https://www.chehagamos.com/lugares/teatro-regio",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "id": "18105836927437813",
+    "permalink": "https://www.threads.com/@chehagamos/post/DhlTOLkKUoZ",
+    "mode": "video",
+    "clave": "url:/lugares/teatro-regio",
+    "at": "2026-12-30T18:31:06.523Z",
+    "texto_final": "¿Teatro Regio o Teatro Avenida? Uno en la avenida Córdoba (desde 1929), el otro en la Avenida de Mayo (desde 1908). Contanos: ¿A o B?\n\nhttps://www.chehagamos.com/th/lugares/teatro-regio",
+    "link_final": "https://www.chehagamos.com/th/lugares/teatro-regio"
+  }
+}

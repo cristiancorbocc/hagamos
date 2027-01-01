@@ -1,0 +1,86 @@
+{
+  "date": "2027-01-02",
+  "publishAt": "18:30",
+  "pillar": "Entretenimiento",
+  "molde": "ciudad-numeros",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Don Julio: puesto 44 entre los mejores del mundo #Shorts",
+    "description": "¿En qué puesto quedó Don Julio, la parrilla de Palermo, en la lista de 2026 de los cincuenta mejores restaurantes del mundo? Cuarenta y cuatro. Es una esquina de carnes a las brasas, en Guatemala y Gurruchaga, con una estrella Michelin, carnes maduradas al vacío, una cava en el subsuelo con miles de botellas y charcutería artesanal propia. Se reserva online y, según su web, abre todos los días. Es un plan pago, para darse un gusto. Más planes: https://www.chehagamos.com/lugares/don-julio\n\nMúsica: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)\n\n#buenosaires #parrilla #asado"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "caricatura": {
+      "fondo": "naranja",
+      "encuadre": "dos"
+    }
+  },
+  "link": "https://www.chehagamos.com/lugares/don-julio",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-31",
+    "que": "Molde «La ciudad en números», mundo comer: Don Julio, la parrilla de Palermo, puesto 44 en la lista 2026 de The World's 50 Best Restaurants, con una estrella Michelin, carnes maduradas, cava en el subsuelo y reserva online; plan pago.",
+    "musica": "Música: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.theworlds50best.com/list/1-50",
+    "https://guide.michelin.com/es/es/articulo/travel/los-mejores-restaurantes-de-carne-en-buenos-aires-argentina",
+    "https://www.parrilladonjulio.com"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Don Julio en números",
+      "subtitle": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Qué puesto tiene Don Julio, la parrilla de Palermo, entre los mejores del mundo? ¡El 44 en 2026!\n\nEs una esquina de carnes a las brasas, con una estrella Michelin, carnes maduradas al vacío, una cava en el subsuelo con miles de botellas y charcutería artesanal propia. Se reserva online y, según su web, abre todos los días. Es un plan pago, para darse un gusto.\n\n¿A quién invitás a Don Julio? Contanos en los comentarios. Más planes así: link en el perfil.\n\nMúsica: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)\n\n#buenosaires #parrilla #asado"
+  },
+  "facebook": {
+    "text": "¿En qué puesto quedó Don Julio, la parrilla de Palermo, en la lista de 2026 de los cincuenta mejores restaurantes del mundo? ¡Cuarenta y cuatro! Es una esquina de carnes a las brasas, con una estrella Michelin, carnes maduradas al vacío y una cava en el subsuelo con miles de botellas. Se reserva online; es un plan pago, para darse un gusto. Más planes: https://www.chehagamos.com/lugares/don-julio"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Don Julio: puesto 44 entre los mejores restaurantes del mundo",
+    "caption": "Don Julio, parrilla de Palermo: puesto 44 entre los 50 mejores del mundo 2026. ¿A quién invitás? Guardalo.\nSe reserva online; es un plan pago, para darse un gusto. Más planes: link en el perfil. #buenosaires #parrilla #asado\n\nMúsica: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "sábado",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 1/1 al domingo 3/1): todavía quedan 1 día libre (domingo). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-31"
+  },
+  "mundo": "comer",
+  "nombre": "Don Julio"
+}

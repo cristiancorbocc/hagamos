@@ -1,403 +1,172 @@
 {
  "stem": "2026-12-31-8",
- "molde": "ciudad-numeros",
+ "molde": "famoso-por-barrio",
  "tipo": "segmentos",
- "componente": "numeros",
+ "componente": "famoso",
+ "variante": "barrio",
  "musica": {
   "fuente": "incompetech",
-  "titulo": "Dirt Rhodes",
-  "credito": "Música: «Dirt Rhodes», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  "titulo": "Marty Gots a Plan",
+  "credito": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0"
  },
  "rate": "+18%",
  "zonaAbajo": 420,
- "cola": 1.3,
+ "cola": 1.6,
  "fuentes": [
-  "https://laventanaweb.com/es (oficial, leída 29/12/2026: «Show de Tango & Folclore con 32 artistas en escena»; «Cena gourmet de 3 pasos»; «Especial Año Nuevo, 31 de diciembre de 2026» con reserva; antes de la cena se puede contratar una clase de tango o una degustación de vinos en la cava; dirección Balcarce 431, San Telmo)"
+  "https://es.wikipedia.org/wiki/Carlos_Bianchi (Carlos Bianchi: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Tita_Merello (Tita Merello: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Pepe_Soriano (Pepe Soriano: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)"
  ],
- "fotos": {
-  "n1": {
-   "prensa": {
-    "url": "https://laventanaweb.com/images/salon.jpg",
-    "pagina": "https://laventanaweb.com/es",
-    "de": "La Ventana"
-   }
-  },
-  "n2": {
-   "pexels": 33731287
-  },
-  "n3": {
-   "pexels": 33731188
-  },
-  "n4": {
-   "pexels": 2188012
-  },
-  "n5": {
-   "pexels": 33731252
-  },
-  "n6": {
-   "pexels": 1709920
-  },
-  "m1": {
-   "pexels": 374877
-  },
-  "m2": {
-   "pexels": 33731252
-  },
-  "m3": {
-   "pexels": 4110415
-  },
-  "m4": {
-   "pexels": 1709920
-  }
- },
+ "fotos": {},
  "segmentos": [
   {
-   "k": "intro",
-   "at": 0,
-   "pad": 0.02,
-   "gap": 0.25,
-   "texto": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? ¡Treinta y dos! Y esta noche tienen un especial de Año Nuevo."
+   "k": "c1",
+   "at": 0.05,
+   "gap": 1.9,
+   "minBeats": 4,
+   "texto": "¿En qué barrio se crió Carlos Bianchi?"
   },
   {
-   "k": "desg",
-   "gap": 0.3,
-   "texto": "Tres datos lo cuentan: el show reúne 32 artistas en escena, mezcla tango y folclore, y sirve una cena de tres pasos."
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Se crió en Villa Real."
   },
   {
-   "k": "dato",
+   "k": "c2",
+   "gap": 1.9,
+   "minBeats": 4,
+   "texto": "¿Y en qué barrio nació Tita Merello?"
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Nació en San Telmo, en 1904."
+  },
+  {
+   "k": "c3",
+   "gap": 1.9,
+   "minBeats": 4,
+   "texto": "La última: ¿en qué barrio nació Pepe Soriano?"
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Nació en Colegiales, en 1929."
+  },
+  {
+   "k": "gratis",
+   "pad": 0.12,
    "gap": 0.35,
-   "minBeats": 6,
-   "texto": "¿Y para despedir el año? El treinta y uno de diciembre hay un Especial de Año Nuevo, con cena y show, y se reserva."
-  },
-  {
-   "k": "otras",
-   "gap": 0.3,
-   "texto": "Tres detalles más: antes de la cena podés sumar una clase de tango, hay una degustación de vinos en la cava, y todo se reserva."
-  },
-  {
-   "k": "fin",
-   "pad": 0.1,
-   "gap": 0.35,
-   "minBeats": 6,
-   "texto": "¿Vas a despedir el año en La Ventana? Contanos."
+   "minBeats": 5,
+   "texto": "Así se juega a Famoso por barrio. Es totalmente gratis y se juega en familia o con amigos."
   },
   {
    "k": "cierre",
    "cierre": true,
    "pad": 0,
-   "texto": "Más planes así, en un toque. chehagamos punto com"
+   "texto": "Con la familia reunida, jugalo en chehagamos punto com barra juegos"
   }
  ],
- "drop": "@dato",
+ "drop": "@v1",
  "corte": {
-  "fuente": "Ciudad de Buenos Aires",
-  "pieFoto": "Fotos: ",
-  "gancho": {
-   "numero": 32,
-   "arriba": "LA VENTANA · SAN TELMO",
-   "tFin": "@intro:Treinta",
-   "abajo": {
-    "t": "ARTISTAS EN ESCENA",
-    "en": "@intro:artistas"
+  "albus": "gana",
+  "items": [
+   {
+    "pregunta": "¿EN QUÉ BARRIO SE CRIÓ?",
+    "nombre": "Carlos Bianchi",
+    "sub": "futbolista y DT",
+    "opciones": [
+     "Balvanera",
+     "Villa Real",
+     "Mataderos"
+    ],
+    "correcta": 1,
+    "geo": "Villa Real",
+    "etiqueta": "SE CRIÓ EN",
+    "dato": "CARLOS BIANCHI",
+    "tClaim": "@c1",
+    "tCount": "@v1-1.8",
+    "tVer": "@v1",
+    "tFin": "@c2"
    },
-   "chip": {
-    "t": "ESPECIAL AÑO NUEVO",
-    "en": "@intro:Año"
+   {
+    "pregunta": "¿EN QUÉ BARRIO NACIÓ?",
+    "nombre": "Tita Merello",
+    "sub": "actriz y cantante",
+    "opciones": [
+     "Belgrano",
+     "San Telmo",
+     "Villa Ortúzar"
+    ],
+    "correcta": 1,
+    "geo": "San Telmo",
+    "etiqueta": "NACIÓ EN",
+    "dato": "EN 1904",
+    "tClaim": "@c2",
+    "tCount": "@v2-1.8",
+    "tVer": "@v2",
+    "tFin": "@c3"
    },
-   "planos": [
-    {
-     "src": "@foto:n1",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.74
-     },
-     "b": {
-      "x": 0.52,
-      "y": 0.5,
-      "w": 0.68
-     },
-     "credito": "@credito:n1"
-    },
-    {
-     "src": "@foto:n3",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.39
-     },
-     "credito": "@credito:n3"
-    },
-    {
-     "src": "@foto:n2",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.45
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.39
-     },
-     "credito": "@credito:n2"
-    }
+   {
+    "pregunta": "¿EN QUÉ BARRIO NACIÓ?",
+    "nombre": "Pepe Soriano",
+    "sub": "actor",
+    "opciones": [
+     "Colegiales",
+     "San Telmo",
+     "Parque Chas"
+    ],
+    "correcta": 0,
+    "geo": "Colegiales",
+    "etiqueta": "NACIÓ EN",
+    "dato": "EN 1929",
+    "tClaim": "@c3",
+    "tCount": "@v3-1.8",
+    "tVer": "@v3",
+    "tFin": "@gratis"
+   }
+  ],
+  "gratis": {
+   "t": "@gratis",
+   "chips": [
+    "¡GRATIS!",
+    "EN FAMILIA",
+    "CON AMIGOS"
    ],
-   "mas": false
-  },
-  "desg": {
-   "t": "@desg",
-   "total": 3,
-   "titulo": "CADA PUNTO: UN DATO",
-   "col": 4,
-   "p": 92,
-   "g": 18,
-   "partes": [
-    {
-     "n": 3,
-     "label": "TRES DATOS",
-     "en": "@desg:Tres",
-     "color": "#ffc21a",
-     "nombres": [
-      {
-       "t": "32 ARTISTAS EN ESCENA",
-       "en": "@desg:32"
-      },
-      {
-       "t": "TANGO Y FOLCLORE",
-       "en": "@desg:tango"
-      },
-      {
-       "t": "CENA DE TRES PASOS",
-       "en": "@desg:pasos"
-      }
-     ]
-    }
-   ],
-   "planos": [
-    {
-     "src": "@foto:m1",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.95
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.82
-     },
-     "credito": "@credito:m1"
-    },
-    {
-     "src": "@foto:m4",
-     "a": {
-      "x": 0.72,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.72,
-      "y": 0.5,
-      "w": 0.38
-     },
-     "credito": "@credito:m4"
-    },
-    {
-     "src": "@foto:m2",
-     "a": {
-      "x": 0.3,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.34,
-      "y": 0.5,
-      "w": 0.38
-     },
-     "credito": "@credito:m2"
-    },
-    {
-     "src": "@foto:m3",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.95
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.82
-     },
-     "credito": "@credito:m3"
-    }
+   "tChips": [
+    "@gratis:gratis",
+    "@gratis:familia",
+    "@gratis:amigos"
    ]
-  },
-  "dato": {
-   "t": "@dato",
-   "lineas": [
-    {
-     "t": "CENA Y SHOW",
-     "en": "@dato:cena"
-    },
-    {
-     "t": "SE RESERVA",
-     "en": "@dato:reserva"
-    }
-   ],
-   "sello": {
-    "t": "31 DE DICIEMBRE",
-    "en": "@dato:diciembre"
-   },
-   "nombre": {
-    "t": "ESPECIAL AÑO NUEVO",
-    "en": "@dato:Especial"
-   },
-   "planos": [
-    {
-     "src": "@foto:n4",
-     "a": {
-      "x": 0.42,
-      "y": 0.5,
-      "w": 0.37
-     },
-     "b": {
-      "x": 0.45,
-      "y": 0.5,
-      "w": 0.33
-     },
-     "credito": "@credito:n4"
-    },
-    {
-     "src": "@foto:n3",
-     "a": {
-      "x": 0.66,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.63,
-      "y": 0.5,
-      "w": 0.38
-     },
-     "credito": "@credito:n3"
-    }
-   ]
-  },
-  "lista": {
-   "t": "@otras",
-   "titulo": "TRES DETALLES",
-   "nombres": [
-    {
-     "t": "CLASE DE TANGO",
-     "en": "@otras:clase"
-    },
-    {
-     "t": "VINOS EN LA CAVA",
-     "en": "@otras:degustación"
-    },
-    {
-     "t": "TODO SE RESERVA",
-     "en": "@otras:reserva"
-    }
-   ],
-   "planos": [
-    {
-     "src": "@foto:n5",
-     "a": {
-      "x": 0.66,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.63,
-      "y": 0.5,
-      "w": 0.38
-     },
-     "credito": "@credito:n5"
-    },
-    {
-     "src": "@foto:m3",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.45
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.39
-     },
-     "credito": "@credito:m3"
-    },
-    {
-     "src": "@foto:n1",
-     "a": {
-      "x": 0.4,
-      "y": 0.5,
-      "w": 0.4
-     },
-     "b": {
-      "x": 0.43,
-      "y": 0.5,
-      "w": 0.34
-     },
-     "credito": "@credito:n1"
-    }
-   ]
-  },
-  "fin": {
-   "t": "@fin",
-   "lineas": [
-    "¿DESPEDÍS EL AÑO",
-    "EN LA VENTANA?"
-   ],
-   "chip": null
   },
   "web": {
    "voz": "",
    "desde": "@desde",
    "lineas": [
-    "Más planes así,",
-    "en un toque"
+    "Famoso por barrio",
+    "Gratis, en familia y con amigos"
    ],
-   "marca": "@marca"
-  },
-  "icono": "estrella"
+   "marca": "@marca",
+   "url": "chehagamos.com/juegos"
+  }
  },
  "cortes": {
   "tiktok": {
    "rate": "+18%",
    "segmentos": [
     {
-     "k": "intro",
-     "texto": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? ¡Treinta y dos, en un solo show de tango y folclore! Y esta noche tienen un especial de Año Nuevo."
-    },
-    {
-     "k": "desg",
-     "texto": "Tres datos lo cuentan: el show reúne 32 artistas en escena, mezcla tango y folclore, y sirve una cena de tres pasos."
-    },
-    {
-     "k": "dato",
-     "texto": "¿Y para despedir el año? El treinta y uno de diciembre hay un Especial de Año Nuevo, con cena y show, y se reserva."
-    },
-    {
-     "k": "otras",
-     "texto": "Tres detalles más: antes de la cena podés sumar una clase de tango, hay una degustación de vinos en la cava, y todo se reserva."
-    },
-    {
-     "k": "fin",
-     "texto": "¿Despedís el año en La Ventana? Contame.",
-     "minBeats": 4
+     "k": "gratis",
+     "texto": "El juego se llama Famoso por barrio y es totalmente gratis, para jugar en familia o con amigos."
     },
     {
      "k": "cierre",
-     "texto": "Más planes así en chehagamos punto com"
+     "texto": "Hoy, con la familia reunida, jugalo en chehagamos punto com barra juegos"
     }
    ]
   },
@@ -405,31 +174,14 @@
    "rate": "+14%",
    "segmentos": [
     {
-     "k": "intro",
-     "texto": "¿Cuántos artistas suben al escenario de La Ventana, en San Telmo? ¡Treinta y dos! Y esta noche tienen un especial de Año Nuevo, para despedir el año con tango."
-    },
-    {
-     "k": "desg",
-     "texto": "Tres datos lo cuentan: el show reúne 32 artistas en escena, mezcla tango y folclore, y sirve una cena de tres pasos."
-    },
-    {
-     "k": "dato",
-     "texto": "¿Y para despedir el año? El treinta y uno de diciembre hay un Especial de Año Nuevo, con cena y show, y se reserva."
-    },
-    {
-     "k": "otras",
-     "texto": "Tres detalles más: antes de la cena podés sumar una clase de tango, hay una degustación de vinos en la cava, y todo se reserva."
-    },
-    {
-     "k": "fin",
-     "texto": "¿Vas a despedir el año en La Ventana? Contalo en los comentarios y suscribite."
+     "k": "gratis",
+     "texto": "Es una ronda de Famoso por barrio, un juego totalmente gratis para jugar en familia o con amigos. Son de dos a cuatro equipos, con una sola pantalla y sin registrarse."
     },
     {
      "k": "cierre",
-     "texto": "Tenés más planes así en chehagamos punto com"
+     "texto": "Con la familia reunida, jugalo en chehagamos punto com barra juegos"
     }
    ]
   }
- },
- "nombre": "La Ventana"
+ }
 }

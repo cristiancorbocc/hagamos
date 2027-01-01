@@ -1,0 +1,403 @@
+{
+  "stem": "2027-01-01-3",
+  "molde": "ciudad-numeros",
+  "tipo": "segmentos",
+  "componente": "numeros",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Killers",
+    "credito": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para (oficial, leída 30/12/2026: nota del 07/05/2026 de la Ciudad sobre el ex Velódromo Belisario Roldán, en el Parque Tres de Febrero, en Palermo; «reacondicionamiento de los 3.500 m² de peraltes de la ex pista del velódromo (las inclinaciones características de las curvas)»; bowl de skate con 500 m² de intervención; cancha de beach volley de 605 m²; área de juegos de 480 m² con tomas de escalada; bancos de descanso; nuevos senderos que dan continuidad al circuito aeróbico; más de 42.000 m² renovados; las cinco fotos del plan son de esa página)",
+    "https://perfil.com/sociedad/el-velodromo-porteno-reabre-convertido-en-skatepark-aYfJq7o5XSVr (medio, leída 30/12/2026: skatepark del ex Velódromo, «bowl-superpark» con profundidad máxima de 3,5 metros; «el uso de la pista será libre y gratuito»)",
+    "https://www.cronista.com/informacion-gral/como-es-el-nuevo-parque-deportivo-del-velodromo-que-inauguro-la-ciudad/ (medio, leída 30/12/2026: la hoya de skate «va a ser de uso libre y gratuito, pero va a ser obligatoria la utilización de elementos de protección personal como casco, rodilleras y coderas»)"
+  ],
+  "fotos": {
+    "n1": {
+      "prensa": {
+        "url": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%201.jpeg",
+        "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para",
+        "de": "la Ciudad de Buenos Aires"
+      }
+    },
+    "n2": {
+      "prensa": {
+        "url": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%204.jpeg",
+        "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para",
+        "de": "la Ciudad de Buenos Aires"
+      }
+    },
+    "m1": {
+      "prensa": {
+        "url": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%205.jpg",
+        "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para",
+        "de": "la Ciudad de Buenos Aires"
+      }
+    },
+    "m2": {
+      "prensa": {
+        "url": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%201.jpeg",
+        "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para",
+        "de": "la Ciudad de Buenos Aires"
+      }
+    },
+    "m3": {
+      "prensa": {
+        "url": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%204.jpeg",
+        "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para",
+        "de": "la Ciudad de Buenos Aires"
+      }
+    },
+    "n3": {
+      "prensa": {
+        "url": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%205.jpg",
+        "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para",
+        "de": "la Ciudad de Buenos Aires"
+      }
+    },
+    "n4": {
+      "prensa": {
+        "url": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%201.jpeg",
+        "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para",
+        "de": "la Ciudad de Buenos Aires"
+      }
+    },
+    "n5": {
+      "prensa": {
+        "url": "https://static.buenosaires.gob.ar/sites/default/files/2026-05/Ex%20Vel%C3%B3dromo%204.jpeg",
+        "pagina": "https://buenosaires.gob.ar/gcaba_historico/noticias/ciudad-recupero-el-ex-velodromo-de-palermo-mas-de-42000-m2-renovados-para",
+        "de": "la Ciudad de Buenos Aires"
+      }
+    }
+  },
+  "segmentos": [
+    {
+      "k": "intro",
+      "at": 0,
+      "pad": 0.02,
+      "gap": 0.25,
+      "texto": "¿Cuántos metros cuadrados de pista inclinada restauró la Ciudad en el ex Velódromo de Palermo? ¡Tres mil quinientos! Es la vieja pista de ciclismo, hoy un parque deportivo con un bowl de skate."
+    },
+    {
+      "k": "desg",
+      "gap": 0.3,
+      "texto": "Tres cosas lo hacen distinto: tomas de escalada para trepar, curvas inclinadas para rodar y un bowl de skate de hasta tres metros y medio de profundidad."
+    },
+    {
+      "k": "dato",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "¿Y se paga? No: el uso del bowl es libre y gratuito, pero se anda con casco, rodilleras y coderas."
+    },
+    {
+      "k": "otras",
+      "gap": 0.3,
+      "texto": "Y hay más: una cancha de beach volley, senderos para el circuito aeróbico y bancos para descansar."
+    },
+    {
+      "k": "fin",
+      "pad": 0.1,
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "¿Arrancás el año arriba de una tabla? Contanos."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más planes así, en un toque. chehagamos punto com"
+    }
+  ],
+  "drop": "@dato",
+  "corte": {
+    "fuente": "Gobierno de la Ciudad",
+    "pieFoto": "Fotos: ",
+    "gancho": {
+      "numero": 3500,
+      "arriba": "EX VELÓDROMO · PALERMO",
+      "tFin": "@intro:quinientos",
+      "abajo": {
+        "t": "M² DE PISTA INCLINADA",
+        "en": "@intro:cuadrados"
+      },
+      "chip": {
+        "t": "PARQUE CON BOWL DE SKATE",
+        "en": "@intro:bowl"
+      },
+      "planos": [
+        {
+          "src": "@foto:n1",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n1"
+        },
+        {
+          "src": "@foto:n2",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n2"
+        }
+      ],
+      "mas": false
+    },
+    "desg": {
+      "t": "@desg",
+      "total": 3,
+      "titulo": "CADA PUNTO: UN DATO",
+      "col": 4,
+      "p": 92,
+      "g": 18,
+      "partes": [
+        {
+          "n": 3,
+          "label": "TRES COSAS",
+          "en": "@desg:Tres",
+          "color": "#ffc21a",
+          "nombres": [
+            {
+              "t": "TOMAS DE ESCALADA",
+              "en": "@desg:escalada"
+            },
+            {
+              "t": "CURVAS INCLINADAS",
+              "en": "@desg:curvas"
+            },
+            {
+              "t": "BOWL DE 3,5 M",
+              "en": "@desg:bowl"
+            }
+          ]
+        }
+      ],
+      "planos": [
+        {
+          "src": "@foto:m1",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:m1"
+        },
+        {
+          "src": "@foto:m2",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:m2"
+        },
+        {
+          "src": "@foto:m3",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:m3"
+        }
+      ]
+    },
+    "dato": {
+      "t": "@dato",
+      "lineas": [
+        {
+          "t": "USO LIBRE",
+          "en": "@dato:libre"
+        },
+        {
+          "t": "Y GRATUITO",
+          "en": "@dato:gratuito"
+        }
+      ],
+      "sello": {
+        "t": "CON CASCO",
+        "en": "@dato:casco"
+      },
+      "nombre": {
+        "t": "RODILLERAS Y CODERAS",
+        "en": "@dato:coderas"
+      },
+      "planos": [
+        {
+          "src": "@foto:n3",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n3"
+        }
+      ]
+    },
+    "lista": {
+      "t": "@otras",
+      "titulo": "TRES DETALLES",
+      "nombres": [
+        {
+          "t": "BEACH VOLLEY",
+          "en": "@otras:volley"
+        },
+        {
+          "t": "CIRCUITO AERÓBICO",
+          "en": "@otras:aeróbico"
+        },
+        {
+          "t": "ZONAS DE DESCANSO",
+          "en": "@otras:descansar"
+        }
+      ],
+      "planos": [
+        {
+          "src": "@foto:n4",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n4"
+        },
+        {
+          "src": "@foto:n5",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.45
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.39
+          },
+          "credito": "@credito:n5"
+        }
+      ]
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "¿ARRANCÁS EL AÑO",
+        "ARRIBA DE UNA TABLA?"
+      ],
+      "chip": null
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más planes así,",
+        "en un toque"
+      ],
+      "marca": "@marca"
+    },
+    "icono": "estrella"
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+18%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Cuántos metros cuadrados de pista inclinada restauró la Ciudad en el ex Velódromo de Palermo? ¡Tres mil quinientos! Y hoy esa vieja pista de ciclismo es un parque deportivo con un bowl de skate."
+        },
+        {
+          "k": "desg",
+          "texto": "Tres cosas lo hacen distinto: tomas de escalada para trepar, curvas inclinadas para rodar y un bowl de skate de hasta tres metros y medio de profundidad."
+        },
+        {
+          "k": "dato",
+          "texto": "¿Y se paga? No: el uso del bowl es libre y gratuito, pero se anda con casco, rodilleras y coderas."
+        },
+        {
+          "k": "otras",
+          "texto": "Y hay más: una cancha de beach volley, senderos para el circuito aeróbico y bancos para descansar."
+        },
+        {
+          "k": "fin",
+          "texto": "¿Arrancás el año arriba de una tabla? Contame.",
+          "minBeats": 4
+        },
+        {
+          "k": "cierre",
+          "texto": "Más planes así en chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Cuántos metros cuadrados de pista inclinada restauró la Ciudad en el ex Velódromo de Palermo? ¡Tres mil quinientos! Es la vieja pista de ciclismo, hoy un parque deportivo con un bowl de skate, para empezar el año con adrenalina."
+        },
+        {
+          "k": "desg",
+          "texto": "Tres cosas lo hacen distinto: tomas de escalada para trepar, curvas inclinadas para rodar y un bowl de skate de hasta tres metros y medio de profundidad."
+        },
+        {
+          "k": "dato",
+          "texto": "¿Y se paga? No: el uso del bowl es libre y gratuito, pero se anda con casco, rodilleras y coderas."
+        },
+        {
+          "k": "otras",
+          "texto": "Y hay más: una cancha de beach volley, senderos para el circuito aeróbico y bancos para descansar. En total, la Ciudad renovó más de cuarenta y dos mil metros cuadrados."
+        },
+        {
+          "k": "fin",
+          "texto": "¿Arrancás el año arriba de una tabla? Contalo en los comentarios y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Tenés más planes así en chehagamos punto com"
+        }
+      ]
+    }
+  },
+  "nombre": "ex Velódromo de Palermo"
+}

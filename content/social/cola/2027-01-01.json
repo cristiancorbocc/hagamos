@@ -1,0 +1,82 @@
+{
+  "date": "2027-01-01",
+  "publishAt": "12:30",
+  "pillar": "Juegos",
+  "molde": "famoso-por-barrio",
+  "variante": "primero",
+  "famosos": [
+    "florencia-bertotti",
+    "juana-viale",
+    "manuel-belgrano",
+    "mariano-moreno",
+    "carla-rebecchi",
+    "juan-pablo-sorin"
+  ],
+  "estilo": "naranja",
+  "music": "ninguna",
+  "link": "https://www.chehagamos.com/juegos",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-29",
+    "que": "Famoso por barrio, una pieza por día (dueño, 29/12/2026). ¿Quién nació primero, Florencia Bertotti o Juana Viale?",
+    "musica": "Música: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://es.wikipedia.org/wiki/Florencia_Bertotti",
+    "https://es.wikipedia.org/wiki/Juana_Viale",
+    "https://es.wikipedia.org/wiki/Manuel_Belgrano",
+    "https://es.wikipedia.org/wiki/Mariano_Moreno",
+    "https://es.wikipedia.org/wiki/Carla_Rebecchi",
+    "https://es.wikipedia.org/wiki/Juan_Pablo_Sorín"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Quién nació primero, Florencia Bertotti o Juana Viale?",
+      "subtitle": "Famoso por barrio: gratis, en familia y con amigos"
+    },
+    {
+      "kind": "closing",
+      "title": "Famoso por barrio",
+      "subtitle": "chehagamos.com/juegos"
+    }
+  ],
+  "youtube": {
+    "title": "¿Quién nació primero, Florencia Bertotti o Juana Viale? #Shorts",
+    "description": "¿Quién nació primero, Florencia Bertotti o Juana Viale? Después, Manuel Belgrano contra Mariano Moreno y Carla Rebecchi contra Juan Pablo Sorín. Son tres duelos y tres segundos para contestar.\n\nEs una ronda de Famoso por barrio, nuestro juego totalmente gratis para jugar en familia y con amigos: de 2 a 4 equipos, en el celular o la compu y sin registrarse. https://www.chehagamos.com/juegos\n\nMúsica: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #juegoenfamilia #trivia"
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Quién nació primero, Florencia Bertotti o Juana Viale?\n\nDespués, Manuel Belgrano contra Mariano Moreno y Carla Rebecchi contra Juan Pablo Sorín. Son tres duelos y tres segundos para contestar.\n\nEs una ronda de Famoso por barrio, nuestro juego totalmente gratis para jugar en familia y con amigos: de 2 a 4 equipos, en el celular o la compu y sin registrarse. Link en el perfil.\n\n¿Qué tanta cultura porteña tenés?\n\nRespuestas:\n1. Juana Viale (1982) nació antes que Florencia Bertotti (1983)\n2. Manuel Belgrano (1770) nació antes que Mariano Moreno (1778)\n3. Juan Pablo Sorín (1976) nació antes que Carla Rebecchi (1984)\n\nMúsica: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #juegoenfamilia #trivia"
+  },
+  "facebook": {
+    "text": "¿Quién nació primero, Florencia Bertotti o Juana Viale? Después, Manuel Belgrano contra Mariano Moreno y Carla Rebecchi contra Juan Pablo Sorín. Son tres duelos y tres segundos para contestar. Es una ronda de Famoso por barrio, nuestro juego totalmente gratis para jugar en familia y con amigos: de 2 a 4 equipos, en el celular o la compu y sin registrarse. ¿Qué tanta cultura porteña tenés? https://www.chehagamos.com/juegos"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Quién nació primero, Florencia Bertotti o Juana Viale?",
+    "caption": "¿Quién nació primero, Florencia Bertotti o Juana Viale?\n\n¿Qué tanta cultura porteña tenés? El juego es gratis, para jugar en familia y con amigos: link en el perfil. #buenosaires #juegoenfamilia #trivia\n\nMúsica: «Quirky Dog», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-29"
+  },
+  "portada": {
+    "caricatura": {
+      "fondo": "sol",
+      "encuadre": "dos"
+    }
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

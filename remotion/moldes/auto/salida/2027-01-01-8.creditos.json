@@ -1,0 +1,141 @@
+{
+ "fotos": {
+  "ent": {
+   "medida": [
+    1920,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-7858377",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "par": {
+   "medida": [
+    1590,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-2452281",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "piz": {
+   "medida": [
+    1350,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-18161452",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "asa": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-4906328",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "pi2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5667613",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "fer": {
+   "medida": [
+    2400,
+    3600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-17068484",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "fe2": {
+   "medida": [
+    1855,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-14048502",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "le1": {
+   "medida": [
+    1576,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-15942535",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "le2": {
+   "medida": [
+    1920,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-22718715",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "le3": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-20897641",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "cu1": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-33476565",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "cu2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5732763",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Gothamlicious",
+  "credito": "Música: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

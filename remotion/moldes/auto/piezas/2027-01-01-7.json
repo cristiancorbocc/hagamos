@@ -1,0 +1,392 @@
+{
+ "stem": "2027-01-01-7",
+ "molde": "barrio-que-no",
+ "nombre": "Mezquita Al Ahmad",
+ "tipo": "segmentos",
+ "componente": "rincon",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Rocket Power",
+  "bpm": 120,
+  "credito": "Música: «Rocket Power», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "rincon": {
+  "centro": [
+   -34.62797,
+   -58.40015
+  ]
+ },
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/circuitos-religiosos/cultura-islamica (oficial, leída 30/12/2026: Mezquita Al Ahmad, barrio de San Cristóbal, calle Alberti; inaugurada en 1985; «Gratuito, con reserva previa» y «Reservas solo para grupos»; no se cita número de puerta porque las fuentes de la Ciudad difieren: 1541 y 1553)",
+  "https://buenosaires.gob.ar/gcaba_historico/noticias/visita-guiada-lugares-de-culto-mezquita-al-ahmad-en-san-cristobal (oficial, leída 30/12/2026: en la fachada se destaca una torre o minarete; el frente tiene cuatro ventanales con vitrales; el templo se inauguró en septiembre de 1985 y la construcción había empezado a principios de 1983)",
+  "https://www.openstreetmap.org/ (calles de la manzana: Pavón al norte, Alberti al este, Avenida Juan de Garay al sur y Avenida Jujuy al oeste; la mezquita figura en Alberti 1541 dentro de esas cuatro calles, ODbL)"
+ ],
+ "fotos": {
+  "i1": {
+   "file": "Mezquita Al Ahmad 10.jpg"
+  },
+  "i2": {
+   "file": "Mezquita Al Ahmad 11.jpg"
+  },
+  "i3": {
+   "file": "Mezquita Al Ahmad 12.jpg"
+  },
+  "i4": {
+   "file": "Mezquita Al Ahmad 08.jpg"
+  },
+  "i5": {
+   "file": "Mezquita Al Ahmad 01.jpg"
+  },
+  "i6": {
+   "file": "Mezquita Al Ahmad 02.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "a",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.35,
+   "texto": "¿La Mezquita Al Ahmad está en Estambul? No. Está en San Cristóbal."
+  },
+  {
+   "k": "b",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "La Mezquita Al Ahmad tiene un minarete que se destaca en la fachada."
+  },
+  {
+   "k": "c",
+   "gap": 1,
+   "minBeats": 8,
+   "texto": "La vas a encontrar en la manzana que forman Pavón, Alberti, Garay y Jujuy."
+  },
+  {
+   "k": "d",
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Se inauguró en 1985 y se visita gratis, con reserva previa para grupos."
+  },
+  {
+   "k": "e",
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Y mirá bien el frente: tiene cuatro ventanales con vitrales."
+  },
+  {
+   "k": "f",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Guardalo y mandáselo a quien no te lo va a creer."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más rincones así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@c",
+ "corte": {
+  "albus": "lupa",
+  "gancho": {
+   "pregunta": [
+    "¿LA MEZQUITA",
+    "AL AHMAD",
+    "ESTÁ EN",
+    "ESTAMBUL?"
+   ],
+   "tNo": "@a:No",
+   "tLugar": "@a:San",
+   "lugar": "ESTÁ EN SAN CRISTÓBAL",
+   "planos": [
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.42,
+      "w": 0.62
+     },
+     "credito": "@credito:i1"
+    },
+    {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.72
+     },
+     "b": {
+      "x": 0.38,
+      "y": 0.45,
+      "w": 0.6
+     },
+     "credito": "@credito:i2"
+    }
+   ]
+  },
+  "nombre": {
+   "t": "@b",
+   "tTitulo": "@b:Mezquita",
+   "titulo": [
+    "MEZQUITA",
+    "AL AHMAD"
+   ],
+   "tChip": "@b:minarete",
+   "chip": [
+    "UN MINARETE",
+    "EN LA FACHADA"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.7
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.36,
+      "w": 0.55
+     },
+     "credito": "@credito:i3"
+    },
+    {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.3,
+      "y": 0.33,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.3,
+      "y": 0.28,
+      "w": 0.42
+     },
+     "credito": "@credito:i2"
+    }
+   ]
+  },
+  "mapa": {
+   "t": "@c",
+   "rotulo": "MEZQUITA",
+   "tLleno": "@c:Jujuy+0.5",
+   "calles": [
+    {
+     "n": "Pavón",
+     "label": [
+      "PAVÓN"
+     ],
+     "en": "@c:Pavón",
+     "lado": "n"
+    },
+    {
+     "n": "Alberti",
+     "label": [
+      "ALBERTI"
+     ],
+     "en": "@c:Alberti",
+     "lado": "e"
+    },
+    {
+     "n": "Avenida Juan de Garay",
+     "label": [
+      "GARAY"
+     ],
+     "en": "@c:Garay",
+     "lado": "s"
+    },
+    {
+     "n": "Avenida Jujuy",
+     "label": [
+      "JUJUY"
+     ],
+     "en": "@c:Jujuy",
+     "lado": "o"
+    }
+   ]
+  },
+  "prot": {
+   "t": "@d",
+   "tAnio": "@d:1985",
+   "anio": "1985",
+   "tSello": "@d:gratis",
+   "sello": [
+    "SE VISITA",
+    "GRATIS, CON",
+    "RESERVA"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i4",
+     "a": {
+      "x": 0.6,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:i4"
+    },
+    {
+     "src": "@foto:i5",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.34
+     },
+     "credito": "@credito:i5"
+    }
+   ]
+  },
+  "cerca": {
+   "t": "@e",
+   "tChip": "@e:frente",
+   "chip": "MIRÁ EL FRENTE",
+   "tTitulo": "@e:ventanales",
+   "titulo": [
+    "CUATRO",
+    "VENTANALES"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.33,
+      "y": 0.68,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.33,
+      "y": 0.66,
+      "w": 0.43
+     },
+     "credito": "@credito:i1"
+    },
+    {
+     "src": "@foto:i6",
+     "a": {
+      "x": 0.35,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.35,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:i6"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@f",
+   "lineas": [
+    "GUARDALO Y",
+    "MANDÁSELO A QUIEN",
+    "NO TE LO CREE"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más rincones así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿La Mezquita Al Ahmad está en Estambul? No. Está en San Cristóbal."
+    },
+    {
+     "k": "b",
+     "minBeats": 5,
+     "texto": "La Mezquita Al Ahmad tiene un minarete que se destaca en la fachada."
+    },
+    {
+     "k": "c",
+     "minBeats": 6,
+     "gap": 0.7,
+     "texto": "La vas a encontrar en la manzana que forman Pavón, Alberti, Garay y Jujuy."
+    },
+    {
+     "k": "d",
+     "minBeats": 4,
+     "texto": "Se inauguró en 1985 y se visita gratis, con reserva previa para grupos."
+    },
+    {
+     "k": "e",
+     "minBeats": 4,
+     "texto": "Y mirá bien el frente: tiene cuatro ventanales con vitrales."
+    },
+    {
+     "k": "f",
+     "minBeats": 3,
+     "texto": "Guardalo y mandáselo a quien no te lo va a creer."
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Viste que no era Estambul? chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿La Mezquita Al Ahmad está en Estambul? No. Está en San Cristóbal."
+    },
+    {
+     "k": "b",
+     "texto": "La Mezquita Al Ahmad tiene un minarete que se destaca en la fachada."
+    },
+    {
+     "k": "c",
+     "texto": "La vas a encontrar en la manzana que forman Pavón, Alberti, Garay y Jujuy."
+    },
+    {
+     "k": "d",
+     "texto": "Empezó a construirse en 1983, se inauguró en 1985 y se visita gratis, con reserva previa para grupos."
+    },
+    {
+     "k": "e",
+     "texto": "Y mirá bien el frente: tiene cuatro ventanales con vitrales."
+    },
+    {
+     "k": "f",
+     "texto": "Guardalo, mandáselo a quien no te lo va a creer y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más rincones así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

@@ -5305,5 +5305,47 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_Don_Le%C3%B3n_Kolbowski_del_Club_Atl%C3%A9tico_Atlanta.jpg"
+ },
+ "blog-que-hacer-en-buenos-aires-en-febrero-01": {
+  "file": "Buenos Aires Playa (6688649655).jpg",
+  "author": "Gobierno de la Ciudad de Buenos Aires from Ciudad Autónoma de Buenos Aires, Arge",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Playa_(6688649655).jpg"
+ },
+ "plan-rollers-01": {
+  "file": "Wednesday Night Skate WNS NYC-2022-07-06-IMG 2483 FRD-scaled-2048.jpg",
+  "author": "Fred Hsu on en.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wednesday_Night_Skate_WNS_NYC-2022-07-06-IMG_2483_FRD-scaled-2048.jpg"
+ },
+ "plan-inflables-01": {
+  "file": "Ball pit.jpg",
+  "author": "Motion2020",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Ball_pit.jpg"
+ },
+ "sala-el-zanjon-01": {
+  "file": "El Zanjón.jpg",
+  "author": "CarlosSandovalS",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:El_Zanj%C3%B3n.jpg"
+ },
+ "blog-escape-rooms-en-buenos-aires-01": {
+  "file": "Escape Room - \"The Expedition\" (Escape Quest Bethesda).jpg",
+  "author": "Hudson Bloom",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Escape_Room_-_%22The_Expedition%22_(Escape_Quest_Bethesda).jpg"
+ },
+ "blog-vermuterias-en-buenos-aires-01": {
+  "file": "DZ3 0679 A colorful row of liquor bottles lined up on a dimly lit bar ready for tonights drinks.jpg",
+  "author": "PattayaPatrol",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:DZ3_0679_A_colorful_row_of_liquor_bottles_lined_up_on_a_dimly_lit_bar_ready_for_tonights_drinks.jpg"
  }
 };

@@ -2,6 +2,7 @@ import './PasaporchePage.css';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { trackEvent } from '../analytics/analytics';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { whatsappHref } from '../domain/shareLinks';
 import { Link } from '../router';
 import { hoyBA } from '../juegos/desafio';
 import {
@@ -26,7 +27,7 @@ import {
   type FotoGuardada,
 } from '../juegos/pasaporche/cuenta';
 import { Alta, CampoUsuario, ElegirAnimal, guardarBorrador, leerBorrador, type Borrador, type Paso } from '../juegos/pasaporche/Alta';
-import { Apertura, FiltroTinta, HojaDatos, LicenciaBarrio, Mira, Pagina, SelloSuelto, Tapa, Tramos } from '../juegos/pasaporche/dibujos';
+import { Apertura, FiltroTinta, HojaDatos, LicenciaBarrio, Mira, Pagina, Racha, SelloSuelto, Tapa, Tramos } from '../juegos/pasaporche/dibujos';
 import { FICHAS } from '../juegos/pasaporche/fichas';
 import { Librito, type Hoja } from '../juegos/pasaporche/Librito';
 import { guardar, leer, suscribir } from '../juegos/pasaporche/guardado';
@@ -39,14 +40,18 @@ import {
   ESTADO_VACIO,
   RADIO_METROS,
   anotar,
+  distancia,
   esDorado,
   fechaCorta,
   informe,
   proximo,
+  racha,
+  RACHA_MINIMA,
   sellar,
   sumarDias,
   sumarFoto,
   textoDistancia,
+  CERCA_METROS,
   ubicar,
   activosHoy,
   licencias,
@@ -65,11 +70,15 @@ type Pantalla =
   | { tipo: 'barrio'; id: BarrioId }
   | { tipo: 'buscando' }
   | { tipo: 'error'; texto: string }
+  | { tipo: 'permiso' }
   | { tipo: 'entrar' }
   | { tipo: 'cuenta' }
-  | { tipo: 'resultado'; r: Resultado; lectura: Lectura }
+  | { tipo: 'resultado'; r: Resultado; lectura: Lectura; /** Otros lugares que sí se pueden sellar desde acá, cuando se pidió uno puntual que quedó lejos. */ otros?: Lugar[] }
   | { tipo: 'lugar'; id: string }
   | { tipo: 'sello'; id: string; nuevo: boolean; /** Dónde estaba al sellar: solo en la memoria de esta página, para mostrar el próximo lugar. */ desde?: Punto };
+
+/** Para qué se pidió la ubicación, y desde dónde: así «Probar de nuevo» repite lo mismo y «Volver» vuelve ahí. */
+type Pedido = { para: 'checkin' | 'cerca'; lugar?: string; desde: 'pasaporte' | 'barrio' | 'lugar' };
 
 const PASAPORTE: Pantalla = { tipo: 'pasaporte' };
 /** Las que quedan en el historial: el botón Atrás del celular vuelve por el juego, no se sale de él. */
@@ -79,9 +88,39 @@ const enHistorial = () => (window.history.state as { pas?: Guardada } | null)?.p
 const leerHistorial = () => enHistorial()?.p ?? null;
 const ESPERA_MS = 10_000;
 const PRECISION_BUENA = 20;
+/** Para saber qué queda cerca alcanza con menos: no hay que esperar tanto. */
+const PRECISION_CERCA = 100;
+
+/** Los nombres de cada menú salen de la ayuda de Apple y de Google (29/12/2026). */
+const PASOS_PERMISO = [
+  {
+    celular: 'iPhone',
+    es: /iPhone|iPad|iPod/,
+    pasos: [
+      <>En tu iPhone, abrí <strong>Configuración</strong>, <strong>Privacidad y seguridad</strong>, <strong>Localización</strong>.</>,
+      <>Prendela, tocá <strong>Sitios web de Safari</strong> y elegí cualquiera menos <strong>Nunca</strong>. Si usás Chrome, buscá Chrome en esa lista.</>,
+      <>Volvé acá, recargá la página y probá otra vez. Cuando te pregunte, tocá <strong>Permitir</strong>.</>,
+    ],
+  },
+  {
+    celular: 'Android',
+    es: /Android/,
+    pasos: [
+      <>En Chrome, tocá los <strong>tres puntitos</strong> de arriba y después <strong>Controles del sitio</strong>.</>,
+      <>Entrá en <strong>Permisos</strong>, tocá <strong>Ubicación</strong> y elegí <strong>Permitir</strong>.</>,
+      <>Fijate que la ubicación del celular esté prendida, volvé acá y probá de nuevo.</>,
+    ],
+  },
+];
+/** Los pasos del celular de cada uno; si no se reconoce, se muestran los dos. */
+const pasosPermiso = () => {
+  const suyo = PASOS_PERMISO.filter((x) => x.es.test(navigator.userAgent));
+  return suyo.length === 1 ? suyo : PASOS_PERMISO;
+};
+class SinPermiso extends Error {}
 
 /** Escucha el GPS hasta 10 segundos y se queda con la lectura más precisa: la primera suele venir de las antenas. */
-function leerUbicacion(): { promesa: Promise<Lectura>; cancelar: () => void } {
+function leerUbicacion(buena: number): { promesa: Promise<Lectura>; cancelar: () => void } {
   let cancelar = () => {};
   const promesa = new Promise<Lectura>((ok, mal) => {
     if (!('geolocation' in navigator)) return mal(new Error('Este navegador no comparte la ubicación. Probá con Chrome o Safari.'));
@@ -102,12 +141,12 @@ function leerUbicacion(): { promesa: Promise<Lectura>; cancelar: () => void } {
     id = navigator.geolocation.watchPosition(
       ({ coords }) => {
         if (!mejor || coords.accuracy < mejor.precision) mejor = { lat: coords.latitude, lng: coords.longitude, precision: coords.accuracy };
-        if (mejor.precision <= PRECISION_BUENA) terminar();
+        if (mejor.precision <= buena) terminar();
       },
       (e) => {
         if (e.code !== e.PERMISSION_DENIED) return; // sin señal todavía: se espera hasta el final
         cerrar();
-        mal(new Error('Falta el permiso de ubicación. Activalo para este sitio en el navegador y probá de nuevo.'));
+        mal(new SinPermiso());
       },
       { enableHighAccuracy: true, maximumAge: 0, timeout: ESPERA_MS },
     );
@@ -119,12 +158,19 @@ const ahora = () => new Date().toLocaleString('es-AR', { timeZone: 'America/Arge
 
 const comoLlegar = (l: Lugar) => `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${l.contorno[0]![0]},${l.contorno[0]![1]}`;
 
+const aCuanto = (yo: Punto, l: Lugar) => {
+  const m = Math.round(distancia(yo, l.contorno));
+  return m <= RADIO_METROS ? 'Ya estás ahí: hacé check-in.' : `A ${textoDistancia(m < 1000 ? Math.round(m / 10) * 10 : m)} en línea recta.`;
+};
+
 const sinCambios = () => () => {};
 /** Los atajos de prueba (sellar sin ir, adelantar días) solo se ven con ?prueba en la dirección. */
 const conAtajos = () => new URLSearchParams(window.location.search).has('prueba');
 
 /** Google volvió sin entrada: la persona canceló o el pedido venció. */
 const volvioSinEntrar = () => new URLSearchParams(window.location.search).get('entrada') === 'no';
+/** El navegador que Instagram, Facebook o TikTok abren adentro suyo: Google no deja registrarse y lo guardado no pasa a Chrome ni a Safari. */
+const navegadorPrestado = () => /Instagram|FBAN|FBAV|FB_IAB|Barcelona|musical_ly|BytedanceWebview|TikTok/i.test(navigator.userAgent);
 /** La entrada se abre a todos cuando la abogada apruebe los términos. Hasta entonces, solo con ?prueba. */
 const ENTRADA_PUBLICA = false;
 
@@ -133,6 +179,31 @@ const Papelitos = () => (
     {Array.from({ length: 14 }, (_, i) => (
       <i key={i} />
     ))}
+  </div>
+);
+
+/** Por dónde se comparte. WhatsApp se abre directo; a Instagram se llega por el menú del celular: Meta no deja abrir una historia desde una página. */
+type Red = 'instagram' | 'whatsapp';
+const JUEGO = 'https://www.chehagamos.com/juegos/pasaporche';
+/** Los dos botones de cada logro (dueño, 30/12/2026: «todo lo que el usuario gana tiene que ser viralizado»). */
+const Compartilo = ({ titulo, alTocar }: { titulo: string; alTocar: (red: Red) => void }) => (
+  <div className="pas-compartir" role="group" aria-label={titulo}>
+    <p>{titulo}</p>
+    <button type="button" className="btn btn--secondary" onClick={() => alTocar('instagram')}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+      Instagram
+    </button>
+    <button type="button" className="btn btn--secondary" onClick={() => alTocar('whatsapp')}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6Z" />
+        <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-2-2.2-1-1 1c-1.2-.5-2-1.3-2.5-2.5l1-1-1-2.2Z" />
+      </svg>
+      WhatsApp
+    </button>
   </div>
 );
 
@@ -156,7 +227,11 @@ export function PasaporchePage() {
   const estado = cuenta ? { ...local, sellos: cuenta.sellos, adelanto: 0 } : local;
   const titular: Titular | undefined = cuenta ?? local.titular;
   const sinEntrar = useSyncExternalStore(sinCambios, volvioSinEntrar, () => false);
+  const prestado = useSyncExternalStore(sinCambios, navegadorPrestado, () => false);
   const [ocupado, setOcupado] = useState(false);
+  const [pedido, setPedido] = useState<Pedido>({ para: 'checkin', desde: 'pasaporte' });
+  /** Dónde está la persona, para marcarla en el mapa. Solo en la memoria de esta página. */
+  const [yo, setYo] = useState<Punto | null>(null);
   const atajos = useSyncExternalStore(sinCambios, conAtajos, () => false);
   const [pantalla, setP] = useState<Pantalla | null>(null);
   const deAntes = useSyncExternalStore(sinCambios, leerHistorial, () => null);
@@ -186,6 +261,8 @@ export function PasaporchePage() {
   const [pendiente, setPendiente] = useState<File | null>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
   const marco = useRef<HTMLDivElement>(null);
+  /** La última imagen armada para compartir. */
+  const lista = useRef<{ clave: string; archivo: File } | null>(null);
   const [copiado, setCopiado] = useState('');
   const primera = useRef(true);
   const cancelar = useRef<() => void>(() => {});
@@ -200,6 +277,7 @@ export function PasaporchePage() {
   /** Sellos de todos los barrios: de ahí salen el nivel y la hoja de datos. */
   const juntados = Object.keys(estado.sellos).length;
   const ganadas = licencias(estado, hoy);
+  const faltaAlgo = activosHoy(estado, hoy).some((l) => !estado.sellos[l.id]);
   const activos = useMemo(() => LUGARES.filter((l) => l.barrio === barrio && (l.tanda === 1 || v.segunda === 'abierta')), [barrio, v.segunda]);
   const lugarAbierto = p.tipo === 'lugar' ? p.id : null;
   const soloEse = useMemo(() => LUGARES.filter((l) => l.id === lugarAbierto), [lugarAbierto]);
@@ -245,6 +323,7 @@ export function PasaporchePage() {
     setAviso('');
     setPendiente(null);
     setPunto(null);
+    if (x.tipo !== 'barrio' && x.tipo !== 'lugar') setYo(null);
     const suyo = x.tipo === 'barrio' ? x.id : x.tipo === 'lugar' || x.tipo === 'sello' ? buscar(x.id)?.barrio : undefined;
     if (suyo) {
       setUltimo(suyo);
@@ -314,57 +393,102 @@ export function PasaporchePage() {
       medir('foto');
     });
   };
-  const checkIn = async () => {
+  const checkIn = async (id?: string, desde: Pedido['desde'] = id ? 'lugar' : 'barrio') => {
     ir({ tipo: 'buscando' });
-    const lectura = leerUbicacion();
+    setPedido({ para: 'checkin', lugar: id, desde });
+    const lectura = leerUbicacion(PRECISION_BUENA);
     cancelar.current = lectura.cancelar;
     try {
       const l = await lectura.promesa;
       const activos = activosHoy(estado, hoy);
-      const aca = ubicar(l, activos);
-      // Si está lejos de todo, se le muestra el más cercano que todavía no selló.
       const faltan = activos.filter((x) => !estado.sellos[x.id]);
-      const r = aca.tipo === 'lejos' && faltan.length ? ubicar(l, faltan) : aca;
-      // Para la prueba se anota siempre el lugar más cercano, aunque la señal sea mala.
-      const cerca = ubicar({ ...l, precision: 0 }, activos);
+      const aca = ubicar(l, activos);
+      const elegido = id ? buscar(id) : undefined;
+      // Si se pidió un lugar, se contesta sobre ese; si no, está lejos de todo y se muestra el más cercano sin sellar.
+      const r = elegido ? ubicar(l, [elegido]) : aca.tipo === 'lejos' && faltan.length ? ubicar(l, faltan) : aca;
+      // Para la prueba se anota siempre el lugar más cercano (o el pedido), aunque la señal sea mala.
+      const cerca = ubicar({ ...l, precision: 0 }, elegido ? [elegido] : activos);
       const primero = cerca.tipo === 'aca' ? cerca.opciones[0]! : cerca.tipo === 'lejos' ? cerca : null;
       if (primero) guardar(anotar(leer(), { lugar: primero.lugar.nombre, metros: primero.metros, precision: Math.round(l.precision), hora: ahora(), valio: r.tipo === 'aca' }));
-      setP({ tipo: 'resultado', r, lectura: l });
+      const sellables = (x: Resultado) => (x.tipo === 'aca' ? x.opciones.map((o) => o.lugar).filter((o) => !estado.sellos[o.id]) : []);
+      const resultado: Pantalla = { tipo: 'resultado', r, lectura: l, otros: r.tipo === 'lejos' ? sellables(aca) : undefined };
+      const posibles = sellables(r);
+      if (posibles.length !== 1) return setP(resultado);
+      // Un solo lugar posible: se sella de una (dueño, 30/12/2026). Si el servidor no contesta, queda el botón para reintentar.
+      try {
+        await poner(posibles[0]!, l);
+      } catch (e) {
+        setP(resultado);
+        setAviso(e instanceof Error ? e.message : 'No se pudo guardar. Probá de nuevo.');
+      }
     } catch (e) {
-      setP({ tipo: 'error', texto: e instanceof Error ? e.message : 'No pudimos ver dónde estás.' });
+      sinUbicacion(e);
     }
   };
-  /** Arma la imagen en el celular y abre el menú para compartir; donde no existe, la guarda. */
-  const mandar = async (nombre: string, texto: string, label: string, armar: (dibujar: typeof import('../juegos/pasaporche/imagen')) => Promise<Blob>) => {
-    setAviso('Preparando la imagen…');
-    const compartido = () => trackEvent('share', { content_type: 'juego', item_id: 'pasaporche', label });
+  const sinUbicacion = (e: unknown) => setP(e instanceof SinPermiso ? { tipo: 'permiso' } : { tipo: 'error', texto: e instanceof Error ? e.message : 'No pudimos ver dónde estás.' });
+  /** Abre el mapa en el lugar sin sellar que queda más cerca, con la persona marcada. */
+  const queTengoCerca = async (desde: Pedido['desde']) => {
+    ir({ tipo: 'buscando' });
+    setPedido({ para: 'cerca', desde });
+    const lectura = leerUbicacion(PRECISION_CERCA);
+    cancelar.current = lectura.cancelar;
     try {
-      const blob = await armar(await import('../juegos/pasaporche/imagen'));
-      const archivo = new File([blob], `pasaporche-${nombre}.${blob.type === 'image/jpeg' ? 'jpg' : 'png'}`, { type: blob.type });
+      const l = await lectura.promesa;
+      if (l.precision > CERCA_METROS) return setP({ tipo: 'resultado', r: { tipo: 'impreciso', precision: Math.round(l.precision) }, lectura: l });
+      const x = proximo([l.lat, l.lng], activosHoy(estado, hoy), estado.sellos);
+      if (!x) return ir(PASAPORTE);
+      medir('cerca');
+      setVerMapa(true);
+      ir({ tipo: 'barrio', id: x.lugar.barrio });
+      setYo([l.lat, l.lng]);
+      setPunto(x.lugar.id);
+    } catch (e) {
+      sinUbicacion(e);
+    }
+  };
+  const repetir = () => void (pedido.para === 'cerca' ? queTengoCerca(pedido.desde) : checkIn(pedido.lugar, pedido.desde));
+  /** Comparte un logro. Por WhatsApp va el texto con el link; por Instagram, la imagen, que se arma en el celular. Donde no hay menú para compartir, la guarda. */
+  const mandar = async (red: Red, nombre: string, texto: string, label: string, armar: (dibujar: typeof import('../juegos/pasaporche/imagen')) => Promise<Blob>) => {
+    const compartido = () => trackEvent('share', { content_type: 'juego', item_id: 'pasaporche', label: `${label}_${red}` });
+    if (red === 'whatsapp') {
+      window.open(whatsappHref(`${texto} ${JUEGO}`, label), '_blank', 'noopener');
+      return compartido();
+    }
+    setAviso('Preparando la imagen…');
+    const clave = `${label}|${nombre}|${texto}`;
+    try {
+      // Si el celular tardó y pidió tocar de nuevo, la imagen ya está: se comparte al instante.
+      let archivo = lista.current?.clave === clave ? lista.current.archivo : null;
+      if (!archivo) {
+        const blob = await armar(await import('../juegos/pasaporche/imagen'));
+        archivo = new File([blob], `pasaporche-${nombre}.${blob.type === 'image/jpeg' ? 'jpg' : 'png'}`, { type: blob.type });
+        lista.current = { clave, archivo };
+      }
       if (navigator.canShare?.({ files: [archivo] })) {
-        await navigator.share({ files: [archivo], text: `${texto} https://www.chehagamos.com/juegos/pasaporche` });
+        await navigator.share({ files: [archivo] });
         compartido();
         setAviso('');
         return;
       }
-      const url = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(archivo);
       const a = document.createElement('a');
       a.href = url;
       a.download = archivo.name;
       a.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      setAviso('Imagen guardada.');
+      setAviso('Imagen guardada: subila a tu historia.');
       compartido();
     } catch (e) {
-      setAviso(e instanceof DOMException && e.name === 'AbortError' ? '' : 'No se pudo armar la imagen. Probá de nuevo.');
+      const que = e instanceof DOMException ? e.name : '';
+      setAviso(que === 'AbortError' ? '' : que === 'NotAllowedError' ? 'La imagen ya está lista: tocá Instagram otra vez.' : 'No se pudo armar la imagen. Probá de nuevo.');
     }
   };
-  const compartir = async (l: Lugar, id?: string) => {
+  const compartir = async (red: Red, l: Lugar, id?: string) => {
     const s = estado.sellos[l.id];
     if (!s) return;
     const propia = ultima?.lugar === l.id;
     const avance = `${v.hechos} de ${v.activos.length}`;
-    await mandar(l.id, `Sumé ${l.nombre} a mi Pasaporche: ${avance} sellos de la ${licencia}.`, id || propia ? 'pasaporche_foto' : 'pasaporche_sello', async ({ imagenSello }) => {
+    await mandar(red, `${l.id}-${s.fotos}${id ? `-${id.slice(0, 8)}` : ''}`, `Gané el sello ${esDorado(s) ? 'dorado' : 'plateado'} de ${l.nombre} en mi Pasaporche: ${avance} para la ${licencia}. ¿Sacás el tuyo?`, id || propia ? 'pasaporche_foto' : 'pasaporche_sello', async ({ imagenSello }) => {
       let foto = !id && propia ? ultima.foto : undefined;
       if (id) {
         const r = await fetch(rutaFoto(id));
@@ -374,19 +498,22 @@ export function PasaporchePage() {
       return imagenSello(l, s, `${nombre}: ${avance}`, foto);
     });
   };
-  /** Lo que está dibujado en pantalla (el Pasaporche, la página de sellos o la licencia) sale igual en la imagen. */
-  const compartirDibujo = async (clase: string, nombre: string, texto: string, label: string, renglones: readonly string[]) => {
-    const dibujo = marco.current?.querySelector<SVGSVGElement>(clase);
-    if (dibujo) await mandar(nombre, texto, label, ({ imagenDibujo }) => imagenDibujo(dibujo, renglones));
+  /** Lo que está dibujado en pantalla (el Pasaporche, la página de sellos, la racha o la licencia) sale igual en la imagen. */
+  const compartirDibujo = async (red: Red, clase: string, nombre: string, texto: string, label: string, renglones: readonly string[]) => {
+    const dibujo = (marco.current ?? titulo.current?.closest('.pas'))?.querySelector<SVGSVGElement>(clase);
+    if (dibujo) await mandar(red, nombre, texto, label, ({ imagenDibujo }) => imagenDibujo(dibujo, renglones));
   };
-  const compartirPasaporte = () =>
-    compartirDibujo('.pas-datos', 'pasaporche', juntados ? `Este es mi Pasaporche: ya tengo ${juntados} ${juntados === 1 ? 'sello' : 'sellos'}. ¿Sacás el tuyo?` : 'Saqué mi Pasaporche para juntar sellos por Buenos Aires. ¿Sacás el tuyo?', 'pasaporche_pasaporte', [
+  const redes = (tituloRedes: string, accion: (red: Red) => Promise<void>) => <Compartilo titulo={tituloRedes} alTocar={(red) => void accion(red)} />;
+  const compartirPasaporte = (red: Red) =>
+    compartirDibujo(red, '.pas-datos', 'pasaporche', juntados ? `Este es mi Pasaporche: ya tengo ${juntados} ${juntados === 1 ? 'sello' : 'sellos'}. ¿Sacás el tuyo?` : 'Saqué mi Pasaporche para juntar sellos por Buenos Aires. ¿Sacás el tuyo?', 'pasaporche_pasaporte', [
       `Nivel: ${nivel(juntados).nombre}`,
       'Un sello por cada lugar que piso',
     ]);
-  const compartirBarrio = () => compartirDibujo('.pas-pagina', barrio, `Voy por la ${licencia}: ${v.hechos} de ${total} sellos en mi Pasaporche.`, 'pasaporche_barrio', [licencia, `${v.hechos} de ${total} sellos`]);
-  const compartirLicencia = ({ clase, sellos }: Licencia) =>
-    compartirDibujo('.pas-licencia', `licencia-${barrio}`, `Gané la ${licencia} clase ${clase} en el Pasaporche: sellé ${sellos} lugares del barrio.`, 'pasaporche_licencia', [`${licencia} clase ${clase}`, `Sellé ${sellos} lugares de ${nombre}`]);
+  const compartirBarrio = (red: Red) => compartirDibujo(red, '.pas-pagina', barrio, `Voy por la ${licencia}: ${v.hechos} de ${total} sellos en mi Pasaporche. ¿Sacás el tuyo?`, 'pasaporche_barrio', [licencia, `${v.hechos} de ${total} sellos`]);
+  const compartirLicencia = (red: Red, { clase, sellos, dorada }: Licencia) =>
+    compartirDibujo(red, '.pas-licencia', `licencia-${barrio}`, `Gané la ${licencia} ${dorada ? 'dorada' : 'plateada'} en el Pasaporche: sellé ${sellos} lugares del barrio. ¿Sacás el tuyo?`, 'pasaporche_licencia', [`${licencia} clase ${clase}`, `Sellé ${sellos} lugares de ${nombre}`]);
+  const compartirRacha = (red: Red, dias: number) =>
+    compartirDibujo(red, '.pas-racha', `racha-${dias}`, `Llevo ${dias} días seguidos sumando sellos en mi Pasaporche. ¿Me seguís el ritmo?`, 'pasaporche_racha', [`${dias} días seguidos`, 'Un sello nuevo por día']);
   const h1 = (t: string) => (
     <h1 ref={titulo} tabIndex={-1}>
       {t}
@@ -397,13 +524,26 @@ export function PasaporchePage() {
       {texto}
     </button>
   );
-  const volver = boton(`Volver a ${nombre}`, () => ir({ tipo: 'barrio', id: barrio }));
+  const origen = pedido.desde === 'lugar' ? buscar(pedido.lugar ?? '') : undefined;
+  const volverA = () => ir(origen ? { tipo: 'lugar', id: origen.id } : pedido.desde === 'pasaporte' ? PASAPORTE : { tipo: 'barrio', id: barrio });
+  const volver = boton(`Volver a ${origen ? origen.nombre : pedido.desde === 'pasaporte' ? 'mi Pasaporche' : nombre}`, volverA);
+  const otroNavegador = prestado ? (
+    <section className="pas-permiso">
+      <h2>Mejor en Chrome o Safari</h2>
+      <p>Abriste el juego adentro de otra red. Pasalo a tu navegador así tus sellos no se pierden: copiá el link, abrí Chrome o Safari y pegalo.</p>
+      <div className="pas-botones">
+        {boton('Copiar el link', () => void navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}${atajos ? '?prueba=1' : ''}`).then(() => setCopiado('Link copiado.'), () => setCopiado('No se pudo copiar: escribí chehagamos.com/juegos en tu navegador.')))}
+      </div>
+      <p role="status">{copiado}</p>
+    </section>
+  ) : null;
   const atras = (a: 'pasaporte' | 'barrio') => (
     <button type="button" className="pas-atras" onClick={() => subir(a)}>
       <span aria-hidden="true">←</span> {a === 'barrio' ? nombre : 'Mi Pasaporche'}
     </button>
   );
-  const google = (
+  // Google no abre adentro de Instagram: ahí, en lugar del botón, va cómo seguir en el navegador.
+  const google = otroNavegador ?? (
     <a className="btn btn--secondary pas-google" href={ENTRAR}>
       <LogoGoogle />
       {p.tipo === 'crear' ? 'Registrarme con Google' : 'Continuar con Google'}
@@ -434,12 +574,36 @@ export function PasaporchePage() {
     cuerpo = (
       <>
         {h1('Viendo dónde estás')}
-        <p role="status">Tarda hasta 10 segundos. Si estás bajo techo, acercate a la calle.</p>
+        <p role="status">Si tu celular te pregunta, tocá <strong>Permitir</strong>. Tarda hasta 10 segundos.</p>
         <progress className="pas-avance" aria-label="Buscando tu ubicación" />
         <div className="pas-botones">
-          <button type="button" className="btn btn--secondary" onClick={() => ir({ tipo: 'barrio', id: barrio })}>
+          <button type="button" className="btn btn--secondary" onClick={volverA}>
             Cancelar
           </button>
+        </div>
+      </>
+    );
+  } else if (p.tipo === 'permiso') {
+    cuerpo = (
+      <>
+        {h1('Falta tu permiso')}
+        <p>{pedido.para === 'cerca' ? 'Para mostrarte qué tenés cerca, el juego tiene que ver dónde estás.' : 'Para sellar, el juego tiene que ver que estás en el lugar.'} Se arregla así:</p>
+        {otroNavegador}
+        {pasosPermiso().map(({ celular, pasos }) => (
+          <section key={celular} className="pas-permiso">
+            <h2>En {celular}</h2>
+            <ol>
+              {pasos.map((x, i) => (
+                <li key={i}>{x}</li>
+              ))}
+            </ol>
+          </section>
+        ))}
+        <div className="pas-botones">
+          <button type="button" className="btn btn--primary" onClick={repetir}>
+            Probar de nuevo
+          </button>
+          {volver}
         </div>
       </>
     );
@@ -449,7 +613,7 @@ export function PasaporchePage() {
         {h1('No pudimos ubicarte')}
         <p>{p.texto}</p>
         <div className="pas-botones">
-          <button type="button" className="btn btn--primary" onClick={() => void checkIn()}>
+          <button type="button" className="btn btn--primary" onClick={repetir}>
             Probar de nuevo
           </button>
           {volver}
@@ -464,7 +628,7 @@ export function PasaporchePage() {
           {h1('La señal está floja')}
           <p>Tu celular calcula tu lugar con {textoDistancia(r.precision)} de error. Salí a un lugar abierto y probá de nuevo.</p>
           <div className="pas-botones">
-            <button type="button" className="btn btn--primary" onClick={() => void checkIn()}>
+            <button type="button" className="btn btn--primary" onClick={repetir}>
               Probar de nuevo
             </button>
             {volver}
@@ -472,24 +636,30 @@ export function PasaporchePage() {
         </>
       ) : r.tipo === 'lejos' ? (
         <>
-          {h1(r.metros <= 200 ? 'Te falta un poquito' : `El más cercano: ${r.lugar.nombre}`)}
+          {h1(r.metros <= 200 ? 'Te falta un poquito' : origen ? 'Todavía estás lejos' : `El más cercano: ${r.lugar.nombre}`)}
           <Mira lugar={r.lugar} adentro={false} />
           <p>
-            {r.lugar.nombre} está a {textoDistancia(r.metros)}. Acercate a menos de {RADIO_METROS} metros.
+            {r.lugar.nombre} está a {textoDistancia(r.metros)}. {r.metros <= 200 ? `Acercate unos ${Math.ceil((r.metros - RADIO_METROS) / 10) * 10} metros más y probá de nuevo.` : `El sello vale a menos de ${RADIO_METROS} metros.`}
           </p>
           <div className="pas-botones">
-            <button type="button" className="btn btn--primary" onClick={() => void checkIn()}>
+            <button type="button" className="btn btn--primary" onClick={repetir}>
               Probar de nuevo
             </button>
             <a className="btn btn--secondary" href={comoLlegar(r.lugar)} target="_blank" rel="noopener noreferrer">
               Cómo llegar
             </a>
+            {p.otros?.map((l) => (
+              <button key={l.id} type="button" className="btn btn--secondary" disabled={ocupado} onClick={() => void guardando(() => poner(l, p.lectura))}>
+                Estás en {l.nombre}: sellarlo
+              </button>
+            ))}
             {volver}
           </div>
+          <p role="status">{aviso}</p>
         </>
       ) : (
         <>
-          {h1(r.opciones.length > 1 ? '¿Dónde estás?' : `Llegaste: ${r.opciones[0]!.lugar.nombre}`)}
+          {h1(r.opciones.every((o) => estado.sellos[o.lugar.id]) ? 'Este sello ya es tuyo' : r.opciones.length > 1 ? '¿Dónde estás?' : `Llegaste: ${r.opciones[0]!.lugar.nombre}`)}
           <Mira lugar={r.opciones[0]!.lugar} adentro />
           <p>{r.opciones.length > 1 ? 'Hay más de un lugar a menos de 50 metros. Elegí el tuyo.' : r.opciones[0]!.metros ? `Estás a ${textoDistancia(r.opciones[0]!.metros)}. Vale hasta ${RADIO_METROS}.` : 'Estás adentro.'}</p>
           <div className="pas-botones">
@@ -583,7 +753,7 @@ export function PasaporchePage() {
           {p.abierto ? (
             <>
               {boton('Practicar mi primer sello', () => setP({ tipo: 'practica', paso: 0 }), 'primary')}
-              {boton('Compartir mi Pasaporche', () => void compartirPasaporte())}
+              {redes('Compartí tu Pasaporche', compartirPasaporte)}
             </>
           ) : (
             boton('Abrir mi Pasaporche', () => setP({ tipo: 'emitido', abierto: true }), 'primary')
@@ -696,7 +866,7 @@ export function PasaporchePage() {
             </Link>
           ) : null}
         </div>
-        <div className="pas-botones">{boton('Ya estoy acá: hacer check-in', () => void checkIn())}</div>
+        <div className="pas-botones">{boton('Ya estoy acá: hacer check-in', () => void checkIn(l.id))}</div>
         <p className="pas-chico">El sello se gana a menos de {RADIO_METROS} metros del lugar. No hace falta entrar ni pagar.</p>
         {atajos && !cuenta ? (<details className="pas-prueba">
           <summary>Solo para la prueba</summary>
@@ -714,6 +884,10 @@ export function PasaporchePage() {
     const mias = suben ? fotos.filter((f) => f.lugar === l.id).slice(0, s.fotos) : [];
     const conFoto = ultima?.lugar === l.id;
     const gano = p.nuevo && v.licencia?.desde === hoy && v.hechos === v.licencia.sellos ? v.licencia : null;
+    // Con la última foto, la licencia plateada puede pasar a dorada: es otro logro.
+    const dorada = !gano && oro && conFoto && v.licencia?.vigente && v.licencia.dorada ? v.licencia : null;
+    const logro = gano ?? dorada;
+    const seguidos = p.nuevo && Object.values(estado.sellos).filter((x) => x.fecha === hoy).length === 1 ? racha(estado.sellos, hoy) : 0;
     const subiendo = ocupado && !!pendiente;
     const sigue = p.nuevo && p.desde ? proximo(p.desde, activosHoy(estado, hoy), estado.sellos) : null;
     const sacar = (
@@ -741,14 +915,14 @@ export function PasaporchePage() {
     cuerpo = (
       <>
         {p.nuevo ? null : atras('barrio')}
-        {h1(oro && ultima?.lugar === l.id ? '¡Sello dorado!' : p.nuevo ? '¡Felicitaciones!' : l.nombre)}
+        {h1(dorada ? '¡Licencia dorada!' : oro && ultima?.lugar === l.id ? '¡Sello dorado!' : p.nuevo ? '¡Felicitaciones!' : l.nombre)}
         {p.nuevo ? (
           <p>
             Sellaste <strong>{l.nombre}</strong>.
           </p>
         ) : null}
         <div className={p.nuevo ? 'pas-golpe' : undefined} key={String(oro)}>
-          <SelloSuelto lugar={l} sello={s} />
+          {logro ? <LicenciaBarrio barrio={nombre} licencia={logro} titular={titular!} hechos={v.hechos} total={total} /> : <SelloSuelto lugar={l} sello={s} />}
           {p.nuevo ? <Papelitos /> : null}
         </div>
         <Tramos hechos={v.hechos} total={total} nuevo={p.nuevo} />
@@ -758,8 +932,9 @@ export function PasaporchePage() {
         {p.nuevo && !gano && nivel(juntados).sellos === juntados ? (
           <p className="pas-nivel">Nivel nuevo: <strong>{nivel(juntados).nombre}</strong></p>
         ) : null}
-        {oro ? null : <p>{s.fotos ? 'Una foto más del lugar y este sello pasa de plateado a dorado.' : `Este sello es plateado. Sacale 2 fotos al lugar y pasa a dorado.${suben ? '' : ' Las fotos no quedan guardadas: compartilas antes de salir.'}`}</p>}
+        {oro ? null : <p className="pas-centro">{s.fotos ? 'Una foto más y tu sello pasa a dorado.' : 'Con 2 fotos del lugar, tu sello plateado pasa a dorado.'}</p>}
         <p role="status">{aviso}</p>
+        {logro ? redes('Compartí tu licencia', (red) => compartirLicencia(red, logro)) : redes(conFoto || mias.length ? 'Compartí tu foto' : 'Compartí tu sello', (red) => compartir(red, l, conFoto ? undefined : mias[0]?.id))}
         <div className="pas-botones">
           {pendiente && !ocupado ? (
             <button type="button" className="btn btn--primary" onClick={() => void subirFoto(l, pendiente)}>
@@ -767,20 +942,32 @@ export function PasaporchePage() {
             </button>
           ) : null}
           {oro ? null : sacar}
-          <button type="button" className="btn btn--secondary" onClick={() => void compartir(l, conFoto ? undefined : mias[0]?.id)}>
-            {conFoto || mias.length ? 'Compartir mi foto' : 'Compartir mi sello'}
-          </button>
           {oro && suben && s.fotos < FOTOS_POR_LUGAR ? sacar : null}
         </div>
+        {p.nuevo ? <div className="pas-fija">{boton(gano ? 'Ver mi licencia' : 'Seguir', () => (setVerMapa(false), ir({ tipo: 'barrio', id: barrio })), 'primary')}</div> : null}
+        {seguidos >= RACHA_MINIMA ? (
+          <div className="pas-proximo">
+            <Racha dias={seguidos} />
+            {redes('Compartí tu racha', (red) => compartirRacha(red, seguidos))}
+          </div>
+        ) : null}
+        {p.nuevo && !cuenta && juntados === 1 ? (
+          <div className="pas-proximo">
+            <p>
+              <strong>Tus sellos quedan en este celular.</strong> Si borrás los datos del navegador, se pierden.
+            </p>
+            {sesion.tipo === 'afuera' ? boton('Guardarlo en una cuenta', () => ir({ tipo: 'entrar' })) : null}
+          </div>
+        ) : null}
         {sigue ? (
           <div className="pas-proximo">
             <p>
-              {sigue.metros <= RADIO_METROS ? 'También estás en: ' : 'Te queda cerca: '}
+              {sigue.metros <= RADIO_METROS ? 'También estás en: ' : sigue.metros <= CERCA_METROS ? 'Te queda cerca: ' : 'El próximo: '}
               <strong>{sigue.lugar.nombre}</strong>
               {sigue.metros <= RADIO_METROS ? '.' : `, a ${textoDistancia(sigue.metros < 1000 ? Math.round(sigue.metros / 10) * 10 : sigue.metros)} en línea recta.`}
             </p>
             {sigue.metros <= RADIO_METROS ? (
-              <button type="button" className="btn btn--secondary" onClick={() => void checkIn()}>
+              <button type="button" className="btn btn--secondary" onClick={() => void checkIn(sigue.lugar.id, 'barrio')}>
                 Hacer check-in
               </button>
             ) : (
@@ -790,7 +977,6 @@ export function PasaporchePage() {
             )}
           </div>
         ) : null}
-        {p.nuevo ? <div className="pas-fija">{boton(gano ? 'Ver mi licencia' : 'Seguir', () => (setVerMapa(false), ir({ tipo: 'barrio', id: barrio })), 'primary')}</div> : null}
         {/* El juego no muestra la agenda (dueño, 28/12): solo este botón, que lleva al Mapa. */}
         {p.nuevo ? (
           <div className="pas-botones">
@@ -812,7 +998,7 @@ export function PasaporchePage() {
                   <strong className="pas-elegida">Tu recuerdo</strong>
                 )}
                 {mias.length > 1 ? (
-                  <button type="button" className="btn btn--secondary" aria-label={`Compartir la foto ${i + 1}`} onClick={() => void compartir(l, f.id)}>
+                  <button type="button" className="btn btn--secondary" aria-label={`Compartir la foto ${i + 1}`} onClick={() => void compartir('instagram', l, f.id)}>
                     Compartir
                   </button>
                 ) : null}
@@ -850,6 +1036,7 @@ export function PasaporchePage() {
           {boton(juntados ? 'Sacar mi Pasaporche y guardar mis sellos' : 'Sacar mi Pasaporche', () => ir(sesion.tipo === 'alta' ? alta : { tipo: 'crear', paso: 1 }), 'primary')}
           {sesion.tipo === 'afuera' ? boton('Ya tengo Pasaporche', () => ir({ tipo: 'entrar' })) : null}
         </div>
+        {otroNavegador}
         {sinEntrar && sesion.tipo === 'afuera' ? <p role="status">No se completó la entrada con Google. Probá de nuevo.</p> : null}
         <ol className="pas-reglas" aria-label="Cómo se juega">
           <li>Creá tu Pasaporche.</li>
@@ -886,7 +1073,7 @@ export function PasaporchePage() {
             <div ref={marco}>
               <LicenciaBarrio barrio={nombre} licencia={v.licencia} titular={titular} hechos={v.hechos} total={total} />
             </div>
-            {v.licencia.vigente ? <div className="pas-botones">{boton('Compartir mi licencia', () => void compartirLicencia(v.licencia!), v.hechos < total ? 'secondary' : 'primary')}</div> : null}
+            {v.licencia.vigente ? redes('Compartí tu licencia', (red) => compartirLicencia(red, v.licencia!)) : null}
             {v.licencia.clase === 'A' && v.segunda === 'abierta' ? (
               <p>
                 <strong>Sumá los 5 nuevos y pasás a clase B, por 120 días.</strong>
@@ -894,7 +1081,10 @@ export function PasaporchePage() {
             ) : null}
           </>
         ) : null}
-        <div className="pas-botones">{boton(verMapa ? 'Ver los sellos' : 'Ver en el mapa', () => setVerMapa(!verMapa))}</div>
+        <div className={`pas-botones${faltaAlgo ? ' pas-botones--dos' : ''}`}>
+          {boton(verMapa ? 'Ver los sellos' : 'Ver en el mapa', () => setVerMapa(!verMapa))}
+          {faltaAlgo ? boton('¿Qué tengo cerca?', () => void queTengoCerca('barrio')) : null}
+        </div>
         {verMapa ? (
           <>
             <div className="pas-punto" role="status">
@@ -902,7 +1092,7 @@ export function PasaporchePage() {
                 <>
                   <span>
                     <strong>{buscar(punto)!.nombre}</strong>
-                    {FICHAS[punto]!.pista}
+                    {yo ? aCuanto(yo, buscar(punto)!) : FICHAS[punto]!.pista}
                   </span>
                   {boton('Ver', () => ver(punto))}
                 </>
@@ -910,7 +1100,7 @@ export function PasaporchePage() {
                 <span>Cada punto es un lugar para sellar.</span>
               )}
             </div>
-            <MapaLugares lugares={activos} sellos={estado.sellos} alTocar={setPunto} nombre={`Los lugares de ${nombre} en el mapa`} />
+            <MapaLugares lugares={activos} sellos={estado.sellos} yo={yo} alTocar={setPunto} nombre={`Los lugares de ${nombre} en el mapa`} />
           </>
         ) : (
           <div ref={v.licencia ? undefined : marco} className="pas-hojas-sellos">
@@ -921,8 +1111,8 @@ export function PasaporchePage() {
         )}
         {v.hechos ? <p className="pas-chico">¿Querés un sello dorado? Sacale 2 fotos al lugar.</p> : null}
         <p role="status">{aviso}</p>
-        {v.licencia || !v.hechos || verMapa ? null : <div className="pas-botones">{boton('Compartir mis sellos', () => void compartirBarrio())}</div>}
-        {v.hechos < total ? <div className="pas-fija">{boton('Hacer check-in', () => void checkIn(), 'primary')}</div> : null}
+        {v.licencia || !v.hechos || verMapa ? null : redes('Compartí tus sellos', compartirBarrio)}
+        {v.hechos < total ? <div className="pas-fija">{boton('Hacer check-in', () => void checkIn(undefined, 'barrio'), 'primary')}</div> : null}
         {recuerdos.length ? (
           <>
             <h2>Tus recuerdos</h2>
@@ -950,7 +1140,7 @@ export function PasaporchePage() {
         accion: (
           <div className="pas-botones">
             {boton('Editar mi Pasaporche', () => ir({ tipo: 'cuenta' }))}
-            {boton('Compartir mi Pasaporche', () => void compartirPasaporte())}
+            {redes('Compartí tu Pasaporche', compartirPasaporte)}
           </div>
         ),
       },
@@ -959,7 +1149,7 @@ export function PasaporchePage() {
         const avance = `${w.hechos} de ${w.activos.length} sellos`;
         const accion = (
           <div className="pas-botones">
-            {boton(w.hechos === w.activos.length ? `Ver ${b.nombre}` : w.hechos ? `Seguir con ${b.nombre}` : `Empezar ${b.nombre}`, () => ir({ tipo: 'barrio', id: b.id }), 'primary')}
+            {boton(w.hechos === w.activos.length ? `Ver ${b.nombre}` : w.hechos ? `Seguir con ${b.nombre}` : `Empezar ${b.nombre}`, () => ir({ tipo: 'barrio', id: b.id }))}
           </div>
         );
         const sellos: Hoja = { id: b.id, nombre: b.nombre, avance, contenido: <Pagina cosida barrio={b.id} sellos={estado.sellos} tanda={1} vista={w} alTocar={ver} />, accion };
@@ -984,6 +1174,12 @@ export function PasaporchePage() {
           />
         </div>
         <p role="status">{aviso}</p>
+        {faltaAlgo ? (
+          <>
+            <div className="pas-botones">{boton('¿Qué tengo cerca?', () => void queTengoCerca('pasaporte'))}</div>
+            <div className="pas-fija">{boton('Hacer check-in', () => void checkIn(undefined, 'pasaporte'), 'primary')}</div>
+          </>
+        ) : null}
         {sesion.tipo === 'alta' ? <div className="pas-botones">{boton('Terminar de crear mi cuenta', () => (setDespues(false), setP(PASAPORTE)), 'quiet')}</div> : null}
         {atajos ? (<details className="pas-prueba">
           <summary>Solo para la prueba</summary>

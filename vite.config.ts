@@ -36,14 +36,29 @@ function catalogPlugin(includeDrafts: boolean): Plugin {
 
 /** Achica los datos de robots que baja cada visita (src/events/datosPortada.ts). Solo al armar el sitio. */
 function datosPortadaPlugin(): Plugin {
+  // Ids de todas las actividades que puede tener el armado (superset de la agenda final): el resto no se muestra nunca.
+  let ids: Set<string> | undefined;
+  const idsAgenda = () => {
+    if (ids) return ids;
+    ids = new Set<string>();
+    for (const f of ['events.json', 'curated-events.json']) {
+      try {
+        const j = JSON.parse(readFileSync(fileURLToPath(new URL(`./content/${f}`, import.meta.url)), 'utf8'));
+        for (const e of Array.isArray(j) ? j : (j.events ?? [])) if (e?.id) ids.add(String(e.id));
+      } catch {
+        return undefined;
+      }
+    }
+    return ids;
+  };
   return {
     name: 'hagamos-datos-portada',
     apply: 'build',
     enforce: 'pre',
     transform(code, id) {
       const file = id.replaceAll('\\', '/');
-      if (file.endsWith('/content/agenda/interes.json')) return { code: JSON.stringify(interesDePortada(JSON.parse(code))), map: null };
-      if (file.endsWith('/content/analytics/latest.json')) return { code: JSON.stringify(vistasDePortada(JSON.parse(code))), map: null };
+      if (file.endsWith('/content/agenda/interes.json')) return { code: JSON.stringify(interesDePortada(JSON.parse(code), undefined, idsAgenda())), map: null };
+      if (file.endsWith('/content/analytics/latest.json')) return { code: JSON.stringify(vistasDePortada(JSON.parse(code), idsAgenda())), map: null };
       return undefined;
     },
   };

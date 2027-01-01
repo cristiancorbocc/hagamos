@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { findesEntre } from './fechas';
 import { agendaSummary, categoriaSummary } from './agendaSummary';
 import { findesLargos, rangoLargo } from './findesLargos';
 import { findesLargosResumen } from './findesLargosResumen';
@@ -26,6 +27,12 @@ describe('fines de semana largos', () => {
   it('no incluye lo que ya terminó y marca lo que espera decreto', () => {
     expect(findesLargos('2026-12-09').some((f) => f.to < '2026-12-09')).toBe(false);
     expect(findesLargos(TODAY).some((f) => f.aConfirmar)).toBe(true);
+  });
+  it('enlaza el finde que arranca Carnaval, solo dentro de los 45 días y con planes', () => {
+    const slugs = (today: string, n: number) => findesEntre('2027-02-06', '2027-02-09', today, () => n).map((x) => x.fecha.slug);
+    expect(slugs('2026-12-31', 8)).toEqual(['finde-6-y-7-de-febrero']);
+    expect(slugs('2026-12-31', 7)).toEqual([]);
+    expect(slugs(TODAY, 8)).toEqual([]);
   });
   it('respuesta directa de 40 a 60 palabras y preguntas', () => {
     const s = findesLargosResumen(events, TODAY)!;

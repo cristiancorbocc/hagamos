@@ -1,0 +1,83 @@
+{
+  "date": "2027-01-02",
+  "publishAt": "22:00",
+  "pillar": "Historia y datos",
+  "molde": "mito-o-verdad",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Mito o verdad? 3 datos de la Iglesia de Santa Felicitas, en Barracas #Shorts",
+    "description": "La Iglesia de Santa Felicitas, en Barracas: qué es verdad y qué es mito. Más barrios: https://www.chehagamos.com/barrios/barracas\n\nMúsica: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "caricatura": {
+      "fondo": "papel",
+      "encuadre": "dos"
+    }
+  },
+  "link": "https://www.chehagamos.com/barrios/barracas",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-28",
+    "que": "Molde 4 «¿Mito o verdad porteño?» aprobado por el dueño, con tres datos de la Iglesia de Santa Felicitas, en Barracas.",
+    "musica": "Música: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.argentina.gob.ar/iglesia-de-santa-felicitas"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Mito o verdad?",
+      "subtitle": "3 datos de la Iglesia de Santa Felicitas"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Una iglesia de estilo alemán en Barracas? Es la Iglesia de Santa Felicitas. ¿Cuántas acertás?\n\n1. Fue una iglesia privada: VERDAD (la levantaron entre 1872 y 1876, en homenaje a Felicitas Guerrero).\n2. La inauguraron apenas la terminaron: MITO (la terminaron en 1876 y la inauguraron en 1898).\n3. Quedan pocas iglesias así en el mundo: VERDAD (de estilo alemán del siglo diecinueve, casi no sobreviven).\n\nGuardalo y mandáselo a quien siempre dice «en Barracas no hay nada para ver». Link en el perfil: chehagamos.com\n\n#buenosaires #barracas #mitooverdad #iglesia\n\nMúsica: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "¿Mito o verdad? Tres cosas de la Iglesia de Santa Felicitas, en Barracas. Fue una iglesia privada (verdad: la levantaron entre 1872 y 1876), la inauguraron apenas la terminaron (mito: fue recién en 1898) y quedan pocas iglesias así en el mundo (verdad: es de estilo alemán del siglo diecinueve). Contanos cuántas acertaste. https://www.chehagamos.com/barrios/barracas\n\nMúsica: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Mito o verdad? La iglesia alemana de Barracas",
+    "caption": "¿Cuántas acertás? Más lugares con historia: link en el perfil. #buenosaires #barracas #mitooverdad #iglesia\n\nMúsica: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-31"
+  },
+  "contexto": {
+    "dia_semana": "sábado",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 1/1 al domingo 3/1): todavía quedan 1 día libre (domingo). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado.",
+    "serie": "finde-en-caba"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra"
+  },
+  "cambioDePlan": "El plan pedía «barrio-que-no» (rincón con mapa de manzana). Overpass y Turismo no abren desde la rutina, así que no se puede comprobar el mapa de las cuatro calles ni las fotos del rincón; va «mito-o-verdad» con la Iglesia de Santa Felicitas, con fuente oficial de argentina.gob.ar y fotos de Commons."
+}

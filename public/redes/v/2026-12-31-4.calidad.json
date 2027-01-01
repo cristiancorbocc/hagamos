@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3382214,
-  "seconds": 35,
+  "bitrate": 3058763,
+  "seconds": 43.5,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "sin-sufrir",
     "musica": "Música: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-29T14:58:56.641Z",
+  "at": "2026-12-29T18:59:29.752Z",
   "ok": true,
   "problems": [],
-  "sha256": "a4db90e6f0527cc6263abb8d34c4dfb89a72be67834fdd96ec09c5a5a4ccce5e"
+  "sha256": "0263c5fcea0239e4036d7e656572ad63da8b023fb14471de8adf5aeaaf5a3a98"
 }

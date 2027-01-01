@@ -1,0 +1,45 @@
+{
+ "fotos": {
+  "pa": {
+   "medida": [
+    1596,
+    2400
+   ],
+   "autor": "Barcex",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - Iglesia Santa Felicitas - 20071215a.jpg"
+  },
+  "pb": {
+   "medida": [
+    1596,
+    2400
+   ],
+   "autor": "Barcex",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - Barracas - Iglesia Santa Felicitas - 20071215b.jpg"
+  },
+  "pc": {
+   "medida": [
+    1596,
+    2400
+   ],
+   "autor": "Barcex",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - Barracas - Iglesia Santa Felicitas - 20071215c.jpg"
+  },
+  "pd": {
+   "medida": [
+    1601,
+    2400
+   ],
+   "autor": "Barcex",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - Barracas - Iglesia Santa Felicitas - 20071215d.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Gothamlicious",
+  "credito": "Música: «Gothamlicious», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

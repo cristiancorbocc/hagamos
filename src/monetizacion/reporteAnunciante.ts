@@ -29,6 +29,8 @@ export interface DatosReporte {
   mtd?: { desde: string; hasta: string; vistas: number; clics: number };
   /** One-pager: vistas de la tarjeta por semana (lunes a domingo), de la más vieja a la más nueva. */
   semanas?: { desde: string; hasta: string; vistas: number }[];
+  /** One-pager: semanas desde que salió la tarjeta en las que sus vistas todavía no se medían. No llevan número. */
+  sinMedir?: { desde: string; hasta: string }[];
   /** One-pager: la semana anterior cambió después de enviada (Analytics termina de contar hasta 2 días más tarde). */
   ajuste?: { desde: string; hasta: string; antes: number; ahora: number };
   /** Cómo le va en Google a cada guía de su rubro (Search Console: impresiones, clics y posición promedio). */
@@ -363,28 +365,108 @@ function mtdHtml(m: NonNullable<DatosReporte['mtd']>, semanaDesde: string): stri
 const ajusteHtml = (x: DatosReporte['ajuste']): string =>
   x ? `<div style="font-family:${FUENTE};font-size:12px;line-height:18px;color:${COLORES.muted};margin-top:6px;">La semana del ${fechaCorta(x.desde)} al ${fechaCorta(x.hasta)} pasó de ${fmtNum(x.antes)} a ${fmtNum(x.ahora)}: Google Analytics terminó de contarla después de que te mandamos el reporte.</div>` : '';
 
-/** Barras de vistas de la tarjeta por semana (tabla, se ve igual en Gmail y en el PDF), con la suma abajo. */
-function graficoSemanas(semanas: NonNullable<DatosReporte['semanas']>): string {
-  const max = Math.max(1, ...semanas.map((x) => x.vistas));
-  const alto = 96;
-  const ancho = `${(100 / Math.max(semanas.length, 4)).toFixed(3)}%`;
-  const ultima = semanas.length - 1;
-  const barras = semanas
-    .map((x, i) => {
-      const h = x.vistas === 0 ? 2 : Math.max(4, Math.round((x.vistas / max) * alto));
-      const color = x.vistas === 0 ? COLORES.border : i === ultima ? COLORES.brand : COLORES.tint;
-      return `<td width="${ancho}" valign="bottom" align="center" style="padding:0 6px;height:${alto + 20}px;font-family:${FUENTE};"><div style="font-size:12px;line-height:16px;color:${COLORES.ink};font-weight:700;">${marcar(`barra-${i}`, fmtNum(x.vistas))}</div><div style="height:${h}px;background:${color};border-radius:6px 6px 0 0;"></div></td>`;
-    })
-    .join('');
-  const etiquetas = semanas.map((x) => `<td align="center" style="padding-top:6px;font-family:${FUENTE};font-size:11px;line-height:14px;color:${COLORES.muted};">${fechaCorta(x.desde)}<br>al ${fechaCorta(x.hasta)}</td>`).join('');
-  // Con menos de 4 semanas, lugares vacíos a la derecha: las próximas semanas van a ir apareciendo ahí.
-  const vacias = Math.max(0, 4 - semanas.length);
-  const relleno = `<td width="${ancho}" style="padding:0 6px;"></td>`.repeat(vacias);
+/** Con muchas semanas no entran todos los números: se escriben el primero, el último y uno cada tantos. La línea pasa por todas. */
+export function llevaNumero(i: number, total: number): boolean {
+  const cada = Math.ceil(total / 9);
+  return i === 0 || ((total - 1 - i) % cada === 0 && i >= cada);
+}
+
+/**
+ * Gráfico de línea con las vistas de la tarjeta, semana a semana, desde que salió (dueño, 29/12/2026: «literalmente una
+ * línea semana a semana… que arranque desde el primer momento»). Las semanas de antes de medir van con una marca gris sobre
+ * el eje («Salió tu tarjeta, sin medir») y sin línea: unirlas con la primera medida diría que subió desde cero. Sin semanas futuras. En el PDF la línea es un SVG; en el mail, que no
+ * admite SVG, son columnas finitas de una tabla, cada una a su altura y pintadas con el borde (los fondos se pueden perder).
+ */
+function graficoDeLinea(semanas: NonNullable<DatosReporte['semanas']>, sinMedir: NonNullable<DatosReporte['sinMedir']>, enMail: boolean): string {
   const primera = semanas[0];
-  const total = semanas.reduce((n, x) => n + x.vistas, 0);
+  const ultima = semanas.at(-1);
+  if (!primera || !ultima) return '';
+  const puntos: { desde: string; hasta: string; vistas?: number }[] = [...sinMedir, ...semanas];
+  const n = puntos.length;
+  const max = Math.max(1, ...semanas.map((x) => x.vistas));
+  const ALTO = 96;
+  const TRAZO = 3;
+  const lado = n > 9 ? 8 : 12;
+  const alturas = puntos.map((x) => 8 + (ALTO * (x.vistas ?? 0)) / max);
+  const color = (medida: boolean) => (medida ? COLORES.brand : COLORES.muted);
+  const px = (x: number) => `${Math.max(0, Math.round(x * 10) / 10)}px`;
+  const rotulo = (x: (typeof puntos)[number], i: number): string => {
+    if (!llevaNumero(i, n)) return '';
+    if (x.vistas === undefined) return `<div style="font-size:11px;line-height:13px;padding-bottom:4px;color:${COLORES.muted}">${i === 0 ? 'Salió tu tarjeta<br>' : ''}sin medir</div>`;
+    return `<div style="font-size:${n > 6 ? 12 : x.vistas > 999 ? 14 : 18}px;line-height:22px;font-weight:800;color:${x === ultima ? COLORES.accent : COLORES.ink}">${marcar(`barra-${i - sinMedir.length}`, fmtNum(x.vistas))}</div>`;
+  };
+  const tabla = (filas: string, estilo = '') => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;border-collapse:collapse${estilo}"><tr valign="bottom">${filas}</tr></table>`;
+
+  const dibujoPdf = (): string => {
+    const x = (i: number) => ((i + 0.5) * 100) / n;
+    const linea = semanas.map((_, k) => `${(x(sinMedir.length + k) * 10).toFixed(1)},${(ALTO + 40 - (alturas[sinMedir.length + k] ?? 0)).toFixed(1)}`).join(' ');
+    const marcas = puntos
+      .map((p, i) => {
+        const abajo = alturas[i] ?? 0;
+        const medida = p.vistas !== undefined;
+        return (
+          `<div style="position:absolute;left:${x(i).toFixed(3)}%;bottom:${px(abajo - lado / 2)};width:${lado}px;height:${lado}px;margin-left:-${lado / 2}px;box-sizing:border-box;border-radius:50%;border:3px solid ${color(medida)};background:${medida ? COLORES.brand : COLORES.surface}"></div>` +
+          `<div style="position:absolute;left:${x(i).toFixed(3)}%;bottom:${px(abajo + lado / 2)};width:${medida ? '60px;margin-left:-30px' : `${(100 / n).toFixed(3)}%;margin-left:-${(50 / n).toFixed(3)}%`};text-align:center;font-family:${FUENTE}">${rotulo(p, i)}</div>`
+        );
+      })
+      .join('');
+    return (
+      `<div style="position:relative;height:${ALTO + 40}px;border-bottom:1px solid ${COLORES.border}"><svg width="100%" height="${ALTO + 40}" viewBox="0 0 1000 ${ALTO + 40}" preserveAspectRatio="none" style="position:absolute;left:0;top:0;display:block">` +
+      `<polyline points="${linea}" fill="none" vector-effect="non-scaling-stroke" stroke-width="${TRAZO}" stroke-linejoin="round" stroke="${COLORES.brand}"/></svg>${marcas}</div>`
+    );
+  };
+
+  const dibujoMail = (): string => {
+    /** Altura de la línea en la posición `t` (0 = primera semana, 1 = la siguiente…). */
+    const y = (t: number): number => {
+      const i = Math.min(Math.max(Math.floor(t), 0), n - 1);
+      const de = alturas[i] ?? 0;
+      return de + ((alturas[i + 1] ?? de) - de) * (t - i);
+    };
+    const anchoSemana = 560 / n;
+    /** Parte de la semana, a cada lado del punto, que queda debajo del número. */
+    const borde = Math.min(0.5, 30 / anchoSemana);
+    const orilla = Math.min(borde, lado / 2 / anchoSemana);
+    const columnas = (t0: number, t1: number, piso: number): string => {
+      const cuantas = Math.max(t1 - t0 > 1e-9 ? 2 : 0, Math.round(((t1 - t0) * anchoSemana) / 5));
+      return Array.from({ length: cuantas }, (_, k) => {
+        const de = t0 + ((t1 - t0) * k) / cuantas;
+        const a = t0 + ((t1 - t0) * (k + 1)) / cuantas;
+        if (de < sinMedir.length - 1e-9 || a > n - 1 + 1e-9) return '<td></td>';
+        const abajo = Math.min(y(de), y(a)) - TRAZO / 2 - piso;
+        return `<td style="padding:0 0 ${px(abajo)}"><div style="border-top:${px(Math.abs(y(a) - y(de)) + TRAZO)} solid ${COLORES.brand}"></div></td>`;
+      }).join('');
+    };
+    return tabla(
+      puntos
+        .map((x, i) => {
+          const alto = alturas[i] ?? 0;
+          const medida = x.vistas !== undefined;
+          const piso = medida ? Math.max(0, Math.floor(Math.min(y(Math.max(i - borde, sinMedir.length)), y(i + borde), alto - lado / 2) - TRAZO)) : 0;
+          const punto = `<td width="${lado}" style="width:${lado}px;padding:0 0 ${px(alto - lado / 2 - piso)}"><div style="box-sizing:border-box;height:${lado}px;border-radius:50%;border:${medida ? lado / 2 : 3}px solid ${color(medida)}"></div></td>`;
+          // Sin línea al lado, la marca de una semana sin medir usa todo el ancho.
+          if (!medida) return `<td align="center" style="padding:0;font-family:${FUENTE}">${rotulo(x, i)}${tabla(`<td></td>${punto}<td></td>`)}</td>`;
+          return `<td style="padding:0">${tabla(
+            columnas(i - 0.5, i - borde, 0) +
+              `<td width="${(borde * 200).toFixed(1)}%" align="center" style="padding:0 0 ${piso}px;font-family:${FUENTE}">${rotulo(x, i)}${tabla(columnas(i - borde, i - orilla, piso) + punto + columnas(i + orilla, i + borde, piso))}</td>` +
+              columnas(i + borde, i + 0.5, 0),
+          )}</td>`;
+        })
+        .join(''),
+      `;border-bottom:1px solid ${COLORES.border}`,
+    );
+  };
+
+  const fechas = puntos
+    .map((x, i) => `<td align="center" valign="top" style="padding:6px 1px 0 1px;font-family:${FUENTE};font-size:11px;line-height:14px;color:${x === ultima ? COLORES.ink : COLORES.muted};${x === ultima ? 'font-weight:700;' : ''}">${llevaNumero(i, n) ? `${fechaCorta(x.desde)}${n > 9 ? '' : `<br>al ${fechaCorta(x.hasta)}`}` : ''}</td>`)
+    .join('');
+  const total = semanas.reduce((suma, x) => suma + x.vistas, 0);
+  const salida = sinMedir[0];
   return (
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;"><tr>${barras}${relleno}</tr><tr>${etiquetas}${'<td></td>'.repeat(vacias)}</tr></table>` +
-    (primera ? `<div style="font-family:${FUENTE};font-size:14px;line-height:20px;color:${COLORES.ink};margin-top:12px;"><b>Total del ${fechaCorta(primera.desde)} al ${fechaCorta(semanas[ultima]?.hasta ?? primera.hasta)}:</b> ${marcar('barras-total', fmtNum(total))} ${total === 1 ? 'vista' : 'vistas'}</div>` : '')
+    (enMail ? dibujoMail() : dibujoPdf()) +
+    tabla(fechas) +
+    `<div style="font-family:${FUENTE};font-size:14px;line-height:20px;color:${COLORES.ink};margin-top:14px;"><b>Total${salida ? ' medido,' : ''} del ${fechaCorta(primera.desde)} al ${fechaCorta(ultima.hasta)}:</b> ${marcar('barras-total', fmtNum(total))} ${total === 1 ? 'vista' : 'vistas'}</div>` +
+    (salida ? `<div style="font-family:${FUENTE};font-size:12px;line-height:18px;color:${COLORES.muted};margin-top:4px;">Tu tarjeta salió el ${fechaCorta(salida.desde)} y sus vistas se miden desde el ${fechaCorta(primera.desde)}. Por eso la línea empieza ahí.</div>` : '')
   );
 }
 
@@ -403,7 +485,7 @@ export function renderOnePager(d: DatosReporte, a: Anunciante, o: OpcionesHtml):
     `<tr>${td('<b>Total</b>')}${td(marcar('tabla-vistas', fmtNum(vistasU)), 'right', true)}${td(marcar('tabla-clics', fmtNum(clicsU)), 'right', true)}${td(marcar('tabla-ctr', fmtPct(ctrU)), 'right', true)}</tr></table>`;
   const nota =
     '"Vistas": veces que tu tarjeta estuvo al menos a la mitad en pantalla durante 1 segundo (estándar del mercado).' +
-    (d.medidoDesde && d.medidoDesde > a.inicio ? ` Las contamos desde el ${fechaLarga(d.medidoDesde)}. Las visitas a las páginas son otra medida: no están en este reporte ni se suman con las vistas.` : '');
+    (d.medidoDesde && d.medidoDesde > a.inicio ? ` Las contamos desde el ${fechaLarga(d.medidoDesde)}. El gráfico "Visitas semanales" de los primeros reportes contaba entradas a las páginas: es otra medida y no se suma con esta.` : '');
   const metodo =
     `Del ${fechaLarga(d.desde)} al ${fechaLarga(d.hasta)}, hora de Buenos Aires. ${nota} "Clics": toques en tu tarjeta, que lleva a tu sitio. CTR = clics ÷ vistas. ` +
     'Fuente: Google Analytics 4 de www.chehagamos.com, solo personas (sin robots ni pruebas internas) y sin datos personales. Tu link lleva UTM: lo ves también en tu propio Analytics.';
@@ -425,10 +507,10 @@ export function renderOnePager(d: DatosReporte, a: Anunciante, o: OpcionesHtml):
     numeroGrande(fmtPct(ctrU), 'CTR', 'clics ÷ vistas', COLORES.accent, 'semana-ctr') +
     `</tr></table></td></tr>` +
     (d.mtd ? seccion(`En lo que va de ${MESES_LARGOS[Number(d.mtd.hasta.slice(5, 7)) - 1]}`, mtdHtml(d.mtd, d.desde)) : '') +
-    (d.semanas?.length ? seccion('Vistas de tu tarjeta, semana por semana', graficoSemanas(d.semanas) + ajusteHtml(d.ajuste)) : '') +
+    (d.semanas?.length ? seccion('Vistas de tu tarjeta, semana por semana', graficoDeLinea(d.semanas, d.sinMedir ?? [], o.logoSrc.startsWith('cid:')) + ajusteHtml(d.ajuste)) : '') +
     seccion(`Tus espacios hoy (${ubic.length})`, `<div style="font-family:${FUENTE};font-size:14px;line-height:21px;color:${COLORES.ink};margin-bottom:12px;">Tu tarjeta está publicada desde el ${fechaLarga(a.inicio)}, siempre marcada como "Patrocinado". Estos son los espacios que ocupa y cómo rindió cada uno esta semana:</div>` + tabla) +
     `<tr><td style="padding:10px 6px 0 6px;"><div style="font-family:${FUENTE};font-size:12px;line-height:18px;color:${COLORES.muted};padding:6px 4px;"><b>Cómo medimos.</b> ${metodo}</div></td></tr>` +
-    `<tr><td style="padding:10px 6px 0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.ink};border-radius:14px;"><tr><td style="padding:16px 22px;font-family:${FUENTE};color:#f5f5f7;font-size:14px;line-height:21px;">` +
+    `<tr><td style="padding:10px 6px 0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${COLORES.ink}" style="background:${COLORES.ink};border-radius:14px;"><tr><td style="padding:16px 22px;font-family:${FUENTE};color:#f5f5f7;font-size:14px;line-height:21px;">` +
     `<div style="font-weight:800;font-size:16px;">ClaudiA</div><div style="color:#d4d4d8;">Asistente de IA de Che, hagamos</div>` +
     `<div style="margin-top:8px;color:#ff7a57;font-weight:700;">${CONTACTO.web} · ${CONTACTO.mail}</div>` +
     `</td></tr></table></td></tr>` +

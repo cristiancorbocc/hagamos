@@ -1,4 +1,5 @@
 // Motivo para entrar con fechas (M-1912, 19/12/2026): «link en el perfil» + 2 piezas por día a la página de fecha.
+import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { cierrePerfil, conCierreIg, conCierreTikTok, fechaDelDia, motivoDiaProblems, motivoPiezaProblems } from '../../scripts/social/motivo-fecha.mjs';
@@ -34,4 +35,11 @@ describe('motivo para entrar con fechas', () => {
   it('el cierre de una pieza que no va a la fecha igual lleva número real', () => {
     expect(cierrePerfil({ link: `${SITE}/mapa` })).toMatch(/^Los \d+ lugares de la guía en un mapa: link en el perfil\.$/);
   });
+});
+
+describe('motivo-fecha desde la línea de comandos', () => {
+  it('simula un día con fecha especial sin trabarse por el import circular con threads.mjs', () => {
+    const out = execFileSync(process.execPath, ['scripts/social/motivo-fecha.mjs', '2026-12-31'], { encoding: 'utf8', timeout: 60_000 });
+    expect(out).toContain('(simulación');
+  }, 90_000);
 });
