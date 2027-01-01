@@ -68,7 +68,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 28 · score 17.72
+- voz elena · ALWAYS_ON · pruebas 27 · score 18.38
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -90,7 +90,7 @@
   - Rinde: moldes barrio-que-no (1.35, n=10) · ciudad-numeros (1.24, n=16) · a-o-b (1.09, n=12); temas Experiencia distinta (1.72, n=2) · Barrios (1.46, n=8) · Historia y datos (1.23, n=23); turnos tarde (1.09, n=58); gancho brecha de curiosidad (~259).
   - Cambiar: moldes marca (0.6, n=5) · se-termina (0.72, n=7) · gratis-y-bueno (0.77, n=9); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=178
-  - Rinde: moldes barrio-que-no (1.88, n=10) · arma-tu-salida (1.42, n=2) · ciudad-numeros (1.34, n=19); temas Comer (2.11, n=2) · Salir (1.7, n=2) · Noche (1.49, n=2); turnos tarde (1.04, n=58) · mañana (1.02, n=38); gancho brecha de curiosidad (~125).
+  - Rinde: moldes barrio-que-no (1.88, n=10) · arma-tu-salida (1.43, n=2) · ciudad-numeros (1.34, n=19); temas Comer (2.11, n=2) · Salir (1.7, n=2) · Noche (1.49, n=2); turnos tarde (1.04, n=58) · mañana (1.02, n=38); gancho brecha de curiosidad (~125).
   - Cambiar: moldes se-termina (0.39, n=9) · marca (0.44, n=8) · gratis-y-bueno (0.48, n=13); temas Marca (0.43, n=7) · Agenda (0.58, n=10) · Palermo (0.66, n=6); molde × tema a evitar se-termina × Agenda (0.38, n=8).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
