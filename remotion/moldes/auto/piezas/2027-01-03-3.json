@@ -1,0 +1,350 @@
+{
+  "stem": "2027-01-03-3",
+  "molde": "a-o-b",
+  "tipo": "segmentos",
+  "componente": "duelo",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Ouroboros",
+    "credito": "Música: «Ouroboros», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-estancia-asador-criollo (oficial, leída 01/01/2027: asador criollo a metros del Obelisco, en Lavalle 941; fundado en 1962; rueda criolla con chivitos, lechones y corderos patagónicos que giran sobre las brasas; parrilla con tira de asado, matambre, vacío y achuras; empanadas fritas y pastas caseras; abre todos los días, incluido el domingo)",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/zum-edelweiss (oficial, leída 01/01/2027: restaurante de origen suizo-alemán, «el clásico del Colón», en Libertad 431, San Nicolás, a pocos pasos del Teatro Colón; carta que combina especialidades centroeuropeas con sabores criollos y contemporáneos; abre de lunes a domingos, domingo incluido)"
+  ],
+  "fotos": {
+    "a1": {
+      "file": "Entrada principal de La Estancia, reconocida parrilla argentina especializada en carnes asadas.jpg"
+    },
+    "a2": {
+      "pexels": 18299587
+    },
+    "b1": {
+      "file": "Restaurante Zum Edelweiss, Libertad 431.jpg"
+    },
+    "b2": {
+      "file": "Teatro Colon Entrance on Libertad.jpg"
+    }
+  },
+  "segmentos": [
+    {
+      "k": "intro",
+      "at": 0,
+      "pad": 0.05,
+      "gap": 0.3,
+      "texto": "¿Rueda criolla en La Estancia, Asador Criollo, o cocina centroeuropea en Zum Edelweiss, el clásico del Colón? Sin tibios."
+    },
+    {
+      "k": "a",
+      "gap": 0.3,
+      "minBeats": 8,
+      "texto": "A: en La Estancia, Asador Criollo, en Lavalle, chivitos, lechones y corderos giran sobre las brasas en la rueda criolla, y hay pastas caseras."
+    },
+    {
+      "k": "b",
+      "gap": 0.3,
+      "minBeats": 8,
+      "texto": "B: en Zum Edelweiss, a pasos del Teatro Colón, la carta junta especialidades centroeuropeas con sabores criollos."
+    },
+    {
+      "k": "duelo",
+      "gap": 0.5,
+      "minBeats": 6,
+      "texto": "Los dos son pagos. A es asador criollo y abre todos los días. B es centroeuropeo y abre de lunes a domingo."
+    },
+    {
+      "k": "porteno",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "¿Qué porteño sos? Si te gusta el fuego y el asado, sos A. Si te gusta la mesa de bodegón con clásicos, sos B."
+    },
+    {
+      "k": "fin",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 4,
+      "texto": "Comentá A o B."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más planes para comer. chehagamos punto com"
+    }
+  ],
+  "drop": "@b",
+  "corte": {
+    "gancho": {
+      "a": [
+        "¿RUEDA CRIOLLA",
+        "EN LA ESTANCIA"
+      ],
+      "b": [
+        "¿O EL CLÁSICO",
+        "ZUM EDELWEISS?"
+      ],
+      "enB": "@intro:centroeuropea",
+      "tTibios": "@intro:Sin",
+      "sello": "SIN TIBIOS"
+    },
+    "lados": [
+      {
+        "letra": "A",
+        "nombre": [
+          "LA ESTANCIA",
+          "ASADOR CRIOLLO"
+        ],
+        "tNombre": "@a:Estancia",
+        "ilustrativa": false,
+        "t": "@a",
+        "fin": "@b",
+        "chips": [
+          {
+            "t": "RUEDA CRIOLLA",
+            "en": "@a:rueda"
+          },
+          {
+            "t": "A LAS BRASAS",
+            "en": "@a:brasas"
+          },
+          {
+            "t": "PASTAS CASERAS",
+            "en": "@a:pastas"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:a1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.84
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.76
+            },
+            "credito": "@credito:a1"
+          },
+          {
+            "src": "@foto:a2",
+            "a": {
+              "x": 0.6,
+              "y": 0.5,
+              "w": 0.42
+            },
+            "b": {
+              "x": 0.6,
+              "y": 0.5,
+              "w": 0.38
+            },
+            "credito": "@credito:a2"
+          },
+          {
+            "src": "@foto:a1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.84
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.76
+            },
+            "credito": "@credito:a1"
+          }
+        ],
+        "donde": "SAN NICOLÁS · LAVALLE 941"
+      },
+      {
+        "letra": "B",
+        "nombre": [
+          "ZUM",
+          "EDELWEISS"
+        ],
+        "tNombre": "@b:Zum",
+        "ilustrativa": true,
+        "t": "@b",
+        "fin": "@duelo",
+        "chips": [
+          {
+            "t": "CLÁSICO DEL COLÓN",
+            "en": "@b:clásico"
+          },
+          {
+            "t": "CENTROEUROPEA",
+            "en": "@b:centroeuropeas"
+          },
+          {
+            "t": "SABORES CRIOLLOS",
+            "en": "@b:criollos"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:b1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.84
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.76
+            },
+            "credito": "@credito:b1"
+          },
+          {
+            "src": "@foto:b2",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.84
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.76
+            },
+            "credito": "@credito:b2"
+          },
+          {
+            "src": "@foto:b1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.84
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.76
+            },
+            "credito": "@credito:b1"
+          }
+        ],
+        "donde": "SAN NICOLÁS · LIBERTAD 431"
+      }
+    ],
+    "duelo": {
+      "t": "@duelo",
+      "filas": [
+        {
+          "a": "ASADOR CRIOLLO",
+          "b": "CENTROEUROPEO",
+          "enA": "@duelo:criollo",
+          "enB": "@duelo:centroeuropeo"
+        },
+        {
+          "a": "TODOS LOS DÍAS",
+          "b": "LUNES A DOMINGO",
+          "enA": "@duelo:días",
+          "enB": "@duelo:domingo"
+        }
+      ]
+    },
+    "porteno": {
+      "t": "@porteno",
+      "a": [
+        "FUEGO Y",
+        "ASADO"
+      ],
+      "b": [
+        "MESA DE",
+        "BODEGÓN"
+      ],
+      "enA": "@porteno:fuego",
+      "enB": "@porteno:bodegón"
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "COMENTÁ",
+        "A O B"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más planes",
+        "para comer"
+      ],
+      "marca": "@marca"
+    }
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+20%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Rueda criolla en La Estancia, Asador Criollo, o cocina centroeuropea en Zum Edelweiss, el clásico del Colón? Sin tibios."
+        },
+        {
+          "k": "a",
+          "texto": "Si vas por la A, en La Estancia, Asador Criollo, en Lavalle, chivitos, lechones y corderos giran sobre las brasas en la rueda criolla, y hay pastas caseras."
+        },
+        {
+          "k": "b",
+          "texto": "Si vas por la B, en Zum Edelweiss, a pasos del Teatro Colón, la carta junta especialidades centroeuropeas con sabores criollos."
+        },
+        {
+          "k": "duelo",
+          "texto": "Los dos son pagos. A es asador criollo y abre todos los días. B es centroeuropeo y abre de lunes a domingo."
+        },
+        {
+          "k": "porteno",
+          "texto": "¿Qué porteño sos? Si te gusta el fuego y el asado, sos A. Si te gusta la mesa de bodegón con clásicos, sos B."
+        },
+        {
+          "k": "fin",
+          "texto": "Comentá A o B y defendelo."
+        },
+        {
+          "k": "cierre",
+          "texto": "¿Fuego o bodegón? chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Querés un plan distinto para comer en Buenos Aires? ¿Rueda criolla en La Estancia, Asador Criollo, o cocina centroeuropea en Zum Edelweiss, el clásico del Colón? Sin tibios."
+        },
+        {
+          "k": "a",
+          "texto": "A: La Estancia, Asador Criollo, queda en Lavalle, a metros del Obelisco. En la rueda criolla giran chivitos, lechones y corderos sobre las brasas, y además hay parrilla y pastas caseras."
+        },
+        {
+          "k": "b",
+          "texto": "B: Zum Edelweiss queda en Libertad, a pasos del Teatro Colón. Es un restaurante de origen suizo y alemán, y su carta junta especialidades centroeuropeas con sabores criollos."
+        },
+        {
+          "k": "duelo",
+          "texto": "Los dos son pagos. A es asador criollo y abre todos los días. B es centroeuropeo y abre de lunes a domingo."
+        },
+        {
+          "k": "porteno",
+          "texto": "¿Qué porteño sos? Si te gusta el fuego y el asado, sos A. Si te gusta la mesa de bodegón con clásicos, sos B."
+        },
+        {
+          "k": "fin",
+          "texto": "Comentá A o B y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Más planes para comer en chehagamos punto com"
+        }
+      ]
+    }
+  }
+}

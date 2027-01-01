@@ -368,7 +368,7 @@ si se puede medir lleva un control que frena la pieza. Las cinco de hoy son las 
 
 ## Videos: la semana de los originales y descargas livianas (26/12/2026; dueño: «Hacé las dos»)
 
-- **Originales de los moldes** (`remotion/moldes/auto/salida`): se borran solos a la semana de publicados en todas sus redes. No se
+- **Originales de los moldes** (`remotion/moldes/auto/salida`): se borran solos a los 3 días de publicados en todas sus redes (dueño, 01/01/2027; antes, a la semana). No se
   tocan los que fallaron en alguna red, las reservas, los datos (guion, créditos, hoja de cuadros) ni los largos de YouTube y
   comerciales (`content/youtube/`), que antes se borraban a los 3 días.
 - **Descargas:** la subida del sitio no baja esos videos (sí los de `public/redes/v`, que leen Instagram y Facebook) y el control de

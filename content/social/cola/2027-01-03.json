@@ -1,0 +1,84 @@
+{
+  "date": "2027-01-03",
+  "publishAt": "12:30",
+  "pillar": "Salir",
+  "molde": "sin-sufrir",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Domingo a oscuras en Palermo: 3 planes en el Teatro Ciego #Shorts",
+    "description": "¿Domingo sin plan? Hoy, en el Teatro Ciego, en Palermo, hay tres planes en total oscuridad: meditación de una hora con sonido 360° en Chakras (18 h), cena a ciegas con show de comedia y música en vivo en A Ciegas Gourmet (20 h) y el thriller La Caverna (22 h). Funcionan los domingos, según la web del Teatro Ciego. Se paga la entrada y las funciones arrancan puntuales. Confirmá el horario antes de ir. Más planes distintos: https://www.chehagamos.com/lugares/teatro-ciego\n\nMúsica: «Electro Sketch», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Pexels (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #teatrociego #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "link": "https://www.chehagamos.com/lugares/teatro-ciego",
+  "piezaDelDueno": {
+    "aprobada": "2027-01-01",
+    "que": "Molde «Sin sufrir» (mundo distinto): tres planes a oscuras del domingo 3/1 en el Teatro Ciego, en Palermo: Chakras (18 h), A Ciegas Gourmet (20 h) y La Caverna (22 h), según su web oficial.",
+    "musica": "Música: «Electro Sketch», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.teatrociego.org/chakras-meditacion-sensorial/",
+    "https://www.teatrociego.org/a-ciegas-gourmet/",
+    "https://www.teatrociego.org/la-caverna/",
+    "https://www.teatrociego.org/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Domingo a oscuras: 3 planes en el Teatro Ciego",
+      "subtitle": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Domingo sin plan? Tres planes en total oscuridad en el Teatro Ciego, en Palermo.\n\n1. A las 18: meditá una hora en completa oscuridad en Chakras, con sonido inmersivo 360°.\n2. A las 20: cená a ciegas en A Ciegas Gourmet, con show de comedia, música en vivo y menú de siete pasos.\n3. A las 22: La Caverna, un thriller de 50 minutos en oscuridad total, con viento, agua y sonidos que te rodean.\nDe yapa: los tres funcionan los domingos, según la web del Teatro Ciego.\n\nSe paga la entrada y las funciones arrancan puntuales. Confirmá el horario, guardalo y mandáselo a quien nunca probó nada distinto. Más planes distintos: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Electro Sketch», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Pexels (créditos en el video)\n\n#buenosaires #teatrociego #planes"
+  },
+  "facebook": {
+    "text": "¿Domingo sin plan? Hoy, en el Teatro Ciego, en Palermo, hay tres planes en total oscuridad: Chakras, una meditación de una hora con sonido 360° (18 h); A Ciegas Gourmet, cena a ciegas con show de comedia y música en vivo (20 h); y La Caverna, un thriller de 50 minutos (22 h). Funcionan los domingos, según la web del Teatro Ciego. Se paga la entrada y las funciones arrancan puntuales. Confirmá el horario antes de ir. ¿Cuál elegís? Más planes distintos: https://www.chehagamos.com/lugares/teatro-ciego\n\nMúsica: «Electro Sketch», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Pexels (créditos en el video). Fotos ilustrativas."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Domingo a oscuras: 3 planes en Palermo",
+    "caption": "¿Domingo sin plan? Tres planes en total oscuridad en el Teatro Ciego, en Palermo.\nMeditación a las 18, cena a ciegas a las 20 y el thriller La Caverna a las 22.\nSegún su web, funcionan los domingos. ¿Cuál elegís?\nMás planes: link en el perfil. #buenosaires #teatrociego #planes\n\nMúsica: «Electro Sketch», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Pexels (créditos en el video). Fotos ilustrativas."
+  },
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "mediodía",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Último día del finde largo: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2027-01-01"
+  },
+  "mundo": "distinto",
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 2,
+    "total": 7,
+    "rol": "sigue"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  }
+}

@@ -775,6 +775,14 @@
     "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/la-previa-de-bardo-878": {
+    "leida": "2027-01-01",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/la-previa-de-bardo-9075": {
+    "leida": "2027-01-01",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/la-ultima-rockeada-del-ano-2612-lagarto-negro-walter-sidotti-los-caidos-sumo-los-silbados-bersuit-430": {
     "leida": "2026-12-23",
     "resultado": "sin localidad"
@@ -1184,8 +1192,8 @@
     "resultado": "ok"
   },
   "https://events.flashpass.com.ar/eventos/solace-4102": {
-    "leida": "2026-12-25",
-    "resultado": "ok"
+    "leida": "2027-01-01",
+    "resultado": "sin fecha de inicio"
   },
   "https://events.flashpass.com.ar/eventos/spotligth-4388": {
     "leida": "2026-12-31",
@@ -1612,7 +1620,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/edelweiss-orchestra-en-cafe-berlin": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-01",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/el-mato-a-un-policia-motorizado-en-el-hipodromo-de-la-plata": {
@@ -1740,7 +1748,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/litto-nebbia-en-cafe-berlin-2027-02-27-20-30-00-0300": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-01",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/los-abuelos-en-cafe-berlin": {

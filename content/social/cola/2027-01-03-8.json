@@ -1,0 +1,85 @@
+{
+  "date": "2027-01-03",
+  "publishAt": "20:30",
+  "pillar": "Entretenimiento",
+  "molde": "ciudad-numeros",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Sky Bar del Hotel Pulitzer: terraza en el piso 13 #Shorts",
+    "description": "¿En qué piso queda el Sky Bar del Hotel Pulitzer, en Retiro? En el trece. Es una terraza en Maipú 907, con tragos de autor y una de las mejores vistas de Buenos Aires, sobre todo al atardecer. Es un plan pago, solo para mayores de 18, y según la página de turismo de la Ciudad abre los domingos: confirmalo antes de ir. Si tomás, con medida. Más planes: https://www.chehagamos.com/lugares/sky-bar-pulitzer\n\nMúsica: «Sneaky Snitch», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)\n\n#buenosaires #coctel #terraza"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "caricatura": {
+      "fondo": "naranja",
+      "encuadre": "dos"
+    }
+  },
+  "link": "https://www.chehagamos.com/lugares/sky-bar-pulitzer",
+  "piezaDelDueno": {
+    "aprobada": "2027-01-01",
+    "que": "Molde «La ciudad en números», mundo noche: Sky Bar del Hotel Pulitzer, terraza en el piso 13 de Retiro, con tragos de autor y una de las mejores vistas de Buenos Aires; plan pago para mayores de 18.",
+    "musica": "Música: «Sneaky Snitch», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/sky-bar-%E2%80%93-hotel-pulitzer",
+    "https://www.hotelpulitzer.com.ar/sky-bar"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Sky Bar en números",
+      "subtitle": "Retiro"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿En qué piso queda el Sky Bar del Hotel Pulitzer, en Retiro? ¡En el trece!\n\nEs una terraza con tragos de autor y una de las mejores vistas de Buenos Aires, sobre todo al atardecer. Es un plan pago, solo para mayores de 18, y según la página de turismo de la Ciudad abre los domingos: confirmalo antes de ir. Si tomás, con medida.\n\n¿Con quién subirías al trece? Contanos en los comentarios. Más planes así: link en el perfil.\n\nMúsica: «Sneaky Snitch», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)\n\n#buenosaires #coctel #terraza"
+  },
+  "facebook": {
+    "text": "¿En qué piso queda el Sky Bar del Hotel Pulitzer, en Retiro? ¡En el trece! Es una terraza con tragos de autor y una de las mejores vistas de Buenos Aires. Plan pago, solo para mayores de 18; confirmá días y horarios antes de ir. Más planes: https://www.chehagamos.com/lugares/sky-bar-pulitzer"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Sky Bar del Hotel Pulitzer: terraza en el piso 13",
+    "caption": "Sky Bar del Hotel Pulitzer, Retiro: terraza en el piso 13. ¿Con quién subirías? Guardalo.\nPlan pago, solo mayores de 18. Más planes: link en el perfil. #buenosaires #coctel #terraza\n\nMúsica: «Sneaky Snitch», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)"
+  },
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Último día del finde largo (domingo 3/1): un plan de noche en altura para cerrarlo.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2027-01-01"
+  },
+  "mundo": "noche",
+  "nombre": "Sky Bar del Hotel Pulitzer",
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 6,
+    "total": 7,
+    "rol": "sigue"
+  }
+}

@@ -1,0 +1,187 @@
+{
+ "stem": "2027-01-03-7",
+ "molde": "famoso-por-barrio",
+ "tipo": "segmentos",
+ "componente": "famoso",
+ "variante": "barrio",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Fluffing a Duck",
+  "credito": "Música: «Fluffing a Duck», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.6,
+ "fuentes": [
+  "https://es.wikipedia.org/wiki/Alejandro_Sabella (Alejandro Sabella: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Griselda_Siciliani (Griselda Siciliani: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Luciano_Castro (Luciano Castro: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)"
+ ],
+ "fotos": {},
+ "segmentos": [
+  {
+   "k": "c1",
+   "at": 0.05,
+   "gap": 3.1,
+   "minBeats": 4,
+   "texto": "¿En qué barrio nació Alejandro Sabella?"
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Nació en Palermo, en 1954."
+  },
+  {
+   "k": "c2",
+   "gap": 3.1,
+   "minBeats": 4,
+   "texto": "¿Y en qué barrio se crió Griselda Siciliani?"
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Se crió en Villa Luro."
+  },
+  {
+   "k": "c3",
+   "gap": 3.1,
+   "minBeats": 4,
+   "texto": "La última: ¿en qué barrio nació Luciano Castro?"
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Nació en Villa del Parque, en 1975."
+  },
+  {
+   "k": "gratis",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Así se juega a Famoso por barrio. Es totalmente gratis y se juega en familia o con amigos."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Juntá a los tuyos y jugalo en chehagamos punto com barra juegos"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "albus": "gana",
+  "items": [
+   {
+    "pregunta": "¿EN QUÉ BARRIO NACIÓ?",
+    "nombre": "Alejandro Sabella",
+    "sub": "futbolista y DT",
+    "opciones": [
+     "Parque Chas",
+     "Villa Devoto",
+     "Palermo"
+    ],
+    "correcta": 2,
+    "geo": "Palermo",
+    "etiqueta": "NACIÓ EN",
+    "dato": "EN 1954",
+    "tClaim": "@c1",
+    "tCount": "@v1-3.0",
+    "tVer": "@v1",
+    "tFin": "@c2"
+   },
+   {
+    "pregunta": "¿EN QUÉ BARRIO SE CRIÓ?",
+    "nombre": "Griselda Siciliani",
+    "sub": "actriz",
+    "opciones": [
+     "Núñez",
+     "Villa Luro",
+     "Belgrano"
+    ],
+    "correcta": 1,
+    "geo": "Villa Luro",
+    "etiqueta": "SE CRIÓ EN",
+    "dato": "GRISELDA SICILIANI",
+    "tClaim": "@c2",
+    "tCount": "@v2-3.0",
+    "tVer": "@v2",
+    "tFin": "@c3"
+   },
+   {
+    "pregunta": "¿EN QUÉ BARRIO NACIÓ?",
+    "nombre": "Luciano Castro",
+    "sub": "actor",
+    "opciones": [
+     "Caballito",
+     "Villa del Parque",
+     "Parque Chas"
+    ],
+    "correcta": 1,
+    "geo": "Villa del Parque",
+    "etiqueta": "NACIÓ EN",
+    "dato": "EN 1975",
+    "tClaim": "@c3",
+    "tCount": "@v3-3.0",
+    "tVer": "@v3",
+    "tFin": "@gratis"
+   }
+  ],
+  "gratis": {
+   "t": "@gratis",
+   "chips": [
+    "¡GRATIS!",
+    "EN FAMILIA",
+    "CON AMIGOS"
+   ],
+   "tChips": [
+    "@gratis:gratis",
+    "@gratis:familia",
+    "@gratis:amigos"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Famoso por barrio",
+    "Gratis, en familia y con amigos"
+   ],
+   "marca": "@marca",
+   "url": "chehagamos.com/juegos"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gratis",
+     "texto": "El juego se llama Famoso por barrio y es totalmente gratis, para jugar en familia o con amigos."
+    },
+    {
+     "k": "cierre",
+     "texto": "Probate en chehagamos punto com barra juegos"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gratis",
+     "texto": "Es una ronda de Famoso por barrio, un juego totalmente gratis para jugar en familia o con amigos. Son de dos a cuatro equipos, con una sola pantalla y sin registrarse."
+    },
+    {
+     "k": "cierre",
+     "texto": "Suscribite y jugalo en chehagamos punto com barra juegos"
+    }
+   ]
+  }
+ }
+}

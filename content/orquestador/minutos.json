@@ -1,254 +1,54 @@
 {
-  "generadoEn": "2026-12-31T15:35:31.771Z",
-  "mes": "2026-12",
-  "total": 35552,
-  "corridas": 4702,
-  "proyeccionMes": 35552,
+  "generadoEn": "2027-01-01T07:46:46.904Z",
+  "mes": "2027-01",
+  "total": 223,
+  "corridas": 30,
+  "proyeccionMes": 6913,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 12456,
-      "corridas": 1296
+      "minutos": 90,
+      "corridas": 7
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 8684,
-      "corridas": 1334
-    },
-    {
-      "nombre": "Redes",
-      "minutos": 4438,
-      "corridas": 734
-    },
-    {
-      "nombre": "Moldes automáticos",
-      "minutos": 4184,
-      "corridas": 240
-    },
-    {
-      "nombre": "Banco de Commons",
-      "minutos": 1309,
-      "corridas": 10
-    },
-    {
-      "nombre": "Voces",
-      "minutos": 1049,
-      "corridas": 213
-    },
-    {
-      "nombre": "Avisar a buscadores",
-      "minutos": 987,
-      "corridas": 243
-    },
-    {
-      "nombre": "Guardián del sitio",
-      "minutos": 742,
-      "corridas": 49
-    },
-    {
-      "nombre": "Agenda diaria (03:30)",
-      "minutos": 591,
-      "corridas": 49
-    },
-    {
-      "nombre": "Alarma de robots",
-      "minutos": 319,
-      "corridas": 279
-    },
-    {
-      "nombre": "Analytics diario",
-      "minutos": 134,
-      "corridas": 55
-    },
-    {
-      "nombre": "Pistas de redes",
-      "minutos": 131,
-      "corridas": 39
-    },
-    {
-      "nombre": "Redes extra 23 h",
-      "minutos": 111,
-      "corridas": 13
-    },
-    {
-      "nombre": "Prueba de video",
-      "minutos": 67,
-      "corridas": 13
-    },
-    {
-      "nombre": "Fotos de lugares",
-      "minutos": 64,
-      "corridas": 11
-    },
-    {
-      "nombre": "Reporte diario",
-      "minutos": 46,
-      "corridas": 30
-    },
-    {
-      "nombre": "Prueba redes temporal",
-      "minutos": 39,
-      "corridas": 2
-    },
-    {
-      "nombre": "Worker del Pasaporche",
-      "minutos": 24,
-      "corridas": 13
-    },
-    {
-      "nombre": "Resumen semanal",
-      "minutos": 18,
-      "corridas": 7
-    },
-    {
-      "nombre": "Banco sin créditos",
-      "minutos": 17,
-      "corridas": 5
-    },
-    {
-      "nombre": "Reporte semanal",
-      "minutos": 13,
-      "corridas": 7
-    },
-    {
-      "nombre": "Prueba barrido",
-      "minutos": 11,
-      "corridas": 3
-    },
-    {
-      "nombre": "Fotos de escena (temporal)",
-      "minutos": 10,
-      "corridas": 3
-    },
-    {
-      "nombre": "Prueba traer temporal",
-      "minutos": 10,
-      "corridas": 5
-    },
-    {
-      "nombre": "Worker de fichas",
-      "minutos": 10,
-      "corridas": 10
-    },
-    {
-      "nombre": "Redes, baja ya",
-      "minutos": 9,
+      "minutos": 45,
       "corridas": 9
     },
     {
-      "nombre": "Prueba hojas temporal",
-      "minutos": 8,
+      "nombre": "Moldes automáticos",
+      "minutos": 43,
       "corridas": 2
     },
     {
-      "nombre": "Retención de YouTube",
-      "minutos": 8,
+      "nombre": "Redes",
+      "minutos": 19,
+      "corridas": 4
+    },
+    {
+      "nombre": "Agenda diaria (03:30)",
+      "minutos": 17,
+      "corridas": 1
+    },
+    {
+      "nombre": "Voces",
+      "minutos": 4,
+      "corridas": 2
+    },
+    {
+      "nombre": "Alarma de robots",
+      "minutos": 3,
       "corridas": 3
     },
     {
-      "nombre": "Buscar fotos (temporal)",
-      "minutos": 6,
-      "corridas": 2
-    },
-    {
-      "nombre": "Graph Update: pip in /scripts/social #1777334327",
-      "minutos": 6,
-      "corridas": 1
-    },
-    {
-      "nombre": "npm_and_yarn in /remotion for minimatch - Update #1837935300",
-      "minutos": 6,
-      "corridas": 1
-    },
-    {
-      "nombre": "Agenda (lun, mié, vie)",
-      "minutos": 5,
-      "corridas": 2
-    },
-    {
-      "nombre": "Graph Update: pip in /scripts/social #1832699856",
-      "minutos": 5,
-      "corridas": 1
-    },
-    {
-      "nombre": "npm_and_yarn in /. for minimatch - Update #1837935301",
-      "minutos": 5,
-      "corridas": 1
-    },
-    {
-      "nombre": "Remotion prueba",
-      "minutos": 3,
-      "corridas": 1
-    },
-    {
-      "nombre": "Sonda de métricas de Meta",
-      "minutos": 3,
-      "corridas": 1
-    },
-    {
-      "nombre": "Banco de videos",
-      "minutos": 2,
-      "corridas": 2
-    },
-    {
-      "nombre": "Foto de la guía de bowling (temporal)",
-      "minutos": 2,
-      "corridas": 2
-    },
-    {
-      "nombre": "Graph Update: pip in /scripts, /scripts/social, /scripts/visual #1774872864",
+      "nombre": "Pistas de redes",
       "minutos": 2,
       "corridas": 1
     },
     {
-      "nombre": "npm_and_yarn in /remotion for semver - Update #1793618329",
-      "minutos": 2,
-      "corridas": 1
-    },
-    {
-      "nombre": "npm_and_yarn in /remotion for semver - Update #1793974394",
-      "minutos": 2,
-      "corridas": 1
-    },
-    {
-      "nombre": "npm_and_yarn in /remotion for semver - Update #1795058355",
-      "minutos": 2,
-      "corridas": 1
-    },
-    {
-      "nombre": "npm_and_yarn in /remotion for ws - Update #1774875240",
-      "minutos": 2,
-      "corridas": 1
-    },
-    {
-      "nombre": "npm_and_yarn in /remotion for ws - Update #1775200307",
-      "minutos": 2,
-      "corridas": 1
-    },
-    {
-      "nombre": "npm_and_yarn in /remotion for ws - Update #1775243820",
-      "minutos": 2,
-      "corridas": 1
-    },
-    {
-      "nombre": "Prueba del almacén de videos",
-      "minutos": 2,
-      "corridas": 1
-    },
-    {
-      "nombre": "Prueba fotos temporal",
-      "minutos": 2,
-      "corridas": 1
-    },
-    {
-      "nombre": "Foto de cuatro planes (temporal)",
-      "minutos": 1,
-      "corridas": 1
-    },
-    {
-      "nombre": "Prueba de audio de Instagram",
-      "minutos": 1,
+      "nombre": "Analytics diario",
+      "minutos": 0,
       "corridas": 1
     }
   ]

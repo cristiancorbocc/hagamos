@@ -1,0 +1,36 @@
+{
+ "fotos": {
+  "i1": {
+   "medida": [
+    1795,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Pagoda Dabotap, Buenos Aires 01.jpg"
+  },
+  "i2": {
+   "medida": [
+    1796,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Pagoda Dabotap, Buenos Aires 02.jpg"
+  },
+  "i3": {
+   "medida": [
+    3840,
+    2160
+   ],
+   "autor": "Banfield",
+   "lic": "CC BY-SA 2.5 ar",
+   "archivo": "Plaza del Ángel Gris, Buenos Aires.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Rising Tide",
+  "credito": "Música: «Rising Tide», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
