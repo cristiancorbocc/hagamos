@@ -16,8 +16,10 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-papel"
+    "caricatura": {
+      "fondo": "papel",
+      "encuadre": "dos"
+    }
   },
   "link": "https://www.chehagamos.com/barrios/barracas",
   "piezaDelDueno": {

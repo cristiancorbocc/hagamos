@@ -39,6 +39,14 @@
   API muchas veces». Esta búsqueda no usó ninguno de los dos y las cuentas de Instagram por noche no cambian.
 - **Registro:** `content/curaduria/radar-fuentes.md` (sumadas, en receso, descartadas y sin comprobar) y `radar-busquedas.md` (621 búsquedas hechas).
 
+## Redes: la portada sale de su video, y más tiempo para adivinar (01/01/2027)
+
+- **Dueño:** «tenés que armar las portadas acorde a los videos». La primera tanda del 2/1 eran chistes sueltos y no se entendía el plan.
+- **Regla:** se lee el guion primero. El título es el gancho del video, el dibujo muestra lo que el video muestra y el chiste queda en el remate.
+  Los edificios se dibujan mirando fotos reales. Las seis del 2/1, aprobadas: «Ok todos».
+- **Famoso por barrio:** «para adivinar da un poco más de tiempo». El reloj del video pasa de 1,8 a 3 segundos reales (`PENSAR`, en
+  `famoso-del-dia.mjs`) y hay 1,1 entre pista y pista. En los duelos la voz dice solo quién ganó, para no pasar los 45 segundos.
+
 ## Redes: portadas con caricaturas propias desde el 01/01/2027 (29 y 30/12/2026; estilo y seis primeras aprobadas)
 
 - **Dueño:** «hay que desarrollar algo medio caricaturesco, por lo menos para las portadas […] No una templetización como veo en todos lados»;

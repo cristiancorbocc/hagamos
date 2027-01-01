@@ -12,6 +12,9 @@ Che, hagamos es esa amiga que conoce todo Buenos Aires y te lo cuenta con las ma
 
 ## Cómo es una portada
 
+0. **Sale de su video** (dueño, 01/01/2027: «tenés que armar las portadas acorde a los videos»). Antes de dibujar se lee el guion
+   (`remotion/moldes/auto/piezas/<stem>.json`): el título es su gancho, el dibujo muestra lo que se ve en el video y el chiste va en el remate.
+   Los lugares se dibujan mirando fotos reales. Al dueño se le muestra cada portada con la hora y el tema de su video.
 1. **Es un chiste del lugar, no el retrato del edificio.** Un porteño lo entiende sin leer el epígrafe. Si el dibujo sirve para otro
    lugar u otra marca, se descarta.
 2. **Dos tiempos:** arriba, el pie («¿LONDRES?»); abajo, en la franja negra, el remate («MICROCENTRO, PAPÁ»).

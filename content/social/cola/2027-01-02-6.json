@@ -57,8 +57,10 @@
     "fecha": "2026-12-31"
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "caricatura": {
+      "fondo": "petroleo",
+      "encuadre": "manos"
+    }
   },
   "hilo": {
     "serie": "finde-en-caba",

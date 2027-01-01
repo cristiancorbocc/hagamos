@@ -16,8 +16,10 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-papel"
+    "caricatura": {
+      "fondo": "agua",
+      "encuadre": "uno"
+    }
   },
   "link": "https://www.chehagamos.com/arma-tu-salida",
   "piezaDelDueno": {
