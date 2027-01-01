@@ -18,8 +18,8 @@ import { hayAccesoAlRelease, podarRelease } from './medios-vivos.mjs';
 import { redesPendientes } from './reintento.mjs';
 
 export const DIAS_DE_GRACIA = 3;
-/** Los originales de los moldes se borran a la semana de publicados (dueño, 26/12/2026: «a la semana lo podríamos borrar»). */
-export const DIAS_ORIGINALES = 7;
+/** Los originales de los moldes se borran a los 3 días de publicados (dueño, 01/01/2027: «podes borrarlos a los 3 dias»; antes, a la semana). */
+export const DIAS_ORIGINALES = 3;
 export const ORIGINALES = 'remotion/moldes/auto/salida';
 const PUBLICADO = 'content/social/publicado';
 export const PODADO = 'content/social/podado.json';
@@ -151,7 +151,7 @@ export function podar({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRACIA, d
 }
 
 /** Originales de moldes (el .mp4 o su vale) que ya se pueden borrar: la pieza salió de verdad en todas sus redes hace más de
- * una semana. Más estricto que la poda de 3 días: si una red falló o falta la pieza en la cola, el original se queda. Las
+ * 3 días. Más estricto que la poda de placas y videos del sitio: si una red falló o falta la pieza en la cola, el original se queda. Las
  * reservas y todo lo que no lleva fecha no se tocan. No mira el disco: el robot trabaja con un checkout sin videos.
  * @param {string[]} enGit rutas que tiene git @param {Record<string, any>} [opts] */
 export function originalesPodables(enGit, { nowMs = Date.now(), root = '.', dias = DIAS_ORIGINALES } = {}) {
