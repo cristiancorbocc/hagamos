@@ -1,7 +1,7 @@
 {
  "nota": "Último barrido de ticketeras y salas del curador. Lo escribe scripts/barrido-curador.mjs; lo mira el parte del orquestador.",
  "fecha": "2027-01-01",
- "abrieron": 73,
+ "abrieron": 71,
  "total": 82,
  "fuentes": [
   {
@@ -31,8 +31,7 @@
   },
   {
    "id": "entradauno",
-   "estado": "vacia",
-   "motivo": "solo 18 caracteres",
+   "estado": "abrio",
    "via": "firecrawl"
   },
   {
@@ -52,7 +51,8 @@
   },
   {
    "id": "proa",
-   "estado": "abrio",
+   "estado": "vacia",
+   "motivo": "solo 310 caracteres",
    "via": "firecrawl"
   },
   {
@@ -112,8 +112,7 @@
   },
   {
    "id": "gran-rex",
-   "estado": "vacia",
-   "motivo": "solo 18 caracteres",
+   "estado": "abrio",
    "via": "firecrawl"
   },
   {
@@ -179,7 +178,7 @@
   {
    "id": "tuentrada-gran-rex",
    "estado": "vacia",
-   "motivo": "solo 366 caracteres",
+   "motivo": "solo 319 caracteres",
    "via": "firecrawl"
   },
   {
@@ -214,13 +213,13 @@
   },
   {
    "id": "teatro-el-tinglado",
-   "estado": "abrio",
-   "via": "navegador"
+   "estado": "rechaza",
+   "motivo": "respondió 429"
   },
   {
    "id": "tadron-teatro",
    "estado": "vacia",
-   "motivo": "solo 223 caracteres",
+   "motivo": "solo 380 caracteres",
    "via": "firecrawl"
   },
   {
@@ -330,8 +329,8 @@
   },
   {
    "id": "virasoro-bar",
-   "estado": "abrio",
-   "via": "directo"
+   "estado": "caida",
+   "motivo": "respondió 503"
   },
   {
    "id": "jazz-voyeur",
@@ -415,7 +414,8 @@
   },
   {
    "id": "ake-music",
-   "estado": "abrio",
+   "estado": "vacia",
+   "motivo": "solo 139 caracteres",
    "via": "firecrawl"
   }
  ]

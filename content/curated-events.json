@@ -9,7 +9,7 @@
     "barrio": "Recoleta",
     "lat": -34.58392,
     "lng": -58.39292,
-    "free": null,
+    "free": true,
     "start": "2026-11-07",
     "end": "2027-02-14",
     "schedule": "Hasta el 14/02/2027. Martes a viernes de 11 a 19.30 h; sábados y domingos de 10 a 19.30 h. Cerrado los lunes.",
@@ -37,7 +37,7 @@
     "barrio": "Recoleta",
     "lat": -34.58392,
     "lng": -58.39292,
-    "free": null,
+    "free": true,
     "start": "2026-09-22",
     "end": "2027-01-17",
     "schedule": "Hasta el 17/01/2027. Martes a viernes de 11 a 19.30 h; sábados y domingos de 10 a 19.30 h. Cerrado los lunes.",
@@ -65,7 +65,7 @@
     "barrio": "Recoleta",
     "lat": -34.58392,
     "lng": -58.39292,
-    "free": null,
+    "free": true,
     "start": "2026-09-09",
     "end": "2027-01-17",
     "schedule": "Hasta el 17/01/2027. Martes a viernes de 11 a 19.30 h; sábados y domingos de 10 a 19.30 h. Cerrado los lunes.",
@@ -93,7 +93,7 @@
     "barrio": "Recoleta",
     "lat": -34.58392,
     "lng": -58.39292,
-    "free": null,
+    "free": true,
     "start": "2026-10-21",
     "end": "2027-01-24",
     "schedule": "Hasta el 24/01/2027. Martes a viernes de 11 a 19.30 h; sábados y domingos de 10 a 19.30 h. Cerrado los lunes.",
@@ -124,11 +124,20 @@
     "free": null,
     "start": "2026-07-17",
     "end": "2027-03-29",
-    "schedule": "Del 17/7/2026 al 29/3/2027.",
+    "schedule": "Hasta el 29 de marzo de 2027, de 12 a 20 h; miércoles de 11 a 20 h; martes cerrado.",
     "sourceUrl": "https://malba.org.ar/evento/belkis-ayon-mito-y-desobediencia/",
     "sourceName": "MALBA",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-26"
+    "fetchedAt": "2027-01-01",
+    "pago": true,
+    "weekdays": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6
+    ]
   },
   {
     "id": "cur-industria-proa-2026",
@@ -1014,9 +1023,9 @@
   {
     "lat": null,
     "lng": null,
-    "free": null,
+    "free": true,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2027-01-01",
     "id": "cur-113-salon-nacional-artes-visuales-palacio-libertad",
     "title": "113.º Salón Nacional de Artes Visuales",
     "description": "Unas 205 obras repartidas en seis salas del Palacio Libertad, del quinto y sexto piso. Pintura, objeto, video y obras de luz en una sola muestra federal.",
@@ -1024,17 +1033,14 @@
     "venue": "Palacio Libertad · Salas 512 y 603 a 606",
     "address": "Sarmiento 151",
     "barrio": "San Nicolás",
-    "start": "2026-11-28",
+    "start": "2027-01-23",
     "end": "2027-04-11",
     "weekdays": [
       0,
-      3,
-      4,
-      5,
       6
     ],
     "recurring": true,
-    "schedule": "Miércoles a domingos, de 14 a 20 h. No requiere reserva previa.",
+    "schedule": "Desde el 23 de enero (reapertura del Palacio Libertad), sábados y domingos de 14 a 20 h. No requiere reserva previa.",
     "sourceUrl": "https://palaciolibertad.gob.ar/events/113-o-salon-nacional-de-artes-visuales/",
     "sourceName": "Palacio Libertad"
   },
@@ -1043,7 +1049,7 @@
     "lng": null,
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2027-01-01",
     "id": "cur-tita-merello-una-diva-plebeya-palacio-libertad",
     "title": "Tita Merello. Una diva plebeya",
     "description": "Muestra sobre la vida y la obra de Tita Merello, actriz, cantante y bailarina del tango y el cine argentino, en las salas 203 a 205 del Palacio Libertad.",
@@ -1051,17 +1057,14 @@
     "venue": "Palacio Libertad · Salas 203 a 205",
     "address": "Sarmiento 151",
     "barrio": "San Nicolás",
-    "start": "2026-06-19",
+    "start": "2027-01-23",
     "end": "2027-03-28",
     "weekdays": [
       0,
-      3,
-      4,
-      5,
       6
     ],
     "recurring": true,
-    "schedule": "Miércoles a domingos, de 14 a 20 h. No requiere reserva previa.",
+    "schedule": "Desde el 23 de enero (reapertura del Palacio Libertad), sábados y domingos de 14 a 20 h. No requiere reserva previa.",
     "sourceUrl": "https://palaciolibertad.gob.ar/events/tita-merello-una-diva-plebeya/",
     "sourceName": "Palacio Libertad"
   },
@@ -1154,10 +1157,10 @@
     "days": [
       "2027-01-15"
     ],
-    "schedule": "Viernes 15 de enero de 2027. Hora a confirmar en la fuente.",
+    "schedule": "Viernes 15 de enero de 2027 a las 21 h.",
     "sourceUrl": "https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-30",
+    "fetchedAt": "2027-01-01",
     "ticketUrl": "https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf"
   },
   {
@@ -1884,7 +1887,8 @@
     "sourceUrl": "https://teatroelextranjero.com/elextranjero/gustavo-cortajerena-jazz/",
     "weekdays": [
       4
-    ]
+    ],
+    "gorra": true
   },
   {
     "id": "cur-milonga-muy-lunes-tango",
@@ -4017,11 +4021,11 @@
     "weekdays": [
       5
     ],
-    "schedule": "Viernes desde el 15 de enero, en la sala Neruda. Hora a confirmar en la fuente.",
+    "schedule": "Viernes a las 22 h desde el 15 de enero, en la sala Neruda.",
     "sourceUrl": "https://www.paseolaplaza.com.ar/obra/pablo-fabregas-en-%22cabeza%22",
     "sourceName": "Paseo La Plaza",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-25",
+    "fetchedAt": "2027-01-01",
     "ticketUrl": "https://www.plateanet.com/obra/36235"
   },
   {
@@ -6875,11 +6879,11 @@
     "days": [
       "2027-01-06"
     ],
-    "schedule": "Estrena el miércoles 6 de enero, con funciones los miércoles. Hora a confirmar en la fuente.",
+    "schedule": "Estrena el miércoles 6 de enero a las 20.15 h, con funciones los miércoles.",
     "sourceUrl": "https://www.teatrometropolitan.ar/obras/un-hombre-solo-es-demasiado-para-un-hombre-solo",
     "sourceName": "Teatro Metropolitan",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-30",
+    "fetchedAt": "2027-01-01",
     "ticketUrl": "https://www.plateanet.com/obra/36187?obra=UN-HOMBRE-SOLO-ES-DEMASIADO-PARA-UN-HOMBRE-SO&paso=inicio",
     "pago": true
   },
@@ -7701,7 +7705,8 @@
     "sourceUrl": "https://asaramas.amigosdelaastronomia.org/",
     "sourceName": "Asociación Argentina Amigos de la Astronomía",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-30"
+    "fetchedAt": "2026-12-30",
+    "pago": true
   },
   {
     "id": "cur-visita-guiada-museo-xul-solar",
@@ -7861,7 +7866,8 @@
     "sourceUrl": "https://aysa.com.ar/Museo/visitas",
     "sourceName": "AySA",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-30"
+    "fetchedAt": "2026-12-30",
+    "pago": true
   },
   {
     "id": "cur-visita-reserva-costanera-sur",
@@ -8549,7 +8555,8 @@
     "cierre": "2027-01-03",
     "schedule": "Jueves 31 de diciembre de 10 a 13 h; sábado 2 y domingo 3 de enero de 10 a 20 h. Cerrado el 1 de enero.",
     "sourceUrl": "https://larural.com.ar/evento/boom-play/",
-    "sourceName": "La Rural"
+    "sourceName": "La Rural",
+    "pago": true
   },
   {
     "lat": null,
@@ -8807,7 +8814,8 @@
     "sourceUrl": "https://hastatrilce.com.ar/programacion/",
     "sourceName": "Hasta Trilce",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-31"
+    "fetchedAt": "2027-01-01",
+    "pago": true
   },
   {
     "id": "cur-pena-sin-cadenas-cine-en-filmico-hasta-trilce",
@@ -8936,7 +8944,8 @@
     "sourceUrl": "https://malba.org.ar/cine/",
     "sourceName": "MALBA Cine",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-31"
+    "fetchedAt": "2026-12-31",
+    "pago": true
   },
   {
     "id": "cur-machado-malba-cine",
@@ -8959,7 +8968,8 @@
     "sourceUrl": "https://malba.org.ar/cine/",
     "sourceName": "MALBA Cine",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-31"
+    "fetchedAt": "2026-12-31",
+    "pago": true
   },
   {
     "id": "cur-humano-agustin-canolik-orsai",
@@ -8974,11 +8984,11 @@
     "free": null,
     "start": "2027-01-07",
     "end": "2027-01-07",
-    "schedule": "Estrena el jueves 7 de enero. Hora a confirmar en la fuente.",
+    "schedule": "Estrena el jueves 7 de enero a las 21 h.",
     "sourceUrl": "https://www.plateanet.com/obra/32774",
     "sourceName": "Plateanet",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-31",
+    "fetchedAt": "2027-01-01",
     "ticketUrl": "https://www.plateanet.com/obra/32774",
     "pago": true
   },
@@ -8999,7 +9009,8 @@
     "sourceUrl": "https://www.labibliotecacafe.com.ar/",
     "sourceName": "La Biblioteca Café",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-31"
+    "fetchedAt": "2027-01-01",
+    "pago": true
   },
   {
     "id": "cur-juan-barraza-deslices-chacarerean",
@@ -9159,5 +9170,53 @@
     "start": "2027-01-14",
     "end": "2027-01-14",
     "schedule": "Jueves 14 de enero a las 20 h."
+  },
+  {
+    "id": "cur-tardes-de-opera-biblioteca-cafe",
+    "title": "Tardes de ópera en La Biblioteca Café",
+    "description": "Ciclo de canto lírico en un café de Retiro, para escuchar ópera de cerca un sábado a la tarde.",
+    "category": "Música",
+    "venue": "La Biblioteca Café",
+    "address": "Marcelo T. de Alvear 1155",
+    "barrio": "Retiro",
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "days": [
+      "2027-01-09"
+    ],
+    "schedule": "Sábado 9 de enero a las 17 h.",
+    "sourceUrl": "https://www.labibliotecacafe.com.ar/event/196296-tardes-de-opera",
+    "sourceName": "La Biblioteca Café",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "pago": true,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2027-01-01",
+    "ticketUrl": "https://www.labibliotecacafe.com.ar/event/196296-tardes-de-opera"
+  },
+  {
+    "id": "cur-percepcion-expandida-picadero",
+    "title": "Percepción Expandida en el Teatro Picadero",
+    "description": "Periodismo en escena: la artista Sol Titiunik parte de una neuritis óptica que la dejó sin ver para preguntarse, con un científico, qué es la realidad.",
+    "category": "Teatro",
+    "venue": "Teatro Picadero",
+    "address": "Pasaje Santos Discépolo 1857",
+    "barrio": "Balvanera",
+    "start": "2027-02-09",
+    "end": "2027-02-09",
+    "days": [
+      "2027-02-09"
+    ],
+    "schedule": "Martes 9 de febrero a las 18 h.",
+    "sourceUrl": "https://www.teatropicadero.com.ar/obra/percepcion-expandida/",
+    "sourceName": "Teatro Picadero",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "pago": true,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2027-01-01",
+    "ticketUrl": "https://www.teatropicadero.com.ar/obra/percepcion-expandida/"
   }
 ]

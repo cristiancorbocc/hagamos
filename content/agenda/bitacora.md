@@ -591,3 +591,14 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Border:** Tornado Day, Una Distancia Necesaria y Vistiendo Sombras no muestran fecha en la programación; quedan afuera hasta que la ficha las dé.
 - **No hecho hoy:** 12 búsquedas de descubrimiento, pistas de redes, radar, pagos, salas con ficha y elegidos de enero (cupo). Quedan unas 75 fichas con más de 10 días sin re-verificar (Fever, tangos, hoteles).
 - **Idea:** que el barrido cruce por script cada cartelera de sala contra las dos agendas y devuelva solo los faltantes.
+
+## 2027-01-01 — barrido de boleterías, hora y costo (despacho del orquestador, M-3112)
+- **Sumadas: 2** (Tardes de ópera en La Biblioteca Café, 9/1; Percepción Expandida en el Picadero, 9/2). **Sacadas: 0** (no quedaba nada vencido).
+- **barrido de ticketeras y salas: 71 de 82 abrieron** · rechaza robots: bellas-artes, the-roxy, la-rural-ticket, allaccess-vorterix (AllAccess), teatro-el-tinglado · no respondió: museo-evita, virasoro-bar · vino vacía: proa, tuentrada-gran-rex, tadron-teatro, ake-music. En una pasada anterior del día también vino vacía EntradaUno.
+- **ticketeras cruzadas:** Fever (todo lo del listado ya estaba), Ticketek (lo que falta en los próximos 14 días es de Mar del Plata o del interior), Tuentrada, Enigma, La Biblioteca Café, La Silla, Picadero, Metropolitan, Astros. Passline queda en solo búsqueda y no se buscó; Alternativa Teatral, solo fichas, sin barrido.
+- **Pendientes sin sala o dirección:** Festival Kamikaze (4/1, Tinto Bistró), Ezequiel Campa (9/1, Teatro De La Torre), Negociemos (2/1).
+- **Próximos 14 días:** hora 89 % a 90 %; costo 63 % a 66 % en los archivos (las páginas anotadas hoy en `costos.json` entran con el robot de las 03:30).
+- **Corregido:** Palacio Libertad reabre el 23/1 (agenda oficial): Salón Nacional y Tita Merello ya no figuran abiertos en enero, y quedan solo sábados y domingos.
+- **Costo, fuentes que sirvieron:** argentina.gob.ar (Bellas Artes y Salón Nacional, gratis), malba.org.ar/visitar, museomoderno.org/entradas, aysa.com.ar/Museo/inicio, asaramas. Venti marca precio "0" en sus datos: no prueba nada, queda sin confirmar. Ferias y árboles de Navidad: ninguna fuente dice "gratis". Milongas: el Mapa Milonguero y Hoy Milonga no publican costo (80 % no se alcanza sin ellas).
+- **Hora:** Plateanet (`/obra/<id>`) trae `startDate` con hora; el listado del Movistar Arena también.
+- **No hecho:** búsquedas de descubrimiento, pistas de redes, radar, salas con ficha, elegidos.

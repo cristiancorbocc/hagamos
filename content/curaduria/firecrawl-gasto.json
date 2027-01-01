@@ -1708,6 +1708,559 @@
    "host": "palaciolibertad.gob.ar",
    "ruta": "/agenda/",
    "c": 1
+  },
+  {
+   "at": "2027-01-01T14:48:31.639Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:48:32.975Z",
+   "quien": "navegador",
+   "host": "centroculturalrecoleta.org",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:48:33.891Z",
+   "quien": "navegador",
+   "host": "proa.org",
+   "ruta": "/esp/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:48:38.990Z",
+   "quien": "navegador",
+   "host": "museomoderno.org",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:48:42.710Z",
+   "quien": "navegador",
+   "host": "microteatro.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:48:45.735Z",
+   "quien": "navegador",
+   "host": "movistararena.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:48:52.299Z",
+   "quien": "navegador",
+   "host": "paseolaplaza.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:48:55.061Z",
+   "quien": "navegador",
+   "host": "cafevinilo.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:48:57.685Z",
+   "quien": "navegador",
+   "host": "vorterix.com",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:03.444Z",
+   "quien": "navegador",
+   "host": "tuentrada.com",
+   "ruta": "/teatro-gran-rex",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:04.096Z",
+   "quien": "navegador",
+   "host": "movistararena.com.ar",
+   "ruta": "/shows",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:05.181Z",
+   "quien": "navegador",
+   "host": "estadioobras.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:08.887Z",
+   "quien": "navegador",
+   "host": "venti.live",
+   "ruta": "/organizadores/niceto",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:11.142Z",
+   "quien": "navegador",
+   "host": "galpondeguevara.com",
+   "ruta": "/la-cartelera",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:16.309Z",
+   "quien": "navegador",
+   "host": "lapausateatral.com.ar",
+   "ruta": "/p/programacion.html",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:17.322Z",
+   "quien": "navegador",
+   "host": "teatropicadero.com.ar",
+   "ruta": "/cartelera/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:25.304Z",
+   "quien": "navegador",
+   "host": "auditoriobelgrano.com.ar",
+   "ruta": "/cartelera",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:28.447Z",
+   "quien": "navegador",
+   "host": "enigmatickets.com",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:30.207Z",
+   "quien": "navegador",
+   "host": "teatrogranrivadavia.com.ar",
+   "ruta": "/cartelera/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:37.068Z",
+   "quien": "navegador",
+   "host": "entradas.orsai.org",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:41.247Z",
+   "quien": "navegador",
+   "host": "culturalthames.com.ar",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:43.560Z",
+   "quien": "navegador",
+   "host": "elastros.com.ar",
+   "ruta": "/cartelera/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:49:49.834Z",
+   "quien": "navegador",
+   "host": "akemusic.com",
+   "ruta": "/category/proximos-eventos/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:50:09.916Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:50:14.771Z",
+   "quien": "curador",
+   "host": "entradauno.com",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:50:20.450Z",
+   "quien": "curador",
+   "host": "proa.org",
+   "ruta": "/esp/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:50:26.369Z",
+   "quien": "curador",
+   "host": "teatrogranrex.com.ar",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:50:31.112Z",
+   "quien": "curador",
+   "host": "estadioobras.com.ar",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:50:36.060Z",
+   "quien": "curador",
+   "host": "tuentrada.com",
+   "ruta": "/teatro-gran-rex",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:50:41.514Z",
+   "quien": "curador",
+   "host": "teatropicadero.com.ar",
+   "ruta": "/cartelera/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:50:46.629Z",
+   "quien": "curador",
+   "host": "tadronteatro.com.ar",
+   "ruta": "/espectaculos",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:50:52.256Z",
+   "quien": "curador",
+   "host": "akemusic.com",
+   "ruta": "/category/proximos-eventos/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:52:40.538Z",
+   "quien": "curador",
+   "host": "argentina.gob.ar",
+   "ruta": "/capital-humano/cultura/museo-nacional-de-bellas-artes",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:52:52.460Z",
+   "quien": "curador",
+   "host": "palaciolibertad.gob.ar",
+   "ruta": "/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:53:03.283Z",
+   "quien": "curador",
+   "host": "museomoderno.org",
+   "ruta": "/visita/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:53:09.140Z",
+   "quien": "navegador",
+   "host": "asaramas.amigosdelaastronomia.org",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:53:15.723Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/mafalda-inmersiva/centro-cultural-recoleta",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:53:19.152Z",
+   "quien": "navegador",
+   "host": "entradas.cckonex.org",
+   "ruta": "/list/la_bomba_de_tiempo",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:53:43.049Z",
+   "quien": "curador",
+   "host": "museojudio.org.ar",
+   "ruta": "/visitas/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:54:03.700Z",
+   "quien": "curador",
+   "host": "mundogea.com.ar",
+   "ruta": "/sitio2023/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:54:23.638Z",
+   "quien": "curador",
+   "host": "entradasba.buenosaires.gob.ar",
+   "ruta": "/evento/b07a12e5-4e35-4a2d-b358-5b5e67690d53",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:54:35.592Z",
+   "quien": "navegador",
+   "host": "hotelmadero.com",
+   "ruta": "/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:55:05.046Z",
+   "quien": "curador",
+   "host": "palaciolibertad.gob.ar",
+   "ruta": "/events/tita-merello-una-diva-plebeya/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:55:11.333Z",
+   "quien": "navegador",
+   "host": "teatroelextranjero.com",
+   "ruta": "/elextranjero/gustavo-cortajerena-jazz/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:55:21.039Z",
+   "quien": "navegador",
+   "host": "aysa.com.ar",
+   "ruta": "/Museo/visitas",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:55:35.256Z",
+   "quien": "curador",
+   "host": "museodelhumor.org",
+   "ruta": "/visitanos/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:55:38.819Z",
+   "quien": "navegador",
+   "host": "buenosaires.op.org.ar",
+   "ruta": "/visitas-guiadas/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:56:06.019Z",
+   "quien": "curador",
+   "host": "museomoderno.org",
+   "ruta": "/planifica-tu-visita/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:56:15.398Z",
+   "quien": "curador",
+   "host": "palaciolibertad.gob.ar",
+   "ruta": "/preguntas-frecuentes/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:56:23.307Z",
+   "quien": "curador",
+   "host": "museojudio.org.ar",
+   "ruta": "/planifica-tu-visita/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:56:30.608Z",
+   "quien": "curador",
+   "host": "palermowineclub.com",
+   "ruta": "/martes-de-jazz",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:56:40.089Z",
+   "quien": "curador",
+   "host": "fourseasons.com",
+   "ruta": "/es/buenosaires/seasonal/new-year/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:57:19.969Z",
+   "quien": "curador",
+   "host": "wearebombo.com",
+   "ruta": "/evento/deckhaus-x-omnia-ezequiel-ramirez-6ac4f09b2dec2f366b395682",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:57:27.489Z",
+   "quien": "curador",
+   "host": "wearebombo.com",
+   "ruta": "/evento/ammo-avenue-6b2bcf501dfdf1919cc65b11",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:57:40.383Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/32774",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:57:45.485Z",
+   "quien": "navegador",
+   "host": "movistararena.com.ar",
+   "ruta": "/show/ca784f55-cd9c-43d0-9c2d-6009849007bf",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:58:15.110Z",
+   "quien": "curador",
+   "host": "palaciolibertad.gob.ar",
+   "ruta": "/agenda/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:58:27.020Z",
+   "quien": "curador",
+   "host": "palaciolibertad.gob.ar",
+   "ruta": "/events/113-o-salon-nacional-de-artes-visuales/",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T14:59:01.571Z",
+   "quien": "navegador",
+   "host": "teatropicadero.com.ar",
+   "ruta": "/obra/el-brote/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:59:07.706Z",
+   "quien": "navegador",
+   "host": "teatropicadero.com.ar",
+   "ruta": "/obra/julieta-otero-no-me-acuerdo-las-cosas/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:59:15.749Z",
+   "quien": "navegador",
+   "host": "teatropicadero.com.ar",
+   "ruta": "/obra/martin-dardik-probando-gambetas-con-el-trinche/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:59:21.978Z",
+   "quien": "navegador",
+   "host": "teatropicadero.com.ar",
+   "ruta": "/obra/percepcion-expandida/",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:59:41.344Z",
+   "quien": "navegador",
+   "host": "paseolaplaza.com.ar",
+   "ruta": "/agenda",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T14:59:55.520Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/search/07-01-2027/07-01-2027/-/-/29/-/-",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T15:00:06.968Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/search/09-01-2027/09-01-2027/-/-/29/-/-",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T15:00:27.695Z",
+   "quien": "curador",
+   "host": "plateanet.com",
+   "ruta": "/obra/33509",
+   "c": 1
+  },
+  {
+   "at": "2027-01-01T15:00:36.237Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/36235",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T15:00:44.423Z",
+   "quien": "navegador",
+   "host": "plateanet.com",
+   "ruta": "/obra/36187",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T15:01:12.689Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/festival-isoca/club-s-d-villa-del-parque",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T15:01:18.051Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/harry-potter-and-cursed-child-high-school-edition/auditorio-de-belgrano",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T15:01:23.244Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/fuerza-stereo/auditorio-de-belgrano",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T15:01:28.024Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/joaquin-caserza/auditorio-de-belgrano",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T15:01:32.989Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/la-verbena-de-la-paloma/teatro-avenida",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T15:01:37.804Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/ezequiel-campa",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T15:01:43.185Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/noelia-pace",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T15:01:48.160Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/mariano-magnifico",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T15:01:53.230Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/my-hero-academia-concert/teatro-opera",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T15:01:57.948Z",
+   "quien": "navegador",
+   "host": "ticketek.com.ar",
+   "ruta": "/divididos",
+   "c": 0
+  },
+  {
+   "at": "2027-01-01T15:02:37.118Z",
+   "quien": "navegador",
+   "host": "entradas.cckonex.org",
+   "ruta": "/event/la-bomba-de-tiempo",
+   "c": 0
   }
  ]
 }
