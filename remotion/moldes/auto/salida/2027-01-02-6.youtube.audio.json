@@ -1,0 +1,14 @@
+{
+ "estado": "revisar",
+ "coincide": 98,
+ "graves": [],
+ "revisar": [
+  "el guion dice «Ballet de» y se oye «valete»",
+  "el guion dice «Ballet» y se oye «valete»",
+  "el guion dice «barra juegos» y se oye «»"
+ ],
+ "segundos": 40.5,
+ "volumen": -24.6,
+ "pico": -5.7,
+ "oye": "¿Quién soy? Te doy cuatro pistas y me tenés que adivinar. Nací en Almagro, en 1967. La legislatura me nombró ciudadano ilustre. El valete Stuttgart me invitó a reponer mi versión de Don Quijote. Dirigí el valete estable del Teatro Colón. Soy Maximiliano Guerra. Es una ronda de famoso por barrio, un juego totalmente gratis para jugar en familia o con amigos. Son de dos a cuatro equipos, con una sola pantalla y sin registrarse. Suscribite y jugálo en www.chagamos.com"
+}
