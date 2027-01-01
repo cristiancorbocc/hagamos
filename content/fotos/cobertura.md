@@ -1,19 +1,19 @@
-# Cobertura de fotos (2026-12-28)
+# Cobertura de fotos (2027-01-01)
 
 Generado por `node scripts/fotos-cobertura.mjs` (skill `zero-attribution-image-pipeline`). No editar a mano.
 
 | | Total | Sin foto | Con licencia que pide crédito |
 |---|---|---|---|
-| Lugares | 855 | 335 (39 %) | 475 |
-| Actividades de la agenda | 1027 | 537 (52 %) | ver banco |
+| Lugares | 871 | 350 (40 %) | 476 |
+| Actividades de la agenda | 1449 | 812 (56 %) | ver banco |
 
 "Sin foto" = sin foto **propia** (del lugar o de la sala): esas tarjetas muestran una foto de referencia de su
 categoría, sin repetir en la misma pantalla (`src/photos/referencia.ts`, dueño 06/12/2026). Ninguna queda con placa.
-| Banco de fotos (`public/fotos/pool`) | 757 | — | 665 |
+| Banco de fotos (`public/fotos/pool`) | 764 | — | 671 |
 
-- Licencias de las fotos de lugares: CC BY-SA: 293 · CC BY: 182 · Sin atribución: 43 · cedida: 2.
-- Licencias del banco: CC BY-SA: 498 · CC BY: 167 · Sin atribución: 92.
-- Actividades con foto real de su sala: 490; con foto de referencia de su tipo: 537.
+- Licencias de las fotos de lugares: CC BY-SA: 294 · CC BY: 182 · Sin atribución: 43 · cedida: 2.
+- Licencias del banco: CC BY-SA: 503 · CC BY: 168 · Sin atribución: 93.
+- Actividades con foto real de su sala: 635; con foto de referencia de su tipo: 814.
 - Fotos de referencia por familia: museos 96 · escena 144 · gastronomia 119 · aire-libre 97 · escapadas 14 · casa 55 · otros 16.
 - Fotos de más de 80 KB: 12 (public/lugares/barrancas-belgrano.webp (82 KB), public/lugares/museo-de-la-inmigracion.webp (91 KB), public/lugares/museo-fernandez-blanco.webp (93 KB), public/fotos/pool/blog-3-days-in-buenos-aires-01.webp (81 KB), public/fotos/pool/blog-que-hacer-en-recoleta-01.webp (88 KB), public/fotos/pool/blog-que-hacer-un-dia-de-calor-en-buenos-aires-01.webp (82 KB), public/fotos/pool/feria-04.webp (97 KB), public/fotos/pool/paseo-06.webp (87 KB), public/fotos/pool/ref-aire-libre-18.webp (94 KB), public/fotos/pool/sala-parque-patricios-01.webp (83 KB)…).
 
@@ -92,7 +92,12 @@ categoría, sin repetir en la misma pantalla (`src/photos/referencia.ts`, dueño
 - uni-omakase
 - jose-el-carnicero
 - osaka-buenos-aires
-- el-gato-negro
+- fogon-asado
+- sacro
+- cafe-olimpo
+- bar-del-glorias
+- el-coleccionista
+- bar-bidou
 - los-maestros
 - olivera-parque-avellaneda
 - yiyo-el-zeneize
@@ -353,3 +358,13 @@ categoría, sin repetir en la misma pantalla (`src/photos/referencia.ts`, dueño
 - la-conga-once
 - la-catedral-del-pisco
 - ronconcon-caballito
+- lula-villa-ortuzar
+- panton-villa-urquiza
+- abreboca-chacarita
+- silvino-chacarita
+- kamay-casa-gardel
+- boulder-caba-parque-chas
+- el-antojo-villa-del-parque
+- carmen-boedo
+- bodegon-sahores-villa-del-parque
+- dona-cocina-almagro

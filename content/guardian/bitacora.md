@@ -2,6 +2,13 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2027-01-01) — viernes (nube)
+- Reporte del robot (31/12): 2000 páginas, 0 problemas; 71 fuentes sin responder (timeouts/ETIMEDOUT, movistararena TypeError repetido): red, no 404; no se saca nada.
+- `npm run check` en verde sin cambios de código (peso, JSON-LD 9919 bloques, SEO, seguridad sin red).
+- Viernes fotos y mapa: tests de coordenadas en verde; sin foto propia 350/871 lugares (van con referencia), agenda 812/1449 (refrescó content/fotos/cobertura.*).
+- Volátiles: no re-verificados hoy; siguen al 03/12 (tope 45 días = 16/01).
+- 👤 Para el dueño: antes del 16/01 alguien con red debería mirar a mano V_ONCE, The Argentine Experience (¿Gorriti o Fitz Roy?) y La Ópera (¿Bar Notable?).
+
 ## Guardián (2026-12-31) — jueves (nube)
 - Reporte del robot (30/12): 2000 páginas, 0 problemas; 18 fuentes sin responder (movistararena TypeError repetido, 2 ETIMEDOUT): red, no 404; no se saca nada.
 - `npm run check` fallaba por peso: JS inicial 150,2 kB (límite 150) por datos diarios de `interes.json`. `interesDePortada` (src/events/datosPortada.ts) ahora saca posts sin actividades o fuera de ventana y acorta el nombre de cuenta: 150,0 kB. Margen mínimo; si vuelve a pasar, seguir achicando datos de portada (no subir el límite). También 3 palabras válidas a `.cspell/palabras.txt` (rinconcito, screwball, invitás). Check en verde.
