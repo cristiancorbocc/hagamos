@@ -15,9 +15,10 @@
     "url": "https://www.facebook.com/reel/1751820116646168",
     "format": "reel",
     "at": "2027-01-02T01:00:25.048Z",
-    "portada": false,
+    "portada": true,
     "texto_final": "Tres planes gratis para lo que queda del finde largo:\nel Tranvía Histórico de Caballito (sábado 2, de tarde), Noche de Jazz en NEMPLA, en Chacarita (sábado 2, de noche) y un recorrido con taller para chicos en el MALBA, en Palermo (domingo 3, con inscripción previa). ¿Con cuál arrancás? https://www.chehagamos.com/fb/agenda/findes-largos",
-    "link_final": "https://www.chehagamos.com/fb/agenda/findes-largos"
+    "link_final": "https://www.chehagamos.com/fb/agenda/findes-largos",
+    "portadaIntentos": 1
   },
   "youtube": {
     "id": "0oTtiEAcGY0",
@@ -30,6 +31,12 @@
     "huella": "chehagamos-2027-01-01-4",
     "texto_final": "Sábado 2: Tranvía Histórico de Caballito, de tarde (se suspende por lluvia). Sábado 2 a la noche: Noche de Jazz en NEMPLA, la escuela de música de Chacarita. Domingo 3: recorrido y taller para chicos de 5 a 12 años en el MALBA, en Palermo, con inscripción previa. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/findes-largos\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #gratis #planes",
     "link_final": "https://www.chehagamos.com/agenda/findes-largos",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-31-7 (2026-12-31)",
+    "at": "2027-01-02T01:00:37.081Z"
   }
 }
