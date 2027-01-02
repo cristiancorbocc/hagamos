@@ -1,11 +1,11 @@
 # Qué busca la gente en el sitio
 
-Del 2026-12-04 al 2026-12-31 (últimos 28 días, solo personas). Lo arma `scripts/busquedas.mjs` todos los días.
+Del 2026-12-05 al 2027-01-01 (últimos 28 días, solo personas). Lo arma `scripts/busquedas.mjs` todos los días.
 
-**Muestra: TODAVÍA NO ALCANZA** (8 de 400 personas). Nada de este reporte se usa para armar guías ni páginas hasta llegar a 400.
+**Muestra: TODAVÍA NO ALCANZA** (11 de 400 personas). Nada de este reporte se usa para armar guías ni páginas hasta llegar a 400.
 
-- **18** búsquedas; **8** sin resultado (44 %).
-- Por privacidad solo se muestran los textos que buscaron 3 personas o más. Quedaron sin mostrar 2 búsquedas.
+- **22** búsquedas; **9** sin resultado (41 %).
+- Por privacidad solo se muestran los textos que buscaron 3 personas o más. Quedaron sin mostrar 7 búsquedas.
 - Señal firme = 10 personas o más y, con 95 % de confianza, al menos 2 de cada 100 personas que buscan piden eso ("Piso 95 %", intervalo de Wilson).
 
 ## Para armar guías y páginas (solo señal firme)
@@ -30,20 +30,22 @@ _Todavía ninguna combinación la pidieron 3 personas o más._
 
 | | Búsquedas | Sin resultado |
 |---|---:|---:|
-| all | 1 | 1 |
+| all | 2 | 2 |
 
 **Barrio**
 
 | | Búsquedas | Sin resultado |
 |---|---:|---:|
-| all | 6 | 6 |
+| all | 9 | 9 |
 
 **Cuándo**
 
 | | Búsquedas | Sin resultado |
 |---|---:|---:|
 | today | 3 | 3 |
+| Un día puntual | 2 | 2 |
 | weekend | 2 | 2 |
+| 2027 01 01 | 1 | 1 |
 | Esta semana | 1 | 1 |
 
 ## Cómo se usa

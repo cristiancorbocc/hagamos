@@ -1,8 +1,8 @@
 {
- "generado": "2027-01-01T15:58:08.919Z",
- "desde": "2026-12-04",
- "hasta": "2026-12-30",
- "impresiones": 656,
+ "generado": "2027-01-02T07:46:51.940Z",
+ "desde": "2026-12-05",
+ "hasta": "2026-12-31",
+ "impresiones": 685,
  "clics": 21,
  "dias": [
   {
@@ -109,6 +109,11 @@
    "dia": "2026-12-30",
    "impresiones": 62,
    "clics": 2
+  },
+  {
+   "dia": "2026-12-31",
+   "impresiones": 29,
+   "clics": 0
   }
  ],
  "busquedas": [
@@ -119,16 +124,64 @@
    "posicion": 2
   },
   {
+   "clave": "que hora esta cascanueces desde el teatro colon",
+   "impresiones": 1,
+   "clics": 2,
+   "posicion": 7
+  },
+  {
+   "clave": "misa del día viernes 25 de diciembre de 2026, catedral metropolitana de buenos aires",
+   "impresiones": 4,
+   "clics": 1,
+   "posicion": 1
+  },
+  {
+   "clave": "eventos en buenos aires para los dias 13 al 15 de enero del 2027",
+   "impresiones": 2,
+   "clics": 1,
+   "posicion": 4
+  },
+  {
    "clave": "hormiga negra almagro",
    "impresiones": 2,
    "clics": 1,
    "posicion": 7
   },
   {
+   "clave": "mercado de navidad de parque patricios",
+   "impresiones": 2,
+   "clics": 1,
+   "posicion": 1
+  },
+  {
+   "clave": "\"keni's bar\" buenos aires",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 6
+  },
+  {
+   "clave": "actividades en caba el 01 de enero 2027 gratis",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 2
+  },
+  {
+   "clave": "busqueda del tesoro por un barrio",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 9
+  },
+  {
    "clave": "club kimberley de devoto",
    "impresiones": 1,
    "clics": 1,
    "posicion": 6
+  },
+  {
+   "clave": "cosas para hacer en buenos aires en enero 2 2027",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 3
   },
   {
    "clave": "eventos y ferias en enero 2027 caba y buenos aires gratuitos",
@@ -161,10 +214,22 @@
    "posicion": 1
   },
   {
+   "clave": "programacion culural en buenos aires en enero 2027",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 7
+  },
+  {
    "clave": "restaurante il ombú, de parque patricios como llegar",
    "impresiones": 1,
    "clics": 1,
    "posicion": 1
+  },
+  {
+   "clave": "una navidad de mierda horario boleteria teatro premier",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 3
   },
   {
    "clave": "centro culural rojas",
@@ -179,6 +244,48 @@
    "posicion": 4
   },
   {
+   "clave": "malba cine borges",
+   "impresiones": 6,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "sofá, dorrego 1301",
+   "impresiones": 4,
+   "clics": 0,
+   "posicion": 4
+  },
+  {
+   "clave": "torino norte",
+   "impresiones": 4,
+   "clics": 0,
+   "posicion": 8.5
+  },
+  {
+   "clave": "bodegón 1901",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
+   "clave": "centro cultural julio cortazar",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 7.3
+  },
+  {
+   "clave": "eventos infantiles en enero 2027",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 3
+  },
+  {
+   "clave": "fantasy skate buenos aires",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
    "clave": "lucille palermo",
    "impresiones": 3,
    "clics": 0,
@@ -191,10 +298,34 @@
    "posicion": 3
   },
   {
+   "clave": "polideportivo colegiales",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 10
+  },
+  {
    "clave": "polideportivo perreyra",
    "impresiones": 3,
    "clics": 0,
    "posicion": 5
+  },
+  {
+   "clave": "polideportivo pomar",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 8.7
+  },
+  {
+   "clave": "sociedad luz",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 5
+  },
+  {
+   "clave": "70 30 bar",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 8
   },
   {
    "clave": "blest palermo",
@@ -203,10 +334,34 @@
    "posicion": 6
   },
   {
+   "clave": "bodegon 1901",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
+   "clave": "cabra da peste vorterix",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
    "clave": "campo argentino de polo margarita ubicaciones",
    "impresiones": 2,
    "clics": 0,
    "posicion": 6
+  },
+  {
+   "clave": "conferencia literatura buenos aires febrero 2027",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 6
+  },
+  {
+   "clave": "confiteria sain moris",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 8
   },
   {
    "clave": "floralis genérica",
@@ -251,6 +406,12 @@
    "posicion": 3
   },
   {
+   "clave": "oruro 1300",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
    "clave": "palacio de la reconquista tickets fin de ano '",
    "impresiones": 2,
    "clics": 0,
@@ -263,16 +424,28 @@
    "posicion": 9
   },
   {
+   "clave": "pileta martin fierro",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 3
+  },
+  {
+   "clave": "plaza el principito",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 1
+  },
+  {
    "clave": "polideportivo martín fierro oruro 1300. san cristobal tel: 4941-2054",
    "impresiones": 2,
    "clics": 0,
    "posicion": 2
   },
   {
-   "clave": "polideportivo pomar",
+   "clave": "scannapieco helados, qué barrio es?",
    "impresiones": 2,
    "clics": 0,
-   "posicion": 9
+   "posicion": 2
   },
   {
    "clave": "show margarita campo de polo horairo",
@@ -287,16 +460,46 @@
    "posicion": 3
   },
   {
-   "clave": "torino norte",
+   "clave": "teatro de fandango",
    "impresiones": 2,
    "clics": 0,
-   "posicion": 10
+   "posicion": 4
+  },
+  {
+   "clave": "\"año nuevo con ustedes\" \"under club\" venti resident advisor qr gratis",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
+   "clave": "\"la ventana\" tango \"gala tango\" reservas 31 diciembre 2026 ano nuevo",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 3
   },
   {
    "clave": "acá en caballito la plaza cuando siera",
    "impresiones": 1,
    "clics": 0,
    "posicion": 10
+  },
+  {
+   "clave": "arbol.de.navidad delnobelisco",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 1
+  },
+  {
+   "clave": "arte de mafia, palermo soho",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "bar plaza dorrego",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 5
   },
   {
    "clave": "bodegón caballito, en el club caballito juniors, nicasio oroño 566.",
@@ -309,6 +512,24 @@
    "impresiones": 1,
    "clics": 0,
    "posicion": 9
+  },
+  {
+   "clave": "buenos aires año nuevo 2027 actividades planes conciertos",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 3
+  },
+  {
+   "clave": "buenos aires cartelera de teatro febrero 2027",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 4
+  },
+  {
+   "clave": "buenos aires que hacer en febrero 2027",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 3
   },
   {
    "clave": "c.c. julio cortazar como llegar",
@@ -329,16 +550,52 @@
    "posicion": 7
   },
   {
+   "clave": "casa gerbera actividades",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
    "clave": "casa palanti",
    "impresiones": 1,
    "clics": 0,
    "posicion": 10
   },
   {
-   "clave": "centro cultural julio cortazar",
+   "clave": "casa rosada museum tips",
    "impresiones": 1,
    "clics": 0,
-   "posicion": 10
+   "posicion": 4
+  },
+  {
+   "clave": "catedral de buenos aires misa de navidad 2026",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 1
+  },
+  {
+   "clave": "centro corbeta uruguay",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 6
+  },
+  {
+   "clave": "che hago lo",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 5
+  },
+  {
+   "clave": "chill garden caballito direccion y teléfono",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
+   "clave": "ciudad de buenos aires eventos sabsdo 2 y 3 de enero",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
   },
   {
    "clave": "concierto de navidad en la floralis genérica",
@@ -353,10 +610,22 @@
    "posicion": 5
   },
   {
+   "clave": "el horno de oriente",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
    "clave": "el principito lugares",
    "impresiones": 1,
    "clics": 0,
    "posicion": 7
+  },
+  {
+   "clave": "el.mirasol abre malana 1?",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 6
   },
   {
    "clave": "estilo campo puerto madero vista al agua",
@@ -365,7 +634,31 @@
    "posicion": 7
   },
   {
+   "clave": "faena masquerade",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 10
+  },
+  {
+   "clave": "finde espeial 16 y 17 enero",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 2
+  },
+  {
+   "clave": "fundacion beethoven",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 10
+  },
+  {
    "clave": "fundacion beethoven buenos aires",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
+   "clave": "la bombonera al fundación proa",
    "impresiones": 1,
    "clics": 0,
    "posicion": 8
@@ -375,6 +668,12 @@
    "impresiones": 1,
    "clics": 0,
    "posicion": 8
+  },
+  {
+   "clave": "la giralda como legar",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
   },
   {
    "clave": "mercado navideño villa urquiza",
@@ -389,6 +688,18 @@
    "posicion": 6
   },
   {
+   "clave": "mirador guermes",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 3
+  },
+  {
+   "clave": "mirador guermes buenos aires",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
    "clave": "misa de navidad en la catedral metropolitana",
    "impresiones": 1,
    "clics": 0,
@@ -401,64 +712,10 @@
    "posicion": 5
   },
   {
-   "clave": "navidad en floralis",
-   "impresiones": 1,
-   "clics": 0,
-   "posicion": 1
-  },
-  {
-   "clave": "nd ateneo dot baires",
-   "impresiones": 1,
-   "clics": 0,
-   "posicion": 5
-  },
-  {
-   "clave": "palacio de la reconquista tickets fin de ano ' buenos aires",
-   "impresiones": 1,
-   "clics": 0,
-   "posicion": 7
-  },
-  {
-   "clave": "palacio de la reconquista tickets fin de ano biuemos aires",
-   "impresiones": 1,
-   "clics": 0,
-   "posicion": 6
-  },
-  {
-   "clave": "parque centenario christmas market",
-   "impresiones": 1,
-   "clics": 0,
-   "posicion": 5
-  },
-  {
-   "clave": "piegari carne",
-   "impresiones": 1,
-   "clics": 0,
-   "posicion": 9
-  },
-  {
-   "clave": "plazacanada",
-   "impresiones": 1,
-   "clics": 0,
-   "posicion": 7
-  },
-  {
-   "clave": "teatro border",
+   "clave": "museo de la inmigración - muntref",
    "impresiones": 1,
    "clics": 0,
    "posicion": 8
-  },
-  {
-   "clave": "telefono karting lanus",
-   "impresiones": 1,
-   "clics": 0,
-   "posicion": 4
-  },
-  {
-   "clave": "torre monumental retiro si paga per entrare?",
-   "impresiones": 1,
-   "clics": 0,
-   "posicion": 5
   }
  ],
  "paginas": [
