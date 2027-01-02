@@ -165,7 +165,7 @@
     "sourceUrl": "https://proa.org/esp/current-exhibitions.php",
     "sourceName": "Fundación Proa",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
+    "fetchedAt": "2027-01-02"
   },
   {
     "id": "cur-candlelight-senor-anillos-xirgu",
@@ -225,20 +225,21 @@
     "lat": -34.60605,
     "lng": -58.41027,
     "free": null,
-    "start": "2026-12-19",
-    "end": "2027-01-10",
+    "start": "2027-01-10",
+    "end": "2027-03-14",
     "days": [
-      "2026-12-19",
-      "2026-12-20",
-      "2026-12-27",
-      "2027-01-10"
+      "2027-01-10",
+      "2027-01-31",
+      "2027-02-07",
+      "2027-03-14"
     ],
-    "schedule": "Sábado 19, domingo 20 y domingo 27 de diciembre y domingo 10 de enero, con funciones a las 16 y 18 h (confirmá cuál va cada día en la ficha). Dura una hora.",
+    "schedule": "Domingos 10 y 31 de enero, 7 de febrero y 14 de marzo, con funciones a las 16 y a las 18 h (algunas agotadas: confirmá en la ficha). Dura una hora.",
     "sourceUrl": "https://feverup.com/m/456236",
     "sourceName": "Fever",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20",
-    "ticketUrl": "https://feverup.com/m/456236"
+    "fetchedAt": "2027-01-02",
+    "ticketUrl": "https://feverup.com/m/456236",
+    "cierre": "2027-03-14"
   },
   {
     "id": "cur-the-jazz-room-nueva-orleans",
@@ -451,100 +452,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-20",
     "ticketUrl": "https://feverup.com/m/141921"
-  },
-  {
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20",
-    "id": "cur-blues-brothers-choco-mike-bebop-2027",
-    "title": "The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution",
-    "description": "Para arrancar el año: el repertorio de The Blues Brothers, de “Soul Man” a “Sweet Home Chicago”, con sección de vientos y la voz y la guitarra de Choco Mike.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": -34.58705,
-    "lng": -58.43156,
-    "start": "2027-01-01",
-    "end": "2027-01-01",
-    "schedule": "Viernes 1 de enero a las 22:30 h.",
-    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c11ed231-5750-4643-a115-9120b625a466",
-    "sourceName": "Bebop Club",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/c11ed231-5750-4643-a115-9120b625a466"
-  },
-  {
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09",
-    "id": "cur-fin-de-ano-four-seasons-2026",
-    "title": "Fin de año y 1 de enero en el Four Seasons: Nuestro Secreto y Elena",
-    "description": "El 31, Nuestro Secreto recibe de día y hasta las 21 h (la cena de Elena esa noche es solo para huéspedes). El 1 de enero, feriado, Elena y Nuestro Secreto abren al público para almorzar, y Elena también para cenar.",
-    "category": "Gastronomía",
-    "venue": "Four Seasons Hotel Buenos Aires",
-    "address": "Posadas 1086",
-    "barrio": "Retiro",
-    "lat": -34.59015,
-    "lng": -58.38226,
-    "start": "2026-12-31",
-    "end": "2027-01-01",
-    "days": [
-      "2026-12-31",
-      "2027-01-01"
-    ],
-    "schedule": "Jueves 31: Nuestro Secreto de 12:30 a 21 h. Viernes 1: almuerzo de 12:30 a 15:30 en Elena y Nuestro Secreto, y cena a la carta en Elena de 19 a 0:15 h.",
-    "sourceUrl": "https://www.fourseasons.com/es/buenosaires/seasonal/new-year/",
-    "sourceName": "Four Seasons Hotel Buenos Aires"
-  },
-  {
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09",
-    "id": "cur-pony-line-fiestas-2026",
-    "title": "Pony Line, el bar del Four Seasons, en las fiestas",
-    "description": "La coctelería del Four Seasons abre al público de día el 24 y el 31 (a la noche queda para los huéspedes del hotel) y para la cena las dos noches de feriado, el 25 de diciembre y el 1 de enero.",
-    "category": "Gastronomía",
-    "venue": "Pony Line (Four Seasons Hotel Buenos Aires)",
-    "address": "Posadas 1086",
-    "barrio": "Retiro",
-    "lat": -34.59015,
-    "lng": -58.38226,
-    "start": "2026-12-24",
-    "end": "2027-01-01",
-    "days": [
-      "2026-12-24",
-      "2026-12-25",
-      "2026-12-31",
-      "2027-01-01"
-    ],
-    "schedule": "Jueves 24 y jueves 31 de diciembre, de 11 a 20 h abierto al público (desde las 20 h, solo huéspedes). Viernes 25 de diciembre y viernes 1 de enero, cena de 16 a 1 h.",
-    "sourceUrl": "https://www.fourseasons.com/es/buenosaires/seasonal/christmas/",
-    "sourceName": "Four Seasons Hotel Buenos Aires",
-    "fuenteFechas": "https://www.fourseasons.com/es/buenosaires/seasonal/new-year/"
-  },
-  {
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09",
-    "id": "cur-fiestas-palacio-duhau-2026",
-    "title": "Fiestas en el Palacio Duhau: Nochebuena, Navidad, fin de año y 1 de enero",
-    "description": "El Palacio Duhau – Park Hyatt arma cuatro citas: cena de Nochebuena, brunch de Navidad en el jardín, cena de fin de año con música en vivo y DJ para la cuenta regresiva, y brunch del 1 de enero.",
-    "category": "Gastronomía",
-    "venue": "Palacio Duhau – Park Hyatt Buenos Aires",
-    "address": "Av. Alvear 1661",
-    "barrio": "Recoleta",
-    "lat": -34.58941,
-    "lng": -58.38643,
-    "start": "2026-12-24",
-    "end": "2027-01-01",
-    "days": [
-      "2026-12-24",
-      "2026-12-25",
-      "2026-12-31",
-      "2027-01-01"
-    ],
-    "schedule": "Jueves 24: cena. Viernes 25: brunch. Jueves 31: cena con música en vivo y DJ. Viernes 1: brunch. Horarios a confirmar en la fuente.",
-    "sourceUrl": "https://www.hyatt.com/park-hyatt/en-US/bueph-palacio-duhau-park-hyatt-buenos-aires/festive",
-    "sourceName": "Palacio Duhau – Park Hyatt Buenos Aires"
   },
   {
     "free": null,
@@ -1069,78 +976,6 @@
     "sourceName": "Palacio Libertad"
   },
   {
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
-    "venue": "Alvear Palace Hotel",
-    "address": "Av. Alvear 1891",
-    "barrio": "Recoleta",
-    "lat": -34.58795,
-    "lng": -58.39155,
-    "sourceName": "Alvear Palace Hotel",
-    "id": "cur-brunch-navidad-ano-nuevo-alvear-2026",
-    "title": "Brunch de Navidad y de Año Nuevo en L'Orangerie, Alvear Palace",
-    "description": "Dos almuerzos de fiesta en L'Orangerie y el Jardin d'Hiver del Alvear Palace, el 25 de diciembre y el 1 de enero: buffet internacional frío y caliente, estación de mariscos y de sushi, carro de carnes y mesa de postres.",
-    "category": "Gastronomía",
-    "start": "2026-12-25",
-    "end": "2027-01-01",
-    "days": [
-      "2026-12-25",
-      "2027-01-01"
-    ],
-    "schedule": "Viernes 25 de diciembre y viernes 1 de enero, almuerzo. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://alvearpalace.com/en/hotel-special-offers/christmas-new-year-brunch/",
-    "pago": true
-  },
-  {
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-21",
-    "venue": "Casa Lucia (Cantina Cucina Italiana)",
-    "address": "Arroyo 841",
-    "barrio": "Retiro",
-    "lat": -34.59435,
-    "lng": -58.37985,
-    "sourceName": "Casa Lucia, Meliá Collection",
-    "id": "cur-brunch-delle-feste-casa-lucia-2026",
-    "title": "Brunch delle Feste de Navidad y Año Nuevo en Casa Lucia",
-    "description": "Brunch de estilo italiano en la Cantina de Casa Lucia, el 25 de diciembre y el 1 de enero: cóctel de bienvenida, buffet de especialidades italianas, plato caliente a elección y buffet de postres.",
-    "category": "Gastronomía",
-    "start": "2026-12-25",
-    "end": "2027-01-01",
-    "days": [
-      "2026-12-25",
-      "2027-01-01"
-    ],
-    "schedule": "Viernes 25 de diciembre y viernes 1 de enero, de 12:30 a 15:30 h.",
-    "sourceUrl": "https://www.eventbrite.com.ar/e/navidad-brunch-delle-feste-tickets-2005720020574",
-    "fuenteFechas": "https://www.eventbrite.com.ar/e/ano-nuevo-brunch-delle-feste-tickets-2005720802914",
-    "ticketUrl": "https://www.eventbrite.com.ar/e/navidad-brunch-delle-feste-tickets-2005720020574"
-  },
-  {
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-26",
-    "venue": "Palacio de la Reconquista",
-    "address": "Reconquista 100",
-    "barrio": "San Nicolás",
-    "lat": -34.60905,
-    "lng": -58.37025,
-    "sourceName": "Palacio de la Reconquista (Eventbrite)",
-    "id": "cur-gala-enchantee-fin-de-ano-reconquista-2026",
-    "title": "La Gala Enchantée: cena de fin de año en el Palacio de la Reconquista",
-    "description": "Cena de gala de tres pasos con tema de bosque encantado, barra de tragos, música en vivo y DJ, cuenta regresiva y brindis. Hay menú para chicos.",
-    "category": "Fiesta",
-    "start": "2026-12-31",
-    "end": "2027-01-01",
-    "days": [
-      "2026-12-31"
-    ],
-    "schedule": "Jueves 31 de diciembre, de 20 h a las 3 h del viernes.",
-    "sourceUrl": "https://www.eventbrite.com/e/cena-de-fin-de-ano-la-gala-enchantee-tickets-2005791863458",
-    "ticketUrl": "https://www.eventbrite.com/e/cena-de-fin-de-ano-la-gala-enchantee-tickets-2005791863458"
-  },
-  {
     "id": "cur-rush-movistar-arena-2027",
     "title": "Rush: Fifty Something Tour en el Movistar Arena",
     "description": "La banda canadiense de rock progresivo toca sus clásicos en el Movistar Arena con la gira Fifty Something. Para quienes la esperan hace años en Buenos Aires.",
@@ -1208,31 +1043,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-26",
     "ticketUrl": "https://www.allaccess.com.ar/event/geoff-tate--operation-mindcrime--the-final-chapter-tour"
-  },
-  {
-    "free": null,
-    "lat": null,
-    "lng": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
-    "id": "cur-fiestas-hotel-madero-2026",
-    "title": "Fiestas en Hotel Madero: Nochebuena, Navidad, Año Nuevo y 1 de enero",
-    "description": "El hotel de Puerto Madero arma propuestas para las cuatro fechas de las fiestas en su restaurante Rëd. Para quien quiere celebrar sin cocinar.",
-    "category": "Gastronomía",
-    "venue": "Hotel Madero",
-    "address": "Rosario Vera Peñaloza 360",
-    "barrio": "Puerto Madero",
-    "start": "2026-12-24",
-    "end": "2027-01-01",
-    "days": [
-      "2026-12-24",
-      "2026-12-25",
-      "2026-12-31",
-      "2027-01-01"
-    ],
-    "schedule": "Jueves 24, viernes 25 y jueves 31 de diciembre, y viernes 1 de enero. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://www.hotelmadero.com",
-    "sourceName": "Hotel Madero"
   },
   {
     "id": "cur-colonia-verano-2027-polideportivo-patricios",
@@ -3018,28 +2828,6 @@
     "fetchedAt": "2026-12-24"
   },
   {
-    "id": "cur-misa-ano-nuevo-catedral-2027",
-    "title": "Misa de Año Nuevo por la paz en la Catedral Metropolitana",
-    "description": "La primera misa solemne del año, con pedido por la paz y la bendición del Año Nuevo, presidida por el obispo auxiliar Alejandro Giorgi.",
-    "start": "2027-01-01",
-    "end": "2027-01-01",
-    "days": [
-      "2027-01-01"
-    ],
-    "schedule": "Viernes 1 de enero: la Catedral abre a las 9.30 h y la misa solemne es a las 11.30 h.",
-    "venue": "Catedral Metropolitana de Buenos Aires",
-    "address": "San Martín 27, frente a Plaza de Mayo",
-    "barrio": "San Nicolás",
-    "lat": -34.60752,
-    "lng": -58.37318,
-    "free": null,
-    "category": "Otros",
-    "sourceUrl": "https://www.aica.org/noticia-la-catedral-de-buenos-aires-anuncio-su-programacion-para-el-tiempo-de-navidad",
-    "sourceName": "Catedral Metropolitana, anunciado por AICA",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-24"
-  },
-  {
     "id": "cur-arbol-navidad-chacarita-2026",
     "title": "Árbol de Navidad del Parque Los Andes",
     "description": "Árbol iluminado por la Ciudad en el Parque Los Andes, al aire libre. Para una vuelta corta por Chacarita.",
@@ -4325,29 +4113,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-26",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/061a08b8-0018-44ad-aab9-68ab3cb873b3"
-  },
-  {
-    "id": "cur-charly-parker-bebop-2027-01-01",
-    "title": "Música de Charlie Parker, cuarteto de jazz",
-    "description": "Cuarteto que repasa las composiciones de Charlie Parker, el saxofonista que revolucionó el jazz. Música veloz e improvisado para arrancar el año.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2027-01-01",
-    "end": "2027-01-01",
-    "days": [
-      "2027-01-01"
-    ],
-    "schedule": "Viernes 1 de enero a las 20 h.",
-    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/5949cd97-227f-4a16-bee0-287aad0b56d1",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-26",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/5949cd97-227f-4a16-bee0-287aad0b56d1"
   },
   {
     "id": "cur-joy-brown-sextet-bebop-2027-01",
@@ -6054,54 +5819,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-30",
     "pago": true
-  },
-  {
-    "id": "cur-deckhaus-omnia-punta-carrasco",
-    "title": "Deckhaus x Omnia: Ezequiel Ramírez",
-    "description": "Fecha electrónica del primer día del año en la Costanera, con el DJ Ezequiel Ramírez. Para los que siguen de largo o recién salen.",
-    "category": "Fiesta",
-    "venue": "Acceso Punta Carrasco",
-    "address": "Acceso Punta Carrasco",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2027-01-01",
-    "end": "2027-01-01",
-    "days": [
-      "2027-01-01"
-    ],
-    "pago": true,
-    "schedule": "Viernes 1 de enero. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://wearebombo.com/evento/deckhaus-x-omnia-ezequiel-ramirez-6ac4f09b2dec2f366b395682",
-    "sourceName": "Bombo",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-30",
-    "ticketUrl": "https://wearebombo.com/evento/deckhaus-x-omnia-ezequiel-ramirez-6ac4f09b2dec2f366b395682"
-  },
-  {
-    "id": "cur-indiegenas-humboldt",
-    "title": "Año Nuevo Indiegenas: Eq Eight y Gallia",
-    "description": "Fiesta de Año Nuevo con DJs en Palermo: tocan Eq Eight y Gallia. La boletería la anuncia para el 1 de enero.",
-    "category": "Fiesta",
-    "venue": "Humboldt 1391",
-    "address": "Humboldt 1391",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2027-01-01",
-    "end": "2027-01-01",
-    "days": [
-      "2027-01-01"
-    ],
-    "pago": true,
-    "schedule": "Viernes 1 de enero. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://wearebombo.com/evento/ano-nuevo-indiegenas-eq-eight-gallia-6acbbeb60d9e9cad1ca06d64",
-    "sourceName": "Bombo",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-30",
-    "ticketUrl": "https://wearebombo.com/evento/ano-nuevo-indiegenas-eq-eight-gallia-6acbbeb60d9e9cad1ca06d64"
   },
   {
     "id": "cur-tomas-station-gulp-crobar",
@@ -9428,5 +9145,31 @@
     "schedule": "Lunes 18 de enero de 19 a 21 h, con inscripción previa.",
     "sourceUrl": "https://amijai.org/actividades/harkada-frutal-nivel-intermedios-y-avanzados/",
     "sourceName": "Comunidad Amijai"
+  },
+  {
+    "lat": -34.6011,
+    "lng": -58.383,
+    "free": null,
+    "pago": true,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2027-01-02",
+    "id": "cur-atardecer-teatro-colon-2027-01",
+    "title": "Atardecer en el Teatro Colón: visita con cata y música en la terraza",
+    "description": "Visita guiada privada por los espacios más emblemáticos del Colón, con foco en su historia, que cierra con una cata de vino y música en vivo en la terraza del Salón Dorado.",
+    "category": "Paseo",
+    "venue": "Teatro Colón",
+    "address": "Tucumán 1171",
+    "barrio": "San Nicolás",
+    "start": "2027-01-09",
+    "end": "2027-01-12",
+    "days": [
+      "2027-01-09",
+      "2027-01-10",
+      "2027-01-12"
+    ],
+    "schedule": "Sábado 9, domingo 10 y martes 12 de enero a las 19 h.",
+    "sourceUrl": "https://teatrocolon.org.ar/produccion/atardecer-en-el-teatro-colon/",
+    "sourceName": "Teatro Colón",
+    "cierre": "2027-01-12"
   }
 ]

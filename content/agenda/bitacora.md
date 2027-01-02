@@ -5,10 +5,10 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 01/01/2027:
+Desde el 02/01/2027:
 
 - Candlelight: El Señor de los Anillos: se ve `teatrina-wic2if` (hasta el 05/02/2027); queda oculta `cur-candlelight-senor-anillos-xirgu` (hasta el 08/01/2027).
-- Ballet of Lights: La Bella Durmiente: se ve `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027); queda oculta `teatrina-ballet-of-lights-la-bella-durmiente-en-un-espectaculo-g9gv8f` (hasta el 10/01/2027).
+- Ballet of Lights: La Bella Durmiente: se ve `cur-ballet-of-lights-la-bella-durmiente` (hasta el 14/03/2027); queda oculta `teatrina-ballet-of-lights-la-bella-durmiente-en-un-espectaculo-g9gv8f` (hasta el 10/01/2027).
 - The Jazz Room: un viaje al corazón de Nueva Orleans: se ve `cur-the-jazz-room-nueva-orleans` (hasta el 14/02/2027); queda oculta `teatrina-1im2qba` (hasta el 14/02/2027).
 - Espectáculo de tango en Café de los Angelitos: se ve `teatrina-espectaculo-de-tango-en-cafe-de-los-angelitos-l7x41s` (hasta el 23/02/2027); queda oculta `cur-tango-cafe-de-los-angelitos` (hasta el 02/02/2027).
 - Espectáculo de tango en El Viejo Almacén: se ve `teatrina-espectaculo-de-tango-en-el-viejo-almacen-16stqee` (hasta el 26/02/2027); queda oculta `cur-tango-el-viejo-almacen` (hasta el 05/02/2027).
@@ -17,7 +17,6 @@ Desde el 01/01/2027:
 - Señor Tango Show: se ve `teatrina-senor-tango-show-1h82r8t` (hasta el 23/02/2027); queda oculta `cur-tango-senor-tango` (hasta el 02/02/2027).
 - Gala Tango: show de tango y folclore: se ve `teatrina-gala-tango-show-de-tango-y-folclore-15ktg5e` (hasta el 05/02/2027); queda oculta `cur-tango-gala-tango` (hasta el 31/01/2027).
 - Piazzolla Tango Show Buenos Aires: se ve `teatrina-piazzolla-tango-show-buenos-aires-hxit49` (hasta el 23/02/2027); queda oculta `cur-tango-piazzolla` (hasta el 02/02/2027).
-- The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-mafalda-inmersiva-3crjrh` (hasta el 03/01/2027).
 - 113.º Salón Nacional de Artes Visuales: se ve `cur-113-salon-nacional-artes-visuales-palacio-libertad` (hasta el 11/04/2027); queda oculta `pl-fok2p9` (hasta el 23/01/2027).
 - Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `pl-14afqi3` (hasta el 28/03/2027).
@@ -70,7 +69,6 @@ Desde el 01/01/2027:
 - Sin Garantía: stand up de trasnoche: se ve `cur-sin-garantia-stand-up-medio-crudo` (hasta el 30/01/2027); queda oculta `teatrina-sin-garantia-hke6w4` (hasta el 02/01/2027).
 - Micrófono Maldito #20: stand up grabado en vivo: se ve `cur-microfono-maldito-20-stand-up-medio-crudo` (hasta el 27/01/2027); queda oculta `teatrina-microfono-maldito-20-1e48oa6` (hasta el 27/01/2027).
 - Elizabeth Karayekov Big Band: Clásicos del pop y el rock a ritmo de swing: se ve `teatrina-elizabeth-karayekov-big-band-clasicos-del-pop-y-el-rock-a-vhvjhm` (hasta el 06/02/2027); queda oculta `cur-karayekov-big-band-2027-01-02` (hasta el 02/01/2027).
-- Música de Charlie Parker, cuarteto de jazz: se ve `cur-charly-parker-bebop-2027-01-01` (hasta el 01/01/2027); queda oculta `teatrina-wu6u6a` (hasta el 01/01/2027).
 - Dominic Miller presenta DIANA, su disco para ECM: se ve `cur-dominic-miller-bebop-2027-01` (hasta el 25/01/2027); queda oculta `teatrina-1mbg972` (hasta el 25/01/2027).
 - Malosetti Trío: se ve `teatrina-malosetti-trio-nowtge` (hasta el 20/02/2027); queda oculta `cur-malosetti-trio-bebop-2027-01-08` (hasta el 08/01/2027).
 - Deborah Dixon y Luciana Palacios: Juntas: se ve `cur-juntas-dixon-palacios-bebop-2027-01-08` (hasta el 08/01/2027); queda oculta `bebop-club-1tkml9p` (hasta el 08/01/2027).
@@ -605,3 +603,12 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Costo, fuentes que sirvieron:** argentina.gob.ar (Bellas Artes y Salón Nacional, gratis), malba.org.ar/visitar, museomoderno.org/entradas, aysa.com.ar/Museo/inicio, asaramas. Venti marca precio "0" en sus datos: no prueba nada, queda sin confirmar. Ferias y árboles de Navidad: ninguna fuente dice "gratis". Milongas: el Mapa Milonguero y Hoy Milonga no publican costo (80 % no se alcanza sin ellas).
 - **Hora:** Plateanet (`/obra/<id>`) trae `startDate` con hora; el listado del Movistar Arena también.
 - **No hecho:** búsquedas de descubrimiento, pistas de redes, radar, salas con ficha, elegidos.
+
+## 2027-01-02 — corrida diaria de la nube
+- **Sumadas: 1. Re-verificadas: 2. Sacadas: 12** (terminaron el 1/1: fiestas y brunchs de fin de año de hoteles, misa de Año Nuevo en la Catedral, Charly Parker Bebop, Blues Brothers Bebop, Deckhaus, Indiegenas).
+- **Sumada:** Atardecer en el Teatro Colón (9, 10 y 12/1; San Nicolás), con la ficha oficial abierta hoy. Piazzolla eterno ya estaba (robot).
+- **Re-verificadas:** Ballet of Lights en Konex (Fever: suma domingos 31/1, 7/2 y 14/3; algunas funciones agotadas) y Industria en Proa (sigue, hasta marzo; la fuente no da día exacto).
+- **barrido: 73 de 83 abrieron** · rechaza robots: bellas-artes, the-roxy, la-rural-ticket, allaccess-vorterix · no respondió: museo-evita, virasoro-bar (503) · vino vacía: proa, tuentrada-gran-rex, tadron-teatro, ake-music. Cruzadas con las dos agendas: Jazz Voyeur (15 de 15 ya estaban), Taburete, Cuerda Mecánica, Gran Rivadavia (Tirria ya estaba; Europe 16/4 queda afuera, Fullticket da 403), Movistar/Move (nada dentro de 14 días que falte). Ticketek y Fullticket devuelven vacío o 403 por WebFetch.
+- **Descubrimiento:** WebSearch devolvió solo guías de enero de 2026; sin planes nuevos de 2027 confirmados. Cuota 40/40/20: 0/1/0.
+- **No hecho (cupo):** pistas de redes, pagos, salas con ficha, elegidos del finde (5 para el 9/1 quedan pendientes), radar. Quedan ~60 fichas de Ticketek y Fever con más de 10 días sin re-verificar (Ticketek no abre por WebFetch).
+- **Idea:** pasar el calendario del Colón (`/calendario/`) por el barrido: trae todas las funciones del mes con ficha propia.
