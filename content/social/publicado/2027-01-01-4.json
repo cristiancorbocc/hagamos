@@ -9,5 +9,14 @@
     "format": "video",
     "at": "2027-01-02T01:00:03.436Z",
     "corte": "tiktok"
+  },
+  "facebook": {
+    "id": "1751820116646168",
+    "url": "https://www.facebook.com/reel/1751820116646168",
+    "format": "reel",
+    "at": "2027-01-02T01:00:25.048Z",
+    "portada": false,
+    "texto_final": "Tres planes gratis para lo que queda del finde largo:\nel Tranvía Histórico de Caballito (sábado 2, de tarde), Noche de Jazz en NEMPLA, en Chacarita (sábado 2, de noche) y un recorrido con taller para chicos en el MALBA, en Palermo (domingo 3, con inscripción previa). ¿Con cuál arrancás? https://www.chehagamos.com/fb/agenda/findes-largos",
+    "link_final": "https://www.chehagamos.com/fb/agenda/findes-largos"
   }
 }
