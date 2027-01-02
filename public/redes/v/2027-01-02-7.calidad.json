@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3701093,
+  "bitrate": 3679182,
   "seconds": 42.5,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "ciudad-numeros",
     "musica": "Música: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2027-01-01T05:04:14.196Z",
+  "at": "2027-01-02T04:05:15.328Z",
   "ok": true,
   "problems": [],
-  "sha256": "b6156bb7a909fb46c9952b7f6230423e041c1b8c29830cb2031d800dfa0fd189"
+  "sha256": "2a5d896e99bcf043585478e448015b8d8a8021240d9453a0ad2fe7315e46c1ac"
 }
