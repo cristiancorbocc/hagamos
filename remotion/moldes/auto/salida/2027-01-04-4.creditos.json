@@ -1,0 +1,36 @@
+{
+ "fotos": {
+  "esc": {
+   "medida": [
+    2400,
+    1597
+   ],
+   "autor": "Hudson Bloom",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Escape Quest - The Black Widow 1.jpg"
+  },
+  "tra": {
+   "medida": [
+    3840,
+    2159
+   ],
+   "autor": "Timothee100",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Superfly Dortmund Trampolinpark.jpg"
+  },
+  "bou": {
+   "medida": [
+    1807,
+    2400
+   ],
+   "autor": "John Kane",
+   "lic": "CC0",
+   "archivo": "Man climbing in bouldering gym.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Chase Pulse",
+  "credito": "Música: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
