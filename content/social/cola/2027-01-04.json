@@ -73,8 +73,8 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 2,
-    "total": 6,
-    "rol": "sigue"
+    "posicion": 1,
+    "total": 3,
+    "rol": "abre"
   }
 }
