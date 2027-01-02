@@ -16,6 +16,13 @@
 - **No cambia:** los videos ya armados quedan como están; rige para lo que se arme desde que esto se suma. La música y la voz, igual.
 - **Publicado con su sí** (01/01/2027): «Las dos cosas», por estas reglas y por las seis portadas del domingo 3/1.
 
+## Redes: el título de la portada deja libre el ícono de video (01/01/2027)
+
+- **Dueño:** «las portadas quedan no legibles por el logo de repro de video de la parte superior derecha […] consideres esto en las portadas de mañana en adelante».
+- **Qué cambia:** el título termina en x=850 y el rincón del ícono queda liso. Corregidas las doce del 2/1 y 3/1: mismo dibujo y mismo texto, título
+  hasta un 17 % más chico. Las del 1/1 quedan como salieron.
+- **Control:** un test frena la caricatura que tenga algo debajo del ícono. Regla y medidas en `docs/REDES_PORTADAS.md`.
+
 ## Redes: las seis portadas del domingo 3/1 (01/01/2027, dueño: «Las dos cosas»)
 
 - **Cada una sale del guion de su video:** 08:00 «¿Fuego o bodegón?» / «Pagás vos, elijo yo»; 12:30 «¿Domingo a oscuras?» / «Tranqui, no se cortó la luz»;

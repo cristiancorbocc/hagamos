@@ -78,6 +78,10 @@ Mira lo último publicado y no un dibujo fijo: si una no sale o sale en otro ord
 **Recorte.** El archivo mide 1080×1920; las dos grillas muestran el 3:4 del medio (y 240 a 1680). Todo lo que se lee va ahí, y abajo quedan 110 px
 libres para el contador de vistas.
 
+**Ícono de video** (dueño, 01/01/2027: «las portadas quedan no legibles por el logo de repro de video […] Para que la letra quede legible»). Instagram
+lo pone arriba a la derecha: x 887 a 1014, y 296 a 447. Desde las piezas del 02/01 el título va entre x 66 y 850, achicado en bloque y pegado a la
+izquierda, y en ese rincón queda solo el fondo liso. Lo controla `feed-armonia.test.ts` (`tintaBajoIcono`, en `portada.mjs`).
+
 **TikTok.** El video llega a la bandeja sin portada: si no se elige la imagen en «Portada» al publicar, TikTok muestra un cuadro del video.
 
 **En la pieza:** `"portada": { "caricatura": { "fondo": "sol", "encuadre": "dos" } }` y el dibujo en `public/redes/p/<stem>/portada.jpg`. El robot lo usa

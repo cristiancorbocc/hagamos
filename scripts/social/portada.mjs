@@ -148,6 +148,23 @@ export function guardarPortada(stem, buf, post, root = 'public') {
   return file;
 }
 
+/**
+ * Ícono de video que Instagram pone arriba a la derecha de cada reel en la grilla del perfil (medido sobre una captura del
+ * dueño, 01/01/2027: x 887 a 1014, y 296 a 447 del archivo de 1080×1920), con aire alrededor. Ahí no va nada que se lea.
+ */
+export const ICONO_REEL = { left: 862, top: 270, width: 178, height: 203 };
+export const ICONO_DESDE = '2027-01-02';
+
+/** Parte (0 a 1) del lugar del ícono que no es fondo liso. Con el grano del papel da casi 0; una letra pasa el 0,01. */
+export async function tintaBajoIcono(archivo) {
+  const { data, info } = await sharp(archivo).extract(ICONO_REEL).blur(2).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const n = info.width * info.height;
+  const fondo = [0, 1, 2].map((c) => Array.from({ length: n }, (_, i) => data[i * info.channels + c]).sort((a, b) => a - b)[n >> 1]);
+  let otros = 0;
+  for (let i = 0; i < n; i++) if (fondo.some((f, c) => Math.abs(data[i * info.channels + c] - f) > 45)) otros++;
+  return otros / n;
+}
+
 /** Guardia + dibujo + secuencia. Si la guardia re-estilizó, reescribe la pieza en la cola. Devuelve { file, cambios }. */
 export async function hacerPortada(stem, { root = 'public', escribir = true } = {}) {
   const f = `content/social/cola/${stem}.json`;
