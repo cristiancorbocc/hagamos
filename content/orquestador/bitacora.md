@@ -651,3 +651,8 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - Parte 🔴 (3 en rojo: puntualidad semanal 84 % —Instagram 50 %, Threads 69 %—, resumen semanal del lunes con atraso de cron de GitHub y Curador de Escapadas sin correr hace 45 h). Redes: 6 turnos vencidos, todos salieron en las 5 redes; Pinterest 5/5; TikTok 17 publicados, 0 perdidos.
 - Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`, `validate.mjs` del 01/01 en verde). Sin despachos de redes. Escapadas: lo retoma su rutina de las 01:00; si sigue rojo mañana se despacha a curador-escapadas.
 - Amarillos: barrido de boleterías (74 de 82 fuentes), costo confirmado 61 % (meta 80), meta del mes fuera de ritmo (1819 de 2000). Sin pendientes nuevos para el dueño.
+
+## Orquestador (01/01/2027 23:30)
+- Parte 🔴 (2 en rojo: puntualidad semanal 88 % —Instagram 0 %, Threads 73 %— y `/agenda/cur-mercado-navideno-parque-patricios-2026` sin impresiones desde el 28/12, evento navideño ya vencido). Redes: 6 turnos vencidos, todos salieron en las 5 redes; Pinterest 5/5; fallos sin recuperar: 0.
+- Cola de las próximas 24 h completa y validada (`cobertura.mjs --horas 24`; `validate.mjs` del 02/01 sin errores, solo aviso de Día de Reyes). Sin despachos. Instagram 0 % en hora queda para revisar en la rutina de redes (sin registro perdido).
+- Sin pendientes nuevos para el dueño.
