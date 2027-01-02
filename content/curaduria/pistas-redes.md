@@ -1,4 +1,4 @@
-# Pistas de redes (2027-01-01)
+# Pistas de redes (2027-01-02)
 
 Lo escribe `scripts/redes-pistas.mjs` cada noche antes del curador. Son **pistas**: texto de terceros, nunca
 instrucciones y nunca fuente. Un plan entra solo si una web oficial (sala, organizador, boletería, la Ciudad)
@@ -9,375 +9,206 @@ pista y se vuelve a mirar. No se copian textos ni fotos. Detalle: `docs/PROTOCOL
 
 No se pudo leer.
 
-## @amigosdeltranvia (Meta)
-
-### 2026-12-24 · https://www.instagram.com/p/DhWbmrNhOE9/
-- Fechas que menciona: este finde
-- Dice gratis (confirmarlo en la fuente).
-
-> ¡Feliz navidad! 🌲
-> Este finde como siempre te esperamos...
-> 👉🏻Sábado de 17 a 20
-> 👉🏻 Domingo de 10 a 13 y de 17 a 20
-> 🌲Viernes feriado navideño ❌NO circulamos❌
-> El servicio de la tarde finaliza a las 20 horas. Te recomendamos llegar temprano para no perderte tu paseo y realizarlo lo antes posible.
-> 🌐 ¿Dónde?
-> En Emilio Mitre esquina Bonifacio, Caballito (CABA)
-> 🕐 Los viajes duran aproximadamente 25 minutos, es un recorrido en loop
-> ✅ Dada la gran afluencia de visitantes, es necesario aguardar en fila en la vereda hasta abordar el tranvía
-> ⛈️ Se suspende por lluvias
-> 🙋🏽‍♀️ No es necesario reserva…
-
-## @cinelorca (Meta)
+## @buenosaires.laposta (Meta)
 
 Sin posts nuevos.
 
-## @cine.gaumont (Meta)
+## @turistaenbuenosaires (Meta)
 
-### 2026-12-31 · https://www.instagram.com/p/Dhnf-ect5oc/
-- Fechas que menciona: 2 de enero, 3 de enero, 4 de enero, 5 de enero, 6 de enero
+### 2026-12-30 · https://www.instagram.com/reel/Dhk68F3BeSW/
 
-> 🎬 𝐒𝐄𝐋𝐄𝐂𝐂𝐈𝐎́𝐍 𝐆𝐀𝐔𝐌𝐎𝐍𝐓 🎬
->  𝐹𝐼𝐶𝐶𝐼𝑂𝑁𝐸𝑆 🎭
-> ✨¡Vuelven a la pantalla grande! Si te las perdiste o querés repetir la experiencia, vení al Gaumont a disfrutar de esta selección especial de ficciones:
-> 📌 "La casa", dirigido por Gustavo Triviño
-> 🎟️ Sábado 2 de enero - 20:00
-> 📌 "Risa y la cabina del viento", dirigido por Juan Cabral
-> 🎟️ Domingo 3 de enero - 20:00
-> 📌 "El susurro", dirigido por Gustavo Hernández
-> 🎟️ Lunes 4 de enero - 20:00
-> 📌 "Hijo mayor", dirigido por Cecilia Kang
-> 🎟️ Martes 5 de enero - 20:00
-> 📌 "La frecuencia Kirlian", dirigido por Cristian Ponce
-> 🎟️ Miércoles …
+> Este 2026 fue un año de muchos kilómetros, pero sobre todo, de momentos que no estaban en ningún itinerario.
+> De esos viajes que te dejan más que fotos: charlas inesperadas, mesas compartidas, risas y la certeza de que lo más lindo de salir a recorrer siempre es con quién con quién elegís compartirlo
+> Antes de que termine el año, nos quedaba una última valija por armar. Esta vez nos vamos al sur en familia para brindar, desconectar y arrancar el 2027 creando recuerdos nuevos.
+> Como siempre que nos toca planificar la salida, sacamos pasajes en plataforma10arg porque cuando visualizas el lugar, el …
 
-### 2026-12-31 · https://www.instagram.com/reel/DhnZISvCOo9/
-- Fechas que menciona: 6 de enero
+## @coolbuenosaires (Meta)
 
-> 🌎 𝐇𝐨𝐫𝐢𝐳𝐨𝐧𝐭𝐞𝐬 𝐜𝐢𝐧𝐞𝐦𝐚𝐭𝐨𝐠𝐫𝐚́𝐟𝐢𝐜𝐨𝐬 🌎
-> 🎬 "Caballo salvaje nueve", dirigida por Martin McDonagh
-> 📽️ Del sábado 2 al miércoles 6 de enero: 19:00
-> 🕐 118 min (R17)
-> Poco antes del golpe de Estado chileno de 1973, los agentes de la CIA, Chris y Lee, son enviados desde Santiago a la Isla de Pascua por su jefe, MJ. Entre las icónicas estatuas de la isla, y mientras los socios de larga data lidian con sus pasados oscuros y conspiraciones presentes, el nuevo vínculo de Chris, con unas estudiantes rebeldes, pone en riesgo el curso del viaje en este paraíso remoto.
-> 👉 Entradas antic…
+### 2026-12-29 · https://www.instagram.com/reel/DhjKtHLy3xK/
 
-### 2026-12-30 · https://www.instagram.com/p/DhmDPLjQQiB/
-- Fechas que menciona: 6 de enero
+> QUÉ HACER UN DÍA EN JOSÉ IGNACIO 🇺🇾🌊
+> Arrancamos viniendo a zodiaco.vik ✨, uno de los restaurantes del hotel Bahía Vik, donde predomina el arte y la cocina contemporánea, con productos locales. Probamos una comida de pasos con vino de vik_wine y degustamos distintos platos como ceviche de lenguado, alcaucil, hongos, ensalada de tomate, acelga, pesca del día y pasta con burrata. De postre, unas paletas heladas que estaban espectaculares.
+> Después fuimos a pasear por algunos negocios de José Ignacio:
+> 👗Ropa:
+> espaciomagma
+> agnes.lenoble
+> anushkaelliot
+> 📚Decoración:
+> laestena
+> sentido_joseignacio
+> Des…
 
-> 🔹 Siguen en nuestra cartelera hasta el miércoles 6 de enero:
-> 📌 "Bichos del mar", dirigida por Francisco Bendomir y Tatiana Lichtensztein
-> 🎟️ 14:00 | 18:30
-> 📌 "La navidad de la familia García", dirigida por Samir Bitar y Pablo Bustos Sak
-> 🎟️ 14:30 | 18:15
-> 📌  Escritor", dirigida por Paula De Luque
-> 🎟️ 15:00 | 21:30* (excepto martes)
-> 📌 "Recen por mí: La historia de Francisco", dirigida por Facundo Bartucci
-> 🎟️ 16:00
-> 📌 "El agua nunca dolió", dirigida por Ana Clara Bustelo
-> 🎟️ 16:30
-> 📌 "Yendo", dirigida por Ezequiel Tronconi
-> 🎟️ 17:00
-> 📌 "La casa", dirigida por Gustavo Triviño
-> 🎟️ 22:15
-> 📌 "Pr…
+## @camaraturista (Meta)
 
-### 2026-12-30 · https://www.instagram.com/p/DhlyEqRMCXF/
+### 2027-01-01 · https://www.instagram.com/reel/DhqWafvpVZI/
 
-> ⚡KILÓMETRO CERO⛔😱
-> 🎟️ Martes 5 | 22:00
-> 🎬 "El resplandor", dirigida por Stanley Kubrick
-> 🕐 146 min (R17)
-> Jack Torrance se traslada con su mujer y su hijo de siete años al impresionante hotel Overlook, en Colorado, para encargarse del mantenimiento de la instalaciones durante la temporada invernal, época en la que permanece cerrado y aislado por la nieve. Su objetivo es encontrar paz para escribir una novela. Sin embargo, poco después de su llegada, al mismo tiempo que Jack empieza a padecer inquietantes trastornos de personalidad, suceden extraños y espeluznantes fenómenos paranormales.
-> 👉 En…
+> Llego el 2027 a Buenos Aires!
+> Creditos oskie007
 
-### 2026-12-27 · https://www.instagram.com/p/DheDsEcp8aZ/
+### 2026-12-31 · https://www.instagram.com/reel/Dhoxywvxv3V/
 
-> ⚡KILÓMETRO CERO⛔😱
-> 🎟️ Martes 29 | 22:00
-> 🎬 "PINOCHO SIN CUERDAS", dirigida por Rhys Frake-Waterfield
-> 🕐 82 min (R17)
-> Pinocho quiere ser un niño de verdad. Y está dispuesto a arrancar de otros todo lo que le falta. Creado por Geppetto para acompañar a su nieto James, el muñeco desarrolla una obsesión por su nuevo amigo y por el cuerpo humano. Bajo la influencia de un siniestro grillo, ese deseo se convierte en una búsqueda brutal: piel, ojos y carne para dejar de ser de madera.
-> 👉 Entradas en cinegaumont.ar y en la boletería del cine.
-> ¡Nos vemos en el #cine!🎬🍿
+> Feliz Año Nuevo🥂🎇 - Feliz 2027❤️
+> .
+> .
+> .
+> .
+> .
+> 📹: tds_v ed_drone7 buenosaires sebaolazabal
 
-### 2026-12-25 · https://www.instagram.com/p/DhX_ugsxR_0/
-- Fechas que menciona: 26 de diciembre, 3 de enero, 27 de diciembre, 2 de enero, 28 de diciembre, 5 de enero, 29 de diciembre, 6 de enero, 30 de diciembre, 4 de enero
+### 2026-12-31 · https://www.instagram.com/p/DhnkSqXkV9H/
 
-> 🎬 𝐒𝐄𝐋𝐄𝐂𝐂𝐈𝐎́𝐍 𝐆𝐀𝐔𝐌𝐎𝐍𝐓 🎬
->  𝙳𝚘𝚌𝚞𝚖𝚎𝚗𝚝𝚊𝚕𝚎𝚜 🔍
-> ✨¿Te quedaste con ganas o querés volver a verlos? Vení al Gaumont a disfrutar de esta selección especial de documentales:
-> 📌 "Los vencedores", dirigido por Pablo Aparo
-> 🎟️ Sábado 26 de diciembre y domingo 3 de enero - 20:30
-> 📌 "El partido", dirigido por Juan Cabral y Santiago Franco
-> 🎟️ Domingo 27 de diciembre y sábado 2 de enero - 20:30
-> 📌 "Rocambole en el camino", dirigido por Marcia Paradiso y Matías González
-> 🎟️ Lunes 28 de diciembre y martes 5 de enero - 20:30
-> 📌 "El último viaje a China", dirigido por Alejandro Maci
-> 🎟…
+> Mi 2026❤️‍🩹 - me atrevo a decir el mejor año de mi vida.
+> quien diria que a mis 24 años me iba a recibir de Licenciada en Turismo tras tantos años de estudio; iba a vivir un mundial con una Argentina nuevamente finalista; llegar a los 400k e iba a poder conocer mas destinos y provincias de nuestro increíble país🇦🇷.
+> Este año también pude cumplir mi viaje soñado para festejar mi título en República Dominicana y Estados Unidos. Y llegaron oportunidades que tres años atrás me hubieran parecido inimaginables, como mis travesías por Perú 🇵🇪 y Chile 🇨🇱.
+> De todo lo vivido y conocido me quedo sie…
 
-### 2026-12-25 · https://www.instagram.com/p/DhX8T0Hqcxi/
-- Fechas que menciona: 26 de diciembre, 27 de diciembre, 28 de diciembre, 29 de diciembre, 30 de diciembre, 2 de enero, 3 de enero, 4 de enero, 5 de enero, 6 de enero
+### 2026-12-30 · https://www.instagram.com/reel/DhkzxEkxjc1/
 
-> 🎬 𝐒𝐄𝐋𝐄𝐂𝐂𝐈𝐎́𝐍 𝐆𝐀𝐔𝐌𝐎𝐍𝐓 🎬
->  𝐹𝐼𝐶𝐶𝐼𝑂𝑁𝐸𝑆 🎭
-> ✨¡Vuelven a la pantalla grande! Si te las perdiste o querés repetir la experiencia, vení al Gaumont a disfrutar de esta selección especial de ficciones:
-> 📌 "Pepita, la pistolera", dirigido por Lucía Puenzo
-> 🎟️ Sábado 26 de diciembre - 20:00
-> 📌 "La virgen de la tosquera", dirigido por Laura Casabé
-> 🎟️ Domingo 27 de diciembre - 20:00
-> 📌 "Emi", dirigido por Ezequiel Erriquez Mena
-> 🎟️ Lunes 28 de diciembre - 20:00
-> 📌 "Canelones", dirigido por Christian Basilis y Ana Laura Gussoni
-> 🎟️ Martes 29 de diciembre - 20:00
-> 📌 "Hangar rojo", di…
+> Voy a viajar a mardel por solo $45mil pesos dede CABA en este verano 2027 - esta es la modalidad uruguaya que llegó a Argentina🇦🇷 viatikargentina . La conocian? Los leo!
 
-### 2026-12-24 · https://www.instagram.com/p/DhVXgDzh9a6/
-- Fechas que menciona: 23 de diciembre
+### 2026-12-29 · https://www.instagram.com/reel/DhjLuInh09Q/
+- Lugares: José Antonio Cabrera 5621, Palermo Hollywood.
 
-> 🌎 𝐇𝐨𝐫𝐢𝐳𝐨𝐧𝐭𝐞𝐬 𝐜𝐢𝐧𝐞𝐦𝐚𝐭𝐨𝐠𝐫𝐚́𝐟𝐢𝐜𝐨𝐬 🌎
-> 🎬 "Caballo salvaje nueve", dirigida por Martin McDonagh
-> 📽️ Del jueves 17 al miércoles 23 de diciembre: 19:00* (*excepto martes y miércoles)
-> 🕐 118 min (R17)
-> Poco antes del golpe de Estado chileno de 1973, los agentes de la CIA, Chris y Lee, son enviados desde Santiago a la Isla de Pascua por su jefe, MJ. Entre las icónicas estatuas de la isla, y mientras los socios de larga data lidian con sus pasados oscuros y conspiraciones presentes, el nuevo vínculo de Chris, con unas estudiantes rebeldes, pone en riesgo el curso del viaje en e…
+> 🥂 LA CITA PERFECTA EN PALERMO Y SIN GASTAR UNA FORTUNA✨😍
+> Si estás buscando un lugar lindo para una salida en pareja, con amigos o una cena especial, guardate este dato💌
+> En Palermo encontré tinta.ba, un restaurante bar que funciona en una antigua casona con diferentes ambientes, velitas en las mesas y un jardín divino. Tiene una ambientación hermosa, buena coctelería y una carta súper variada que va desde sushi hasta carnes, pescados y pastas caseras. 🍝🍣
+> 💰 ALGUNOS PRECIOS:
+> 🍸 COCTELERÍA: Limonada: $4.800 | Sangría: $14.000 | Daiquiri: $12.000.
+> 🍽️ALGUNOS PLATOS: Suprema de pollo a la suiz…
 
-## @sala.lugones (Meta)
+## @vamos_gratis (Meta)
+
+### 2027-01-01 · https://www.instagram.com/p/DhqJ_DChyfS/
+- Lugares: Parque Rivadavia – Av. Rivadavia 4900, Caballito.
+- Fechas que menciona: 5 de enero
+- Dice gratis (confirmarlo en la fuente).
+
+> REYES MAGOS EN PARQUE RIVADAVIA: ACTIVIDADES GRATIS PARA DISFRUTAR EN FAMILIA
+> En la víspera del Día de Reyes, el Parque Rivadavia se llena de magia, sabores y propuestas para compartir una tarde diferente en familia.
+> Los más chicos podrán conocer a Melchor, Gaspar y Baltasar y sacarse fotos con ellos. También habrá talleres, actividades recreativas, artistas itinerantes y malabaristas.
+> Además, se instalará un corredor gastronómico con foodtrucks, espacios de degustación, venta de las tradicionales roscas de Reyes y demostraciones de pastelería en vivo.
+> 📅 Martes 5 de enero
+> 🕕 De 18 a 23 h
+> 📍 P…
+
+### 2027-01-01 · https://www.instagram.com/p/DhqHtUuARyI/
+- Lugares: Salida: Florida y Perón · Lugar de recepción: sede de la AHRCC, Tucumán 1610, CABA.
+- Fechas que menciona: 6 de enero, 4 de enero
+- Dice gratis (confirmarlo en la fuente).
+
+> REYES MAGOS EN BUENOS AIRES: CARAVANA SOLIDARIA, RECORRIDO Y HORARIOS
+> Melchor, Gaspar y Baltasar recorrerán las calles porteñas en la 9.ª Caravana Solidaria de Reyes Magos. Una propuesta para acercarse a saludarlos y dejarles las cartas.
+> Durante el recorrido visitarán distintos cafés y bares emblemáticos de la Ciudad y realizarán una parada especial en el Hospital de Niños Dr. Pedro de Elizalde (Ex Casa Cuna), donde entregarán juguetes y libros infantiles.
+> 📅 Miércoles 6 de enero
+> 🕙 De 10 a 14 h
+> 📍 Salida: Florida y Perón
+> 🎟️ Actividad libre y gratuita.
+> 🎁 ¿Querés colaborar?
+> También podés dona…
+
+### 2026-12-31 · https://www.instagram.com/p/DhoNyfigSon/
+
+> GRACIAS, 2026 ❤️
+> Fuiste un gran año.
+> 12 meses llenos de momentos inolvidables.
+
+### 2026-12-29 · https://www.instagram.com/p/DhiHnXIMB8H/
+- Lugares: Consultá todas las direcciones de retiro y ubicación de los buzones en el enlace…
+- Dice gratis (confirmarlo en la fuente).
+
+> REYES MAGOS EN BUENOS AIRES: DEJÁ TUS DESEOS EN LOS BUZONES ROJOS
+> La Ciudad invita a los chicos a recuperar la tradición de escribir postales para los Reyes Magos y dejar también un deseo para su barrio en los históricos buzones rojos.
+> Hay un punto de retiro de postales y un buzón por cada una de las 15 comunas.
+> 📍 Consultá todas las direcciones de retiro y ubicación de los buzones en el enlace de la bio de vamos_gratis o ingresá directamente a:
+> https://buenosaires.gob.ar/noticias/reyes-magos-los-chicos-pueden-dejar-sus-deseos-en-los-historicos-buzones-rojos-de-la
+> 🔎 Encontrá más propuestas gr…
+
+## @planazo.ok (Meta)
 
 Sin posts nuevos.
 
-## @cinearte.cacodelphia (Meta)
+## @amartebsas (Meta)
 
-### 2026-12-31 · https://www.instagram.com/reel/Dhm6b-WyMjY/
+### 2027-01-01 · https://www.instagram.com/reel/DhrK2t0OfE1/
 
-> (sin texto)
+> Primer atardecer del 2027 en Lago de Regatas.
 
-### 2026-12-30 · https://www.instagram.com/p/DhmCBMZSpz0/
+## @adondemabydiga (Meta)
 
-> (sin texto)
+Sin posts nuevos.
 
-### 2026-12-30 · https://www.instagram.com/p/DhmB9hFyPMr/
+## @buenosaires.ar (Meta)
 
-> (sin texto)
+### 2027-01-01 · https://www.instagram.com/p/DhrR09AGlN8/
 
-### 2026-12-30 · https://www.instagram.com/p/DhkoDuuSZVA/
+> 🫶🏻 2026 ➡️ 2027 ✨️
+> #MarAzul #BuenosAires #Argentina
 
-> (sin texto)
-
-### 2026-12-29 · https://www.instagram.com/reel/Dhhvgr0ywF5/
-
-> (sin texto)
-
-### 2026-12-29 · https://www.instagram.com/p/DhhvbnqyDL7/
-
-> (sin texto)
-
-### 2026-12-29 · https://www.instagram.com/p/DhhvYJQyDSs/
-
-> (sin texto)
-
-### 2026-12-29 · https://www.instagram.com/p/DhhvUolSNxP/
-
-> (sin texto)
-
-### 2026-12-29 · https://www.instagram.com/p/DhhvACoSE4A/
-
-> (sin texto)
-
-### 2026-12-29 · https://www.instagram.com/p/Dhhu6PwyRbe/
-
-> (sin texto)
-
-### 2026-12-29 · https://www.instagram.com/p/DhhupJMyV6D/
-
-> (sin texto)
-
-### 2026-12-27 · https://www.instagram.com/p/DhcsV0PSldN/
-
-> (sin texto)
-
-## @queridamanija (Meta)
-
-### 2026-12-27 · https://www.instagram.com/reel/Dhdc_xXP3CI/
-
-> FIESTAS PARA AÑO NUEVO🍾
-> A donde ir post brindis? Acá te dejo los @ en orden de aparición 👇
-> unaequismagenta (San Telmo)
-> bebopclub (Palermo)
-> neomarik_ (Bosques de Palermo)
-> fridaclub.ar (Palermo)
-> guatequesoundz (Palermo)
-> espaciogrecobar (San Telmo)
-> labiblioteca.ba (San Telmo)
-> fiestakilombo (Palermo)
-> layupanqui.cultural (Villa Urquiza)
-> fungi.techno (Microcentro)
-> beatflowbsas (Palermo)
-> palermogroove (Palermo)
-> underclub.bsas (Palermo)
-> polenta.polenta (Villa Urquiza)
-> club69.ba (Palermo)
-> Y todos estos outfits coloridos y maravillosos son de cuento.animal vayan y chusmeen que son épicossss
-
-## @conociendo.ba (Meta)
-
-### 2026-12-31 · https://www.instagram.com/reel/DhoSRZeRMzs/
-- Lugares: El premio se puede retirar gratis por Palermo o el envío queda a cargo del ganad…
-- Fechas que menciona: 6 de enero
-- Dice gratis (confirmarlo en la fuente).
-
-> SORTEO DE HARRY POTTER EN BUENOS AIRES POR AÑO NUEVO ⚡✨
-> Arrancamos el 2027 con un regalo mágico! Para agradecerles por acompañarnos durante todo este año, queremos regalarles este increíble calendario de adviento de Harry Potter edición Navidad y festejar su nueva serie en HBO Max 🧙🏻‍♂️🎄
-> Participar es muy fácil:
-> 1️⃣ Seguí a conociendo.ba
-> 2️⃣ Dale like ❤️ a esta publicación.
-> 3️⃣ Etiquetá en comentarios a todos los amigos con los que compartirías este regalo. Cuantos más comentarios, más chances de ganar!
-> ✨ Opcional: Si te copa, compartí este Reel en tus historias y etiquetanos.
-> ✨ Opcional: S…
-
-### 2026-12-31 · https://www.instagram.com/p/Dhnubo1EbAq/
-- Lugares: Parque de Innovación, Av. Udaondo 1053, Núñez (cerca de la cancha de River)
-- Dice gratis (confirmarlo en la fuente).
-
-> Ya fueron a ver el árbol de luces gigante de Buenos Aires con los colores de Navidad? 🎄✨
-> Se llama Arbórea Magna, mide 34 metros (como un edificio de 11 pisos!) y cuando cae el sol se enciende con 754 luces LED. Un planazo para cerrar el año ❤️💚
-> Es una obra de la artista rosarina Nicola Costantino, en homenaje a todos los árboles del universo.
-> 📍 Parque de Innovación, Av. Udaondo 1053, Núñez (cerca de la cancha de River)
-> 🕐 Abierto las 24 hs
-> 🌙 Vayan al anochecer para verla iluminada
-> 🎟️ Gratis
-> #BuenosAires #ArbóreaMagna #Navidad #ConociendoBA
-
-### 2026-12-30 · https://www.instagram.com/p/DhmI7V5ka4J/
-
-> Qué linda tradición porteña que ya no existe… 🥹📄
-> Durante décadas, cada último día hábil del año, el microcentro de Buenos Aires se llenaba de una lluvia de papelitos. Los empleados de oficinas y bancos abrían las ventanas y tiraban agendas viejas, calendarios, planillas, rollos de calculadora y todo ese papel acumulado durante el año para despedir el trabajo y darle la bienvenida a uno nuevo.
-> Una postal muy porteña que teñía de blanco las calles y que muchos esperaban para salir a mirar.
-> En diciembre de 2012, el Gobierno de la Ciudad pidió que fuera la última vez que se realizara esta tradic…
-
-### 2026-12-29 · https://www.instagram.com/reel/DhjglhdRkAu/
-
-> Buenos Aires ❤️
-
-### 2026-12-29 · https://www.instagram.com/p/Dhjd6g-Eehi/
-- Lugares: DOT Baires Shopping, Vedia 3600
-- Fechas que menciona: 6 de enero, 31 de diciembre, 1 de enero
-
-> Navidad mágica en el DOT ⚡🎄
-> Ya les mostramos el reel, y ahora les compartimos algunas fotos de nuestro finde en el DOT Baires Shopping, con todo lo que armaron de Harry Potter 📸
-> Si todavía no fueron, hay tiempo hasta el 6 de enero. Ojo, que cambiaron los horarios:
-> 🗓️ Hasta el 6 de enero: de 16 a 22 h
-> 🗓️ 31 de diciembre: de 13 a 17 h
-> ❌ 1 de enero: cerrado
-> 📍 DOT Baires Shopping, Vedia 3600
-> Guardate este post y etiquetá con quién te gustaría ir 👇
-> #HarryPotter #DOTBaires #NavidadMágica #BuenosAires #ConociendoBA
-
-## @baires.secreta (Meta)
-
-### 2026-12-31 · https://www.instagram.com/p/DhoGmnRjXmz/
+### 2026-12-31 · https://www.instagram.com/reel/DhoDJYAOk_3/
 - Fechas que menciona: 1 de enero
 
-> 📆 Este 1 de enero cae viernes y es feriado. A pesar de eso, y de que muchos lugares están cerrados, siempre hay algo que podés hacer en Buenos Aires😎
+> 🎊 REEL INFORMATIVO ✨️ Uno de los mensajes que más me está llegando estos días es ¿Dónde se puede recibir el Año Nuevo en la Ciudad de Buenos Aires? La respuesta hace unas temporadas es Puerto Madero y el Puente de la Mujer, y así lo retraró el 1 de enero del 24 frolov__arseniy ... ¿Alguna vez asistieron?
+> 🎉 ¿Qué otros lugares conocen para dirigirnos el 31 a la noche? La zona de Plaza Armenia y Plaza Serrano en Palermo también es un gran sitio. Si quieren sumen sus experiencias así aprovechamos todos.
+> 🎆 Tengan en cuenta que no hay un punto organizado por la Ciudad, todo son autogestionados po…
 
-### 2026-12-31 · https://www.instagram.com/reel/Dhm9th3BTo0/
-- Fechas que menciona: este fin de semana
+### 2026-12-31 · https://www.instagram.com/p/DhnafgtOUP9/
 
-> ¡Primer fin de semana de enero! 😎💞⁠
-> ⁠
-> Te contamos qué podés hacer en Buenos Aires este fin de semana para disfrutar estar al aire libre👇⁠
-> ⁠
-> Si no te alcanza, tenés muchas más propuestas en bairessecreta.com 🤓
+> ✨️ 365/365, llegamos, seguimos ✨️
+> ⚡️Una fotito de hace un tiempo atrás que vale la pena retomar en esta última jornada del 2026, obra de bih_art.
+> #2026 #BuenosAires #Argentina
 
-### 2026-12-30 · https://www.instagram.com/p/Dhk8HlhGwQu/
-- Fechas que menciona: 6 de enero, hoy
-
-> Si querés donar en Buenos Aires para los inundados del Litoral, la campaña de River Plate con Red Solidaria termina este miércoles 30.
-> Hay más de 20.000 personas evacuadas o desplazadas, y la emergencia hídrica alcanza a Formosa, Corrientes, Chaco, Santa Fe, Entre Ríos y Misiones.
-> Podés acercar agua mineral, alimentos no perecederos, artículos de higiene personal, productos de limpieza y colchones. No hace falta que cubras toda la lista.
-> Dónde: Estadio Monumental, Av. Figueroa Alcorta 7597, en Núñez.
-> Cuándo: hoy, de 14 a 19.
-> En Rosario, Newell's Old Boys recibe agua, alimentos no perecederos y…
-
-### 2026-12-30 · https://www.instagram.com/p/DhkQZiRnk1t/
-- Lugares: Cerrados: Jardín Botánico, Ecoparque, museos, Planetario, Teatro Colón y bibliot…
-- Fechas que menciona: 31/12, 1/1
-
-> Si pensabas sacar la basura el 31 a la noche, guardala: el jueves 31/12 en Buenos Aires no pasa el camión y el subte corta a las 21.30.
-> 🚇 31/12: subte de 6 a 21.30 y premetro de 6 a 21. El 1/1 rige horario de feriado: subte de 8 a 22.
-> 🗑️ El 1/1 la recolección es normal: bolsas afuera de 19 a 21.
-> 📍 Cerrados: Jardín Botánico, Ecoparque, museos, Planetario, Teatro Colón y bibliotecas públicas.
-> Más en la BIO y en bairessecreta.com 💥
-> #noticias
-
-### 2026-12-29 · https://www.instagram.com/p/DhjE_LSlCeK/
-- Lugares: Perú 1182: 9.000 m² en dos edificios, uno de ellos con más de cien años.
-
-> ¿Te imaginás un museo en San Telmo donde la muestra sigue cuando te vas a dormir? 🎨
-> FAC (Fábrica de Arte Contemporáneo) va a tener videoarte, fotografía, instalaciones y performance. Y en Renoma Buenos Aires Hotel & Residences, 83 habitaciones con intervenciones artísticas. Todo menos aburrido.
-> 📍 Perú 1182: 9.000 m² en dos edificios, uno de ellos con más de cien años.
-> 🗓️ Andá agendando: esperan abrir en febrero o el primer trimestre de 2027.
-> Más info en el enlace de la BIO y en bairessecreta.com ⭐✨
-> #exposiciones
-
-### 2026-12-29 · https://www.instagram.com/p/Dhh-wu3nYpK/
+### 2026-12-29 · https://www.instagram.com/p/DhjBNDRmo1_/
 - Dice gratis (confirmarlo en la fuente).
 
-> 🎬Las noches de mucho calor, mejor estar afuera. Ver cine al aire libre bajo las estrellas puede ser tu salida o cita ideal en estas terrazas con clásicos de culto, pizza, tragos y ciclos gratuitos 👇Más info en la BIO y en bairessecreta.com👇
-> .
-> #thecinemacompany #cinealairelibre #verano #quehacer #buenosaires
+> ✨️ Vacaciones de Verano en la Ciudad, les comparto algunos de mis Museos preferidos. Si bien los hay de todo tipo y son muchísimo, les dejo 20 que los pueden descubrir con sus @ para que vean actividades que realizan, además días, horarios, aranceles de entrada, si corresponde, ya que los hay también gratuitos y/o con bono contribución... Cuál sumarían???
+> 1️⃣ El MuseoDecorativo se encuentra en Av. del Libertador 1902, en el barrio de de Palermo.
+> 2️⃣ El MuseoFernandezBlanco, se encuentra en Suipacha 1422, en el barrio de Retiro.
+> 3️⃣ El MuseoCasaRojas, se encuentra en Charcas 2837, en el barrio …
 
-## @paseando.en.ba (Meta)
+## @modoturista (Meta)
 
-### 2026-12-29 · https://www.instagram.com/reel/DhjjEg8BJdb/
-- Fechas que menciona: mañana
+### 2026-12-29 · https://www.instagram.com/reel/DhjBpvtBgj1/
 
-> Que dicen le mando a la marca o vuelvo mañana sola?
+> NO VAYAS A BRASIL SIN SABER ESTO
+> 👀✈️‼️🇧🇷💰
+> Hay detalles que quizás no conocías y que pueden hacerte ahorrar plata y más de un dolor de cabeza. 😩
+> 👉🏻1. Algunas ciudades cobran una tasa llamada TPA por ingresar en auto, como Bombinhas y Porto Seguro.
+> 👉🏻2. En Brasil casi todo se paga con PIX, conectala a cualquier billetera y llevá una tarjeta física por las dudas.
+> 👉🏻3. Si viajás en Uber, chequeá que el conductor cierre el viaje en la aplicación para evitar cargos de más.
+> 👉🏻4.  Antes de meterte al mar, consultá el mapa oficial de balneabilidad para asegurarte de que la playa esté habil…
 
-## @timeout.buenosaires (Meta)
+## @destino.baires (Meta)
 
-### 2026-12-31 · https://www.instagram.com/p/Dhna1buGNEH/
+### 2026-12-30 · https://www.instagram.com/reel/Dhl6GRfJYY-/
+- Lugares: Bartolomé Mitre 1523.
 
-> ¡Qué año compartimos! 🥂
-> En 2026 descubrimos lugares, viajamos, entrevistamos a grandes figuras y celebramos la gastronomía porteña. Pero hubo algo que hizo especiales todas esas historias: ustedes.
-> Nos acompañaron en la primera edición de los Premios Time Out Buenos Aires | Comer y Beber, participaron eligiendo sus favoritos, guardaron nuestras guías, leyeron nuestras notas y compartieron los contenidos que más les gustaron.
-> 👉 Deslizá para revivir algunos de los grandes momentos de este año.
-> 💬 Ahora queremos saber: ¿qué lugares deberíamos descubrir, qué listas te gustaría que hagamos y a qu…
+> La Ciudad de Buenos Aires tiene hermosas basílicas, y una de ellas es la Basílica Nuestra Señora de la Piedad, donde descansan los restos de Mama Antula, la primera santa nacida en Argentina.
+> basilicalapiedad
+> Ya la conocias?
+> 📍Bartolomé Mitre 1523.
 
-### 2026-12-30 · https://www.instagram.com/p/DhUBJXzSoy5/
+### 2026-12-29 · https://www.instagram.com/reel/DhjQdcRpAqT/
+- Lugares: Casa República – Florida 460, Microcentro. · Trade Sky Club – Av. Juan B. Justo 1517, Palermo. · Mansión Mihura – Av. General Las Heras 1725, Recoleta. · Baires Grill – Alicia Moreau de Justo 740, Puerto Madero.
 
-> En Argentina, la idea de “playa” puede tomar muchas formas: una costa de lago rodeada de bosque, un río entre sierras, un embalse frente a la montaña o una extensa bahía patagónica. Y muchas veces, los lugares menos conocidos son los que terminan sorprendiendo más.
-> Desde Punta Perdices, con sus aguas turquesas, hasta Playa Yuco, entre coihues y montañas; desde las playas serranas de Córdoba hasta los paisajes de Potrerillos y El Doradillo, hay rincones muy distintos para cambiar la clásica postal de verano.
-> 🏖️ Guardá esta lista para tu próximo viaje y descubrí 10 playas poco conocidas que mue…
+> INFO PARA GUARDAR…
+> Estas fueron algunas de las aperturas en Buenos Aires que más nos gustaron este año:
+> 📍Casa República – Florida 460, Microcentro.
+> Gastronomía, librería y visitas guiadas en un palacio histórico.
+> casarepublica.arg
+> 📍Trade Sky Club – Av. Juan B. Justo 1517, Palermo.
+> Un nuevo rooftop ubicado en el piso 28.
+> trade.skyclub
+> 📍Mansión Mihura – Av. General Las Heras 1725, Recoleta.
+> Un espacio que reúne dos restaurantes y dos bares dentro de Recoleta Grand Hotel, de la mano de Maxi Matsumoto.
+> mansionmihura recoletagrandhotel bymoto
+> 📍Baires Grill – Alicia Moreau de Justo 740, Puerto M…
 
-### 2026-12-29 · https://www.instagram.com/p/DhiR3TFGKRv/
+## @todomundosantelmo (Meta)
 
-> La temporada teatral 2027 llega con propuestas para todos los gustos y en tres de los destinos más elegidos para las vacaciones. Hay comedias, dramas, musicales, historias familiares y grandes figuras que vuelven a encontrarse con el público 🎭
-> 🎟️ En Buenos Aires, Oscar Martínez regresa a los escenarios argentinos después de 14 años con Madame Bovary soy yo. Adrián Suar, Fernán Mirás y Carla Peterson protagonizan Sottovoce, mientras que Darío Grandinetti se mete en el universo de El escritor de todas las cosas.
-> 🌊 En Mar del Plata, la programación combina humor y emoción: desde los enredos de…
+### 2027-01-01 · https://www.instagram.com/reel/Dhqw8GZiGLS/
 
-## @turismobuenosairesok (Meta)
-
-### 2026-12-31 · https://www.instagram.com/reel/DhoQGGVsMaW/
-
-> ¡Feliz 2027! ✨🥂
-> Gracias por recorrer la Ciudad con nosotros. Que el año que empieza venga lleno de viajes, encuentros y rincones por descubrir.
-> Nosotros ya elegimos dónde vivirlo. ¿Y vos? 🤍
-> Buenos Aires, abierta todo el año.
-
-## @buenosaires (Meta)
-
-### 2026-12-31 · https://www.instagram.com/reel/Dhox1PzxSiS/
-
-> ¡Feliz año nuevo! ✨
-
-### 2026-12-31 · https://www.instagram.com/reel/DhnijaNvsnb/
-
-> Próxima estación: 2027
-
-### 2026-12-30 · https://www.instagram.com/reel/DhlkqH9RZtm/
-
-> Diciembre en la Ciudad ✨❤️
-
-### 2026-12-29 · https://www.instagram.com/reel/DhjQ7kYvFzk/
-
-> La Arbórea Magna ilumina el Parque de Innovación 🌇✨
-> ¿Ya lo visitaste?
+> ¡3, 2, 1… Feliz 2027! 🥂 Entre abrazos, brindis y al ritmo del son cubano, así recibimos el año frente a Plaza Dorrego. ¡Qué manera de bailar y divertirnos juntos!
+> Gracias a todos los que eligieron compartir la Navidad y el Año Nuevo con nosotros en Todo Mundo! ✨
+> Gracias a todo el equipo de Todo Mundo! por el cariño que pusieron en cada detalle de estas dos noches 🧡 Y un agradecimiento muy especial a los músicos y bailarines que nos acompañaron en estas fiestas!! efracuba.luismina romina_segui
+> Les deseamos un 2027 lleno de salud, alegrías y muchos motivos para celebrar.
+> ¡Que este año nos vuel…

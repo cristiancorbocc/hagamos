@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01",
+ "actualizado": "2027-01-02",
  "ventanaDias": 14,
  "posts": {
   "DhbyWGcEqfs": {
@@ -84,30 +84,12 @@
     "teatrina-1t31es2"
    ]
   },
-  "DhFe4_0SWd3": {
-   "handle": "cinearte.cacodelphia",
-   "fecha": "2026-12-18",
-   "interacciones": 3,
-   "ids": [
-    "teatrina-11dp5dk"
-   ]
-  },
   "DhfzPCKkRai": {
    "handle": "elrecoleta",
    "fecha": "2026-12-28",
    "interacciones": 574,
    "ids": [
     "cur-homenaje-renata-schussheim-recoleta-2026"
-   ]
-  },
-  "DhG2ABkPQwr": {
-   "handle": "vivoenpalermo_",
-   "fecha": "2026-12-18",
-   "interacciones": 1253,
-   "ids": [
-    "tba-1a36w6l",
-    "tba-182vmgv",
-    "cur-un-sueno-navideno-colon-2026"
    ]
   },
   "DhgayA-DKO2": {
@@ -118,22 +100,6 @@
     "tba-viva-frida-sbvwk",
     "teatrina-frida-naturaleza-viva-1tc5izt",
     "cur-viva-frida-malba-2026"
-   ]
-  },
-  "DhGdNQzBrIm": {
-   "handle": "vamos_gratis",
-   "fecha": "2026-12-18",
-   "interacciones": 3553,
-   "ids": [
-    "entradasba-el-cascanueces-4gysyu"
-   ]
-  },
-  "DhGfQ7BMfuK": {
-   "handle": "lavirutatangoclub",
-   "fecha": "2026-12-18",
-   "interacciones": 322,
-   "ids": [
-    "hoymilonga-jcp1r5"
    ]
   },
   "Dhgg_-JG6bw": {
@@ -160,43 +126,6 @@
     "tba-viva-frida-sbvwk",
     "teatrina-frida-naturaleza-viva-1tc5izt",
     "cur-viva-frida-malba-2026"
-   ]
-  },
-  "DhGqyO5kfjh": {
-   "handle": "museomalba",
-   "fecha": "2026-12-18",
-   "interacciones": 828,
-   "ids": [
-    "teatrina-j9v4yk",
-    "teatrina-eywut1"
-   ]
-  },
-  "DhGXP-HMW_3": {
-   "handle": "vamos_gratis",
-   "fecha": "2026-12-18",
-   "interacciones": 36991,
-   "ids": [
-    "entradasba-el-cascanueces-4gysyu"
-   ]
-  },
-  "DhHC8O0h85m": {
-   "handle": "vivoenpalermo_",
-   "fecha": "2026-12-18",
-   "interacciones": 220,
-   "ids": [
-    "tba-1a36w6l",
-    "tba-182vmgv",
-    "cur-un-sueno-navideno-colon-2026"
-   ]
-  },
-  "DhHFHf1h5l4": {
-   "handle": "vivoenpalermo_",
-   "fecha": "2026-12-18",
-   "interacciones": 337,
-   "ids": [
-    "tba-1a36w6l",
-    "tba-182vmgv",
-    "cur-un-sueno-navideno-colon-2026"
    ]
   },
   "DhiR3TFGKRv": {
@@ -495,9 +424,9 @@
   "DhNZcQKM7W9": {
    "handle": "vamos_gratis",
    "fecha": "2026-12-21",
-   "interacciones": 9909,
+   "interacciones": 9956,
    "ids": [
-    "entradasba-el-cascanueces-4gysyu"
+    "tba-el-cascanueces-1f7xbca"
    ]
   },
   "DhNzoMTkcwK": {
