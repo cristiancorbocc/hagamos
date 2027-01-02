@@ -180,16 +180,16 @@
         "fin": "@duelo",
         "chips": [
           {
+            "t": "CERCA DEL OBELISCO",
+            "en": "@b:Corrientes"
+          },
+          {
             "t": "FUGAZZETA",
             "en": "@b:fugazzeta"
           },
           {
             "t": "AL MOLDE O PIEDRA",
             "en": "@b:molde"
-          },
-          {
-            "t": "CERCA DEL OBELISCO",
-            "en": "@b:Obelisco"
           }
         ],
         "planos": [

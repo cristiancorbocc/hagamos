@@ -10,6 +10,7 @@ import { frasesVedadas } from '../../scripts/social/validate.mjs';
 import { EXCLUIDOS, FAMOSOS } from '../juegos/famosos';
 import MAPA from '../../remotion/moldes/datos/barrios-svg.json';
 import { llano } from '../../remotion/moldes/src/barrioLlano';
+import { anchoDe, tamQueEntra } from '../../remotion/moldes/src/anchoArchivo';
 
 /** 90 días seguidos, como los va a armar el robot. */
 const dias = () => {
@@ -73,5 +74,12 @@ describe('Famoso por barrio, una pieza por día (dueño, 29/12/2026)', () => {
     for (const { fecha, pieza } of todos) expect(problemasDeDetalles(`${fecha}-6`, pieza, conCorte)).toEqual([]);
     const musicaUsada = Object.fromEntries(MUSICA.map((m: string, i: number) => [m, i === 4 ? '2026-12-01' : '2026-12-29']));
     expect(armarFamoso({ fecha: '2027-01-01', hora: '15:30', stem: 'x', musicaUsada }).pieza.musica.titulo).toBe(MUSICA[4]);
+  });
+  it('ningún nombre ni barrio se sale del cuadro (03/01/2027: «Alejandro» salía sin la última letra)', () => {
+    expect(anchoDe('ALEJANDRO', 150, -5)).toBeGreaterThan(936);
+    for (const f of FAMOSOS) {
+      for (const w of f.nombre.split(' ')) expect(anchoDe(w, tamQueEntra(w, 150, 936, -5), -5), w).toBeLessThanOrEqual(936);
+      if (f.barrio) expect(tamQueEntra(f.barrio, 130, 936, -4), f.barrio).toBeGreaterThan(60);
+    }
   });
 });
