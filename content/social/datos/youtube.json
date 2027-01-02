@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2027-01-02T09:28:37.831Z",
+  "fetchedAt": "2027-01-02T11:01:18.923Z",
   "account": {
-    "viewCount": "18760",
+    "viewCount": "19009",
     "subscriberCount": "29",
     "hiddenSubscriberCount": false,
-    "videoCount": "191"
+    "videoCount": "192"
   },
   "videos": [
+    {
+      "id": "4Bv7-gWu-0s",
+      "title": "Adrenalina en Buenos Aires: 3 planes distintos para hoy #Shorts",
+      "publishedAt": "2027-01-02T11:00:58Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "0oTtiEAcGY0",
       "title": "3 planes gratis para el finde largo en Buenos Aires #Shorts",
@@ -45,7 +56,7 @@
       "title": "¿Cena con empanadas o magia? 2 planes distintos #Shorts",
       "publishedAt": "2027-01-01T18:30:48Z",
       "privacy": "public",
-      "viewCount": "7",
+      "viewCount": "8",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -122,7 +133,7 @@
       "title": "4 fiestas en Buenos Aires para la madrugada de Año Nuevo #Shorts",
       "publishedAt": "2026-12-31T18:32:04Z",
       "privacy": "public",
-      "viewCount": "432",
+      "viewCount": "433",
       "likeCount": "8",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "132",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "37YuKwCPtqg",
-      "title": "3 rarezas de Buenos Aires para ver gratis del 1 al 3 de enero #Shorts",
-      "publishedAt": "2026-12-30T11:01:00Z",
-      "privacy": "public",
-      "viewCount": "21",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
