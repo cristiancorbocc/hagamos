@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2027-01-02T01:00:38.854Z",
+  "fetchedAt": "2027-01-02T01:14:16.468Z",
   "account": {
     "viewCount": "18760",
     "subscriberCount": "29",
     "hiddenSubscriberCount": false,
-    "videoCount": "190"
+    "videoCount": "191"
   },
   "videos": [
     {
       "id": "0oTtiEAcGY0",
       "title": "3 planes gratis para el finde largo en Buenos Aires #Shorts",
-      "publishedAt": "2027-01-02T01:00:27Z",
+      "publishedAt": "2027-01-02T01:00:57Z",
       "privacy": "public",
       "viewCount": "0",
       "likeCount": "0",
@@ -23,7 +23,7 @@
       "title": "Año Nuevo en Buenos Aires: 3 planes distintos de noche #Shorts",
       "publishedAt": "2027-01-01T23:30:45Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "2",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
