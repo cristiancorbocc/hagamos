@@ -1292,12 +1292,12 @@
     },
     "Barrios": {
      "n": 11,
-     "seguidores": 1532,
+     "seguidores": 1540,
      "indice": 1.36
     },
     "Agenda": {
      "n": 10,
-     "seguidores": 556,
+     "seguidores": 557,
      "indice": 0.68
     },
     "Entretenimiento": {
@@ -1319,17 +1319,17 @@
    "turnos": {
     "noche": {
      "n": 85,
-     "seguidores": 7785,
+     "seguidores": 7786,
      "indice": 0.96
     },
     "tarde": {
      "n": 60,
-     "seguidores": 5906,
+     "seguidores": 5913,
      "indice": 1.03
     },
     "mañana": {
      "n": 38,
-     "seguidores": 3796,
+     "seguidores": 3797,
      "indice": 1.04
     }
    },
@@ -1611,7 +1611,7 @@
     },
     "barrio-que-no × Barrios": {
      "n": 8,
-     "seguidores": 1315,
+     "seguidores": 1316,
      "indice": 1.52
     },
     "a-o-b × Paseos": {
@@ -1631,7 +1631,7 @@
     },
     "arma-tu-salida × Agenda": {
      "n": 2,
-     "seguidores": 444,
+     "seguidores": 445,
      "indice": 1.53
     },
     "barrio-que-no × San Telmo": {
@@ -1641,8 +1641,8 @@
     },
     "sin-molde × Barrios": {
      "n": 3,
-     "seguidores": 217,
-     "indice": 0.88
+     "seguidores": 224,
+     "indice": 0.89
     },
     "a-o-b × Entretenimiento": {
      "n": 1,
