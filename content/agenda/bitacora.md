@@ -35,13 +35,14 @@ Desde el 02/01/2027:
 - Muy Martes Tango: se ve `cur-milonga-muy-martes-tango` (hasta el 20/01/2027); queda oculta `hoymilonga-4wnhzz` (hasta el 05/01/2027).
 - La Yuyú Milonga Informal: se ve `cur-milonga-la-yuyu-milonga-informal` (hasta el 20/01/2027); queda oculta `hoymilonga-sh8vq3` (hasta el 05/01/2027).
 - Tangótica: se ve `teatrina-tangotica-h0m0gf` (hasta el 26/01/2027); queda oculta `cur-milonga-tangotica-milonga` (hasta el 20/01/2027).
-- Milonga Cachirulo: se ve `cur-milonga-milonga-cachirulo` (hasta el 20/01/2027); queda oculta `hoymilonga-j3ty4s` (hasta el 05/01/2027).
+- Milonga Cachirulo: se ve `cur-milonga-milonga-cachirulo` (hasta el 20/01/2027); queda oculta `hoymilonga-j3ty4s` (hasta el 09/01/2027).
 - Río de Tango: se ve `cur-milonga-rio-de-tango` (hasta el 20/01/2027); queda oculta `hoymilonga-12myk03` (hasta el 05/01/2027).
 - La Cachivachería Milonga: se ve `cur-milonga-la-cachivacheria-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-la-cachivacheria-ckah6t` (hasta el 06/01/2027).
 - Barajando: se ve `cur-milonga-barajando-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-barajando-vzspro` (hasta el 03/01/2027).
 - La Previa de los Jueves: se ve `cur-milonga-la-previa-de-los-jueves` (hasta el 20/01/2027); queda oculta `hoymilonga-la-previa-de-los-jueves-1bdomt1` (hasta el 07/01/2027).
 - Maldita Milonga: se ve `cur-milonga-maldita-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-maldita-milonga-1cruyzg` (hasta el 07/01/2027).
 - Milonga en Lo de Balmaceda: se ve `cur-milonga-milonga-lo-de-balmaceda` (hasta el 20/01/2027); queda oculta `hoymilonga-ptay77` (hasta el 07/01/2027).
+- La Glorieta de Versailles: se ve `cur-milonga-la-glorieta-de-versailles` (hasta el 20/01/2027); queda oculta `hoymilonga-milonga-en-la-glorieta-de-versailles-qjlv6j` (hasta el 03/01/2027).
 - La Porteña Milonga: se ve `cur-milonga-la-portena-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-1s5qlrq` (hasta el 03/01/2027).
 - Milonga La Chiflada: se ve `cur-milonga-milonga-la-chiflada` (hasta el 20/01/2027); queda oculta `hoymilonga-1g5el61` (hasta el 03/01/2027).
 - Milonga Sueño Porteño: se ve `cur-milonga-milonga-sueno-porteno` (hasta el 20/01/2027); queda oculta `hoymilonga-8ysxsw` (hasta el 03/01/2027).

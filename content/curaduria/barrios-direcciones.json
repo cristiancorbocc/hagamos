@@ -164,6 +164,11 @@
   "lat": -34.553507,
   "lng": -58.497273
  },
+ "avenida federico lacroze 3130": {
+  "barrio": "Colegiales",
+  "lat": -34.577403,
+  "lng": -58.448994
+ },
  "avenida federico lacroze 3555": {
   "barrio": "Chacarita",
   "lat": -34.581134,
@@ -280,6 +285,11 @@
   "lat": -34.623114,
   "lng": -58.371869
  },
+ "colombres 764": {
+  "barrio": "Boedo",
+  "lat": -34.621972,
+  "lng": -58.417956
+ },
  "defensa 1100": {
   "barrio": "San Telmo",
   "lat": -34.620576,
@@ -301,6 +311,7 @@
   "lng": -58.371206
  },
  "doctor romulo naon 3023": null,
+ "doctor romulo naon 3029": null,
  "doctor tomas manuel de anchorena 647": {
   "barrio": "Balvanera",
   "lat": -34.601795,
@@ -371,6 +382,7 @@
   "lat": -34.65154,
   "lng": -58.526891
  },
+ "juan manuel de rosas 1043": null,
  "jufre 160": {
   "barrio": "Villa Crespo",
   "lat": -34.597669,
@@ -470,6 +482,11 @@
   "barrio": "Puerto Madero",
   "lat": -34.605965,
   "lng": -58.364336
+ },
+ "quito 4231": {
+  "barrio": "Almagro",
+  "lat": -34.617005,
+  "lng": -58.42638
  },
  "riobamba 345": {
   "barrio": "Balvanera",
