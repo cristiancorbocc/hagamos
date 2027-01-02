@@ -3,7 +3,7 @@
   "publishAt": "20:30",
   "pillar": "Entretenimiento",
   "molde": "arma-tu-salida",
-  "estilo": "noche",
+  "estilo": "papel",
   "music": "ninguna",
   "mundo": "noche",
   "youtube": {
@@ -110,14 +110,14 @@
     "fecha": "2027-01-02"
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "familia": "B",
+    "variante": "tipo-papel"
   },
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 3,
-    "total": 4,
+    "posicion": 5,
+    "total": 6,
     "rol": "sigue"
   }
 }

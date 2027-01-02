@@ -1,0 +1,345 @@
+{
+ "stem": "2027-01-04-7",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Groove Grove",
+  "credito": "Música: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://linda.buenosaires.gob.ar/eventos/paseo-ambiental-del-sur (oficial, Gobierno de la Ciudad; verificada por la curaduría y reimportada a la agenda el 25/12/2026, leída 02/01/2027 en content/curated-events.json porque la página no abre desde el entorno: Paseo Ambiental del Sur, visita guiada al aire libre por humedales, flora nativa, huertas y energías renovables, Centro de Información y Formación Ambiental, Pasaje Islas Malvinas 40, Villa Soldati; martes 5 a viernes 8 de enero de 2027, a las 9:30 y 10:30 h; «sin costo, con inscripción previa»; se suspende por lluvia)",
+  "https://linda.buenosaires.gob.ar/eventos/las-tres-ecologias-taller-de-serigrafia-artesanal (oficial, Gobierno de la Ciudad; datos de la agenda importada el 02/01/2027 en content/events.json porque la página no abre desde el entorno: Las tres ecologías, taller de serigrafía artesanal con la artista visual y serigrafista Lucía Bouzada, inspirado en la exposición Bosques Umbral, Museo Moderno, Av. San Juan 350, San Telmo; viernes 8 de enero de 2027, 17 h; gratuito en la agenda)",
+  "https://www.espaciomemoria.ar/visitanos/ (oficial, Espacio Memoria y Derechos Humanos, leída 02/01/2027: «Entrada libre y gratuita»; Visitas guiadas «Recorrido Histórico» por el predio de la ex ESMA, centrado en su funcionamiento como centro clandestino de detención y su recuperación como espacio para la memoria; Museo Sitio de Memoria, Av. del Libertador 8151, Núñez; «Visitas guiadas sábados a las 11 y las 14 h con cupo y sin reserva previa»)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES GRATIS",
+   "ESTA SEMANA"
+  ],
+  "en": [
+   "tres",
+   "planes"
+  ],
+  "sello": "SIN PAGAR ENTRADA",
+  "enSello": "entrada",
+  "fecha": "5 AL 9 DE ENERO"
+ },
+ "anclas": {
+  "dias": [
+   "martes",
+   "viernes",
+   "sábado"
+  ],
+  "tres": "Los",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / con cuál arrancás."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "pa1": {
+   "file": "Foto PAS Paseo Ambiental del Sur.jpg",
+   "ve": "Vista aérea de día del Paseo Ambiental del Sur: canteros de huerta, pérgola, paneles solares y el edificio del centro, todo al aire libre y en uso"
+  },
+  "pa2": {
+   "file": "Huerta 1 0 Paseo Ambiental del Sur.jpg",
+   "ve": "Huerta con canteros de piedra y verduras, pérgola de madera y edificios al fondo, de día con cielo despejado, en uso"
+  },
+  "mo1": {
+   "file": "MAMBA, San Telmo.jpg",
+   "ve": "Fachada de ladrillo del Museo de Arte Moderno sobre Av. San Juan con sus carteles rosas, de día, abierto"
+  },
+  "mo2": {
+   "file": "Ampliación MAMBA 2018 (09).jpg",
+   "ve": "Escaleras de mármol iluminadas dentro del Museo Moderno, vista desde arriba, museo en uso"
+  },
+  "es1": {
+   "file": "Espacio Memoria y DDHH - Ex Casino de Oficiales 1.JPG",
+   "ve": "Edificio blanco de la ex ESMA con parque y cedros, camino de entrada, de día, espacio abierto y en uso"
+  },
+  "es2": {
+   "file": "Editaton para la memoria (17).JPG",
+   "ve": "Patio y edificios de la ex ESMA vistos de día con sol, una persona caminando, sin obras ni carteles"
+  }
+ },
+ "dias": [
+  {
+   "dia": "MARTES",
+   "corto": "MAR",
+   "num": "5",
+   "lugar": "Paseo Ambiental / del Sur",
+   "barrio": "Villa Soldati",
+   "que": "Caminata por huertas y humedales",
+   "nota": "A LA MAÑANA",
+   "punto": [
+    -34.66427,
+    -58.46471
+   ],
+   "claves": [
+    "Soldati",
+    "huertas"
+   ],
+   "evento": "cur-paseo-ambiental-del-sur",
+   "planos": [
+    {
+     "foto": "pa1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "pa2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "pa1",
+     "a": {
+      "x": 0.6,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "VIERNES",
+   "corto": "VIE",
+   "num": "8",
+   "lugar": "Museo / Moderno",
+   "barrio": "San Telmo",
+   "que": "Taller de serigrafía",
+   "nota": "DE TARDE",
+   "punto": [
+    -34.62191,
+    -58.37052
+   ],
+   "claves": [
+    "serigrafía",
+    "Moderno"
+   ],
+   "evento": "linda-las-tres-ecologias-taller-de-serigrafia-artesanal-191pp6o",
+   "planos": [
+    {
+     "foto": "mo1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.9
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.7
+     }
+    },
+    {
+     "foto": "mo2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "mo1",
+     "a": {
+      "x": 0.3,
+      "y": 0.5,
+      "w": 0.6
+     },
+     "b": {
+      "x": 0.3,
+      "y": 0.5,
+      "w": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "9",
+   "lugar": "Museo Sitio / de Memoria ESMA",
+   "barrio": "Núñez",
+   "que": "Visita guiada por la ex ESMA",
+   "punto": [
+    -34.53668,
+    -58.46532
+   ],
+   "claves": [
+    "ESMA",
+    "Núñez"
+   ],
+   "evento": "cur-visita-guiada-museo-sitio-memoria-esma",
+   "planos": [
+    {
+     "foto": "es1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "es2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "es1",
+     "a": {
+      "x": 0.6,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ],
+   "nota": "11 Y 14 H"
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Tenés ganas de salir pero no de gastar? Acá van tres planes gratis para esta semana, sin pagar entrada."
+  },
+  {
+   "k": "dom",
+   "texto": "El martes cinco, desde las nueve y media de la mañana, el Paseo Ambiental del Sur, en Villa Soldati, te lleva a caminar al aire libre entre huertas, humedales y flora nativa, con inscripción previa."
+  },
+  {
+   "k": "mar",
+   "texto": "El viernes ocho, a las cinco de la tarde, el Museo Moderno, en San Telmo, te deja probar la serigrafía en un taller con la artista Lucía Bouzada."
+  },
+  {
+   "k": "jue",
+   "texto": "Y el sábado nueve, a las once o a las dos de la tarde, hay visita guiada por el predio de la ex ESMA, en Núñez, por orden de llegada y con cupo."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres son gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos con cuál arrancás."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Cómo salís sin gastar un peso? Te dejo tres planes gratis para esta semana, sin pagar entrada."
+    },
+    {
+     "k": "dom",
+     "texto": "El martes cinco, desde las nueve y media de la mañana, andá al Paseo Ambiental del Sur, en Villa Soldati: una caminata al aire libre entre huertas, humedales y flora nativa, con inscripción previa."
+    },
+    {
+     "k": "mar",
+     "texto": "El viernes ocho, a las cinco de la tarde, seguí en el Museo Moderno, en San Telmo: un taller de serigrafía con la artista Lucía Bouzada."
+    },
+    {
+     "k": "jue",
+     "texto": "Y el sábado nueve, a las once o a las dos de la tarde, cerrá en la ex ESMA, en Núñez, con una visita guiada por orden de llegada y con cupo."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y decime con cuál arrancás."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires esta semana? Acá van tres planes, sin pagar entrada."
+    },
+    {
+     "k": "dom",
+     "texto": "El martes cinco, desde las nueve y media de la mañana, el Paseo Ambiental del Sur, en Villa Soldati, organiza una visita guiada al aire libre por humedales, huertas y flora nativa. Es sin costo y con inscripción previa."
+    },
+    {
+     "k": "mar",
+     "texto": "El viernes ocho, a las cinco de la tarde, el Museo Moderno, en avenida San Juan trescientos cincuenta, San Telmo, tiene un taller de serigrafía artesanal con la artista Lucía Bouzada."
+    },
+    {
+     "k": "jue",
+     "texto": "Y el sábado nueve, a las once o a las dos de la tarde, el Museo Sitio de Memoria ESMA, en Núñez, hace una visita guiada por el predio de la ex ESMA, por orden de llegada y con cupo."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y suscribite."
+    }
+   ]
+  }
+ },
+ "remate": "LOS 3, GRATIS",
+ "sinAlcohol": "Fotos miradas una por una: huerta y edificio del Paseo Ambiental del Sur (canteros, pérgola, paneles solares), fachada de ladrillo y escalera del Museo Moderno, y edificios y patio del Espacio Memoria (ex ESMA). Sin copas, botellas, barras, estantes ni carteles de marcas."
+}

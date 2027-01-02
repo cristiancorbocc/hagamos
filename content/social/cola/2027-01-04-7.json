@@ -1,0 +1,85 @@
+{
+  "date": "2027-01-04",
+  "publishAt": "18:30",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes gratis esta semana en Buenos Aires #Shorts",
+    "description": "Martes 5, desde las 9:30: Paseo Ambiental del Sur, caminata al aire libre por huertas y humedales en Villa Soldati, con inscripción previa. Viernes 8, 17 h: taller de serigrafía en el Museo Moderno (San Telmo). Sábado 9, 11 y 14 h: visita guiada por el predio de la ex ESMA (Núñez), por orden de llegada y con cupo. Los tres son gratis. Confirmalo en la fuente. https://www.chehagamos.com/agenda\n\nMúsica: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "link": "https://www.chehagamos.com/agenda/dia-de-reyes",
+  "piezaDelDueno": {
+    "aprobada": "2027-01-02",
+    "que": "Molde «Gratis y bueno», prueba «gratis-finde-con-eventos»: 3 planes gratis de la agenda para esta semana (Paseo Ambiental del Sur el martes 5, taller de serigrafía en el Museo Moderno el viernes 8 y visita guiada por la ex ESMA el sábado 9).",
+    "musica": "Música: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://linda.buenosaires.gob.ar/eventos/paseo-ambiental-del-sur",
+    "https://linda.buenosaires.gob.ar/eventos/las-tres-ecologias-taller-de-serigrafia-artesanal",
+    "https://www.espaciomemoria.ar/visitanos/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis esta semana",
+      "subtitle": "Del martes 5 al sábado 9 de enero"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Tenés ganas de salir pero no de gastar? Tres planes gratis para esta semana, sin pagar entrada.\n\nMartes 5, desde las 9:30: Paseo Ambiental del Sur, una caminata al aire libre entre huertas, humedales y flora nativa, en Villa Soldati, con inscripción previa.\nViernes 8, 17 h: taller de serigrafía con la artista Lucía Bouzada, en el Museo Moderno, en San Telmo.\nSábado 9, 11 y 14 h: visita guiada por el predio de la ex ESMA, en Núñez, por orden de llegada y con cupo.\n\nGuardalo y contanos con cuál arrancás. Confirmalo en la fuente antes de ir. Más planes gratis: link en el perfil.\n\n#buenosaires #gratis #planes\n\nMúsica: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "Tres planes gratis para esta semana: Paseo Ambiental del Sur en Villa Soldati (martes 5, desde las 9:30, con inscripción previa), taller de serigrafía en el Museo Moderno (viernes 8, 17 h) y visita guiada por la ex ESMA en Núñez (sábado 9, 11 y 14 h). ¿Con cuál arrancás? https://www.chehagamos.com/agenda"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis esta semana",
+    "caption": "3 planes gratis para esta semana en Buenos Aires. Guardalo. Más planes gratis: link en el perfil. #buenosaires #gratis #planes\n\nMúsica: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "dia-habil",
+    "angulo": "Lunes 4 de enero, día hábil: planes gratis para la semana, con el feriado de Reyes el miércoles 6.",
+    "serie": null
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2027-01-02"
+  },
+  "prueba": "gratis-finde-con-eventos",
+  "portada": {
+    "caricatura": {
+      "fondo": "naranja",
+      "encuadre": "uno"
+    }
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

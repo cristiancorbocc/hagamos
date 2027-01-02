@@ -1,0 +1,413 @@
+{
+  "stem": "2027-01-04-4",
+  "molde": "sin-sufrir",
+  "tipo": "segmentos",
+  "componente": "guia",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Chase Pulse",
+    "credito": "Música: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://eurekaleg.com/ (oficial, leída 02/01/2027: Eureka Escape Room, salas de escape en Palermo Hollywood (Humboldt 1917), Palermo Soho (Soler 4545) y Núñez (Av. Cabildo 4585); «un desafío, tu ingenio y 60 minutos para escapar»; salas temáticas como Poltergeist, El Atraco y Duelo de Magos; se reserva desde su web)",
+    "https://resaltar.com.ar/ (oficial, leída 02/01/2027: Re-Saltar, parque de camas elásticas y trampolines en Av. Independencia 4141, Boedo; atracciones para todas las edades, sector exclusivo para chicos de 2 a 5 años, medias antideslizantes obligatorias; recomiendan reservar la entrada online)",
+    "https://www.caba.org.ar/boulder/boulder-parque-chas/ (oficial, leída 02/01/2027: Boulder Parque Chas del Centro Andino Buenos Aires, Bucarelli 1247, Parque Chas; pases, abonos y turnos se reservan en su e-shop)"
+  ],
+  "fotos": {
+    "esc": {
+      "file": "Escape Quest - The Black Widow 1.jpg",
+      "ve": "sala de escape room decorada, sillones y vitrinas, todo de día y en uso; sin alcohol ni carteles"
+    },
+    "tra": {
+      "file": "Superfly Dortmund Trampolinpark.jpg",
+      "ve": "parque de camas elásticas iluminado, en uso, sin marcas ni alcohol"
+    },
+    "bou": {
+      "file": "Man climbing in bouldering gym.jpg",
+      "ve": "muro de boulder con presas de colores y una persona trepando"
+    }
+  },
+  "segmentos": [
+    {
+      "k": "intro",
+      "at": 0,
+      "pad": 0.02,
+      "gap": 0.3,
+      "texto": "¿Querés adrenalina esta semana? Tres planes distintos: Eureka, Re-Saltar y Boulder Parque Chas."
+    },
+    {
+      "k": "uno",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Uno: escapá de una sala temática en Eureka, con sedes en Palermo y Núñez: tenés sesenta minutos para salir."
+    },
+    {
+      "k": "dos",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Dos: saltá en las camas elásticas de Re-Saltar, en Boedo: hay atracciones para todas las edades y se reserva online."
+    },
+    {
+      "k": "tres",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Y tres: trepá muros de boulder en Boulder Parque Chas, en Parque Chas: los turnos se reservan online."
+    },
+    {
+      "k": "yapa",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "De yapa: en los tres podés reservar online, según sus sitios oficiales."
+    },
+    {
+      "k": "fin",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "Se paga la entrada y conviene reservar con tiempo. Mandáselo a quien nunca se anima."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más planes distintos. chehagamos punto com"
+    }
+  ],
+  "drop": "@dos",
+  "corte": {
+    "albus": "senala",
+    "gancho": {
+      "tema": "ADRENALINA EN BA",
+      "lineas": [
+        {
+          "t": "¿QUERÉS",
+          "en": 0
+        },
+        {
+          "t": "ADRENALINA",
+          "en": "@intro:adrenalina"
+        },
+        {
+          "t": "ESTA SEMANA?",
+          "en": "@intro:semana"
+        }
+      ],
+      "tError": "@intro:Eureka",
+      "sello": [
+        "3",
+        "PLANES"
+      ],
+      "planos": [
+        {
+          "src": "@foto:tra",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.85
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.7
+          },
+          "credito": "@credito:tra"
+        },
+        {
+          "src": "@foto:esc",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.75
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.62
+          },
+          "credito": "@credito:esc"
+        }
+      ]
+    },
+    "pasos": [
+      {
+        "n": "1",
+        "t": "@uno",
+        "titulo": [
+          "SALA DE",
+          "ESCAPE"
+        ],
+        "tTitulo": "@uno:escapá",
+        "chips": [
+          {
+            "t": "60 MINUTOS",
+            "en": "@uno:sesenta"
+          },
+          {
+            "t": "SALAS TEMÁTICAS",
+            "en": "@uno:temática"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:esc",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.7
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.58
+            },
+            "credito": "@credito:esc"
+          },
+          {
+            "src": "@foto:esc",
+            "a": {
+              "x": 0.62,
+              "y": 0.5,
+              "w": 0.5
+            },
+            "b": {
+              "x": 0.62,
+              "y": 0.5,
+              "w": 0.42
+            },
+            "credito": "@credito:esc"
+          }
+        ],
+        "resumen": "SALA DE ESCAPE"
+      },
+      {
+        "n": "2",
+        "t": "@dos",
+        "titulo": [
+          "CAMAS",
+          "ELÁSTICAS"
+        ],
+        "tTitulo": "@dos:saltá",
+        "chips": [
+          {
+            "t": "TODAS LAS EDADES",
+            "en": "@dos:todas"
+          },
+          {
+            "t": "RESERVA ONLINE",
+            "en": "@dos:online"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:tra",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.7
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.58
+            },
+            "credito": "@credito:tra"
+          },
+          {
+            "src": "@foto:tra",
+            "a": {
+              "x": 0.35,
+              "y": 0.5,
+              "w": 0.45
+            },
+            "b": {
+              "x": 0.35,
+              "y": 0.5,
+              "w": 0.38
+            },
+            "credito": "@credito:tra"
+          }
+        ],
+        "resumen": "CAMAS ELÁSTICAS"
+      },
+      {
+        "n": "3",
+        "t": "@tres",
+        "titulo": [
+          "BOULDER",
+          "EN PARQUE CHAS"
+        ],
+        "tTitulo": "@tres:trepá",
+        "chips": [
+          {
+            "t": "MUROS DE BOULDER",
+            "en": "@tres:boulder"
+          },
+          {
+            "t": "TURNOS ONLINE",
+            "en": "@tres:turnos"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:bou",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.7
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.58
+            },
+            "credito": "@credito:bou"
+          },
+          {
+            "src": "@foto:bou",
+            "a": {
+              "x": 0.35,
+              "y": 0.5,
+              "w": 0.45
+            },
+            "b": {
+              "x": 0.35,
+              "y": 0.5,
+              "w": 0.38
+            },
+            "credito": "@credito:bou"
+          }
+        ],
+        "resumen": "BOULDER"
+      }
+    ],
+    "yapa": {
+      "n": "DE YAPA",
+      "t": "@yapa",
+      "titulo": [
+        "SE RESERVAN",
+        "ONLINE"
+      ],
+      "tTitulo": "@yapa:reservar",
+      "chips": [
+        {
+          "t": "EUREKA",
+          "en": "@yapa:tres"
+        },
+        {
+          "t": "RE-SALTAR",
+          "en": "@yapa:reservar"
+        },
+        {
+          "t": "BOULDER",
+          "en": "@yapa:online"
+        }
+      ],
+      "planos": [
+        {
+          "src": "@foto:bou",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.5
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.42
+          },
+          "credito": "@credito:bou"
+        }
+      ],
+      "resumen": "SE RESERVAN ONLINE"
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "RESERVÁ Y CONFIRMÁ",
+        "MANDÁSELO A QUIEN",
+        "NUNCA SE ANIMA"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más planes",
+        "distintos"
+      ],
+      "marca": "@marca"
+    }
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+18%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Querés adrenalina esta semana? Hay tres planes distintos: Eureka, Re-Saltar y Boulder Parque Chas."
+        },
+        {
+          "k": "uno",
+          "texto": "Primero, escapá de una sala temática en Eureka Escape Room, con sedes en Palermo y Núñez: tenés sesenta minutos para salir."
+        },
+        {
+          "k": "dos",
+          "texto": "Después, saltá en las camas elásticas de Re-Saltar, en Boedo: hay atracciones para todas las edades y se reserva online."
+        },
+        {
+          "k": "tres",
+          "texto": "Y para cerrar, trepá muros de boulder en Boulder Parque Chas, del Centro Andino, en Parque Chas: los turnos se reservan online."
+        },
+        {
+          "k": "yapa",
+          "texto": "En los tres podés reservar online, según sus sitios oficiales."
+        },
+        {
+          "k": "fin",
+          "texto": "Se paga la entrada y conviene reservar con tiempo. Contame con quién te animás."
+        },
+        {
+          "k": "cierre",
+          "texto": "Semana de adrenalina, resuelta. chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Querés adrenalina esta semana en Buenos Aires? Hay tres planes distintos con entrada paga: Eureka, Re-Saltar y Boulder Parque Chas."
+        },
+        {
+          "k": "uno",
+          "texto": "Uno: escapá de una sala temática en Eureka Escape Room, con sedes en Palermo y Núñez, con sesenta minutos para resolver el desafío en equipo y salir."
+        },
+        {
+          "k": "dos",
+          "texto": "Dos: saltá en las camas elásticas de Re-Saltar, en Boedo, un parque con atracciones para todas las edades y un sector aparte para chicos de dos a cinco años."
+        },
+        {
+          "k": "tres",
+          "texto": "Y tres: trepá muros de boulder en Boulder Parque Chas, del Centro Andino Buenos Aires, en Parque Chas, con turnos que se reservan online."
+        },
+        {
+          "k": "yapa",
+          "texto": "De yapa: en los tres podés reservar online, según sus sitios oficiales."
+        },
+        {
+          "k": "fin",
+          "texto": "Se paga la entrada y conviene reservar con tiempo. Guardalo para tu próxima salida y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Tenés más planes distintos en chehagamos punto com"
+        }
+      ]
+    }
+  },
+  "sinAlcohol": "Escape Quest: sala con sillones, vitrinas y una jaula, sin copas ni botellas. Trampolines: camas elásticas y rampas amarillas. Boulder: muro de presas de colores con una persona trepando. Ningún estante, barra ni cartel de marcas."
+}
