@@ -11,7 +11,7 @@
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 433 | 8 | placas | 26 a 40 s | 4 fiestas en Buenos Aires para la madrugada de Año Nuevo #Shorts |
+| 432 | 8 | placas | 26 a 40 s | 4 fiestas en Buenos Aires para la madrugada de Año Nuevo #Shorts |
 | 177 | 3 | placas | 26 a 40 s | ¿El Edificio Otto Wulff está en Viena? No, está en Monserrat #Shorts |
 | 132 | 1 | placas | 26 a 40 s | ¿La Catedral Anglicana está en Londres? No, está en San Nicolás #Shorts |
 | 66 | 2 | placas | más de 40 s | Parque Carlos Thays, Recoleta: Italpark, esculturas y torre #Shorts |
@@ -39,7 +39,7 @@
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 12 | 75 | 1.3 |
+| sin momento | 12 | 74 | 1.3 |
 | con momento | 2 (poco) | 8 | 0.5 |
 
 ## Voz en off
