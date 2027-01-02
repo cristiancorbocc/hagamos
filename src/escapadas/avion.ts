@@ -315,7 +315,7 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
     ],
     coords: [-31.5371, -68.5252],
     fuentes: ['https://es.wikipedia.org/wiki/Parque_provincial_Ischigualasto', 'https://es.wikipedia.org/wiki/San_Juan_(Argentina)', 'https://www.argentina.gob.ar/parquesnacionales/talampaya', VUELOS_AEROLINEAS],
-    verified: '2026-12-11',
+    verified: '2027-01-02',
   },
   {
     slug: 'tucuman',
