@@ -24,9 +24,9 @@ export const MIN_VERDE_RESPALDO = 60;
  */
 export const ROBOTS_RELOJ = [
   { id: 'agenda-diaria', nombre: 'Agenda + Quality Gate', flujo: 'agenda-diaria.yml', autor: 'hagamos-agenda-bot', duraMin: 12, respaldo: true },
-  { id: 'analytics-diario', nombre: 'Analytics diario', flujo: 'analytics-diario.yml', autor: 'hagamos-analytics-bot', duraMin: 3, respaldo: true },
-  { id: 'guardian', nombre: 'Robot guardián', flujo: 'guardian.yml', autor: 'hagamos-guardian-bot', duraMin: 12, respaldo: true },
-  { id: 'pistas-redes', nombre: 'Pistas de redes', flujo: 'pistas-redes.yml', autor: 'hagamos-pistas-bot', duraMin: 1, respaldo: true },
+  { id: 'analytics-diario', nombre: 'Analytics diario', flujo: 'analytics-diario.yml', autor: 'hagamos-analytics-bot', duraMin: 3, cron: ['30 7 * * *'] },
+  { id: 'guardian', nombre: 'Robot guardián', flujo: 'guardian.yml', autor: 'hagamos-guardian-bot', duraMin: 12, cron: ['0 9 * * *'] },
+  { id: 'pistas-redes', nombre: 'Pistas de redes', flujo: 'pistas-redes.yml', autor: 'hagamos-pistas-bot', duraMin: 1, cron: ['20 3 * * *'] },
   { id: 'semanal', nombre: 'Resumen semanal (lunes)', flujo: 'semanal.yml', autor: 'hagamos-semanal-bot', duraMin: 4 },
 ];
 

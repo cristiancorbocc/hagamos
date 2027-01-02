@@ -5,13 +5,10 @@
 /** Robots vigilados: archivo del workflow, nombre para el aviso y cuántas corridas seguidas en rojo hacen falta. */
 export const ROBOTS = [
   { archivo: 'agenda-diaria.yml', nombre: 'Agenda diaria (03:30)', umbral: 1 },
-  { archivo: 'analytics-diario.yml', nombre: 'Analytics diario', umbral: 1 },
   { archivo: 'buscadores.yml', nombre: 'Avisar a buscadores', umbral: 1 },
   { archivo: 'banco-libre.yml', nombre: 'Banco sin créditos', umbral: 1 },
   { archivo: 'videos-banco.yml', nombre: 'Banco de videos', umbral: 2 },
   { archivo: 'ci.yml', nombre: 'CI', umbral: 2 },
-  { archivo: 'guardian.yml', nombre: 'Guardián del sitio', umbral: 1 },
-  { archivo: 'pistas-redes.yml', nombre: 'Pistas de redes (00:20)', umbral: 1 },
   { archivo: 'redes.yml', nombre: 'Redes', umbral: 2 },
   { archivo: 'reporte-semanal.yml', nombre: 'Reporte semanal', umbral: 1 },
   { archivo: 'semanal.yml', nombre: 'Resumen semanal', umbral: 1 },
