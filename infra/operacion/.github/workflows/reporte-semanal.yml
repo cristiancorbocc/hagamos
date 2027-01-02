@@ -4,14 +4,10 @@
 # Secretos de este repo: GA_PROPERTY_ID y GA_SA_KEY. Sin secretos no hace nada.
 name: Reporte semanal
 
+# Apagado (02/01/2027): desde el 01/01 este trabajo lo hace el servidor propio y manda el mail directo a
+# chehagamos@gmail.com. Sin horario, para no duplicar mails; queda solo a mano.
 on:
-  schedule:
-    - cron: '30 11 * * 1'
   workflow_dispatch:
-  # Corre una vez apenas se sube o se cambia este archivo, para verificarlo sin esperar al horario.
-  push:
-    branches: [main]
-    paths: ['.github/workflows/reporte-semanal.yml']
 
 permissions:
   contents: read
