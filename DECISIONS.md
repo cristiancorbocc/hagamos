@@ -1849,6 +1849,13 @@ del público.
   día 1 de cada mes a las 00:00 UTC (31/12 21:00 en Buenos Aires). Primeras corridas esperadas: analytics 01/01 04:40,
   reporte diario 01/01 08:00, semanal lunes 04/01 08:30. Si el 01/01 siguen sin arrancar, recién ahí revisar
   Settings → Billing. No se pudo ver desde acá si los secretos `GA_PROPERTY_ID` y `GA_SA_KEY` están cargados.
+- **01/01/2027 (Claude):** volvieron los minutos y el analytics privado arrancó, pero falló en el primer paso: los
+  scripts ahora importan código de `src/` y leen `content/`, y el repo privado bajaba solo `scripts`. Se preparó el
+  arreglo (PR 1 del privado), sin sumar.
+- **02/01/2027 (Claude, espera el sí del dueño):** ese mismo 01/01 los robots pasaron al servidor propio, que manda el
+  reporte diario por mail directo a chehagamos@gmail.com (el del 02/01 llegó a las 08:00), que era el pedido de SEG-01.
+  El analytics pasa el 02/01 y los semanales el 03/01. Sumar el arreglo duplicaría los mails. Propuesta: cerrar el PR 1
+  y dejar los tres robots privados sin horario, solo a mano (PR 2 del privado), para cortar los mails de falla diarios.
 
 ## Meta en un solo portfolio y pedidos con paso a paso (10/12/2026, dueño)
 
