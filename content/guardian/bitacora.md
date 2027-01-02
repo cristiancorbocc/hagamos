@@ -2,6 +2,14 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2027-01-02) — sábado (nube)
+- Reporte del robot (01/01): 2000 páginas, 0 problemas; 36 fuentes sin responder (turismo.buenosaires timeouts, movistararena TypeError repetido): red, no 404; no se saca nada.
+- `npm run check` fallaba por un test atado a datos vivos: "teatro colom" dejó de corregirse a "Colón" porque la agenda nueva trae "colombiana" y "colom" pasó a ser palabra a medio escribir. Caso del test cambiado a "teatro colno" (`src/search/corregir.test.ts`); el corrector no cambió.
+- Ortografía: "mantecol" (texto de redes, válida) sumada a `.cspell/palabras.txt`.
+- Sábado UX: `visual.json` y `flujos.json` (01/01) sin problemas y guardian-ux corrió ayer; nada viejo sin atender.
+- Volátiles: sin red útil desde la nube, no re-verificados; siguen al 03/12 (tope 45 días = 16/01).
+- 👤 Para el dueño: antes del 16/01 alguien con red debería mirar a mano V_ONCE, The Argentine Experience (¿Gorriti o Fitz Roy?) y La Ópera (¿Bar Notable?).
+
 ## Guardián (2027-01-01) — fotos de referencia de otros países (despacho del orquestador)
 - Se sacaron de los bancos las fotos cuyo nombre de Commons dice otro país y las que no eran de su categoría (musica-04 Singapur, bolos techados en aire libre, vaso vacío de Natick, glorietas, etc.). Se repuso con fotos de Argentina miradas una por una. Banco: 764 → 645. Tapa de bares temáticos: era un bar de Hamburgo, ahora Café Tortoni.
 - Test nuevo `src/photos/fueraDeArgentina.test.ts`; detector en `scripts/lib/fuera-de-argentina.mjs`.

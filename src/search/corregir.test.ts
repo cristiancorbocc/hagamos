@@ -21,7 +21,7 @@ describe('corrector del buscador (UX-03, 22/12/2026)', () => {
     for (const [mal, bien] of [
       ['pizeria', 'pizzería'],
       ['piza', 'pizza'],
-      ['teatro colom', 'teatro Colón'],
+      ['teatro colno', 'teatro Colón'],
       ['bolichess', 'boliche'],
       ['palrmo', 'Palermo'],
       ['muceo en recolta', 'museo en Recoleta'],
