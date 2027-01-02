@@ -1,51 +1,53 @@
 # Post-mortem de redes
 
-Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2027-01-01. 8 publicaciones con 48 h o más; promedio en TikTok: 113 vistas y 1.0 interacciones (likes + comentarios + compartidos).
+Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2027-01-02. 12 publicaciones con 48 h o más; promedio en TikTok: 117 vistas y 2.3 interacciones (likes + comentarios + compartidos).
 
 ## Formato creativo (F01–F20)
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| – | 8 | 113 | 1.0 | +0 % | empata |
+| – | 12 | 117 | 2.3 | +0 % | empata |
 
 ## Formato
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| placas | 8 | 113 | 1.0 | +0 % | empata |
+| placas | 12 | 117 | 2.3 | +0 % | empata |
 
 ## Horario
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| 20:30 | 1 | 153 | 1.0 | +35 % | pista (pocas publicaciones) |
-| 12:30 | 2 | 127 | 0.5 | +12 % | pista (pocas publicaciones) |
-| 22:00 | 2 | 115 | 2.5 | +2 % | pista (pocas publicaciones) |
-| 18:30 | 2 | 95 | 0.0 | -16 % | pista (pocas publicaciones) |
-| 23:00 | 1 | 80 | 1.0 | -29 % | pista (pocas publicaciones) |
+| 23:00 | 2 | 166 | 3.0 | +41 % | pista (pocas publicaciones) |
+| 15:30 | 1 | 158 | 4.0 | +35 % | pista (pocas publicaciones) |
+| 20:30 | 2 | 127 | 1.5 | +8 % | pista (pocas publicaciones) |
+| 22:00 | 2 | 118 | 3.5 | +0 % | pista (pocas publicaciones) |
+| 12:30 | 2 | 114 | 2.0 | -3 % | pista (pocas publicaciones) |
+| 18:30 | 3 | 68 | 1.0 | -42 % | pierde: probar otra cosa |
 
 ## Pilar
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| Paseos | 1 | 158 | 1.0 | +40 % | pista (pocas publicaciones) |
-| Barrios | 1 | 153 | 1.0 | +35 % | pista (pocas publicaciones) |
-| Historia y datos | 5 | 103 | 1.0 | -9 % | empata |
-| Agenda | 1 | 80 | 1.0 | -29 % | pista (pocas publicaciones) |
+| Agenda | 2 | 166 | 3.0 | +41 % | pista (pocas publicaciones) |
+| Cultura | 1 | 158 | 4.0 | +35 % | pista (pocas publicaciones) |
+| Barrios | 2 | 142 | 2.5 | +21 % | pista (pocas publicaciones) |
+| Historia y datos | 6 | 105 | 1.8 | -10 % | empata |
+| Paseos | 1 | 5 | 1.0 | -96 % | pista (pocas publicaciones) |
 
 ## Estilo
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| naranja | 2 | 115 | 2.5 | +2 % | pista (pocas publicaciones) |
-| papel | 3 | 114 | 0.3 | +1 % | empata |
-| noche | 3 | 111 | 0.7 | -2 % | empata |
+| papel | 4 | 128 | 2.0 | +9 % | empata |
+| naranja | 4 | 116 | 2.8 | -1 % | empata |
+| noche | 4 | 109 | 2.0 | -7 % | empata |
 
 ## Música
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| ninguna | 8 | 113 | 1.0 | +0 % | empata |
+| ninguna | 12 | 117 | 2.3 | +0 % | empata |
 
 ## Tablero diario por red
 
@@ -66,48 +68,48 @@ Cada publicación contra el promedio de su red (desde 24 h; "parcial" hasta las 
 
 Mejor: 2026-12-22-3 (+275 %). Peor: 2026-12-23-7 (-56 %).
 
-### TikTok · promedio 89 vistas (17 publicaciones)
+### TikTok · promedio 116 vistas (18 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-30-9 (parcial) · 4 fiestas para arrancar el año | placas | 87 | 0 | -2 % |
-| 2026-12-30-8 (parcial) · ¿Mito o verdad? | placas | 95 | 0 | +7 % |
-| 2026-12-30-7 (parcial) · Parque Carlos Thays sin sufrir | placas | 95 | 0 | +7 % |
-| 2026-12-30-6 (parcial) · ¿Teatro Regio o Teatro Avenida? | placas | 126 | 2 | +42 % |
-| 2026-12-30-4 (parcial) · El Teatro Liceo en números | placas | 87 | 0 | -2 % |
-| 2026-12-30-3 (parcial) · 3 paseos gratis | placas | 123 | 4 | +38 % |
-| 2026-12-30 (parcial) · ¿La Catedral Anglicana está en Londres? | placas | 127 | 2 | +43 % |
-| 2026-12-29-8 · ¿La Casa de los Lirios está en Barcelona? | placas | 153 | 1 | +72 % |
+| 2026-12-31-9 (parcial) · 2026-12-31-9 | placas | 2 | 1 | -98 % |
+| 2026-12-31-8 (parcial) · ¿En qué barrio se crió Carlos Bianchi? | placas | 147 | 1 | +26 % |
+| 2026-12-31-7 (parcial) · 3 planes gratis este finde | placas | 137 | 6 | +18 % |
+| 2026-12-31-6 (parcial) · La Ventana en números | placas | 2 | 1 | -98 % |
+| 2026-12-31-4 (parcial) · Patio de los Lecheros sin sufrir | placas | 91 | 1 | -22 % |
+| 2026-12-31-3 (parcial) · ¿El Edificio Otto Wulff está en Viena? | placas | 161 | 5 | +38 % |
+| 2026-12-31-2 (parcial) · 2026-12-31-2 | placas | 137 | 6 | +18 % |
+| 2026-12-31 (parcial) · Hasta el miércoles 6: 3 planes | placas | 166 | 3 | +43 % |
 
-Mejor: 2026-12-29 (+78 %). Peor: 2026-12-29-6 (-98 %).
+Mejor: 2026-12-31 (+43 %). Peor: 2026-12-31-9 (-98 %).
 
-### YouTube · promedio 30 vistas (13 publicaciones)
+### YouTube · promedio 31 vistas (15 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-30-9 (parcial) · 4 fiestas para arrancar el año | placas | 3 | 1 | -90 % |
-| 2026-12-30-8 (parcial) · ¿Mito o verdad? | placas | 7 | 0 | -77 % |
-| 2026-12-30-7 (parcial) · Parque Carlos Thays sin sufrir | placas | 64 | 1 | +111 % |
-| 2026-12-30-6 (parcial) · ¿Teatro Regio o Teatro Avenida? | placas | 6 | 0 | -80 % |
-| 2026-12-30-4 (parcial) · El Teatro Liceo en números | placas | 3 | 1 | -90 % |
-| 2026-12-30-3 (parcial) · 3 paseos gratis | placas | 21 | 0 | -31 % |
-| 2026-12-30 (parcial) · ¿La Catedral Anglicana está en Londres? | placas | 132 | 1 | +336 % |
-| 2026-12-29-8 · ¿La Casa de los Lirios está en Barcelona? | placas | 41 | 0 | +35 % |
+| 2026-12-31-9 (parcial) · 2026-12-31-9 | placas | 3 | 0 | -90 % |
+| 2026-12-31-8 (parcial) · ¿En qué barrio se crió Carlos Bianchi? | placas | 11 | 0 | -65 % |
+| 2026-12-31-7 (parcial) · 3 planes gratis este finde | placas | 5 | 0 | -84 % |
+| 2026-12-31-6 (parcial) · La Ventana en números | placas | 3 | 0 | -90 % |
+| 2026-12-31-4 (parcial) · Patio de los Lecheros sin sufrir | placas | 13 | 0 | -58 % |
+| 2026-12-31-3 (parcial) · ¿El Edificio Otto Wulff está en Viena? | placas | 176 | 3 | +468 % |
+| 2026-12-31-2 (parcial) · 2026-12-31-2 | placas | 5 | 0 | -84 % |
+| 2026-12-31 (parcial) · Hasta el miércoles 6: 3 planes | placas | 11 | 1 | -65 % |
 
-Mejor: 2026-12-30 (+336 %). Peor: 2026-12-30-9 (-90 %).
+Mejor: 2026-12-31-3 (+468 %). Peor: 2026-12-31-9 (-90 %).
 
 ### Facebook · promedio 0 interacciones (17 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-30-9 (parcial) · 4 fiestas para arrancar el año | placas | — | 0 | +0 % |
-| 2026-12-30-8 (parcial) · ¿Mito o verdad? | placas | — | 0 | +0 % |
-| 2026-12-30-7 (parcial) · Parque Carlos Thays sin sufrir | placas | — | 0 | +0 % |
-| 2026-12-30-6 (parcial) · ¿Teatro Regio o Teatro Avenida? | placas | — | 0 | +0 % |
-| 2026-12-30-4 (parcial) · El Teatro Liceo en números | placas | — | 0 | +0 % |
-| 2026-12-30-3 (parcial) · 3 paseos gratis | placas | — | 0 | +0 % |
-| 2026-12-30 (parcial) · ¿La Catedral Anglicana está en Londres? | placas | — | 0 | +0 % |
-| 2026-12-29-8 · ¿La Casa de los Lirios está en Barcelona? | placas | — | 0 | +0 % |
+| 2026-12-31-9 (parcial) · 2026-12-31-9 | placas | — | 0 | +0 % |
+| 2026-12-31-8 (parcial) · ¿En qué barrio se crió Carlos Bianchi? | placas | — | 0 | +0 % |
+| 2026-12-31-7 (parcial) · 3 planes gratis este finde | placas | — | 0 | +0 % |
+| 2026-12-31-6 (parcial) · La Ventana en números | placas | — | 0 | +0 % |
+| 2026-12-31-4 (parcial) · Patio de los Lecheros sin sufrir | placas | — | 0 | +0 % |
+| 2026-12-31-3 (parcial) · ¿El Edificio Otto Wulff está en Viena? | placas | — | 0 | +0 % |
+| 2026-12-31-2 (parcial) · 2026-12-31-2 | placas | — | 0 | +0 % |
+| 2026-12-31 (parcial) · Hasta el miércoles 6: 3 planes | placas | — | 0 | +0 % |
 
-Mejor: 2026-12-30-9 (+0 %). Peor: 2026-12-30-9 (+0 %).
+Mejor: 2026-12-31-9 (+0 %). Peor: 2026-12-31-9 (+0 %).
 

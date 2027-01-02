@@ -267,3 +267,10 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 1. Gancho "¿X está en Londres/Barcelona?": TikTok 153 (+72 %) y 127 (+43 %), YouTube 132 (+336 %, parcial). "4 fiestas para arrancar el año" y "El Teatro Liceo en números" en YouTube: 3 vistas (-90 %).
 2. Estilo y horario empatan al sumar piezas nuevas (naranja 115, papel 114, noche 111; n=2 a 3): el +45 % de noche de ayer no se sostuvo.
 3. Sitio: enero arranca con meta 2.230 (72/día); últimos 7 días 1.138 sesiones, Instagram 46 sesiones de personas (35 que se quedan). Sin atribución por pieza.
+
+## 2027-01-02 (redes-datos, sábado)
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico, sin credenciales).
+1. Gancho "¿X está en <ciudad>?": Otto Wulff/Viena TikTok 161 (+38 %) y YouTube 176 (+468 %, parcial); 31/12-9 y "La Ventana en números" 2 vistas (-98 %).
+2. Horario 18:30 pierde con 68 vistas (-42 %, n=3); estilo empata (papel 128, naranja 116, noche 109).
+3. Sitio: 232 sesiones el 01/01 (meta enero 2.227, 67/día); Instagram 48 sesiones de personas, 37 que se quedan, 248 s; Organic Social solo 2.
