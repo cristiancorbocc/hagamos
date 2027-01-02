@@ -20,6 +20,7 @@ export const MIN_VERDE_RESPALDO = 60;
 /**
  * Robots de Actions con cron propio que dejan un commit en main (la alarma y los de redes se miden aparte).
  * `duraMin`: lo que tarda el robot desde que arranca hasta que guarda; se resta, así el atraso es el del cron.
+ * `cron`: el horario (UTC) de los que ya corren en el servidor propio; su flujo de GitHub quedó solo a mano, sin cron.
  */
 export const ROBOTS_RELOJ = [
   { id: 'agenda-diaria', nombre: 'Agenda + Quality Gate', flujo: 'agenda-diaria.yml', autor: 'hagamos-agenda-bot', duraMin: 12, respaldo: true },
@@ -46,6 +47,9 @@ export function parseCron(expr) {
 
 /** Los `- cron: '...'` de un flujo. */
 export const crones = (yaml = '') => [...yaml.matchAll(/^\s*-\s*cron:\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]);
+
+/** Horario de un robot: el fijo de los que corren en el servidor propio o el de su flujo de GitHub. */
+export const horarioDe = (robot, leerFlujo) => robot.cron ?? crones(leerFlujo(robot.flujo));
 
 /** Última hora programada (ms, UTC) que ya pasó, entre todos los crones; null si no hay ninguna en los últimos 8 días. */
 export function ultimaProgramada(ahoraMs, expresiones) {

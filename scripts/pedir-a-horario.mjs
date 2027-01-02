@@ -24,11 +24,11 @@ export function hayQuePedir(runs) {
   return r.every((x) => x.status === 'completed' && x.conclusion !== 'success') && r.length < MAX_INTENTOS;
 }
 
-export async function pedir({ ahora = Date.now(), repo, token, fetchImpl = globalThis.fetch }) {
+export async function pedir({ ahora = Date.now(), repo, token, lista = A_HORARIO, fetchImpl = globalThis.fetch }) {
   const base = `https://api.github.com/repos/${repo}/actions/workflows`;
   const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
   const hechos = [];
-  for (const { workflow, desde } of tocan(ahora)) {
+  for (const { workflow, desde } of tocan(ahora, lista)) {
     try {
       const r = await fetchImpl(`${base}/${workflow}/runs?branch=main&per_page=20&created=${encodeURIComponent(`>=${desde}`)}`, { headers });
       if (!r.ok) throw new Error(`GitHub respondió ${r.status}`);

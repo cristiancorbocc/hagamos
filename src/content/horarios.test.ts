@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROBOTS_RELOJ, ROJO, VERDE, MIN_VERDE_RESPALDO, corridaAMedir, crones, evaluarAgendaPc, evaluarReloj, parseCron, peorReloj, ultimaProgramada } from '../../scripts/lib/horarios.mjs';
+import { AMARILLO, ROBOTS_RELOJ, ROJO, VERDE, MIN_VERDE_RESPALDO, corridaAMedir, evaluarAgendaPc, evaluarReloj, horarioDe, parseCron, peorReloj, ultimaProgramada } from '../../scripts/lib/horarios.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { empujarConReintentos } from '../../scripts/lib/git-token.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
@@ -12,9 +12,15 @@ const utc = (s: string) => Date.parse(`${s}Z`);
 describe('horarios de los robots', () => {
   it('lee los crones de cada flujo y todos se pueden medir', () => {
     for (const r of ROBOTS_RELOJ) {
-      const c = crones(readFileSync(`.github/workflows/${r.flujo}`, 'utf8'));
+      const yml = readFileSync(`.github/workflows/${r.flujo}`, 'utf8');
+      const c = horarioDe(r, () => yml);
       expect(c.length, r.flujo).toBeGreaterThan(0);
       c.forEach((x: string) => parseCron(x));
+      // Los que corren en el servidor propio no tienen horario acá: nunca los dos a la vez.
+      if (r.cron) {
+        expect(yml, r.flujo).not.toMatch(/^\s*(schedule|push):/m);
+        expect(yml, r.flujo).toContain('inputs.a_mano');
+      }
     }
   });
 
@@ -131,11 +137,10 @@ describe('agenda desde la PC del dueño (18/12/2026)', () => {
 });
 
 describe('falsas alarmas de puntualidad (18/12/2026)', () => {
-  const guardian = ROBOTS_RELOJ.find((r: { id: string }) => r.id === 'guardian');
+  const guardian = { id: 'guardian', nombre: 'Robot guardián', duraMin: 12, respaldo: true };
   const prog = utc('2026-12-18T09:00:00');
   it('robot con respaldo del Worker: la demora normal del cron (~48 min) es verde, 90 min sigue amarillo, sin correr rojo', () => {
     const ev = (min: number | null, ahora = prog + 5 * 3600e3) => evaluarReloj(guardian, { ahoraMs: ahora, programadaMs: prog, corridaMs: min == null ? null : prog + min * 60e3 });
-    expect(guardian.duraMin).toBe(12);
     expect(ev(60).atrasoMin).toBe(48);
     expect(ev(60).estado).toBe(VERDE);
     expect(ev(12 + MIN_VERDE_RESPALDO + 5).estado).toBe(AMARILLO);

@@ -16,6 +16,13 @@
 - **No cambia:** los videos ya armados quedan como están; rige para lo que se arme desde que esto se suma. La música y la voz, igual.
 - **Publicado con su sí** (01/01/2027): «Las dos cosas», por estas reglas y por las seis portadas del domingo 3/1.
 
+## Los robots pasan a un servidor propio (01/01/2027)
+
+- **Dueño:** «Si, en dos tandas», «Avanza sin mi», «Redes pasalo al viernes 8. La web la mudamos el 15/01».
+- **Regla:** un robot nunca corre en los dos lados. Al mudarse, su flujo de GitHub queda sin horario y exige tildar `a_mano`, así el reloj de Cloudflare
+  lo pide y GitHub lo saltea. El parte lo sigue midiendo con el `cron` anotado en `scripts/lib/horarios.mjs`.
+- **Se quedan en GitHub hasta otro OK:** videos, moldes, voces y la revisión del código. El detalle del plan es privado y no va a este repo.
+
 ## Redes: el título de la portada deja libre el ícono de video (01/01/2027)
 
 - **Dueño:** «las portadas quedan no legibles por el logo de repro de video de la parte superior derecha […] consideres esto en las portadas de mañana en adelante».
