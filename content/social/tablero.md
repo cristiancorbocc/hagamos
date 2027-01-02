@@ -7,19 +7,20 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | Red | Estado | Último corte | Nota |
 |---|---|---|---|
 | Instagram | al día | 2026-12-28 18:30 | 28 piezas de @chehagamos.ba, solo lectura, los lunes; 4 sin reconocer |
-| TikTok | al día | 2027-01-01 23:30 | hace 0 h |
-| YouTube | al día | 2027-01-01 23:44 | hace 0 h |
-| Facebook | al día | 2027-01-01 23:44 | hace 0 h |
-| Threads | al día | 2027-01-01 23:45 | hace 0 h; solo comentarios, la red no baja vistas |
+| TikTok | al día | 2027-01-02 01:00 | hace 0 h |
+| YouTube | al día | 2027-01-02 01:00 | hace 0 h |
+| Facebook | al día | 2027-01-02 01:00 | hace 0 h |
+| Threads | al día | 2027-01-02 01:00 | hace 0 h; solo comentarios, la red no baja vistas |
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2027-01-01 22:00 | ¿Qué hacemos este finde largo sin gastar? | – | – | – | – | – | – | – |
 | 2027-01-01 20:30 | Primera noche del año: 3 planes distintos | – | – | – | – | – | – | – |
-| 2027-01-01 18:30 | ¿La Mezquita Al Ahmad está en Estambul? | – | – | – | – | 30 | 0 / 0 / 0 | 0.0 % |
+| 2027-01-01 18:30 | ¿La Mezquita Al Ahmad está en Estambul? | – | – | – | – | 65 | 1 / 0 / 0 | 1.5 % |
 | 2027-01-01 15:30 | ¿Empanadas o magia? | – | – | – | – | – | – | – |
-| 2027-01-01 12:30 | ¿Quién nació primero, Florencia Bertotti o Juana Viale? | – | – | – | – | 101 | 3 / 0 / 0 | 3.0 % |
+| 2027-01-01 12:30 | ¿Quién nació primero, Florencia Bertotti o Juana Viale? | – | – | – | – | 118 | 3 / 0 / 0 | 2.5 % |
 | 2027-01-01 08:00 | El ex Velódromo en números | – | – | – | – | – | – | – |
-| 2026-12-31 22:00 | Patio de los Lecheros sin sufrir | – | – | – | – | 85 | 1 / 0 / 0 | 1.2 % |
+| 2026-12-31 22:00 | Patio de los Lecheros sin sufrir | – | – | – | – | 91 | 1 / 0 / 0 | 1.1 % |
 | 2026-12-31 20:30 | ¿En qué barrio se crió Carlos Bianchi? | – | – | – | – | 147 | 1 / 0 / 0 | 0.7 % |
 | 2026-12-31 18:30 | 3 planes gratis este finde | – | – | – | – | – | – | – |
 | 2026-12-31 18:20 |  | – | – | – | – | 137 | 6 / 0 / 0 | 4.4 % |
@@ -27,7 +28,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | 2026-12-31 15:30 |  | – | – | – | – | – | – | – |
 | 2026-12-31 12:30 | Hasta el miércoles 6: 3 planes | – | – | – | – | 93 | 1 / 0 / 0 | 1.1 % |
 | 2026-12-31 08:00 | ¿El Edificio Otto Wulff está en Viena? | – | – | – | – | 161 | 5 / 0 / 0 | 3.1 % |
-| 2026-12-30 23:00 | 4 fiestas para arrancar el año | – | – | – | – | 156 | 3 / 0 / 0 | 1.9 % |
+| 2026-12-30 23:00 | 4 fiestas para arrancar el año | – | – | – | – | 166 | 3 / 0 / 0 | 1.8 % |
 | 2026-12-30 22:00 | El Teatro Liceo en números | – | – | – | – | – | – | – |
 | 2026-12-30 20:30 | ¿Mito o verdad? | – | – | – | – | 99 | 1 / 0 / 0 | 1.0 % |
 | 2026-12-30 18:30 | Parque Carlos Thays sin sufrir | – | – | – | – | 5 | 1 / 0 / 0 | 20.0 % |
@@ -75,7 +76,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); la fecha de los dat
 | 2026-12-24 15:30 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
 | 2026-12-24 12:30 | 3 paseos gratis, uno por día | – | – | – | – | – | – | – |
 | 2026-12-24 08:00 | ¿Esto es un pasillo? | – | 88 | 0 / 0 / 0 | 1.1 % | – | – | – |
-| 2026-12-23 23:00 | 4 fiestas después del brindis | – | 2445 | 35 / 36 / 0 | 5.4 % | 156 | 3 / 0 / 0 | 1.9 % |
+| 2026-12-23 23:00 | 4 fiestas después del brindis | – | 2445 | 35 / 36 / 0 | 5.4 % | 166 | 3 / 0 / 0 | 1.8 % |
 | 2026-12-23 22:00 | El Museo de Arte Tigre en números | – | 117 | 1 / 0 / 0 | 2.6 % | – | – | – |
 | 2026-12-23 20:30 | Brandsen sin auto | – | 234 | 2 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-23 18:30 | ¿Mito o verdad? | – | 85 | 0 / 0 / 0 | 0.0 % | 99 | 1 / 0 / 0 | 1.0 % |
