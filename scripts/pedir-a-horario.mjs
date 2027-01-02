@@ -5,8 +5,8 @@
 //   GITHUB_TOKEN=… node scripts/pedir-a-horario.mjs
 export const MAX_INTENTOS = 3;
 /** Hora UTC desde la que se pide (Buenos Aires + 3) y días (0 = domingo; sin `dias`, todos). */
+/** El diario no está: desde el 01/01/2027 lo manda el servidor propio. */
 export const A_HORARIO = [
-  { workflow: 'reporte-diario.yml', desde: '10:50' },
   { workflow: 'reporte-semanal.yml', desde: '10:50', dias: [1] },
   // Después de que el turno de las 08:00 guardó las métricas de redes.
   { workflow: 'semanal.yml', desde: '11:08', dias: [1] },

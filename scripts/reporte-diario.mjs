@@ -2,12 +2,14 @@
 // anteriores, las acciones clave (guardar, compartir por WhatsApp, agregar a la pantalla de inicio), SEO y GEO.
 // Solo cuenta personas en www.chehagamos.com: sin pruebas, robots ni lectores de links (scripts/lib/ga-limpio.mjs).
 // Uso: GA_PROPERTY_ID=… GA_SA_KEY='{…}' node scripts/reporte-diario.mjs [salida.md]
+// Deja también salida.md.html, la versión con gráficos que va en el mail (dueño, 01/01/2027; scripts/lib/reporte-html.mjs).
 // Sin secretos no hace nada. La clave nunca se imprime.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { accessToken, gaReport, gscQuery } from './lib/ga.mjs';
 import { SOLO_PERSONAS } from './lib/ga-limpio.mjs';
 import { finDeMes, metaConGa, metaDelMes } from './lib/goal.mjs';
 import { armarReporte } from './lib/reporte-formato.mjs';
+import { armarHtml } from './lib/reporte-html.mjs';
 import { planesNuevosDelDia } from './lib/planes-nuevos.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 import { PATROCINIO_JUEGOS } from '../src/monetizacion/config.ts';
@@ -45,7 +47,7 @@ const ayer = new Date(Date.parse(`${hoyBA}T12:00:00Z`) - 86400000).toISOString()
 const mesMeta = ayer.slice(0, 7);
 
 const IA = 'chatgpt|openai|perplexity|gemini|bard|copilot|claude';
-const [totales, eventos, canales, organicas, ia, mes, patroClicks, patroVistas, partnerClics] = await Promise.all([
+const [totales, eventos, canales, organicas, ia, mes, patroClicks, patroVistas, partnerClics, porDia] = await Promise.all([
   ga({ dateRanges: RANGOS, dimensionFilter: HOST, metrics: [{ name: 'sessions' }, { name: 'engagedSessions' }, { name: 'totalUsers' }] }),
   ga({
     dateRanges: RANGOS,
@@ -89,6 +91,8 @@ const [totales, eventos, canales, organicas, ia, mes, patroClicks, patroVistas, 
     metrics: [{ name: 'eventCount' }],
     dimensionFilter: y({ filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'affiliate_click' } } }),
   }),
+  // Sesiones de cada uno de los últimos 14 días, para el gráfico del mail.
+  ga({ dateRanges: [{ startDate: '14daysAgo', endDate: 'yesterday' }], dimensions: [{ name: 'date' }], metrics: [{ name: 'sessions' }], dimensionFilter: HOST }),
 ]);
 
 // Con un solo rango GA no agrega la dimensión dateRange: se completa a mano.
@@ -105,7 +109,7 @@ const maxDe = (a, b) => Object.fromEntries(RANGOS.map((r) => [r.name, Math.max(a
 const conteo = { guardar: maxDe(ev('guardar'), ev('save_plan')), compartir_whatsapp: ev('compartir_whatsapp'), agregar_pantalla_inicio: maxDe(ev('agregar_pantalla_inicio'), ev('install_app')) };
 const eventosPor = (a, p) => Object.fromEntries(Object.entries(conteo).map(([k, m]) => [k, par(m, a, p)]));
 
-const nombresCanal = { Direct: 'Directo', 'Organic Social': 'Redes sociales', 'Organic Search': 'Buscadores', Referral: 'Otros sitios', Unassigned: 'Sin asignar', 'Organic Video': 'Video', Email: 'Email' };
+const nombresCanal = { Direct: 'Directo', 'Organic Social': 'Redes sociales', 'Organic Search': 'Buscadores', Referral: 'Otros sitios', Unassigned: 'Sin asignar', 'Organic Video': 'Video', Email: 'Email', 'AI Assistant': 'IA (ChatGPT y otras)' };
 const listaCanales = [...new Set(canales.map((c) => c.sessionDefaultChannelGroup))]
   .map((c) => {
     const m = porRango(canales.filter((x) => x.sessionDefaultChannelGroup === c), 'sessions');
@@ -185,7 +189,13 @@ const controlAnunciante = (() => {
   }
 })();
 
-const md = armarReporte({
+// Los 14 días, con 0 en los que GA no devolvió nada.
+const dias = Array.from({ length: 14 }, (_, i) => {
+  const fecha = sumarDias(ayer, i - 13);
+  return { fecha, sesiones: porDia.find((x) => x.date === fecha.replaceAll('-', ''))?.sessions ?? 0 };
+});
+
+const datos = {
   fecha: ayer,
   dia: bloque('ayer', 'anteayer'),
   semana: bloque('semana', 'semanaPrevia'),
@@ -198,7 +208,10 @@ const md = armarReporte({
   patrocinio,
   controlAnunciante,
   partners,
-});
+  dias,
+};
+const md = armarReporte(datos);
 writeFileSync(OUT, md);
+writeFileSync(`${OUT}.html`, armarHtml(datos));
 writeFileSync(`${OUT}.titulo`, `📊 Reporte diario · ${ayer}`);
 console.log(md);

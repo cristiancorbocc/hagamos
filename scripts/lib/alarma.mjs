@@ -13,7 +13,6 @@ export const ROBOTS = [
   { archivo: 'guardian.yml', nombre: 'Guardián del sitio', umbral: 1 },
   { archivo: 'pistas-redes.yml', nombre: 'Pistas de redes (00:20)', umbral: 1 },
   { archivo: 'redes.yml', nombre: 'Redes', umbral: 2 },
-  { archivo: 'reporte-diario.yml', nombre: 'Reporte diario', umbral: 1 },
   { archivo: 'reporte-semanal.yml', nombre: 'Reporte semanal', umbral: 1 },
   { archivo: 'semanal.yml', nombre: 'Resumen semanal', umbral: 1 },
   // Sube el sitio a Cloudflare desde GitHub (10/12/2026). Corre muchas veces por día: avisa con 2 seguidas en rojo.

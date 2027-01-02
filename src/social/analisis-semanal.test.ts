@@ -52,10 +52,10 @@ describe('análisis semanal de contenido', () => {
 describe('reportes a horario', () => {
   const t = (s: string) => Date.parse(s);
   const nombres = (s: string) => tocan(t(s)).map((x: { workflow: string }) => x.workflow);
-  it('el diario todos los días y los semanales solo el lunes', () => {
-    expect(nombres('2026-12-29T10:58:00Z')).toEqual(['reporte-diario.yml']);
-    expect(nombres('2026-12-28T10:58:00Z')).toEqual(['reporte-diario.yml', 'reporte-semanal.yml']);
-    expect(nombres('2026-12-28T11:13:00Z')).toHaveLength(3);
+  it('los semanales solo el lunes; el diario lo manda el servidor propio', () => {
+    expect(nombres('2026-12-29T10:58:00Z')).toEqual([]);
+    expect(nombres('2026-12-28T10:58:00Z')).toEqual(['reporte-semanal.yml']);
+    expect(nombres('2026-12-28T11:13:00Z')).toHaveLength(2);
     expect(nombres('2026-12-29T01:00:00Z')).toEqual([]);
   });
   it('no pide lo que ya salió o corre; reintenta lo que falló hasta tres veces', () => {
@@ -70,7 +70,7 @@ describe('reportes a horario', () => {
     let n = 0;
     const falso = async (_u: string, o: { method?: string }) => (o.method ? { status: n++ ? 204 : 500 } : { ok: true, status: 200, json: async () => ({ workflow_runs: [] }) });
     const r = await pedir({ ahora: t('2026-12-28T11:13:00Z'), repo: 'a/b', token: 'x', fetchImpl: falso });
-    expect(r).toEqual(['reporte-diario.yml: no se pudo pedir (GitHub respondió 500)', 'reporte-semanal.yml: pedido', 'semanal.yml: pedido']);
+    expect(r).toEqual(['reporte-semanal.yml: no se pudo pedir (GitHub respondió 500)', 'semanal.yml: pedido']);
   });
   it('redes.yml lo corre después del turno y los flujos existen y se pueden pedir', () => {
     const redes = readFileSync('.github/workflows/redes.yml', 'utf8');
