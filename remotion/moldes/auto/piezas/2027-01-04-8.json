@@ -1,0 +1,378 @@
+{
+ "stem": "2027-01-04-8",
+ "molde": "arma-tu-salida",
+ "tipo": "segmentos",
+ "componente": "salida",
+ "mundo": "noche",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hot Swing",
+  "credito": "Música: «Hot Swing», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "sinAlcohol": "Miradas en grande el 02/01/2027: helado en cucurucho sobre fondo liso (Pexels 7761650) y cucuruchos vacíos (6104222); asadores y brasas con carne, sin botellas ni copas (13249932, 32875726); escenario del Bebop Club con cortina, batería y platillos (recorte sin barra ni estantes) y público a oscuras (3159595). Ninguna toma muestra ni nombra bebidas.",
+ "salida": {
+  "paradas": [
+   "tufic",
+   "lo-de-jesus",
+   "bebop-club"
+  ]
+ },
+ "fuentes": [
+  "https://www.cronista.com/informacion-gral/noche-de-las-heladerias-2026-donde-conseguir-2x1-en-buenos-aires-barrio-por-barrio/ (medio, leída 02/01/2027: Tufic, Guatemala 4597, Palermo, «Todos los días de 12 a 00:30»)",
+  "https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias (medio, leída 02/01/2027: Tufic, Guatemala 4597, Palermo; origen libanés; pocos sabores: mantecol, pistacho, sambayón, chocolate turco)",
+  "https://turismo.buenosaires.gob.ar/es/gastronomico/lo-de-jes%C3%BAs (oficial, Ente de Turismo de la Ciudad, leída 02/01/2027: Lo de Jesús, Gurruchaga 1406; la protagonista de la carta es la carne; los más pedidos son el bife de chorizo y el ojo de bife; horarios: todos los días de 12 a 1 h)",
+  "https://www.bebopclub.com.ar/ (oficial, leída 02/01/2027: Bebop Club, Uriarte 1658, música en vivo y jazz; agenda: «Bebop Big Band | Lunes de Enero», lunes 04 ene 2027, 20:00 hs)",
+  "https://www.openstreetmap.org/ (calles y recorrido a pie, ODbL)"
+ ],
+ "fotos": {
+  "h1": {
+   "pexels": 7761650,
+   "ve": "mano con un cucurucho de helado de chocolate y frutilla sobre fondo blanco liso"
+  },
+  "h2": {
+   "pexels": 6104222,
+   "ve": "cucuruchos de barquillo vacíos, de cerca, sin marcas"
+  },
+  "c1": {
+   "pexels": 13249932
+  },
+  "c2": {
+   "pexels": 32875726
+  },
+  "b1": {
+   "file": "Ceci Mendez Canta en Bebop Club Buenos Aires. Año 2023.jpg",
+   "ve": "escenario del Bebop Club con cortina roja, batería y platillos (recorte sin la cara)",
+   "encuadre": "recortada abajo: batería, cortina y platillos; quedan afuera la cara de la cantante y el cartel"
+  },
+  "b2": {
+   "pexels": 3159595
+  }
+ },
+ "segmentos": [
+  {
+   "k": "gancho",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Lunes y nadie arma nada?"
+  },
+  {
+   "k": "arme",
+   "gap": 0.35,
+   "minBeats": 14,
+   "texto": "Te armé la salida: son tres paradas y se hace toda a pie, en Palermo."
+  },
+  {
+   "k": "p1",
+   "gap": 0.35,
+   "minBeats": 8,
+   "texto": "Primero probá el helado de Tufic, una heladería de origen libanés. Pedí el de mantecol o el de chocolate turco."
+  },
+  {
+   "k": "p2",
+   "gap": 0.35,
+   "minBeats": 8,
+   "texto": "De ahí te vas a cenar a Lo de Jesús, la parrilla de Gurruchaga donde la protagonista es la carne. Pedí el bife de chorizo."
+  },
+  {
+   "k": "p3",
+   "gap": 0.35,
+   "minBeats": 8,
+   "texto": "Y para el cierre está el Bebop Club, un club de jazz: los lunes de enero toca su big band en vivo. Vos escuchá."
+  },
+  {
+   "k": "fin",
+   "pad": 0.25,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Mandáselo a quien siempre dice que los lunes no hay nada."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Armá tu salida, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@p2",
+ "corte": {
+  "gancho": {
+   "palabras": [
+    {
+     "texto": "¿LUNES",
+     "en": 0
+    },
+    {
+     "texto": "Y NADIE",
+     "en": "@gancho:nadie"
+    },
+    {
+     "texto": "ARMA",
+     "en": "@gancho:arma"
+    },
+    {
+     "texto": "NADA?",
+     "en": "@gancho:nada"
+    }
+   ],
+   "tArme": "@arme.voz",
+   "arme": [
+    "TE ARMÉ",
+    "LA SALIDA"
+   ],
+   "tTres": "@arme:tres-0.1",
+   "tPie": "@arme:pie",
+   "tBarrio": "@arme:Palermo",
+   "barrio": "PALERMO",
+   "km": ""
+  },
+  "planes": [
+   {
+    "momento": "ARRANQUE",
+    "etiqueta": "TUFIC",
+    "nombre": [
+     "TUFIC",
+     "GUATEMALA 4597"
+    ],
+    "verbo": "PROBÁ EL|HELADO",
+    "t": "@p1",
+    "tFoto": "@p1",
+    "fin": "@p2",
+    "tNombre": "@p1:Tufic",
+    "tVerbo": "@p1:probá",
+    "chips": [
+     {
+      "t": "ORIGEN LIBANÉS",
+      "en": "@p1:libanés"
+     },
+     {
+      "t": "CHOCOLATE TURCO",
+      "en": "@p1:turco"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:h1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "credito": "@credito:h1"
+     },
+     {
+      "src": "@foto:h2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "credito": "@credito:h2"
+     }
+    ]
+   },
+   {
+    "momento": "CENA",
+    "etiqueta": "LO DE JESÚS",
+    "nombre": [
+     "LO DE JESÚS",
+     "GURRUCHAGA 1406"
+    ],
+    "verbo": "PEDÍ",
+    "t": "@p2",
+    "tFoto": "@p2:cenar-0.22",
+    "fin": "@p3",
+    "tNombre": "@p2:Jesús",
+    "tVerbo": "@p2:Pedí",
+    "chips": [
+     {
+      "t": "BIFE DE CHORIZO",
+      "en": "@p2:bife"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "credito": "@credito:c2"
+     }
+    ]
+   },
+   {
+    "momento": "CIERRE",
+    "etiqueta": "BEBOP CLUB",
+    "nombre": [
+     "BEBOP CLUB",
+     "URIARTE 1658"
+    ],
+    "verbo": "ESCUCHÁ",
+    "t": "@p3",
+    "tFoto": "@p3:Bebop-0.22",
+    "fin": "@fin",
+    "tNombre": "@p3:Bebop",
+    "tVerbo": "@p3:escuchá",
+    "chips": [
+     {
+      "t": "BIG BAND EN VIVO",
+      "en": "@p3:big"
+     },
+     {
+      "t": "LUNES DE ENERO",
+      "en": "@p3:lunes"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:b1",
+      "a": {
+       "x": 0.6,
+       "y": 0.78,
+       "w": 0.65
+      },
+      "b": {
+       "x": 0.6,
+       "y": 0.78,
+       "w": 0.55
+      },
+      "credito": "@credito:b1"
+     },
+     {
+      "src": "@foto:b2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "credito": "@credito:b2"
+     }
+    ]
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "MANDÁSELO A",
+    "QUIEN DICE",
+    "«LOS LUNES NO HAY NADA»"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Armá tu salida",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Lunes y nadie arma nada?"
+    },
+    {
+     "k": "arme",
+     "texto": "Tranqui, te armé la salida: tres paradas en Palermo y vas de una a otra a pie."
+    },
+    {
+     "k": "p1",
+     "texto": "Arrancás en Tufic, una heladería de origen libanés. Probá el helado de mantecol o el de chocolate turco."
+    },
+    {
+     "k": "p2",
+     "texto": "Cuando pique el hambre, andá a cenar a Lo de Jesús, una parrilla donde la carne es la protagonista. Pedí el bife de chorizo."
+    },
+    {
+     "k": "p3",
+     "texto": "Y cerrás en el Bebop Club, un club de jazz donde los lunes de enero toca su big band en vivo. Vos escuchá."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Con quién la hacés?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Así, el lunes ya está armado. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Es lunes y nadie arma nada en el grupo?"
+    },
+    {
+     "k": "arme",
+     "texto": "Te armé la salida completa: son tres paradas y se hace toda a pie, sin salir de Palermo."
+    },
+    {
+     "k": "p1",
+     "texto": "Primero probá el helado de Tufic, una heladería de origen libanés con pocos sabores pero fuertes. Pedí el de mantecol o el de chocolate turco."
+    },
+    {
+     "k": "p2",
+     "texto": "Después caminás a cenar a Lo de Jesús, la parrilla de Gurruchaga donde la protagonista es la carne. Pedí el bife de chorizo, uno de los más pedidos."
+    },
+    {
+     "k": "p3",
+     "texto": "Y para el cierre está el Bebop Club, un club de jazz de Palermo: los lunes de enero toca su big band en vivo. Vos escuchá."
+    },
+    {
+     "k": "fin",
+     "texto": "Guardalo para el próximo lunes y suscribite, que vienen más barrios."
+    },
+    {
+     "k": "cierre",
+     "texto": "Armá tu salida, en un toque. chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

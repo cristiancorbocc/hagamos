@@ -1,0 +1,42 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2027-01-02T01:00:00.968Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7726008565357660212",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2027-01-02T01:00:03.436Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1751820116646168",
+    "url": "https://www.facebook.com/reel/1751820116646168",
+    "format": "reel",
+    "at": "2027-01-02T01:00:25.048Z",
+    "portada": true,
+    "texto_final": "Tres planes gratis para lo que queda del finde largo:\nel Tranvía Histórico de Caballito (sábado 2, de tarde), Noche de Jazz en NEMPLA, en Chacarita (sábado 2, de noche) y un recorrido con taller para chicos en el MALBA, en Palermo (domingo 3, con inscripción previa). ¿Con cuál arrancás? https://www.chehagamos.com/fb/agenda/findes-largos",
+    "link_final": "https://www.chehagamos.com/fb/agenda/findes-largos",
+    "portadaIntentos": 1
+  },
+  "youtube": {
+    "id": "0oTtiEAcGY0",
+    "url": "https://www.youtube.com/shorts/0oTtiEAcGY0",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2027-01-02T01:00:30.218Z",
+    "titulo": "3 planes gratis para el finde largo en Buenos Aires #Shorts",
+    "huella": "chehagamos-2027-01-01-4",
+    "texto_final": "Sábado 2: Tranvía Histórico de Caballito, de tarde (se suspende por lluvia). Sábado 2 a la noche: Noche de Jazz en NEMPLA, la escuela de música de Chacarita. Domingo 3: recorrido y taller para chicos de 5 a 12 años en el MALBA, en Palermo, con inscripción previa. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/findes-largos\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #gratis #planes",
+    "link_final": "https://www.chehagamos.com/agenda/findes-largos",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-31-7 (2026-12-31)",
+    "at": "2027-01-02T01:00:37.081Z"
+  }
+}

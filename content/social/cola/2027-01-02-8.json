@@ -1,13 +1,18 @@
 {
   "date": "2027-01-02",
   "publishAt": "20:30",
-  "pillar": "Entretenimiento",
-  "molde": "arma-tu-salida",
+  "pillar": "Historia y datos",
+  "molde": "de-que-barrio",
   "estilo": "papel",
   "music": "ninguna",
+  "atemporal": true,
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-21"
+  },
   "youtube": {
-    "title": "Sábado a la noche en Palermo: 3 paradas a pie #Shorts",
-    "description": "Salida armada para el sábado, toda a pie por Palermo: previa en La Uat (Thames 1627), cena en Mengano (José Antonio Cabrera 5172) y cierre con big band en Bebop Club (Uriarte 1658; este sábado 2 de enero hay función a las 20:00 y a las 22:30). Los tres son con entrada o consumo: confirmá días y horarios en su web antes de ir; tomá con medida. Armá la tuya: https://www.chehagamos.com/arma-tu-salida\n\nMúsica: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels\n\n#buenosaires #planes #quehacer"
+    "title": "¿En qué barrio está la Casa Rosada? 3 lugares que casi todos erran #Shorts",
+    "description": "La Casa Rosada, el Kavanagh y el Congreso: ¿sabés en qué barrio está cada uno? Más juegos porteños: https://www.chehagamos.com/juegos\n\nMúsica: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "pinterest": {
     "skip": true
@@ -16,44 +21,28 @@
     "skip": true
   },
   "portada": {
-    "caricatura": {
-      "fondo": "agua",
-      "encuadre": "uno"
-    }
+    "familia": "B",
+    "variante": "tipo-papel"
   },
-  "link": "https://www.chehagamos.com/arma-tu-salida",
+  "link": "https://www.chehagamos.com/juegos",
   "piezaDelDueno": {
-    "aprobada": "2026-12-31",
-    "que": "Molde «Armá tu salida» (mundo noche): previa en La Uat, cena en Mengano y cierre con big band en Bebop Club, a pie por Palermo.",
-    "musica": "Música: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0"
+    "aprobada": "2026-12-13",
+    "que": "Molde 5 «¿De qué barrio es?» (aprobado por el dueño el 13/12/2026), armado solo en GitHub: Casa Rosada, Kavanagh y Congreso.",
+    "musica": "Música: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
   "sources": [
-    "https://www.theworlds50best.com/discovery/Establishments/Argentina/Buenos-Aires/La-Uat.html",
-    "https://www.timeout.com/es/buenos-aires/bares-ocultos-speakeasy-visit-bue-harrison-la-uat-floreria-atlantico",
-    "https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/mengano",
-    "https://www.theworlds50best.com/discovery/Establishments/Argentina/Buenos-Aires/Mengano.html",
-    "https://www.bebopclub.com.ar/"
+    "https://turismo.buenosaires.gob.ar/es/atractivo/casa-de-gobierno-casa-rosada",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/edificio-kavanagh",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/congreso-nacional",
+    "https://es.wikipedia.org/wiki/Balvanera",
+    "https://es.wikipedia.org/wiki/Monserrat_(Buenos_Aires)",
+    "https://data.buenosaires.gob.ar/dataset/barrios"
   ],
   "slides": [
     {
       "kind": "cover",
-      "title": "Armá tu salida en Palermo",
-      "subtitle": "Previa, cena y big band"
-    },
-    {
-      "kind": "item",
-      "lugar": "la-uat",
-      "title": "La Uat"
-    },
-    {
-      "kind": "item",
-      "lugar": "mengano",
-      "title": "Mengano"
-    },
-    {
-      "kind": "item",
-      "lugar": "bebop-club",
-      "title": "Bebop Club"
+      "title": "¿De qué barrio es?",
+      "subtitle": "Casa Rosada, Kavanagh y Congreso"
     },
     {
       "kind": "closing",
@@ -63,33 +52,65 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "¿Sábado a la noche y nadie arma nada? Te armé la salida entera, a pie, en Palermo:\n\n1. Previa en La Uat (Thames 1627), un bar escondido detrás de una panchería, con neones y karaoke.\n2. Cena en Mengano (José Antonio Cabrera 5172): se entra tocando el timbre y hay tapas para compartir.\n3. Cierre en Bebop Club (Uriarte 1658): este sábado 2 toca la Elizabeth Karayekov Big Band, a las 20:00 y a las 22:30.\n\nLos tres son con entrada o consumo: confirmá días y horarios en su web antes de ir; tomá con medida. Guardalo o mandáselo a quien siempre dice que no hay nada para hacer. Más salidas: link en el perfil.\n\nMúsica: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels\n\n#buenosaires #planes #quehacer"
+    "caption": "¿En qué barrio está la Casa Rosada? ¿Y el Kavanagh? ¿Y el Congreso?\n\n1. Casa Rosada: Monserrat. El límite es Rivadavia y queda del lado sur.\n2. Kavanagh: Retiro.\n3. Congreso: Balvanera. Congreso es una zona, no un barrio oficial.\n\nMandáselo a quien va a errar en todas. Link en el perfil: más juegos porteños.\n\n#buenosaires #barriosporteños #monserrat #balvanera\n\nMúsica: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "facebook": {
-    "text": "¿Sábado a la noche y nadie arma nada? Salida a pie por Palermo: previa en La Uat, cena en Mengano (se entra tocando el timbre) y cierre en Bebop Club, donde este sábado 2 toca una big band. Los tres son con entrada o consumo: confirmá en su web antes de ir. ¿Con quién la hacés? Armá la tuya: https://www.chehagamos.com/arma-tu-salida\n\nMúsica: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels"
+    "text": "¿En qué barrio está la Casa Rosada? En Monserrat. ¿El Kavanagh? En Retiro. ¿Y el Congreso? En Balvanera: Congreso es una zona, no un barrio oficial. Mandáselo a quien va a errar en todas. Más juegos porteños: https://www.chehagamos.com/juegos\n\nMúsica: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "tiktok": {
     "format": "video",
-    "title": "Sábado armado: 3 paradas a pie",
-    "caption": "Previa en La Uat, cena en Mengano y big band en Bebop Club, todo en Palermo y a pie. ¿Con quién la hacés?\nMás salidas: link en el perfil. #buenosaires #planes #quehacer\n\nMúsica: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels"
-  },
-  "revision": {
-    "por": "robot",
-    "fecha": "2026-12-31"
+    "title": "¿De qué barrio es? Casi todos los erran",
+    "caption": "¿De qué barrio es la Casa Rosada? ¿Y el Congreso? Contá cuántos errás. Link en el perfil: más juegos. #buenosaires #barriosporteños #porteños\n\nMúsica: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "contexto": {
-    "dia_semana": "sábado",
+    "fecha": "2027-01-02",
+    "hora": "20:30",
     "franja": "noche",
+    "dia_semana": "sábado",
     "es_feriado": false,
+    "feriado": null,
+    "laborable": false,
+    "manana": {
+      "fecha": "2027-01-03",
+      "dia_semana": "domingo",
+      "laborable": false,
+      "feriado": null
+    },
+    "pasado": {
+      "fecha": "2027-01-04",
+      "dia_semana": "lunes",
+      "laborable": true,
+      "feriado": null
+    },
     "vispera_feriado": false,
+    "manana_laborable": false,
     "finde_largo": true,
     "finde_xl": false,
+    "bloque_libre": {
+      "desde": "2027-01-01",
+      "hasta": "2027-01-03",
+      "dias": 3
+    },
     "dias_libres_restantes": 1,
     "after_office_ok": false,
+    "proximos_feriados": [],
     "clima_caba": null,
     "mood_calendario": "finde-largo",
     "angulo": "Finde largo (viernes 1/1 al domingo 3/1): todavía quedan 1 día libre (domingo). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado.",
+    "prohibido": [
+      "after office",
+      "\"mañana se labura\" / \"arranca la semana\"",
+      "\"finde largo\" / \"feriado\" (no hay uno en los próximos 7 días)"
+    ],
     "serie": "finde-en-caba"
+  },
+  "reemplazo": {
+    "de": "¿Sábado a la noche y nadie arma nada? Te armé la salida entera, a pie, en Palermo:",
+    "reserva": "barrio-casa-rosada-kavanagh-congreso"
+  },
+  "experimento": {
+    "hipotesis": "Una pieza atemporal de reserva sostiene el horario cuando la planificada no llega.",
+    "cambio": "Reserva barrio-casa-rosada-kavanagh-congreso en lugar de la pieza planificada."
   },
   "hilo": {
     "serie": "finde-en-caba",
@@ -97,6 +118,5 @@
     "posicion": 5,
     "total": 6,
     "rol": "sigue"
-  },
-  "mundo": "noche"
+  }
 }

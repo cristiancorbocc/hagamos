@@ -1,11 +1,11 @@
 {
-  "guion": "b974129103f50ab2",
+  "guion": "52bef0d4f0ba6b9e",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3433747,
-  "seconds": 43.2,
+  "bitrate": 3367532,
+  "seconds": 39.1,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -14,12 +14,12 @@
   "portada": 0,
   "hechoAfuera": {
     "aprobadoPor": "robot (molde aprobado por el dueño)",
-    "fecha": "2027-01-01",
+    "fecha": "2026-12-20",
     "molde": "ciudad-numeros",
-    "musica": "Música: «Sneaky Snitch», Kevin MacLeod (incompetech.com), CC BY 4.0"
+    "musica": "Música: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2027-01-01T16:27:46.748Z",
+  "at": "2026-12-23T05:45:17.259Z",
   "ok": true,
   "problems": [],
-  "sha256": "a31a4665664198f241d125eaa2049fc0c08b55f697ed9c6ae4370d7b3d2b40f5"
+  "sha256": "8c3c165848560efe38a1c73b273a3cec582005d336eb8e2f9a4e202a98c1b942"
 }

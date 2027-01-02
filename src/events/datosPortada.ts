@@ -7,7 +7,8 @@ import type { InteresArchivo } from './interes';
 /** Sin los códigos de los posts (no se muestran): los reemplaza un número. */
 export function interesDePortada(
   a: InteresArchivo,
-  hoy: string = new Date().toISOString().slice(0, 10),
+  // Día de Buenos Aires: con el de Londres, de 21 a 24 se iba un día de posts antes de tiempo (01/01/2027).
+  hoy: string = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10),
   ids?: ReadonlySet<string>,
 ): InteresArchivo {
   // También se van los posts que no nombran ninguna actividad y los más viejos que la ventana: `interesPorEvento`

@@ -9,9 +9,8 @@ import { join } from 'node:path';
 
 const REPO = 'cristiancorbocc/hagamos';
 export const ENVIOS = join(homedir(), 'HAGAMOS_privado', 'publicidad', 'envios.log');
-/** Avisos (issues) que le llegan por mail al dueño. `lunes`: solo ese día. */
+/** Avisos (issues) que quedan en GitHub. `lunes`: solo ese día. El diario no está: desde el 01/01/2027 sale del servidor propio. */
 export const AVISOS = [
-  { etiqueta: 'reporte', nombre: 'Reporte diario (08:00)' },
   { etiqueta: 'reporte-semanal', nombre: 'Reporte semanal de visitas (lunes 08:15)', lunes: true },
   { etiqueta: 'analisis-contenido', nombre: 'Análisis semanal de contenido (lunes 08:15)', lunes: true },
 ];

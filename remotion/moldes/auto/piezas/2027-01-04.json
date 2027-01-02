@@ -1,0 +1,190 @@
+{
+ "stem": "2027-01-04",
+ "molde": "famoso-por-barrio",
+ "tipo": "segmentos",
+ "componente": "famoso",
+ "variante": "primero",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Disco con Tutti",
+  "credito": "Música: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.6,
+ "fuentes": [
+  "https://es.wikipedia.org/wiki/Juan_Carlos_Calabró (Juan Carlos Calabró: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Minguito (Minguito: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Susana_Rinaldi (Susana Rinaldi: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Luis_Aguil%C3%A9 (Luis Aguilé: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Carlos_Pellegrini (Carlos Pellegrini: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)",
+  "https://es.wikipedia.org/wiki/Francisco_P._Moreno (Perito Moreno: datos del juego, cruzados en Wikidata y Wikipedia el 08/12/2026; hitos leídos el 10/12/2026)"
+ ],
+ "fotos": {},
+ "segmentos": [
+  {
+   "k": "c1",
+   "at": 0.05,
+   "gap": 3.1,
+   "minBeats": 4,
+   "texto": "¿Quién nació primero, Juan Carlos Calabró o Minguito?"
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Nació primero Minguito, en 1929."
+  },
+  {
+   "k": "c2",
+   "gap": 3.1,
+   "minBeats": 4,
+   "texto": "¿Y quién nació antes, Susana Rinaldi o Luis Aguilé?"
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Ganó Susana Rinaldi, que es de 1935."
+  },
+  {
+   "k": "c3",
+   "gap": 3.1,
+   "minBeats": 4,
+   "texto": "La última: ¿Carlos Pellegrini o Perito Moreno?"
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Fue Carlos Pellegrini, en 1846."
+  },
+  {
+   "k": "gratis",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "El juego se llama Famoso por barrio y es totalmente gratis, para jugar en familia o con amigos."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Para la próxima sobremesa, está en chehagamos punto com barra juegos"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "albus": "gana",
+  "items": [
+   {
+    "pregunta": "¿QUIÉN NACIÓ PRIMERO?",
+    "opciones": [
+     "Juan Carlos Calabró",
+     "Minguito"
+    ],
+    "subs": [
+     "febrero de 1934",
+     "enero de 1929"
+    ],
+    "correcta": 1,
+    "etiqueta": "NACIÓ PRIMERO",
+    "dato": "",
+    "tClaim": "@c1",
+    "tCount": "@v1-3.0",
+    "tVer": "@v1",
+    "tFin": "@c2"
+   },
+   {
+    "pregunta": "¿QUIÉN NACIÓ PRIMERO?",
+    "opciones": [
+     "Susana Rinaldi",
+     "Luis Aguilé"
+    ],
+    "subs": [
+     "diciembre de 1935",
+     "febrero de 1936"
+    ],
+    "correcta": 0,
+    "etiqueta": "NACIÓ PRIMERO",
+    "dato": "",
+    "tClaim": "@c2",
+    "tCount": "@v2-3.0",
+    "tVer": "@v2",
+    "tFin": "@c3"
+   },
+   {
+    "pregunta": "¿QUIÉN NACIÓ PRIMERO?",
+    "opciones": [
+     "Carlos Pellegrini",
+     "Perito Moreno"
+    ],
+    "subs": [
+     "octubre de 1846",
+     "mayo de 1852"
+    ],
+    "correcta": 0,
+    "etiqueta": "NACIÓ PRIMERO",
+    "dato": "",
+    "tClaim": "@c3",
+    "tCount": "@v3-3.0",
+    "tVer": "@v3",
+    "tFin": "@gratis"
+   }
+  ],
+  "gratis": {
+   "t": "@gratis",
+   "chips": [
+    "¡GRATIS!",
+    "EN FAMILIA",
+    "CON AMIGOS"
+   ],
+   "tChips": [
+    "@gratis:gratis",
+    "@gratis:familia",
+    "@gratis:amigos"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Famoso por barrio",
+    "Gratis, en familia y con amigos"
+   ],
+   "marca": "@marca",
+   "url": "chehagamos.com/juegos"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gratis",
+     "texto": "Esto es Famoso por barrio, un juego totalmente gratis para jugar en familia y con amigos."
+    },
+    {
+     "k": "cierre",
+     "texto": "Probate en chehagamos punto com barra juegos"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gratis",
+     "texto": "Es una ronda de Famoso por barrio, un juego totalmente gratis para jugar en familia o con amigos. Son de dos a cuatro equipos, con una sola pantalla y sin registrarse."
+    },
+    {
+     "k": "cierre",
+     "texto": "Suscribite y jugalo en chehagamos punto com barra juegos"
+    }
+   ]
+  }
+ }
+}

@@ -20,12 +20,13 @@ export const MIN_VERDE_RESPALDO = 60;
 /**
  * Robots de Actions con cron propio que dejan un commit en main (la alarma y los de redes se miden aparte).
  * `duraMin`: lo que tarda el robot desde que arranca hasta que guarda; se resta, así el atraso es el del cron.
+ * `cron`: el horario (UTC) de los que ya corren en el servidor propio; su flujo de GitHub quedó solo a mano, sin cron.
  */
 export const ROBOTS_RELOJ = [
   { id: 'agenda-diaria', nombre: 'Agenda + Quality Gate', flujo: 'agenda-diaria.yml', autor: 'hagamos-agenda-bot', duraMin: 12, respaldo: true },
-  { id: 'analytics-diario', nombre: 'Analytics diario', flujo: 'analytics-diario.yml', autor: 'hagamos-analytics-bot', duraMin: 3, respaldo: true },
-  { id: 'guardian', nombre: 'Robot guardián', flujo: 'guardian.yml', autor: 'hagamos-guardian-bot', duraMin: 12, respaldo: true },
-  { id: 'pistas-redes', nombre: 'Pistas de redes', flujo: 'pistas-redes.yml', autor: 'hagamos-pistas-bot', duraMin: 1, respaldo: true },
+  { id: 'analytics-diario', nombre: 'Analytics diario', flujo: 'analytics-diario.yml', autor: 'hagamos-analytics-bot', duraMin: 3, cron: ['30 7 * * *'] },
+  { id: 'guardian', nombre: 'Robot guardián', flujo: 'guardian.yml', autor: 'hagamos-guardian-bot', duraMin: 12, cron: ['0 9 * * *'] },
+  { id: 'pistas-redes', nombre: 'Pistas de redes', flujo: 'pistas-redes.yml', autor: 'hagamos-pistas-bot', duraMin: 1, cron: ['20 3 * * *'] },
   { id: 'semanal', nombre: 'Resumen semanal (lunes)', flujo: 'semanal.yml', autor: 'hagamos-semanal-bot', duraMin: 4 },
 ];
 
@@ -46,6 +47,9 @@ export function parseCron(expr) {
 
 /** Los `- cron: '...'` de un flujo. */
 export const crones = (yaml = '') => [...yaml.matchAll(/^\s*-\s*cron:\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]);
+
+/** Horario de un robot: el fijo de los que corren en el servidor propio o el de su flujo de GitHub. */
+export const horarioDe = (robot, leerFlujo) => robot.cron ?? crones(leerFlujo(robot.flujo));
 
 /** Última hora programada (ms, UTC) que ya pasó, entre todos los crones; null si no hay ninguna en los últimos 8 días. */
 export function ultimaProgramada(ahoraMs, expresiones) {

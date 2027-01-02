@@ -20,7 +20,7 @@ import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto
 import { costoDe } from '../src/events/costo.ts';
 import { sinHora } from '../src/events/horario.ts';
 import { revisar } from './compromisos.mjs';
-import { ROBOTS_RELOJ, corridaAMedir, crones, evaluarAgendaPc, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
+import { ROBOTS_RELOJ, corridaAMedir, evaluarAgendaPc, evaluarReloj, horarioDe, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
 import { lineaFallos } from './social/turnos.mjs';
@@ -102,7 +102,7 @@ const senales = SENALES.map((s) =>
 // 1b) Puntualidad de los robots de Actions: el cron (del propio flujo) contra la hora de su último commit en main.
 const relojes = ROBOTS_RELOJ.map((r) => {
   try {
-    const prog = ultimaProgramada(now, crones(leerTexto(`.github/workflows/${r.flujo}`)));
+    const prog = ultimaProgramada(now, horarioDe(r, (f) => leerTexto(`.github/workflows/${f}`)));
     const ts = git('log', '-20', `--author=${r.autor}`, '--format=%ct').split(/\s+/).map((t) => Number(t) * 1000);
     // Cuándo se tocó por última vez una línea `cron:` del flujo (para no medir una corrida vieja contra el cron nuevo).
     const cambio = git('log', '-1', '-G', 'cron:', '--format=%ct', '--', `.github/workflows/${r.flujo}`).trim();

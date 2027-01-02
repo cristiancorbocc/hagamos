@@ -70,7 +70,7 @@ fuera «Los mejores…» (sin fuente y con error de género). Control de cada pi
 - Cada link lleva `utm_source=pinterest&utm_medium=social&utm_campaign=pines` para medirlo en GA4.
 
 **Tableros** (los crea el robot): Museos y cultura · Paseos, parques y ferias · Cafés notables y bares clásicos ·
-Bares, cervecerías y terrazas · Tango y música en vivo · Dónde comer: bodegones, pizzerías y parrillas · Planes
+Cafés y bares notables (sin alcohol, regla del 02/01/2027) · Tango y música en vivo · Dónde comer: bodegones, pizzerías y parrillas · Planes
 distintos · Qué hacer barrio por barrio · Escapadas cerca de Buenos Aires · Guías · Buenos Aires travel guide, más
 uno por temporada activa.
 

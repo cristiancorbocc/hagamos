@@ -11,12 +11,12 @@
   },
   "n2": {
    "medida": [
-    2400,
-    1796
+    3840,
+    2160
    ],
    "autor": "Roberto Fiadone",
    "lic": "CC BY 4.0",
-   "archivo": "Don Julio 01.jpg"
+   "archivo": "Don Julio 03.jpg"
   },
   "m1": {
    "medida": [
@@ -32,11 +32,13 @@
   "m2": {
    "medida": [
     2400,
-    1800
+    1500
    ],
-   "autor": "amanderson2",
-   "lic": "CC BY 2.0",
-   "archivo": "Don Julio Grill dining room Buenos Aires Argentina.jpg"
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-18299591",
+   "fuente": "Pexels",
+   "lugar": null
   },
   "m3": {
    "medida": [

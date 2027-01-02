@@ -7,6 +7,7 @@
 //      frase tiene su verbo. «Calles adoquinadas.» no; «está entre calles adoquinadas» sí. Rige desde el 24/12.
 // La pronunciación («guardálo») la resuelve remotion/moldes/herramientas/voz.py.
 import { problemasDeCriterio } from './fotos-criterio.mjs';
+import { problemasDeAlcoholEnPieza } from './sin-alcohol.mjs';
 
 export const DETALLES_DESDE = '2026-12-23';
 export const RELATO_DESDE = '2026-12-24';
@@ -133,6 +134,7 @@ export function problemasDeDetalles(stem, pieza, conCorte) {
     const s = frasesSueltas((p.segmentos ?? []).filter((/** @type {any} */ x) => !/^(?:cierre|c\d)$/.test(x.k)).map((/** @type {any} */ x) => x.texto ?? ''));
     return s.length > 1 ? [`${n}: palabras sueltas, no un relato: ${s.map((x) => `«${x}»`).join(', ')}. Escribilas como frase entera, enganchada con la anterior`] : [];
   }) : [];
-  return pantalla.concat(relato, fotos, problemasDeListas(pieza).map((x) => `pantalla: ${x}`), versiones.flatMap(([n, p]) => (stem === '2026-12-27-3' ? [] : problemasDeRespuesta(p)) // ya publicada antes de la regla
+  const alcohol = /^\d{4}/.test(stem) ? problemasDeAlcoholEnPieza(pieza, stem) : [];
+  return pantalla.concat(alcohol, relato, fotos, problemasDeListas(pieza).map((x) => `pantalla: ${x}`), versiones.flatMap(([n, p]) => (stem === '2026-12-27-3' ? [] : problemasDeRespuesta(p)) // ya publicada antes de la regla
     .map((x) => `${n}: ${x}`)), versiones.flatMap(([n, p]) => problemasDeTexto((p.segmentos ?? []).map((/** @type {any} */ s) => s.texto ?? '')).map((x) => `${n}: ${x}`)));
 }

@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2027-01-02T11:27:53.006Z",
+  "video": {
+    "id": "fHBSKZayeBM",
+    "titulo": "5 planes gratis en Buenos Aires: Botánico, Floralis, San Telmo, Caminito y Reserva",
+    "publicado": "2026-12-26T12:00:03Z",
+    "duracionSeg": 237
+  },
+  "periodo": {
+    "desde": "2026-12-26",
+    "hasta": "2027-01-02"
+  },
+  "totales": {
+    "views": 16,
+    "averageViewDuration": 69,
+    "averageViewPercentage": 29.37,
+    "estimatedMinutesWatched": 9
+  },
+  "curva": []
+}

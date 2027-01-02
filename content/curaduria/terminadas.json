@@ -102,6 +102,30 @@
     "cierre": "2026-12-30"
   },
   {
+    "id": "cur-corporum-solidorum-cierre-nora-fisch",
+    "foto": "/fotos/agenda/cur-corporum-solidorum-cierre-nora-fisch.webp",
+    "redes": false,
+    "title": "Corporum Solidorum: collage sonoro y cierre de la muestra",
+    "description": "Alan Courtis y Gastón Pérsico arman en vivo un collage sonoro con los discos y sonidos de su muestra de fotos, collages y tapas de vinilos, y la despiden con un brindis. Es la última oportunidad de verla.",
+    "category": "Exposición",
+    "venue": "Galería Nora Fisch",
+    "address": "Av. San Juan 701",
+    "barrio": "San Telmo",
+    "lat": -34.62188,
+    "lng": -58.37577,
+    "free": true,
+    "start": "2026-12-10",
+    "end": "2026-12-10",
+    "days": [
+      "2026-12-10"
+    ],
+    "schedule": "Jueves 10 de diciembre a las 18 h puntual, en las salas del subsuelo de la galería.",
+    "sourceUrl": "https://www.instagram.com/galerianorafisch/p/DgsO4glRLzz/",
+    "sourceName": "Galería Nora Fisch",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-08"
+  },
+  {
     "id": "cur-paseo-de-navidad-plaza-sicilia-2026",
     "title": "Paseo de Navidad en Plaza Sicilia",
     "description": "Paseo navideño de cuatro días en Plaza Sicilia, en Palermo, con mercado de Navidad.",
@@ -227,30 +251,6 @@
     "sourceName": "Teatro Coliseo",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-corporum-solidorum-cierre-nora-fisch",
-    "foto": "/fotos/agenda/cur-corporum-solidorum-cierre-nora-fisch.webp",
-    "redes": false,
-    "title": "Corporum Solidorum: collage sonoro y cierre de la muestra",
-    "description": "Alan Courtis y Gastón Pérsico arman en vivo un collage sonoro con los discos y sonidos de su muestra de fotos, collages y tapas de vinilos, y la despiden con un brindis. Es la última oportunidad de verla.",
-    "category": "Exposición",
-    "venue": "Galería Nora Fisch",
-    "address": "Av. San Juan 701",
-    "barrio": "San Telmo",
-    "lat": -34.62188,
-    "lng": -58.37577,
-    "free": true,
-    "start": "2026-12-10",
-    "end": "2026-12-10",
-    "days": [
-      "2026-12-10"
-    ],
-    "schedule": "Jueves 10 de diciembre a las 18 h puntual, en las salas del subsuelo de la galería.",
-    "sourceUrl": "https://www.instagram.com/galerianorafisch/p/DgsO4glRLzz/",
-    "sourceName": "Galería Nora Fisch",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
   },
   {
     "id": "tba-qwdhdj",
@@ -893,23 +893,23 @@
     "fetchedAt": "2026-12-16"
   },
   {
-    "id": "flashpass-1e2nvfm",
-    "title": "THE FACTORY TECHNO - NEW YEAR",
+    "id": "bebop-club-gexezx",
+    "title": "The Blues Brothers x Choco Mike | New Year Blues Resolution",
     "description": "",
-    "category": "Fiesta",
-    "venue": "Saldías Arena",
-    "address": "SALDÍAS ARENA - EVENTOS, San Pedro de Jujuy, 6C1425, Ciudad Autónoma de Buenos Aires, Argentina",
-    "barrio": "",
-    "lat": -34.5742419,
-    "lng": -58.39871309999999,
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
     "free": null,
-    "start": "2026-12-31",
-    "end": "2026-12-31",
-    "schedule": "jue 31/12, 23:55 h. Entradas en Flashpass.",
-    "sourceUrl": "https://events.flashpass.com.ar/eventos/the-factory-techno-external-new-year-9276",
-    "sourceName": "Flashpass",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta",
-    "fetchedAt": "2026-12-21",
-    "ticketUrl": "https://events.flashpass.com.ar/eventos/the-factory-techno-external-new-year-9276"
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "schedule": "vie 01/01, 22:30 h. Entradas en Bebop Club.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c11ed231-5750-4643-a115-9120b625a466",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica",
+    "fetchedAt": "2027-01-01",
+    "pago": true
   }
 ]

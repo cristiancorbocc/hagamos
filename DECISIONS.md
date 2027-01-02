@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: nada de alcohol, regla de oro (02/01/2027)
+
+- **Dueño:** «TikTok me está castigando porque estamos mostrando alcohol […] como regla de oro […] no utilices nada de alcohol ni a que haga referencia
+  al alcohol en las publicaciones».
+- **De dónde salía:** el plan del día lo pedía («speakeasies y bares escondidos, coctelerías, cervecerías», «catas») y nadie miraba el fondo de las fotos.
+- **Regla:** en ninguna red, ni nombrado ni mostrado, tampoco «con medida». Coctelerías, cervecerías y boliches siguen en el sitio, no en redes.
+- **Control** (`scripts/social/sin-alcohol.mjs`): frena textos, voz, chips, lugares y fotos marcadas al validar y al armar; si algo llega a la cola, en su
+  turno sale una reserva. También rige para los pines. Lo que se ve al fondo de una foto lo decide quien la mira: desde el 4/1 la pieza lo declara.
+- **2/1 y 3/1:** tres videos rehechos (Don Julio, La Estancia o Zum Edelweiss, Teatro Ciego) y dos cambiados por reservas (La Uat y Sky Bar Pulitzer).
+
 ## Redes: fotos miradas, bombo con medida y recursos que rotan (29/12/2026, dueño: «tienen que ser las mejores», «controlar el abuso»)
 
 - **Pedido:** mejores fotos y con contexto (había salido un teatro en obra), menos «¡pam!» cuando aparece algo en pantalla, y rotar los recursos
@@ -15,6 +25,21 @@
   «con sacudón y destello»).
 - **No cambia:** los videos ya armados quedan como están; rige para lo que se arme desde que esto se suma. La música y la voz, igual.
 - **Publicado con su sí** (01/01/2027): «Las dos cosas», por estas reglas y por las seis portadas del domingo 3/1.
+
+## Los robots pasan a un servidor propio (01/01/2027)
+
+- **Dueño:** «Si, en dos tandas», «Avanza sin mi», «Redes pasalo al viernes 8. La web la mudamos el 15/01».
+- **Regla:** un robot nunca corre en los dos lados. Al mudarse, su flujo de GitHub queda sin horario y exige tildar `a_mano`, así el reloj de Cloudflare
+  lo pide y GitHub lo saltea. El parte lo sigue midiendo con el `cron` anotado en `scripts/lib/horarios.mjs`.
+- **Se quedan en GitHub hasta otro OK:** videos, moldes, voces y la revisión del código. El detalle del plan es privado y no va a este repo.
+
+## Redes: el título de la portada deja libre el ícono de video (01/01/2027)
+
+- **Dueño:** «las portadas quedan no legibles por el logo de repro de video de la parte superior derecha […] consideres esto en las portadas de mañana en adelante».
+- **Qué cambia:** el título termina en x=850 y el rincón del ícono queda liso. Corregidas las doce del 2/1 y 3/1: mismo dibujo y mismo texto, título
+  hasta un 17 % más chico. Las del 1/1 quedan como salieron.
+- **Contador de vistas** (dueño: «Sí, acomoda el nombre y la firma»): el lugar y la firma suben 36 px y el remate se achica un 22 % para hacerles lugar.
+- **Control:** un test frena la caricatura que tenga algo debajo del ícono o del contador. Regla y medidas en `docs/REDES_PORTADAS.md`.
 
 ## Redes: las seis portadas del domingo 3/1 (01/01/2027, dueño: «Las dos cosas»)
 

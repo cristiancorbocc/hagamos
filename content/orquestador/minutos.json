@@ -1,63 +1,83 @@
 {
-  "generadoEn": "2027-01-01T15:58:08.958Z",
+  "generadoEn": "2027-01-02T07:46:51.983Z",
   "mes": "2027-01",
-  "total": 640,
-  "corridas": 82,
-  "proyeccionMes": 19840,
+  "total": 1403,
+  "corridas": 179,
+  "proyeccionMes": 21747,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 241,
-      "corridas": 18
+      "minutos": 526,
+      "corridas": 37
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 152,
-      "corridas": 27
+      "minutos": 299,
+      "corridas": 55
     },
     {
       "nombre": "Moldes automáticos",
-      "minutos": 119,
-      "corridas": 4
+      "minutos": 182,
+      "corridas": 9
     },
     {
       "nombre": "Redes",
-      "minutos": 50,
-      "corridas": 11
+      "minutos": 131,
+      "corridas": 29
     },
     {
-      "nombre": "Agenda diaria (03:30)",
-      "minutos": 33,
-      "corridas": 2
-    },
-    {
-      "nombre": "Guardián del sitio",
-      "minutos": 19,
+      "nombre": "Banco de Commons",
+      "minutos": 117,
       "corridas": 1
     },
     {
-      "nombre": "Alarma de robots",
-      "minutos": 10,
-      "corridas": 10
+      "nombre": "Agenda diaria (03:30)",
+      "minutos": 49,
+      "corridas": 3
     },
     {
-      "nombre": "Voces",
-      "minutos": 9,
-      "corridas": 4
-    },
-    {
-      "nombre": "Pistas de redes",
-      "minutos": 4,
+      "nombre": "Guardián del sitio",
+      "minutos": 39,
       "corridas": 2
     },
     {
+      "nombre": "Alarma de robots",
+      "minutos": 23,
+      "corridas": 23
+    },
+    {
+      "nombre": "Voces",
+      "minutos": 20,
+      "corridas": 8
+    },
+    {
+      "nombre": "Pistas de redes",
+      "minutos": 6,
+      "corridas": 3
+    },
+    {
       "nombre": "Analytics diario",
+      "minutos": 4,
+      "corridas": 3
+    },
+    {
+      "nombre": "Fotos de lugares",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "Redes, baja ya",
       "minutos": 2,
       "corridas": 2
     },
     {
       "nombre": "Reporte diario",
+      "minutos": 2,
+      "corridas": 2
+    },
+    {
+      "nombre": "Retención de YouTube",
       "minutos": 1,
       "corridas": 1
     }

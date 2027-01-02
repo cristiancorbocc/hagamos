@@ -1,0 +1,47 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2027-01-02T11:00:00.727Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7726163224298768385",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2027-01-02T11:00:02.919Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "2374501913345965",
+    "url": "https://www.facebook.com/reel/2374501913345965",
+    "format": "reel",
+    "at": "2027-01-02T11:00:14.436Z",
+    "portada": true,
+    "texto_final": "¿Querés adrenalina hoy? Tres planes distintos con entrada paga en Buenos Aires:\nescalada y puentes colgantes en Aeropark (Flores), laser tag por equipos en Laser Games (Caballito) y una carrera de karting en GridX Kart Experience (Lanús). Los tres abren los sábados, según sus sitios oficiales. Se paga la entrada y conviene reservar. ¿Cuál elegís? Más planes: https://www.chehagamos.com/fb/lugares/tipo/juegos-y-escape-rooms\n\nMúsica: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.",
+    "link_final": "https://www.chehagamos.com/fb/lugares/tipo/juegos-y-escape-rooms",
+    "portadaIntentos": 1
+  },
+  "youtube": {
+    "id": "4Bv7-gWu-0s",
+    "url": "https://www.youtube.com/shorts/4Bv7-gWu-0s",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2027-01-02T11:00:19.800Z",
+    "titulo": "Adrenalina en Buenos Aires: 3 planes distintos para hoy #Shorts",
+    "huella": "chehagamos-2027-01-02-3",
+    "texto_final": "¿Querés adrenalina hoy en Buenos Aires? Tres planes distintos con entrada paga: escalada y puentes colgantes en Aeropark, en Flores; laser tag por equipos en Laser Games, en Caballito; y una carrera de karting en GridX Kart Experience, en Lanús. Los tres abren los sábados, según sus sitios oficiales. Se paga la entrada y conviene reservar. Más planes: https://www.chehagamos.com/lugares/tipo/juegos-y-escape-rooms\n\nMúsica: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #adrenalina #planes",
+    "link_final": "https://www.chehagamos.com/lugares/tipo/juegos-y-escape-rooms",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
+  },
+  "threads": {
+    "id": "18141470530680202",
+    "permalink": "https://www.threads.com/@chehagamos/post/DhsOG7gN2DF",
+    "mode": "video",
+    "clave": "texto:9dcdd767922dc8eb",
+    "at": "2027-01-02T11:01:08.779Z",
+    "texto_final": "¿Querés adrenalina hoy? Tres planes distintos con entrada paga en Buenos Aires: escalada y puentes colgantes en Aeropark (Flores), laser tag por equipos en Laser Games (Caballito) y una carrera de karting en GridX Kart Experience (Lanús). Los tres abren los sábados, según sus sitios oficiales. Se paga la entrada y conviene reservar. ¿Cuál elegís?\n\nhttps://www.chehagamos.com/th/lugares/tipo/juegos-y-escape-rooms",
+    "link_final": "https://www.chehagamos.com/th/lugares/tipo/juegos-y-escape-rooms"
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "stem": "2027-01-04-3",
+  "molde": "a-o-b",
+  "tipo": "segmentos",
+  "componente": "duelo",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Dance Monster",
+    "credito": "Música: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-carnicer%C3%ADa (oficial; verificada por la curaduría el 14/12/2026 y leída 02/01/2027 desde la ficha del repo porque turismo.buenosaires.gob.ar no abrió desde este entorno: parrilla de autor en Thames 2317, Palermo; salón muy chiquito; la carne es la protagonista)",
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/el-palacio-de-la-pizza (oficial; verificada por la curaduría y leída 02/01/2027 desde la ficha del repo porque turismo.buenosaires.gob.ar no abrió desde este entorno: pizzería histórica del tramo de Corrientes cercano al Obelisco; se destacan la fugazzeta, la de anchoas y la de verduras con salsa blanca, al molde o a la piedra)"
+  ],
+  "fotos": {
+    "a1": {
+      "file": "Grilled Provolone La Carniceria Buenos Aires Argentina.jpg",
+      "ve": "provoleta dorada con salsa verde en un cuenco de madera, mesa de madera y plato blanco vacío; sin copas ni botellas"
+    },
+    "a2": {
+      "pexels": 32875726
+    },
+    "a3": {
+      "pexels": 37112848
+    },
+    "b1": {
+      "pexels": 905847
+    },
+    "b2": {
+      "pexels": 5902953
+    },
+    "b3": {
+      "pexels": 22797802
+    }
+  },
+  "segmentos": [
+    {
+      "k": "intro",
+      "at": 0,
+      "pad": 0.05,
+      "gap": 0.3,
+      "texto": "¿Parrilla de autor en La Carnicería, en Palermo, o pizza de fugazzeta en El Palacio de la Pizza, cerca del Obelisco? Sin tibios."
+    },
+    {
+      "k": "a",
+      "gap": 0.3,
+      "minBeats": 8,
+      "texto": "A: en La Carnicería, una parrilla de autor en Thames, la carne es la protagonista y el salón es chiquito."
+    },
+    {
+      "k": "b",
+      "gap": 0.3,
+      "minBeats": 8,
+      "texto": "B: en El Palacio de la Pizza, sobre Corrientes, pedís fugazzeta, anchoas o verduras con salsa blanca, al molde o a la piedra."
+    },
+    {
+      "k": "duelo",
+      "gap": 0.5,
+      "minBeats": 6,
+      "texto": "Los dos son pagos. A es parrilla de autor en Palermo. B es pizza al molde o a la piedra, cerca del Obelisco."
+    },
+    {
+      "k": "porteno",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "¿Qué porteño sos? Si te gusta lo de autor, sos A. Si te gusta lo clásico de avenida, sos B."
+    },
+    {
+      "k": "fin",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 4,
+      "texto": "Comentá A o B."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más planes para comer. chehagamos punto com"
+    }
+  ],
+  "drop": "@b",
+  "corte": {
+    "gancho": {
+      "a": [
+        "¿PARRILLA DE AUTOR",
+        "EN LA CARNICERÍA"
+      ],
+      "b": [
+        "¿O EL PALACIO",
+        "DE LA PIZZA?"
+      ],
+      "enB": "@intro:Pizza",
+      "tTibios": "@intro:Sin",
+      "sello": "SIN TIBIOS"
+    },
+    "lados": [
+      {
+        "letra": "A",
+        "nombre": [
+          "LA",
+          "CARNICERÍA"
+        ],
+        "tNombre": "@a:Carnicería",
+        "ilustrativa": false,
+        "t": "@a",
+        "fin": "@b",
+        "chips": [
+          {
+            "t": "PARRILLA DE AUTOR",
+            "en": "@a:autor"
+          },
+          {
+            "t": "SALÓN CHIQUITO",
+            "en": "@a:chiquito"
+          },
+          {
+            "t": "CARNE PROTAGONISTA",
+            "en": "@a:protagonista"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:a1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.62
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.56
+            },
+            "credito": "@credito:a1"
+          },
+          {
+            "src": "@foto:a2",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.36
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.33
+            },
+            "credito": "@credito:a2"
+          },
+          {
+            "src": "@foto:a3",
+            "a": {
+              "x": 0.5,
+              "y": 0.6,
+              "w": 0.8
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.6,
+              "w": 0.74
+            },
+            "credito": "@credito:a3"
+          }
+        ],
+        "donde": "PALERMO · THAMES 2317"
+      },
+      {
+        "letra": "B",
+        "nombre": [
+          "EL PALACIO",
+          "DE LA PIZZA"
+        ],
+        "tNombre": "@b:Palacio",
+        "ilustrativa": true,
+        "t": "@b",
+        "fin": "@duelo",
+        "chips": [
+          {
+            "t": "CERCA DEL OBELISCO",
+            "en": "@b:Corrientes"
+          },
+          {
+            "t": "FUGAZZETA",
+            "en": "@b:fugazzeta"
+          },
+          {
+            "t": "AL MOLDE O PIEDRA",
+            "en": "@b:molde"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:b1",
+            "a": {
+              "x": 0.58,
+              "y": 0.55,
+              "w": 0.36
+            },
+            "b": {
+              "x": 0.58,
+              "y": 0.55,
+              "w": 0.32
+            },
+            "credito": "@credito:b1"
+          },
+          {
+            "src": "@foto:b2",
+            "a": {
+              "x": 0.72,
+              "y": 0.5,
+              "w": 0.36
+            },
+            "b": {
+              "x": 0.72,
+              "y": 0.5,
+              "w": 0.32
+            },
+            "credito": "@credito:b2"
+          },
+          {
+            "src": "@foto:b3",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.68
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.62
+            },
+            "credito": "@credito:b3"
+          }
+        ],
+        "donde": "SAN NICOLÁS · AV. CORRIENTES"
+      }
+    ],
+    "duelo": {
+      "t": "@duelo",
+      "filas": [
+        {
+          "a": "PARRILLA DE AUTOR",
+          "b": "PIZZA CLÁSICA",
+          "enA": "@duelo:parrilla",
+          "enB": "@duelo:pizza"
+        },
+        {
+          "a": "EN PALERMO",
+          "b": "CERCA DEL OBELISCO",
+          "enA": "@duelo:Palermo",
+          "enB": "@duelo:Obelisco"
+        }
+      ]
+    },
+    "porteno": {
+      "t": "@porteno",
+      "a": [
+        "LO DE",
+        "AUTOR"
+      ],
+      "b": [
+        "CLÁSICO DE",
+        "AVENIDA"
+      ],
+      "enA": "@porteno:autor",
+      "enB": "@porteno:avenida"
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "COMENTÁ",
+        "A O B"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más planes",
+        "para comer"
+      ],
+      "marca": "@marca"
+    }
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+20%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Parrilla de autor en La Carnicería, en Palermo, o pizza de fugazzeta en El Palacio de la Pizza, cerca del Obelisco? Sin tibios."
+        },
+        {
+          "k": "a",
+          "texto": "Si vas por la A, en La Carnicería, una parrilla de autor en Thames, la carne es la protagonista y el salón es chiquito."
+        },
+        {
+          "k": "b",
+          "texto": "Si vas por la B, en El Palacio de la Pizza, sobre Corrientes, pedís fugazzeta, anchoas o verduras con salsa blanca, al molde o a la piedra."
+        },
+        {
+          "k": "duelo",
+          "texto": "Los dos son pagos. A es parrilla de autor en Palermo. B es pizza al molde o a la piedra, cerca del Obelisco."
+        },
+        {
+          "k": "porteno",
+          "texto": "¿Qué porteño sos? Si te gusta lo de autor, sos A. Si te gusta lo clásico de avenida, sos B."
+        },
+        {
+          "k": "fin",
+          "texto": "Comentá A o B."
+        },
+        {
+          "k": "cierre",
+          "texto": "¿Fuego o pizza? chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Qué elegís en Buenos Aires: parrilla de autor en La Carnicería, en Palermo, o pizza de fugazzeta en El Palacio de la Pizza, cerca del Obelisco? Sin tibios."
+        },
+        {
+          "k": "a",
+          "texto": "A: La Carnicería queda en Thames, en Palermo. Es una parrilla de autor con un salón chiquito, y la carne es la protagonista."
+        },
+        {
+          "k": "b",
+          "texto": "B: El Palacio de la Pizza queda sobre Corrientes, cerca del Obelisco. Es una pizzería histórica donde se destacan la fugazzeta, la de anchoas y la de verduras con salsa blanca, al molde o a la piedra."
+        },
+        {
+          "k": "duelo",
+          "texto": "Los dos son pagos. A es parrilla de autor en Palermo. B es pizza al molde o a la piedra, cerca del Obelisco."
+        },
+        {
+          "k": "porteno",
+          "texto": "¿Qué porteño sos? Si te gusta lo de autor, sos A. Si te gusta lo clásico de avenida, sos B."
+        },
+        {
+          "k": "fin",
+          "texto": "Comentá A o B y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Más planes para comer en chehagamos punto com"
+        }
+      ]
+    }
+  },
+  "sinAlcohol": "miradas en grande: provoleta en cuenco de madera, carne y brasas, pizzas en horno de leña y en mesa de madera; sin copas, botellas ni barriles en cuadro"
+}

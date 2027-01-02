@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "pa1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Subsecretaría de Ambiente / GCBA",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Foto PAS Paseo Ambiental del Sur.jpg"
+  },
+  "pa2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Subsecretaría de Ambiente / GCBA",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Huerta 1 0 Paseo Ambiental del Sur.jpg"
+  },
+  "mo1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Gobierno de la Ciudad de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "MAMBA, San Telmo.jpg"
+  },
+  "mo2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Ministerio de Desarrollo Urbano y Transporte, Gobierno de la Ciudad Autónoma de Buenos Aires",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Ampliación MAMBA 2018 (09).jpg"
+  },
+  "es1": {
+   "medida": [
+    3840,
+    2158
+   ],
+   "autor": "Espacio Memoria y Derechos Humanos",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Espacio Memoria y DDHH - Ex Casino de Oficiales 1.JPG"
+  },
+  "es2": {
+   "medida": [
+    3840,
+    2160
+   ],
+   "autor": "Mauricio V. Genta",
+   "lic": "CC0",
+   "archivo": "Editaton para la memoria (17).JPG"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Groove Grove",
+  "credito": "Música: «Groove Grove», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

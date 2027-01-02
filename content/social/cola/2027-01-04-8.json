@@ -1,0 +1,123 @@
+{
+  "date": "2027-01-04",
+  "publishAt": "20:30",
+  "pillar": "Entretenimiento",
+  "molde": "arma-tu-salida",
+  "estilo": "papel",
+  "music": "ninguna",
+  "mundo": "noche",
+  "youtube": {
+    "title": "Salida a pie por Palermo un lunes: helado, parrilla y jazz #Shorts",
+    "description": "¿Lunes y nadie arma nada? Tres paradas a pie en Palermo:\n1. Tufic (Palermo): helado de origen libanés; probá el de mantecol o el de chocolate turco.\n2. Lo de Jesús (Palermo): parrilla donde la protagonista es la carne; pedí el bife de chorizo.\n3. Bebop Club (Palermo): club de jazz; los lunes de enero toca su big band en vivo.\n\nSon con entrada o consumo: confirmá días, horarios y reservas en cada fuente antes de ir. Armá tu salida: https://www.chehagamos.com/arma-tu-salida\n\nMúsica: «Hot Swing», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels. Escenario del Bebop Club: Wikimedia Commons (créditos en el video).\n\n#buenosaires #palermo #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "link": "https://www.chehagamos.com/arma-tu-salida",
+  "piezaDelDueno": {
+    "aprobada": "2027-01-02",
+    "que": "Molde «Armá tu salida» (aprobado por el dueño), armado solo en GitHub: Tufic, Lo de Jesús y Bebop Club, a pie por Palermo, un lunes.",
+    "musica": "Música: «Hot Swing», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.cronista.com/informacion-gral/noche-de-las-heladerias-2026-donde-conseguir-2x1-en-buenos-aires-barrio-por-barrio/",
+    "https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias",
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/lo-de-jes%C3%BAs",
+    "https://www.bebopclub.com.ar/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Armá tu salida: lunes en Palermo",
+      "subtitle": "Helado, parrilla y jazz, todo a pie"
+    },
+    {
+      "kind": "item",
+      "lugar": "tufic",
+      "title": "Tufic"
+    },
+    {
+      "kind": "item",
+      "lugar": "lo-de-jesus",
+      "title": "Lo de Jesús"
+    },
+    {
+      "kind": "item",
+      "lugar": "bebop-club",
+      "title": "Bebop Club"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Lunes y nadie arma nada? Te armé la salida entera, a pie, en Palermo:\n\n1. Tufic (Palermo): helado de origen libanés; probá el de mantecol o el de chocolate turco.\n2. Lo de Jesús (Palermo): parrilla donde la protagonista es la carne; pedí el bife de chorizo.\n3. Bebop Club (Palermo): club de jazz; los lunes de enero toca su big band en vivo.\n\nSon con entrada o consumo: confirmá días, horarios y reservas en cada fuente antes de ir. Guardalo y mandáselo a quien siempre dice que los lunes no hay nada. Armá tu salida: link en el perfil.\n\n#buenosaires #palermo #planes\n\nMúsica: «Hot Swing», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels. Escenario del Bebop Club: Wikimedia Commons (créditos en el video)."
+  },
+  "facebook": {
+    "text": "¿Lunes y nadie arma nada? Tres paradas a pie en Palermo: helado en Tufic, cena en Lo de Jesús (una parrilla donde la protagonista es la carne) y cierre con jazz en el Bebop Club, donde los lunes de enero toca su big band en vivo. Son con entrada o consumo: confirmá días, horarios y reservas en cada fuente antes de ir. Armá tu salida: https://www.chehagamos.com/arma-tu-salida\n\nMúsica: «Hot Swing», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels. Escenario del Bebop Club: Wikimedia Commons (créditos en el video)."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Lunes en Palermo: helado, parrilla y jazz, a pie",
+    "caption": "¿Lunes y nadie arma nada? Tres paradas a pie en Palermo: helado en Tufic, cena en Lo de Jesús y jazz en el Bebop Club. ¿Con quién la hacés?\nArmá tu salida: link en el perfil. #buenosaires #palermo #planes\n\nMúsica: «Hot Swing», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels. Escenario del Bebop Club: Wikimedia Commons (créditos en el video). Mapa: © OpenStreetMap contributors."
+  },
+  "contexto": {
+    "fecha": "2027-01-04",
+    "hora": "20:30",
+    "franja": "noche",
+    "dia_semana": "lunes",
+    "es_feriado": false,
+    "feriado": null,
+    "laborable": true,
+    "manana": {
+      "fecha": "2027-01-05",
+      "dia_semana": "martes",
+      "laborable": true,
+      "feriado": null
+    },
+    "pasado": {
+      "fecha": "2027-01-06",
+      "dia_semana": "miércoles",
+      "laborable": true,
+      "feriado": null
+    },
+    "vispera_feriado": false,
+    "manana_laborable": true,
+    "finde_largo": false,
+    "finde_xl": false,
+    "bloque_libre": null,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "proximos_feriados": [],
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (desde las 18) o algo distinto para cortar la semana.",
+    "prohibido": [
+      "after office",
+      "alcohol (regla de oro)",
+      "\"finde largo\" / \"feriado\" (no hay uno en los próximos 7 días)"
+    ],
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2027-01-02"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

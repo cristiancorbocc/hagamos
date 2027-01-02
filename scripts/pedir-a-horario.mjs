@@ -5,8 +5,8 @@
 //   GITHUB_TOKEN=… node scripts/pedir-a-horario.mjs
 export const MAX_INTENTOS = 3;
 /** Hora UTC desde la que se pide (Buenos Aires + 3) y días (0 = domingo; sin `dias`, todos). */
+/** El diario no está: desde el 01/01/2027 lo manda el servidor propio. */
 export const A_HORARIO = [
-  { workflow: 'reporte-diario.yml', desde: '10:50' },
   { workflow: 'reporte-semanal.yml', desde: '10:50', dias: [1] },
   // Después de que el turno de las 08:00 guardó las métricas de redes.
   { workflow: 'semanal.yml', desde: '11:08', dias: [1] },
@@ -24,11 +24,11 @@ export function hayQuePedir(runs) {
   return r.every((x) => x.status === 'completed' && x.conclusion !== 'success') && r.length < MAX_INTENTOS;
 }
 
-export async function pedir({ ahora = Date.now(), repo, token, fetchImpl = globalThis.fetch }) {
+export async function pedir({ ahora = Date.now(), repo, token, lista = A_HORARIO, fetchImpl = globalThis.fetch }) {
   const base = `https://api.github.com/repos/${repo}/actions/workflows`;
   const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
   const hechos = [];
-  for (const { workflow, desde } of tocan(ahora)) {
+  for (const { workflow, desde } of tocan(ahora, lista)) {
     try {
       const r = await fetchImpl(`${base}/${workflow}/runs?branch=main&per_page=20&created=${encodeURIComponent(`>=${desde}`)}`, { headers });
       if (!r.ok) throw new Error(`GitHub respondió ${r.status}`);

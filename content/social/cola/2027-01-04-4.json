@@ -1,0 +1,98 @@
+{
+  "date": "2027-01-04",
+  "publishAt": "22:00",
+  "pillar": "Entretenimiento",
+  "molde": "sin-sufrir",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Adrenalina en Buenos Aires: 3 planes distintos esta semana #Shorts",
+    "description": "¿Querés adrenalina esta semana en Buenos Aires? Tres planes distintos con entrada paga: una sala de escape en Eureka, con sedes en Palermo y Núñez; camas elásticas en Re-Saltar, en Boedo; y muros de boulder en Boulder Parque Chas, del Centro Andino Buenos Aires. Los tres se reservan online, según sus sitios oficiales. Se paga la entrada y conviene reservar. Más planes: https://www.chehagamos.com/lugares/tipo/juegos-y-escape-rooms\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #adrenalina #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "link": "https://www.chehagamos.com/lugares/tipo/juegos-y-escape-rooms",
+  "piezaDelDueno": {
+    "aprobada": "2027-01-02",
+    "que": "Molde «Sin sufrir» (mundo adrenalina): tres planes de entrada paga que se reservan online, según sus sitios oficiales: sala de escape en Eureka (Palermo y Núñez), camas elásticas en Re-Saltar (Boedo) y boulder en Boulder Parque Chas.",
+    "musica": "Música: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://eurekaleg.com/",
+    "https://resaltar.com.ar/",
+    "https://www.caba.org.ar/boulder/boulder-parque-chas/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Adrenalina esta semana: 3 planes distintos",
+      "subtitle": "Palermo, Boedo y Parque Chas"
+    },
+    {
+      "kind": "item",
+      "lugar": "eureka-escape",
+      "title": "Eureka"
+    },
+    {
+      "kind": "item",
+      "lugar": "re-saltar",
+      "title": "Re-Saltar"
+    },
+    {
+      "kind": "item",
+      "lugar": "boulder-caba-parque-chas",
+      "title": "Boulder Parque Chas"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Querés adrenalina esta semana? Tres planes distintos con entrada paga.\n\n1. Escapá de una sala temática en Eureka, con sedes en Palermo y Núñez: tenés sesenta minutos para salir.\n2. Saltá en las camas elásticas de Re-Saltar, en Boedo, con atracciones para todas las edades.\n3. Trepá muros de boulder en Boulder Parque Chas, del Centro Andino Buenos Aires, en Parque Chas.\nDe yapa: los tres se reservan online, según sus sitios oficiales.\n\nSe paga la entrada y conviene reservar. Guardalo y mandáselo a quien nunca se anima. Más planes así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #adrenalina #planes"
+  },
+  "facebook": {
+    "text": "¿Querés adrenalina esta semana? Tres planes distintos con entrada paga en Buenos Aires: una sala de escape en Eureka (Palermo y Núñez), camas elásticas en Re-Saltar (Boedo) y muros de boulder en Boulder Parque Chas (Parque Chas). Los tres se reservan online, según sus sitios oficiales. Se paga la entrada y conviene reservar. ¿Cuál elegís? Más planes: https://www.chehagamos.com/lugares/tipo/juegos-y-escape-rooms\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Adrenalina esta semana: 3 planes distintos en Buenos Aires",
+    "caption": "¿Querés adrenalina esta semana? Tres planes distintos.\nSala de escape en Eureka, en Palermo y Núñez. Camas elásticas en Re-Saltar, en Boedo. Y boulder en Boulder Parque Chas.\nLos tres se reservan online, según sus sitios oficiales. Se paga la entrada. ¿Con quién vas? Más planes: link en el perfil. #buenosaires #adrenalina #planes\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "dia-habil",
+    "angulo": "Lunes 4/1, día hábil (Reyes es el miércoles 6/1): un plan de adrenalina para romper la semana, con entrada paga y reserva online.",
+    "serie": null
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2027-01-02"
+  },
+  "mundo": "adrenalina",
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  }
+}

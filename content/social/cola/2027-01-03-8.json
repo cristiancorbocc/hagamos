@@ -1,13 +1,12 @@
 {
-  "date": "2027-01-03",
-  "publishAt": "20:30",
-  "pillar": "Entretenimiento",
+  "atemporal": true,
+  "pillar": "Historia y datos",
   "molde": "ciudad-numeros",
   "estilo": "noche",
   "music": "ninguna",
   "youtube": {
-    "title": "Sky Bar del Hotel Pulitzer: terraza en el piso 13 #Shorts",
-    "description": "¿En qué piso queda el Sky Bar del Hotel Pulitzer, en Retiro? En el trece. Es una terraza en Maipú 907, con tragos de autor y una de las mejores vistas de Buenos Aires, sobre todo al atardecer. Es un plan pago, solo para mayores de 18, y según la página de turismo de la Ciudad abre los domingos: confirmalo antes de ir. Si tomás, con medida. Más planes: https://www.chehagamos.com/lugares/sky-bar-pulitzer\n\nMúsica: «Sneaky Snitch», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)\n\n#buenosaires #coctel #terraza"
+    "title": "El Monumento de los Españoles en números: 24 metros en Palermo #Shorts",
+    "description": "El Monumento de los Españoles, en Palermo, mide más de 24 metros, es de mármol con cuatro figuras de bronce y es Monumento Histórico Nacional desde 2019. https://www.chehagamos.com/mapa\n\nMúsica: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #palermo"
   },
   "pinterest": {
     "skip": true
@@ -16,26 +15,24 @@
     "skip": true
   },
   "portada": {
-    "caricatura": {
-      "fondo": "rosa",
-      "encuadre": "uno"
-    }
+    "familia": "C",
+    "variante": "contraste-noche"
   },
-  "link": "https://www.chehagamos.com/lugares/sky-bar-pulitzer",
+  "link": "https://www.chehagamos.com/mapa",
   "piezaDelDueno": {
-    "aprobada": "2027-01-01",
-    "que": "Molde «La ciudad en números», mundo noche: Sky Bar del Hotel Pulitzer, terraza en el piso 13 de Retiro, con tragos de autor y una de las mejores vistas de Buenos Aires; plan pago para mayores de 18.",
-    "musica": "Música: «Sneaky Snitch», Kevin MacLeod (incompetech.com), CC BY 4.0"
+    "aprobada": "2026-12-19",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026, armado solo en GitHub con la vara del comercial: el Monumento de los Españoles en números (reserva atemporal).",
+    "musica": "Música: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
   "sources": [
-    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/sky-bar-%E2%80%93-hotel-pulitzer",
-    "https://www.hotelpulitzer.com.ar/sky-bar"
+    "https://www.argentina.gob.ar/escultura-la-carta-magna-y-las-cuatro-regiones-argentinas",
+    "https://turismo.buenosaires.gob.ar/es/article/monumentos-en-palermo"
   ],
   "slides": [
     {
       "kind": "cover",
-      "title": "Sky Bar en números",
-      "subtitle": "Retiro"
+      "title": "El Monumento de los Españoles en números",
+      "subtitle": "Palermo"
     },
     {
       "kind": "closing",
@@ -45,36 +42,71 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "¿En qué piso queda el Sky Bar del Hotel Pulitzer, en Retiro? ¡En el trece!\n\nEs una terraza con tragos de autor y una de las mejores vistas de Buenos Aires, sobre todo al atardecer. Es un plan pago, solo para mayores de 18, y según la página de turismo de la Ciudad abre los domingos: confirmalo antes de ir. Si tomás, con medida.\n\n¿Con quién subirías al trece? Contanos en los comentarios. Más planes así: link en el perfil.\n\nMúsica: «Sneaky Snitch», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)\n\n#buenosaires #coctel #terraza"
+    "caption": "¿Cuánto mide el Monumento de los Españoles? Más de 24 metros. ¡Y es de mármol!\n\nTiene cuatro figuras de bronce: La Pampa, Los Andes, El Chaco y el Río de la Plata. Fue un regalo de la colectividad española en 1910 y desde 2019 es Monumento Histórico Nacional. Queda en Palermo, al aire libre.\n\n¿Lo viste de cerca alguna vez? Contanos y guardalo. Todos los lugares de la guía en un mapa: link en el perfil.\n\nMúsica: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #palermo #monumentodelosespañoles"
   },
   "facebook": {
-    "text": "¿En qué piso queda el Sky Bar del Hotel Pulitzer, en Retiro? ¡En el trece! Es una terraza con tragos de autor y una de las mejores vistas de Buenos Aires. Plan pago, solo para mayores de 18; confirmá días y horarios antes de ir. Más planes: https://www.chehagamos.com/lugares/sky-bar-pulitzer"
+    "text": "El Monumento de los Españoles, en Palermo, mide más de 24 metros y es todo de mármol. ¿Lo viste de cerca alguna vez? Tiene cuatro figuras de bronce y es Monumento Histórico Nacional desde 2019. Todos los lugares de la guía, en un mapa: https://www.chehagamos.com/mapa\n\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "tiktok": {
     "format": "video",
-    "title": "Sky Bar del Hotel Pulitzer: terraza en el piso 13",
-    "caption": "Sky Bar del Hotel Pulitzer, Retiro: terraza en el piso 13. ¿Con quién subirías? Guardalo.\nPlan pago, solo mayores de 18. Más planes: link en el perfil. #buenosaires #coctel #terraza\n\nMúsica: «Sneaky Snitch», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons y Pexels (créditos en el video)"
-  },
-  "contexto": {
-    "dia_semana": "domingo",
-    "franja": "noche",
-    "es_feriado": false,
-    "vispera_feriado": false,
-    "finde_largo": true,
-    "finde_xl": false,
-    "dias_libres_restantes": 0,
-    "after_office_ok": false,
-    "clima_caba": null,
-    "mood_calendario": "finde-largo",
-    "angulo": "Último día del finde largo (domingo 3/1): un plan de noche en altura para cerrarlo.",
-    "serie": "finde-en-caba"
+    "title": "El Monumento de los Españoles en números",
+    "caption": "Más de 24 metros de mármol y 4 figuras de bronce. ¿Lo viste de cerca? Guardalo.\nFotos: Wikimedia Commons (créditos en el video)\nTodos los lugares de la guía en un mapa: link en el perfil. #buenosaires #palermo #datos"
   },
   "revision": {
     "por": "robot",
-    "fecha": "2027-01-01"
+    "fecha": "2026-12-20"
   },
-  "mundo": "noche",
-  "nombre": "Sky Bar del Hotel Pulitzer",
+  "date": "2027-01-03",
+  "publishAt": "20:30",
+  "contexto": {
+    "fecha": "2027-01-03",
+    "hora": "20:30",
+    "franja": "noche",
+    "dia_semana": "domingo",
+    "es_feriado": false,
+    "feriado": null,
+    "laborable": false,
+    "manana": {
+      "fecha": "2027-01-04",
+      "dia_semana": "lunes",
+      "laborable": true,
+      "feriado": null
+    },
+    "pasado": {
+      "fecha": "2027-01-05",
+      "dia_semana": "martes",
+      "laborable": true,
+      "feriado": null
+    },
+    "vispera_feriado": false,
+    "manana_laborable": true,
+    "finde_largo": true,
+    "finde_xl": false,
+    "bloque_libre": {
+      "desde": "2027-01-01",
+      "hasta": "2027-01-03",
+      "dias": 3
+    },
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "proximos_feriados": [],
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Último día del finde largo: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "prohibido": [
+      "after office",
+      "\"finde largo\" / \"feriado\" (no hay uno en los próximos 7 días)"
+    ],
+    "serie": "finde-en-caba"
+  },
+  "reemplazo": {
+    "de": "¿En qué piso queda el Sky Bar del Hotel Pulitzer, en Retiro? ¡En el trece!",
+    "reserva": "numeros-monumento-espanoles"
+  },
+  "experimento": {
+    "hipotesis": "Una pieza atemporal de reserva sostiene el horario cuando la planificada no llega.",
+    "cambio": "Reserva numeros-monumento-espanoles en lugar de la pieza planificada."
+  },
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",

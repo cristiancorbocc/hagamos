@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2857349,
+  "bitrate": 2844601,
   "seconds": 43.8,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "sin-sufrir",
     "musica": "Música: «Electro Sketch», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2027-01-01T17:18:03.422Z",
+  "at": "2027-01-02T04:07:01.837Z",
   "ok": true,
   "problems": [],
-  "sha256": "5947541a4be8cea928e4c7719964dc42600e5d4d2f7d8e364a9427bded09d9a5"
+  "sha256": "85af4737b61114bb3480a7101726188121872dee1b07397c83f5317035db1834"
 }

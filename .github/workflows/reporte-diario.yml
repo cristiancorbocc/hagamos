@@ -3,12 +3,12 @@
 # de inicio, SEO y GEO) y lo publica como aviso (issue) en el repositorio. El aviso menciona al dueño, así GitHub le
 # manda un mail. Cierra el reporte del día anterior para que no se acumulen.
 # Secretos: GA_PROPERTY_ID y GA_SA_KEY (los mismos de "Analytics diario"). Sin secretos no hace nada.
+# Desde el 01/01/2027 lo manda el servidor propio a las 08:00. Acá queda solo a mano, de respaldo: sin horario, para que
+# no llegue dos veces.
 # Para apagarlo: GitHub → Actions → "Reporte diario" → "Disable workflow".
 name: Reporte diario
 
 on:
-  schedule:
-    - cron: '0 11 * * *'
   workflow_dispatch:
 
 permissions:

@@ -420,3 +420,14 @@ Re-verificadas (en auto): Concepción del Uruguay y Saladillo (verificadas el 31
 
 ### En avión
 Re-verificada Mendoza (mendoza.tur.ar: más de 200 bodegas abiertas al turismo, Valle de Uco, Aconcagua en Alta Montaña, dique de Potrerillos; la página no nombra Cacheuta ni el Parque General San Martín: quedan apoyados en las otras fuentes). verified 01/01. Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino, Del Carril, Vagues.
+
+## 2027-01-02
+
+No sumé escapada nueva hoy, ni en auto ni en avión: la API de Commons volvió a responder 429 desde la nube y sin foto real no entra ninguna.
+
+Re-verificadas (en auto): Cañuelas (Canal 26, 18/05/2026: laberinto de pinos en estancia Puesto Viejo, RP 6 km 82, ~2.500 m², ~1.300 m de senderos, 220 ha, bicicleta y cabalgatas; confirmado) y San Nicolás (C5N 2026: Teatro Rafael de Aguiar 1908, Eco-Parque 1.500 ha, El Arenal, Panamericana/Ruta 9; confirmado). verified 02/01.
+
+### En avión
+Re-verificada San Juan e Ischigualasto (Wikipedia: UNESCO 29/11/2000, circuito ~40 km y 3 h, El Hongo, Submarino, Cancha de Bochas, Valle Pintado, Eoraptor, Herrerasaurus; confirmado). verified 02/01. Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino, Del Carril, Vagues.
+
+👤 Para el dueño: Commons sigue dando 429 desde la nube; bajar fotos desde otra red para que entren escapadas nuevas.

@@ -1,0 +1,25 @@
+{
+  "guion": "7dbc97f46ca26e51",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 1426885,
+  "seconds": 41.2,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2027-01-02",
+    "molde": "famoso-por-barrio",
+    "musica": "Música: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2027-01-02T09:26:42.507Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "d276b0ee23de6c6997e133a2ccd2834e0f5499bdf2d4cd312b17b31146e7e83a"
+}

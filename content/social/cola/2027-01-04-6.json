@@ -1,0 +1,83 @@
+{
+  "date": "2027-01-04",
+  "publishAt": "15:30",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿El Palacio Hirsch está en Francia? No, está en Belgrano #Shorts",
+    "description": "El Palacio Hirsch, en Belgrano, es una mansión que mezcla la arquitectura británica con el estilo francés Luis XIII. Está en la manzana que rodean Conde, Echeverría, Superí y Juramento, frente a la plaza Castelli; lo proyectó el arquitecto inglés John Robert Sutton y está protegido como patrimonio histórico por la Ley 449 de la Ciudad. Es propiedad privada: se mira desde la vereda. Más rincones de Buenos Aires en el mapa: https://www.chehagamos.com/mapa\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Mapa: © OpenStreetMap contributors.\n\n#buenosaires #belgrano #sorpresas"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "link": "https://www.chehagamos.com/mapa",
+  "piezaDelDueno": {
+    "aprobada": "2027-01-02",
+    "que": "Molde «El barrio que no te contaron»: el Palacio Hirsch, mansión de estilo británico y francés en Belgrano, en la manzana que rodean Conde, Echeverría, Superí y Juramento.",
+    "musica": "Música: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.lanacion.com.ar/sociedad/palacio-hirsch-origen-historia-y-curiosidades-de-una-centenaria-joya-arquitectonica-de-belgrano-nid2129422/",
+    "https://www.infobae.com/2016/05/08/1809019-el-palacio-hirsch-un-emblema-belgrano-r/",
+    "https://www.timeout.com/es/buenos-aires/edificios-historicos-palacios-cupulas-casonas",
+    "https://commons.wikimedia.org/wiki/Category:Palacio_Hirsch"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿El Palacio Hirsch está en Francia?",
+      "subtitle": "No. Está en Belgrano"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿El Palacio Hirsch está en Francia? No. Está en Belgrano.\n\nEs una mansión que mezcla la arquitectura británica con el estilo francés Luis XIII. Queda en la manzana que rodean Conde, Echeverría, Superí y Juramento, frente a la plaza Castelli. Lo proyectó el arquitecto inglés John Robert Sutton y está protegido como patrimonio histórico por la Ley 449 de la Ciudad. Es propiedad privada: se mira desde la vereda (confirmalo en la fuente).\n\nGuardalo y mandáselo a quien no te lo va a creer. Más rincones así, en el mapa: link en el perfil.\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #belgrano #sorpresas"
+  },
+  "facebook": {
+    "text": "¿El Palacio Hirsch está en Francia? No: está en Belgrano, en la manzana que rodean Conde, Echeverría, Superí y Juramento. Es una mansión que mezcla la arquitectura británica con el estilo francés Luis XIII, proyectada por el arquitecto inglés John Robert Sutton y protegida como patrimonio histórico por la Ley 449 de la Ciudad. ¿La conocías? Más rincones así: https://www.chehagamos.com/mapa"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿El Palacio Hirsch está en Francia? No. Está en Belgrano",
+    "caption": "¿El Palacio Hirsch está en Francia? No: está en Belgrano, una mansión de estilo británico y francés. ¿La conocías?\nMás rincones así: link en el perfil. #buenosaires #belgrano #sorpresas\n\nMúsica: «Cipher», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Mapa: © OpenStreetMap contributors."
+  },
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "dia-habil",
+    "angulo": "Lunes a la tarde: un rincón de Belgrano que se mira desde la vereda, para salir a caminar después del laburo.",
+    "serie": null
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2027-01-02"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

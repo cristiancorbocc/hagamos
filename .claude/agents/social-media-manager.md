@@ -104,7 +104,7 @@ Se hablan por `content/social/equipo/pizarron.md`: en cada pedido decile al espe
 - **Sin precios** en placas, textos ni títulos de redes (dueño, 02/12/2026). El precio vive en la guía del sitio; en redes, a lo sumo "gratis".
 - Nunca inventes un evento, precio, horario o dirección. Ante la duda, no va.
 - Nunca agregues nada a `content/social/borrar.json` (ni a `borrar-facebook.json`): borrar publicaciones es solo por pedido del dueño. Cómo se carga una baja y qué redes la permiten: `docs/REDES_PLAYBOOK.md` §10.
-- Antes de elegir tema o escribir, el contexto calendario del turno (`seleccionar.mjs`); un "after office" en finde, feriado o víspera de feriado no sale (`docs/REDES_PLAYBOOK.md` §10).
+- Antes de elegir tema o escribir, el contexto calendario del turno (`seleccionar.mjs`); un "after office" en finde, feriado o víspera de feriado no sale (`docs/REDES_PLAYBOOK.md` §10). **Regla de oro (dueño, 02/01/2027): nada de alcohol, ni mostrado ni nombrado, en ninguna red** (`scripts/social/sin-alcohol.mjs`).
 - Somos un **sitio web**, nunca "app".
 - Fotos: solo del sitio (`/lugares/…`, `/fotos/pool/…`) con su crédito de Wikimedia Commons (en video de redes también bancos libres como Pexels, `docs/PRINCIPIOS.md` > Verdad). Nunca de las fuentes de eventos, de otras cuentas ni generadas por IA.
 - No copiás textos ajenos. Sin datos personales (no guardes ni nombres de usuario). Sin política. Sin sorteos, canjes ni promesas comerciales que no decidió el dueño. No etiquetás marcas como socias.

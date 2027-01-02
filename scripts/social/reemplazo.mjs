@@ -19,6 +19,7 @@ import { baEpoch, copiaQueSeVe, leerAgenda, vigencia } from './threads.mjs';
 import { SLOT_STEM, esPiezaDelDueno, faltantesEnAgenda, queueStems, slotsFor, validatePost } from './validate.mjs';
 import { soloWebProblems } from './vigencia7.mjs';
 import { sinRepetirProblems } from './sin-repetir.mjs';
+import { problemasDeAlcohol } from './sin-alcohol.mjs';
 import { colaOrdenada } from './formatos-editoriales.mjs';
 import { MOLDE_CIELO, motivoCielo, pronosticoGuardado } from './pronostico.mjs';
 import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
@@ -63,6 +64,7 @@ export function motivoReemplazo(post, agenda, { stem, cola, pronostico = pronost
     motivos.push(...vig.chequeos.filter((c) => !c.ok && !c.faltante).map((c) => c.motivo));
   }
   motivos.push(...soloWebProblems(post, { agenda }));
+  motivos.push(...problemasDeAlcohol(post, stem)); // regla de oro (dueño, 02/01/2027): con alcohol no sale; entra una reserva
   const cielo = motivoCielo(post, pronostico); // «Plan según el cielo»: si el tiempo cambió, no sale (28/12/2026)
   if (cielo) motivos.push(cielo);
   // La pieza del dueño (molde aprobado) ya pasó su revisión de lugares y temas: validatePost no le aplica sin-repetir y

@@ -2,6 +2,8 @@
 # demorarlo un rato) arma el reporte de la semana de lunes a domingo contra la anterior (sesiones día por día, guardar,
 # compartir por WhatsApp, pantalla de inicio, canales, páginas de entrada, SEO y GEO) y lo publica como aviso (issue)
 # en el repositorio. El aviso menciona al dueño, así GitHub le manda un mail. Cierra el reporte semanal anterior.
+# Desde el 01/01/2027 el mail sale con gráficos por Gmail (GMAIL_APP_PASSWORD) y el aviso queda de registro, sin mencionar
+# al dueño. Sin ese secreto, o si Gmail falla, el aviso lo menciona como siempre: el reporte nunca se pierde.
 # Corrido a mano otro día, muestra los 7 días que terminan ayer.
 # Secretos: GA_PROPERTY_ID y GA_SA_KEY (los mismos de "Analytics diario"). Sin secretos no hace nada.
 # Para apagarlo: GitHub → Actions → "Reporte semanal" → "Disable workflow".
@@ -74,15 +76,33 @@ jobs:
           done
           printf '\n\n@%s' "$DUENO" >> contenido.md
           gh issue create --title "$(cat contenido.md.titulo)" --label analisis-contenido --body-file contenido.md
+      - name: Mandarlo por mail con gráficos
+        id: mail
+        if: hashFiles('reporte.md.html') != ''
+        continue-on-error: true
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          if [ -z "$GMAIL_APP_PASSWORD" ]; then
+            echo "::notice::Sin GMAIL_APP_PASSWORD: el reporte sale solo como aviso, sin gráficos."
+            exit 0
+          fi
+          node scripts/lib/eml.mjs reporte.md "$(cat reporte.md.titulo)" > reporte.eml
+          # La clave va por la entrada, no en la línea de comandos.
+          curl --silent --show-error --fail --max-time 60 --ssl-reqd --config - --url 'smtps://smtp.gmail.com:465' \
+            --mail-from chehagamos@gmail.com --mail-rcpt chehagamos@gmail.com --upload-file reporte.eml \
+            <<<"user = \"chehagamos@gmail.com:$GMAIL_APP_PASSWORD\""
+          echo "mandado=true" >> "$GITHUB_OUTPUT"
       - name: Publicarlo como aviso para el dueño
         if: hashFiles('reporte.md') != ''
         env:
           GH_TOKEN: ${{ github.token }}
           DUENO: ${{ github.repository_owner }}
+          MANDADO: ${{ steps.mail.outputs.mandado }}
         run: |
           gh label create reporte-semanal --color 0E8A16 --description "Reporte semanal de visitas, SEO y GEO" --force
           for n in $(gh issue list --label reporte-semanal --state open --json number --jq '.[].number'); do
             gh issue close "$n" --reason completed
           done
-          printf '\n\n@%s' "$DUENO" >> reporte.md
+          [ "$MANDADO" = "true" ] || printf '\n\n@%s' "$DUENO" >> reporte.md
           gh issue create --title "$(cat reporte.md.titulo)" --label reporte-semanal --body-file reporte.md

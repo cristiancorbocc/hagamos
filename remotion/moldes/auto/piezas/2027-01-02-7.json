@@ -21,19 +21,20 @@
       "file": "Don Julio 03.jpg"
     },
     "n2": {
-      "file": "Don Julio 01.jpg"
+      "file": "Don Julio 03.jpg"
     },
     "m1": {
       "pexels": 18299594
     },
     "m2": {
-      "file": "Don Julio Grill dining room Buenos Aires Argentina.jpg"
+      "pexels": 18299591
     },
     "m3": {
       "file": "Don Julio 02.jpg"
     },
     "n3": {
-      "pexels": 8279981
+      "pexels": 8279981,
+      "encuadre": "la copa del fondo queda arriba, fuera del cuadro: se ven el asado, el chorizo y la ensalada"
     },
     "n4": {
       "pexels": 31917730
@@ -53,7 +54,7 @@
     {
       "k": "desg",
       "gap": 0.3,
-      "texto": "Tres cosas lo hacen distinto: carnes maduradas al vacío, una cava en el subsuelo con miles de botellas y una charcutería artesanal propia."
+      "texto": "Tres cosas lo hacen distinto: carnes maduradas al vacío, una Estrella Verde de la guía Michelin y una charcutería artesanal propia."
     },
     {
       "k": "dato",
@@ -114,14 +115,14 @@
         {
           "src": "@foto:n2",
           "a": {
-            "x": 0.5,
-            "y": 0.5,
-            "w": 0.45
+            "x": 0.49,
+            "y": 0.75,
+            "w": 0.24
           },
           "b": {
-            "x": 0.53,
-            "y": 0.5,
-            "w": 0.39
+            "x": 0.49,
+            "y": 0.72,
+            "w": 0.2
           },
           "credito": "@credito:n2"
         }
@@ -147,8 +148,8 @@
               "en": "@desg:maduradas"
             },
             {
-              "t": "CAVA DEL SUBSUELO",
-              "en": "@desg:cava"
+              "t": "ESTRELLA VERDE",
+              "en": "@desg:Verde"
             },
             {
               "t": "CHARCUTERÍA PROPIA",
@@ -227,13 +228,13 @@
           "src": "@foto:n3",
           "a": {
             "x": 0.5,
-            "y": 0.5,
+            "y": 0.64,
             "w": 0.45
           },
           "b": {
-            "x": 0.53,
-            "y": 0.5,
-            "w": 0.39
+            "x": 0.5,
+            "y": 0.66,
+            "w": 0.4
           },
           "credito": "@credito:n3"
         }
@@ -316,7 +317,7 @@
         },
         {
           "k": "desg",
-          "texto": "Tres cosas lo hacen distinto: carnes maduradas al vacío, una cava en el subsuelo con miles de botellas y una charcutería artesanal propia."
+          "texto": "Tres cosas lo hacen distinto: carnes maduradas al vacío, una Estrella Verde de la guía Michelin y una charcutería artesanal propia."
         },
         {
           "k": "dato",
@@ -346,7 +347,7 @@
         },
         {
           "k": "desg",
-          "texto": "Tres cosas lo hacen distinto: carnes maduradas al vacío, una cava en el subsuelo con miles de botellas y una charcutería artesanal propia."
+          "texto": "Tres cosas lo hacen distinto: carnes maduradas al vacío, una Estrella Verde de la guía Michelin y una charcutería artesanal propia."
         },
         {
           "k": "dato",
@@ -354,7 +355,7 @@
         },
         {
           "k": "otras",
-          "texto": "Y hay más: pedí la molleja entera, el asado de tira y, de postre, zapallos cocinados en cal. Y la Guía Michelin le suma la Estrella Verde."
+          "texto": "Y hay más: pedí la molleja entera, el asado de tira y, de postre, zapallos cocinados en cal."
         },
         {
           "k": "fin",
@@ -367,5 +368,6 @@
       ]
     }
   },
-  "nombre": "Don Julio"
+  "nombre": "Don Julio",
+  "sinAlcohol": "miradas en grande: frente del local, cocina con cocineros y carnes, parrillas y tablas; ninguna copa ni botella en cuadro"
 }

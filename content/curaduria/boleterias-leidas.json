@@ -519,6 +519,10 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/bronx-beach-sabado-0201-23-5877": {
+    "leida": "2027-01-02",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/bunda-praia-do-rosa-3589": {
     "leida": "2026-12-22",
     "resultado": "sin localidad"
@@ -695,6 +699,10 @@
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/indoor-020127-3143": {
+    "leida": "2027-01-02",
+    "resultado": "sin localidad"
+  },
   "https://events.flashpass.com.ar/eventos/indoor-261226-8236": {
     "leida": "2026-12-24",
     "resultado": "sin localidad"
@@ -841,6 +849,10 @@
   },
   "https://events.flashpass.com.ar/eventos/maloys-xmas-3005": {
     "leida": "2026-12-22",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/marduk-la-primera-noche-del-ano-4901": {
+    "leida": "2027-01-02",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/marduk-the-last-dance-6680": {
@@ -1163,8 +1175,16 @@
     "leida": "2026-12-28",
     "resultado": "sin fecha de inicio"
   },
+  "https://events.flashpass.com.ar/eventos/sabado-0201-9603": {
+    "leida": "2027-01-02",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/sabado-0201-bqe-beach-2027-3588": {
     "leida": "2026-12-22",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/sabado-0212-cachengue-de-la-calle-en-vivo-5290": {
+    "leida": "2027-01-02",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/sabado-0901-bqe-beach-2027-3112": {
@@ -1427,6 +1447,10 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/taj-club-sabado-0201-new-year-2027-8950": {
+    "leida": "2027-01-02",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/taj-club-sabado-2612-ultimo-sabado-2026-6280": {
     "leida": "2026-12-26",
     "resultado": "fuera de CABA (coordenadas)"
@@ -1584,7 +1608,7 @@
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://livepass.com.ar/events/chica-material-tributo-a-madonna-en-cafe-berlin-2027-02-20-23-00-00-0300": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/concierto-de-fin-de-ano-ensambles-de-jazz-en-ccnu": {
@@ -1616,7 +1640,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/de-caro-a-la-cacerola-en-cafe-berlin-2027-01-22-23-00-00-0300": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/edelweiss-orchestra-en-cafe-berlin": {
@@ -1692,7 +1716,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/homenaje-the-blues-brothers-en-cafe-berlin": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/jaf-en-cafe-berlin-2026-12-20-20-30-00-0300": {
@@ -1740,7 +1764,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/leo-masliah-en-cafe-berlin-2027-01-16-23-00-00-0300": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/leo-simavorian-en-cafe-berlin-2026-12-13-22-30-00-0300": {
@@ -1860,7 +1884,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/pablo-cordonet-en-cafe-berlin-2027-01-23-23-00-00-0300": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/pablo-renom-cuarteto-en-ccnu-2026-12-16-22-30-00-0300": {
@@ -1868,7 +1892,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/papas-calientes-en-cafe-berlin": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/parker-mood-en-ccnu": {
@@ -1888,7 +1912,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/reina-madre-en-cafe-berlin-2027-02-05-23-00-00-0300": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/rita-cortese-en-cafe-berlin-2027-02-06-20-30-00-0300": {
@@ -1980,7 +2004,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/the-mode-depeche-mode-experience-en-cafe-berlin": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/the-music-of-tadd-dameron-en-ccnu": {
@@ -1992,7 +2016,7 @@
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://livepass.com.ar/events/wadu-wadu-en-cafe-berlin-2027-02-06-23-00-00-0300": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/walter-colonna-en-cafe-berlin": {
@@ -4264,7 +4288,7 @@
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/caifanes": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-02",
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio": {
@@ -4292,15 +4316,15 @@
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/don-omar": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-02",
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/ekisde-fest-8-5-1": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/el-cumple-del-facha": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/eslavos-en-vorterix": {
@@ -4320,7 +4344,7 @@
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/fiesta-forever-90s-edicion-la-isla-del-sol": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/fiesta-motel-": {
@@ -4348,7 +4372,7 @@
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/iron-symphony": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-02",
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/karol-g-viajando-por-el-mundo": {
@@ -4356,7 +4380,7 @@
     "resultado": "sin fecha de inicio"
   },
   "https://www.allaccess.com.ar/event/kasabian": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/kokoroko": {
@@ -4372,7 +4396,7 @@
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/leon-bridges": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/lollapalooza-2027": {
@@ -4388,7 +4412,7 @@
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/luis-miguel": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-02",
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/margarita": {
@@ -4404,7 +4428,7 @@
     "resultado": "fuera de CABA (W3400 Corrientes)"
   },
   "https://www.allaccess.com.ar/event/maxi-espindola": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-02",
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/midnight-generation": {
@@ -4412,11 +4436,11 @@
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/miloj-en-river": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-02",
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/nsqk-": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-02",
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/oconnor-darlo-todo": {
@@ -4432,7 +4456,7 @@
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/queen-celebration-xp": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/republica-folklore-2027": {
@@ -4440,7 +4464,7 @@
     "resultado": "sin fecha de inicio"
   },
   "https://www.allaccess.com.ar/event/rose-girls-bailar-o-morir": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/slipknot": {
@@ -4448,7 +4472,7 @@
     "resultado": "sin fecha de inicio"
   },
   "https://www.allaccess.com.ar/event/soul-asylum-en-argentina": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-02",
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/the-avalanches": {
@@ -4460,11 +4484,11 @@
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/utopic-pres-marie-vaunt": {
-    "leida": "2026-12-26",
+    "leida": "2027-01-02",
     "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/xuxa": {
-    "leida": "2026-12-25",
+    "leida": "2027-01-02",
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/zenith": {

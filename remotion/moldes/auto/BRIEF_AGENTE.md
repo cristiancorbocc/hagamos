@@ -3,6 +3,14 @@
 Vas a escribir UN archivo de contenido `remotion/moldes/auto/piezas/<stem>.json` que el robot `moldes-auto.yml` convierte
 solo en video. No hagas commit, no pushees, no toques otros archivos salvo el borrador de cola indicado abajo.
 
+## Regla de oro: nada de alcohol (dueño, 02/01/2027)
+«Como regla de oro, para que no me manden un warning más, necesito que no utilices nada de alcohol ni a que haga referencia al alcohol en las publicaciones.» Vale para todas las redes y no tiene excepciones, tampoco «con medida» ni «para mayores de 18».
+- **No se nombra:** vino, cerveza, tragos, coctelería, vermut, brindis, cava, bodega, botellas, previa, after office, happy hour, speakeasy, bar escondido. En restaurantes se habla de la comida.
+- **No se muestra:** copas, botellas, barriles, barras con estantes, carteles de marcas, ni de fondo ni vacías. Abrí cada foto en grande y mirá mesas, estantes y puerta: el 02/01 había vino servido en la foto de un salón y barriles de una bodega en la entrada de una parrilla.
+- **No van** coctelerías, cervecerías ni boliches (`kind`), ni planes cuya gracia es tomar (catas, sky bars).
+- **En la pieza (desde el 4/1):** `"sinAlcohol"`: qué se ve en las fotos después de mirarlas. Si una foto sirve recortada, `"encuadre"` en esa foto dice qué quedó afuera; miralo en la hoja de cuadros.
+- El robot frena al armar (`scripts/social/sin-alcohol.mjs`) y, si algo llega a la cola, en su turno sale una reserva.
+
 ## Cómo
 0. **Fotos sin apuro (dueño, 21/12/2026: «las fotos no tienen que moverse tan rápido»; quejas en Instagram)**: cada foto queda **al menos 2 s** en pantalla y cambia en el primer golpe después de los 2 s. Lo que va al golpe es la música, el texto, los números y los destellos, nunca el cambio de foto. Regla en código: `FOTO_MIN` y `espaciar()` en `remotion/moldes/src/ritmoFotos.ts` (todo montaje de fotos pasa por ahí). Planificá las fotos con eso: en una parte de 6 s entran como mucho 3 fotos; las que sobran no se ven.
 1. Copiá la estructura EXACTA de la pieza modelo del mismo componente (te la indican). Mirá cómo están armados `fotos`,
@@ -27,7 +35,7 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    - **Pexels:** ~1100 fotos miradas una por una en `content/social/banco/pexels.json` (sin crédito obligatorio; ~420
      verticales) van como `"pexels": <id>`: ~880 de Buenos Aires (barrios, Torre Monumental, Barolo, Fragata Sarmiento,
      Jardín Japonés, Planetario, Floralis, Ateneo…) y ~240 de ambiente para planes con tema «Ilustrativa: …» (recital,
-     teatro, cine, bar, cerveza, vino, helado, pizza, feria, museo, librería, fiesta). Las de ambiente nunca van en la toma
+     teatro, cine, bar, cerveza, vino, helado, pizza, feria, museo, librería, fiesta); las de vino, cerveza y bar no van en redes (regla de oro). Las de ambiente nunca van en la toma
      que nombra un lugar. Variá: no repitas la misma foto en la semana.
    - **Prensa del organizador (dueño 21/12):** la foto que el organizador publica para difundir su evento o lugar, solo
      en la pieza que promociona ese plan: `"prensa": {"url": "<la foto>", "pagina": "<página oficial donde aparece>",
@@ -158,16 +166,16 @@ Al terminar, respondé en 5 líneas: tema, datos clave con su fuente, fotos eleg
 
 ## Los cuatro mundos (dueño, 28/12/2026)
 «Hay láser, hay paintball, hay kartings… obviamente que son pagas, pero el objetivo es ser inspiradores». «Speakeasy, la noche de Buenos Aires». «Planes más innovadores… ferias con asado». La mitad de los turnos trae un mundo en `plan.md`; va en la cola como `"mundo"`.
-- **De dónde sacar el tema:** `src/places/places.ts` por `kind`. `adrenalina`: Experiencia, Juegos, Deporte y aventura. `noche`: Coctelería, Cervecería, Boliche, Terraza, Música en vivo, Stand-up. `comer`: Parrilla, Bodegón, Pizzería, Restaurante, Feria y mercado. `distinto`: lo raro o lo nuevo (Teatro Ciego, Bar Mágico, vuelo en simulador) y eventos de la agenda (ferias de comida y fuegos, fiestas temáticas). Corré antes `sin-repetir.mjs <fecha>`.
-- **Contá qué se vive, no la historia del lugar:** qué hacés al entrar, con quién ir, qué sentís, qué lo hace distinto. Ej.: «Entrás por una puerta que no dice nada y adentro hay un bar de los años veinte». Nada de años, leyes ni arquitectos como eje. En `ciudad-numeros`, el número es de la experiencia (metros de pista, cantidad de salas), con fuente.
+- **De dónde sacar el tema:** `src/places/places.ts` por `kind`. `adrenalina`: Experiencia, Juegos, Deporte y aventura. `noche`: Música en vivo, Stand-up, Teatro, Milonga, Peña, Heladería o Pizzería que abre tarde (sin coctelerías, cervecerías ni boliches). `comer`: Parrilla, Bodegón, Pizzería, Restaurante, Feria y mercado. `distinto`: lo raro o lo nuevo (Teatro Ciego, vuelo en simulador) y eventos de la agenda (ferias de comida y fuegos, fiestas temáticas). Corré antes `sin-repetir.mjs <fecha>`.
+- **Contá qué se vive, no la historia del lugar:** qué hacés al entrar, con quién ir, qué sentís, qué lo hace distinto. Ej.: «Entrás, se apaga la luz y cenás sin ver el plato». Nada de años, leyes ni arquitectos como eje. En `ciudad-numeros`, el número es de la experiencia (metros de pista, cantidad de salas), con fuente.
 - **Se paga y se dice:** «con entrada paga» o «se reserva»; sin precios. Nunca lo presentes como gratis.
-- **Fuente:** la web oficial del lugar vale como oficial. **Fotos:** las del lugar en su propia web van como `"prensa"`; el ambiente (barra, tragos, fuego, luces), de Pexels con «Fotos ilustrativas».
-- **La noche:** para mayores de 18 y sin invitar a tomar de más; los bares escondidos se nombran, no se arruina la sorpresa de cómo se entra si el lugar la cuida.
+- **Fuente:** la web oficial del lugar vale como oficial. **Fotos:** las del lugar en su propia web van como `"prensa"`; el ambiente (fuego, luces, platos, escenario), de Pexels con «Fotos ilustrativas».
+- **La noche:** es salir a escuchar, ver, bailar o comer. Nada de alcohol (regla de oro, arriba).
 
 ## Armá tu salida (`"componente": "salida"`, modelo `reserva-salida-villa-crespo.json`; conectado el 28/12/2026)
-Una noche entera en un barrio: previa, cena y cierre, a pie. Va solo en turnos de noche y siempre con `"mundo": "noche"`.
+Una noche entera en un barrio: arranque, cena y cierre, a pie. El modelo es anterior a la regla de oro: copiá su estructura, no sus bares ni la palabra «previa» (el chip dice ARRANQUE). Va solo en turnos de noche y siempre con `"mundo": "noche"`.
 - **Paradas:** `"salida": { "paradas": ["<id>", "<id>", "<id>"] }`, ids de `src/places/places.ts` con coordenadas, en el orden en que se camina y los
-  tres del barrio de `corte.gancho.barrio`. Bar o coctelería, lugar para comer, y música en vivo, boliche o stand-up; tres tipos distintos.
+  tres del barrio de `corte.gancho.barrio`. Heladería, café o feria para arrancar, lugar para comer, y música en vivo, teatro, milonga o stand-up; tres tipos distintos.
   Ninguno en los últimos 30 días (`sin-repetir.mjs <fecha>`). El robot frena si uno queda en otro barrio, es un museo o no se llega a pie.
 - **Mapa:** el robot dibuja las calles y el recorrido real, y pone los kilómetros y los minutos. La voz no los dice. Probalo antes con
   `node remotion/moldes/herramientas/mapa-salida.mjs <pieza>`: guarda el mapa en `auto/mapas/`; subilo con la pieza.

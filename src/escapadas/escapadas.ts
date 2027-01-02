@@ -1012,7 +1012,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['El día de campo se reserva con la estancia: confirmá fechas y condiciones antes de ir.', 'Sumale Uribelarrea, a pocos kilómetros, si querés un plan de día completo.'],
     coords: [-35.05402, -58.76174],
     fuentes: ['https://www.canal26.com/turismo/2026/05/18/a-una-hora-de-buenos-aires-el-laberinto-de-pinos-gigante-que-te-hace-olvidar-la-ciudad-y-esta-dentro-de-una-estancia-de-220-hectareas/', 'https://www.canal26.com/turismo/2026/08/17/la-ruta-del-asado-en-canuelas-parrillas-de-ruta-precios-y-paradas-historicas-para-una-escapada-perfecta/'],
-    verified: '2026-12-11',
+    verified: '2027-01-02',
   },
   {
     slug: 'vicente-casares',
@@ -1058,7 +1058,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['Confirmá apertura y visitas del museo y del Eco-Parque antes de ir: la fuente no da horarios.', 'Si vas hacia Rosario, es una parada natural en el camino.'],
     coords: [-33.32771, -60.21659],
     fuentes: ['https://www.c5n.com/lifestyle/la-escapada-cerca-buenos-aires-conocer-el-verano-2026-es-la-ciudad-mas-antigua-la-provincia-n225953'],
-    verified: '2026-12-11',
+    verified: '2027-01-02',
   },
   {
     slug: 'laguna-de-gomez',

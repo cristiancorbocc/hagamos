@@ -1,8 +1,8 @@
 {
  "nota": "Último barrido de ticketeras y salas del curador. Lo escribe scripts/barrido-curador.mjs; lo mira el parte del orquestador.",
- "fecha": "2027-01-01",
- "abrieron": 71,
- "total": 82,
+ "fecha": "2027-01-02",
+ "abrieron": 73,
+ "total": 83,
  "fuentes": [
   {
    "id": "fever",
@@ -22,7 +22,7 @@
   {
    "id": "plateanet",
    "estado": "abrio",
-   "via": "firecrawl"
+   "via": "navegador"
   },
   {
    "id": "alpogo",
@@ -98,7 +98,7 @@
   {
    "id": "microteatro",
    "estado": "abrio",
-   "via": "navegador"
+   "via": "directo"
   },
   {
    "id": "movistar-arena",
@@ -213,8 +213,8 @@
   },
   {
    "id": "teatro-el-tinglado",
-   "estado": "rechaza",
-   "motivo": "respondió 429"
+   "estado": "abrio",
+   "via": "navegador"
   },
   {
    "id": "tadron-teatro",
@@ -370,7 +370,7 @@
   {
    "id": "taburete-comedia",
    "estado": "abrio",
-   "via": "directo"
+   "via": "navegador"
   },
   {
    "id": "artlab",
@@ -417,6 +417,11 @@
    "estado": "vacia",
    "motivo": "solo 139 caracteres",
    "via": "firecrawl"
+  },
+  {
+   "id": "la-ventana-tango",
+   "estado": "abrio",
+   "via": "directo"
   }
  ]
 }

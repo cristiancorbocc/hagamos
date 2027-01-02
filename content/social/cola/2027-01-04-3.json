@@ -1,0 +1,80 @@
+{
+  "date": "2027-01-04",
+  "publishAt": "08:00",
+  "pillar": "Entretenimiento",
+  "molde": "a-o-b",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Parrilla de autor o pizza clásica? 2 planes para comer #Shorts",
+    "description": "Dos planes para comer: La Carnicería (Thames 2317, Palermo), parrilla de autor con la carne como protagonista, o El Palacio de la Pizza, pizzería histórica cerca del Obelisco, con fugazzeta al molde o a la piedra. Los dos son con mesa paga. ¿A o B? https://www.chehagamos.com/lugares/la-carniceria\n\nMúsica: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video); fotos ilustrativas de Pexels\n\n#buenosaires #comer #parrilla"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "link": "https://www.chehagamos.com/lugares/la-carniceria",
+  "piezaDelDueno": {
+    "aprobada": "2027-01-02",
+    "que": "Molde «A o B» (duelo, mundo comer): parrilla de autor en La Carnicería contra fugazzeta en El Palacio de la Pizza.",
+    "musica": "Música: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-carnicer%C3%ADa",
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/el-palacio-de-la-pizza"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Parrilla de autor o pizza clásica?",
+      "subtitle": "La Carnicería o El Palacio de la Pizza"
+    },
+    {
+      "kind": "item",
+      "lugar": "la-carniceria",
+      "title": "La Carnicería"
+    },
+    {
+      "kind": "item",
+      "lugar": "el-palacio-de-la-pizza",
+      "title": "El Palacio de la Pizza"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¡Lunes de mesa! ¿Parrilla de autor en La Carnicería o pizza de fugazzeta en El Palacio de la Pizza? Cero tibios.\n\nA: La Carnicería, en Thames 2317, Palermo. Parrilla de autor con salón chiquito, donde la carne es la protagonista.\nB: El Palacio de la Pizza, sobre Corrientes, cerca del Obelisco. Se destacan la fugazzeta, la de anchoas y la de verduras con salsa blanca, al molde o a la piedra.\n\nComentá A o B. Y bancate los comentarios.\n\nLos dos son pagos: confirmá días y horarios en la fuente oficial antes de ir. Más planes para comer: link en el perfil. Guardalo o mandáselo a quien siempre dice «¿y hoy qué comemos?».\n\nMúsica: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video); fotos ilustrativas de Pexels\n\n#buenosaires #parrilla #comer"
+  },
+  "facebook": {
+    "text": "¿Parrilla de autor o pizza clásica? Dos planes para comer. La Carnicería, en Thames 2317, Palermo, es una parrilla de autor con salón chiquito y la carne como protagonista. El Palacio de la Pizza, sobre Corrientes cerca del Obelisco, destaca la fugazzeta, la de anchoas y la de verduras con salsa blanca. Los dos son pagos; confirmá días y horarios antes de ir. Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/la-carniceria\n\nMúsica: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video); fotos ilustrativas de Pexels"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Parrilla de autor o pizza clásica?",
+    "caption": "La Carnicería o El Palacio de la Pizza: dos planes para comer, un solo bando. ¿A o B? Comentá.\nMás planes en la guía: link en el perfil. #buenosaires #parrilla #comer\n\nMúsica: «Dance Monster», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video); fotos ilustrativas de Pexels"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2027-01-02"
+  },
+  "mundo": "comer",
+  "portada": {
+    "caricatura": {
+      "fondo": "sol",
+      "encuadre": "manos"
+    }
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 6,
+    "rol": "abre"
+  }
+}

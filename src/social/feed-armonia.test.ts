@@ -1,6 +1,6 @@
 // Armonía de feed y coherencia de perfil (dueño, 06/12/2026): familias de portada, guardia, hilo narrativo, bitácora
 // de Threads, grilla maestra de portadas (sharp y Remotion) y portada como primer cuadro del video.
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -363,6 +363,22 @@ describe('caricaturas en la grilla (dueño, 29/12/2026: «que se vea lindo el fe
     expect(readFileSync(archivo, 'utf8')).toBe('dibujo');
     await sinPerderCaricatura({ portada: { familia: 'B', variante: 'tipo-papel' } }, archivo, vaciar);
     expect(existsSync(archivo)).toBe(false);
+  });
+
+  it('nada queda debajo del ícono de video ni del contador de vistas de la grilla de Instagram (dueño, 01/01/2027)', async () => {
+    // @ts-expect-error módulo .mjs sin tipos
+    const { tintaBajoIcono, CONTADOR_VISTAS, ICONO_DESDE } = await import('../../scripts/social/portada.mjs');
+    const letra = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><rect width="1080" height="1920" fill="#FFC21A"/><rect x="700" y="290" width="310" height="40" fill="#1D1B1A"/></svg>');
+    expect(await tintaBajoIcono(letra)).toBeGreaterThan(0.01);
+    const cola = 'content/social/cola';
+    const tapadas: string[] = [];
+    for (const f of readdirSync(cola).filter((x) => x.endsWith('.json') && x >= ICONO_DESDE)) {
+      const portada = `public/redes/p/${f.replace('.json', '')}/portada.jpg`;
+      if (!JSON.parse(readFileSync(join(cola, f), 'utf8')).portada?.caricatura || !existsSync(portada)) continue;
+      if ((await tintaBajoIcono(portada)) > 0.01) tapadas.push(`${f}: título`);
+      if ((await tintaBajoIcono(portada, CONTADOR_VISTAS)) > 0.001) tapadas.push(`${f}: pie`);
+    }
+    expect(tapadas, 'el título termina en x=850 y el pie en y=1543 (docs/REDES_PORTADAS.md)').toEqual([]);
   });
 
   it('la guardia no toca una caricatura dibujada y controla que la ficha esté bien', () => {

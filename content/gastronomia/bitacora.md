@@ -4,6 +4,15 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
 
+## 2027-01-01 — curador gastronómico (corrida de las 15:00)
+
+- **Sumados (0):** ninguno. Mejor 0 perfectos que dudosos: La Nueva Andaluza (Villa General Mitre, Bar Notable) sigue sin fuente de 2026 y Tripadvisor la marca cerrada sin fecha (la ficha de Turismo BA no abrió por tiempo); el resto de los candidatos no ganó segunda fuente.
+- **Re-verificados (3):** La Veneziana dal 1930 (Caballito, heladería; El Cronista 18/11/2026 y laveneziana.com.ar, Neuquén 1275), Tufic (Palermo, heladería; El Cronista 18/11/2026 y Godiamo, Guatemala 4597) y Confitería La Ideal (San Nicolás; laideal.ar, Suipacha 384, desde 1912, reapertura 2022, y Turismo BA): `verified` 2027-01-01.
+- **Salió:** nadie. Scannapieco (Chacarita) quedó sin re-verificar: su fuente actual (Cronista) no la nombra; solo Godiamo abrió hoy (Álvarez Thomas 10). Se mantiene y se reintenta mañana con otra fuente; hay que cambiar su `source` en details.ts.
+- **Fuentes que sirvieron o fallaron:** Yelp y argentino.com.ar dan 403, clemhelados 522, Turismo BA de La Nueva Andaluza sin respuesta.
+- **Candidatos para mañana (21):** sin cambios. Barrios sin nada: Agronomía, Vélez Sarsfield, Villa Lugano, Villa Real, Villa Riachuelo y Villa Soldati.
+- 👤 Para el dueño: sigue pendiente decidir si Kuro Kuma (abrió en junio de 2025, menos de 2 años) se mantiene.
+
 ## 2026-12-31 — curador gastronómico (corrida de las 15:00)
 
 - **Sumados (0):** ninguno. Mejor 0 perfectos que dudosos: Parrilla La Miralla y Los Martínez (Time Out 08/03/2026 da dirección, Dellepiane Norte 5101 y Av. Emilio Castro 5500) siguen sin segunda fuente ni año de apertura; Bar Los Andes sin ninguna fuente de 2026; Bar 9 de Julio y Gardiner sin cambios.

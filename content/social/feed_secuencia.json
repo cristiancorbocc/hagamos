@@ -1,91 +1,7 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2027-01-01",
+ "actualizado": "2027-01-02",
  "entradas": [
-  {
-   "stem": "2026-12-24-3",
-   "date": "2026-12-24",
-   "publishAt": "08:00",
-   "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": null,
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-25T01:14:22.073Z"
-  },
-  {
-   "stem": "2026-12-24",
-   "date": "2026-12-24",
-   "publishAt": "12:30",
-   "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": null,
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-25T01:14:22.044Z"
-  },
-  {
-   "stem": "2026-12-24-6",
-   "date": "2026-12-24",
-   "publishAt": "15:30",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": null,
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-25T01:14:22.114Z"
-  },
-  {
-   "stem": "2026-12-24-7",
-   "date": "2026-12-24",
-   "publishAt": "18:30",
-   "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": null,
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-25T01:14:22.138Z"
-  },
-  {
-   "stem": "2026-12-24-8",
-   "date": "2026-12-24",
-   "publishAt": "20:30",
-   "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": null,
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-25T01:14:22.154Z"
-  },
-  {
-   "stem": "2026-12-24-4",
-   "date": "2026-12-24",
-   "publishAt": "22:00",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": null,
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-25T01:14:22.096Z"
-  },
   {
    "stem": "2026-12-25-3",
    "date": "2026-12-25",
@@ -784,7 +700,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2027-01-01T17:20:56.109Z"
+   "at": "2027-01-02T02:19:06.717Z"
   },
   {
    "stem": "2027-01-01",
@@ -798,7 +714,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2027-01-01T17:20:56.096Z"
+   "at": "2027-01-02T02:19:06.705Z"
   },
   {
    "stem": "2027-01-01-6",
@@ -811,8 +727,8 @@
    "encuadre": "manos",
    "barrio": null,
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-30T12:12:09.098Z"
+   "estado": "publicada",
+   "at": "2027-01-02T02:19:06.730Z"
   },
   {
    "stem": "2027-01-01-7",
@@ -825,8 +741,8 @@
    "encuadre": "dos",
    "barrio": null,
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-30T12:12:09.101Z"
+   "estado": "publicada",
+   "at": "2027-01-02T02:19:06.737Z"
   },
   {
    "stem": "2027-01-01-8",
@@ -839,8 +755,8 @@
    "encuadre": "uno",
    "barrio": null,
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-30T12:12:09.105Z"
+   "estado": "publicada",
+   "at": "2027-01-02T02:19:06.743Z"
   },
   {
    "stem": "2027-01-01-4",
@@ -853,8 +769,8 @@
    "encuadre": "dos",
    "barrio": null,
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-30T12:12:09.110Z"
+   "estado": "publicada",
+   "at": "2027-01-02T02:19:06.723Z"
   },
   {
    "stem": "2027-01-02-3",
@@ -867,8 +783,8 @@
    "encuadre": "uno",
    "barrio": null,
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-31T09:25:57.439Z"
+   "estado": "publicada",
+   "at": "2027-01-02T11:14:31.071Z"
   },
   {
    "stem": "2027-01-02",
@@ -924,7 +840,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-31T09:26:03.222Z"
+   "at": "2027-01-02T03:30:10.598Z"
   },
   {
    "stem": "2027-01-03-3",
@@ -986,15 +902,15 @@
    "stem": "2027-01-03-8",
    "date": "2027-01-03",
    "publishAt": "20:30",
-   "familia": "D",
-   "variante": "caricatura",
-   "dominante": "rosa",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
    "densidad": "media",
-   "encuadre": "uno",
+   "encuadre": "dividido",
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2027-01-01T15:46:19.246Z"
+   "at": "2027-01-02T03:30:12.416Z"
   },
   {
    "stem": "2027-01-03-4",
@@ -1009,6 +925,90 @@
    "serie": "finde-en-caba",
    "estado": "planificada",
    "at": "2027-01-01T15:46:19.575Z"
+  },
+  {
+   "stem": "2027-01-04-3",
+   "date": "2027-01-04",
+   "publishAt": "08:00",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2027-01-02T09:22:24.344Z"
+  },
+  {
+   "stem": "2027-01-04",
+   "date": "2027-01-04",
+   "publishAt": "12:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2027-01-02T09:09:28.929Z"
+  },
+  {
+   "stem": "2027-01-04-6",
+   "date": "2027-01-04",
+   "publishAt": "15:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2027-01-02T09:19:07.730Z"
+  },
+  {
+   "stem": "2027-01-04-7",
+   "date": "2027-01-04",
+   "publishAt": "18:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2027-01-02T09:22:58.032Z"
+  },
+  {
+   "stem": "2027-01-04-8",
+   "date": "2027-01-04",
+   "publishAt": "20:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2027-01-02T09:20:48.524Z"
+  },
+  {
+   "stem": "2027-01-04-4",
+   "date": "2027-01-04",
+   "publishAt": "22:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2027-01-02T09:14:42.872Z"
   }
  ]
 }

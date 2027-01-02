@@ -1,13 +1,11 @@
-# Cobertura de la cola (2027-01-01 14:21 de Buenos Aires)
+# Cobertura de la cola (2027-01-02 08:14 de Buenos Aires)
 
 > Lo escribe `node scripts/social/cobertura.mjs`. Regla del dueño (07/12/2026): todo turno de las próximas 24 h tiene su pieza lista y validada.
 
 OK: los 6 turnos de las próximas 24 h tienen pieza y validan.
 
-## Reservas que sirven: 5 de 4
+## Reservas que sirven: 3 de 4
 
-Listas: barrio-casa-rosada-kavanagh-congreso, duelo-sarmiento-plaza-dorrego, mito-parque-las-heras, numeros-monumento-espanoles, parque-sin-sufrir-los-andes.
+Listas: duelo-sarmiento-plaza-dorrego, mito-parque-las-heras, parque-sin-sufrir-los-andes.
 
-## Reservas para feriados (próximos 30 días; mínimo 2 que validen)
-
-- 2027-01-01 (Año Nuevo): 6 ok (barrio-casa-rosada-kavanagh-congreso, duelo-sarmiento-plaza-dorrego, mito-parque-las-heras, numeros-monumento-espanoles, parque-sin-sufrir-los-andes, rincon-iglesia-rusa-san-telmo)
+**Escribí HOY 1 reservas (molde, atemporales, al aire libre o con abreFeriado si viene un feriado)**

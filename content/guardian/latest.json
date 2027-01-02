@@ -1,87 +1,17 @@
 {
- "generatedAt": "2027-01-01T17:12:07.795Z",
+ "generatedAt": "2027-01-02T09:54:53.745Z",
  "base": "https://www.chehagamos.com",
  "pages": 2000,
- "seconds": 589,
+ "seconds": 504,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
  "deadSources": [],
  "unreachableSources": [
   {
-   "url": "https://goargentina.travel/en/cafeterias/",
-   "what": "lugar petit-colon",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-matienzo",
-   "what": "lugar centro-cultural-matienzo",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://www.virasorobar.com.ar/eventos.php",
-   "what": "agenda cur-virasoro-bruno-delucchi-sexteto-2027-01-14",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-el-nacional",
-   "what": "lugar teatro-el-nacional",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/los-inmortales",
-   "what": "lugar los-inmortales",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-farmacia-bar-caf%C3%A9",
-   "what": "lugar la-farmacia-flores",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-pobre-luis",
-   "what": "lugar el-pobre-luis",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-casa-de-rogelio-yrurtia",
-   "what": "lugar museo-casa-rogelio-yrurtia",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-mundial-del-tango",
-   "what": "lugar museo-mundial-del-tango",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-nacional-de-la-historia-del-traje",
-   "what": "lugar museo-nacional-historia-del-traje",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-roca",
-   "what": "lugar museo-roca",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/nd-ateneo",
-   "what": "lugar nd-ateneo-teatro",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-gran-rivadavia",
-   "what": "lugar teatro-gran-rivadavia",
-   "status": "error: TimeoutError"
-  },
-  {
    "url": "https://chela.org.ar/",
    "what": "lugar chela-parque-patricios",
-   "status": "error: ENOTFOUND"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-s%C3%ADmbolo",
-   "what": "lugar el-simbolo",
-   "status": "error: TimeoutError"
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
   },
   {
    "url": "https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf",
@@ -101,12 +31,17 @@
   {
    "url": "https://www.movistararena.com.ar/show/309bfdd1-dd7d-4654-bbd0-5f7e6f509cd9",
    "what": "agenda cur-alejandro-sanz-movistar-arena-2027",
-   "status": "error: TypeError"
+   "status": "error: ETIMEDOUT"
   },
   {
    "url": "https://www.movistararena.com.ar/show/b2661cf1-3b4b-4100-aabb-59a73e7d315f",
    "what": "agenda cur-seru-giran-lebon-aznar-movistar-arena-2027",
    "status": "error: TypeError"
+  },
+  {
+   "url": "https://buenosairesfreewalkingtours.com/",
+   "what": "agenda cur-caminata-petit-colon-2027",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
   },
   {
    "url": "https://www.movistararena.com.ar/show/dcfa7eff-1a0c-46e1-8168-fbd674982ff4",
@@ -174,6 +109,16 @@
    "status": "error: TypeError"
   },
   {
+   "url": "https://www.lagaleraencantada.com.ar/obra.php?id=69",
+   "what": "agenda cur-cenizas-quedan-siempre-galera",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://www.lagaleraencantada.com.ar/obra.php?id=51",
+   "what": "agenda cur-ser-o-no-ser-que-yogurt-elegir-galera",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
    "url": "https://www.lagaleraencantada.com.ar/obra.php?id=21",
    "what": "agenda cur-hansel-y-gretel-galera",
    "status": "error: UND_ERR_CONNECT_TIMEOUT"
@@ -186,6 +131,16 @@
   {
    "url": "https://www.lagaleraencantada.com.ar/obra.php?id=66",
    "what": "agenda cur-sin-limites-galera",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://iicbuenosaires.esteri.it/it/gli_eventi/calendario/pinocchio-una-metafora-contemporanea/",
+   "what": "agenda cur-pinocchio-metafora-contemporanea-iic",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "https://iicbuenosaires.esteri.it/it/gli_eventi/calendario/nella-mente-del-lupo-unesperienza-per-comprendere-le-sfide-della-coesistenza/",
+   "what": "agenda cur-nella-mente-del-lupo-c3",
    "status": "error: UND_ERR_CONNECT_TIMEOUT"
   }
  ],

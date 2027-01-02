@@ -69,6 +69,13 @@
     "logro": "ficha de un bar de San Telmo o alrededores",
     "toques": 5,
     "ultima": {
+      "fecha": "2027-01-02",
+      "resultado": "con-trabas",
+      "toques": 0,
+      "pantallas": 0,
+      "traba": "Salir de noche + Abierto ahora a las 7 de la mañana da 0 lugares sin decir que es por el horario; la salida es Limpiar filtros. Zona/barrio se elige dentro de Filtros (4 toques, 0 pantallas)"
+    },
+    "antes": {
       "fecha": "2026-12-25",
       "resultado": "con-trabas",
       "toques": 5,
@@ -83,6 +90,12 @@
     "logro": "Cómo llegar a la vista y el horario o dónde confirmarlo",
     "toques": 2,
     "ultima": {
+      "fecha": "2027-01-02",
+      "resultado": "ok",
+      "toques": 0,
+      "pantallas": 0
+    },
+    "antes": {
       "fecha": "2026-12-26",
       "resultado": "con-trabas",
       "toques": 0,
