@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-02T07:46:50.898Z",
+ "generado": "2027-01-02T11:29:57.157Z",
  "hasta": "2026-12-31",
  "paginas": [
   {
@@ -170,7 +170,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2027-01-02T03:43:56Z",
+    "ultimoRastreo": "2027-01-02T08:26:19Z",
     "canonica": "https://www.chehagamos.com/agenda/este-finde"
    }
   },
@@ -772,7 +772,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2027-01-01T22:09:23Z",
+    "ultimoRastreo": "2027-01-02T10:47:13Z",
     "canonica": "https://www.chehagamos.com/agenda/fin-de-ano"
    }
   },
@@ -1079,11 +1079,10 @@
   },
   {
    "ruta": "/agenda/cur-feria-de-mataderos-27-dic-2026",
-   "estado": "🟢",
+   "estado": "🔴",
    "motivos": [
-    "ya no existe (404): plan terminado o retirado, no es alarma"
+    "sin impresiones desde el 28/12 (antes, 10 por día)"
    ],
-   "retirada": true,
    "clics": 7,
    "dias": {
     "2026-12-03": 0,

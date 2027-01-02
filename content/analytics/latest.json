@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T07:46:05.610Z",
+  "generatedAt": "2027-01-02T11:28:57.088Z",
   "goal": {
     "month": "2027-01",
     "target": 2227,
@@ -73,7 +73,7 @@
     "engagedSessions": 1500,
     "screenPageViews": 5295,
     "engagementRate": 0.7473841554559043,
-    "averageSessionDuration": 152.46300629546587
+    "averageSessionDuration": 152.46300629546585
   },
   "daily": [
     {
@@ -1079,7 +1079,7 @@
       "sessionDefaultChannelGroup": "AI Assistant",
       "sessions": 574,
       "engagementRate": 0.7247386759581882,
-      "averageSessionDuration": 109.27366422996516,
+      "averageSessionDuration": 109.27366422996515,
       "screenPageViews": 1374
     },
     {
