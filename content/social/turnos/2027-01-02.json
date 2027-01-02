@@ -1,0 +1,90 @@
+{
+  "fecha": "2027-01-02",
+  "actualizado": "01:09",
+  "piezas": {
+    "2027-01-02": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      }
+    },
+    "2027-01-02-3": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      }
+    },
+    "2027-01-02-4": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      }
+    },
+    "2027-01-02-6": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      }
+    },
+    "2027-01-02-7": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      }
+    },
+    "2027-01-02-8": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "01:09"
+      }
+    }
+  }
+}
