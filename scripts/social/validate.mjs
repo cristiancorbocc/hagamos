@@ -29,6 +29,7 @@ import { FEED_DESDE, guardiaArmonia, hiloProblems, portadaProblems } from './fee
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { avisoComercialHorizontal, problemasDeCortes } from './video-por-red.mjs';
 import { problemasDeTextosConBarrio } from './nombre-barrio.mjs';
+import { problemasDeAlcohol } from './sin-alcohol.mjs';
 import { motivoDiaProblems, motivoPiezaProblems } from './motivo-fecha.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
@@ -268,7 +269,10 @@ export function validatePost(p, ctx = {}) {
   const agendaDelDia = () => (sinAgenda ? [] : (ctx.agenda ?? (agendaCache ??= leerAgenda())));
   const hoy = ctx.hoy ?? hoyBA();
   const repost = repostIgProblems(p, ctx.stem ?? '', ctx.publicadosIg);
-  if (esPiezaDelDueno(p)) return [...validarPiezaDelDueno(p, { sinAgenda, agendaDelDia, hoy }), ...repost];
+  // Regla de oro (dueño, 02/01/2027): nada de alcohol en ninguna red. Ninguna pieza se salva, tampoco las aprobadas.
+  const alcohol = (p.date ?? '') >= hoy ? problemasDeAlcohol(p, ctx.stem ?? '') : [];
+  if (esPiezaDelDueno(p)) return [...validarPiezaDelDueno(p, { sinAgenda, agendaDelDia, hoy }), ...alcohol, ...repost];
+  e.push(...alcohol);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
   // Excepción puntual pedida por el dueño: horario fuera de turno, marcado en la publicación con horarioDelDueno.
   const ownerSlot = p.horarioDelDueno === true && /^([01]\d|2[0-3]):[0-5]\d$/.test(p.publishAt ?? '');

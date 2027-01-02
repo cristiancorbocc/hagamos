@@ -1,19 +1,8 @@
-# Plan de redes (2027-01-01)
+# Plan de redes (2027-01-02)
 
 > Lo escribe `scripts/social/plan-dia.mjs`. La rutina escribe exactamente esto. Si un turno no se puede cumplir, va otro molde que no esté ese día, con el porqué en `"cambioDePlan"`: ningún turno queda vacío por el plan.
 
-Turnos escritos que siguieron el plan: **58 de 60**.
-
-## 2027-01-02
-
-| Turno | Archivo | Molde | Mundo | Para qué | Por qué |
-|---|---|---|---|---|---|
-| 08:00 | 2027-01-02-3 | sin-sufrir | **adrenalina** `"mundo": "adrenalina"` | rinde | rinde 1.39 (1 = promedio; 16 piezas) |
-| 12:30 | 2027-01-02 | gratis-y-bueno | libre | prueba `"prueba": "gratis-finde-con-eventos"` | «Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día ("evento": "<id>"). |
-| 15:30 | 2027-01-02-6 | famoso-por-barrio | libre | fijo | una por día (dueño, 29/12/2026): la arma `famoso-del-dia.mjs` |
-| 18:30 | 2027-01-02-7 | ciudad-numeros | **comer** `"mundo": "comer"` | rinde | rinde 1.33 (1 = promedio; 18 piezas) |
-| 20:30 | 2027-01-02-8 | arma-tu-salida | **noche** `"mundo": "noche"` | rinde | le toca (cada 3 noches como mínimo; 1 piezas medidas) |
-| 22:00 | 2027-01-02-4 | barrio-que-no | libre | rinde | rinde 1.47 (1 = promedio; 8 piezas) |
+Turnos escritos que siguieron el plan: **57 de 60**.
 
 ## 2027-01-03
 
@@ -30,19 +19,30 @@ Turnos escritos que siguieron el plan: **58 de 60**.
 
 | Turno | Archivo | Molde | Mundo | Para qué | Por qué |
 |---|---|---|---|---|---|
-| 08:00 | 2027-01-04-3 | ciudad-numeros | **adrenalina** `"mundo": "adrenalina"` | rinde | rinde 1.26 (1 = promedio; 20 piezas) |
+| 08:00 | 2027-01-04-3 | a-o-b | **comer** `"mundo": "comer"` | rinde | rinde 1.3 (1 = promedio; 13 piezas) |
 | 12:30 | 2027-01-04 | famoso-por-barrio | libre | fijo | una por día (dueño, 29/12/2026): la arma `famoso-del-dia.mjs` |
 | 15:30 | 2027-01-04-6 | barrio-que-no | libre | rinde | rinde 1.53 (1 = promedio; 10 piezas) |
 | 18:30 | 2027-01-04-7 | gratis-y-bueno | libre | prueba `"prueba": "gratis-finde-con-eventos"` | «Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día ("evento": "<id>"). |
-| 20:30 | 2027-01-04-8 | a-o-b | **comer** `"mundo": "comer"` | rinde | rinde 1.3 (1 = promedio; 13 piezas) |
-| 22:00 | 2027-01-04-4 | sin-sufrir | **noche** `"mundo": "noche"` | rinde | rinde 1.33 (1 = promedio; 18 piezas) |
+| 20:30 | 2027-01-04-8 | arma-tu-salida | **noche** `"mundo": "noche"` | rinde | le toca (cada 3 noches como mínimo; 2 piezas medidas) |
+| 22:00 | 2027-01-04-4 | sin-sufrir | **adrenalina** `"mundo": "adrenalina"` | rinde | rinde 1.33 (1 = promedio; 18 piezas) |
+
+## 2027-01-05
+
+| Turno | Archivo | Molde | Mundo | Para qué | Por qué |
+|---|---|---|---|---|---|
+| 08:00 | 2027-01-05-3 | a-o-b | **distinto** `"mundo": "distinto"` | rinde | rinde 1.3 (1 = promedio; 13 piezas) |
+| 12:30 | 2027-01-05 | ciudad-numeros | **adrenalina** `"mundo": "adrenalina"` | rinde | rinde 1.26 (1 = promedio; 20 piezas) |
+| 15:30 | 2027-01-05-6 | famoso-por-barrio | libre | fijo | una por día (dueño, 29/12/2026): la arma `famoso-del-dia.mjs` |
+| 18:30 | 2027-01-05-7 | sin-sufrir | **noche** `"mundo": "noche"` | rinde | rinde 1.33 (1 = promedio; 18 piezas) |
+| 20:30 | 2027-01-05-8 | barrio-que-no | libre | rinde | rinde 1.53 (1 = promedio; 10 piezas) |
+| 22:00 | 2027-01-05-4 | gratis-y-bueno | libre | prueba `"prueba": "gratis-finde-con-eventos"` | «Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día ("evento": "<id>"). |
 
 ## Mundos (la mitad de cada día es entretenimiento, aunque se pague)
 
 - **adrenalina**: Adrenalina y juegos: karting, láser, paintball, escape rooms, trampolines, simuladores, bowling, kayak.
-- **noche**: La noche: speakeasies y bares escondidos, coctelerías, cervecerías, terrazas, boliches, música en vivo, stand-up.
-- **comer**: Comer y brindar: parrillas, asado, bodegones, pizzerías, ferias y festivales de comida, catas.
-- **distinto**: Algo que no esperabas: experiencias nuevas o raras (cena a ciegas, bar de magia, clases, simulador de vuelo, ferias con fuegos).
+- **noche**: La noche, sin alcohol: música en vivo, stand-up, teatro, milongas, peñas, pizzerías y heladerías abiertas tarde, miradores.
+- **comer**: Comer: parrillas, asado, bodegones, pizzerías, heladerías, ferias y festivales de comida.
+- **distinto**: Algo que no esperabas: experiencias nuevas o raras (cena a ciegas, shows de magia, clases, simulador de vuelo, ferias con fuegos).
 
 ## Pruebas
 

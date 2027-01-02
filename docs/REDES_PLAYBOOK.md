@@ -7,6 +7,9 @@ Manual del agente `social-media-manager` (`.claude/agents/social-media-manager.m
 2. **Traer tráfico al sitio**: cada pieza lleva a una página concreta de www.chehagamos.com.
 3. **Búsqueda dentro de las redes** (Instagram y TikTok se usan como buscadores) y señales de marca para buscadores e IAs: el nombre siempre escrito igual — **Che, hagamos** — y el sitio siempre www.chehagamos.com.
 
+## Regla de oro: nada de alcohol (dueño, 02/01/2027)
+«No utilices nada de alcohol ni a que haga referencia al alcohol en las publicaciones»: TikTok venía mandando avisos. Vale para todas las redes y para texto, voz, placas, fotos de fondo y lugares (coctelerías, cervecerías y boliches siguen en el sitio, no en redes). Detalle en `remotion/moldes/auto/BRIEF_AGENTE.md`; lo frena `scripts/social/sin-alcohol.mjs`. Gana sobre cualquier ejemplo viejo de este manual.
+
 ## 2. Voz
 Treintañera, divertida y madura: alguien que trabaja, sale y conoce la ciudad, y te habla como un amigo con buen criterio. Rioplatense, de vos, frases cortas. **Informar entreteniendo**: el dato va adentro de una situación, un juego o una pregunta, nunca como folleto. Cero clickbait que no cumplimos. Somos un **sitio web**, nunca "app". **Sin precios en redes** (el precio vive en el sitio; a lo sumo "gratis").
 
@@ -16,7 +19,7 @@ Ejemplos que el dueño aprobó o rechazó (02/12/2026). Sumá los nuevos cuando 
 |---|---|---|
 | "Miércoles, 22 h en Buenos Aires. ¿Qué plan te pinta?" | "¿Dónde hay pileta en Buenos Aires para pasar el día?" + precios | Situación y pregunta, no ficha técnica |
 | "Cenar tarde, como corresponde" | "El que recién va a cenar: tranqui, acá es temprano" | Complicidad adulta, no juvenil |
-| "Un buen trago, sin gritar" | "necesito agua YA", "modo lagarto", "te respetamos" | Humor de 30 y pico, no de 16 |
+| "Una buena charla, sin gritar" | "necesito agua YA", "modo lagarto", "te respetamos" | Humor de 30 y pico, no de 16 |
 | "Quedarse en casa (también vale)" | "$20.000 lun a vie · $24.000 finde" | Sin precios en redes |
 
 **Entretenimiento primero; la historia, de condimento** (dueño, 02/12/2026). Las redes son para encontrar qué hacer, no para dar clases: una publicación entera de historia, solo cada tanto. Pero cuando proponemos un lugar, un dato real de dónde viene (por qué se llama así, quién lo hizo, qué pasó ahí) le da valor. El valor cultural lo muestran los hechos, no los elogios: "Se llama Colón por Cristóbal Colón" en vez de "un teatro imperdible". Reglas:

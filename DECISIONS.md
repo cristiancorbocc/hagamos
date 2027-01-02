@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: nada de alcohol, regla de oro (02/01/2027)
+
+- **Dueño:** «TikTok me está castigando porque estamos mostrando alcohol […] como regla de oro […] no utilices nada de alcohol ni a que haga referencia
+  al alcohol en las publicaciones».
+- **De dónde salía:** el plan del día lo pedía («speakeasies y bares escondidos, coctelerías, cervecerías», «catas») y nadie miraba el fondo de las fotos.
+- **Regla:** en ninguna red, ni nombrado ni mostrado, tampoco «con medida». Coctelerías, cervecerías y boliches siguen en el sitio, no en redes.
+- **Control** (`scripts/social/sin-alcohol.mjs`): frena textos, voz, chips, lugares y fotos marcadas al validar y al armar; si algo llega a la cola, en su
+  turno sale una reserva. También rige para los pines. Lo que se ve al fondo de una foto lo decide quien la mira: desde el 4/1 la pieza lo declara.
+- **2/1 y 3/1:** tres videos rehechos (Don Julio, La Estancia o Zum Edelweiss, Teatro Ciego) y dos cambiados por reservas (La Uat y Sky Bar Pulitzer).
+
 ## Redes: fotos miradas, bombo con medida y recursos que rotan (29/12/2026, dueño: «tienen que ser las mejores», «controlar el abuso»)
 
 - **Pedido:** mejores fotos y con contexto (había salido un teatro en obra), menos «¡pam!» cuando aparece algo en pantalla, y rotar los recursos

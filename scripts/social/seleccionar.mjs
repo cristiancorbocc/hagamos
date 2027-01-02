@@ -17,12 +17,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { ABIERTO_SIEMPRE, AIRE_LIBRE, LLUVIA_BLOQUEA, ahoraBA, calendarioProblems, contextoMd, contextoTemporal, leerFeriados, tiposDeLugar } from './contexto-temporal.mjs';
 
-/** Tipos de lugar que encajan con cada franja (de día: parques, museos y cafés; de noche: bares y comida). */
+/** Tipos de lugar que encajan con cada franja (de día: parques, museos y cafés; de noche: música, teatro y comida). Sin coctelerías, cervecerías ni boliches: nada de alcohol en redes (dueño, 02/01/2027). */
 export const TIPOS_POR_FRANJA = {
-  madrugada: ['Bar notable', 'Coctelería', 'Boliche', 'Música en vivo'],
+  madrugada: ['Bar notable', 'Música en vivo'],
   mañana: ['Café y bar', 'Café de especialidad', 'Parque', 'Paseo', 'Museo', 'Feria y mercado', 'Mirador'],
   tarde: ['Parque', 'Paseo', 'Museo', 'Cultura', 'Feria y mercado', 'Heladería', 'Café de especialidad', 'Experiencia', 'Mirador', 'Terraza'],
-  noche: ['Bodegón', 'Pizzería', 'Bar notable', 'Coctelería', 'Cervecería', 'Música en vivo', 'Peña', 'Milonga', 'Stand-up', 'Teatro', 'Cultura', 'Parrilla', 'Terraza'],
+  noche: ['Bodegón', 'Pizzería', 'Bar notable', 'Música en vivo', 'Peña', 'Milonga', 'Stand-up', 'Teatro', 'Cultura', 'Parrilla', 'Terraza'],
 };
 
 /** Lo que va en la pieza como "contexto" (prueba de que se escribió mirando el calendario y el clima del turno). */

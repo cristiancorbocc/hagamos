@@ -23,6 +23,7 @@ import sharp from 'sharp';
 import { textWidth } from '../lib/archivo.mjs';
 import { MAX_UPSCALE, hdPhoto } from './fotos-hd.mjs';
 import { BRAND, INK, PAPER, SUN, rect, text, wordmarkSvg } from './render.mjs';
+import { TIPOS_CON_ALCOHOL, frasesDeAlcohol } from './sin-alcohol.mjs';
 import { findSecrets } from '../security/gate.mjs';
 // Lo que decide si toca un pin (claves, pausa, ventana, cupo y espera) vive en pinterest-turno.mjs, sin paquetes de
 // npm: redes.yml lo consulta antes de instalarlos (09/12/2026). Se re-exporta para seguir importándolo desde acá.
@@ -267,7 +268,7 @@ export function pinDeEscapada(e, credito, variante = 'a') {
 
 /** Lista de una página de tipo o de barrio: los lugares con foto real (3 a la vista) y cuántos hay en total. */
 export function pinDeLista({ clase, slug, label, lugares, total }, cred) {
-  const conFoto = lugares.filter((l) => cred[l.id] && /\/lugares\/[\w-]+\.webp$/.test(l.photo ?? ''));
+  const conFoto = lugares.filter((l) => !TIPOS_CON_ALCOHOL.includes(l.kind) && cred[l.id] && /\/lugares\/[\w-]+\.webp$/.test(l.photo ?? ''));
   if (conFoto.length < 3 || total < 4) return null;
   const tres = conFoto.slice(0, 3);
   const barrio = clase === 'barrio';
@@ -344,6 +345,8 @@ export function pinProblems(p) {
   if (!p.description || p.description.length > 500) e.push('descripción entre 1 y 500 caracteres');
   if (APP.test(todo + visible)) e.push('dice “app”: somos un sitio web');
   if (PRECIO.test(todo + visible)) e.push('sin precios (a lo sumo Gratis)');
+  // Regla de oro (dueño, 02/01/2027): nada de alcohol en ninguna red.
+  if (frasesDeAlcohol(todo + ' ' + visible).length || TIPOS_CON_ALCOHOL.includes(p.kind)) e.push('nombra alcohol: no va en redes');
   if (findSecrets(todo).length) e.push('parece traer un secreto');
   if (!p.link?.startsWith(`${SITE}/`)) e.push('el link tiene que ir a chehagamos.com');
   EFIMERO.lastIndex = 0;

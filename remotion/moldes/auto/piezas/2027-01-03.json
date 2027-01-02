@@ -34,10 +34,10 @@
       "pexels": 6710718
     },
     "fer": {
-      "pexels": 8775399
+      "pexels": 30151915
     },
     "fe2": {
-      "pexels": 8473117
+      "pexels": 18788962
     },
     "le1": {
       "pexels": 11209019
@@ -244,27 +244,27 @@
             "src": "@foto:fer",
             "a": {
               "x": 0.5,
-              "y": 0.5,
-              "w": 0.62
+              "y": 0.6,
+              "w": 0.8
             },
             "b": {
               "x": 0.5,
-              "y": 0.5,
-              "w": 0.508
+              "y": 0.58,
+              "w": 0.68
             },
             "credito": "@credito:fer"
           },
           {
             "src": "@foto:fe2",
             "a": {
-              "x": 0.42,
-              "y": 0.5,
-              "w": 0.36
+              "x": 0.5,
+              "y": 0.45,
+              "w": 0.75
             },
             "b": {
-              "x": 0.42,
-              "y": 0.5,
-              "w": 0.3
+              "x": 0.5,
+              "y": 0.45,
+              "w": 0.62
             },
             "credito": "@credito:fe2"
           }
@@ -475,5 +475,6 @@
         }
       ]
     }
-  }
+  },
+  "sinAlcohol": "miradas en grande: escenarios, meditación, mesa con candelabros y platos vacíos, cara en penumbra; ninguna copa ni botella"
 }

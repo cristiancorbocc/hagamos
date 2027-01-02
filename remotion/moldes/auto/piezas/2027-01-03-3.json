@@ -17,13 +17,15 @@
   ],
   "fotos": {
     "a1": {
-      "file": "Entrada principal de La Estancia, reconocida parrilla argentina especializada en carnes asadas.jpg"
+      "file": "Entrada principal de La Estancia, reconocida parrilla argentina especializada en carnes asadas.jpg",
+      "encuadre": "los barriles de la puerta quedan abajo, fuera del cuadro: se ven el cartel y el balcón"
     },
     "a2": {
       "pexels": 18299587
     },
     "b1": {
-      "file": "Restaurante Zum Edelweiss, Libertad 431.jpg"
+      "file": "Restaurante Zum Edelweiss, Libertad 431.jpg",
+      "encuadre": "solo la parte alta del salón (ventilador, cornamenta, cuadros): mesas, copas y botella quedan fuera del cuadro"
     },
     "b2": {
       "file": "Teatro Colon Entrance on Libertad.jpg"
@@ -119,14 +121,14 @@
           {
             "src": "@foto:a1",
             "a": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.84
+              "x": 0.47,
+              "y": 0.32,
+              "w": 0.27
             },
             "b": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.76
+              "x": 0.45,
+              "y": 0.3,
+              "w": 0.24
             },
             "credito": "@credito:a1"
           },
@@ -147,14 +149,14 @@
           {
             "src": "@foto:a1",
             "a": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.84
+              "x": 0.47,
+              "y": 0.32,
+              "w": 0.27
             },
             "b": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.76
+              "x": 0.45,
+              "y": 0.3,
+              "w": 0.24
             },
             "credito": "@credito:a1"
           }
@@ -189,14 +191,14 @@
           {
             "src": "@foto:b1",
             "a": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.84
+              "x": 0.87,
+              "y": 0.24,
+              "w": 0.2
             },
             "b": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.76
+              "x": 0.87,
+              "y": 0.25,
+              "w": 0.18
             },
             "credito": "@credito:b1"
           },
@@ -217,14 +219,14 @@
           {
             "src": "@foto:b1",
             "a": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.84
+              "x": 0.45,
+              "y": 0.22,
+              "w": 0.18
             },
             "b": {
-              "x": 0.5,
-              "y": 0.5,
-              "w": 0.76
+              "x": 0.46,
+              "y": 0.23,
+              "w": 0.165
             },
             "credito": "@credito:b1"
           }
@@ -346,5 +348,6 @@
         }
       ]
     }
-  }
+  },
+  "sinAlcohol": "miradas en grande: cartel y balcón de La Estancia, parrilla, techo y cornamenta de Zum Edelweiss, frente del Colón; sin copas, botellas ni barriles en cuadro"
 }

@@ -140,13 +140,13 @@ export function contextoTemporal({ fecha, hora = '12:00', feriados = leerFeriado
     angulo = 'Domingo con lunes hábil: planes tranquilos de tarde, temprano a la noche y cerca, o anticipar la agenda de la semana.';
   } else if (hoy.dow === 5) {
     mood_calendario = 'viernes';
-    angulo = 'Viernes hábil: after office y arranque del finde.';
+    angulo = 'Viernes hábil: salida después del trabajo y arranque del finde.';
   } else {
     mood_calendario = 'semana';
-    angulo = 'Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.';
+    angulo = 'Día hábil: planes cortos después del trabajo (desde las 18) o algo distinto para cortar la semana.';
   }
   const prohibido = [];
-  if (!after_office_ok) prohibido.push('after office');
+  prohibido.push('after office', 'alcohol (regla de oro)'); // dueño, 02/01/2027: nada de alcohol en redes, ningún día
   if (!manana.laborable) prohibido.push('"mañana se labura" / "arranca la semana"');
   if (!proximos.length) prohibido.push('"finde largo" / "feriado" (no hay uno en los próximos 7 días)');
   return {

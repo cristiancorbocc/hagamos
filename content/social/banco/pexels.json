@@ -694,7 +694,8 @@
       "vertical": true,
       "licencia": "Pexels (sin atribución, uso comercial)",
       "apto": true,
-      "revisado": "2026-12-04"
+      "revisado": "2026-12-04",
+      "alcohol": true
     },
     {
       "id": "pexels-13417747",
@@ -10115,7 +10116,8 @@
       "vertical": true,
       "licencia": "Pexels (sin atribución, uso comercial)",
       "apto": true,
-      "revisado": "2026-12-21"
+      "revisado": "2026-12-21",
+      "alcohol": true
     },
     {
       "id": "pexels-8473206",
@@ -10170,7 +10172,8 @@
       "vertical": false,
       "licencia": "Pexels (sin atribución, uso comercial)",
       "apto": true,
-      "revisado": "2026-12-21"
+      "revisado": "2026-12-21",
+      "alcohol": true
     },
     {
       "id": "pexels-8994700",
@@ -12427,6 +12430,28 @@
       "licencia": "Pexels (sin atribución, uso comercial)",
       "apto": true,
       "revisado": "2027-01-01"
+    },
+    {
+      "id": "pexels-30151915",
+      "pexels": 30151915,
+      "page": "https://www.pexels.com/photo/30151915/",
+      "tema": "Ilustrativa: mesa servida a la luz de las velas",
+      "lugar": null,
+      "vertical": true,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2027-01-02"
+    },
+    {
+      "id": "pexels-18788962",
+      "pexels": 18788962,
+      "page": "https://www.pexels.com/photo/18788962/",
+      "tema": "Ilustrativa: cara en penumbra, a oscuras",
+      "lugar": null,
+      "vertical": true,
+      "licencia": "Pexels (sin atribución, uso comercial)",
+      "apto": true,
+      "revisado": "2027-01-02"
     }
   ]
 }

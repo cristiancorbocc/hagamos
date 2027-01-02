@@ -46,11 +46,12 @@ export const JUEGO_DIARIO = { molde: 'famoso-por-barrio', desde: '2027-01-01' };
  * datos históricos. La mitad de los turnos de cada día lleva un mundo de estos; la otra mitad sigue libre (gratis,
  * cultura, escapadas). Rige para los días que se escriban desde ahora: lo ya escrito no se toca.
  */
+// Dueño, 02/01/2027 (regla de oro): nada de alcohol en redes, ni mostrado ni nombrado (sin-alcohol.mjs). El plan pedía bares escondidos y catas.
 export const MUNDOS = {
   adrenalina: 'Adrenalina y juegos: karting, láser, paintball, escape rooms, trampolines, simuladores, bowling, kayak',
-  noche: 'La noche: speakeasies y bares escondidos, coctelerías, cervecerías, terrazas, boliches, música en vivo, stand-up',
-  comer: 'Comer y brindar: parrillas, asado, bodegones, pizzerías, ferias y festivales de comida, catas',
-  distinto: 'Algo que no esperabas: experiencias nuevas o raras (cena a ciegas, bar de magia, clases, simulador de vuelo, ferias con fuegos)',
+  noche: 'La noche, sin alcohol: música en vivo, stand-up, teatro, milongas, peñas, pizzerías y heladerías abiertas tarde, miradores',
+  comer: 'Comer: parrillas, asado, bodegones, pizzerías, heladerías, ferias y festivales de comida',
+  distinto: 'Algo que no esperabas: experiencias nuevas o raras (cena a ciegas, shows de magia, clases, simulador de vuelo, ferias con fuegos)',
 };
 /** Qué mundos entran bien en cada molde. Los que no están (gratis, rincones, escapadas) quedan siempre libres. */
 export const MUNDOS_POR_MOLDE = {

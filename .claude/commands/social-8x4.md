@@ -227,9 +227,10 @@ Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads co
   - `tiktok.format: "video"` e `instagram.format: "reel"`. Las placas se hacen igual: son la portada y el respaldo.
   - Para mirarlo antes: `node remotion/scripts/render.mjs content/social/cola/<stem>.json tmp-remotion.mp4`, y de ahí
     sacá cuadros sueltos.
+- **Regla de oro: nada de alcohol** (dueño, 02/01/2027): ni mostrado ni nombrado, en ninguna red. Qué se frena y cómo mirar las fotos: `remotion/moldes/auto/BRIEF_AGENTE.md`; control `scripts/social/sin-alcohol.mjs`.
 - **Para el que vive acá** (dueño, 04/12/2026: "pienses más en el local de Buenos Aires y alrededores y no tanto en el
   turista"): el público de redes es el porteño y el del conurbano que busca qué hacer (un día de semana, el finde). Temas que van:
-  speakeasies y bares escondidos, pizzerías, parrillas, bodegones, birra, after office, recitales, fiestas, ferias,
+  pizzerías, parrillas, bodegones, heladerías, recitales, fiestas, ferias,
   stand-up, planes por zona (norte, sur, oeste). Postal turística (Caminito, Obelisco, Casa Rosada, Colón como "visita")
   solo de vez en cuando. Rankings con números ("las 5 parrillas con más de 1000 reseñas en Google Maps", "las pizzerías
   más buscadas en Google Trends 2026") valen si cada número está verificado, con fecha y fuente, y el lugar está en el

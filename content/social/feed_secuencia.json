@@ -924,7 +924,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-31T09:26:03.222Z"
+   "at": "2027-01-02T03:30:10.598Z"
   },
   {
    "stem": "2027-01-03-3",
@@ -986,15 +986,15 @@
    "stem": "2027-01-03-8",
    "date": "2027-01-03",
    "publishAt": "20:30",
-   "familia": "D",
-   "variante": "caricatura",
-   "dominante": "rosa",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
    "densidad": "media",
-   "encuadre": "uno",
+   "encuadre": "dividido",
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2027-01-01T15:46:19.246Z"
+   "at": "2027-01-02T03:30:12.416Z"
   },
   {
    "stem": "2027-01-03-4",
