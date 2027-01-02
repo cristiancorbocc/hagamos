@@ -1127,7 +1127,7 @@
     },
     "Salir": {
      "n": 3,
-     "seguidores": 550,
+     "seguidores": 548,
      "indice": 1.46
     },
     "Cultura": {
@@ -1228,7 +1228,7 @@
     "Núñez": {
      "n": 1,
      "seguidores": 319,
-     "indice": 1.58
+     "indice": 1.59
     },
     "Puerto Madero": {
      "n": 1,
@@ -1319,7 +1319,7 @@
    "turnos": {
     "noche": {
      "n": 85,
-     "seguidores": 7780,
+     "seguidores": 7778,
      "indice": 0.96
     },
     "tarde": {
@@ -1492,7 +1492,7 @@
     "sin-molde × Núñez": {
      "n": 1,
      "seguidores": 319,
-     "indice": 1.58
+     "indice": 1.59
     },
     "sin-molde × Puerto Madero": {
      "n": 1,
@@ -1651,7 +1651,7 @@
     },
     "sin-sufrir × Salir": {
      "n": 1,
-     "seguidores": 13,
+     "seguidores": 11,
      "indice": 0.78
     },
     "ciudad-numeros × Noche y música": {

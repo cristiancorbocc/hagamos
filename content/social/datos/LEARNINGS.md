@@ -3,7 +3,7 @@
 > Lo genera `node scripts/social/analyze-learnings.mjs` (no editar a mano). Leelo ANTES de escribir cada pieza.
 > Índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención ×10. Publicaciones con 48 h o más.
 
-- Muestra: 197 publicaciones; 0 con dato de retención (las redes todavía no lo dan por API: cuenta 0); 43 con datos reales (retención o alguna interacción).
+- Muestra: 198 publicaciones; 0 con dato de retención (las redes todavía no lo dan por API: cuenta 0); 43 con datos reales (retención o alguna interacción).
 - Índice promedio de la cuenta: **1.63** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
 
 ## Personas al sitio por pieza (GA4, últimos 28 días, hasta ayer; personas = sesiones desde Argentina)
@@ -12,24 +12,24 @@
 - Sin pieza: 55 personas (bio o perfil de Instagram 46, WhatsApp 7, sin pieza que coincida 2). Total desde redes: 56 personas.
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
-- Piezas: 40 (antes 46).
-- Vistas por pieza: **276** (antes 361) ↓
-- Alcance por pieza (cuentas únicas, Instagram): **118** (antes 39) ↑
+- Piezas: 41 (antes 46).
+- Vistas por pieza: **284** (antes 361) ↓
+- Alcance por pieza (cuentas únicas, Instagram): **115** (antes 39) ↑
 - Retención media: **s/d** (antes s/d)
-- Guardados + compartidos + comentarios cada 1.000 vistas: **3.6** (antes 2.3) ↑
-- Índice medio: **3.23** (antes 2.15) ↑
+- Guardados + compartidos + comentarios cada 1.000 vistas: **3.4** (antes 2.3) ↑
+- Índice medio: **3.15** (antes 2.15) ↑
 - La rutina de los lunes (06:00) convierte esto en hasta 3 «Ajustes de la semana» en `remotion/moldes/auto/BRIEF_AGENTE.md`.
 
 ## Reglas para el próximo guion
 - Molde: más **sin-sufrir** (índice 7.3, n=17); menos **de-que-barrio** (índice 0, n=6).
-- Formato: más **render: placas** (índice 2.3, n=134); menos **historia** (índice 0, n=2).
+- Formato: más **render: placas** (índice 2.3, n=135); menos **historia** (índice 0, n=2).
 - Tipo de gancho: más **contraste** (índice 2.2, n=23); menos **sin gancho** (índice 0, n=9).
 - Barrio: más **Parque Patricios** (índice 4, n=1); menos **Villa Devoto** (índice 0, n=1).
 - Duración: más **40 s o más** (índice 3.1, n=49); menos **menos de 15 s** (índice 0, n=3).
 - Horario: más **12:30** (índice 3.2, n=29); menos **11:30** (índice 0, n=1).
 - Cierre de la voz: más **innovar** (índice 0.6, n=13); menos **te-tiramos** (índice 0, n=6).
 - Perfil de voz: más **entusiasta** (índice 1.3, n=3); menos **charla** (índice 0, n=6).
-- Voz (quién habla): más **elena** (índice 2.1, n=139); menos **chatterbox** (índice 0, n=2).
+- Voz (quién habla): más **elena** (índice 2.1, n=140); menos **chatterbox** (índice 0, n=2).
 
 ## Las 5 de mayor impacto
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
@@ -68,7 +68,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 28 · score 17.72
+- voz elena · ALWAYS_ON · pruebas 29 · score 17.11
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0

@@ -14,19 +14,19 @@
 | 429 | 8 | placas | 26 a 40 s | 4 fiestas en Buenos Aires para la madrugada de Año Nuevo #Shorts |
 | 174 | 3 | placas | 26 a 40 s | ¿El Edificio Otto Wulff está en Viena? No, está en Monserrat #Shorts |
 | 132 | 1 | placas | 26 a 40 s | ¿La Catedral Anglicana está en Londres? No, está en San Nicolás #Shorts |
-| 64 | 1 | placas | más de 40 s | Parque Carlos Thays, Recoleta: Italpark, esculturas y torre #Shorts |
+| 64 | 2 | placas | más de 40 s | Parque Carlos Thays, Recoleta: Italpark, esculturas y torre #Shorts |
 | 21 | 0 | placas | 26 a 40 s | 3 rarezas de Buenos Aires para ver gratis del 1 al 3 de enero #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 14 | 64 | 1.1 |
+| placas | 14 | 64 | 1.2 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | 26 a 40 s | 7 | 112 | 1.9 |
-| más de 40 s | 6 | 16 | 0.3 |
+| más de 40 s | 6 | 16 | 0.5 |
 | sin dato | 1 (poco) | 14 | 1 |
 
 ## Cómo arranca el título
@@ -34,7 +34,7 @@
 |---|---|---|---|
 | número + categoría ("3 mercados…") | 3 | 152 | 2.7 |
 | pregunta | 5 | 66 | 0.8 |
-| otro | 6 | 18 | 0.7 |
+| otro | 6 | 18 | 0.8 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
@@ -45,4 +45,4 @@
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 14 | 64 | 1.1 |
+| sin voz | 14 | 64 | 1.2 |
