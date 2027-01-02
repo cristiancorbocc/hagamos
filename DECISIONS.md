@@ -28,7 +28,8 @@
 - **Dueño:** «las portadas quedan no legibles por el logo de repro de video de la parte superior derecha […] consideres esto en las portadas de mañana en adelante».
 - **Qué cambia:** el título termina en x=850 y el rincón del ícono queda liso. Corregidas las doce del 2/1 y 3/1: mismo dibujo y mismo texto, título
   hasta un 17 % más chico. Las del 1/1 quedan como salieron.
-- **Control:** un test frena la caricatura que tenga algo debajo del ícono. Regla y medidas en `docs/REDES_PORTADAS.md`.
+- **Contador de vistas** (dueño: «Sí, acomoda el nombre y la firma»): el lugar y la firma suben 36 px y el remate se achica un 22 % para hacerles lugar.
+- **Control:** un test frena la caricatura que tenga algo debajo del ícono o del contador. Regla y medidas en `docs/REDES_PORTADAS.md`.
 
 ## Redes: las seis portadas del domingo 3/1 (01/01/2027, dueño: «Las dos cosas»)
 

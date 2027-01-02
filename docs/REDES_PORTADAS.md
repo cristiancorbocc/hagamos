@@ -75,8 +75,9 @@ Mira lo último publicado y no un dibujo fijo: si una no sale o sale en otro ord
 
 **Cruce con diciembre.** Las portadas viejas cuentan con su color (naranja, papel, noche): las primeras caricaturas arrancan con otros.
 
-**Recorte.** El archivo mide 1080×1920; las dos grillas muestran el 3:4 del medio (y 240 a 1680). Todo lo que se lee va ahí, y abajo quedan 110 px
-libres para el contador de vistas.
+**Recorte.** El archivo mide 1080×1920; las dos grillas muestran el 3:4 del medio (y 240 a 1680). Todo lo que se lee va ahí, y abajo el lugar
+y la firma terminan en y 1543, porque el contador de vistas empieza en 1557 (dueño, 01/01/2027: «Sí, acomoda el nombre y la firma»). El remate va de
+y 1376 a 1497.
 
 **Ícono de video** (dueño, 01/01/2027: «las portadas quedan no legibles por el logo de repro de video […] Para que la letra quede legible»). Instagram
 lo pone arriba a la derecha: x 887 a 1014, y 296 a 447. Desde las piezas del 02/01 el título va entre x 66 y 850, achicado en bloque y pegado a la

@@ -153,11 +153,13 @@ export function guardarPortada(stem, buf, post, root = 'public') {
  * dueño, 01/01/2027: x 887 a 1014, y 296 a 447 del archivo de 1080×1920), con aire alrededor. Ahí no va nada que se lea.
  */
 export const ICONO_REEL = { left: 862, top: 270, width: 178, height: 203 };
+/** Contador de vistas de la grilla, abajo a la izquierda (misma captura: y 1557 a 1640). De ahí para abajo, solo la franja negra. */
+export const CONTADOR_VISTAS = { left: 0, top: 1550, width: 1080, height: 110 };
 export const ICONO_DESDE = '2027-01-02';
 
-/** Parte (0 a 1) del lugar del ícono que no es fondo liso. Con el grano del papel da casi 0; una letra pasa el 0,01. */
-export async function tintaBajoIcono(archivo) {
-  const { data, info } = await sharp(archivo).extract(ICONO_REEL).blur(2).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+/** Parte (0 a 1) del lugar del ícono (o del contador) que no es fondo liso. Con el grano del papel da casi 0; una letra pasa el 0,01. */
+export async function tintaBajoIcono(archivo, zona = ICONO_REEL) {
+  const { data, info } = await sharp(archivo).extract(zona).blur(2).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const n = info.width * info.height;
   const fondo = [0, 1, 2].map((c) => Array.from({ length: n }, (_, i) => data[i * info.channels + c]).sort((a, b) => a - b)[n >> 1]);
   let otros = 0;
