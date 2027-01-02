@@ -3,6 +3,13 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (02/01/2027) · las dos tareas de una persona real
+
+- Producción: sin cambios. Local: `build` ok, `qa:flujos` 22 de 22; `qa:visual` solo errores de consola 429 (servicio externo, no del sitio). Sin cambios de código hoy, no se corrió `check`.
+- **como-llegar (ok, 0 toques, meta 2, 0 pantallas):** entrar a /lugares/malba → en la primera vista se ven "Todos los días", "Mandar al grupo" y "Cómo llegar". La traba del 26/12 ya no aparece.
+- **bar-abierto-ahora (con trabas, 4 toques, meta 5, 0 pantallas):** Inicio → tocar "Lugares" → "Salir de noche" (182 lugares) → "Abierto ahora" → 0 lugares (son las 7 de la mañana) → "Filtros" para elegir barrio. Traba: el vacío dice solo "0 lugares con esos filtros" sin explicar que es por el horario. Un pedido ya anotado antes: al elegir San Telmo desde Filtros de Salir de noche no pasa nada raro hoy, pero no se verificó el 25/12.
+- Arreglos: ninguno hoy. 👤 Para el dueño: proponemos que el vacío de "Abierto ahora" diga "Ahora no hay nada abierto: probá más tarde o sacá Abierto ahora".
+
 ## Guardián UX (01/01/2027) · las dos tareas de una persona real
 
 - Producción (6:00): `visual.json` y `flujos.json` sin problemas. Local: `build` ok, `qa:flujos` 22 de 22. `qa:visual` marcó 4 errores de consola 429 (servicio externo que limita pedidos, no del sitio); sin cambios de código hoy, no se corrió `check`. El arreglo descartado del 31/12 (foto repetida en portada, falta liberar ~30 bytes de JS) sigue pendiente.
