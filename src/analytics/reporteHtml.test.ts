@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error script sin tipos
-import { armarHtml, juntarIas, loImportante } from '../../scripts/lib/reporte-html.mjs';
+import { eml } from '../../scripts/lib/eml.mjs';
+// @ts-expect-error script sin tipos
+import { armarHtml, armarHtmlSemanal, juntarIas, loImportante } from '../../scripts/lib/reporte-html.mjs';
 
 const par = (actual: number, previo: number) => ({ actual, previo });
 const ses = (sesiones: number, comprometidas: number, usuarios: number) => ({ sesiones, comprometidas, usuarios });
@@ -52,5 +55,44 @@ describe('reporte diario con gráficos', () => {
   });
   it('junta ChatGPT y OpenAI', () => {
     expect(juntarIas([{ fuente: 'claude.ai', sesiones: 1 }, { fuente: 'chatgpt.com', sesiones: 5 }, { fuente: 'openai', sesiones: 2 }])).toEqual([{ nombre: 'ChatGPT', actual: 7 }, { nombre: 'Claude', actual: 1 }]);
+  });
+});
+
+describe('reporte semanal con gráficos', () => {
+  const semanal = (extra = {}) => ({
+    desde: '2026-12-21', hasta: '2026-12-27',
+    semana: datos().semana,
+    dias: Array.from({ length: 7 }, (_, i) => ({ fecha: `2026-12-${21 + i}`, actual: 30 + i * 10, previo: 20 })),
+    eventos: { guardar: par(31, 12) },
+    canales: datos().canales,
+    paginas: [{ pagina: '<b>/agenda', sesiones: 40 }],
+    seo: { organicas: par(200, 54), gsc: null },
+    geo: datos().geo,
+    meta: { mes: 1000, objetivo: 2000, diasRestantes: 4 },
+    ...extra,
+  });
+  it('abre con el titular, los 7 días en pares y lo importante', () => {
+    const h = armarHtmlSemanal(semanal());
+    expect(h).toContain('1.136 sesiones en la semana, 289 % más que la anterior');
+    expect(h).toContain('21 de diciembre al 27 de diciembre');
+    expect(h.match(/<td width="50%" valign="bottom"/g)).toHaveLength(14);
+    expect(h).toContain('El mejor día fue el <b>domingo 27</b>, con 90 sesiones.');
+    expect(h).toContain('250 por día');
+    expect(h).not.toContain('<b>/agenda');
+    expect(h).not.toMatch(/<img|<svg|<script|NaN|undefined|Infinity/);
+  });
+  it('con todo en cero no rompe', () => {
+    const cero = ses(0, 0, 0);
+    const h = armarHtmlSemanal(semanal({ semana: { actual: cero, previo: cero }, dias: [], eventos: {}, canales: [], paginas: [], meta: null }));
+    expect(h).not.toMatch(/NaN|undefined|Infinity/);
+  });
+  it('el mail lleva el diseño y el texto de respaldo, y el aviso menciona al dueño solo si el mail no salió', () => {
+    const m = eml('hola ñ', '📈 Reporte', '<p>ñ</p>');
+    expect(m).toContain('multipart/alternative');
+    for (const t of ['hola ñ', '<p>ñ</p>']) expect(m).toContain(Buffer.from(t).toString('base64'));
+    expect(eml('hola', 'x')).not.toContain('multipart');
+    const w = readFileSync('.github/workflows/reporte-semanal.yml', 'utf8');
+    expect(w).toContain(`[ "$MANDADO" = "true" ] || printf '\\n\\n@%s'`);
+    expect(w.indexOf('mandado=true')).toBeGreaterThan(w.indexOf('curl --silent --show-error --fail'));
   });
 });

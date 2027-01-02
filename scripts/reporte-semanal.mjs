@@ -2,12 +2,14 @@
 // 7 anteriores. Sesiones, día por día, acciones clave (guardar, compartir por WhatsApp, pantalla de inicio), canales,
 // páginas de entrada, meta del mes, SEO y GEO. Solo cuenta personas (sin pruebas ni robots: scripts/lib/ga-limpio.mjs).
 // Uso: GA_PROPERTY_ID=… GA_SA_KEY='{…}' node scripts/reporte-semanal.mjs [salida.md]
+// Deja también salida.md.html, la versión con gráficos que va en el mail (dueño, 01/01/2027; scripts/lib/reporte-html.mjs).
 // Sin secretos no hace nada. La clave nunca se imprime.
 import { writeFileSync } from 'node:fs';
 import { accessToken, gaReport, gscQuery } from './lib/ga.mjs';
 import { SOLO_PERSONAS } from './lib/ga-limpio.mjs';
 import { finDeMes, metaConGa, metaDelMes } from './lib/goal.mjs';
 import { armarReporteSemanal, rangoSemana } from './lib/reporte-formato.mjs';
+import { armarHtmlSemanal } from './lib/reporte-html.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
@@ -101,7 +103,7 @@ const eventosSemana = {
   agregar_pantalla_inicio: par(maxDe(ev('agregar_pantalla_inicio'), ev('install_app'))),
 };
 
-const nombresCanal = { Direct: 'Directo', 'Organic Social': 'Redes sociales', 'Organic Search': 'Buscadores', Referral: 'Otros sitios', Unassigned: 'Sin asignar', 'Organic Video': 'Video', Email: 'Email' };
+const nombresCanal = { Direct: 'Directo', 'Organic Social': 'Redes sociales', 'Organic Search': 'Buscadores', Referral: 'Otros sitios', Unassigned: 'Sin asignar', 'Organic Video': 'Video', Email: 'Email', 'AI Assistant': 'IA (ChatGPT y otras)' };
 const listaCanales = [...new Set(canales.map((c) => c.sessionDefaultChannelGroup))]
   .map((c) => ({ canal: nombresCanal[c] ?? c, ...par(porRango(canales.filter((x) => x.sessionDefaultChannelGroup === c), 'sessions')) }))
   .sort((a, b) => b.actual - a.actual);
@@ -148,7 +150,7 @@ const objetivo = await metaConGa(mesMeta, async (startDate, endDate) =>
 ).then((m) => m.sessions, () => metaDelMes(mesMeta).sessions);
 const meta = objetivo ? { mes: mes[0]?.sessions ?? 0, objetivo, diasRestantes } : null;
 
-const md = armarReporteSemanal({
+const datos = {
   desde,
   hasta,
   semana,
@@ -159,7 +161,9 @@ const md = armarReporteSemanal({
   seo: { organicas: google, gsc },
   geo: { ia: { ...par(porRango(ia, 'sessions')), fuentes: iaFuentes }, bing },
   meta,
-});
+};
+const md = armarReporteSemanal(datos);
 writeFileSync(OUT, md);
+writeFileSync(`${OUT}.html`, armarHtmlSemanal(datos));
 writeFileSync(`${OUT}.titulo`, `📈 Reporte semanal · ${rangoSemana(desde, hasta)}`);
 console.log(md);

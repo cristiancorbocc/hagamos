@@ -90,6 +90,35 @@ export function loImportante(d) {
   return r.slice(0, 3);
 }
 
+// Piezas que comparten el reporte diario y el semanal.
+const LEYENDA = `<span style="color:${C.marca}">■</span> últimos 7 días &nbsp; <span style="color:${C.antes}">■</span> 7 anteriores`;
+const cabecera = (cuando, titular) =>
+  `<tr><td style="padding:0 0 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.tinta};border-radius:12px"><tr><td style="${LETRA}padding:20px 18px"><div style="font-size:13px;color:#ffffff"><span style="color:${C.marca};font-weight:700">Che, hagamos</span> &nbsp;${esc(cuando)}</div><div style="font-size:24px;line-height:30px;font-weight:700;color:#ffffff;padding-top:6px">${titular}</div></td></tr></table></td></tr>`;
+const frases = (claves) => (claves.length ? `<div style="${LETRA}font-size:14px;line-height:21px;color:${C.tinta};border-top:1px solid ${C.borde};margin-top:14px;padding-top:12px">${claves.map((x) => `<div style="padding-bottom:4px">${x}</div>`).join('')}</div>` : '');
+function meta(m, iso) {
+  const falta = Math.max(0, m.objetivo - m.mes), av = (m.mes / m.objetivo) * 100;
+  const pie = !falta ? '¡Meta cumplida!' : m.diasRestantes > 0 ? `Faltan ${num(falta)}: ${num(Math.ceil(falta / m.diasRestantes))} por día en los ${cuantos(m.diasRestantes, 'día que queda', 'días que quedan')}.` : `El mes cerró: faltaron ${cuantos(falta, 'sesión', 'sesiones')} para la meta.`;
+  return seccion(`Meta de ${mesDe(iso)}`, `<b style="color:${C.tinta}">${num(m.mes)}</b> de ${num(m.objetivo)} sesiones (${pct1(av)} %)`, `<div style="background:${C.pista};border-radius:4px;margin:12px 0 8px">${barra(Math.min(av, 100), 100, C.marca, 14)}</div><div style="${LETRA}font-size:14px;color:${C.tinta}">${pie}</div>`);
+}
+function canales(lista) {
+  const vivos = lista.filter((x) => x.actual || x.previo);
+  return vivos.length ? seccion('De dónde vienen', `Sesiones. ${LEYENDA}`, barras(vivos.map((x) => ({ nombre: x.canal, actual: x.actual, previo: x.previo, pie: `${delta(x.actual, x.previo)}` })))) : '';
+}
+function google(g, o) {
+  return seccion('Google', `${cuantos(o.actual, 'visita', 'visitas')} desde Google en 7 días &nbsp;${delta(o.actual, o.previo)}`, g
+    ? tabla(`<tr>${indicador('Clics', num(g.actual.clics), delta(g.actual.clics, g.previo.clics), '33%')}${indicador('Apariciones', num(g.actual.impresiones), delta(g.actual.impresiones, g.previo.impresiones), '34%')}${indicador('Posición media', pct1(g.actual.posicion), `antes: ${g.previo.posicion ? pct1(g.previo.posicion) : '—'}<br>más bajo es mejor`, '33%')}</tr>`) +
+      (g.consultas.length ? `<div style="${LETRA}font-size:14px;font-weight:700;color:${C.tinta};padding-top:16px">Búsquedas donde más aparecemos</div>${barras(g.consultas.map((q) => ({ nombre: q.query, actual: q.impresiones, pie: `puesto ${pct1(q.posicion)}<br>${cuantos(q.clics, 'clic', 'clics')}` })))}` : '') +
+      `<div style="${LETRA}font-size:12px;color:${C.gris};padding-top:12px">Search Console, ${esc(g.rango.replace(/\d{4}-(\d\d)-(\d\d)/g, '$2/$1'))}. Llega con 2 o 3 días de atraso.</div>`
+    : `<div style="${LETRA}font-size:14px;color:${C.gris};padding-top:10px">Search Console no respondió hoy.</div>`);
+}
+function inteligencias(geo) {
+  const ias = juntarIas(geo.ia.fuentes);
+  return seccion('Inteligencias artificiales', `${cuantos(geo.ia.actual, 'visita', 'visitas')} en 7 días &nbsp;${delta(geo.ia.actual, geo.ia.previo)}`, (ias.length ? barras(ias) : '') + `<div style="${LETRA}font-size:13px;color:${C.gris};padding-top:12px">Desde Bing, el buscador que usan ChatGPT y Copilot: ${num(geo.bing.actual)} ${delta(geo.bing.actual, geo.bing.previo)}</div>`);
+}
+function pagina(titulo, filas, claves, pie) {
+  return `<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titulo}</title></head><body style="margin:0;padding:0;background:${C.papel}"><div style="display:none;max-height:0;overflow:hidden">${claves[0]?.replace(/<[^>]+>/g, '') ?? ''}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.papel}"><tr><td align="center" style="padding:14px 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px">${filas.join('')}<tr><td style="${LETRA}font-size:12px;line-height:17px;color:${C.gris};padding:4px 6px 16px">Solo personas en www.chehagamos.com, sin pruebas ni robots. ${pie}</td></tr></table></td></tr></table></body></html>`;
+}
+
 export function armarHtml(d) {
   const a = d.dia.actual, p = d.dia.previo, s = d.semana.actual, sp = d.semana.previo;
   const tasa = (x) => (x.sesiones ? (x.comprometidas / x.sesiones) * 100 : 0);
@@ -97,39 +126,27 @@ export function armarHtml(d) {
   const dif = cambio(a.sesiones, p.sesiones);
   const titular = `${cuantos(a.sesiones, 'sesión', 'sesiones')} ayer${dif === null ? '' : dif === 0 ? ', igual que anteayer' : `, ${num(Math.abs(dif))} % ${dif > 0 ? 'más' : 'menos'} que anteayer`}`;
 
-  filas.push(`<tr><td style="padding:0 0 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.tinta};border-radius:12px"><tr><td style="${LETRA}padding:20px 18px"><div style="font-size:13px;color:#ffffff"><span style="color:${C.marca};font-weight:700">Che, hagamos</span> &nbsp;${esc(fecha(d.fecha, { weekday: 'long', day: 'numeric', month: 'long' }))}</div><div style="font-size:24px;line-height:30px;font-weight:700;color:#ffffff;padding-top:6px">${titular}</div></td></tr></table></td></tr>`);
+  filas.push(cabecera(fecha(d.fecha, { weekday: 'long', day: 'numeric', month: 'long' }), titular));
 
   const c = d.controlAnunciante, marca = d.patrocinio ? esc(d.patrocinio.marca) : '';
   if (d.patrocinio && c?.problemas?.length) filas.push(`<tr><td style="padding:0 0 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.malFondo};border-radius:12px"><tr><td style="${LETRA}font-size:14px;line-height:20px;color:${C.mal};padding:14px 18px"><b>❌ El reporte de ${marca} está frenado: los números no cierran.</b><br>${c.problemas.map(esc).join('<br>')}</td></tr></table></td></tr>`);
 
   const claves = loImportante(d);
   filas.push(seccion('', '', tabla(`<tr>${indicador('Sesiones', num(a.sesiones), `${delta(a.sesiones, p.sesiones)}<br>promedio: ${num(s.sesiones / 7)}`, '34%')}${indicador('Personas', num(a.usuarios), `${delta(a.usuarios, p.usuarios)}<br>anteayer: ${num(p.usuarios)}`, '33%')}${indicador('Con interacción', `${num(tasa(a))} %`, `anteayer: ${num(tasa(p))} %<br>7 días: ${num(tasa(s))} %`, '33%')}</tr>`, 'margin-top:-12px;') +
-    (claves.length ? `<div style="${LETRA}font-size:14px;line-height:21px;color:${C.tinta};border-top:1px solid ${C.borde};margin-top:14px;padding-top:12px">${claves.map((x) => `<div style="padding-bottom:4px">${x}</div>`).join('')}</div>` : '')));
+    frases(claves)));
 
-  if (d.meta?.objetivo) {
-    const m = d.meta, falta = Math.max(0, m.objetivo - m.mes), av = (m.mes / m.objetivo) * 100;
-    const pie = !falta ? '¡Meta cumplida!' : m.diasRestantes > 0 ? `Faltan ${num(falta)}: ${num(Math.ceil(falta / m.diasRestantes))} por día en los ${cuantos(m.diasRestantes, 'día que queda', 'días que quedan')}.` : `El mes cerró: faltaron ${cuantos(falta, 'sesión', 'sesiones')} para la meta.`;
-    filas.push(seccion(`Meta de ${mesDe(d.fecha)}`, `<b style="color:${C.tinta}">${num(m.mes)}</b> de ${num(m.objetivo)} sesiones (${pct1(av)} %)`, `<div style="background:${C.pista};border-radius:4px;margin:12px 0 8px">${barra(Math.min(av, 100), 100, C.marca, 14)}</div><div style="${LETRA}font-size:14px;color:${C.tinta}">${pie}</div>`));
-  }
+  if (d.meta?.objetivo) filas.push(meta(d.meta, d.fecha));
 
-  const leyenda = `<span style="color:${C.marca}">■</span> últimos 7 días &nbsp; <span style="color:${C.antes}">■</span> 7 anteriores`;
-  if (d.dias?.length) filas.push(seccion('Sesiones por día', `${num(s.sesiones)} en 7 días, contra ${num(sp.sesiones)} &nbsp;${delta(s.sesiones, sp.sesiones)}<br>${leyenda}`, columnas(d.dias)));
-  const canales = d.canales.filter((x) => x.actual || x.previo);
-  if (canales.length) filas.push(seccion('De dónde vienen', `Sesiones. ${leyenda}`, barras(canales.map((x) => ({ nombre: x.canal, actual: x.actual, previo: x.previo, pie: `${delta(x.actual, x.previo)}` })))));
+  if (d.dias?.length) filas.push(seccion('Sesiones por día', `${num(s.sesiones)} en 7 días, contra ${num(sp.sesiones)} &nbsp;${delta(s.sesiones, sp.sesiones)}<br>${LEYENDA}`, columnas(d.dias)));
+  if (d.canales.length) filas.push(canales(d.canales));
 
   const e = d.eventos;
   const accion = (id, nombre) => { const x = e.semana[id] ?? { actual: 0, previo: 0 }; return indicador(nombre, num(x.actual), `${delta(x.actual, x.previo)}<br>ayer: ${num(e.dia[id]?.actual ?? 0)}`, '33%'); };
   filas.push(seccion('Qué hicieron', 'Últimos 7 días contra los 7 anteriores', tabla(`<tr>${accion('guardar', 'Guardaron un plan')}${accion('compartir_whatsapp', 'Compartieron por WhatsApp')}${accion('agregar_pantalla_inicio', 'Pantalla de inicio')}</tr>`)));
 
-  const g = d.seo.gsc, o = d.seo.organicas.semana;
-  filas.push(seccion('Google', `${cuantos(o.actual, 'visita', 'visitas')} desde Google en 7 días &nbsp;${delta(o.actual, o.previo)}`, g
-    ? tabla(`<tr>${indicador('Clics', num(g.actual.clics), delta(g.actual.clics, g.previo.clics), '33%')}${indicador('Apariciones', num(g.actual.impresiones), delta(g.actual.impresiones, g.previo.impresiones), '34%')}${indicador('Posición media', pct1(g.actual.posicion), `antes: ${g.previo.posicion ? pct1(g.previo.posicion) : '—'}<br>más bajo es mejor`, '33%')}</tr>`) +
-      (g.consultas.length ? `<div style="${LETRA}font-size:14px;font-weight:700;color:${C.tinta};padding-top:16px">Búsquedas donde más aparecemos</div>${barras(g.consultas.map((q) => ({ nombre: q.query, actual: q.impresiones, pie: `puesto ${pct1(q.posicion)}<br>${cuantos(q.clics, 'clic', 'clics')}` })))}` : '') +
-      `<div style="${LETRA}font-size:12px;color:${C.gris};padding-top:12px">Search Console, ${esc(g.rango.replace(/\d{4}-(\d\d)-(\d\d)/g, '$2/$1'))}. Llega con 2 o 3 días de atraso.</div>`
-    : `<div style="${LETRA}font-size:14px;color:${C.gris};padding-top:10px">Search Console no respondió hoy.</div>`));
+  filas.push(google(d.seo.gsc, d.seo.organicas.semana));
 
-  const ias = juntarIas(d.geo.ia.fuentes);
-  filas.push(seccion('Inteligencias artificiales', `${cuantos(d.geo.ia.actual, 'visita', 'visitas')} en 7 días &nbsp;${delta(d.geo.ia.actual, d.geo.ia.previo)}`, (ias.length ? barras(ias) : '') + `<div style="${LETRA}font-size:13px;color:${C.gris};padding-top:12px">Desde Bing, el buscador que usan ChatGPT y Copilot: ${num(d.geo.bing.actual)} ${delta(d.geo.bing.actual, d.geo.bing.previo)}</div>`));
+  filas.push(inteligencias(d.geo));
 
   const plata = [];
   if (d.patrocinio) {
@@ -142,5 +159,41 @@ export function armarHtml(d) {
 
   if (d.planesNuevos) { const n = d.planesNuevos; filas.push(seccion('Planes nuevos en la guía', '', tabla(`<tr>${indicador('Agenda', num(n.agenda), '&nbsp;', '33%')}${indicador('Lugares', num(n.lugares), '&nbsp;', '34%')}${indicador('Escapadas', num(n.escapadas), '&nbsp;', '33%')}</tr>`))); }
 
-  return `<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reporte diario</title></head><body style="margin:0;padding:0;background:${C.papel}"><div style="display:none;max-height:0;overflow:hidden">${claves[0]?.replace(/<[^>]+>/g, '') ?? ''}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.papel}"><tr><td align="center" style="padding:14px 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px">${filas.join('')}<tr><td style="${LETRA}font-size:12px;line-height:17px;color:${C.gris};padding:4px 6px 16px">Solo personas en www.chehagamos.com, sin pruebas ni robots. Sale todos los días a las 8 de Buenos Aires.</td></tr></table></td></tr></table></body></html>`;
+  return pagina('Reporte diario', filas, claves, 'Sale todos los días a las 8 de Buenos Aires.');
+}
+
+/** Cada día contra el mismo día de la semana anterior: dos columnas juntas, con el número de esta semana. */
+function paresPorDia(dias) {
+  const max = Math.max(1, ...dias.flatMap((d) => [d.actual, d.previo])), ALTO = 110;
+  const col = (v, color, rotulo) => `<td width="50%" valign="bottom" align="center" style="padding:0 1px;${LETRA}font-size:12px;font-weight:700;color:${C.tinta}">${rotulo}<div style="height:${v ? Math.max(3, Math.round((v / max) * ALTO)) : 1}px;font-size:0;line-height:0;background:${color};border-radius:4px 4px 0 0">&nbsp;</div></td>`;
+  const grupos = dias.map((d) => `<td valign="bottom" style="padding:0 3px" title="${fecha(d.fecha, { weekday: 'long', day: 'numeric' })}: ${num(d.actual)}, contra ${num(d.previo)}">${tabla(`<tr>${col(d.previo, C.antes, '&nbsp;')}${col(d.actual, C.marca, num(d.actual))}</tr>`, 'table-layout:fixed;')}</td>`);
+  const pies = dias.map((d) => `<td align="center" style="${LETRA}font-size:12px;line-height:15px;color:${C.gris};padding-top:5px;border-top:1px solid ${C.borde}">${fecha(d.fecha, { weekday: 'short' })}<br>${Number(d.fecha.slice(8))}</td>`);
+  return tabla(`<tr>${grupos.join('')}</tr><tr>${pies.join('')}</tr>`, 'table-layout:fixed;margin-top:14px;');
+}
+
+/** Reporte semanal (dueño, 01/01/2027: el mismo diseño que el diario). Recibe lo mismo que armarReporteSemanal. */
+export function armarHtmlSemanal(d) {
+  const s = d.semana.actual, p = d.semana.previo, filas = [];
+  const tasa = (x) => (x.sesiones ? (x.comprometidas / x.sesiones) * 100 : 0);
+  const dif = cambio(s.sesiones, p.sesiones);
+  const corta = (iso) => fecha(iso, { day: 'numeric', month: 'long' });
+  const titular = `${cuantos(s.sesiones, 'sesión', 'sesiones')} en la semana${dif === null ? '' : dif === 0 ? ', igual que la anterior' : `, ${num(Math.abs(dif))} % ${dif > 0 ? 'más' : 'menos'} que la anterior`}`;
+  filas.push(cabecera(`${corta(d.desde)} al ${corta(d.hasta)}`, titular));
+
+  const mejor = [...d.dias].sort((a, b) => b.actual - a.actual)[0];
+  const claves = [
+    ...(mejor?.actual ? [`El mejor día fue el <b>${fecha(mejor.fecha, { weekday: 'long', day: 'numeric' })}</b>, con ${cuantos(mejor.actual, 'sesión', 'sesiones')}.`] : []),
+    ...loImportante({ canales: d.canales, eventos: { semana: d.eventos } }),
+  ].slice(0, 3);
+  filas.push(seccion('', '', tabla(`<tr>${indicador('Sesiones', num(s.sesiones), `${delta(s.sesiones, p.sesiones)}<br>por día: ${num(s.sesiones / 7)}`, '34%')}${indicador('Personas', num(s.usuarios), `${delta(s.usuarios, p.usuarios)}<br>antes: ${num(p.usuarios)}`, '33%')}${indicador('Con interacción', `${num(tasa(s))} %`, `antes: ${num(tasa(p))} %`, '33%')}</tr>`, 'margin-top:-12px;') + frases(claves)));
+
+  if (d.meta?.objetivo) filas.push(meta(d.meta, d.hasta));
+  filas.push(seccion('Día por día', `Contra el mismo día de la semana anterior<br><span style="color:${C.antes}">■</span> semana anterior &nbsp; <span style="color:${C.marca}">■</span> esta semana`, paresPorDia(d.dias)));
+  if (d.canales.length) filas.push(canales(d.canales));
+  if (d.paginas.length) filas.push(seccion('Por dónde entran', 'Páginas donde empezaron más sesiones', barras(d.paginas.map((x) => ({ nombre: x.pagina.startsWith('/') ? x.pagina.slice(1).replaceAll('/', ' / ') : x.pagina.replace(' (/)', ''), actual: x.sesiones })))));
+  const accion = (id, nombre) => { const x = d.eventos[id] ?? { actual: 0, previo: 0 }; return indicador(nombre, num(x.actual), `${delta(x.actual, x.previo)}<br>antes: ${num(x.previo)}`, '33%'); };
+  filas.push(seccion('Qué hicieron', 'Contra los 7 días anteriores', tabla(`<tr>${accion('guardar', 'Guardaron un plan')}${accion('compartir_whatsapp', 'Compartieron por WhatsApp')}${accion('agregar_pantalla_inicio', 'Pantalla de inicio')}</tr>`)));
+  filas.push(google(d.seo.gsc, d.seo.organicas));
+  filas.push(inteligencias(d.geo));
+  return pagina('Reporte semanal', filas, claves, 'Sale todos los lunes a la mañana.');
 }
